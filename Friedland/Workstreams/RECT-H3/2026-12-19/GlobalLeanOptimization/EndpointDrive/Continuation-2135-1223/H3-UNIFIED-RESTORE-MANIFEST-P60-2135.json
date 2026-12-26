@@ -1,6 +1,6 @@
 {
   "format": "H3 unified restore manifest v1",
-  "checkpoint": "2026-12-26 11:33 JST",
+  "checkpoint": "2026-12-26 11:36 JST",
   "research_branch": "miracleyacchi-lab/open-math-research:research/rect-h3-global-lean-plan-20261219",
   "fixed_toolchain": {
     "lean": "4.33.1",
@@ -35,11 +35,13 @@
     "sha256": "ecd66a0b90465a54f358309c0c428e9ab7a69b76c23889e03011b39b2a49332a",
     "object_sha256": "ecd66a0b90465a54f358309c0c428e9ab7a69b76c23889e03011b39b2a49332a",
     "source_sha256": "065d3716bb206fb31c9dcabfe560f5a242ca46ae2a6907eff8d46cdd5e472366",
-    "checked": "ordinary strict9.660/type8.813 standard3/K53.424 exit0, actual remote all SHA; separate cold queued13959",
+    "checked": "Ordinary strict9.660/type8.813 standard3/K53.424, actual exact remote members. Separate 3 direct remote parents cold strict10.552/type10.019/K54.315, exact byte object.",
     "archive": "H3-Actual-Arbitrary-Fan-Full-S1-Second-Reserved-Nine-Third-U6-Closed-Official-Root-1226-1132.tar.gz",
     "archive_sha256": "904f2a1a643926c08fa71c2f66544e8a4454b630dd9d70a878c4b135b740479f",
     "library_file_id": "libfile_fde3_f-9e079c3917948191a5b78092dcf8a404_d793ecd50af08191a0a41d7e23b43661",
-    "status": "Exact root with U6 whole closed and arbitrary nonadjacent native fan, full s1 original second scope, prior reserved nine third, five original residual leaves plus 3 boxes. Historic134cut, nine1/9, finite0/3."
+    "status": "Exact root with U6 whole closed and arbitrary nonadjacent native fan, full s1 original second scope, prior reserved nine third, five original residual leaves plus 3 boxes. Historic134cut, nine1/9, finite0/3.",
+    "cold_archive_sha256": "d3ece8fbbae965e9e1d75afce96a38d8a630c7b39e07b8b2e3ae43adba6307be",
+    "cold_archive_library_file_id": "libfile_fde3_f-5a8c5e9c4a8c8191b7ba9bc779d43f13_d793ecd50af08191a0a41d7e23b43661"
   },
   "base_archives": [
     {
@@ -2144,6 +2146,76 @@
       "verification": "Actual remote bytes/member SHA verified by owner, local SHA exact.",
       "classification": "FA/high all t,u≥0 genuine 2axis 5:3 mixed widths all rank remainders original GridSpan at c=3r/5 r, K4.544. Valid root scope pending.",
       "stage": "delta-2108-H3-true-mixed-width-native-accepted-AllStripeRectanglesAtTheirTrueUnroundedRankEndHaveOnePhysicalMixedGridDec26-Dec25.tar.gz"
+    },
+    {
+      "archive": "H3-Actual-Arbitrary-Fan-Full-S1-Second-U6-Closed-Official-Root-Exact-Cold-1226.tar.gz",
+      "sha256": "d3ece8fbbae965e9e1d75afce96a38d8a630c7b39e07b8b2e3ae43adba6307be",
+      "bytes": 24618,
+      "location": "ChatGPT Library / exact filename",
+      "library_file_id": "libfile_fde3_f-5a8c5e9c4a8c8191b7ba9bc779d43f13_d793ecd50af08191a0a41d7e23b43661",
+      "verification": "Actual remote archive/member SHA verified by owner or root; local SHA matches.",
+      "classification": "CURRENT exact root remote three-parent cold strict10.552/type10.019/K54.315 all exit0 and byte identical; original U6 exact preserved.",
+      "stage": "delta-2109-H3-Actual-Arbitrary-Fan-Full-S1-Second-U6-Closed-Official-Root-Exact-Cold-1226.tar.gz"
+    },
+    {
+      "archive": "H3-U5-U4-unconditional-37percent-original-critical-grid-in-all-genuine-high-degree-lower-formats-102-20261226.tar.gz",
+      "sha256": "d1c2aacce0d5682dc1b6819b49e1e43ba17dcb2b37965c0f2c513db80134edf7",
+      "bytes": 859019,
+      "location": "ChatGPT Library / exact filename",
+      "library_file_id": "libfile_fde3_f-01125a74acb88191b90202afa606fc5d_d793ecd50af08191a0a41d7e23b43661",
+      "verification": "Actual remote archive/member SHA verified by owner or root; local SHA matches.",
+      "classification": "U5/U4 pure numeric native original Grid all 13≤a,48a≤b,2000≤b,5≤t,100t≤37b,3b<E,D≥14; actual same lambda supplied, no additional Large guard or proof hypothesis, standard3 strict/K. Canonical scope port pending.",
+      "stage": "delta-2110-H3-U5-U4-unconditional-37percent-original-critical-grid-in-all-genuine-high-degree-lower-formats-102-20261226.tar.gz"
+    },
+    {
+      "archive": "H3-OriginalHigh134FailsAcrossTheEntireGenuineMixedFiveOverThreeHighRegionDec26.tar.xz",
+      "sha256": "667ab5c8556c3b60993495a340cf25f59c2dbce6e125b6864417801f83b7d51a",
+      "bytes": 180040,
+      "location": "ChatGPT Library / exact filename",
+      "library_file_id": "libfile_fde3_f-dd3ddfb869d481919bc17b87434334b9_d793ecd50af08191a0a41d7e23b43661",
+      "verification": "Actual remote archive/member SHA verified by owner or root; local SHA matches.",
+      "classification": "High entire true rectangular 5:3 high region and all remainder old134 nonhit K4.596, no full W193",
+      "stage": "delta-2111-H3-OriginalHigh134FailsAcrossTheEntireGenuineMixedFiveOverThreeHighRegionDec26.tar.xz"
+    },
+    {
+      "archive": "H3-TrueAllAxisHardOnEveryGenuineHighFiveOverThreeMixedRectangleDec26.tar.xz",
+      "sha256": "f44a437a061e2b124073dc49b897e32663319d19673e0d25d1166c3955e0ba67",
+      "bytes": 250124,
+      "location": "ChatGPT Library / exact filename",
+      "library_file_id": "libfile_fde3_f-42a51f42b0608191b8e34e28b3cae555_d793ecd50af08191a0a41d7e23b43661",
+      "verification": "Actual remote archive/member SHA verified by owner or root; local SHA matches.",
+      "classification": "High true all-axis Hard on 2 parameter genuine high mixed rectangle K5.811",
+      "stage": "delta-2112-H3-TrueAllAxisHardOnEveryGenuineHighFiveOverThreeMixedRectangleDec26.tar.xz"
+    },
+    {
+      "archive": "H3-ActualTwoParameterHighWindowRetainsTheOriginalRankHardAndOld134NonhitTogetherDec26-RestoreV2.tar.xz",
+      "sha256": "654aa0e50c4b9e9f023606b2feb12c56cf10c67ced0c448a308f97eeb1468a1d",
+      "bytes": 50532,
+      "location": "ChatGPT Library / exact filename",
+      "library_file_id": "libfile_fde3_f-28772f9d31948191903dba01a7b474ab_d793ecd50af08191a0a41d7e23b43661",
+      "verification": "Actual remote archive/member SHA verified by owner or root; local SHA matches.",
+      "classification": "High actual same 2 parameter Strict/rank/right-end/high/Hard and old134 nonhit, V2 restores exact separate remote objects, old V1 immutable retained",
+      "stage": "delta-2113-H3-ActualTwoParameterHighWindowRetainsTheOriginalRankHardAndOld134NonhitTogetherDec26-RestoreV2.tar.xz"
+    },
+    {
+      "archive": "H3-TheOriginalGrouped132TwoThresholdNumericNeedIsImpossibleThroughoutTheGenuineHighFiveThirdsWindowDec26.tar.xz",
+      "sha256": "e45a1234697c70cee421a4ad5300582c82283d8f75ac19e49ff16d9edb315882",
+      "bytes": 115964,
+      "location": "ChatGPT Library / exact filename",
+      "library_file_id": "libfile_fde3_f-e9dbd09555c481919e02d186fbdbaef4_d793ecd50af08191a0a41d7e23b43661",
+      "verification": "Actual remote archive/member SHA verified by owner or root; local SHA matches.",
+      "classification": "High132 two threshold actual integer necessary bound < real rank K4.420; grouped proof final nonhit pending",
+      "stage": "delta-2114-H3-TheOriginalGrouped132TwoThresholdNumericNeedIsImpossibleThroughoutTheGenuineHighFiveThirdsWindowDec26.tar.xz"
+    },
+    {
+      "archive": "H3-U3-one-rank12-quotient-original-33-pure-kernel-basis-and-all-33-true-jet-spans-Dec26.tar.xz",
+      "sha256": "a6612aea4505caf6851d3d652fb018a90b426c76457cabeb61d5f188a610b2d1",
+      "bytes": 300388,
+      "location": "ChatGPT Library / exact filename",
+      "library_file_id": "libfile_fde3_f-5e3dd7488b608191b2456a7d03dc01d5_d793ecd50af08191a0a41d7e23b43661",
+      "verification": "Remote 51/51 and local archive SHA verified.",
+      "classification": "U3 real same Q rank12 quotient, genuine33 pure kernel full basis and all33 true actual jet spans, arbitrary nonzero polynomial, K3.655. Full GridSpan still separate.",
+      "stage": "delta-2115-H3-U3-one-rank12-quotient-original-33-pure-kernel-basis-and-all-33-true-jet-spans-Dec26.tar.xz"
     }
   ],
   "provider_index": {
@@ -2273,10 +2345,10 @@
     "P70_shortest_import_s": 14.636,
     "P70_shortest_kernel_s": 2.566
   },
-  "revision": 304,
+  "revision": 305,
   "prior_manifest": {
-    "commit": "383e048dfa22f6f284402d170aac1a7f44985c1a",
-    "sha256": "c540cd2c5420fea7fc4b562fef900a7289eb36673445d25bf2ae0ada1952172e"
+    "commit": "4623685482bc0e9a9ada5689eb29d9f9450eae47",
+    "sha256": "4344d4cb9b27d7a030946871e33544c99423cd2cc1bac1044488d85506d6f68a"
   },
   "previous_shortest_root": {
     "status": "P69 exact shortest and separate root restore pending after priority M2 proof slot. P68 actual shortest and isolated real verification remain accepted, not presented as P69."
@@ -2522,11 +2594,13 @@
     "sha256": "ecd66a0b90465a54f358309c0c428e9ab7a69b76c23889e03011b39b2a49332a",
     "object_sha256": "ecd66a0b90465a54f358309c0c428e9ab7a69b76c23889e03011b39b2a49332a",
     "source_sha256": "065d3716bb206fb31c9dcabfe560f5a242ca46ae2a6907eff8d46cdd5e472366",
-    "checked": "ordinary strict9.660/type8.813 standard3/K53.424 exit0, actual remote all SHA; separate cold queued13959",
+    "checked": "Ordinary strict9.660/type8.813 standard3/K53.424, actual exact remote members. Separate 3 direct remote parents cold strict10.552/type10.019/K54.315, exact byte object.",
     "archive": "H3-Actual-Arbitrary-Fan-Full-S1-Second-Reserved-Nine-Third-U6-Closed-Official-Root-1226-1132.tar.gz",
     "archive_sha256": "904f2a1a643926c08fa71c2f66544e8a4454b630dd9d70a878c4b135b740479f",
     "library_file_id": "libfile_fde3_f-9e079c3917948191a5b78092dcf8a404_d793ecd50af08191a0a41d7e23b43661",
-    "status": "Exact root with U6 whole closed and arbitrary nonadjacent native fan, full s1 original second scope, prior reserved nine third, five original residual leaves plus 3 boxes. Historic134cut, nine1/9, finite0/3."
+    "status": "Exact root with U6 whole closed and arbitrary nonadjacent native fan, full s1 original second scope, prior reserved nine third, five original residual leaves plus 3 boxes. Historic134cut, nine1/9, finite0/3.",
+    "cold_archive_sha256": "d3ece8fbbae965e9e1d75afce96a38d8a630c7b39e07b8b2e3ae43adba6307be",
+    "cold_archive_library_file_id": "libfile_fde3_f-5a8c5e9c4a8c8191b7ba9bc779d43f13_d793ecd50af08191a0a41d7e23b43661"
   },
   "user_priority_correction_20261225_1214": {
     "file": "Dot_H3_v213_Correction(1).txt",
@@ -2788,7 +2862,7 @@
     "u2": "All actual pivot/path mark initial pencil and all Y on common gauged raw source K, d3 genuine width/divisibility entire critical GridSpan accepted, #48 remote. Strong both native charts actual standalone K, current root queue awaits U3.",
     "monitor": "6 existing tasks; environment temporary detach by clock wait reattached healthy original root and objects unchanged. Next wake 14:25 JST."
   },
-  "delta_catalog_total_count": 2108,
+  "delta_catalog_total_count": 2115,
   "delta_tail_first_record": 1901,
   "delta_catalog_shards": [
     {
@@ -3572,5 +3646,6 @@
     "sha256": "818865037a25dd883de9a4ec639570831ea0de3ed1678fe1c5925f0edf211088",
     "library_file_id": "libfile_fde3_f-c5aedece36f88191b9da0b2e635ff96b_d793ecd50af08191a0a41d7e23b43661"
   },
-  "progress_20261226_1133": "U6 original full closure cold independently reproduced exact byte; current root also consumes broader arbitrary fan and U2 full mutual s1 §6.79. U6 remains exact 1/9. Finite both native147/63 unconditional physical interpolation K, mixed true width all five r remainder roster and previous exact 5:3 family actual Grid accepted; wider 2axis general scope integration pending. U5/U4 expanded native Large geometry and single lambda four row tests K, pure integer lower band proof pending. U3 genuine same 33 corners simultaneous actual physical span K, true quotient/whole Grid pending. High original near-square #132 physical inequalities K, final exact nonhit pending. Six remain active. Tmpfs400MiB cap450, disk86MiB no new workspace writes. No full offline total. User last 11:31 cold U6. Historic134cut 1/9, finite0/3. Actual two-parameter all t,u physical Grid native end unconditional accepted and saved, exact expected rank/high/hard compatible scope Valid in progress."
+  "progress_20261226_1133": "U6 original full closure cold independently reproduced exact byte; current root also consumes broader arbitrary fan and U2 full mutual s1 §6.79. U6 remains exact 1/9. Finite both native147/63 unconditional physical interpolation K, mixed true width all five r remainder roster and previous exact 5:3 family actual Grid accepted; wider 2axis general scope integration pending. U5/U4 expanded native Large geometry and single lambda four row tests K, pure integer lower band proof pending. U3 genuine same 33 corners simultaneous actual physical span K, true quotient/whole Grid pending. High original near-square #132 physical inequalities K, final exact nonhit pending. Six remain active. Tmpfs400MiB cap450, disk86MiB no new workspace writes. No full offline total. User last 11:31 cold U6. Historic134cut 1/9, finite0/3. Actual two-parameter all t,u physical Grid native end unconditional accepted and saved, exact expected rank/high/hard compatible scope Valid in progress.",
+  "progress_20261226_1136": "Current root U6 retained 1/9 + all expanded s1 and broader fan exact three-parent cold entirely byte match. U5 stage102 unconditional 37% high-degree lower native pure numeric theorem accepted, minimal canonical selection pending. FA two parameter old rank exact definition variant import clash, agent adapting only exact arithmetic rank and Valid without old duplicate module. High original full 3axis Hard and 134 nonhit K; old132 final composition in progress, not entire W. Six active. Tmpfs411MiB cap550 temporarily after MemAvailable8.59GB check; all per-agent caps and memory floors retained, persistent disk86MiB no new writes. No full offline. User informed 11:36. Nine1/9 historical134cut finite0/3."
 }
