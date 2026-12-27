@@ -1,0 +1,7 @@
+Rectangular H3 V24 §6.126 local proof, 2026-12-27 18:50 JST.
+Accepted standard three axioms, ordinary strict source import, exact type and independent Lean kernel. Core actually rebuilt in independent previously empty directory from SHA-verified Library archive.
+Core R2: b84534e51e1a4bf5551b7bc359009b59c65db80e176d59040bbc8df3678918e8 strict 2.891s; type 1.817s; independent K 2.440s; same original raw.
+New native projective one-free-cell normalization: 834f863ef0b73fd6417bf7afa031c0bb73aa2c1fd1b53439c5b7024bc78a7e5f strict 2.279s; exact type 2.026s; K 2.488s. Same true original free read, only one coordinate removed, no additional hypothesis beyond nonzero form and original owner equations. This is a local source obligation, not full GridSpan, not a new cut.
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474, Lean 4.33.1.
+Restore: extract into a fresh directory; sha256sum -c SHA256SUMS. LEAN_PATH=source:<fixed standard-lean-path>. Compile the exact R2 source then the normalization source into the same fresh source dir, compare raw SHA256 and run Audit<module>.lean and leanchecker -v <module> for both. Maintain shared Lean lock and MemAvailable >=7500000KiB. Standard mathematical dependency cache is referenced, not replicated here; complete offline all-manifest expansion has not been run.
+The next-unverified directory contains WIP only: independent-pair rank lower bound and actual arithmetic free parameter bill, not accepted/compiled, not to count.
