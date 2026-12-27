@@ -1,0 +1,20 @@
+@V24Central.beyond27 : ∀ {a b c : ℕ},
+  25 ≤ a → 4 * a ≤ b → L a b + 28 ≤ c → 2 * (expected a b c / a) - b < 14 → GridSpan a b c (expected a b c)
+'RectangularH3.V24Central.beyond27' depends on axioms: [propext, Classical.choice, Quot.sound]
+@V24Central.initial4 : ∀ {a b c : ℕ},
+  25 ≤ a →
+    4 * a ≤ b → L a b + 5 ≤ c → c ≤ L a b + 27 ∨ 2 * (expected a b c / a) - b < 14 → GridSpan a b c (expected a b c)
+'RectangularH3.V24Central.initial4' depends on axioms: [propext, Classical.choice, Quot.sound]
+@original_initial_four_actual_paid_is_valid_dec27 : Valid OriginalInitialFourActualPaidScopeDec27
+'RectangularH3.Backwards107.YearEnd.original_initial_four_actual_paid_is_valid_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+fourth_at_every_actual_scope_is_exactly_nonpay_for_original_initial_four_dec27 : ∀ (P : Scope),
+  RootPortFourth198 P ↔ RootPortFourth198 fun a b c => P a b c ∧ ¬OriginalInitialFourActualPaidScopeDec27 a b c
+'RectangularH3.Backwards107.YearEnd.fourth_at_every_actual_scope_is_exactly_nonpay_for_original_initial_four_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+real	0m8.522s
+user	0m4.926s
+sys	0m3.583s
