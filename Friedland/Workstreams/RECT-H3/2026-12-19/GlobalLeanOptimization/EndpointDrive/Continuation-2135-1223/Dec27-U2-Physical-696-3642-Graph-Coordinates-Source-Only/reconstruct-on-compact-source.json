@@ -1,0 +1,58 @@
+{
+  "parent": "U2EveryNativeOriginalOwnerAtThe696MarksUsesItsOneImmutableSevenColumnPhysicalPlaneAndTheFourNativeSendersTheirOwnLastThreeFreeCoordinatesDec27CompactRowWordsR2.lean",
+  "parentSHA256": "3d597396b4ef10ca765b0dca0492138711b721a8a61a6e467522510670cb1ddf",
+  "new": "U2EveryNativeOriginalOwnerAtThe696MarksUsesItsOneImmutableSevenColumnPhysicalPlaneAndTheFourNativeSendersTheirOwnLastThreeFreeCoordinatesDec27GenuineFreeGraphR3.lean",
+  "newSHA256": "c961c0a585aa7259a62d6847ca93b1195d2f0d91ca0ca8e48aaaac3a3d4e349c",
+  "stage": "UNISSUED alternative source; no theorem, new K, or replacement ticket",
+  "edits": [
+    [
+      89,
+      91,
+      [
+        "def ownerTruePlane696(o:Fin 74):Matrix (Fin 74) (Fin 7) K:=fun j h=>\n",
+        " if 61\u2264j.val \u2227 j.val%2=1 then (if (j.val-61)/2=h.val then 1 else 0)\n",
+        " else (originalPhysicalCellOfWord696 (originalPhysicalOwnerRowWord696 o j) h.val:K)\n",
+        "def fullSenderKernelThree696(z:Fin 4):Matrix (Fin 77) (Fin 3) K:=fun j h=>\n",
+        " if 74\u2264j.val then (if j.val-74=h.val then 1 else 0)\n",
+        " else (originalPhysicalCellOfWord696 (originalPhysicalSenderRowWord696 z j) h.val:K)\n"
+      ]
+    ],
+    [
+      106,
+      108,
+      []
+    ],
+    [
+      109,
+      111,
+      [
+        " have r:61\u2264(sharedFreeSeven696 i).val \u2227 (sharedFreeSeven696 i).val%2=1:=by\n",
+        "  change 61\u226461+2*i.val \u2227 (61+2*i.val)%2=1\n",
+        "  omega\n",
+        " have coord:((sharedFreeSeven696 i).val-61)/2=i.val:=by\n",
+        "  change (61+2*i.val-61)/2=i.val\n",
+        "  omega\n",
+        " rw [ownerTruePlane696,if_pos r,coord]\n",
+        " by_cases e:i=k\n",
+        " \u00b7 subst k;rw [if_pos rfl,if_pos rfl];rfl\n",
+        " \u00b7 rw [if_neg (fun h=>e (Fin.ext h)),if_neg e];rfl\n"
+      ]
+    ],
+    [
+      114,
+      119,
+      [
+        " intro z i k\n",
+        " change ZMod.val (if 74\u226474+i.val then (if 74+i.val-74=k.val then (1:K) else 0) else _)=_\n",
+        " have hi:74\u226474+i.val:=by omega\n",
+        " have hc:74+i.val-74=i.val:=by omega\n",
+        " rw [if_pos hi,hc]\n",
+        " by_cases e:i=k\n",
+        " \u00b7 subst k;rw [if_pos rfl,if_pos rfl];rfl\n",
+        " \u00b7 rw [if_neg (fun h=>e (Fin.ext h)),if_neg e];rfl\n"
+      ]
+    ]
+  ],
+  "fixed36ArchiveSHA256": "df3723cf0dcc856caeb62c63e45ccf0af5ab1ea215dc36d97c6e951873986df8",
+  "real696InputArchiveSHA256": "25dc9443f29fcc5004ffafc303039243d947d277ac0db23e6bf294b5ac055b39"
+}
