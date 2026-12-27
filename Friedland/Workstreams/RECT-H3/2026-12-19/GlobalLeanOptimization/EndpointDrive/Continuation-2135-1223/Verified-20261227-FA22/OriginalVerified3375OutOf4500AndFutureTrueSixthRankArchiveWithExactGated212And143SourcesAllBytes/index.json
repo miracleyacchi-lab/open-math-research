@@ -1,0 +1,28 @@
+{
+  "scope": "Full source custody for three exact finite-H3 obligations; contains no newly claimed result for 212 or 143.",
+  "recovery": "Fetch each part at its pinned Git commit. Decode its base64 data, verify slice and aggregate SHA256, then verify SHA256SUMS inside the reconstructed original archive.",
+  "entries": [
+    {
+      "git": "4a12f3a1060e5c00057dfb72ee19e0ba5f71cddd",
+      "archive": "H3-Finite-A-Only-Previously-Certified-W193-Points-3375-Of-4500-For-122-And-Self-Contained-Original-Inputs-6783-For-212-9576-For-143-Dec27.tar.xz",
+      "bytes": 51944,
+      "sha256": "27ba3e007bd9a76ee87e4829d203c208db1bb80c5aa8991cd771ad0f550b023c",
+      "file_id": "file_00000000b7bc9212a05f50ab6c7cf97d",
+      "library_file_id": "libfile_fde3_f-76bfc93c1a348191b6bca9c1f6420c8b_d793ecd50af08191a0a41d7e23b43661",
+      "remote_verified_members": 138,
+      "scope": "Verified partial FA122 3375/4500 checks with all actual remote pins; FA212/143 only the untouched 38 V24 missing source modules, accurate type audits, official cap/G/W hashes, reconstitution and numerical counts; neither new Grid claimed before local verification.",
+      "lean": "4.33.1",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "remaining_full_input": true,
+      "parts": [
+        {
+          "member": "part-00-00.json",
+          "commit": "59beba0ed35d68355cd9738408bb004a26edf606",
+          "offset": 0,
+          "bytes": 51944,
+          "sha256": "27ba3e007bd9a76ee87e4829d203c208db1bb80c5aa8991cd771ad0f550b023c"
+        }
+      ]
+    }
+  ]
+}
