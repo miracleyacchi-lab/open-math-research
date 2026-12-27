@@ -1,0 +1,13 @@
+import U2TheActualOriginal696MarkedSparseBeforechosenGlobal74By148RowsCarryTheirOneForwardChartUsingTheSeventyFourLiteralFreeCoordinateAxesDec27ExplicitPackedArgsR2
+import U2EveryAnnihilatorOfThe696RealMarksLivesOnThe148OriginalCellsAndTheRemaining74EquationsAreExactlyTheirPhysicalProductEvaluationsWithNoInverseOrGenericityAssumptionDec27LiteralSplit770R4
+namespace RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27
+open RectangularH3.Backwards107.YearEnd.Sparse696PackedProductDec27 Matrix
+open scoped BigOperators
+set_option maxRecDepth 20000
+set_option maxHeartbeats 5000000
+/-- The left side is evaluated from the actual fixed integral X/Y
+entries and the verified live-cell permutation; the right side is exactly
+the matrix on which the native reduction was checked. -/
+theorem actual_first_74_product_mark_entries_8_to_15_have_their_literal_recorded_148_bilinear_values_dec27:
+ ∀u:Fin 8,∀v:Fin 148,originalSparseEval696 ⟨8+u.val,by omega⟩ v=nativeMatrix 74 148 actualEval74 ⟨8+u.val,by omega⟩ v:=by decide +kernel
+end RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27
