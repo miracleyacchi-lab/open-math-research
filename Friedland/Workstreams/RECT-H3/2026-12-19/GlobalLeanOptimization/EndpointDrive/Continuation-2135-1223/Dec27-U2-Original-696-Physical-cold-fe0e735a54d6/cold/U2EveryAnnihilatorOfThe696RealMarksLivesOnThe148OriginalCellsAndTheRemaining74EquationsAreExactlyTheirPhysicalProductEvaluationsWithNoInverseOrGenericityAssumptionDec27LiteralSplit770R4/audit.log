@@ -1,0 +1,33 @@
+RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.each_of_the_final_622_original_696_pairs_is_the_literal_product_of_its_two_coordinate_vectors_dec27 : ∀
+  (t : Fin 622),
+  (∀ (i : Fin 14),
+      RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.headX
+          (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.actualMarkForUnitCell t) i =
+        if i = (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.deadPair t).2 then 1 else 0) ∧
+    ∀ (j : Fin 55),
+      RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.headY
+          (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.actualMarkForUnitCell t) j =
+        if j = (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.deadPair t).1 then 1 else 0
+'RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.each_of_the_final_622_original_696_pairs_is_the_literal_product_of_its_two_coordinate_vectors_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.every_form_in_the_true_global_kernel_of_all_696_original_marks_vanishes_at_the_622_distinct_unit_cells_and_its_remaining_equations_are_the_literal_74_by_148_live_matrix_dec27 : ∀
+  (F : Fin 55 → Fin 14 → RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.K),
+  (∀ (k : Fin 696),
+      ∑ j,
+          RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.headY k j *
+            ∑ i, RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.headX k i * F j i =
+        0) →
+    (∀ (t : Fin 622),
+        F (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.deadPair t).1
+            (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.deadPair t).2 =
+          0) ∧
+      ∀ (h : Fin 74),
+        ∑ q,
+            RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.originalSparseEval696 h q *
+              F (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.livePair q).1
+                (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.livePair q).2 =
+          0
+'RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.every_form_in_the_true_global_kernel_of_all_696_original_marks_vanishes_at_the_622_distinct_unit_cells_and_its_remaining_equations_are_the_literal_74_by_148_live_matrix_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
