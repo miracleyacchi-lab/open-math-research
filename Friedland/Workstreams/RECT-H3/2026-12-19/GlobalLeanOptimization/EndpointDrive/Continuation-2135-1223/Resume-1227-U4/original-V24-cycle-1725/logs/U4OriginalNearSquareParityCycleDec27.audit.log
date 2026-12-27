@@ -1,0 +1,25 @@
+@V24Central.rulerStep : ∀ {c r : ℕ},
+  0 < c →
+    ∀ (i : Fin c),
+      have n := r / c;
+      have K := EarlyTransport46.balancedOwner100 c r i;
+      (↑i + 1) * r % c + c * (K - n) = ↑i * r % c + r % c
+'RectangularH3.V24Central.rulerStep' depends on axioms: [propext, Quot.sound]
+@V24Central.priceStep : ∀ {c r d : ℕ} [NeZero c],
+  0 < c →
+    ∀ (i : Fin c),
+      have K := EarlyTransport46.balancedOwner100 c r i;
+      have F := fun j => d * (↑j * r % c) / c;
+      F i + d * (r % c) / c ≤ F ((finRotate c) i) + d * (K - r / c)
+'RectangularH3.V24Central.priceStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+@V24Central.separate : ∀ {c : ℕ} [NeZero c],
+  3 ≤ c →
+    ∀ (q : Fin c),
+      have A := finRotate c;
+      (Equiv.symm A) q ≠ q ∧
+        (Equiv.symm A) ((Equiv.symm A) q) ≠ q ∧ (Equiv.symm A) q ≠ (Equiv.symm A) ((Equiv.symm A) q)
+'RectangularH3.V24Central.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m14.307s
+user	0m7.762s
+sys	0m6.419s
