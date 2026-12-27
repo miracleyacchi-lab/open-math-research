@@ -1,0 +1,7 @@
+@RectangularH3.Gale.OriginalPureTwoDec27.all_marked_original_sender_components_span_the_whole_shared_receiver_iff_the_physical_flattening_kills_no_nonzero_decomposable_pair : ∀
+  {K A B I : Type} [inst : Field K] [inst_1 : Fintype A] [inst_2 : Fintype B] [Fintype I] (F : Matrix I (A × B) K),
+  (∀ (z : B → K), z ≠ 0 → Submodule.span K (Set.range fun i a => ∑ b, F i (a, b) * z b) = ⊤) ↔
+    ∀ (y : A → K) (z : B → K), (F.mulVec fun w => y w.1 * z w.2) = 0 → y = 0 ∨ z = 0
+'RectangularH3.Gale.OriginalPureTwoDec27.all_marked_original_sender_components_span_the_whole_shared_receiver_iff_the_physical_flattening_kills_no_nonzero_decomposable_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
