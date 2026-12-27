@@ -1,0 +1,23 @@
+@squareCost : ∀ {a b c t r m : ℕ},
+  480 ≤ a →
+    a ≤ b →
+      b ≤ 2 * a →
+        a + b - 2 + t = c →
+          2 * t ≤ b →
+            102 * b ≤ (t - 9) ^ 2 →
+              expected a b c = r →
+                r / a = m →
+                  have D := 2 * m - b;
+                  2 * m = b + D ∧ 5 * D ≤ b ∧ 5 * b ≤ D ^ 2 ∧ 48 ≤ D
+'RectangularH3.V24Central.squareCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+@squareCert : ∀ {a b c : ℕ},
+  480 ≤ a →
+    a ≤ b →
+      b ≤ 2 * a →
+        2 * (c - L a b) ≤ b →
+          102 * b ≤ (c - L a b - 9) ^ 2 → ∃ t m D sig A S g w v, Cert a b c (expected a b c) t m D sig A S g w v
+'RectangularH3.V24Central.squareCert' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m22.578s
+user	0m16.003s
+sys	0m6.402s
