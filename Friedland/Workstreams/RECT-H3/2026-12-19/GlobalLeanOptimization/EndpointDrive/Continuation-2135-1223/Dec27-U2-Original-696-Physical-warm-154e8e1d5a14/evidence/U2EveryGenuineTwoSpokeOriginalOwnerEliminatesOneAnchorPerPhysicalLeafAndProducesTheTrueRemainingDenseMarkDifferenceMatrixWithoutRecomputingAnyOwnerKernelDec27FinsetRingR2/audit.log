@@ -1,0 +1,29 @@
+@RectangularH3.Gale.TwoSpokePhysicalMarkingDec27.original_group_sums_iff_all_real_anchors_are_uniquely_determined : ∀
+  {K I J : Type} [inst : Field K] [inst_1 : Fintype J] [inst_2 : DecidableEq I] (g : J → I) (w : I ⊕ J → K),
+  (∀ (i : I), (w (Sum.inl i) + ∑ j, if g j = i then w (Sum.inr j) else 0) = 0) ↔
+    w = RectangularH3.Gale.TwoSpokePhysicalMarkingDec27.realAnchorFill g fun j => w (Sum.inr j)
+'RectangularH3.Gale.TwoSpokePhysicalMarkingDec27.original_group_sums_iff_all_real_anchors_are_uniquely_determined' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RectangularH3.Gale.TwoSpokePhysicalMarkingDec27.actual_marked_row_after_every_true_group_anchor_is_eliminated : ∀
+  {K I J : Type} [inst : Field K] [inst_1 : Fintype I] [inst_2 : Fintype J] [inst_3 : DecidableEq I] (g : J → I)
+  (a : I → K) (b z : J → K),
+  ∑ i, a i * RectangularH3.Gale.TwoSpokePhysicalMarkingDec27.realAnchorFill g z (Sum.inl i) +
+      ∑ j, b j * RectangularH3.Gale.TwoSpokePhysicalMarkingDec27.realAnchorFill g z (Sum.inr j) =
+    ∑ j, (b j - a (g j)) * z j
+'RectangularH3.Gale.TwoSpokePhysicalMarkingDec27.actual_marked_row_after_every_true_group_anchor_is_eliminated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RectangularH3.Gale.TwoSpokePhysicalMarkingDec27.two_spoke_original_mark_t_after_normalizing_each_owner_scalar_has_one_difference_of_two_actual_original_ratios_per_free_column : ∀
+  {K I J : Type} [inst : Field K] [inst_1 : Fintype I] [inst_2 : Fintype J] [inst_3 : DecidableEq I] (g : J → I)
+  (Xtarget Xowner Yta Yoa : I → K) (Ytb Yob z : J → K),
+  ∑ i,
+        Yta i / Yoa i * (Xtarget i - Xowner i) *
+          RectangularH3.Gale.TwoSpokePhysicalMarkingDec27.realAnchorFill g z (Sum.inl i) +
+      ∑ j,
+        Ytb j / Yob j * (Xtarget (g j) - Xowner (g j)) *
+          RectangularH3.Gale.TwoSpokePhysicalMarkingDec27.realAnchorFill g z (Sum.inr j) =
+    ∑ j, (Xtarget (g j) - Xowner (g j)) * (Ytb j / Yob j - Yta (g j) / Yoa (g j)) * z j
+'RectangularH3.Gale.TwoSpokePhysicalMarkingDec27.two_spoke_original_mark_t_after_normalizing_each_owner_scalar_has_one_difference_of_two_actual_original_ratios_per_free_column' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
