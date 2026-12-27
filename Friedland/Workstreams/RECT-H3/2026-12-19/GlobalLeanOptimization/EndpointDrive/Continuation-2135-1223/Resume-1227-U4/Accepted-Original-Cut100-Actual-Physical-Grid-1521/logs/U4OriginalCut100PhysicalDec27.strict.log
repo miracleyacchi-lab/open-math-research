@@ -1,0 +1,7 @@
+@gridCut100 : ∀ {a b c r t m D sig A S n l : ℕ},
+  expected a b c = r → Cut100 a b c r t m D sig A S n l → GridSpan a b c r
+'RectangularH3.V24Central.gridCut100' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m12.380s
+user	0m8.451s
+sys	0m3.776s

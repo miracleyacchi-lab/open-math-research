@@ -1,0 +1,8 @@
+V24Central.Cut100 : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Prop
+@V24Central.gridCut100 : ∀ {a b c r t m D sig A S n l : ℕ},
+  expected a b c = r → V24Central.Cut100 a b c r t m D sig A S n l → GridSpan a b c r
+'RectangularH3.V24Central.gridCut100' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m10.338s
+user	0m5.521s
+sys	0m4.189s
