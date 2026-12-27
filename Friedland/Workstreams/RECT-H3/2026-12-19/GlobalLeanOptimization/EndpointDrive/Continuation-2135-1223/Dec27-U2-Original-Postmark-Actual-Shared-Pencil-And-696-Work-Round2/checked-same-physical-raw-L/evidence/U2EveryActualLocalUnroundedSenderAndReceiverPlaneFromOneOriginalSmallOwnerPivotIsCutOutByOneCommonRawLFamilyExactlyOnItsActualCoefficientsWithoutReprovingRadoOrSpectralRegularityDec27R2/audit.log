@@ -1,0 +1,27 @@
+@RectangularH3.Gale.u2_the_exact_same_raw_anchored_L_array_cuts_out_every_actual_local_sender_and_additional_receiver_d_plane_at_the_original_small_owner_pivot_dec27 : ∀
+  {B H n u d E : ℕ},
+  H = d + u →
+    ∀ (e : Fin n ↪ Fin (B + 1)) (v : Fin (B + 1) → ℂ) (ω : RectangularH3.Gale.M2OwnerVars6592135 (B + 1) H → ℂ)
+      (p : Unit ⊕ Fin H ↪ Fin (B + 1)) (o : Fin E ≃ RectangularH3.Gale.M2OwnerOut6592135 (B + 1) H),
+      IsUnit ((RectangularH3.Gale.u2SmallActualFM1357.map ⇑(MvPolynomial.eval ω)).submatrix (⇑p) id).det →
+        ∀ (g : Fin (B + 1) → ℂ),
+          ∑ j, g j = 1 →
+            ∀ (W : Fin n → Submodule ℂ (Fin E → ℂ)),
+              have A := fun i =>
+                Matrix.of fun j h => (MvPolynomial.eval ω) (RectangularH3.Gale.m2PhysOwnerGen6592135 v (e i) h j);
+              have C := fun i => (A i).submatrix (⇑o) id;
+              have F := fun i => Matrix.of fun j h => ω (Sum.inr (j, h)) - ω (Sum.inr (e i, h));
+              (∀ (i : Fin n), W i ≤ (C i).mulVecLin.range) →
+                (∀ (i : Fin n), Module.finrank ℂ ↥(W i) = d) →
+                  ∃ z,
+                    ∀ (i : Fin n) (x : Fin H → ℂ),
+                      (C i).mulVec x ∈ W i ↔
+                        ∀ (l : Fin u),
+                          ∑ j,
+                              (g j +
+                                  (MvPolynomial.eval z) (RectangularH3.Gale.u2RawCutVector1314 (Sum.inl l) (e i) j)) *
+                                (F i).mulVec x j =
+                            0
+'RectangularH3.Gale.u2_the_exact_same_raw_anchored_L_array_cuts_out_every_actual_local_sender_and_additional_receiver_d_plane_at_the_original_small_owner_pivot_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

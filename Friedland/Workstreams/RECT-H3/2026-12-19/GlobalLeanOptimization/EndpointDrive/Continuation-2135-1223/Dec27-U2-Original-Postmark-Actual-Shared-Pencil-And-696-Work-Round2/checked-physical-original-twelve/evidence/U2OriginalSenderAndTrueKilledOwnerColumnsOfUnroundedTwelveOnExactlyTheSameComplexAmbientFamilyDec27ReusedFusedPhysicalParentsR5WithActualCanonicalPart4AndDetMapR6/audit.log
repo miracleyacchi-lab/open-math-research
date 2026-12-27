@@ -1,0 +1,15 @@
+@RectangularH3.Gale.u2_the_original_complex_unrounded_twelve_on_a_physical_sender_and_its_killed_receiver_owners_consumes_the_actual_post_mark_matrix_without_any_rank_liftingassumption_dec27 : ∀
+  {K I G D : Type} [inst : Field K] [inst_1 : Algebra K ℂ] [Fintype I] [Fintype G] [Fintype D] {E m d : ℕ}
+  (M : I → Fin E → K) (w : G → D → Fin E → K) (J : Finset G) (ell : (Fin E → K) →ₗ[K] ℂ),
+  ell ≠ 0 →
+    (∀ (i : I), ell (M i) = 0) →
+      (∀ g ∈ J, ∀ (h : D), ell (w g h) = 0) →
+        min E (J.card * d + m) ≤
+            Module.finrank ℂ
+              ↥((J.sup fun g => Submodule.span ℂ (Set.range fun h e => (algebraMap K ℂ) (w g h e))) ⊔
+                  Submodule.span ℂ (Set.range fun i e => (algebraMap K ℂ) (M i e))) →
+          have X := Submodule.span K (Set.range M) ⊔ Submodule.span K (Set.range fun q => w (↑q.1) q.2);
+          Module.finrank K ((Fin E → K) ⧸ X) + J.card * d + m ≤ E
+'RectangularH3.Gale.u2_the_original_complex_unrounded_twelve_on_a_physical_sender_and_its_killed_receiver_owners_consumes_the_actual_post_mark_matrix_without_any_rank_liftingassumption_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
