@@ -1,0 +1,26 @@
+@V24Central.interiorCost : ∀ {a b t c m r : ℕ},
+  220 ≤ a →
+    a ≤ b →
+      480 ≤ b →
+        a + b - 2 + t = c →
+          b ≤ 2 * t →
+            t + 135 ≤ a + b - 2 →
+              expected a b c = r →
+                r / a = m →
+                  have D := 2 * m - b;
+                  2 * m = b + D ∧ b ≤ 10 * D ∧ 3 * D + 42 ≤ b ∧ 2 * b + t + a < 35 * D
+'RectangularH3.V24Central.interiorCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+@V24Central.interiorCert : ∀ {a b c : ℕ},
+  220 ≤ a →
+    a ≤ b →
+      480 ≤ b →
+        b ≤ 2 * (c - L a b) →
+          c + 135 ≤ 2 * L a b → ∃ t m D sig A S g w v, V24Central.Cert a b c (expected a b c) t m D sig A S g w v
+'RectangularH3.V24Central.interiorCert' depends on axioms: [propext, Classical.choice, Quot.sound]
+@V24Central.interior : ∀ {a b c : ℕ},
+  220 ≤ a → a ≤ b → 480 ≤ b → b ≤ 2 * (c - L a b) → c + 135 ≤ 2 * L a b → GridSpan a b c (expected a b c)
+'RectangularH3.V24Central.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m11.416s
+user	0m6.220s
+sys	0m5.172s
