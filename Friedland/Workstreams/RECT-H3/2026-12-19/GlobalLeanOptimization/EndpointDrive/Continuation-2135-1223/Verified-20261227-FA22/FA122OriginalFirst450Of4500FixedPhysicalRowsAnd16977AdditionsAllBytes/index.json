@@ -1,0 +1,42 @@
+{
+  "scope": "Store exact native FA122 first [0,450) kernel object and source.",
+  "recovery": "Fetch each part at its pinned Git commit. Decode its base64 data, verify slice and aggregate SHA256, then verify SHA256SUMS inside the reconstructed original archive.",
+  "entries": [
+    {
+      "git": "2b59a1a17240597a4792fe49d53840136238092d",
+      "archive": "H3-FA122-True-First-450-Of-4500-Original-15-By-15-By-33-Physical-Rows-Dec27.tar.xz",
+      "bytes": 509208,
+      "sha256": "dd15bd5987846eaecc14d849b46d05f197e90f1ad74b8faf5b8c70b82274bf8f",
+      "file_id": "file_00000000be6891f7a6bcaa681de79e2f",
+      "library_file_id": "libfile_fde3_f-d129464f0928819180140ce6cf53146d_d793ecd50af08191a0a41d7e23b43661",
+      "remote_verified_members": 18,
+      "scope": "First native [0,450) real FA122 rows with 16977 actual binary additions on original generator with doCheck=true; generator strict3.071, exact type2.244, independent K4.274. Total 450/4500, no grid yet.",
+      "lean": "4.33.1",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "remaining_full_input": true,
+      "parts": [
+        {
+          "member": "part-00-00.json",
+          "commit": "bab2d465d56c428db1641f35b5dd0c2d5277fbdd",
+          "offset": 0,
+          "bytes": 196608,
+          "sha256": "41408298463e6ca66566be6ba4531ffc20c11dc46a4bf8cd4a4ba1487805099f"
+        },
+        {
+          "member": "part-00-01.json",
+          "commit": "cb374c952816452ac1e735c79e684519abf31d91",
+          "offset": 196608,
+          "bytes": 196608,
+          "sha256": "3e15447595bc2a8d0bfb8aa29ac5d40882027012ce652e728e41c773a4928f6f"
+        },
+        {
+          "member": "part-00-02.json",
+          "commit": "07afd92ed1ce3549eb6e277183a68cf3eb69d414",
+          "offset": 393216,
+          "bytes": 115992,
+          "sha256": "43f5f9fefdda9e7e0dc34fcca072ec91f4a403999023e8e1c4b8db60a7c8b985"
+        }
+      ]
+    }
+  ]
+}
