@@ -1,0 +1,42 @@
+@RectangularH3.Gale.GenuineOneChartOnAllFixedLabelsDec27.one_permutation_of_all_original_marks_carries_any_ordered_distinct_local_selection_to_any_other : ∀
+  {I R : Type} [Fintype I] [Fintype R] (e t : I ↪ R), ∃ g, ∀ (i : I), g (e i) = t i
+'RectangularH3.Gale.GenuineOneChartOnAllFixedLabelsDec27.one_permutation_of_all_original_marks_carries_any_ordered_distinct_local_selection_to_any_other' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RectangularH3.Gale.GenuineOneChartOnAllFixedLabelsDec27.all_relabelled_copies_of_one_nonzero_physical_polynomial_have_a_single_common_marking : ∀
+  {K Ω J : Type} [inst : Field K] [Infinite K] [Fintype J] (G : J → Equiv.Perm Ω) (P : MvPolynomial Ω K),
+  P ≠ 0 → ∃ w, ∀ (i : J), (MvPolynomial.eval (w ∘ ⇑(G i))) P ≠ 0
+'RectangularH3.Gale.GenuineOneChartOnAllFixedLabelsDec27.all_relabelled_copies_of_one_nonzero_physical_polynomial_have_a_single_common_marking' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RectangularH3.Gale.GenuineOneChartOnAllFixedLabelsDec27.true_original_full_and_each_physical_owner_unchanged_under_reindex : ∀
+  {K : Type} [inst : Field K] {a b r : ℕ} (x : Fin r → Fin a → K) (y : Fin r → Fin b → K) (g : Equiv.Perm (Fin r)),
+  RectangularH3.Gale.RawArbitraryFieldDimensionDec26.full (x ∘ ⇑g) (y ∘ ⇑g) =
+      RectangularH3.Gale.RawArbitraryFieldDimensionDec26.full x y ∧
+    ∀ (i : Fin r),
+      RectangularH3.Gale.RawArbitraryFieldDimensionDec26.both (x ∘ ⇑g) (y ∘ ⇑g) i =
+        RectangularH3.Gale.RawArbitraryFieldDimensionDec26.both x y (g i)
+'RectangularH3.Gale.GenuineOneChartOnAllFixedLabelsDec27.true_original_full_and_each_physical_owner_unchanged_under_reindex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RectangularH3.Gale.GenuineOneChartOnAllFixedLabelsDec27.one_original_open_6117_chart_on_a_single_ordered_selection_pays_every_sender_and_receiver_property_of_the_same_actual_ambient_and_polars_at_one_joint_list_of_marks : ∀
+  {K I J : Type} [inst : Field K] [Infinite K] [Fintype I] [Fintype J] {a b r : ℕ} (e : I ↪ Fin r)
+  (target : J → I ↪ Fin r)
+  (Good :
+    Submodule K (RectangularH3.Gale.RawArbitraryFieldDimensionDec26.Bank K a b) →
+      (I → Submodule K (RectangularH3.Gale.RawArbitraryFieldDimensionDec26.Bank K a b)) → Prop)
+  (P : MvPolynomial (Fin r × (Fin a ⊕ Fin b)) K),
+  P ≠ 0 →
+    have X := fun w t i => w (t, Sum.inl i);
+    have Y := fun w t j => w (t, Sum.inr j);
+    (∀ (w : Fin r × (Fin a ⊕ Fin b) → K),
+        (MvPolynomial.eval w) P ≠ 0 →
+          Good (RectangularH3.Gale.RawArbitraryFieldDimensionDec26.full (X w) (Y w)) fun i =>
+            RectangularH3.Gale.RawArbitraryFieldDimensionDec26.both (X w) (Y w) (e i)) →
+      ∃ w,
+        ∀ (j : J),
+          Good (RectangularH3.Gale.RawArbitraryFieldDimensionDec26.full (X w) (Y w)) fun i =>
+            RectangularH3.Gale.RawArbitraryFieldDimensionDec26.both (X w) (Y w) ((target j) i)
+'RectangularH3.Gale.GenuineOneChartOnAllFixedLabelsDec27.one_original_open_6117_chart_on_a_single_ordered_selection_pays_every_sender_and_receiver_property_of_the_same_actual_ambient_and_polars_at_one_joint_list_of_marks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
