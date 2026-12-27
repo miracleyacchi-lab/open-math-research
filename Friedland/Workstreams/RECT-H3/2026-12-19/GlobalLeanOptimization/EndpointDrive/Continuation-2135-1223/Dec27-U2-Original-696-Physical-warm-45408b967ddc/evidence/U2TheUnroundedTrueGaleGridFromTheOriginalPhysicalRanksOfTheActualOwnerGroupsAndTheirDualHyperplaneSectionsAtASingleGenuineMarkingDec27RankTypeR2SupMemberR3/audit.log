@@ -1,0 +1,21 @@
+@RectangularH3.Gale.u2_a_single_original_marked_rank_list_that_passes_its_literal_three_group_rank_tests_already_spans_the_complete_gale_grid_without_a_projective_sender_supplier_dec27 : ∀
+  {a b c r h : ℕ} {X I Y J : Type} [inst : Fintype X] [inst_1 : Fintype I] [inst_2 : Fintype Y] [inst_3 : Fintype J],
+  h + c = r →
+    ∀ (slots : X × I ⊕ Y × J ≃ Fin r) (rows : X ⊕ Y ≃ Fin h) (px : Fin r → Fin a → ℂ) (py : Fin r → Fin b → ℂ),
+      let V := RectangularH3.Gale.U2ActualOriginalNodalAmbientAtAllMarksDec27 px py;
+      have U := RectangularH3.Gale.u2_genuine_owner_polar_within_the_fixed_original_nodal_kernel_dec27 px py;
+      have B := fun x => ⨆ i, U (slots (Sum.inl (x, i)));
+      have D := fun y => ⨆ j, U (slots (Sum.inr (y, j)));
+      (∀ (y : Y), ∑ j, Module.finrank ℂ ↥(U (slots (Sum.inr (y, j)))) = Module.finrank ℂ ↥(D y)) →
+        ∑ x, ∑ i, Module.finrank ℂ ↥(U (slots (Sum.inl (x, i)))) +
+              ∑ y, ∑ j, Module.finrank ℂ ↥(U (slots (Sum.inr (y, j)))) ≤
+            ∑ x, Module.finrank ℂ ↥(B x) + Fintype.card Y * Module.finrank ℂ ↥V →
+          (∀ (x : X) (y : Y) (l : ↥V →ₗ[ℂ] ℂ),
+              l ≠ 0 →
+                D y ≤ l.ker →
+                  ∑ i, Module.finrank ℂ ↥(U (slots (Sum.inl (x, i))) ⊓ l.ker) =
+                    Module.finrank ℂ ↥(⨆ i, U (slots (Sum.inl (x, i))) ⊓ l.ker)) →
+            RectangularH3.GridSpan a b c r
+'RectangularH3.Gale.u2_a_single_original_marked_rank_list_that_passes_its_literal_three_group_rank_tests_already_spans_the_complete_gale_grid_without_a_projective_sender_supplier_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
