@@ -1,0 +1,29 @@
+長方形 H3　U5 全域の証明、U3 の有限化と巡回構成の改良　第38版　2026-12-27
+
+判定
+九入力のうち U5 と U6 を無条件で供給した。U5 は今回新たに全域が閉じた入力。U6 は既存成果を使用した。U3 を有限化したが、U1、U2、U3、U4、FA、FB、FC の七系統にはなお証明が必要。H3 全体の無条件証明と提出には至っていない。
+
+1　命題と統合
+Strict は 4≤a≤b<c<(a−1)(b−1)、L=a+b−2、r=⌈abc/(L+c)⌉、E=ab−r。GridSpan a b c r は 0〜2abc の整数格子上に共通の r 組の点を先に固定し、すべての複素テンソルをその点の接空間の和で表せること。対象は天井側の全射性。
+ArithmeticTail a b は Strict、L+5≤c、3b<E を満たす全 c に対する GridSpan。
+・13≤a≤24 かつ b≥65 の全域で ArithmeticTail。Original35.lean の fifthEvery35 は任意の P に対し RootPortFifth198 P。従来の finish199 への実適用は sevenOriginal35。最後の224形式と V24 式(49)の補強は references/result35.ja.txt。
+・7≤a≤12 かつ b≥600 の全域で ArithmeticTail。Tail37.lean の allTall37、Box37.lean の thirdInput37 を参照。U3 で残るのは b<600、c<1213 の有限添字。V24 本文との対応と幅の段階的な短縮は references/result36.ja.txt、result37.ja.txt。
+・最新の入口は Pool38.lean の RectangularH3.V24Central。reuse38 はどの証明済みスコープも四入力と三つの有限箱で共通に使えるようにし、任意のスコープで第五入力を無条件に供給した。official38 は H3Exact ↔ open38 ∧ boxed38。pinned38 は保存された上流の宣言、explicit38 は上記 GridSpan の全称命題について同じ同値を与える。finish38 は open38 と boxed38 の両方を必要とする。
+
+2　今回の一般化
+・Two38.lean と Flow38.lean は V24 第7.84節の補題7.38 のうち、行き先が i+2 と i+3 の場合に対応する。元の Low28Two にある 13≤a、65≤b、D<14 の一律の条件を外し、二人の送り手の個数の和と実際の次数の最大値を各受け手の費用に使った。送信量を一周で仮計算し、もう一周で構成する。境界をまたぐ保存則も全群で確認する。特殊な組の長さが 2d_i+1 で足りるという条件は残る。判定の成功から GridSpan まで証明し、実例 (7,15,25;59) を通した。
+・Fast37Sharp.lean は V24 の整数分割の射影後の長さに応じて必要列数を取り直した。幅120の制限を外し、3b<E のもとで t=c−L≤4b まで判定を使える。GridSpan 7 55 73 212、GridSpan 8 190 278 892 が例。
+・V38Upper.lean では群の人数の増分を δ として禁止幅を w+δ_i+2δ_{i+1} にした。246≤b、2b+5≤c、c+6≤2L の全域で GridSpan 12 b c (expected 12 b c) を証明。詳細は README-V38.md。
+・V38Eight.lean は a=8 の343行で GridSpan を証明。325行は循環割当、18行は幅の制限の緩和を使用。V38DP.lean は任意の適合する変位と割当を検査して GridSpan まで進む。詳細は V38README.md。
+・これらの判定を plus38 にまとめて fullG29 に加え、fullValid38 で正当性を証明した。単に例題を列挙して終えていない。
+
+3　外部計算の範囲
+counts36.tsv、counts37.tsv、counts38.tsv は同じ限定的な必要条件から候補を選別する外部集計。1,206,987 → 97,300 → 83,823。幅246以上で第37版の候補に残った492件は上記の343行と a=12 の149行で全て処理した。台帳の照合と全条件の被覆証明は別であり、この値を全旧判定を反映した実際の残件数や進捗率とは扱わない。Lean の同値証明はこの集計に依存しない。
+
+4　再現性
+Lean 4.33.1、Mathlib 0df444a360eaa60ab8c11dca51a86af692955474。第36版の後に第37版で24本、第38版で19本追加した。各追加分を lean -j1 -DwarningAsError=true と別プロセスの leanchecker -v で検査。過去の記録を含む累計706本、74,073行。公理表示1,282件が propext、Classical.choice、Quot.sound の範囲内。追加公理・sorry・admit・native_decide を使用していない。別ディレクトリで第36版追加の21本、第37版追加の24本を再検査し、ログまで一致した。既存の検査済み依存を再利用した。
+展開先 PaperPackage38 内で python3 -B verify38.py --counts --pivots を実行する。SHA256SUMS、STATUS.tsv、上流宣言、ログ、公理、証明書、集計を照合する。Lean 再構築は references/base.ja.txt、references/PARENTS.sha256 に沿って H3_Rectangular_Lean_20261226.zip に対応する H3Work を復元後、直下に PaperPackage38 を置き、その中で bash check.sh を実行する。親の大容量データは本 ZIP に含めていない。
+・参照した論文は references/Friedland-V24.tex。SHA256 は 786e66283a4e056daf832f70ff8357bc6cdc0aef5854fef35bb4fde2e1412ab7。
+・固定した上流は references/parent.lean。H3 宣言628バイトの SHA256 は 333154b1828d7a3b5076dcedc8918325c498923273553e8148430d1769964af2。
+https://github.com/lefttosolve2/open-math-agents/blob/8146f9352a1ac208ee6210b862a18241ab070bd4/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.lean
+・dot の12月26日保存分を基準にした。未共有分との一致は未確認。共有ソースは変更していない。全親の新規構築、実上流 OMAReductions での同時 import、公式 checker、提出は未実施。現在の ZIP は無条件の提出用証明としては未完成。

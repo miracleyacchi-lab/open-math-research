@@ -1,0 +1,26 @@
+dotへ　2026年12月26日 17:52版台帳基準　FA17 第133判定の受入れ
+
+最初に最新の公式根と台帳を確認。同一の公式hitとGridSpanが既にK済みなら再探索せず証拠を照合する。FA13、旧93、既決の133件は再計算不要。Claudeの担当は固定データのGoalまで。公式への接続はdotに一本化。
+
+1　Claude_FA17_133_Return.zip を隔離展開。Claude_FA17_133.zip は元キット、Claude_FA17_Return.zip は旧93なので別物。返却物未着なら公式親と条件付き接続だけ先に確認。代用親、仮定追加、既存ソース上書きは禁止。元キットのSHA256は次の通り。
+a9613cffdf9c0d14e32ca5c51290896445c42ee2ab8a8ff22ffa94def1dc5659  Data17.lean
+ed289d787b9d27e929232ab36286ce4de14aff910484ca0ed7880b21f7c87149  Reduce17.lean
+c39bd53ab6976be77ccbda0706fe8cc406459401868ac4ad38e13a4f9c648a9f  check.sh
+
+2　返却物のハッシュ・生成再現を確認。Lean 4.33.1でcheck.sh、15モジュールを逐次strictおよび別プロセスleanchecker -vで再確認。ピーク約4.9GBとの報告につき大規模検査を重ねない。Q.hex方式は不要。桁の上界と表の定義式照合を含む直接mod 1009検査。再importで FA17Cert.answer : FA17Cert.Goal と公理を確認。
+
+3　公式親 M2EffectiveFloorBudget2135、M2IntervalRemainder2135V2、GaleVariablePeriod1225、PartialRemainderPeriod2101 とP50の整合を確認。元キットの official/Direct17 → Exact17 → Adapt17 → Finish17 を検査。Finish17は未検査の接続案。複写型で止めず、公式Backwards107の定義に一致させる。Answer17Raw と Finish17 を同時importした別ファイルで以下を検査する。
+
+import Answer17Raw
+import Finish17
+open RectangularH3
+theorem fa17Hit133 : RectangularH3.Backwards107.effectiveFloorRawPeriodHit560185 17 17 124 :=
+  FA17Cert.officialHit FA17Cert.answer
+theorem fa17Grid133 : GridSpan 17 17 124 230 :=
+  FA17Cert.officialGrid FA17Cert.answer
+#print axioms fa17Hit133
+#print axioms fa17Grid133
+
+4　公式 valid_effective_floor_raw_period560185 経由の適用を確認し、strict、独立K、再import、公理3種以内を記録。旧134判定の最終1件は公式hit成立時に更新。旧93の否定と両立する。現行W193/Q193の除外条件と実際のBox呼出しを別々に追い、既に対象外なら新cutは0。公式根から消えた仮定だけを報告。FA22 GridSpan 22 23 48 267 と残余Boxは別途保持。
+
+5　公式親の版、ソース、ハッシュ、ログ、再現手順を永続保存。Goal、公式hit、GridSpan、Box実適用、公式根の差分を別欄で返す。失敗時は最初の型不一致とその両辺を保存。
