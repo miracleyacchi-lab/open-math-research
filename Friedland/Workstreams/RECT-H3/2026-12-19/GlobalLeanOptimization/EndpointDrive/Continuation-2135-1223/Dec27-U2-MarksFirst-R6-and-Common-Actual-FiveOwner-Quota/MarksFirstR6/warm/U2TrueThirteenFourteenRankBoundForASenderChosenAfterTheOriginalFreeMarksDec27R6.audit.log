@@ -1,0 +1,23 @@
+@RectangularH3.Gale.u2_a_bad_dual_on_an_original_sender_chosen_after_the_marks_is_zero_once_the_same_original_rows_reach_the_sum_of_its_true_parameter_cost_and_quotient_dimension_dec27 : ∀
+  {K₀ L V I G D H R : Type} [inst : Field K₀] [inst_1 : Field L] [inst_2 : Algebra K₀ L] (S : Finset L)
+  (K : IntermediateField K₀ L),
+  K = IntermediateField.adjoin K₀ ↑S →
+    ∀ [inst_3 : AddCommGroup V] [inst_4 : Module (↥K) V] [FiniteDimensional (↥K) V] [Fintype R] {n : ℕ} (M : I → V)
+      (w : G → H → V) (v : G → D → ↥K) (J : Set G),
+      (∀ (h : G), h ∈ J ↔ ∃ l, v h l ≠ 0) →
+        ∀ (ell : V →ₗ[↥K] L),
+          (∀ (i : I), ell (M i) = 0) →
+            (∀ (h : G) (l : D) (j : H), ell (-v h l • w h j) = 0) →
+              ∀ (C : R → Fin n → V) (z : Fin n → L),
+                AlgebraicIndependent K₀ z →
+                  (∀ (i : R), ∑ j, ell (C i j) * z j = 0) →
+                    (S.card +
+                          Module.finrank (↥K)
+                            (V ⧸
+                              Submodule.span (↥K) (Set.range M) ⊔
+                                Submodule.span (↥K) (Set.range fun q => w (↑q.1) q.2)) ≤
+                        Matrix.rank fun i j => ell (C i j)) →
+                      ell = 0
+'RectangularH3.Gale.u2_a_bad_dual_on_an_original_sender_chosen_after_the_marks_is_zero_once_the_same_original_rows_reach_the_sum_of_its_true_parameter_cost_and_quotient_dimension_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
