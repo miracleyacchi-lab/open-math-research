@@ -1,0 +1,9 @@
+@V24Central.gridFromTwo100 : ∀ {a b c : ℕ},
+  25 ≤ a → 4 * a ≤ b → L a b + 5 ≤ c → c ≤ L a b + 27 → V24Central.twoAt a b c → GridSpan a b c (expected a b c)
+'RectangularH3.V24Central.gridFromTwo100' depends on axioms: [propext, Classical.choice, Quot.sound]
+@V24Central.mid4 : ∀ {a b c : ℕ}, 25 ≤ a → 4 * a ≤ b → L a b + 13 ≤ c → c ≤ L a b + 27 → GridSpan a b c (expected a b c)
+'RectangularH3.V24Central.mid4' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m7.478s
+user	0m4.301s
+sys	0m3.173s
