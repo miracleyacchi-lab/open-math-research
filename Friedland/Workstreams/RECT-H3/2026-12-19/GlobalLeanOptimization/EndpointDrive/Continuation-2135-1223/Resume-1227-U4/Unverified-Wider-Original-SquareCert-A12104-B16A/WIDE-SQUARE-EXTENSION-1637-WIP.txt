@@ -1,0 +1,9 @@
+Unverified analytic extension of original V24Square physical Cert (do not count as Lean proof):
+For 12104≤a≤b≤16a, 2t≤b, 102*b≤(t−9)^2, c=L+t, original expected r, m=r/a, D=2m−b:
+the old squareCost lower bound used only W≤4b+t≤4.5b (not b≤2a) to obtain 2(t−9)≤9D, D²≥5b. Thus D≥246.
+Use W=2L+t≥5t rather than 6t; upper degree inequality gives 5D<b+5, hence 5D≤b+4. This is sufficient for all cert fees.
+A=2b+t+a≤41a (b≤16a,2t≤b), g=A/D gives 246g≤A≤41a, so 6g≤a.
+A≤3.5b and 5D≤b+4 imply A+3D<5b. If D≤g+3, then D²≤gD+3D≤A+3D<5b, contradiction, hence g+4≤D.
+Room 2(D+2)+g≤m follows 3D+8+2g≤b from 5D≤b+4, 6g≤a≤b, b≥12104:
+15(3D+8+2g)≤14b+156≤15b. All other original squareCert budgets (filler, rank slack, g bound, final cash) reuse exactly the same source.
+Thus on the wider a≥12104, b≤16a, 2t≤b, sqrt threshold, one should get original V24Central.Cert and rosterFull75ActualHit1353, i.e. existing G disjunction, no new physical geometry. For t≥b/2 with c+135≤2L, previously original V24Middle.interior cert a≥220,b≥480 suffices. Potential true residual a unbounded moderate width: t <sqrt102b+9 or c near top. Must verify all exact source changes before any acceptance.
