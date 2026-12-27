@@ -1,0 +1,23 @@
+@RectangularH3.Gale.OriginalPureTwoDec27.reduce_original_two_free_columns : ∀ {K A I : Type} [inst : Field K]
+  [inst_1 : Fintype A] [inst_2 : Fintype I] [inst_3 : DecidableEq A] (F : Matrix I A K) (L : Matrix A I K) (U V : A → K)
+  (f g : A),
+  (∀ (i j : A), (((L * F) i j + if j = f then U i else 0) + if j = g then V i else 0) = if i = j then 1 else 0) →
+    ∀ (v : A → K), F.mulVec v = 0 → ∀ (i : A), v i = U i * v f + V i * v g
+'RectangularH3.Gale.OriginalPureTwoDec27.reduce_original_two_free_columns' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RectangularH3.Gale.OriginalPureTwoDec27.no_original_pure_nonzero_pair_of_full_three_quadrics_on_the_whole_true_two_coordinate_kernel : ∀
+  {K A B I : Type} [inst : Field K] [inst_1 : Fintype A] [inst_2 : Fintype B] [inst_3 : Fintype I]
+  [inst_4 : DecidableEq A] [inst_5 : DecidableEq B] (F : Matrix I (A × B) K) (L : Matrix (A × B) I K) (U V : A × B → K)
+  (f g : A × B),
+  (∀ (i j : A × B), (((L * F) i j + if j = f then U i else 0) + if j = g then V i else 0) = if i = j then 1 else 0) →
+    ∀ (a b : Fin 3 → A) (c d : Fin 3 → B) (H : Matrix (Fin 3) (Fin 3) K),
+      have tri := fun k =>
+        ![U (a k, c k) * U (b k, d k) - U (a k, d k) * U (b k, c k),
+          U (a k, c k) * V (b k, d k) + V (a k, c k) * U (b k, d k) - U (a k, d k) * V (b k, c k) -
+            V (a k, d k) * U (b k, c k),
+          V (a k, c k) * V (b k, d k) - V (a k, d k) * V (b k, c k)];
+      H * tri = 1 → ∀ (l : A → K) (z : B → K), (F.mulVec fun j => l j.1 * z j.2) = 0 → l = 0 ∨ z = 0
+'RectangularH3.Gale.OriginalPureTwoDec27.no_original_pure_nonzero_pair_of_full_three_quadrics_on_the_whole_true_two_coordinate_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
