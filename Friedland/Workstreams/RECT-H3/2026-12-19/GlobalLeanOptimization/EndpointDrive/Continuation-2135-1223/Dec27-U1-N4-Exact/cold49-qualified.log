@@ -1,0 +1,59 @@
+RectangularH3.Backwards107.YearEnd.the_entire_29x40_ray_meets_the_old_unchanged_W193_minus_the_current_full_physical_supply_exactly_at_the_200_seed_dec27 : ∀
+  (k : ℕ),
+  have a := 200 + 10350 * k;
+  have b := 285 + 14283 * k;
+  have c := 345 + 18216 * k;
+  (RectangularH3.Backwards107.YearEnd.ActualLiteral679FA47TrueNineUpperAndFourShortFiveAllSixDec26 a b c ↔ 0 < k) ∧
+    (RectangularH3.Backwards107.YearEnd.scopeExceptActual199
+          RectangularH3.Backwards107.YearEnd.ActualLiteral679FA47TrueNineUpperAndFourShortFiveAllSixDec26
+          RectangularH3.Backwards107.YearEnd.W193 a b c ↔
+        k = 0) ∧
+      ¬RectangularH3.Backwards107.YearEnd.ActualOnlyFirst200ExcludedScopeDec26 a b c
+'RectangularH3.Backwards107.YearEnd.the_entire_29x40_ray_meets_the_old_unchanged_W193_minus_the_current_full_physical_supply_exactly_at_the_200_seed_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying U1OnTheEntireNewPerfectGradeRayTheGenuineOriginalW193CurrentSupplyDifferenceIsExactlyItsSingleZeroTermDec27
+@RectangularH3.Backwards107.YearEnd.ExactLUBank041Dec27.actual_stream_equals_the_sum_of_all_its_shifted_original_upper_words : ∀
+  {m : ℕ} (a : Fin m → ℕ × ℕ),
+  RectangularH3.Backwards107.YearEnd.ExactLUBank041Dec27.actualStream (List.ofFn a) =
+    ∑ j, (a j).1 * ((a j).2 * 4294967296 ^ ↑j)
+'RectangularH3.Backwards107.YearEnd.ExactLUBank041Dec27.actual_stream_equals_the_sum_of_all_its_shifted_original_upper_words' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RectangularH3.Backwards107.YearEnd.ExactLUBank041Dec27.the_sparse_original_stream_check_really_supplies_all_aligned_original_prime_field_coefficients_dec27 : ∀
+  {m n : ℕ} (bank : Fin m → ℕ × ℕ) (U : Fin m → Fin n → ℕ) (R Q : Fin n → ℕ),
+  m ≤ 4096 →
+    (∀ (j : Fin m), (bank j).1 < 1024) →
+      (∀ (j : Fin m) (t : Fin n), U j t < 1024) →
+        (∀ (t : Fin n), R t < 1009) →
+          (∀ (t : Fin n), Q t < 4194304) →
+            (∀ (j : Fin m),
+                RectangularH3.Packet.G29Packed.pack 4294967296 (List.ofFn (U j)) = (bank j).2 * 4294967296 ^ ↑j) →
+              RectangularH3.Backwards107.YearEnd.ExactLUBank041Dec27.actualStream (List.ofFn bank) =
+                  RectangularH3.Packet.G29Packed.pack 4294967296 (List.ofFn R) +
+                    1009 * RectangularH3.Packet.G29Packed.pack 4294967296 (List.ofFn Q) →
+                ∀ (t : Fin n), ∑ j, ↑(bank j).1 * ↑(U j t) = ↑(R t)
+'RectangularH3.Backwards107.YearEnd.ExactLUBank041Dec27.the_sparse_original_stream_check_really_supplies_all_aligned_original_prime_field_coefficients_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RectangularH3.Backwards107.YearEnd.N4Original041Dec27.original_product_133_chart_lu_rows_56_through_62_dec27 : ∀
+  (t : Fin 7), RectangularH3.Backwards107.YearEnd.N4Original041Dec27.simple133checks ⟨56 + ↑t, ⋯⟩ = true
+'RectangularH3.Backwards107.YearEnd.N4Original041Dec27.original_product_133_chart_lu_rows_56_through_62_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RectangularH3.Backwards107.YearEnd.N4Original041Dec27.original_product_133_chart_lu_rows_63_through_69_dec27 : ∀
+  (t : Fin 7), RectangularH3.Backwards107.YearEnd.N4Original041Dec27.simple133checks ⟨63 + ↑t, ⋯⟩ = true
+'RectangularH3.Backwards107.YearEnd.N4Original041Dec27.original_product_133_chart_lu_rows_63_through_69_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RectangularH3.Backwards107.YearEnd.N4Original041Dec27.original_product_133_chart_lu_rows_70_through_76_dec27 : ∀
+  (t : Fin 7), RectangularH3.Backwards107.YearEnd.N4Original041Dec27.simple133checks ⟨70 + ↑t, ⋯⟩ = true
+'RectangularH3.Backwards107.YearEnd.N4Original041Dec27.original_product_133_chart_lu_rows_70_through_76_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying U1TheIndependentlyCheckedSparseWordStreamAtEveryRealPivotYieldsEveryEntryOfItsTrueFieldLUProductDec27
+replaying U1ActualRawMinor133AtTheOriginalFirst041MarksRows056Through062Dec27
+replaying U1ActualRawMinor133AtTheOriginalFirst041MarksRows063Through069Dec27
+replaying U1ActualRawMinor133AtTheOriginalFirst041MarksRows070Through076Dec27
+
+COLD_EXIT 0 elapsed 42.73779512700003

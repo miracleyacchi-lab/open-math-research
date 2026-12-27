@@ -1,0 +1,77 @@
+@RectangularH3.Backwards107.YearEnd.at_every_unrounded_29_by_40_original_stock_the_two_physical_payments_iff_the_two_scaled_defect_margins_dec27 : ∀
+  {a b c r g n m v d σ : ℕ},
+  c = 69 * g →
+    r = g * (69 * n + 29 * d) →
+      0 < g →
+        0 < v →
+          24 * v ≤ m →
+            m + 1 = n + d →
+              a ≤ b →
+                2 * (m + 1) ≤ a →
+                  g * σ + a * b * c = r * (a + b - 2 + c) →
+                    ((a - n) * (b - n) ≤ r - n + n * (n - 1) + 406 * v ∧
+                        (a - (m + 1)) * (b - (m + 1)) ≤ r - (m + 1) + ((m + 1) * m - 560 * v) ↔
+                      29 * (d * (a + b - 2)) ≤ 29 * (966 * v) + σ ∧ 40 * (966 * v) ≤ 40 * (d * (a + b - 2)) + σ)
+'RectangularH3.Backwards107.YearEnd.at_every_unrounded_29_by_40_original_stock_the_two_physical_payments_iff_the_two_scaled_defect_margins_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RectangularH3.Backwards107.YearEnd.at_every_unrounded_original_29_by_40_critical_stock_the_scaled_excess_exists_is_at_most_206_and_success_has_an_absolute_13_point_window_dec27 : ∀
+  {a b c r g n m v d : ℕ},
+  c = 69 * g →
+    r = g * (69 * n + 29 * d) →
+      0 < g →
+        0 < v →
+          24 * v ≤ m →
+            m + 1 = n + d →
+              a ≤ b →
+                b < c →
+                  2 * (m + 1) ≤ a →
+                    a * b * c ≤ r * (a + b - 2 + c) →
+                      r * (a + b - 2 + c) < a * b * c + (a + b - 2 + c) →
+                        ∃ σ,
+                          g * σ + a * b * c = r * (a + b - 2 + c) ∧
+                            σ ≤ 206 ∧
+                              ((a - n) * (b - n) ≤ r - n + n * (n - 1) + 406 * v ∧
+                                  (a - (m + 1)) * (b - (m + 1)) ≤ r - (m + 1) + ((m + 1) * m - 560 * v) →
+                                966 * v ≤ d * (a + b - 2) + 5 ∧ d * (a + b - 2) ≤ 966 * v + 7)
+'RectangularH3.Backwards107.YearEnd.at_every_unrounded_original_29_by_40_critical_stock_the_scaled_excess_exists_is_at_most_206_and_success_has_an_absolute_13_point_window_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RectangularH3.Backwards107.YearEnd.exact_original_saturated_four_owner_channel_is_an_isomorphism_and_the_unrestricted_raw_floor_is_exactly_its_true_tail_fiber_dec27 : ∀
+  {K : Type u_1} [inst : Field K] {a b r k n q l : ℕ} (e : Fin n ↪ Fin r) (G : Fin k → Fin n → K)
+  (x : Fin r → Fin a → K) (y : Fin r → Fin b → K) (hq : q ≤ k) (A : Fin l ↪ Fin n) (S : Fin 4 ↪ Fin n),
+  (∀ (i : Fin l) (j : Fin 4), A i ≠ S j) →
+    (∀ (z : Fin k), q ≤ ↑z → ∀ (i : Fin l), G z (A i) = 0) →
+      ∀ (w : Fin 4 → K),
+        w ≠ 0 →
+          (∀ (z : Fin k), q ≤ ↑z → ∑ j, w j * G z (S j) = 0) →
+            ∑ i, Module.finrank K ↥(RectangularH3.Gale.RawArbitraryFieldDimensionDec26.both x y (e (A i))) +
+                  Module.finrank K ↥(⨅ j, RectangularH3.Gale.RawArbitraryFieldDimensionDec26.both x y (e (S j))) =
+                q * Module.finrank K ↥(RectangularH3.Gale.RawArbitraryFieldDimensionDec26.full x y) →
+              let P := fun i => RectangularH3.Gale.RawArbitraryFieldDimensionDec26.both x y (e i);
+              let C := ⨅ j, P (S j);
+              let V := (i : Fin l) → ↥(P (A i));
+              let B := (z : Fin n) → ↥(P z);
+              have insert := fun i => LinearMap.single K (fun j => ↥(P j)) i;
+              have minor := fun j => Submodule.inclusion ⋯;
+              have Lf := ∑ i, insert (A i) ∘ₗ LinearMap.proj i;
+              have Rt := ∑ j, w j • insert (S j) ∘ₗ minor j;
+              have fill := Lf ∘ₗ LinearMap.fst K V ↥C + Rt ∘ₗ LinearMap.snd K V ↥C;
+              have row := fun z =>
+                RectangularH3.Backwards107.YearEnd.trueOriginalPhysicalGaleRowAtEachFixedIndex e x y (G z);
+              have initial := LinearMap.pi fun z => row ⟨↑z, ⋯⟩ ∘ₗ fill;
+              RectangularH3.Gale.RawFieldDirect2135 (⇑e) G x y ↔
+                Function.Bijective ⇑initial ∧ ∀ (b_1 : B), (∀ (z : Fin k), q ≤ ↑z → (row z) b_1 = 0) → ∃ s, fill s = b_1
+'RectangularH3.Backwards107.YearEnd.exact_original_saturated_four_owner_channel_is_an_isomorphism_and_the_unrestricted_raw_floor_is_exactly_its_true_tail_fiber_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RectangularH3.Backwards107.YearEnd.N4Original041Dec27.original_product_133_chart_lu_rows_77_through_83_dec27 : ∀
+  (t : Fin 7), RectangularH3.Backwards107.YearEnd.N4Original041Dec27.simple133checks ⟨77 + ↑t, ⋯⟩ = true
+'RectangularH3.Backwards107.YearEnd.N4Original041Dec27.original_product_133_chart_lu_rows_77_through_83_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying U1TheActualUnroundedTwentyNineByFortyGateIsExactlyATwoSidedSlackRadiusWithThirteenPossibleSeamOffsetsOverEveryTrueLowerRankWindowDec27
+replaying U1TheFiveRealN4SurvivingPeriodsHaveAnExactPhysicalSixteenRowIsomorphismAndOnlyTheUnroundedTailKernelToPayDec27
+replaying U1ActualRawMinor133AtTheOriginalFirst041MarksRows077Through083Dec27
+
+COLD_EXIT 0 elapsed 14.595119360999888
