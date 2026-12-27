@@ -1,0 +1,11 @@
+import U4OriginalShort2WholeMiddleTwoAsActualEveryScopeDec27
+open RectangularH3 RectangularH3.Backwards107 RectangularH3.Backwards107.YearEnd
+#check @original_middle_two_whole_physical_grid_at_every_actual_axis_dec27
+#print axioms original_middle_two_whole_physical_grid_at_every_actual_axis_dec27
+#check @fourth_at_every_actual_scope_is_exactly_nonpay_for_original_middle_two_dec27
+#print axioms fourth_at_every_actual_scope_is_exactly_nonpay_for_original_middle_two_dec27
+#check @original_middle_two_matches_the_fourth_complementary_arithmetic_width_dec27
+#print axioms original_middle_two_matches_the_fourth_complementary_arithmetic_width_dec27
+example (P:Scope) :
+ RootPortFourth198 P ↔ RootPortFourth198 (fun a b c=>P a b c ∧ ¬OriginalPaid27MiddleTwoDec27 a b c) :=
+ fourth_at_every_actual_scope_is_exactly_nonpay_for_original_middle_two_dec27 P
