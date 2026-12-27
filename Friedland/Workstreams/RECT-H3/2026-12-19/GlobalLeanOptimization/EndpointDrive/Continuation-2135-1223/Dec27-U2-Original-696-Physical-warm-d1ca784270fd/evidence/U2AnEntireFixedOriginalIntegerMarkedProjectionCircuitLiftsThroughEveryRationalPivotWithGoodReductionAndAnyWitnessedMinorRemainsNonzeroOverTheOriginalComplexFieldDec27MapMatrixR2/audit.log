@@ -1,0 +1,45 @@
+RectangularH3.Gale.GenuineMarkedGoodReductionDec27.integer_true_reduction : ∀ (K k : Type) [inst : Field K]
+  [inst_1 : Field k] (n : ℤ), RectangularH3.Gale.GenuineMarkedGoodReductionDec27.TrueReduction ↑n ↑n
+'RectangularH3.Gale.GenuineMarkedGoodReductionDec27.integer_true_reduction' depends on axioms: [propext, Quot.sound]
+@RectangularH3.Gale.GenuineMarkedGoodReductionDec27.add_true_reduction : ∀ {K k : Type} [inst : Field K]
+  [inst_1 : Field k] {a c : K} {b d : k},
+  RectangularH3.Gale.GenuineMarkedGoodReductionDec27.TrueReduction a b →
+    RectangularH3.Gale.GenuineMarkedGoodReductionDec27.TrueReduction c d →
+      RectangularH3.Gale.GenuineMarkedGoodReductionDec27.TrueReduction (a + c) (b + d)
+'RectangularH3.Gale.GenuineMarkedGoodReductionDec27.add_true_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RectangularH3.Gale.GenuineMarkedGoodReductionDec27.mul_true_reduction : ∀ {K k : Type} [inst : Field K]
+  [inst_1 : Field k] {a c : K} {b d : k},
+  RectangularH3.Gale.GenuineMarkedGoodReductionDec27.TrueReduction a b →
+    RectangularH3.Gale.GenuineMarkedGoodReductionDec27.TrueReduction c d →
+      RectangularH3.Gale.GenuineMarkedGoodReductionDec27.TrueReduction (a * c) (b * d)
+'RectangularH3.Gale.GenuineMarkedGoodReductionDec27.mul_true_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RectangularH3.Gale.GenuineMarkedGoodReductionDec27.neg_true_reduction : ∀ {K k : Type} [inst : Field K]
+  [inst_1 : Field k] {a : K} {b : k},
+  RectangularH3.Gale.GenuineMarkedGoodReductionDec27.TrueReduction a b →
+    RectangularH3.Gale.GenuineMarkedGoodReductionDec27.TrueReduction (-a) (-b)
+'RectangularH3.Gale.GenuineMarkedGoodReductionDec27.neg_true_reduction' depends on axioms: [propext, Quot.sound]
+@RectangularH3.Gale.GenuineMarkedGoodReductionDec27.lift_nonzero_of_true_reduction : ∀ {K k : Type} [inst : Field K]
+  [CharZero K] [inst_2 : Field k] {a : K} {b : k},
+  RectangularH3.Gale.GenuineMarkedGoodReductionDec27.TrueReduction a b → b ≠ 0 → a ≠ 0
+'RectangularH3.Gale.GenuineMarkedGoodReductionDec27.lift_nonzero_of_true_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RectangularH3.Gale.GenuineMarkedGoodReductionDec27.inv_true_reduction : ∀ {K k : Type} [inst : Field K] [CharZero K]
+  [inst_2 : Field k] {a : K} {b : k},
+  RectangularH3.Gale.GenuineMarkedGoodReductionDec27.TrueReduction a b →
+    b ≠ 0 → RectangularH3.Gale.GenuineMarkedGoodReductionDec27.TrueReduction a⁻¹ b⁻¹
+'RectangularH3.Gale.GenuineMarkedGoodReductionDec27.inv_true_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RectangularH3.Gale.GenuineMarkedGoodReductionDec27.actual_same_mark_minor_nonzero_of_reduced_minor_nonzero : ∀
+  {K k I : Type} [inst : Field K] [CharZero K] [inst_2 : Field k] [inst_3 : Fintype I] [inst_4 : DecidableEq I]
+  (A : Matrix I I ↥(RectangularH3.Gale.GenuineMarkedGoodReductionDec27.markedPivotRing K k)),
+  (A.map ⇑(RectangularH3.Gale.GenuineMarkedGoodReductionDec27.secondMarked K k)).det ≠ 0 →
+    (A.map ⇑(RectangularH3.Gale.GenuineMarkedGoodReductionDec27.firstMarked K k)).det ≠ 0
+'RectangularH3.Gale.GenuineMarkedGoodReductionDec27.actual_same_mark_minor_nonzero_of_reduced_minor_nonzero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
