@@ -1,0 +1,20 @@
+@RectangularH3.Gale.u2_the_true_original_gale_grid_is_paid_by_the_actual_private_row_quotients_and_only_the_shared_fourteens_on_their_literal_common_kernel_at_the_same_marks_dec27 : ∀
+  {a b c r h : ℕ} {X I Y J P : Type} [inst : Fintype X] [inst_1 : Fintype I] [inst_2 : Fintype Y] [inst_3 : Fintype J]
+  [Fintype P],
+  h + c = r →
+    ∀ (slots : X × I ⊕ (X × P ⊕ Y) × J ≃ Fin r) (rows : X ⊕ X × P ⊕ Y ≃ Fin h) (px : Fin r → Fin a → ℂ)
+      (py : Fin r → Fin b → ℂ) (w : X → P → I → ℂ),
+      let V := RectangularH3.Gale.U2ActualOriginalNodalAmbientAtAllMarksDec27 px py;
+      have U := RectangularH3.Gale.u2_genuine_owner_polar_within_the_fixed_original_nodal_kernel_dec27 px py;
+      have D := fun y => ⨆ j, U (slots (Sum.inr (y, j)));
+      have Z := fun x =>
+        (Submodule.pi Set.univ fun i => U (slots (Sum.inl (x, i)))) ⊓ (∑ i, LinearMap.proj i).ker ⊓
+          ⨅ p, Submodule.comap (∑ i, w x p i • LinearMap.proj i) (D (Sum.inl (x, p)));
+      (∀ (y : X × P ⊕ Y) (m : J → ↥V),
+          (∀ (j : J), m j ∈ U (slots (Sum.inr (y, j)))) → ∑ j, m j = 0 → ∀ (j : J), m j = 0) →
+        ∑ x, Module.finrank ℂ ↥(Z x) ≤ ∑ y, Module.finrank ℂ (↥V ⧸ D (Sum.inr y)) →
+          (∀ (x : X) (M : ↥(Z x)), M ≠ 0 → ∀ (y : Y), Submodule.span ℂ (Set.range ↑M) ⊔ D (Sum.inr y) = ⊤) →
+            RectangularH3.GridSpan a b c r
+'RectangularH3.Gale.u2_the_true_original_gale_grid_is_paid_by_the_actual_private_row_quotients_and_only_the_shared_fourteens_on_their_literal_common_kernel_at_the_same_marks_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
