@@ -1,0 +1,35 @@
+V24Central.tri_twice : ∀ (n : ℕ), 2 * V24Central.tri n = n * (n - 1)
+'RectangularH3.V24Central.tri_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+@V24Central.billParity : ∀ {a b k v r x y E f g w : ℕ},
+  2 ≤ a →
+    a ≤ b →
+      k < a →
+        1 ≤ k →
+          a * b ≤ r + E →
+            E + 2 * f ≤ L a b * k + 2 * g →
+              x + V24Central.tri k + g = w →
+                y + V24Central.tri v + f = w → (a - k) * (b - k) ≤ r - k + (v * (v - 1) - 2 * x) + 2 * y
+'RectangularH3.V24Central.billParity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@V24Central.parityGrid : ∀ {a b c r E lo hi p : ℕ}, V24Central.Parity a b c r E lo hi p → GridSpan a b c r
+'RectangularH3.V24Central.parityGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@V24Central.shiftLaw : ∀ {p n : ℕ}, 1 ≤ n → n ≤ p ∧ p ≤ n + 1 → p * (p - 1) = n * (n - 1) + 2 * (n * (p - n))
+'RectangularH3.V24Central.shiftLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+@V24Central.sendBills : ∀ {a b r n d u k p j q x y : ℕ},
+  2 ≤ a →
+    a ≤ b →
+      1 ≤ n →
+        k < a →
+          n ≤ k ∧ k ≤ n + 1 →
+            n ≤ p ∧ p ≤ n + 1 →
+              a * b ≤ r + L a b * n + 2 * u →
+                a * b + 2 * d ≤ r + L a b * (n + 1) + 2 * u →
+                  q + u ≤ j + d * (k - n) →
+                    x + j + n * (k - n) = d + n - 1 →
+                      y + q + n * (p - n) = d + n - 1 → (a - k) * (b - k) ≤ r - k + (p * (p - 1) - 2 * x) + 2 * y
+'RectangularH3.V24Central.sendBills' depends on axioms: [propext, Classical.choice, Quot.sound]
+@V24Central.sliceGrid : ∀ {a b c r d p : ℕ}, V24Central.Slice a b c r d p → GridSpan a b c r
+'RectangularH3.V24Central.sliceGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m12.688s
+user	0m6.814s
+sys	0m5.839s
