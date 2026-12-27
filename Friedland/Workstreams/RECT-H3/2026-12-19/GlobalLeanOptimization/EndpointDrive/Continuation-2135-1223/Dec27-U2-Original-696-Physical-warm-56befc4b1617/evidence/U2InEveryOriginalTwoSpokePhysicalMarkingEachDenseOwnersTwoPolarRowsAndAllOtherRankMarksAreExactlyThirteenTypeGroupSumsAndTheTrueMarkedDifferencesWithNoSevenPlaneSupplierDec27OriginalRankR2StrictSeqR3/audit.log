@@ -1,0 +1,53 @@
+@RectangularH3.Gale.TwoSpokePhysicalMarkingDec27.dense_left_spoke : ∀ {K : Type} [inst : Field K] {a b : ℕ}
+  (g : Fin b → Fin a) (u w : Fin a → K) (h : Fin b → K) (j : Fin b),
+  (RectangularH3.Gale.RawArbitraryFieldDimensionDec26.leftAt
+        (RectangularH3.Gale.TwoSpokePhysicalMarkingDec27.firstDense w) j)
+      (RectangularH3.Gale.TwoSpokePhysicalMarkingDec27.SpokeTable g u h) =
+    (w (g j) - u (g j)) * h j
+'RectangularH3.Gale.TwoSpokePhysicalMarkingDec27.dense_left_spoke' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RectangularH3.Gale.TwoSpokePhysicalMarkingDec27.dense_other_original_mark : ∀ {K : Type} [inst : Field K] {a b : ℕ}
+  (g : Fin b → Fin a) (u w : Fin a → K) (y h : Fin b → K),
+  (RectangularH3.Gale.RawArbitraryFieldDimensionDec26.point
+        (RectangularH3.Gale.TwoSpokePhysicalMarkingDec27.firstDense w) y)
+      (RectangularH3.Gale.TwoSpokePhysicalMarkingDec27.SpokeTable g u h) =
+    ∑ j, y j * ((w (g j) - u (g j)) * h j)
+'RectangularH3.Gale.TwoSpokePhysicalMarkingDec27.dense_other_original_mark' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RectangularH3.Gale.TwoSpokePhysicalMarkingDec27.proper_dense_right_spoke : ∀ {K : Type} [inst : Field K] {a b : ℕ}
+  (g : Fin b → Fin a) (u : Fin a → K) (y h : Fin b → K) (i : Fin a),
+  (RectangularH3.Gale.RawArbitraryFieldDimensionDec26.rightAt y i.succ)
+      (RectangularH3.Gale.TwoSpokePhysicalMarkingDec27.SpokeTable g u h) =
+    RectangularH3.Gale.TwoSpokePhysicalMarkingDec27.groupBill g y h i
+'RectangularH3.Gale.TwoSpokePhysicalMarkingDec27.proper_dense_right_spoke' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RectangularH3.Gale.TwoSpokePhysicalMarkingDec27.hub_dense_right_spoke : ∀ {K : Type} [inst : Field K] {a b : ℕ}
+  (g : Fin b → Fin a) (u : Fin a → K) (y h : Fin b → K),
+  (RectangularH3.Gale.RawArbitraryFieldDimensionDec26.rightAt y 0)
+      (RectangularH3.Gale.TwoSpokePhysicalMarkingDec27.SpokeTable g u h) =
+    -∑ i, u i * RectangularH3.Gale.TwoSpokePhysicalMarkingDec27.groupBill g y h i
+'RectangularH3.Gale.TwoSpokePhysicalMarkingDec27.hub_dense_right_spoke' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RectangularH3.Gale.TwoSpokePhysicalMarkingDec27.real_spoke_owner_reconstructed_from_its_single_surviving_scalar_per_column : ∀
+  {K : Type} [inst : Field K] {a b : ℕ} (g : Fin b → Fin a) (u : Fin a → K)
+  (F : RectangularH3.Gale.RawArbitraryFieldDimensionDec26.Bank K (a + 1) b),
+  (∀ (j : Fin b) (i : Fin a), i ≠ g j → F j i.succ = 0) →
+    (∀ (j : Fin b),
+        (RectangularH3.Gale.RawArbitraryFieldDimensionDec26.leftAt
+              (RectangularH3.Gale.TwoSpokePhysicalMarkingDec27.firstDense u) j)
+            F =
+          0) →
+      F = RectangularH3.Gale.TwoSpokePhysicalMarkingDec27.SpokeTable g u fun j => F j (g j).succ
+'RectangularH3.Gale.TwoSpokePhysicalMarkingDec27.real_spoke_owner_reconstructed_from_its_single_surviving_scalar_per_column' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RectangularH3.Gale.TwoSpokePhysicalMarkingDec27.one_original_unit_pair_is_exactly_its_one_physical_cell : ∀ {K : Type}
+  [inst : Field K] {a b : ℕ} (F : RectangularH3.Gale.RawArbitraryFieldDimensionDec26.Bank K a b) (i : Fin a)
+  (j : Fin b), (RectangularH3.Gale.RawArbitraryFieldDimensionDec26.point (Pi.single i 1) (Pi.single j 1)) F = F j i
+'RectangularH3.Gale.TwoSpokePhysicalMarkingDec27.one_original_unit_pair_is_exactly_its_one_physical_cell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
