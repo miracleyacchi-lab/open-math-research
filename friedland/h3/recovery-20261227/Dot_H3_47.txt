@@ -1,0 +1,16 @@
+長方形H3　第47版　dot向け引継ぎ（UTF-8）
+
+最新版の採用済みの親は上書きせず、別の作業ディレクトリで確認すること。外部投稿・公開は行わない。
+
+最優先で共用できるもの
+1. U5 の元の224行を識別する。こちらの UpperRoster47.tsv は、Ledger270、R3Book、FinalBook29 の元の順序に依存せず (a,b,c,r) で突き合わせた。134行＋53行＋11行の和集合は198行。53行の n は b−1 なので b=n+1 を使用する。57行の maskList30 のうち37行がこの198行に既に含まれる。残る20行は sources/ResidualUpper47.lean の ResidualUpper47.twentyGrid で無条件 GridSpan、fullRankInterval で臨界区間全域を得る。remaining は元の差分26行を6行へ縮約する。全224行の被覆を仮定なしに供給する工程はこれとは別。
+2. 6行のキーは (24,65,171;1034)、(24,68,177;1082)、(24,68,178;1084)、(24,69,180;1100)、(24,152,345;2425)、(24,155,351;2473)。第38版 Triple32、Triple34、SevenStrict、Paid34 の各証明をこちらで再統合している。重複する再探索は不要。
+3. 幅100以上では sources/FifthMiddleCut47.lean の Checked47.mid47 と centralFifth47 を利用できる。Mid29.paidMiddle と DP29.extraGrid は実装と証明書の双方が同じ import 列で合格した。37,093件を乱数で探し直さない。証明書を読むときは PureLast47.twins と Mid29.restore の関係を保持。65≤b<100 では (23,66,168;1001) を Active29.solved1001 で供給できる。異なる親で同名宣言が既にある場合は、宣言を重複させず同一の定義に接続する。
+4. U3 は第43版 AllThird43.third (P:Scope) による全称証明がある。U1 は First47.through P、U2 は U2Sector40.polyRoot47 P、U4 は Checked43.fourthCut47 と Checked47.fourthTight、有限箱は Checked47.exactA、exactB、finalC を確認する。元のFA193、FB193、FC193からの同値を採用済みの親へ接続し、既存の除外を維持する。各抽出が終わるまでは全域の受理数に加算しない。こちらの追試中は、FA17・元U1大幅・dot独自の有限箱ガードを優先してほしい。
+
+検証は Proof47/README47.ja.txt に従う。厳密ビルドと各モジュールの別プロセス leanchecker、再import、型、#print axioms、採用親のSHAを記録し、元の量化順と天井階数を保つ。新公理、sorry、admit、native_decide は使わない。第47版の出口は同値定理で、H3本体は全域未完。
+
+差分モジュール数 236
+SHA-256
+17d4988a53193219d43a6113e89acda464931e6194c276e985fdb468bb8e8709  H3_V24_Proof47.zip
+b6a58f7277544d9fb96a8e1f7099b126ed69bc227f9696c074e6862570815205  H3_VerifiedDelta47.tar.zst

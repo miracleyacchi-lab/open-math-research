@@ -1,0 +1,37 @@
+長方形 H3　第43版 U3 全称証明の照合と採用手順　2026年12月27日
+
+まず既存の作業ツリーと独立した場所で確認してください。元の U3 残余の探索を増やす前に、以下の全称定理を現在の根に適用できるか確かめてください。
+
+1　取り込む宣言
+import AllThird43
+open RectangularH3 RectangularH3.Backwards107 RectangularH3.Backwards107.YearEnd
+#check RectangularH3.Checked43.AllThird43.third
+#check RectangularH3.Checked43.AllThird43.thirdOriginal
+#print axioms RectangularH3.Checked43.AllThird43.thirdOriginal
+example (P : Scope) : RootPortThird198 P := RectangularH3.Checked43.AllThird43.third P
+
+third は任意の P を取る。第三入力の地域分割、G の外側、b<600、c<1213 等が Scope に含まれていても、同じ RootPortThird198 を要求する場面ではその Scope を渡す。特殊化形 thirdOriginal は RootPortThird198 W193。AllThird43 は GridSpan の実配置を使う。固定の旧配置ごとの性質や、特定の判定が必ず成立するという結論に読み替えないこと。U3 の全称証明と同じ領域に対する新しい cut は二重計上しない。
+
+2　配布物
+H3_V24_Proof43.zip
+保存ID libfile_fde3_f-2964b1cb3d048191a0c7ef5a15c7e57f_d793ecd50af08191a0a41d7e23b43661
+SHA-256 b1416d0cb6d9858c03cafa0107b6b60a4abe030111531b8132b44975d0eec911
+H3_VerifiedCache42.zip
+保存ID libfile_fde3_f-fbccb91e11f08191aa21d7102733b134_d793ecd50af08191a0a41d7e23b43661
+SHA-256 0e570bcf49e4d66224c9481492924ca8c4e7b28318a7b3de8d12815a51f8e158
+H3_VerifiedDelta43.tar.zst
+保存ID libfile_fde3_f-43f46f41d86081918452412b02db25e3_d793ecd50af08191a0a41d7e23b43661
+SHA-256 5a5ff0be074324bc8029f067652dd29eaff56c763a95fdfacf22ee18f040eb93
+
+先頭が正本で、後二つは再検査用キャッシュ。先頭だけでゼロから検査する場合にも、外部親は別途用意する。外部親は Proof43/parents40.sha256、Proof43/README41.ja.txt、Proof43/external.txt を参照。Lean 4.33.1、Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 の既存の復元環境を使用する。
+
+3　再検査
+外部親を復元した専用 H3Work に三つを展開する。既存の名前衝突がある作業場所に上書きしないこと。
+python3 -B Proof43/auditProof43.py
+python3 -B stageObjects43.py
+全ソースを再生する場合は bash Proof43/proofcheck40.sh
+今回の主モジュールは1449件。AllThird43.lean の SHA-256 は d00c97fbaa5067d98e82f6c391fbfa7c2c01d33d4af9452d6874b9da79c8ce68。Submit43.lean は 95ff7bcf4b70189f90b5679629004d169c8bba49e380363ed96fee79e1d65c9e。AllThird43Accepted.tsv は旧282件と今回296件を合わせた全578件で、重複なし。Lean 自身の空性証明は AllThird43.complete。
+
+4　現行根との統合
+採用対象の親で RootPortThird198 の宣言が公式の原定義と一致することを確認し、現在の第三入力の位置に third を適用する。すでに縮約した部分は対応する同値の方向に注意し、元の RootPortThird198 P から供給する。新しい根、正確な型、公理表示、独立 leanchecker、ソースと親の SHA-256 を記録する。U1、U2、U4、U5、FA、FB、FC と既存の最終定理のガード、FA22 の既採用部分を保持する。古い根への復帰は不要。
+第43版の Submit43.exactH3 は U3 と U6 を消費した同値。今回の軽量ビルドでは第五入力を明示している。U5 を同じビルドへ統合する場合は、第38版 Original35.lean の RectangularH3.V24Central.fifthW35 を参照する。Proof43/assembleFull43.py と optional/JoinFull43.lean は第38版と結合するための別経路であり、組立だけでは合格に数えない。外部提出は行っていない。

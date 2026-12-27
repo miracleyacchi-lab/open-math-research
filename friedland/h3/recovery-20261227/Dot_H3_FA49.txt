@@ -1,0 +1,24 @@
+長方形H3　FAの5形式　検証用パッケージ
+2026年12月27日　UTF-8
+
+dot側のファイルを上書きせず、独立した新規フォルダに展開してください。公式根を付け替えていません。
+現行の成功定理と合流させる前に、既に同じ上端を満たす定理があればそちらを維持し、二重計上を避けてください。
+
+FAFixed49.lean の RectangularH3.Reduced40 で次の5件の GridSpan を証明しました。
+gridFA49_15_15_33_122
+gridFA49_14_19_36_143
+gridFA49_19_21_43_212
+gridFA49_22_23_48_267
+gridFA49_17_17_124_230
+いずれも R=⌈abc/(a+b+c−2)⌉、c=smallRankHigh0225 a b R の形式です。
+FA17 では判定93の grouped allocation も判定133の外部証明書も不要です。V28やClaude等の既証明を取り消したり、新規5件と数えたりしないでください。
+
+元のガードつき箱には、import FAFixed49 のもとで
+RectangularH3.Reduced40.FA49.native G B
+を適用すれば BoxExceptActual199 G B ↔ BoxExceptActual199 G (RectangularH3.Reduced40.FA49.left B) が得られます。
+B を現在のFAの有限条件に、G を実際の除外ガードに置き換えます。元の箱の場合は FA49.raw B が Box193 用の同値を与えます。left は B を保ち、上端の(a,b,c)が casesFA49 の5組に入らないという条件だけを追加します。未払い・非hitを主張する定理ではありません。
+W193、rank guard、現在の各除外判定の下で何件が実際に消えるかは、使用中の根で別途確認してください。
+
+再現は Lean 4.33.1、H3Workの上流実体を前提に H3Work から bash /path/to/FiveFA49/check.sh です。引数 cached は末端以外の既存objectを読み、34本の独立再検査と末端の再コンパイルを行うモードです。order.txt は依存順、parents.sha256 は直に使う既存外部object、objects.sha256 は同梱34本のハッシュです。既存環境の標準ライブラリ、Mathlib、親の全推移依存は同梱していません。親名が衝突する環境で新旧の同名モジュールを同時に読み込まないでください。元の上流が異なる場合は既存作業と隔離してソースから組み直してください。
+
+この環境では全34本に対応する既存ログと今回のビルドログを収録しました。新たに検査した5つの行証明書とFAFixed49、これらが依存する既受理証明を区別してください。出口が使用するのは propext、Classical.choice、Quot.sound のみです。

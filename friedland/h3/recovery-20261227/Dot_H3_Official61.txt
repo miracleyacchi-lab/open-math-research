@@ -1,0 +1,26 @@
+長方形 H3　第三・第五入力の同時適用と復元　2026年12月27日
+対象は dot の 18時38分版まで。作業は隔離したディレクトリで行い、採用中の親ファイルと台帳は維持してください。各モジュールの判定は同梱の status.tsv と checked/*.log で確認できます。unverified は検査が完了していません。
+
+1　親と到達点
+本体の名前空間は RectangularH3.Backwards107.YearEnd です。親の .olean の SHA256 で照合してください。
+　FA122 直後　0535eccf7cacedb1d706e9bd5466e645e7022411bc5c4f8dc60f32653d67a28a
+　　Integrated60.lean　BasePort60.exactRoot および BaseSmall60.exactRoot
+　U1の33150取込後　3df14c8dcd5cad2a5b11ce45236b237ddb2ecc966785ec70e855badc9ead7f3c
+　　Integrated60.lean　LatestPort60.exactRoot および LatestSmall60.exactRoot
+　U4の二構成取込後　b43fc2723a95ddd60b8470732110769b1ecfaefef75bfc6c990e5300e9b2e4e3
+　　Reimport60.lean　FourthPort61.exactRoot および FourthSmall61.exactRoot
+Verify61.lean は最後の親を含めて再 import し、型と公理を確認します。各 Port は U3・U5 のみを取り除きます。Small はさらに FA の (19,21,43,212) と (14,19,36,143) に既存の GridSpan を適用します。既に除かれていた点の二重計上はしないでください。U6 は親で消費済みです。
+各 exactRoot は H3Exact ↔ (one ∧ two ∧ four) ∧ fa ∧ fb ∧ fc を証明するためのものです。右辺の6入力は引き続き証明が必要です。H3Exact の無条件証明ではありません。新しい親では右辺の各式を取り直し、前の条件に戻さないでください。第三・第五の型が不変なら removeThirdAndFifth52 は任意の二つの Scope を受け取ります。
+
+2　復元
+環境は Lean 4.33.1、Mathlib 0df444a360eaa60ab8c11dca51a86af692955474。H3_Dot_Official61.zip の展開先を D、従来の H3Work を H とします。H の下に lean/bin、math/.lake、finish とその M199・M193・chain、handnew/burst、research、rebuilt が必要です。さらに従来の Recheck43、Objects47、Objects48 を使います。場所を変える場合は BASE43、CACHE47、CACHE48 にそれぞれの絶対パスを設定してください。基底の復元には従来の第43版の環境と第47・48版の検査済み差分を使います。これらの全基底や Mathlib はこのZIPに含めていません。proofs/ の3つのZIPは下の PROOFS61=1 で展開されます。
+H3_Parents61.tar.zst の SHA256 は 94835cebb9aeb6f6f1a28aebf7446df747d573a8b130ee218ef74df9fd616f5d です。次は D と H を絶対パスで設定し、アーカイブのある場所で実行してください。
+  P=$(mktemp -d)
+  echo '94835cebb9aeb6f6f1a28aebf7446df747d573a8b130ee218ef74df9fd616f5d  H3_Parents61.tar.zst' | sha256sum -c -
+  tar --zstd -xf H3_Parents61.tar.zst -C "$P"
+  H3WORK="$H" DOT60="$P" PROOFS61=1 bash "$D/check61.sh"
+元の190アーカイブを使う場合は tar 展開の代わりに python3 "$D/fromArchives.py" "$P" /絶対パス/親アーカイブの保存先 を実行できます。reference/full.tsv と pinned.sha256 が850本の正本です。primary.tsv と raw.sha256 は直前の844本の記録です。44本の共通の直接依存の照合には common.sha256 を使います。共通部分を含めた全6,356本のソースを新たにビルドする手順ではありません。以前と異なる ThirdArithmetic、ThirdCells、ThirdSquare は conflicts.tsv に記載し、実親側の primary を先に検索します。既存のファイルを上書きしません。
+
+3　合格の確認
+check61.sh は作業用フォルダーを新規に作り、上の4モジュールを順に strict と別プロセスの leanchecker -v で検査します。実親を含む全上流を再検査したという意味ではありません。再 import で exactRoot の型と標準3公理だけの出力を確認し、現行の親を使った別ディレクトリでの再現に成功した段階で、初めてそちらの公式台帳への採用を判断してください。
+旧版 Joint58 の未受理ファイル DotThirdFifth58 と DotFinalSix58 では、FA条件の先頭の空白を区切りと誤認し guard が空になりました。その2本は使用せず、今回の guard の明示されたソースを用いてください。検査済みの Coupled52 は変更していません。

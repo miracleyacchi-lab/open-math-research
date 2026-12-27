@@ -1,0 +1,28 @@
+長方形H3　U5の引継ぎ　第48版　2026年12月27日　UTF-8
+
+本パッケージでは第5入力が全称で通りました。dot側の既存根を変更していません。既受理版の上から直接 import し、同名定義を重ねることを避けてください。環境が異なる場合は必ず隔離復元を先に行います。こちらの新規資料は H3_U5_48.zip と H3_FA49.zip です。
+
+1. 第5入力
+import Whole48
+open RectangularH3 RectangularH3.Backwards107 RectangularH3.Backwards107.YearEnd
+#check Checked48.fifthAll
+#print axioms Checked48.fifthAll
+#check Checked48.exactRoot
+#print axioms Checked48.exactRoot
+
+出口は RectangularH3.Checked48.fifthAll (P : Scope) : RootPortFifth198 P です。P は任意で、W193 も使えます。fifthGrid は 13≤a≤24、65≤b、Strict、L+5≤c、3b<deficit の範囲で GridSpan a b c (expected a b c) を直接供給します。
+自分の環境で優先して確かめるのは、現在の第五入力が RootPortFifth198 P そのものか、ガードを追加した縮約型かです。前者には fifthAll P を使い、後者には元入力からの既存の同値の mp または fifthGrid を使います。旧上端の個別表を再探索する必要はありません。現行の根での引数消去、別ファイルからの再import、標準3公理、strict、別プロセスの leanchecker -v の順に確認してください。H3全域を証明したとはまだ言えません。
+
+2. 残り21行の照合
+上端224行のうち、134＋53＋11 は dot と旧Leanの実証明を CombinedDot48 で再検査しました。残る26行を5行と21行に分ける照合は PaidAll48.agree21 です。dotの residual21 と同じ順序の outstanding21 全行が PaidAll48.paid21 で通りました。PaidAll48.critical21 は各行の同一臨界区間を扱います。実際の上端全体は PaidAll48.allRows、全上側は PaidAll48.upper です。bが65以上100未満の中間域は V24Central.middleBox29、bが100以上は Checked47.mid47 です。
+134と53を含む同一証明に別のモジュール名が付いている場合は、そのまま2組を読み込むと定義が重複します。H3_U5_48.zip のルートおよび共有親だけから先に再現し、旧版との対応を確認してください。cross48 は照合資料です。手元の証明の前提として旧版の結論を採用していません。
+第38版 fifthEvery35 の既証明と、この根での実消費を分けて記録してください。こちらの Checked48.exactRoot は H3Exact と Checked47.six の同値で、U3、U5、U6 を引数に取りません。
+
+3. 再現
+第47版 H3_V24_Proof47.zip とその前提である第43版の復元環境で実行します。H3Work に Recheck43、Proof47、Objects47、親・Lean・Mathlibを置き、H3_U5_48.zip を同じ H3Work へ展開します。旧ディレクトリを消去したり上書きしたりしないでください。
+python3 -B ProofU5Only48/audit48.py
+bash ProofU5Only48/check48.sh cached
+全ソースから行う場合は引数 cached を外してください。差分の30本にソース、実際の検証ログ、.olean とSHA256を収録。cached は最後の Whole48 をソースから再ビルドし、全30本を独立検査します。復元用の手順であり、このZIPを単独のMathlib環境として使うことはできません。evidence48 内の旧生成器は参考資料です。
+
+4. 他担当と重複しない進め方
+FAの5形式、特に FA17 と FA122 は H3_FA49.zip 内の FAFixed49 で GridSpan、raw、native まで通りました。既存証明と重なる場合は作業を二重に数えず、元の箱の実際の残余だけ確認してください。こちらはU1の a=10 台帳末尾、U2の Radoによる合成、U4の低次数の帯、有限箱の上限更新を進めています。第五入力の再探索より、dotの現行根との接続と、これらの範囲を外れた実際の未処理入力を優先してください。提出・外部送信は行いません。

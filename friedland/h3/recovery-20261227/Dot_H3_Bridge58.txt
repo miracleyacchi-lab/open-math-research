@@ -1,0 +1,17 @@
+長方形H3　公式FA122直後の親でU3・U5を同時に消費する手順　2026年12月27日
+固定した根は 17時58分版の NineInput-V24-20261227-1758-FA122-Official.ja.tsv に対応する。現行の根や既存台帳は上書きせず、別ディレクトリで実行してください。
+
+最優先の作業
+1. このZIPに含む Coupled52.lean が使う Checked43.AllThird43.third と Checked48.fifthAll はどちらも任意の Scope を取ります。前者は ConsumeThird47 で、14条件を保持する原U3型にも接続済みです。U5の26点の探索をやり直す前に、まずこの二本の親ごとの取込を判定してください。
+2. reference のFA122取込後の親とその実依存を使って、DotThirdFifth58.lean を検査してください。親は ActualOriginalH3AfterTheTrueFA122RawPointOnVerifiedParent461942FADec27、元の raw SHA256 は 0535eccf7cacedb1d706e9bd5466e645e7022411bc5c4f8dc60f32653d67a28a。FA122親、461942fa親、その前のFirstThroughFifthの3ソースから条件を読み取りました。U1、U2の二つの義務、U4、有限三箱のガードを保持し、U3、U5を除きます。新しい親に変わった場合は最新の定理型に合わせて適用してください。
+3. FA212、FA143には既存の FAFixed49 の GridSpan 19 21 43 212、GridSpan 14 19 36 143 が使えます。TwoGrids58.lean はこの2点だけを除外します。DotFinalSix58.lean は両方の処理を同時に行います。FA122はすでに公式で除外されているため繰り返しません。他のガードを外したり、FA全域を閉じたものと数えたりしないでください。
+
+確認済みの範囲
+status.tsv が各ファイルの正本です。Coupled52 は任意のScopeに対する適用と論理結合までを strict と独立Kで確認済みです。prior は公式の親同値です。新しい幾何仮定は取りません。DotThirdFifth58 と DotFinalSix58 は公式親を読み込む実適用のソースです。こちらでは公式側の全親を復元できず実適用は未検査です。新しい公式受理数の加算は、実親からの厳密ビルド、別プロセスでの leanchecker、再importでの公理と型、別dir復元の照合後に限ります。
+
+復元
+・sha256sum -c --quiet SHA256SUMS。Lean 4.33.1。proofs の3つのZIPは個別に解凍してください。第43版と第47版の基底、元の親とMathlibが別途必要です。同名の元の定義に代用モジュールは使わないでください。
+・LEAN_PATH は元の公式親とその実依存、共通の基底に加えて JointThird47、ProofU5Only48/ObjectsU5、DotFA54/FiveFA49/cache を含めます。既存のオブジェクト名が異なり同じ宣言名が衝突した場合は、その宣言のソースと依存が一致するかを確認し、重複する側の import を揃えてから消費してください。
+・bash verify.sh supply は Coupled52 のみ、bash verify.sh universal は TwoGrids58 まで、bash verify.sh official はU3とU5の実適用、bash verify.sh all は全4本です。確認用に毎回空のディレクトリを作ります。
+・reference/reach.tsv は手元で取得したソースの import 名とオブジェクト候補の照合です。gap は手元の探索範囲での不足、conflict は同名異ハッシュ候補で、公式環境での不足や定理の誤りを表しません。この台帳は未知の親より先を数えていません。公式のSHA指定を優先してください。
+・成果の報告には、消費した親のraw SHA、残余の型、実行ログとそのSHA、未解消の親または衝突宣言、最新の九入力の内訳を記載してください。
