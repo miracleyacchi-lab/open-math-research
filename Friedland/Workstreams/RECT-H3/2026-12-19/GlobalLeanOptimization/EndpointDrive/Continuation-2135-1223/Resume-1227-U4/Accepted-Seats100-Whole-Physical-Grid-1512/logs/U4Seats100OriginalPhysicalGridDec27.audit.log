@@ -1,0 +1,12 @@
+@Seats100.grid : ∀ {a b t : ℕ},
+  13 ≤ a →
+    100 ≤ b →
+      u5OriginalRealTwoPacketSeatsDec26 a b t →
+        U5PositiveLowPhysicalCoreDec26 a b t →
+          have c := L a b + t;
+          GridSpan a b c (expected a b c)
+'RectangularH3.Backwards107.YearEnd.Seats100.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m8.193s
+user	0m4.716s
+sys	0m3.474s
