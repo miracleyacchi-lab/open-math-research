@@ -1,0 +1,25 @@
+RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.all_six_real_postquotient_edges_certify_the_three_original_left_rows_and_three_actual_left_inverses_at_the_prescribed_696_marks_dec27 : ∀
+  (j : Fin 3),
+  RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.realLeft j *
+        RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.earlierProjected j =
+      0 ∧
+    RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.realLeft j *
+          RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.actualLateProjected j =
+        RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.oneTerminal j ∧
+      RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.realEarlyInverse j *
+          RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.earlierProjected j =
+        1
+'RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.all_six_real_postquotient_edges_certify_the_three_original_left_rows_and_three_actual_left_inverses_at_the_prescribed_696_marks_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.the_three_native_matched_senders_and_the_true_last_sender_at_the_prescribed_696_marking_leave_no_joint_vector_in_their_six_actual_postquotient_equations_dec27 : ∀
+  (z : Fin 3 → Fin 3 → RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.K)
+  (w : Fin 3 → RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.K),
+  (∀ (j : Fin 3),
+      (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.earlierProjected j).mulVec (z j) +
+          (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.actualLateProjected j).mulVec w =
+        0) →
+    w = 0 ∧ ∀ (j : Fin 3), z j = 0
+'RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.the_three_native_matched_senders_and_the_true_last_sender_at_the_prescribed_696_marking_leave_no_joint_vector_in_their_six_actual_postquotient_equations_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
