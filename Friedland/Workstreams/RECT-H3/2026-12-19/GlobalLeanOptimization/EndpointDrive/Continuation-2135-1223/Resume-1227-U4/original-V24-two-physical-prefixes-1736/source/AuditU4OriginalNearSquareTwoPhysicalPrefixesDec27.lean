@@ -1,0 +1,4 @@
+import U4OriginalNearSquareTwoPhysicalPrefixesDec27
+open RectangularH3 RectangularH3.Backwards107 RectangularH3.Backwards107.YearEnd
+#check @RectangularH3.V24Central.grid_of_two_prefixes
+#print axioms RectangularH3.V24Central.grid_of_two_prefixes

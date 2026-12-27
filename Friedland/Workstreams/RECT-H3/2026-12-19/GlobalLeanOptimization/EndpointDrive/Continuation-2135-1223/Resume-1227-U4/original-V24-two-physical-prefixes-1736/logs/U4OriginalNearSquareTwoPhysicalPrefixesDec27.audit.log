@@ -1,0 +1,21 @@
+@V24Central.grid_of_two_prefixes : ∀ {a b c r : ℕ} {Q : Type u_1} [inst : Fintype Q] [DecidableEq Q],
+  Fintype.card Q = c →
+    ∀ (k : Q → ℕ),
+      ∑ q, k q = r →
+        a ≤ b →
+          (∀ (q : Q), k q < a) →
+            ∀ (β α : Equiv.Perm Q) (x : Q → ℕ),
+              (∀ (q : Q), β q ≠ q ∧ β ((Equiv.symm α) q) ≠ q ∧ β q ≠ β ((Equiv.symm α) q)) →
+                ∀ (p : ℕ),
+                  (∀ (q : Q), p ≤ k q) →
+                    (∀ (q : Q), 2 * x q ≤ p * (p - 1)) →
+                      (∀ (q : Q), k (β q) + p ≤ a - k q) →
+                        (∀ (q : Q),
+                            (a - k q) * (b - k q) ≤
+                              r - k q + (k (β q) * (k (β q) - 1) - 2 * x q) + 2 * x ((Equiv.symm α) q)) →
+                          GridSpan a b c r
+'RectangularH3.V24Central.grid_of_two_prefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m13.961s
+user	0m7.550s
+sys	0m6.369s
