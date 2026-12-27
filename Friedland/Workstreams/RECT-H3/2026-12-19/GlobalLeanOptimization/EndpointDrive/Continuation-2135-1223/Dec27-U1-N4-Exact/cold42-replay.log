@@ -1,0 +1,32 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+def RectangularH3.Backwards107.effectiveFloorRawPeriodHit560185 : ℕ → ℕ → ℕ → Prop :=
+fun a b c =>
+  ∃ k m p prime,
+    0 < k ∧
+      Nat.Prime prime ∧
+        c ≤ expected a b c ∧
+          k * expected a b c ≤ (k * m + p) * (expected a b c - c) ∧
+            ∃ e G x y,
+              Gale.M2FloorSupport2135 k m p G ∧
+                Gale.RawFieldDirect2135 (⇑e) (fun i t => ↑(G i t)) (fun u i => ↑(x u i)) fun u j => ↑(y u j)
+@the_true_n4_raw_floor_on_all_fields_has_only_five_physical_periods_and_every_survivor_saturates_its_actual_four_owner_cut_dec27 : ∀
+  {K : Type u_1} [inst : Field K] {k m p : ℕ},
+  0 < k →
+    k * 133 ≤ (k * m + p) * 101 →
+      ∀ (e : Fin (k * m + p) ↪ Fin 133) (G : Fin k → Fin (k * m + p) → K) (x y : Fin 133 → Fin 16 → K),
+        Gale.RawFieldDirect2135 (⇑e) G x y →
+          Gale.M2FloorSupport2135 k m p G →
+            N4ResidualFiveActualPairsDec27 k (k * m + p) ∧
+              Module.finrank K ↥(Gale.RawArbitraryFieldDimensionDec26.full x y) = 123 ∧
+                ∃ A S,
+                  (∀ (i : Fin 21) (j : Fin 4), A i ≠ S j) ∧
+                    ∑ i, Module.finrank K ↥(Gale.RawArbitraryFieldDimensionDec26.both x y (e (A i))) = 1953 ∧
+                      Module.finrank K ↥(⨅ j, Gale.RawArbitraryFieldDimensionDec26.both x y (e (S j))) = 15
+'RectangularH3.Backwards107.YearEnd.the_true_n4_raw_floor_on_all_fields_has_only_five_physical_periods_and_every_survivor_saturates_its_actual_four_owner_cut_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying U1ActualN4UnrestrictedFloorOnlyFiveExactPairsAndTheirTrueSaturatedFourPolarsDec27
+replaying U1N4ExactTwentySixFourColumnCornersAndFiveEqualityCasesDec27
+replaying U1OriginalFloorFourColumnRelationDec27
+replaying U1OriginalPhysicalFourColumnPolarChargeDec27
+exit=0
