@@ -1,0 +1,20 @@
+@RectangularH3.Gale.u2_shared_coefficients_on_one_true_beforemarked_native_rank_list_really_build_the_original_complete_grid_from_the_literal_postmark_fourteen_and_dimension_budget_dec27 : ∀
+  {a b c r h : ℕ} {X I Y J V : Type} [inst : Fintype X] [inst_1 : Fintype I] [inst_2 : Fintype Y] [inst_3 : Fintype J]
+  [inst_4 : AddCommGroup V] [inst_5 : Module ℂ V] [FiniteDimensional ℂ V],
+  h + c = r →
+    ∀ (slots : X × I ⊕ Y × J ≃ Fin r) (rows : X ⊕ Y ≃ Fin h) (px : Fin r → Fin a → ℂ) (py : Fin r → Fin b → ℂ)
+      (enc : V →ₗ[ℂ] Fin b → Fin a → ℂ),
+      Function.Injective ⇑enc →
+        ∀ (U : Fin r → Submodule ℂ V),
+          (∀ (p : Fin r) (f : Fin b → Fin a → ℂ), RectangularH3.Nodal.Ann px py p f → ∃ u ∈ U p, enc u = f) →
+            ∀ (Z : X → Submodule ℂ (I → V)) (D : Y → Submodule ℂ V),
+              (∀ (x : X) (m : I → V), (∀ (i : I), m i ∈ U (slots (Sum.inl (x, i)))) → ∑ i, m i = 0 → m ∈ Z x) →
+                (∀ (y : Y) (j : J), U (slots (Sum.inr (y, j))) ≤ D y) →
+                  (∀ (y : Y) (m : J → V),
+                      (∀ (j : J), m j ∈ U (slots (Sum.inr (y, j)))) → ∑ j, m j = 0 → ∀ (j : J), m j = 0) →
+                    ∑ x, Module.finrank ℂ ↥(Z x) ≤ ∑ y, Module.finrank ℂ (V ⧸ D y) →
+                      (∀ (x : X) (z : ↥(Z x)), z ≠ 0 → ∀ (y : Y), Submodule.span ℂ (Set.range ↑z) ⊔ D y = ⊤) →
+                        RectangularH3.GridSpan a b c r
+'RectangularH3.Gale.u2_shared_coefficients_on_one_true_beforemarked_native_rank_list_really_build_the_original_complete_grid_from_the_literal_postmark_fourteen_and_dimension_budget_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
