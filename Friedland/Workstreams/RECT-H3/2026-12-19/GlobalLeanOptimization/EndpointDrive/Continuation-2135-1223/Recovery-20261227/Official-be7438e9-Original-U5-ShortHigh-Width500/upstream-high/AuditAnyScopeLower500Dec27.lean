@@ -1,0 +1,8 @@
+import U5ExactRemainingHighExceptOriginalLower500AtAnyScopeDec27
+namespace RectangularH3.Backwards107.YearEnd
+example (P:Scope) :
+ RootPortFifth198 (U5RealRemainingHighDegreeOnAnyFifthScopeDec26 P) ↔
+ RootPortFifth198 (U5HighExceptActualWidth500Through37Dec27 P) :=
+ fifth_original_high_arm_iff_its_actual_remainder_after_lower500_dec27 P
+#print axioms fifth_original_high_arm_iff_its_actual_remainder_after_lower500_dec27
+end RectangularH3.Backwards107.YearEnd
