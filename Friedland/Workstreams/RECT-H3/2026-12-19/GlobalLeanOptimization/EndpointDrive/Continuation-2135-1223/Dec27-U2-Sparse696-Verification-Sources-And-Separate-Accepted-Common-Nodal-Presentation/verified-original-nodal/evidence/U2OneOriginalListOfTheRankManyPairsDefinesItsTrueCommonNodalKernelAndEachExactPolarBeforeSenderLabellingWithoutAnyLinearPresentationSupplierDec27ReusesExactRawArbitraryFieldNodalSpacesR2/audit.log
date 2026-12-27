@@ -1,0 +1,7 @@
+@RectangularH3.Gale.u2_original_nodal_ann_has_a_unique_literal_representation_in_the_actual_common_tensor_coefficient_kernel_and_exact_fixed_owner_polar_dec27 : ∀
+  {a b r : ℕ} (px : Fin r → Fin a → ℂ) (py : Fin r → Fin b → ℂ) (p : Fin r) (F : Fin b → Fin a → ℂ),
+  RectangularH3.Nodal.Ann px py p F ↔
+    ∃! v, v ∈ RectangularH3.Gale.u2_genuine_owner_polar_within_the_fixed_original_nodal_kernel_dec27 px py p ∧ ↑v = F
+'RectangularH3.Gale.u2_original_nodal_ann_has_a_unique_literal_representation_in_the_actual_common_tensor_coefficient_kernel_and_exact_fixed_owner_polar_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
