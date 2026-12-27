@@ -1,0 +1,118 @@
+@Seats100.packets : ∀ {a b t : ℕ},
+  13 ≤ a →
+    100 ≤ b →
+      u5OriginalRealTwoPacketSeatsDec26 a b t →
+        U5PositiveLowPhysicalCoreDec26 a b t →
+          have c := RectangularH3.L a b + t;
+          have R := RectangularH3.expected a b c;
+          have M := RectangularH3.EarlyTransport46.balancedOwner100 a R;
+          have d := RectangularH3.EarlyTransport46.thirdDegree100 a b R;
+          have N := finRotate a;
+          have ell := fun g => c - b - d ((Equiv.symm N) g);
+          have sig := R * (RectangularH3.L a b + c) - a * b * c;
+          ∃ A B,
+            (∀ (i : Fin a), A i + B i = RectangularH3.PaperPencil.nativeSupplyU6 a b R i) ∧
+              (∀ (i : Fin a), A i + B ((Equiv.symm N) i) = RectangularH3.PaperPencil.nativeZtoTwoU6 a b c R sig i) ∧
+                ∀ (i : Fin a),
+                  ∃ P Q z,
+                    (P ++ Q).sum + (2 * d i + 1) = M i ∧
+                      (∀ u ∈ P ++ Q, d i + 1 ≤ u ∧ u ≤ 2 * d i + 1) ∧
+                        2 * d i + 1 ≤ ell (N (N i)) ∧
+                          2 * d i + 1 ≤ ell (N (N (N i))) ∧
+                            z ≤ d i * (2 * d i + 1) ∧
+                              A i = d i * P.sum + z ∧ B i = d i * Q.sum + (d i * (2 * d i + 1) - z)
+'RectangularH3.Backwards107.YearEnd.Seats100.packets' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Seats100.realSize : ∀ {a b t : ℕ},
+  13 ≤ a →
+    100 ≤ b →
+      u5OriginalRealTwoPacketSeatsDec26 a b t →
+        U5PositiveLowPhysicalCoreDec26 a b t →
+          ∀ (g : Fin a),
+            have c := RectangularH3.L a b + t;
+            have r := RectangularH3.expected a b c;
+            have M := RectangularH3.EarlyTransport46.balancedOwner100 a r;
+            have dp := RectangularH3.EarlyTransport46.thirdDegree100 a b r ((Equiv.symm (finRotate a)) g);
+            let s := M g + M ((Equiv.symm (finRotate a)) g);
+            (∀ (i : Fin a), M i ≤ b) ∧
+              (∀ (i : Fin a), b - M g ≤ M i) ∧
+                s = b + dp ∧
+                  s ≤ c ∧
+                    c - s = c - b - dp ∧
+                      ∀ (both : Fin (M g) ⊕ Fin (M ((Equiv.symm (finRotate a)) g)) ↪ Fin r),
+                        have fixed := finSumFinEquiv.symm.toEmbedding.trans both;
+                        ∃ Z0 Q,
+                          RectangularH3.Packet.QuotientSplit (RectangularH3.Packet.labels Z0 ⇑fixed) Q ∧
+                            ∀ (Z : Matrix (Fin r) (Fin c) ℂ),
+                              (∀ (z : Fin (M g) ⊕ Fin (M ((Equiv.symm (finRotate a)) g))), Z (both z) = Z0 (both z)) →
+                                Function.Surjective (RectangularH3.Packet.labels Z ⇑fixed).mulVec ∧
+                                  RectangularH3.Packet.QuotientSplit (RectangularH3.Packet.labels Z ⇑fixed) Q
+'RectangularH3.Backwards107.YearEnd.Seats100.realSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Seats100.places : ∀ {a b t : ℕ},
+  13 ≤ a →
+    100 ≤ b →
+      u5OriginalRealTwoPacketSeatsDec26 a b t →
+        U5PositiveLowPhysicalCoreDec26 a b t →
+          ∀ (g : Fin a),
+            have c := RectangularH3.L a b + t;
+            have r := RectangularH3.expected a b c;
+            have P := Equiv.symm (finRotate a);
+            have M := RectangularH3.EarlyTransport46.balancedOwner100 a r;
+            let s := M g + M (P g);
+            let e := c - s;
+            have k := b - M g;
+            have sig := r * (RectangularH3.L a b + c) - a * b * c;
+            ∀ (A B : Fin a → ℕ),
+              (∀ (i : Fin a), A i + B (P i) = RectangularH3.PaperPencil.nativeZtoTwoU6 a b c r sig i) →
+                ∀ (both : Fin (M g) ⊕ Fin (M (P g)) ↪ Fin r),
+                  have fixed := finSumFinEquiv.symm.toEmbedding.trans both;
+                  let O := { z // z ∉ Set.range ⇑both };
+                  ∀ (n : ℕ) (p : Fin n → ℕ),
+                    let R := (i : Fin n) × Fin (p i);
+                    have Don := Fin (M (P (P g))) ⊕ Fin (M (P (P (P g))));
+                    ∀ (don : Don ↪ O) (sel : R ↪ Don),
+                      have pin := sel.trans don;
+                      ∀ (_pos : (i : Fin n) → Fin (p i) ↪ Fin e) (arms : (i : Fin n) → Fin (p i) → ℕ),
+                        (∀ (i : Fin n) (j : Fin (p i)), arms i j ≤ 15) →
+                          ∑ i, ∑ j, arms i j = A (P (P g)) + B (P (P (P g))) →
+                            ∃ Q sl,
+                              have load := fun u => ∑ i, ∑ j, if (sl i) j = u then 1 + arms i j else 0;
+                              (∀ (u : Fin e), load u ≤ k) ∧
+                                ∃ fill Z,
+                                  RectangularH3.Packet.QuotientSplit (RectangularH3.Packet.labels Z ⇑fixed) Q ∧
+                                    (∀ (j : R), Matrix.vecMul (Z ↑(pin j)) Q = 1 ((sl j.fst) j.snd)) ∧
+                                      ∀ (j : (u : Fin e) × Fin (k - load u)), Matrix.vecMul (Z ↑↑(fill j)) Q = 1 j.fst
+'RectangularH3.Backwards107.YearEnd.Seats100.places' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Seats100.singleSplit : ∀ {a b t : ℕ},
+  13 ≤ a →
+    100 ≤ b →
+      u5OriginalRealTwoPacketSeatsDec26 a b t →
+        U5PositiveLowPhysicalCoreDec26 a b t →
+          have c := RectangularH3.L a b + t;
+          have r := RectangularH3.expected a b c;
+          have M := RectangularH3.EarlyTransport46.balancedOwner100 a r;
+          have d := RectangularH3.EarlyTransport46.thirdDegree100 a b r;
+          have N := finRotate a;
+          have ell := fun g => c - b - d ((Equiv.symm N) g);
+          have sig := r * (RectangularH3.L a b + c) - a * b * c;
+          ∃ A B P Q side,
+            (∀ (i : Fin a), A i + B i = RectangularH3.PaperPencil.nativeSupplyU6 a b r i) ∧
+              (∀ (i : Fin a), A i + B ((Equiv.symm N) i) = RectangularH3.PaperPencil.nativeZtoTwoU6 a b c r sig i) ∧
+                ∀ (i : Fin a),
+                  (P i ++ Q i).sum + (2 * d i + 1) = M i ∧
+                    (∀ w ∈ P i ++ Q i, d i + 1 ≤ w ∧ w ≤ 2 * d i + 1) ∧
+                      2 * d i + 1 ≤ ell (N (N i)) ∧
+                        2 * d i + 1 ≤ ell (N (N (N i))) ∧
+                          d i ≤ 15 ∧
+                            b - M (N i) + d i = M i ∧
+                              ∑ x, d i + ∑ j, RectangularH3.PaperPencil.actualSingleSplitPerMarkArms1225 (side i) j =
+                                  A i ∧
+                                ∑ x, d i +
+                                    ∑ j,
+                                      RectangularH3.PaperPencil.actualSingleSplitPerMarkArms1225 (fun j => !side i j)
+                                        j =
+                                  B i
+'RectangularH3.Backwards107.YearEnd.Seats100.singleSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m7.248s
+user	0m4.218s
+sys	0m3.018s
