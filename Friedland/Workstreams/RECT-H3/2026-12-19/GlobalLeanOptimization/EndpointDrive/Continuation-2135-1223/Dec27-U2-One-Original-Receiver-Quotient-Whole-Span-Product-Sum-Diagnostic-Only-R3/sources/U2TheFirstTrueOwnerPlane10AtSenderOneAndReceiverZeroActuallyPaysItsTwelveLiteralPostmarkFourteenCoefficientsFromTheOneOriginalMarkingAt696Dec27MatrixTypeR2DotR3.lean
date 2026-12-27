@@ -1,0 +1,11 @@
+import U2TheLiteralFactorForEveryActualOriginalPostmarkFourteenAt696IsTheSameReceiverQuotientTimesItsSevenDimensionalOriginalOwnerPlaneTimesItsUnchangedSenderKernelCoordinatesDec27MatrixTypeR2
+import U2TheTrueOriginalMarkedSevenOwnerMatricesOnEachOfTheTwelveAt696PayTheFullPostmarkFourteenNotJustAChosenSlopeAtSender1AndReceiver0Dec27MatrixTypeR2DotR3
+namespace RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.S1R0
+open Matrix
+set_option maxHeartbeats 7500000
+set_option maxRecDepth 24000
+theorem first_true_marked_owner10_has_the_twelve_specified_entries_only_from_its_genuine_receiver_quotient_owner_seven_plane_and_sender_kernel_at_the_same_696_marking:
+ ∀j:Fin 4×Fin 3,genuinePhysicalPostmarkFourteenFlat696 0 0 0 j=actualFlat 0 j:=by
+ have h:∀j:Fin 4×Fin 3,ZMod.val (genuinePhysicalPostmarkFourteenFlat696 0 0 0 j)=ZMod.val (actualFlat 0 j):=by decide +kernel
+ exact fun j=>ZMod.val_injective 1009 (h j)
+end RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.S1R0
