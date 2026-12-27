@@ -1,0 +1,51 @@
+RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.the_original_seven_floor_supported_gale_rows_at_the_696_physical_marking_give_the_identical_seven_rows_on_the_same_74_active_free_cells_dec27 : ∀
+  (F : Fin 74 → Fin 55 → Fin 14 → RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.K),
+  (∀ (z : Fin 7) (j : Fin 55) (i : Fin 14),
+      ∑ k, RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.coefficient z k * F k j i = 0) →
+    ∀ (z : Fin 7) (t : Fin 74),
+      ∑ k,
+          RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.coefficient z k *
+            RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.actualFreeCoordinates696 (F k) t =
+        0
+'RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.the_original_seven_floor_supported_gale_rows_at_the_696_physical_marking_give_the_identical_seven_rows_on_the_same_74_active_free_cells_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.the_actual_original_sparse_696_native_floor_raw_directness_follows_from_each_real_owner_forward_presentation_and_the_joint_seven_identical_equations_without_a_global_det_supplier_dec27 : ∀
+  (N : Fin 74 → Matrix (Fin 74) (Fin 7) RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.K),
+  (∀ (k : Fin 74) (F : Fin 55 → Fin 14 → RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.K),
+      (∀ (t : Fin 696),
+          ∑ j,
+              RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.headY t j *
+                ∑ i, RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.headX t i * F j i =
+            0) →
+        (∀ (i : Fin 14),
+            ∑ j,
+                RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.headY
+                    (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.mark k) j *
+                  F j i =
+              0) →
+          (∀ (j : Fin 55),
+              ∑ i,
+                  RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.headX
+                      (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.mark k) i *
+                    F j i =
+                0) →
+            (∃ v,
+                RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.actualFreeCoordinates696 F =
+                  (N k).mulVec v) ∧
+              (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.actualFreeCoordinates696 F = 0 →
+                F = 0)) →
+    (∀ (m : Fin 74 → Fin 7 → RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.K),
+        (∀ (z : Fin 7) (t : Fin 74),
+            ∑ k,
+                RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.coefficient z k *
+                  (N k).mulVec (m k) t =
+              0) →
+          ∀ (k : Fin 74), m k = 0) →
+      RectangularH3.Gale.RawFieldDirect2135 (⇑RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.mark)
+        RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.coefficient
+        RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.headX
+        RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.headY
+'RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.the_actual_original_sparse_696_native_floor_raw_directness_follows_from_each_real_owner_forward_presentation_and_the_joint_seven_identical_equations_without_a_global_det_supplier_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
