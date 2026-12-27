@@ -1,0 +1,33 @@
+{
+  "stage": "Only checker soundness and actual word-factor meaning at owner07, not checked success of the 242 rows or GridSpan",
+  "objects": [
+    {
+      "name": "ExactOriginalFA22FullRectangularOrdinaryRowScanDec27R3",
+      "source": "6dad4b1bd32f37f4914adcab0dd831f1b5169366971e18aa7e2e55f2f7b5932b",
+      "object": "a6c3ee9fc9c802e3fc1a0558f673e436f35360083c321dd4e6f823a1e9f8a054",
+      "strict": "seconds=2.706 rssKiB=2960564",
+      "kernel": "seconds=3.235 rssKiB=2539164"
+    },
+    {
+      "name": "FA22NegativeActualPackedOwner07Dec27R4",
+      "source": "8f1fe07467f0e51e06528f529f81fa60516f846c1f310ff45495005dd766454f",
+      "object": "1e13ecdfd7401aea44f6fb4e201265a6adc5d23c5fa051713582379ab3c81325",
+      "strict": "seconds=4.528 rssKiB=2979000",
+      "kernel": "seconds=3.968 rssKiB=2540944"
+    }
+  ],
+  "base": "Lean4.33.1, original3807, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474",
+  "excluded": "22-row lump trial exhausted 3.35 GB; no success, no replay. Original compiled full-point proof acquired and prioritized.",
+  "extra": {
+    "archive": "H3-FA22-True-Physical-Rectangular-Field-Row-Soundness-and-Original-Receiver07-Word-Meaning-Dec27.tar.xz",
+    "sha256": "9da242e41ba3cfd07fcc3f9c5dbb92e45b97f2a42b0b909b228dcdd402f990fc",
+    "bytes": 3608144,
+    "library_file_id": "libfile_fde3_f-7b8210ea2c808191a2da0545c17e783b_d793ecd50af08191a0a41d7e23b43661",
+    "file_id": "file_00000000f06c92a79aabbea8e13128cc",
+    "actual_member_readback": 95,
+    "member_source": "proof/<module>.lean",
+    "member_object": "proof/<module>.olean",
+    "restore": "COLD.sh on fixed base",
+    "note": "Soundness lemmas only. 22-row run OOM; no mathematical failure, no accepted 22-row certificate. Do not repeat."
+  }
+}
