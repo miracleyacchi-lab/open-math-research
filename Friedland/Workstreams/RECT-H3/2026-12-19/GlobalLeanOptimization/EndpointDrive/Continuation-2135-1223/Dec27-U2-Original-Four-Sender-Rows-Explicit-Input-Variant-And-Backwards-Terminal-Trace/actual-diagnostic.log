@@ -1,0 +1,38 @@
+U2TheSevenActualMixedFloorRowsAtThe696MarksTranslateLiterallyIntoFourNativeSenderKernelAndThreeReceiverBlockEquationsOnAllTheSameOwnerCoordinatesDec27CW2.lean:67:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (nativeUnweightedOwnerBlock696 ?lab *ᵥ flattenOriginalSenderCoordinates696 ?lab ?u) ?i
+in the target expression
+  (nativeUnweightedOwnerBlock696 (senderLabel696 z) *ᵥ senderInputs696 z u) i = 0 i
+
+case refine_1
+u : Fin 74 → Fin 7 → K
+all : ∀ (z : Fin 7) (i : Fin 74), ∑ t, coefficient z t * (ownerTruePlane696 t *ᵥ u t) i = 0
+hs :
+  ∀ (i : Fin 74),
+    (∀ (y : Fin 3),
+        ∑ i_1,
+            (ownerTruePlane696 (literal696slot (Sum.inr (Sum.inl (y, i_1)))) *ᵥ
+                u (literal696slot (Sum.inr (Sum.inl (y, i_1)))))
+              i =
+          0) ∧
+      ∑ i_1,
+            (ownerTruePlane696 (literal696slot (Sum.inr (Sum.inr i_1))) *ᵥ u (literal696slot (Sum.inr (Sum.inr i_1))))
+              i =
+          0 ∧
+        ∀ (y : Fin 3),
+          ∑ i_1, (ownerTruePlane696 (literal696slot (Sum.inl (y, i_1))) *ᵥ u (literal696slot (Sum.inl (y, i_1)))) i +
+                ∑ i_1,
+                  genuineMatchedChoice696 y i_1 *
+                    (ownerTruePlane696 (literal696slot (Sum.inr (Sum.inl (y, i_1)))) *ᵥ
+                        u (literal696slot (Sum.inr (Sum.inl (y, i_1)))))
+                      i +
+              (ownerTruePlane696 (literal696slot (Sum.inr (Sum.inr 0))) *ᵥ u (literal696slot (Sum.inr (Sum.inr 0)))) i =
+            0
+rblock : ∀ (j : Fin 3), originalReceiverBlock696 j = nativeUnweightedOwnerBlock696 (concreteReceiverSlot696 j)
+sblock : ∀ (z : Fin 4), unweightedOriginalSenderBlock696 z = nativeUnweightedOwnerBlock696 (senderLabel696 z)
+wblock :
+  ∀ (j : Fin 3),
+    weightedOriginalMatchedBlock696 j = genericOwnedFullRow696 (concreteMatchedSlot696 j) (genuineMatchedChoice696 j)
+matchLab : ∀ (j : Fin 3), senderLabel696 (matchedNumber696 j) = concreteMatchedSlot696 j
+z : Fin 4
+i : Fin 74
+⊢ (nativeUnweightedOwnerBlock696 (senderLabel696 z) *ᵥ senderInputs696 z u) i = 0 i
