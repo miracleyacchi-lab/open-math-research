@@ -1,0 +1,35 @@
+{
+  "scope": "Fully stored original checked finite A212 physical witness via delta bytes.",
+  "recovery": "Fetch each part at its pinned Git commit. Decode its base64 data, verify slice and aggregate SHA256, then verify SHA256SUMS inside the reconstructed original archive.",
+  "entries": [
+    {
+      "git": "c0af76e8e71bbab71f62eab301b065446192f6b4",
+      "archive": "H3-FA212-Actual-Source-Object-Original-Physical-Stage-Stem64-Dec27.tar.xz",
+      "bytes": 197000,
+      "sha256": "34d5b726a1e2b94c389adc503edac5b73ba652d694fabd2cdccfdf22f4254d2c",
+      "file_id": "file_00000000643092a7be111fe2b688f49d",
+      "library_file_id": "libfile_fde3_f-c4702ef919b88191b8429695f5789a86_d793ecd50af08191a0a41d7e23b43661",
+      "remote_verified_members": 18,
+      "scope": "FA212 true previously W193 and current G missed; this is only the actual original Stem64 proof, exact type, independent checker. No claimed full Grid before genuinely checked FASolved19; no integrated root unless separately adopted.",
+      "lean": "4.33.1",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "remaining_full_input": true,
+      "parts": [
+        {
+          "member": "part-00-00.json",
+          "commit": "65e228af6ff9c8a8ac04a9b607c2eb19595dac94",
+          "offset": 0,
+          "bytes": 196608,
+          "sha256": "5de64090215c5a0b68cdf1b6ab4edba4469b0dde5117431660479bdf33b5525c"
+        },
+        {
+          "member": "part-00-01.json",
+          "commit": "2eb45efe85a4a2827326c54fc110cec5599aef33",
+          "offset": 196608,
+          "bytes": 392,
+          "sha256": "06fd4b03c6507b47f5de96df1305a5b6bb9c6f79327931c9f8f3fa1f44a46141"
+        }
+      ]
+    }
+  ]
+}
