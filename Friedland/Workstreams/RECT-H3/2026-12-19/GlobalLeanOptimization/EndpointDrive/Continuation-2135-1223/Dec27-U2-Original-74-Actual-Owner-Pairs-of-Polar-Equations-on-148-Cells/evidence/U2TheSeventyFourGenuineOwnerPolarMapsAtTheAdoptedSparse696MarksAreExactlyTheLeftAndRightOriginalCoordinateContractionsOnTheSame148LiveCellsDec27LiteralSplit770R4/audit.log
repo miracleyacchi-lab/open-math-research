@@ -1,0 +1,27 @@
+RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.each_true_polar_equation_on_the_first_seventyfour_original_marks_uses_the_literal_left_and_right_coordinate_contractions_of_the_same_148_native_live_entries_dec27 : ∀
+  (k : Fin 74) (F : Fin 55 → Fin 14 → RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.K),
+  (∀ (t : Fin 622),
+      F (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.deadPair t).1
+          (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.deadPair t).2 =
+        0) →
+    (∀ (j : Fin 55),
+        ∑ q,
+            RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.actualSparsePolarLeft696 k j q *
+              F (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.livePair q).1
+                (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.livePair q).2 =
+          ∑ i,
+            RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.headX
+                (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.mark k) i *
+              F j i) ∧
+      ∀ (i : Fin 14),
+        ∑ q,
+            RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.actualSparsePolarRight696 k i q *
+              F (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.livePair q).1
+                (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.livePair q).2 =
+          ∑ j,
+            RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.headY
+                (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.mark k) j *
+              F j i
+'RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.each_true_polar_equation_on_the_first_seventyfour_original_marks_uses_the_literal_left_and_right_coordinate_contractions_of_the_same_148_native_live_entries_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
