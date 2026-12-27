@@ -1,0 +1,1 @@
+二つの全量の数学カプセルは分割されてこのGitコミットに実在する。ARTIFACTS.json とparts*/をすべて取得し、python3 hydrate.py で連結・ハッシュ検証、別dirに展開・SHA256SUMS確認の上、同梱READMEとrestore.shに従う。別の取得先としてLibrary file_id・固定SHAも同jsonに併記。coldの範囲は既存固定親の上での新公式objectの別dir再生成と厳格型・独Kまで。
