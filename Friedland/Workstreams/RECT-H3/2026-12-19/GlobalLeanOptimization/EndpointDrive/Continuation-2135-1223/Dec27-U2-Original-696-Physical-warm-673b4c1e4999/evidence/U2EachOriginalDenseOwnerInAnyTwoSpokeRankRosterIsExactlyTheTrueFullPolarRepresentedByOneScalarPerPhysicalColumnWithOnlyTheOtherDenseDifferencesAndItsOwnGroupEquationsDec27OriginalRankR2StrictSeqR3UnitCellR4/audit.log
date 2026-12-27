@@ -1,0 +1,15 @@
+@RectangularH3.Gale.TwoSpokePhysicalMarkingDec27.original_marked_dense_owner_of_any_two_spoke_native_roster_iff_one_scalar_per_column_its_own_group_budgets_and_the_original_pairwise_mark_differences : ∀
+  {K : Type} [inst : Field K] {a b n r : ℕ} (g : Fin b → Fin a)
+  (e : RectangularH3.Gale.TwoSpokePhysicalMarkingDec27.Roster n g ≃ Fin r) (X : Fin n → Fin a → K)
+  (Y : Fin n → Fin b → K) (t : Fin n) (F : RectangularH3.Gale.RawArbitraryFieldDimensionDec26.Bank K (a + 1) b),
+  F ∈
+      RectangularH3.Gale.RawArbitraryFieldDimensionDec26.both
+        (RectangularH3.Gale.TwoSpokePhysicalMarkingDec27.allSpokeX e X)
+        (RectangularH3.Gale.TwoSpokePhysicalMarkingDec27.allSpokeY e Y) (e (Sum.inl t)) ↔
+    ∃ h,
+      F = RectangularH3.Gale.TwoSpokePhysicalMarkingDec27.SpokeTable g (X t) h ∧
+        (∀ (i : Fin a), RectangularH3.Gale.TwoSpokePhysicalMarkingDec27.groupBill g (Y t) h i = 0) ∧
+          ∀ (s : Fin n), ∑ j, Y s j * ((X s (g j) - X t (g j)) * h j) = 0
+'RectangularH3.Gale.TwoSpokePhysicalMarkingDec27.original_marked_dense_owner_of_any_two_spoke_native_roster_iff_one_scalar_per_column_its_own_group_budgets_and_the_original_pairwise_mark_differences' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
