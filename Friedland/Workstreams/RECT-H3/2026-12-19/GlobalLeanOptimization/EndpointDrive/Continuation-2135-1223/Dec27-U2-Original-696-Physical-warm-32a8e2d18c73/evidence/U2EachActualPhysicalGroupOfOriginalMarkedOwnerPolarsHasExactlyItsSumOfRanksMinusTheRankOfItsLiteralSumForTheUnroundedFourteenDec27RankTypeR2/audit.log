@@ -1,0 +1,16 @@
+@RectangularH3.Gale.u2_the_kernel_of_the_literal_sum_on_the_actual_owner_planes_and_their_physical_sum_have_exactly_the_total_owner_rank_dec27 : ∀
+  {K V I : Type} [inst : Field K] [inst_1 : AddCommGroup V] [inst_2 : Module K V] [FiniteDimensional K V]
+  [inst_4 : Fintype I] (U : I → Submodule K V),
+  have Z := Submodule.pi Set.univ U ⊓ (∑ i, LinearMap.proj i).ker;
+  Module.finrank K ↥Z + Module.finrank K ↥(⨆ i, U i) = ∑ i, Module.finrank K ↥(U i)
+'RectangularH3.Gale.u2_the_kernel_of_the_literal_sum_on_the_actual_owner_planes_and_their_physical_sum_have_exactly_the_total_owner_rank_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RectangularH3.Gale.u2_exact_directness_at_every_marked_owner_of_one_group_iff_its_original_sum_loses_no_dimension_dec27 : ∀
+  {K V I : Type} [inst : Field K] [inst_1 : AddCommGroup V] [inst_2 : Module K V] [FiniteDimensional K V]
+  [inst_4 : Fintype I] (U : I → Submodule K V),
+  (∀ (f : I → V), (∀ (i : I), f i ∈ U i) → ∑ i, f i = 0 → ∀ (i : I), f i = 0) ↔
+    ∑ i, Module.finrank K ↥(U i) = Module.finrank K ↥(⨆ i, U i)
+'RectangularH3.Gale.u2_exact_directness_at_every_marked_owner_of_one_group_iff_its_original_sum_loses_no_dimension_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
