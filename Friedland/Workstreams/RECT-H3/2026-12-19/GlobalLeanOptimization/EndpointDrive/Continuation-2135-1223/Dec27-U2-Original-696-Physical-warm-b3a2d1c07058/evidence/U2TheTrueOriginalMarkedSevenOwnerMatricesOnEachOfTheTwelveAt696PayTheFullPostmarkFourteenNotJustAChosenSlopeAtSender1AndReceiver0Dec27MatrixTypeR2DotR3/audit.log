@@ -1,0 +1,10 @@
+RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.S1R0.every_original_sender_direction_has_four_dimensional_range_on_this_specified_eleven_block_table : ∀
+  (z : Fin 3 → RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.K),
+  z ≠ 0 →
+    Submodule.span RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.K
+        (Set.range fun i t =>
+          ∑ b', RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.S1R0.actualFlat i (t, b') * z b') =
+      ⊤
+'RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.S1R0.every_original_sender_direction_has_four_dimensional_range_on_this_specified_eleven_block_table' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
