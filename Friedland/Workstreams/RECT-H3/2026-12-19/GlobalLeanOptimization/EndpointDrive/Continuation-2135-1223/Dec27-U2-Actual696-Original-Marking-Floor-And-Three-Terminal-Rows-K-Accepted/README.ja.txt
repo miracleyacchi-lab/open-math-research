@@ -1,0 +1,1 @@
+新規の空ディレクトリで展開しSHA256SUMSを照合。統一manifestとBank89、selected物理親のpinを用意し、固定runtimeをPATH、正本.oleanのディレクトリをLEAN_PATHに設定。replay-differential.pyが各親SHA照合、元源から同一raw再構成、型/公理表示、独立カーネルによる検証を逐次行う。完全offline総展開ではない。型で必要とされる条件を取り除いたと解釈しない。
