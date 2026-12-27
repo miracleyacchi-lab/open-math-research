@@ -1,0 +1,1 @@
+元Library差分 0fec4b5fcc41…を実取得、SHA256SUMS検査後、別ディレクトリで通常strict→正確型・許容3公理→独立K。全objectが原受理SHAに一致。全オフライン展開ではない。元ソース・objectは元差分を使用。

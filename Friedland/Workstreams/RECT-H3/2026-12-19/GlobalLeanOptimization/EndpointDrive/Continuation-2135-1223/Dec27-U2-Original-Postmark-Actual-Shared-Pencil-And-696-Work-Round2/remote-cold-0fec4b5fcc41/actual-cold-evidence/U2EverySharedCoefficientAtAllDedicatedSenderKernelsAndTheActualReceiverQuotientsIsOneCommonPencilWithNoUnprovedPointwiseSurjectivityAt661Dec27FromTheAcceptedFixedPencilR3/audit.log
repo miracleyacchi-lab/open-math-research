@@ -1,0 +1,11 @@
+@RectangularH3.Gale.u2_one_table_of_all_additional_row_coefficients_makes_the_original_gale_sum_injective_once_all_actual_nonzero_private_senders_pass_their_own_original_fourteen_at_each_receiver_dec27 : ∀
+  {V I X Y : Type} [inst : AddCommGroup V] [inst_1 : Module ℂ V] [FiniteDimensional ℂ V] [inst_3 : Fintype I]
+  [inst_4 : Fintype X] [inst_5 : Fintype Y] (Z : X → Submodule ℂ (I → V)) (D : Y → Submodule ℂ V),
+  ∑ x, Module.finrank ℂ ↥(Z x) ≤ ∑ h, Module.finrank ℂ (V ⧸ D h) →
+    (∀ (x : X) (z : ↥(Z x)), z ≠ 0 → ∀ (h : Y), Submodule.span ℂ (Set.range ↑z) ⊔ D h = ⊤) →
+      ∃ g,
+        Function.Injective
+          ⇑((RectangularH3.Gale.u2_original_shared_equation_array_on_the_surviving_private_sender_kernels_dec27 Z D) g)
+'RectangularH3.Gale.u2_one_table_of_all_additional_row_coefficients_makes_the_original_gale_sum_injective_once_all_actual_nonzero_private_senders_pass_their_own_original_fourteen_at_each_receiver_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

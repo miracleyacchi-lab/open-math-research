@@ -1,0 +1,6 @@
+@RectangularH3.Gale.u2_the_real_ambient_receiver_dual_on_a_full_quotient_coordinate_array_is_zero_if_its_restriction_to_the_sender_field_coordinate_array_is_zero_dec27 : ∀
+  {B L : Type} [inst : Field B] [inst_1 : Field L] [inst_2 : Algebra B L] (K : IntermediateField B L) {q : ℕ}
+  (ell : (Fin q → L) →ₗ[L] L), (∀ (x : Fin q → ↥K), (ell fun j => ↑(x j)) = 0) → ell = 0
+'RectangularH3.Gale.u2_the_real_ambient_receiver_dual_on_a_full_quotient_coordinate_array_is_zero_if_its_restriction_to_the_sender_field_coordinate_array_is_zero_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
