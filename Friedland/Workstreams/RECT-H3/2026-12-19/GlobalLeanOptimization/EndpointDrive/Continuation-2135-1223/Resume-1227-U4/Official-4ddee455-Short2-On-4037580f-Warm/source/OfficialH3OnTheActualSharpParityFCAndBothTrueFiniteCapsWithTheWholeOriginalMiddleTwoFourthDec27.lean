@@ -1,0 +1,26 @@
+import ActualOriginalFiniteCOnlyAboveTheSharpParityFloorOnTheWholeOriginalFourthAndBothGenuineFiniteCapsDec27
+import U4OriginalShort2WholeMiddleTwoAsActualEveryScopeDec27
+namespace RectangularH3.Backwards107.YearEnd
+
+def FirstThroughFifthOnTheSharpParityFCWithOriginalMiddleTwoAndInitialFourDec27 : Prop :=
+ First198OutsideOddAndHighWithExactLowerTest (Native200Second.preservingEveryOldFirstConditionOutsideTheWholeTrueNewElevenBySixteenBank ActualOnlyFirst200ExcludedScopeDec26) directNaturalFirstCrossing ∧
+ (U2Second199Outside1225
+   (fun a b c => U2FullyPaid679AndTrueScalar661Dec26 a b c ∨ U2UnpaidActualHighAxisStratumDec25 a b c) (everyScopeOutsideTheTrueOriginalBank89Dec27 RemainingActualLiteral679FA47TrueNineAndFourShortFivePDec26) ∧
+  U2OriginalHighNonpayAtAllTrueVariableIntegerPivotsDec26 (everyScopeOutsideTheTrueOriginalBank89Dec27 RemainingActualLiteral679FA47TrueNineAndFourShortFivePDec26)) ∧
+ Third198AfterKeepingAllFourteenGuardsAndTheTwoTrueOldNineUpperCongruenceFamiliesDec26 (strongestOriginalThirdBox600By1213Dec27 (everyScopeOutsideTheTrueOriginalBank89Dec27 RemainingActualLiteral679FA47TrueNineAndFourShortFivePDec26)) ∧ RootPortFourth198 (fun a b c=>(((fun a b c=>(FourthTrueResidualAfterDualComplete16PeakAndBothOriginalChartsDec27 (everyScopeOutsideTheTrueOriginalBank89Dec27 (fun a b c=>(RemainingActualLiteral679FA47TrueNineAndFourShortFivePDec26 a b c ∧ ¬ActualOriginalSixMarkWideSectorDec27 a b c) ∧ ¬ActualFourthQuadraticUpperRegionDec27 a b c))) a b c ∧ ¬OriginalInitialFourActualPaidScopeDec27 a b c))) a b c ∧ ¬OriginalPaid27MiddleTwoDec27 a b c) ∧
+ RootPortFifth198 (FifthOnlyNotPaidAtEitherOriginalExtendedOrRun28Dec27 (onlyTrueOriginalFifthHighOutsideCompleteNarrowAndBothGenuineUpperGeometriesDec27 (trueUnpaidFifthAtBothFiniteArmsAndOutsideTheOriginalElevenRankIntervalsDec27 (FifthHighOutsideTheEntireActualMiddleForWidths500Dec27 RemainingActualLiteral679FA47TrueNineAndFourShortFivePDec26))))
+
+def OriginalRemainingWithTheOriginalMiddleTwoOnTheSharpParityFCDec27 : Prop :=
+ FirstThroughFifthOnTheSharpParityFCWithOriginalMiddleTwoAndInitialFourDec27 ∧
+ BoxExceptActual199 ActualLiteral679FA47TrueNineUpperAndFourShortFiveAllSixDec26 (fun a b r=>(RegularTightFiniteInputDec27 (ActualFiniteTwoChecksAndOriginalSixUnpaidDec27 NativeFiniteAAfterf41a4041Dec27)) a b r ∧ r≤1045) ∧
+ BoxExceptActual199 ActualLiteral679FA47TrueNineUpperAndFourShortFiveAllSixDec26 (fun a b r=>(RegularTightFiniteInputDec27 (ActualFiniteTwoChecksAndOriginalSixUnpaidDec27 NativeFiniteBAfterf41a4041Dec27)) a b r ∧ r≤7195) ∧
+ BoxExceptActual199 ActualLiteral679FA47TrueNineUpperAndFourShortFiveAllSixDec26 (fun a b r => (RegularTightFiniteInputDec27 (ActualFiniteTwoChecksAndOriginalSixUnpaidDec27 ActualFiniteCShortNarrowBelow25116AndOutsidePeakDec27)) a b r ∧ ¬exactWholePhysicalInitialFourByOneAxisFloorDec27 a b (smallRankHigh0225 a b r))
+
+theorem original_h3_after_the_true_original_middle_two_fourth_and_every_other_live_sharp_parity_finite_slot_dec27 : H3Exact ↔ OriginalRemainingWithTheOriginalMiddleTwoOnTheSharpParityFCDec27 := by
+ have fourth := fourth_at_every_actual_scope_is_exactly_nonpay_for_original_middle_two_dec27 (((fun a b c=>(FourthTrueResidualAfterDualComplete16PeakAndBothOriginalChartsDec27 (everyScopeOutsideTheTrueOriginalBank89Dec27 (fun a b c=>(RemainingActualLiteral679FA47TrueNineAndFourShortFivePDec26 a b c ∧ ¬ActualOriginalSixMarkWideSectorDec27 a b c) ∧ ¬ActualFourthQuadraticUpperRegionDec27 a b c))) a b c ∧ ¬OriginalInitialFourActualPaidScopeDec27 a b c)))
+ have ff : FirstThroughFifthOnTheActualFiniteCapsWithTheEntireOriginalInitialFourDec27 ↔ FirstThroughFifthOnTheSharpParityFCWithOriginalMiddleTwoAndInitialFourDec27 :=
+   and_congr Iff.rfl (and_congr Iff.rfl (and_congr Iff.rfl (and_congr fourth Iff.rfl)))
+ exact original_h3exact_after_the_single_parity_sharp_finite_c_guard_on_the_adopted_checked_root_dec27.trans (and_congr ff Iff.rfl)
+#check @original_h3_after_the_true_original_middle_two_fourth_and_every_other_live_sharp_parity_finite_slot_dec27
+#print axioms original_h3_after_the_true_original_middle_two_fourth_and_every_other_live_sharp_parity_finite_slot_dec27
+end RectangularH3.Backwards107.YearEnd
