@@ -1,0 +1,33 @@
+@upTo135 : ∀ {a b c : ℕ},
+  480 ≤ a →
+    a ≤ b →
+      b ≤ 2 * a →
+        102 * b ≤ (c - L a b - 9) ^ 2 →
+          c + 135 ≤ 2 * L a b → ∃ t m D sig A S g w v, Cert a b c (expected a b c) t m D sig A S g w v
+'RectangularH3.V24Central.upTo135' depends on axioms: [propext, Classical.choice, Quot.sound]
+@nearSquare : ∀ {a b c : ℕ},
+  480 ≤ a → a ≤ b → b ≤ 2 * a → 102 * b ≤ (c - L a b - 9) ^ 2 → c + 135 ≤ 2 * L a b → GridSpan a b c (expected a b c)
+'RectangularH3.V24Central.nearSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.V24Central.original_high_middle_pays_the_native_full75_actual_genuine_hit_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.V24Central.original_high_near_square_pays_the_native_full75_actual_genuine_hit_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@original_full75_native_hit_is_in_the_already_excluded_actual_G_dec27 : ∀ {a b c : ℕ},
+  rosterFull75ActualHit1353 a b c → ActualLiteral679FA47TrueNineUpperAndFourShortFiveAllSixDec26 a b c
+'RectangularH3.Backwards107.YearEnd.original_full75_native_hit_is_in_the_already_excluded_actual_G_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@original_high_middle_and_near_square_true_remaining_arithmetic_shape_dec27 : ∀ {a b c : ℕ},
+  Strict a b c →
+    RemainingActualLiteral679FA47TrueNineAndFourShortFivePDec26 a b c →
+      (220 ≤ a → 480 ≤ b → c + 135 ≤ 2 * L a b → 2 * (c - L a b) < b) ∧
+        (480 ≤ a → b ≤ 2 * a → c + 135 ≤ 2 * L a b → (c - L a b - 9) ^ 2 < 102 * b)
+'RectangularH3.Backwards107.YearEnd.original_high_middle_and_near_square_true_remaining_arithmetic_shape_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+real	0m16.199s
+user	0m8.395s
+sys	0m7.581s
