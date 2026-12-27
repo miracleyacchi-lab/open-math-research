@@ -1,0 +1,24 @@
+@original_marked_raw_Gale_is_iff_joint_injectivity_on_the_original_polar_spaces_dec27 : ∀ {K : Type u_1}
+  [inst : Field K] {a b r n k : ℕ} (e : Fin n ↪ Fin r) (g : Fin k → Fin n → K) (x : Fin r → Fin a → K)
+  (y : Fin r → Fin b → K),
+  RawFieldDirect2135 (⇑e) g x y ↔
+    Function.Injective ⇑(pi fun z => trueOriginalPhysicalGaleRowAtEachFixedIndex e x y (g z))
+'RectangularH3.Backwards107.YearEnd.original_marked_raw_Gale_is_iff_joint_injectivity_on_the_original_polar_spaces_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def RectangularH3.Gale.M2FloorSupport2135.{u_1} : {V : Type u_1} →
+  [Zero V] → (k m p : ℕ) → (Fin k → Fin (k * m + p) → V) → Prop :=
+fun {V} [Zero V] k m p G =>
+  ∀ (z : Fin k) (t : Fin (k * m + p)), (↑t < ↑z * m → G z t = 0) ∧ (k * m ≤ ↑t → ↑t < k * m + p * ↑z / k → G z t = 0)
+def RectangularH3.Backwards107.effectiveFloorRawPeriodHit560185 : ℕ → ℕ → ℕ → Prop :=
+fun a b c =>
+  ∃ k m p prime,
+    0 < k ∧
+      Nat.Prime prime ∧
+        c ≤ expected a b c ∧
+          k * expected a b c ≤ (k * m + p) * (expected a b c - c) ∧
+            ∃ e G x y,
+              M2FloorSupport2135 k m p G ∧
+                RawFieldDirect2135 (⇑e) (fun i t => ↑(G i t)) (fun u i => ↑(x u i)) fun u j => ↑(y u j)
+
+exit=0 elapsed=2.453
