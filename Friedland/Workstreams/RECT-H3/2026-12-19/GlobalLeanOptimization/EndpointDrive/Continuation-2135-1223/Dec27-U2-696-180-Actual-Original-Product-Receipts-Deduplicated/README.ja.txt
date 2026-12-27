@@ -1,0 +1,1 @@
+旧#133の正証人②14×55×630、696標点（622基底対）、7行／74列・有限体1009。次はここから元RawFieldDirect2135までのLean証明を消費する。これは全域閉鎖・cutではない。原入力はGit 302fcb45bb6b5ff473df7533a848d5fdc0e0a079の25dc9443…にある。全分割を同じ空ディレクトリに展開し、python verify-and-recover-the-exact-180-receipts.py <展開先> [別の180個のnpz復元先]。省略時は書込なしで各積・原npzのSHAを完全照合。
