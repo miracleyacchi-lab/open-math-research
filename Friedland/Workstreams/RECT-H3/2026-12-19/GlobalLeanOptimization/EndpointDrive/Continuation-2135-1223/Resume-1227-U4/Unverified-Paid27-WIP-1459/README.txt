@@ -1,0 +1,17 @@
+Only unverified selected original-source WIP, 2026-12-27.
+Do not treat any of these local source drafts as accepted.
+Direct original parents reused without recalculation:
+U5V24AuthenticAbbreviationAttributesFor562OriginalValuesDec27
+6b25ca54cd813da7bbe6fdb45836bef73d2de3320cde0e832dd4a023873650d3
+FC16OriginalV24FrameGridMathematicalBodyDec27
+5d2b929dbd24d085d3212728fb58b4cda107951fa3288b06904a7d9e6f76c263
+SlimFifthDegree13ArithmeticDec27
+8a1063a6fb8c999367d286b22c21cc3fcbd4c2b1ed1c975ef4e4786340ff9084
+FC16OriginalSharpAFromSameCachedPolynomialInequalityDec27
+11fca9b68124dbb871f1ea875c9e6a30bf33d8ff8f5b5e40652a16ad923a5f45
+U4FourthExactOutsideOriginalComplete16PeakAndDualDec27
+52722ce2dedaa107b27c28687c1c04fd5d31623802b165f426a6d6af44b345c5
+Toolchain Lean4.33.1 / fixed Mathlib 0df444a360eaa60ab8c11dca51a86af692955474.
+Original source in external PaperPackage38 and Cache40C trim40; accepted shared physical med/high sources in previous exact archives.
+New bridge only after strict, exact signatures, allowed axioms, independent K, remote/cold.
+Do not run duplicated accepted proof computation. Shared-memory lock remains mandatory.
