@@ -1,0 +1,22 @@
+@V24Central.heightRatio : ∀ {a b c t m r D p q : ℕ},
+  25 ≤ a →
+    0 < b →
+      a + b - 2 + t = c →
+        14 ≤ t →
+          expected a b c = r →
+            r / a = m → 2 * m = b + D → 0 < D → 1 ≤ p → p ≤ 8 → p * b ≤ q * (a + b - 2 + c) → p * D ≤ q * t
+'RectangularH3.V24Central.heightRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+@V24Central.seats2 : ∀ {a b t m D K : ℕ},
+  25 ≤ a →
+    2 * a ≤ b →
+      100 ≤ b →
+        14 ≤ t →
+          3 * a ≤ b ∨ 20 ≤ t →
+            2 * m = b + D →
+              K = b - (m + 1) →
+                D < 14 → 5 * D ≤ 2 * t → (b < 3 * a → 8 * D ≤ 3 * t) → (D + 2) * a ≤ b + D + K * (t - D - 4)
+'RectangularH3.V24Central.seats2' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m8.458s
+user	0m4.877s
+sys	0m3.586s
