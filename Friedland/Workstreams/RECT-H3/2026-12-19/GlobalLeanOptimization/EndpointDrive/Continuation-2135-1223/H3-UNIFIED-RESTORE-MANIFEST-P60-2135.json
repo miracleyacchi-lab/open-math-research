@@ -1,6 +1,6 @@
 {
   "format": "H3 unified restore manifest v1",
-  "checkpoint": "2026-12-27 15:24 JST",
+  "checkpoint": "2026-12-27 15:27 JST",
   "research_branch": "miracleyacchi-lab/open-math-research:research/rect-h3-global-lean-plan-20261219",
   "fixed_toolchain": {
     "lean": "4.33.1",
@@ -319,8 +319,8 @@
       "location": "ChatGPT Library / exact filename",
       "library_file_id": "libfile_fde3_f-e22014184ee08191a2e2048c535ad98d_d793ecd50af08191a0a41d7e23b43661",
       "file_id": "file_000000008fbc9212b77b94218a630695",
-      "verification": "Actual Git receipt437fc36e9771544e191c79b81f80ebfd59fb96ea and remote17/17 exact; actual cold pending.",
-      "classification": "Official candidate module OfficialTwoNativeRankBoundsA1045B7195WithEveryOtherGenuinePortFrom0FC18F7FDec27 : H3Exact ↔ OriginalRemainingAfterTheTwoSharperNativeFiniteCapsOn0fc18f7fDec27, strict12.229/type10.780 std3/K19.197 rawcaba90c66de63edfb769921c7876d6d773e568feada0f8d9cb9c601ba4757958 source57f3fdb2723189ec58d943295a3788a78caca8cbf9bf8b89dc54ceef0668a966. Only native A/B new r≤1045/7195, first five and FC unchanged. Cold not yet adopted.",
+      "verification": "Actual Git receipt437fc36e9771544e191c79b81f80ebfd59fb96ea and remote17/17 exact; actual cold pending. Actual Git full raw source/object59e40e50c850cd7490c35f30810468d928958282 and distinct cold same raw/actual remote accepted.",
+      "classification": "Official adopted module OfficialTwoNativeRankBoundsA1045B7195WithEveryOtherGenuinePortFrom0FC18F7FDec27 : H3Exact ↔ OriginalRemainingAfterTheTwoSharperNativeFiniteCapsOn0fc18f7fDec27, strict12.229/type10.780 std3/K19.197 rawcaba90c66de63edfb769921c7876d6d773e568feada0f8d9cb9c601ba4757958 source57f3fdb2723189ec58d943295a3788a78caca8cbf9bf8b89dc54ceef0668a966. Only native A/B new r≤1045/7195, first five and FC unchanged. Cold verified and adopted15:25.",
       "stage": "delta-2973-H3-Formal-Both-True-Finite-A1045-B7195-On-Adopted-0fc18f7f-Warm-Dec27.tar.xz"
     },
     {
@@ -355,6 +355,29 @@
       "verification": "Actual remote17/17 exact.",
       "classification": "U2 original complex same columns (12) nonzero minor over extension descends to sender field actual quotient bound finrank(V/X)+j*d+m≤E, no assumed external dimension supplier. strict4.311/type2.325/K6.840 raw27ce441cd0cd7f6925ff2989bb6d77c893595f18ca25976298b213ea68b7ea9a. Full696 native point Grid pending.",
       "stage": "delta-2976-H3-U2-Independent-K-Verified-Genuine-Genuine-Unrounded-Complex-Twelve-Descends-To-Unaugmented-Actual-Sender-Field-Quotient-after-Certified-4975-Dec27.tar.xz"
+    },
+    {
+      "archive": "H3-Formal-Both-True-Finite-A1045-B7195-On-Adopted-0fc18f7f-Cold-Dec27.tar.xz",
+      "sha256": "763a4e3edabac14f1ee4c3eea9de1c18fd1b2b4ec3b4910ea2cf0231bfccdbba",
+      "bytes": 14504,
+      "location": "ChatGPT Library / exact filename",
+      "library_file_id": "libfile_fde3_f-f73038b378c08191894d2088439a702f_d793ecd50af08191a0a41d7e23b43661",
+      "file_id": "file_00000000956492128b8a2c6f0056f874",
+      "verification": "Actual remote17/17 exact; Git raw da6c5217853f09f1e6b2761ce1d767a155921da8 and receipt00e24ca38ec56346a3d48e700da9e435d3c0eac9.",
+      "classification": "Actual special A1045/B7195 official on0fc separate source ordinary11.254 same raw caba90c6/exact type11.535 standard3/independentK19.184 all exit0. Adopted15:25. Only original finite A and B shrunk, other slots stable.",
+      "stage": "delta-2977-H3-Formal-Both-True-Finite-A1045-B7195-On-Adopted-0fc18f7f-Cold-Dec27.tar.xz"
+    },
+    {
+      "archive": "NineInput-V24-20261227-1525-AB-Sharper-Official.ja.tsv",
+      "sha256": "d6ac1558758febd6cb8d4f292e382b8dfe6edf8ea07ffd97a159bb9294efdf16",
+      "bytes": 105833,
+      "location": "ChatGPT Library / exact filename",
+      "library_file_id": "libfile_fde3_f-e0647de48bf481918693704828ed94f2_d793ecd50af08191a0a41d7e23b43661",
+      "file_id": "file_00000000b82c9212a9ac62b35b8172d9",
+      "verification": "Actual Git71c29edfd19e635965f03b4024c4cf754752581d and Library pinned bytes exact.",
+      "classification": "Exact V24 nine-input correspondence after actual sharper A/B caps. C, all infinite ports unchanged. Whole input U6 only1/9.",
+      "stage": "delta-2978-NineInput-V24-20261227-1525-AB-Sharper-Official.ja.tsv",
+      "git_commit": "71c29edfd19e635965f03b4024c4cf754752581d"
     }
   ],
   "provider_index": {
@@ -399,7 +422,7 @@
     "Pinned runtime PATH is mandatory for all separate-directory kernel runs: set H3_LEAN_BIN to the actual restored Lean 4.33.1 bin directory, export PATH=\"$H3_LEAN_BIN:$PATH\", verify command -v lean equals \"$H3_LEAN_BIN/lean\" and verify lean --version before running \"$H3_LEAN_BIN/leanchecker\". leanchecker launches a child named lean; invoking only the absolute leanchecker path does not guarantee the child is found. A PATH child-start error or lock admission timeout is NOT a mathematical failure and never warrants recompiling the object or rerunning a successful type audit. Keep actual object SHA and isolated overlay fixed.",
     "HISTORICAL P71 only: current_p71_shortest_root was older P71 hard-nine a7/eight before Chat199. Its contents are retained verbatim under historical_p71_hard_nine_shortest_root_preserved_1205. Old sufficient direction p71_latest_necessary_direction_1435 only for compatibility; use current_work_root for proof continuation, not the withdrawn old residue."
   ],
-  "proof_status": "LATEST 15:22 JST actual official0fc18f7f adopted after independently cold same-source/raw and std3 exact K. Fifth entire low arm removed, only high residual after full420 narrow middle, two actual upper bank mechanisms, known true original extended/run28. All other seven extant inputs maintained. Whole input U6 only1/9. Actual true witnessed scope cuts+5 since v395, P71 cut134 historical separate. Next finite A≤1045/B≤7195 exact joint source on current0fc issued, no concurrent stale official. Six active. External U3 proof43 not obtained; no duplicate finite. V24 fixed, no PR/submission/paper revisions. Full historical offline expansion not done.",
+  "proof_status": "LATEST 15:27 JST actual official caba90c6 adopted with same raw cold exact strict11.254/standard3/type11.535/K19.184; genuine finite A≤1045, B≤7195, C unchanged <=25116/b≤751/b<16a; all prior infinite conditions unchanged. Whole U6 only1/9, actual witnessed scope cuts+5 since395 (historical134 separate). Six active. U4 full original initial4/short2 proof in progress, actual Grid math warm accepted first five real stages. U5 true high residual only and next actual26 top list/large upper/central proof. U2 genuine original physical postmark math, U1 actual N4 and general bill proof, U3 shared Plan89/91 plus external43 source absent no repeated case proof. Frozen V24, no official submission/PR, full historical offline expansion not done.",
   "excluded_preview_or_duplicate_files": [
     "HIGH-2135-accepted.tar.gz",
     "THIRD-2135-RawMoving-A.tar.gz",
@@ -484,10 +507,10 @@
     "P70_shortest_import_s": 14.636,
     "P70_shortest_kernel_s": 2.566
   },
-  "revision": 469,
+  "revision": 470,
   "prior_manifest": {
-    "git_commit": "60aac6da723e1d10ca020ffc5b86f6fa692fc938",
-    "sha256": "699a5075a910e5508d8632ebe8ae207d00d06449284a0b74d7fac1edb0d12281"
+    "git_commit": "e1a04932b46a852927f9d9d750e8e626267a7a14",
+    "sha256": "9d50c9c0833841117b46ba8edf7e310f1ff04a737c6bc65c43e4dfb450005a2a"
   },
   "previous_shortest_root": {
     "status": "P69 exact shortest and separate root restore pending after priority M2 proof slot. P68 actual shortest and isolated real verification remain accepted, not presented as P69."
@@ -727,23 +750,25 @@
   },
   "manifest_serialization_20261225_1159": "Compact JSON to stay under GitHub text content size; all existing keys and record fields unchanged; immutable v209 is parent commit and Library version. No removal.",
   "current_work_root": {
-    "module": "OriginalH3OnTheVerifiedNativeFirstAndThreeFiniteCapsAfterAllFifthLowAll420AndBothUpperRealGeometriesDec27",
-    "theorem": "RectangularH3.Backwards107.YearEnd.official_h3_after_the_verified_true_first_all_three_finite_caps_and_the_whole_fifth_low_all_420_middle_and_both_real_top_banks_dec27",
-    "type": "H3Exact ↔ RemainingH3AfterFullFifthLowAll420TrueMiddleAndBothUpperIntervalMechanismsKeepingAllOtherGenuinePortsDec27",
-    "object_sha256": "0fc18f7fdcbc706151fc26122092e6d0af14b176277c7094f0b40f5326414013",
-    "sha256": "0fc18f7fdcbc706151fc26122092e6d0af14b176277c7094f0b40f5326414013",
-    "source_sha256": "95534dea4172c9c0e97a35788b849430eae46abcdf16f21c22d791f2363ae4f3",
-    "checked": "Ordinary strict15.972/exact type10.047 standard3/K18.099; remote46/46, Git2/2 exact. Separate remote source strict20.534 same raw/type11.678 standard3/independentK19.967 all exit0. Light parent exactly188 same types/bodies, unused4 omitted import-only compatible 0 decl, independent K17.948 and original420 K18.091 same raw.",
-    "archive": "H3-Official-Only-The-Fifth-High-With-All-Low-And-Entire-420-Narrow-And-Two-All-Owner-Top-Intervals-On-True-First-50FC4946-Dec27.tar.xz",
-    "archive_sha256": "ba6a3fa4600a0e818213065bda36df7dcd12e2304eed8ed03951349753267f65",
-    "library_file_id": "libfile_fde3_f-acd92e170f908191990cf1242002128f_d793ecd50af08191a0a41d7e23b43661",
-    "status": "Actual adopted15:21 on 50fc. Entire original low fifth port eliminated; exact physical all420 narrow central true unconditional, original top bank intervals 198/224 plus arbitrary true actual donor scopes and original extended/run28, only remaining fifth high. Other seven original extant ports unchanged. Whole U6 only1/9; true witnessed+5 after v395, no new numeric cut.",
+    "module": "OfficialTwoNativeRankBoundsA1045B7195WithEveryOtherGenuinePortFrom0FC18F7FDec27",
+    "theorem": "RectangularH3.Backwards107.YearEnd.original_h3exact_iff_same_everywhere_after_two_finite_rank_ceiling_improvements_on_0fc18f7f_dec27",
+    "type": "H3Exact ↔ OriginalRemainingAfterTheTwoSharperNativeFiniteCapsOn0fc18f7fDec27",
+    "object_sha256": "caba90c66de63edfb769921c7876d6d773e568feada0f8d9cb9c601ba4757958",
+    "sha256": "caba90c66de63edfb769921c7876d6d773e568feada0f8d9cb9c601ba4757958",
+    "source_sha256": "57f3fdb2723189ec58d943295a3788a78caca8cbf9bf8b89dc54ceef0668a966",
+    "checked": "Warm ordinary strict12.229/type10.780 standard3/K19.197, actual remote17/17 Git full raw59e40e50…; separate cold strict11.254 same raw/type11.535 standard3/K19.184 all exit0, actual remote17/17 and Git cold full raw and receipt.",
+    "archive": "H3-Formal-Both-True-Finite-A1045-B7195-On-Adopted-0fc18f7f-Warm-Dec27.tar.xz",
+    "archive_sha256": "a1a6d02864ae32fb734f47a0689d35d00aef47ba07cddfbd83d56e4b1352c368",
+    "library_file_id": "libfile_fde3_f-e22014184ee08191a2e2048c535ad98d_d793ecd50af08191a0a41d7e23b43661",
+    "status": "Actual adopted15:25 JST. Only A and B original finite scopes narrowed with r≤1045 and r≤7195 respectively; true original G and all old guards, FA13/22 exclusions, other first five and FC b<16a,b≤751,r≤25116 exact unchanged. U6 only closed1/9, genuine witnessed cuts+5 since v395. No new numeric cut for exact cap reductions.",
     "git_source": {
-      "commit": "bc69c7d6f2d3d4cee69dba77aa21832ced690d97",
-      "cold_commit": "fb6a26b3f1b7fdbe2f8f3b4638baaa0ce3c91b02",
-      "verification": "Actual warm Git2/2+Library46/46, cold Git2/2+Library13/13 exact."
+      "commit": "59e40e50c850cd7490c35f30810468d928958282",
+      "receipt": "437fc36e9771544e191c79b81f80ebfd59fb96ea",
+      "cold_commit": "da6c5217853f09f1e6b2761ce1d767a155921da8",
+      "cold_receipt": "00e24ca38ec56346a3d48e700da9e435d3c0eac9",
+      "verification": "Actual pinned warm/cold17/17 and full raw source/object exact."
     },
-    "cold_receipt_archive": "H3-Cold-Official-Same-Object-For-The-Fifth-High-Only-On-True-First-50FC4946-Dec27.tar.xz"
+    "cold_receipt_archive": "H3-Formal-Both-True-Finite-A1045-B7195-On-Adopted-0fc18f7f-Cold-Dec27.tar.xz"
   },
   "user_priority_correction_20261225_1214": {
     "file": "Dot_H3_v213_Correction(1).txt",
@@ -1005,7 +1030,7 @@
     "u2": "All actual pivot/path mark initial pencil and all Y on common gauged raw source K, d3 genuine width/divisibility entire critical GridSpan accepted, #48 remote. Strong both native charts actual standalone K, current root queue awaits U3.",
     "monitor": "6 existing tasks; environment temporary detach by clock wait reattached healthy original root and objects unchanged. Next wake 14:25 JST."
   },
-  "delta_catalog_total_count": 2976,
+  "delta_catalog_total_count": 2978,
   "delta_tail_first_record": 2950,
   "delta_catalog_shards": [
     {
@@ -4228,5 +4253,44 @@
     "U4": "Original four of eight initial4/short2 physical blocks accepted with actual remote. Mid4 short ticket issued15:23:30 after finite warm. Existing physical source reused.",
     "U5": "Actual high-only0fc official adopted. 224 table partition exact data198/26 no overlapping or missing, leftover widths a13:1,a18:1,a21:3,a24:21. Formal finite list equivalence and remaining original26 proof pending. Large upper165..399 via180 original interval proofs pending.",
     "finite": "Actual new caba90c6 warm root on adopted0fc official type/independentK accepted, remote17/17, cold pending. Three possible FA122/212/143 Proof38 direct source `¬ActualLiteral679FA47TrueNineUpperAndFourShortFiveAllSixDec26` matches current G*, actual historical Q193/rank/etc source available but latest quota/dual guard only numerical; exact original object closure missing; no new point/cut."
+  },
+  "historical_actual_root_v469_fifth_high_only_preserved": {
+    "module": "OriginalH3OnTheVerifiedNativeFirstAndThreeFiniteCapsAfterAllFifthLowAll420AndBothUpperRealGeometriesDec27",
+    "theorem": "RectangularH3.Backwards107.YearEnd.official_h3_after_the_verified_true_first_all_three_finite_caps_and_the_whole_fifth_low_all_420_middle_and_both_real_top_banks_dec27",
+    "type": "H3Exact ↔ RemainingH3AfterFullFifthLowAll420TrueMiddleAndBothUpperIntervalMechanismsKeepingAllOtherGenuinePortsDec27",
+    "object_sha256": "0fc18f7fdcbc706151fc26122092e6d0af14b176277c7094f0b40f5326414013",
+    "sha256": "0fc18f7fdcbc706151fc26122092e6d0af14b176277c7094f0b40f5326414013",
+    "source_sha256": "95534dea4172c9c0e97a35788b849430eae46abcdf16f21c22d791f2363ae4f3",
+    "checked": "Ordinary strict15.972/exact type10.047 standard3/K18.099; remote46/46, Git2/2 exact. Separate remote source strict20.534 same raw/type11.678 standard3/independentK19.967 all exit0. Light parent exactly188 same types/bodies, unused4 omitted import-only compatible 0 decl, independent K17.948 and original420 K18.091 same raw.",
+    "archive": "H3-Official-Only-The-Fifth-High-With-All-Low-And-Entire-420-Narrow-And-Two-All-Owner-Top-Intervals-On-True-First-50FC4946-Dec27.tar.xz",
+    "archive_sha256": "ba6a3fa4600a0e818213065bda36df7dcd12e2304eed8ed03951349753267f65",
+    "library_file_id": "libfile_fde3_f-acd92e170f908191990cf1242002128f_d793ecd50af08191a0a41d7e23b43661",
+    "status": "Actual adopted15:21 on 50fc. Entire original low fifth port eliminated; exact physical all420 narrow central true unconditional, original top bank intervals 198/224 plus arbitrary true actual donor scopes and original extended/run28, only remaining fifth high. Other seven original extant ports unchanged. Whole U6 only1/9; true witnessed+5 after v395, no new numeric cut.",
+    "git_source": {
+      "commit": "bc69c7d6f2d3d4cee69dba77aa21832ced690d97",
+      "cold_commit": "fb6a26b3f1b7fdbe2f8f3b4638baaa0ce3c91b02",
+      "verification": "Actual warm Git2/2+Library46/46, cold Git2/2+Library13/13 exact."
+    },
+    "cold_receipt_archive": "H3-Cold-Official-Same-Object-For-The-Fifth-High-Only-On-True-First-50FC4946-Dec27.tar.xz"
+  },
+  "current_nine_input_crosswalk_20261227_1527": {
+    "archive": "NineInput-V24-20261227-1525-AB-Sharper-Official.ja.tsv",
+    "sha256": "d6ac1558758febd6cb8d4f292e382b8dfe6edf8ea07ffd97a159bb9294efdf16",
+    "bytes": 105833,
+    "location": "ChatGPT Library / exact filename",
+    "library_file_id": "libfile_fde3_f-e0647de48bf481918693704828ed94f2_d793ecd50af08191a0a41d7e23b43661",
+    "file_id": "file_00000000b82c9212a9ac62b35b8172d9",
+    "verification": "Actual Git71c29edfd19e635965f03b4024c4cf754752581d and Library pinned bytes exact.",
+    "classification": "Exact V24 nine-input correspondence after actual sharper A/B caps. C, all infinite ports unchanged. Whole input U6 only1/9.",
+    "stage": "delta-2978-NineInput-V24-20261227-1525-AB-Sharper-Official.ja.tsv",
+    "git_commit": "71c29edfd19e635965f03b4024c4cf754752581d"
+  },
+  "progress_20261227_1527": {
+    "U1": "Four-bill base split after old memory fail: true four tiny obstructions strict2.992/type2.966/K3.497, first compressed row all k11 cases leading zero strict10.428/type2.909/K5.818. N4 actual 138 inverse and original120 physical rows approved, next concrete18 free tail. Whole1/9 unchanged.",
+    "U2": "New generic #133 arbitrary prime volume slack g<c implies original all r mark evaluation surjection and total excess owner dim≤g candidate, actual original14×55 g12 means surplus≤12 and min payment width74 implies at least62 saturated owners. Not K for new general bound. Actual §6.117 quotient and direct sender/receiver physical matrix rank supply K (whole696 still open).",
+    "U3": "Exact original Plan91 all positive integer q / owner d=qℓ necessary finite sum and max-degree condition actual on one original parent, strict4.977/type4.909/K7.084 std3 raw3c9ddaf3baed4ead85339a946dfecd3cde4a6ccd94b3f64974e778427ec50edd. No full Grid. External43 branch absent.",
+    "U4": "Original five blocks including mid4 full actual Grid 25≤a,4a≤b,L+13..L+27 strict10.020/type7.478/K18.171 raw0e912d9a… remote. Sixth actual initial4 source warm strict13.739 exact object9394c76014793569c4e2532650fee06fc2c1cb1300dd93ee71f8c5402d35f768; auxiliary multiline axiom grep exit66, actual standard3 logs; audit and K only corrected pending, no same strict repeat.",
+    "U5": "Current true high-only inherited. Next actual 5 upper original bank9 mark generalization and 224↔26 exact list, 165..399 180 interval actual original witnesses, central100..499 bare/pay identical def, true physical tag distinction with Nat subtraction zero saturation, mathematical drafts not K.",
+    "finite": "caba official adopted cold exact, all remote. FA17 original readout two intervals common27 actual coefficients, numeric352 compressed quotient and real multiword bound general K, full actual inverse and point W/G not yet. Existing FASolved14/15/19 exact current G* negation source, but local olean missing and latest residual guards verification needed, no fake cuts."
   }
 }
