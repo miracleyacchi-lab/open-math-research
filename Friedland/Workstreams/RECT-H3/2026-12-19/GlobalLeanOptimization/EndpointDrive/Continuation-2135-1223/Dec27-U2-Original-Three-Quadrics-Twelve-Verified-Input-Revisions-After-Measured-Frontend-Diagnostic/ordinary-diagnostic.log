@@ -1,0 +1,26 @@
+U2AtAnyGenuineMarkedSenderAndReceiverTwoFreeCoordinatesAndThreeActualTwoByTwoMinorsExcludeEveryNonzeroProjectivePairOverTheWholeFieldWithoutEnumeratingOneDirectionDec27.lean:16:27: error: Invalid argument name `s` for function `Finset.sum_congr`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `ι`: s̵ι̲
+  • `M`: s̵M̲
+  • `s₁`: s₁̲
+  • `s₂`: s₂̲
+  • `f`: s̵f̲
+  • `g`: s̵g̲
+  • `h`: s̵h̲
+U2AtAnyGenuineMarkedSenderAndReceiverTwoFreeCoordinatesAndThreeActualTwoByTwoMinorsExcludeEveryNonzeroProjectivePairOverTheWholeFieldWithoutEnumeratingOneDirectionDec27.lean:14:22: error: unsolved goals
+K A I : Type
+inst✝³ : Field K
+inst✝² : Fintype A
+inst✝¹ : Fintype I
+inst✝ : DecidableEq A
+F : Matrix I A K
+L : Matrix A I K
+U V : A → K
+f g : A
+cert : ∀ (i j : A), (((L * F) i j + if j = f then U i else 0) + if j = g then V i else 0) = if i = j then 1 else 0
+v : A → K
+hv : F *ᵥ v = 0
+i : A
+⊢ v i = U i * v f + V i * v g
+U2AtAnyGenuineMarkedSenderAndReceiverTwoFreeCoordinatesAndThreeActualTwoByTwoMinorsExcludeEveryNonzeroProjectivePairOverTheWholeFieldWithoutEnumeratingOneDirectionDec27.lean:30:23: error: unexpected token '('; expected ':=' or '|'
