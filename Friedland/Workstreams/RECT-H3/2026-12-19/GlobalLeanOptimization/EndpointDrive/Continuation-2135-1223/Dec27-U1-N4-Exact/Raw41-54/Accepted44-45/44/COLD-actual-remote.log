@@ -1,0 +1,85 @@
+@RectangularH3.Backwards107.YearEnd.original_marked_raw_Gale_is_iff_joint_injectivity_on_the_original_polar_spaces_dec27 : ∀
+  {K : Type u_1} [inst : Field K] {a b r n k : ℕ} (e : Fin n ↪ Fin r) (g : Fin k → Fin n → K) (x : Fin r → Fin a → K)
+  (y : Fin r → Fin b → K),
+  RectangularH3.Gale.RawFieldDirect2135 (⇑e) g x y ↔
+    Function.Injective
+      ⇑(LinearMap.pi fun z =>
+          RectangularH3.Backwards107.YearEnd.trueOriginalPhysicalGaleRowAtEachFixedIndex e x y (g z))
+'RectangularH3.Backwards107.YearEnd.original_marked_raw_Gale_is_iff_joint_injectivity_on_the_original_polar_spaces_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RectangularH3.Backwards107.YearEnd.N4Original041Dec27.the_recorded_original_supported_041_selector_has_both_true_floor_supports : RectangularH3.Gale.M2FloorSupport2135
+  41 0 54 RectangularH3.Backwards107.YearEnd.N4Original041Dec27.g
+'RectangularH3.Backwards107.YearEnd.N4Original041Dec27.the_recorded_original_supported_041_selector_has_both_true_floor_supports' depends on axioms: [propext]
+RectangularH3.Backwards107.YearEnd.N4Original041Dec27.the_original_marked_041_joint_kernel_alone_suffices_for_the_historical_gate_and_critical_grid_dec27 : Function.Injective
+    ⇑RectangularH3.Backwards107.YearEnd.N4Original041Dec27.M →
+  RectangularH3.Backwards107.effectiveFloorRawPeriodHit560185 16 16 32 ∧ RectangularH3.GridSpan 16 16 32 133
+'RectangularH3.Backwards107.YearEnd.N4Original041Dec27.the_original_marked_041_joint_kernel_alone_suffices_for_the_historical_gate_and_critical_grid_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RectangularH3.Backwards107.YearEnd.N4ExactRawLUDec27.exact_evaluation_at_all_the_original_product_marks_is_native_matrix_application_dec27 : ∀
+  {K : Type u_1} [inst : Field K] {a b r : ℕ} (x : Fin r → Fin a → K) (y : Fin r → Fin b → K)
+  (F : RectangularH3.Gale.RawArbitraryFieldDimensionDec26.Bank K a b),
+  (RectangularH3.Backwards107.YearEnd.N4ExactRawLUDec27.originalSimpleMarkRows x y).mulVec
+      (RectangularH3.Backwards107.YearEnd.N4ExactRawLUDec27.nativeFlat F) =
+    (RectangularH3.Gale.RawArbitraryFieldDimensionDec26.allmarks x y) F
+'RectangularH3.Backwards107.YearEnd.N4ExactRawLUDec27.exact_evaluation_at_all_the_original_product_marks_is_native_matrix_application_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RectangularH3.Backwards107.YearEnd.N4ExactRawLUDec27.exact_two_polar_system_uses_the_transposed_real_bank_entries_not_a_surrogate_dec27 : ∀
+  {K : Type u_1} [inst : Field K] {a b : ℕ} (X : Fin a → K) (Y : Fin b → K)
+  (F : RectangularH3.Gale.RawArbitraryFieldDimensionDec26.Bank K a b) (v : Fin b ⊕ Fin a),
+  (RectangularH3.Backwards107.YearEnd.N4ExactRawLUDec27.originalTwoPolarRows X Y).mulVec
+      (RectangularH3.Backwards107.YearEnd.N4ExactRawLUDec27.nativeFlat F) v =
+    match v with
+    | Sum.inl j => (RectangularH3.Gale.RawArbitraryFieldDimensionDec26.leftAt X j) F
+    | Sum.inr i => (RectangularH3.Gale.RawArbitraryFieldDimensionDec26.rightAt Y i) F
+'RectangularH3.Backwards107.YearEnd.N4ExactRawLUDec27.exact_two_polar_system_uses_the_transposed_real_bank_entries_not_a_surrogate_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RectangularH3.Backwards107.YearEnd.N4ExactRawLUDec27.the_real_owner_kernel_gives_simultaneous_zero_in_both_explicit_native_matrices_dec27 : ∀
+  {K : Type u_1} [inst : Field K] {a b r : ℕ} (x : Fin r → Fin a → K) (y : Fin r → Fin b → K) (t : Fin r)
+  (F : ↥(RectangularH3.Gale.RawArbitraryFieldDimensionDec26.both x y t)),
+  (RectangularH3.Backwards107.YearEnd.N4ExactRawLUDec27.originalSimpleMarkRows x y).mulVec
+        (RectangularH3.Backwards107.YearEnd.N4ExactRawLUDec27.nativeFlat ↑F) =
+      0 ∧
+    (RectangularH3.Backwards107.YearEnd.N4ExactRawLUDec27.originalTwoPolarRows (x t) (y t)).mulVec
+        (RectangularH3.Backwards107.YearEnd.N4ExactRawLUDec27.nativeFlat ↑F) =
+      0
+'RectangularH3.Backwards107.YearEnd.N4ExactRawLUDec27.the_real_owner_kernel_gives_simultaneous_zero_in_both_explicit_native_matrices_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RectangularH3.Backwards107.YearEnd.N4ExactRawLUDec27.a_true_free_coordinate_chart_recovers_every_actual_zero_of_the_original_matrix_dec27 : ∀
+  {K : Type u_1} [inst : Field K] {n m f : ℕ} (D : Matrix (Fin n) (Fin m) K) (A : Matrix (Fin m) (Fin n) K)
+  (Q : Matrix (Fin n) (Fin f) K) (J : Matrix (Fin f) (Fin n) K),
+  D * A + Q * J = 1 → ∀ (x : Fin n → K), A.mulVec x = 0 → x = Q.mulVec (J.mulVec x)
+'RectangularH3.Backwards107.YearEnd.N4ExactRawLUDec27.a_true_free_coordinate_chart_recovers_every_actual_zero_of_the_original_matrix_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RectangularH3.Backwards107.YearEnd.N4ExactRawLUDec27.an_actual_selected_square_LU_joint_chart_gives_direct_at_arbitrary_original_finite_marks_dec27 : ∀
+  {K : Type u_1} [inst : Field K] {a b r n k N : ℕ} (e : Fin n ↪ Fin r) (g : Fin k → Fin n → K) (x : Fin r → Fin a → K)
+  (y : Fin r → Fin b → K)
+  (encode : ((i : Fin n) → ↥(RectangularH3.Gale.RawArbitraryFieldDimensionDec26.both x y (e i))) →ₗ[K] Fin N → K),
+  Function.Injective ⇑encode →
+    ∀ (sample : (Fin k → ↥(RectangularH3.Gale.RawArbitraryFieldDimensionDec26.full x y)) →ₗ[K] Fin N → K)
+      (lo hi : Matrix (Fin N) (Fin N) K),
+      lo.IsLowerTriangular →
+        hi.IsUpperTriangular →
+          (∀ (i : Fin N), lo i i ≠ 0) →
+            (∀ (i : Fin N), hi i i ≠ 0) →
+              (∀ (v : (i : Fin n) → ↥(RectangularH3.Gale.RawArbitraryFieldDimensionDec26.both x y (e i))),
+                  sample
+                      ((LinearMap.pi fun z =>
+                          RectangularH3.Backwards107.YearEnd.trueOriginalPhysicalGaleRowAtEachFixedIndex e x y (g z))
+                        v) =
+                    (lo * hi).mulVec (encode v)) →
+                RectangularH3.Gale.RawFieldDirect2135 (⇑e) g x y
+'RectangularH3.Backwards107.YearEnd.N4ExactRawLUDec27.an_actual_selected_square_LU_joint_chart_gives_direct_at_arbitrary_original_finite_marks_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying U1OriginalGaleBankHasNoRawInfinityWitnessExceptTheTrueKernelOfTheExplicitMarkedPhysicalRowMapDec27
+replaying U1PhysicalOriginal41By54FullFloorAndRank133OnExplicitMarksToHistoricalHitAndGridDec27
+replaying U1TheOriginalAllMarkAndBothOwnerGaleEquationsAreExactlyTheFlattenedRowsAtTheSameTwoAxesDec27
+replaying U1TwoStageNativeMarkedPolarChartsAndAnActualNonzeroBandedLUMinorSufficeForEveryUnrestrictedOriginalGaleRequestDec27
+
+COLD_EXIT 0 elapsed 12.676191794999795

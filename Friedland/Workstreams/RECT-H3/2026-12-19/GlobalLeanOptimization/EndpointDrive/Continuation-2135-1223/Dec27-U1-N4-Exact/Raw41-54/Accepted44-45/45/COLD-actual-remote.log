@@ -1,0 +1,65 @@
+@RectangularH3.Backwards107.YearEnd.N4ExactRawLUDec27.a_true_left_inverse_over_1009_from_all_packed_32bit_rows_up_to_4096_terms_dec27 : ∀
+  {k n : ℕ},
+  k ≤ 4096 →
+    ∀ (L A Q W : Array ℕ),
+      (∀ (i : Fin k),
+          RectangularH3.Packet.G29Packed.pack 4294967296
+              (List.ofFn fun j => RectangularH3.Backwards107.YearEnd.N4ExactRawLUDec27.pureEntry10 A ↑i ↑j) =
+            W[↑i]!) →
+        (∀ (i : Fin n),
+            ∑ j, RectangularH3.Backwards107.YearEnd.N4ExactRawLUDec27.pureEntry10 L ↑i ↑j * W[↑j]! =
+              RectangularH3.Packet.G29Packed.pack 4294967296
+                  (List.ofFn (RectangularH3.Backwards107.YearEnd.N4ExactRawLUDec27.unitDigit i)) +
+                1009 *
+                  RectangularH3.Packet.G29Packed.pack 4294967296
+                    (List.ofFn fun j => RectangularH3.Backwards107.YearEnd.N4ExactRawLUDec27.quotient22 Q ↑i ↑j)) →
+          ((Matrix.of fun i j => ↑(RectangularH3.Backwards107.YearEnd.N4ExactRawLUDec27.pureEntry10 L ↑i ↑j)) *
+              Matrix.of fun i j => ↑(RectangularH3.Backwards107.YearEnd.N4ExactRawLUDec27.pureEntry10 A ↑i ↑j)) =
+            1
+'RectangularH3.Backwards107.YearEnd.N4ExactRawLUDec27.a_true_left_inverse_over_1009_from_all_packed_32bit_rows_up_to_4096_terms_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RectangularH3.Backwards107.YearEnd.N4Original041Dec27.the_full_native_133_row_by_133_selected_actual_product_minor_has_a_true_left_inverse_if_its_exact_row_receipts_are_verified_dec27 : (∀
+    (i : Fin 133), RectangularH3.Backwards107.YearEnd.N4Original041Dec27.simple133checks i = true) →
+  (Matrix.of fun i j =>
+        ↑(RectangularH3.Backwards107.YearEnd.N4ExactRawLUDec27.pureEntry10
+            RectangularH3.Backwards107.YearEnd.N4Original041Dec27.simple133h10 ↑i ↑j)) *
+      RectangularH3.Backwards107.YearEnd.N4Original041Dec27.trueMinorAt133OriginalMarkedRows =
+    1
+'RectangularH3.Backwards107.YearEnd.N4Original041Dec27.the_full_native_133_row_by_133_selected_actual_product_minor_has_a_true_left_inverse_if_its_exact_row_receipts_are_verified_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RectangularH3.Backwards107.YearEnd.N4Original041Dec27.original_product_133_chart_lu_rows_0_through_6_dec27 : ∀
+  (t : Fin 7), RectangularH3.Backwards107.YearEnd.N4Original041Dec27.simple133checks ⟨0 + ↑t, ⋯⟩ = true
+'RectangularH3.Backwards107.YearEnd.N4Original041Dec27.original_product_133_chart_lu_rows_0_through_6_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RectangularH3.Backwards107.YearEnd.N4Original041Dec27.original_product_133_chart_lu_rows_7_through_13_dec27 : ∀
+  (t : Fin 7), RectangularH3.Backwards107.YearEnd.N4Original041Dec27.simple133checks ⟨7 + ↑t, ⋯⟩ = true
+'RectangularH3.Backwards107.YearEnd.N4Original041Dec27.original_product_133_chart_lu_rows_7_through_13_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RectangularH3.Backwards107.YearEnd.N4ExactRawLUDec27.a_true_surjective_original_product_minor_gives_the_global_annihilator_its_exact_native_dimension_without_a_raw_or_genericity_supplier_dec27 : ∀
+  {K : Type u_1} [inst : Field K] {a b r : ℕ} (x : Fin r → Fin a → K) (y : Fin r → Fin b → K) (u : Fin r → Fin r),
+  Function.Surjective u →
+    ∀ (I : Fin r → Fin a) (J : Fin r → Fin b),
+      Function.Surjective (Matrix.of fun t z => x (u t) (I z) * y (u t) (J z)).mulVec →
+        Function.Surjective ⇑(RectangularH3.Gale.RawArbitraryFieldDimensionDec26.allmarks x y) ∧
+          Module.finrank K ↥(RectangularH3.Gale.RawArbitraryFieldDimensionDec26.full x y) = a * b - r
+'RectangularH3.Backwards107.YearEnd.N4ExactRawLUDec27.a_true_surjective_original_product_minor_gives_the_global_annihilator_its_exact_native_dimension_without_a_raw_or_genericity_supplier_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RectangularH3.Backwards107.YearEnd.N4ExactRawLUDec27.genuine_LU_row_checks_0_through_7_dec27 : RectangularH3.Backwards107.YearEnd.N4ExactRawLUDec27.chunk0_8Rows.all
+    (RectangularH3.Backwards107.YearEnd.N4ExactRawLUDec27.actualPackedRowOkay
+      RectangularH3.Backwards107.YearEnd.N4ExactRawLUDec27.chunk0_8Upper) =
+  true
+'RectangularH3.Backwards107.YearEnd.N4ExactRawLUDec27.genuine_LU_row_checks_0_through_7_dec27' does not depend on any axioms
+replaying U1Prime1009OriginalMarkedMinorAtUpTo4096RowsUsesExactPacked32BitRowProductsWithNoCarryDec27
+replaying U1ExactBackwards133By133PhysicalProductPivotFromAllOriginalMarksAtTheTrueN4RawChartDec27
+replaying U1ActualRawMinor133AtTheOriginalFirst041MarksRows000Through006Dec27
+replaying U1ActualRawMinor133AtTheOriginalFirst041MarksRows007Through013Dec27
+replaying U1EveryGenuineProductPivotSuppliesActualFullMarkSurjectivityAndTheExactUnconditionalGaleDimensionAtOriginalMarksDec27
+replaying U1N4TrueOriginalBandedLUPackedRowComputationDec27
+replaying U1N4TrueOriginalBandedLUPackedRow0000Through0007Dec27
+
+COLD_EXIT 0 elapsed 26.918553190999774

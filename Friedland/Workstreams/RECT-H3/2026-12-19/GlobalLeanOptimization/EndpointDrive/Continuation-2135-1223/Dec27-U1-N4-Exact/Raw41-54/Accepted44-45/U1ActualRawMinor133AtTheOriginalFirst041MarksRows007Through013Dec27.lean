@@ -1,0 +1,8 @@
+import U1ExactBackwards133By133PhysicalProductPivotFromAllOriginalMarksAtTheTrueN4RawChartDec27
+namespace RectangularH3.Backwards107.YearEnd.N4Original041Dec27
+set_option maxRecDepth 20000
+set_option maxHeartbeats 8000000
+theorem original_product_133_chart_lu_rows_7_through_13_dec27 :
+ ∀ t:Fin 7,simple133checks ⟨7+t.val,by omega⟩=true:=by decide
+#print axioms original_product_133_chart_lu_rows_7_through_13_dec27
+end RectangularH3.Backwards107.YearEnd.N4Original041Dec27
