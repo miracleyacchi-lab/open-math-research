@@ -1,0 +1,35 @@
+{
+  "scope": "118 original native gate lemmas, raw parts.",
+  "recovery": "Fetch each part at its pinned Git commit. Decode its base64 data, verify slice and aggregate SHA256, then verify SHA256SUMS inside the reconstructed original archive.",
+  "entries": [
+    {
+      "git": "c27922d90b6c7833bf849af5bfd592a99d34e115",
+      "archive": "H3-FA122-Original-118-Individually-Named-Historical-Cuts-On-Native-Axes-Dec27.tar.xz",
+      "bytes": 251876,
+      "sha256": "4e1212193b2e814bd87811b0f6c330e895e1754a6ddec892bff4bb67d594c2b6",
+      "file_id": "file_00000000c05492a7bfdc8b24ebb59eb1",
+      "library_file_id": "libfile_fde3_f-7682b4b31f84819191f9f8c41afa3bbb_d793ecd50af08191a0a41d7e23b43661",
+      "remote_verified_members": 21,
+      "scope": "Original 118 separately named cut122_n component theorems at (15,15,33;122) before a possible assembly of W193/whole134.",
+      "lean": "4.33.1",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "remaining_full_input": true,
+      "parts": [
+        {
+          "member": "part-00-00.json",
+          "commit": "070af0511e1c883989a9a4280b3fbdc9c19c8025",
+          "offset": 0,
+          "bytes": 196608,
+          "sha256": "401294b62b178d14becf34d3eb6b0a397ec2ca504dffa44fc7122d3246d469a1"
+        },
+        {
+          "member": "part-00-01.json",
+          "commit": "e5a521a9498dca4a9be510d2c806642f52fd2d37",
+          "offset": 196608,
+          "bytes": 55268,
+          "sha256": "41459eaa03d408e9999362a20d05756fb78338079cafc498372b9517d374519a"
+        }
+      ]
+    }
+  ]
+}
