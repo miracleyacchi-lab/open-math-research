@@ -1,0 +1,42 @@
+{
+  "scope": "Store second checked native FA122 block and real artifact.",
+  "recovery": "Fetch each part at its pinned Git commit. Decode its base64 data, verify slice and aggregate SHA256, then verify SHA256SUMS inside the reconstructed original archive.",
+  "entries": [
+    {
+      "git": "254974bafdf98b5cd8ce93461df12271e470e813",
+      "archive": "H3-FA122-True-Original-Rows450through899-At-15-By-15-By-33-Without-Replaying-The-First-450-Dec27.tar.xz",
+      "bytes": 585760,
+      "sha256": "227c3f1c2c5097c8198a09fd6cf38f1df4801c07798932757cc12e8508cb70a6",
+      "file_id": "file_000000002ae892a7b86378204f620358",
+      "library_file_id": "libfile_fde3_f-849dc19b1db0819192a41557f2ab19c3_d793ecd50af08191a0a41d7e23b43661",
+      "remote_verified_members": 18,
+      "scope": "Current fixed native FA122 original [450,900) true rows, predecessor real raw checked from preceding delta. Total 900/4500, no Grid claim.",
+      "lean": "4.33.1",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "remaining_full_input": true,
+      "parts": [
+        {
+          "member": "part-00-00.json",
+          "commit": "a3ec88b0d0f46c20261fb9107b9ea8f28464bef3",
+          "offset": 0,
+          "bytes": 196608,
+          "sha256": "5296f6c0b27917cdc11cc104ef8a5c85999aa0ce40a4dc538b224ef50b83a2ba"
+        },
+        {
+          "member": "part-00-01.json",
+          "commit": "f534249b9f1bc10bd4cc810b682d22758bb96815",
+          "offset": 196608,
+          "bytes": 196608,
+          "sha256": "a37a82b5392a90f16c4e54df1bd977be21b4d968df083eae0c90cc128983f4ae"
+        },
+        {
+          "member": "part-00-02.json",
+          "commit": "cf52302e612cd6215cc118607c66b8dc5df9ff4e",
+          "offset": 393216,
+          "bytes": 192544,
+          "sha256": "a4d8fc8b40f794496b5ea11037ab266bc7048156200196deb304af1f4d768409"
+        }
+      ]
+    }
+  ]
+}
