@@ -1,0 +1,36 @@
+@Seats100.donors : ∀ {a b t : ℕ},
+  13 ≤ a →
+    100 ≤ b →
+      u5OriginalRealTwoPacketSeatsDec26 a b t →
+        U5PositiveLowPhysicalCoreDec26 a b t →
+          have c := RectangularH3.L a b + t;
+          have r := RectangularH3.expected a b c;
+          have M := RectangularH3.EarlyTransport46.balancedOwner100 a r;
+          have d := RectangularH3.EarlyTransport46.thirdDegree100 a b r;
+          ∃ L R side,
+            ∃ (mass : ∀ (i : Fin a), (L i ++ R i).sum + (2 * d i + 1) = M i),
+              (∀ (i : Fin a), ∀ z ∈ L i ++ R i, d i + 1 ≤ z ∧ z ≤ 2 * d i + 1) ∧
+                (∀ (i : Fin a), b - M ((finRotate a) i) + d i = M i) ∧
+                  ∀ (g : Fin a) (E : (i : Fin a) × Fin (M i) ↪ Fin r),
+                    actualABEveryNativeThirdSeat1225 M d L R mass side g E
+'RectangularH3.Backwards107.YearEnd.Seats100.donors' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Seats100.authentic : ∀ {a b t : ℕ} (ha : 13 ≤ a),
+  100 ≤ b →
+    u5OriginalRealTwoPacketSeatsDec26 a b t →
+      U5PositiveLowPhysicalCoreDec26 a b t →
+        have x := ⋯;
+        have c := RectangularH3.L a b + t;
+        have r := RectangularH3.expected a b c;
+        let M := RectangularH3.EarlyTransport46.balancedOwner100 a r;
+        have d := RectangularH3.EarlyTransport46.thirdDegree100 a b r;
+        ∃ L R side,
+          ∃ (mass : ∀ (i : Fin a), (L i ++ R i).sum + (2 * d i + 1) = M i) (fit :
+            ∀ (i : Fin a), ∀ z ∈ L i ++ R i, d i + 1 ≤ z ∧ z ≤ 2 * d i + 1) (degree :
+            ∀ (i : Fin a), b - M ((finRotate a) i) + d i = M i),
+            have E := RectangularH3.PaperPencil.originalTinyOwnerLabelToExactRawMark1225 ⋯ L R d ⋯;
+            ∀ (g : Fin a), originalRankedBankWithTrueDonorNames1225 ⋯ g M d L R mass side degree fit E
+'RectangularH3.Backwards107.YearEnd.Seats100.authentic' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m7.821s
+user	0m4.784s
+sys	0m3.017s
