@@ -1,0 +1,9 @@
+@RectangularH3.Gale.u2_actual_projective_fourteen_is_exactly_the_sum_rank_test_of_its_real_owner_hyperplane_sections_in_the_receiver_annihilator_dec27 : ∀
+  {K V I : Type} [inst : Field K] [inst_1 : AddCommGroup V] [inst_2 : Module K V] [FiniteDimensional K V]
+  [inst_4 : Fintype I] (U : I → Submodule K V) (D : Submodule K V),
+  have Z := Submodule.pi Set.univ U ⊓ (∑ i, LinearMap.proj i).ker;
+  (∀ (M : ↥Z), M ≠ 0 → Submodule.span K (Set.range ↑M) ⊔ D = ⊤) ↔
+    ∀ (l : V →ₗ[K] K), l ≠ 0 → D ≤ l.ker → ∑ i, Module.finrank K ↥(U i ⊓ l.ker) = Module.finrank K ↥(⨆ i, U i ⊓ l.ker)
+'RectangularH3.Gale.u2_actual_projective_fourteen_is_exactly_the_sum_rank_test_of_its_real_owner_hyperplane_sections_in_the_receiver_annihilator_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
