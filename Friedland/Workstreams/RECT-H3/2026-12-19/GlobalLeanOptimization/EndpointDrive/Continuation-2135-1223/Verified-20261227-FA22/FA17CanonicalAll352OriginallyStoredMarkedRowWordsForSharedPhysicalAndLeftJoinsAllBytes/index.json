@@ -1,0 +1,35 @@
+{
+  "scope": "FA17 full stored 352-marked-output canonical word input and normal independently checked object",
+  "recovery": "Fetch each part at its pinned Git commit. Decode its base64 data, verify slice and aggregate SHA256, then verify SHA256SUMS inside the reconstructed original archive.",
+  "entries": [
+    {
+      "git": "1528fe8b67eb9c4bf4c9e2f68449d4e89ba61b6f",
+      "archive": "H3-FA17-Same-Pinned-352-Origin-Words-For-All-351-Original-Q-Row-Traces-And-Every-Actual-Arm-Dec27.tar.xz",
+      "bytes": 337488,
+      "sha256": "259368042a92628d1b690ac94110262890f43fcdb8242f9ca3e9627247d75adb",
+      "file_id": "file_000000004c849212a306beb5042327a5",
+      "library_file_id": "libfile_fde3_f-7c8aa6d393e8819181e141386174134e_d793ecd50af08191a0a41d7e23b43661",
+      "remote_verified_members": 16,
+      "scope": "The actual originally stored 352 M words and exact extent checked normally. Each physical arm and each 351 original Q row still require proper consumption of the same words.",
+      "lean": "4.33.1",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "remaining_full_input": true,
+      "parts": [
+        {
+          "member": "part-00-00.json",
+          "commit": "ba88027d4506f43f81395a52cc6daa79e7d7752f",
+          "offset": 0,
+          "bytes": 196608,
+          "sha256": "6197ee62bc36706dfa4179863e1e69eb8ad946ed376fef3aad6e561ecb736fa6"
+        },
+        {
+          "member": "part-00-01.json",
+          "commit": "07e27d4933df9076db6186f0d0cdb0f834c427d9",
+          "offset": 196608,
+          "bytes": 140880,
+          "sha256": "fa3e4812e12439e71863828479e73e792e61b675b75c337aae7bcba3ff6640e1"
+        }
+      ]
+    }
+  ]
+}
