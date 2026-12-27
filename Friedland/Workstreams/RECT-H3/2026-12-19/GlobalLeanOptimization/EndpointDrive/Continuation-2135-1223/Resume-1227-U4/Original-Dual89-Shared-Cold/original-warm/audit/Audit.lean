@@ -1,0 +1,7 @@
+import U4OriginalDual89PhysicalBankAtEveryMarkCountDec27R2
+#check @RectangularH3.Bank29.dualGrid
+#print axioms RectangularH3.Bank29.dualGrid
+#check @RectangularH3.Bank29.actualDualBankScopeValidDec27
+#print axioms RectangularH3.Bank29.actualDualBankScopeValidDec27
+#check @RectangularH3.Backwards107.YearEnd.fourth_at_every_actual_scope_is_exactly_nonpay_for_the_genuine_dual_bank_dec27
+#print axioms RectangularH3.Backwards107.YearEnd.fourth_at_every_actual_scope_is_exactly_nonpay_for_the_genuine_dual_bank_dec27

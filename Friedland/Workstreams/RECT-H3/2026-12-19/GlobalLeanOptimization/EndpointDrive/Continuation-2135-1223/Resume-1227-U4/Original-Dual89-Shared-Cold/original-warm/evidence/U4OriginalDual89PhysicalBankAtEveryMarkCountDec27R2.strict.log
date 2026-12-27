@@ -1,0 +1,13 @@
+@dualGrid : ∀ {a b c h : ℕ}, Strict a b c → dualTest a b c (expected a b c) h → GridSpan a b c (expected a b c)
+'RectangularH3.Bank29.dualGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@actualDualBankScopeValidDec27 : Valid actualDualBankScopeDec27
+'RectangularH3.Bank29.actualDualBankScopeValidDec27' depends on axioms: [propext, Classical.choice, Quot.sound]
+fourth_at_every_actual_scope_is_exactly_nonpay_for_the_genuine_dual_bank_dec27 : ∀ (P : Scope),
+  RootPortFourth198 P ↔ RootPortFourth198 fun a b c => P a b c ∧ ¬Bank29.actualDualBankScopeDec27 a b c
+'RectangularH3.Backwards107.YearEnd.fourth_at_every_actual_scope_is_exactly_nonpay_for_the_genuine_dual_bank_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+real	0m9.578s
+user	0m7.722s
+sys	0m1.806s
