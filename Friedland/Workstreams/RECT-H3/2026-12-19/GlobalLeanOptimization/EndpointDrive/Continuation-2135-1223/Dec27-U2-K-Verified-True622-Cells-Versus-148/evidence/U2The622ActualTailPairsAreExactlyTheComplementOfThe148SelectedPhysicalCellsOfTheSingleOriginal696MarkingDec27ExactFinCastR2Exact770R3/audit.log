@@ -1,0 +1,18 @@
+RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.the_148_live_cells_and_the_622_actual_unit_pair_axes_form_the_entire_770_native_cell_table_with_an_exact_explicit_inverse_dec27 : (∀
+    (i : Fin 770),
+    RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.indexOf
+        (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.cellAt i) =
+      i) ∧
+  ∀ (i : Fin 770),
+    RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.cellAt
+        (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.indexOf i) =
+      i
+'RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.the_148_live_cells_and_the_622_actual_unit_pair_axes_form_the_entire_770_native_cell_table_with_an_exact_explicit_inverse_dec27' depends on axioms: [propext]
+RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.the_622_tail_unit_pairs_remove_literal_coordinates_and_no_original_active_cell_of_the_small_selected_marking_dec27 : Function.Injective
+    RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.tailAt ∧
+  Function.Injective RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.activeAt ∧
+    ∀ (i : Fin 622) (j : Fin 148),
+      RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.tailAt i ≠
+        RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.activeAt j
+'RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.the_622_tail_unit_pairs_remove_literal_coordinates_and_no_original_active_cell_of_the_small_selected_marking_dec27' depends on axioms: [propext,
+ Quot.sound]
