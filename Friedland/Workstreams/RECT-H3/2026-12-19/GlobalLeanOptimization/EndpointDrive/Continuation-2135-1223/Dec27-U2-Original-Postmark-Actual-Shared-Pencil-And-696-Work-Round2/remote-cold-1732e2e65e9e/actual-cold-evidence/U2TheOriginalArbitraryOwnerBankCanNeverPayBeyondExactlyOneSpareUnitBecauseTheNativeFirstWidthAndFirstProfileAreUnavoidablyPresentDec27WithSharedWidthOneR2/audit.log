@@ -1,0 +1,11 @@
+@RectangularH3.Bank29.u2_every_original_clipped_bank_at_any_owner_count_necessarily_has_at_most_one_extra_unit_dec27 : ∀
+  {a b c r k : ℕ}, RectangularH3.V24U2.Test a b c r k → c + (a * b - r) ≤ r + 1
+'RectangularH3.Bank29.u2_every_original_clipped_bank_at_any_owner_count_necessarily_has_at_most_one_extra_unit_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RectangularH3.Bank29.u2_more_than_one_spare_unit_excludes_every_original_single_owner_bank_sector_without_enumerating_any_pivot_dec27 : ∀
+  {a b c : ℕ},
+  RectangularH3.expected a b c + 1 < c + RectangularH3.deficit a b c → ∀ (j : ℕ), ¬RectangularH3.Bank29.Accept89 a b c j
+'RectangularH3.Bank29.u2_more_than_one_spare_unit_excludes_every_original_single_owner_bank_sector_without_enumerating_any_pivot_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
