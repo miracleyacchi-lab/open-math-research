@@ -1,0 +1,3 @@
+UNVERIFIED WIP addendum to high middle/near-square parity archive 7ee88929bf15e2840e0ab2714177e7d971d732451d4ead8fd1fc4fee5eafbf0e.
+Original V24Bills and V24SmallInterior selected source, replacing heavy V24Interior import with actual original prefix/rectangle route supply. New exact arbitrary fourth scope captures the full original lowerAxis numerical loss threshold at a≥150,b≤2a,c≤2L, not only easy parity/spare subcases; exact complement is the original true rL<cE+losses shortfall.
+No Lean acceptance yet. Existing original Short2 official is priority; do not re-create accepted original geometry or count a cut.
