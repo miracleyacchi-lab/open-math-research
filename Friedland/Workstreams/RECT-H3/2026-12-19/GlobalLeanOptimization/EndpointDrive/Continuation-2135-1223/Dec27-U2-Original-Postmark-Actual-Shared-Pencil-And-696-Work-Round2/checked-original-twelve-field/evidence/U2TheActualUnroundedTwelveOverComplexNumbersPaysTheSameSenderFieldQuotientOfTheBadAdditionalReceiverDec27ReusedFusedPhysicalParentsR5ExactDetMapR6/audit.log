@@ -1,0 +1,16 @@
+@RectangularH3.Gale.u2_the_real_ambient_rank_of_any_physical_bank_over_a_post_mark_sender_field_descends_on_one_actual_coordinate_minor_dec27 : ∀
+  {K L I D : Type} [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L] [Fintype I] [inst_4 : Fintype D]
+  (A : Matrix I D K), (A.map ⇑(algebraMap K L)).rank ≤ A.rank
+'RectangularH3.Gale.u2_the_real_ambient_rank_of_any_physical_bank_over_a_post_mark_sender_field_descends_on_one_actual_coordinate_minor_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RectangularH3.Gale.u2_the_literal_unrounded_complex_twelve_forces_the_exact_unsaturated_post_mark_field_budget_of_a_nonzero_additional_receiver_dual_dec27 : ∀
+  {K L D : Type} [inst : Field K] [inst_1 : Field L] [inst_2 : Algebra K L] [inst_3 : Fintype D] {E j d m : ℕ}
+  (A : Matrix (Fin E) D K) (ell : (Fin E → K) →ₗ[K] L),
+  ell ≠ 0 →
+    (∀ (n : D), ell (A.col n) = 0) →
+      min E (j * d + m) ≤ (A.map ⇑(algebraMap K L)).rank →
+        Module.finrank K ((Fin E → K) ⧸ Submodule.span K (Set.range A.col)) + j * d + m ≤ E
+'RectangularH3.Gale.u2_the_literal_unrounded_complex_twelve_forces_the_exact_unsaturated_post_mark_field_budget_of_a_nonzero_additional_receiver_dual_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

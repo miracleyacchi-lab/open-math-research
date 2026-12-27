@@ -1,0 +1,22 @@
+@RectangularH3.Gale.u2_the_no_private_paper_661_branch_in_the_real_original_mark_coordinates_has_no_bad_post_mark_dual_and_needs_no_joint_rank_hypothesis_dec27 : ∀
+  {K₀ L V G D H : Type} [inst : Field K₀] [inst_1 : Field L] [inst_2 : Algebra K₀ L] [inst_3 : Fintype G]
+  [inst_4 : Fintype D] [inst_5 : Fintype H] [DecidableEq G] [DecidableEq D] (z : (G × D) × H → L),
+  AlgebraicIndependent K₀ z →
+    ∀ (S : Finset L) (K : IntermediateField K₀ L),
+      K = IntermediateField.adjoin K₀ ↑S →
+        ∀ [inst_8 : AddCommGroup V] [inst_9 : Module (↥K) V] [FiniteDimensional (↥K) V] (X : Submodule (↥K) V)
+          (ell : V →ₗ[↥K] L),
+          X ≤ ell.ker →
+            ∀ (w : G → H → V),
+              (∀ (g : G), ∃ h, ell (w g h) ≠ 0) →
+                (∀ (g : G) (d : D), ∑ h, ell (w g h) * z ((g, d), h) = 0) →
+                  ∀ {m d j s t : ℕ},
+                    Fintype.card G = m - j →
+                      Fintype.card D = d →
+                        j ≤ m →
+                          s ≤ m →
+                            S.card + 1 ≤ t →
+                              t ≤ m - s + 1 → Module.finrank (↥K) (V ⧸ X) + j * d + m ≤ m * d + s → ell = 0
+'RectangularH3.Gale.u2_the_no_private_paper_661_branch_in_the_real_original_mark_coordinates_has_no_bad_post_mark_dual_and_needs_no_joint_rank_hypothesis_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
