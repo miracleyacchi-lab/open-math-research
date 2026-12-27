@@ -1,0 +1,16 @@
+@RectangularH3.Gale.u2_the_additional_receiver_really_removes_every_cut_column_for_each_and_only_each_owner_on_which_its_functional_is_nonzero_dec27 : ∀
+  {K G D H : Type} [inst : Field K] [inst_1 : Fintype G] [inst_2 : Fintype D] [inst_3 : Fintype H]
+  [inst_4 : DecidableEq G] [inst_5 : DecidableEq D] (w : G → H → K),
+  (∀ (g : G), ∃ h, w g h ≠ 0) →
+    (have this := fun p q => if p = q.1 then w p.1 q.2 else 0;
+        this).rank =
+      Fintype.card G * Fintype.card D
+'RectangularH3.Gale.u2_the_additional_receiver_really_removes_every_cut_column_for_each_and_only_each_owner_on_which_its_functional_is_nonzero_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RectangularH3.Gale.u2_true_disjoint_private_and_additional_mark_coordinates_contribute_at_least_the_sum_of_their_two_original_matrix_ranks_dec27 : ∀
+  {K I J G H : Type} [inst : Field K] [Fintype I] [inst_2 : Fintype J] [Fintype G] [inst_4 : Fintype H]
+  (A : Matrix I J K) (B : Matrix G H K), A.rank + B.rank ≤ (Matrix.fromBlocks A 0 0 B).rank
+'RectangularH3.Gale.u2_true_disjoint_private_and_additional_mark_coordinates_contribute_at_least_the_sum_of_their_two_original_matrix_ranks_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
