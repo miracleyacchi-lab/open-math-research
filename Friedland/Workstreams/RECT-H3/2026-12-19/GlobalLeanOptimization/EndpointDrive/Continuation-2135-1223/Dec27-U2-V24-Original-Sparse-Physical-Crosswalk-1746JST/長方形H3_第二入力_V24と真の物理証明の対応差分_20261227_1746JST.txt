@@ -1,0 +1,36 @@
+長方形H3　第二入力のV24・Lean対応（17:17 JST版の差分。全体の完了報告ではない）
+第二入力の全域閉鎖は未達。以下は同一(14,55,630;696)の元#133正側物理経路で、九入力閉鎖数や公式cutを増やすものではない。
+前報SHA256: f094e824c81d7df3abcda881586202846e1544bad1c216d4f6584217452fa623
+
+■ 元696標点・622単位セルと148自由セルの完全な分割
+同じ770セルの順列・逆写像、実読戻しから同一objectを再生成。
+  代表Lean宣言：RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.the_622_tail_unit_pairs_remove_literal_coordinates_and_no_original_active_cell_of_the_small_selected_marking_dec27
+  object SHA256: 257eeaae8e0d55823b0cfaf1659514fac686490d585178f3e336158cbc2e4514
+  実読戻し・別dir再生成: wall=14.322 exit=0 / wall=4.391 exit=0 / wall=15.173 exit=0
+  入力保存：H3-U2-Independent-K-Verified-Genuine-Original-622-Distinct-Unit-Cells-Complement-to-148-Active-Cells-at-Their-Actual-696-Marks-Exact770-after-Certified-4975-Dec27.tar.xz / SHA256 5f50f103ea227675f2798194aa7c0cb679cf98a9ae08f0ebe3548eb8381ec9e6
+
+■ 元74 ownerの七座標・同一4 senderの三座標
+同じ39,256個の係数を78個の整数語で保持。元74 ownerの指定七行と、全4 senderの末尾三行はそれぞれ単位行列。これだけではownerの全核表示を主張しない。
+  代表Lean宣言：RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.each_of_the_four_native_senders_uses_its_own_last_three_Gale_coordinates_as_the_actual_coordinate_vector_on_its_three_kernel_parameters_dec27
+  object SHA256: eaf65a39c978ada9d28b3b0fc171aa96d02f510c1a987d60bd9ebf4d201e5163
+  通常strict・正確型/公理・独立K: wall=3.509 exit=0 / wall=2.408 exit=0 / wall=6.824 exit=0
+  入力保存：H3-U2-Independent-K-Verified-Real-696-Original-Native-Physical-Unit-eaf65a39c978ada9-Dec27.tar.xz / SHA256 bc6f6711ab8f2dfe44cfc57aed4f0a0e3c79f59fac769d540ef559e61e8e2833
+
+■ 元Gale行の分割・同じ最後の標点
+実の7×74係数を標点順込みで検査。実の4 sender和・3 receiver和。3本の最後の辺は全て元owner63。
+  代表Lean宣言：RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.the_true_seven_floor_rows_on_the_same_74_owners_are_exactly_the_three_matched_private_sums_and_one_last_private_sum_and_three_native_mixed_relations_dec27
+  object SHA256: 2dc9fe2ab3cc8a601b2a135dc369f183775feff6d8b46c932ce77de813ea64cd
+  通常strict・正確型/公理・独立K: wall=4.871 exit=0 / wall=2.531 exit=0 / wall=8.133 exit=0
+  入力保存：H3-U2-Independent-K-Verified-Real-696-Original-Native-Physical-Unit-2dc9fe2ab3cc8a60-Dec27.tar.xz / SHA256 876a45d25e257f06cfff0ccb288ff9eedd9f120ca66830f191e57060c6789fcf
+
+■ 4本の商前像と3本のreceiver商
+元最後の標点63の7列を共有する4本の実商前像と3本の商から、既受理の6辺を回収。別dirで同一objectを再生成。元74 ownerを4本の実商前像に写す全行積は別の義務。
+  代表Lean宣言：RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.the_actual_four_before_quotient_sender_vectors_are_forced_zero_by_the_three_genuine_696_receiver_rows_even_with_the_full_native_receiver_private_contributions_dec27
+  object SHA256: be40eb88e669870c96593665b9d7153a8582d173f5f30d75f179e708e51d2f4f
+  実読戻し・別dir再生成: wall=10.587 exit=0 / wall=2.614 exit=0 / wall=13.643 exit=0
+  入力保存：H3-U2-Independent-K-Verified-Genuine-Original-All-Three-Receiver-Quotients-and-Four-Before-Images-with-the-Identical-Free-Marked-Sender63-after-Certified-4975-Dec27.tar.xz / SHA256 be431ca9c4e190d43ef955b4ce7b548855fd79271f2bf2e36c018c4f54a6efdf
+
+残る本線：元74×148の評価の(01)、真の74 ownerそれぞれの(02)/(03)で同一七座標を表示、4 senderの(04)、3 receiverの(05)/(06)、商前の元物理積(07)を同じ入力上で結合。全てを独立カーネルで受理するまでRawFieldDirectやこの696点GridSpanは未証明。
+この点の元Gridが成立すれば、元rank窓 c=621…630 は同一Recoveryで接続できる候補。現時点で10幅を受理済みと数えない。
+公式全域：第二入力の2分岐と他入力は別。完全offline総復元は未実施。
+検証ログ時点：2026-12-27 17:46:56 JST
