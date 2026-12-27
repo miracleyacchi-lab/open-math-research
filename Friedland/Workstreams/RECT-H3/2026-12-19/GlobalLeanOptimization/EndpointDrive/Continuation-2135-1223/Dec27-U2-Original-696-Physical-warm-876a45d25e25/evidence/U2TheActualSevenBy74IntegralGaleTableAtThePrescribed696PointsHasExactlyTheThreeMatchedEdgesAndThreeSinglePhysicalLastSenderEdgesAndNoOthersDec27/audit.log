@@ -1,0 +1,44 @@
+RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.each_actual_entry_of_the_integral_seven_by_74_floor_matrix_has_its_genuine_private_group_matched_sender_or_single_original_last_slot_value_dec27 : Function.Bijective
+    RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.literal696slot ∧
+  (∀ (y : Fin 3) (s : RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.Native696Slots),
+      RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.coefficient
+          (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.rr696 y)
+          (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.literal696slot s) =
+        RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.originalReceiverCoefficient696 y s) ∧
+    (∀ (y : Fin 3) (s : RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.Native696Slots),
+        RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.coefficient
+            (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.sr696 y)
+            (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.literal696slot s) =
+          RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.originalPrivateCoefficient696 y s) ∧
+      ∀ (s : RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.Native696Slots),
+        RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.coefficient 6
+            (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.literal696slot s) =
+          RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.originalPrivateLast696 s
+'RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.each_actual_entry_of_the_integral_seven_by_74_floor_matrix_has_its_genuine_private_group_matched_sender_or_single_original_last_slot_value_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.the_true_seven_floor_rows_on_the_same_74_owners_are_exactly_the_three_matched_private_sums_and_one_last_private_sum_and_three_native_mixed_relations_dec27 : ∀
+  (u : Fin 74 → RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.K),
+  (∀ (z : Fin 7), ∑ t, RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.coefficient z t * u t = 0) →
+    (∀ (y : Fin 3),
+        ∑ i,
+            u
+              (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.literal696slot
+                (Sum.inr (Sum.inl (y, i)))) =
+          0) ∧
+      ∑ i, u (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.literal696slot (Sum.inr (Sum.inr i))) =
+          0 ∧
+        ∀ (y : Fin 3),
+          ∑ i, u (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.literal696slot (Sum.inl (y, i))) +
+                ∑ i,
+                  RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.genuineMatchedChoice696 y i *
+                    u
+                      (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.literal696slot
+                        (Sum.inr (Sum.inl (y, i)))) +
+              u
+                (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.literal696slot
+                  (Sum.inr (Sum.inr 0))) =
+            0
+'RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.the_true_seven_floor_rows_on_the_same_74_owners_are_exactly_the_three_matched_private_sums_and_one_last_private_sum_and_three_native_mixed_relations_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
