@@ -1,0 +1,9 @@
+FA22 真元端 (22,23,48;267)・受け手7: 同一seed1で受け手7の13点、送り手6の12点の順に並べた25点のZ射影。23×48行列Qの標数0核=元25点の複素像、元F1009でのQへの還元、free座標の単位正規化。GridSpan自体でなく、九入力／cutの変更はなし。
+ファイル FA22ActualSeedOneOriginalSharedThirdAxisReceiver07Dec27Rows.lean
+正確な宣言 RectangularH3.Backwards107.FA22.SplitOriginZ07.same_original_Z_marks_have_an_actual_complex_quotient_with_the_pinned_reduction
+ソース commit e42733f880f3ba6e3d3b7f0789c391797c6283e7 / blob 5a728157d49257739a3ddcb50eb1bb211d17cfe9 / SHA256 4b174182aabdb0fb6a96f22106fcafacf279a45ae02fa865643329ea498638ea
+object SHA256 8f00c9f44f6f9376be69eff82537a5a21adf652ef1990fca9afbb9070b344af4
+通常strict 25.664s、型・公理の別プロセス再import 1.888s、独立leanchecker 26.090s。追加公理なし（propext, Classical.choice, Quot.sound）。一括計算のメモリ上限到達を行分割で解消し、元の失敗物は使用しない。
+Library H3-FA22-Actual-Shared-Z-Physical-Receivers-07-Separate-Rows-Checked-Dec27.tar.xz (2,074,736B), ID libfile_fde3_f-cbfdd6322a788191a5fcdd14cefd886d_d793ecd50af08191a0a41d7e23b43661, version 0, file file_00000000b8a49212bc21564c8945b94a
+archive SHA256 9cc10c98c0a19b624655adef4db55e0e0a76eecb14cc92100681c7f10e2cf848
+Libraryの同名ファイルをバージョン0で取得、SHA照合し別dirへ展開。SHA256SUMSを全件照合し固定基底ディレクトリをH3_BASEに指定して bash restore-and-cold-check.sh。遠隔読戻しバイト一致、別dir実import・正確型/公理・独立kernel終了0（36.020s、最大2,672,348KiB）。固定Lean4.33.1、Mathlib 0df444a360eaa60ab8c11dca51a86af692955474、基底4452+3807は再利用。全offline総展開は未実施。
