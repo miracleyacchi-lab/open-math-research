@@ -1,0 +1,45 @@
+@RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.each_native_weighted_owner_block_at_696_applied_to_the_unchanged_flattened_seven_coordinates_is_the_true_sum_of_original_owner_vectors_at_the_same_physical_cell_dec27 : ∀
+  {m : ℕ} (lab : Fin m → Fin 74) (g : Fin m → RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.K)
+  (u : Fin 74 → Fin 7 → RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.K) (i : Fin 74),
+  (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.genericOwnedFullRow696 lab g).mulVec
+      (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.flattenOriginalSenderCoordinates696 lab u) i =
+    ∑ v,
+      g v *
+        (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.ownerTruePlane696 (lab v)).mulVec (u (lab v))
+          i
+'RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.each_native_weighted_owner_block_at_696_applied_to_the_unchanged_flattened_seven_coordinates_is_the_true_sum_of_original_owner_vectors_at_the_same_physical_cell_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.the_unweighted_native_696_block_of_these_very_owner_labels_is_the_group_sum_with_implicit_coefficients_all_one_dec27 : ∀
+  {m : ℕ} (lab : Fin m → Fin 74)
+  (u : Fin 74 → Fin 7 → RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.K) (i : Fin 74),
+  (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.nativeUnweightedOwnerBlock696 lab).mulVec
+      (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.flattenOriginalSenderCoordinates696 lab u) i =
+    ∑ k,
+      (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.ownerTruePlane696 (lab k)).mulVec (u (lab k)) i
+'RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.the_unweighted_native_696_block_of_these_very_owner_labels_is_the_group_sum_with_implicit_coefficients_all_one_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.every_true_seven_Gale_row_identically_zero_on_the_same_74_native_owner_planes_gives_the_four_actual_private_sender_equations_and_three_actual_combined_receiver_equations_dec27 : ∀
+  (u : Fin 74 → Fin 7 → RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.K),
+  (∀ (z : Fin 7) (i : Fin 74),
+      ∑ t,
+          RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.coefficient z t *
+            (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.ownerTruePlane696 t).mulVec (u t) i =
+        0) →
+    (∀ (z : Fin 4),
+        (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.unweightedOriginalSenderBlock696 z).mulVec
+            (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.senderInputs696 z u) =
+          0) ∧
+      ∀ (j : Fin 3),
+        (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.originalReceiverBlock696 j).mulVec
+                (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.receiverInputs696 j u) +
+              (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.weightedOriginalMatchedBlock696
+                    j).mulVec
+                (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.senderInputs696
+                  (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.matchedNumber696 j) u) +
+            (RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.ownerTruePlane696 63).mulVec (u 63) =
+          0
+'RectangularH3.Backwards107.YearEnd.GenuineSparsePositive696Dec27.every_true_seven_Gale_row_identically_zero_on_the_same_74_native_owner_planes_gives_the_four_actual_private_sender_equations_and_three_actual_combined_receiver_equations_dec27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
