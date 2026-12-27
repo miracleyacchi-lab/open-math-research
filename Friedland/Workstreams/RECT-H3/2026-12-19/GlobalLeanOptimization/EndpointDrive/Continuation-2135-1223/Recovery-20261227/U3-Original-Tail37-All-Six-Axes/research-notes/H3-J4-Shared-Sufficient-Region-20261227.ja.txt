@@ -1,0 +1,21 @@
+長方形H3　j=4/k=5の原Bank：共通の十分領域（検証前の数学引継ぎ、2026-12-27 JST）
+分類：元Bank29.apply89・real89・任意Pの第三同値は固定Lean/K合格。以下の十分不等式の新規一般化は数式による導出で、まだカーネル受理ではない。入力の全域閉鎖・cutを計上しない。U2はquota、U4は元Test、U5は同一元定理を共有。U3の既受理物理166宣言は複製しない。
+
+元物理（Git 48fab5a7fe45275639952e82e1e6f95acf4e84e3）：Bank29.Accept89 は 7≤a、j+1<a、Bank29.Feasible a b E j、かつ Bank29.Test a b c r (j+1) または V24U2.Test a b c r (j+1)。apply89 はこれとStrictのみから元の GridSpan a b c r を与える (r=expected a b c、E=ab−r、L=a+b−2)。元定義: Git fe86c940af819074bb1ef3c2d31ef8acfad2efc0 のCache40C/trim40/{Grid89,Arithmetic89,Gate29,NatEnds29,U2Wide29}.lean。
+
+I. 共通quota. j=4, d=⌊(E+4)/b⌋+1, x=(E+4)%b, y=b−x−1, x+y=b−1 とする。8≤a、2≤d≤7のとき、q=d,d−1の両方で q≥1、1+(5−q)₊(d−1)≤7。実際d=2,3,4,5,6,7の大きい方の費用は5,7,7,5,1,1。従ってV≥a−7,P≥1,U,H≥a−7。16≤b−1かつ4d(a−5)+16≤(b−1)(a−7)なら、三つの元容量が同時に支払える。2≤d≤7を仮定しない場合はまず具体的Eから導く。
+U2にはa≥8,b≥65,b≤E≤3bで2≤d≤4、64(a−7)≥16(a−5)+16。U4には48≤a≤b,2L≤E≤3Lで2≤d≤7、(b−1)(a−7)≥28(a−5)+16。U5にはa≥13,b≥65同様に64(a−7)≥28(a−5)+16。
+
+II. 共通Test. k=5、W=a+2、h=4、X=5(b−8)、L−W=b−4。2L≤E≤3Lのとき
+  5L(E−L)−E² = L²+(E−2L)(3L−E)≥L².
+したがってb≥44なら
+  5(b−8)L(E−L)−(b−4)E² ≥ (b−8)L²−4E² ≥ (b−44)L² ≥0.
+c≥2Lなら (c−L)(5L−E)≥cL より切捨て平方は0。またE≥2L⇒EL≤2L(E−L)≤c(E−L) ⇒ (E+c)L≤cE。E≥2L,E≤3L,L≥10ならE≤5(L−4), E+L<5L,L<E, L<c。b>8ならW+h<L。残る条件はc+E≤r, E+6≤r および末端の選言。選言左は 2(a+2)E+5(b−8)L≤(E+c)L。
+
+III. 大軸. 48≤a≤b,2L≤E≤3L。E≤6b、r=ab−E≥42b、3E≤ab。正確なcritical rankの上下一対 cE≤rL、(r−1)L<c(E+1) を用いる。2c≤r, 2E≤r、従ってc+E≤r かつ E+6≤r。E+1≤4L, r−1≥32b なので (r−1)L≥8b(E+1)、従って c>8b。2(a+2)E−EL=(a−b+6)E≤6E≤18L ゆえ 末端選言左には c≥5(b−8)+18 で十分。すべて元の自然数条件を整数版から正当化する。二外積の供給を追加仮定していない。
+
+IV. 第五等への輸送. 13≤a≤b,65≤b,a+6≤b,(a−12)b≥9a,2L≤E≤3L。3E≤9L≤ab より上記同様にc+E≤r,E+6≤r。r≥ab−3L より
+  (r−1)L−(3b+2a)(3L+1) ≥ ((a−12)b−9a+5)L−3b−2a ≥ 5L−3b−2a ≥0.
+よって c≥3b+2a≥2L。a−b+6≤0,E≥2Lから 2(a+2)E−EL=(a−b+6)E≤2(a−b+6)L。末端選言左には c≥3b+2a−28 が十分。当該U5の13≤a≤24, b≥65では、a=13はb≥117、a≥14はb≥65でこの範囲条件を満たす。高欠損の3b<Eや真のScopeは消さない。
+
+V. 旧六markと重ならない真のranktop候補族. a=b=n≥48、r=(n−2)²、c=⌊r/2⌋とおく。ab−r=4n−4=2L、cE≤rL と (r−1)L<c(E+1) が成り立ちexpected=r・ranktop=c。E%n=n−4≠0、3n<E。旧六markが必要とする2E≤7(b−6)は全nで不成立。slackは (r%2)L; 奇n≥49を選ぶと非perfect。旧W193・現全G非hitまでは証明していない。元真1037証人(a=1037,b=52000,...)とは別物。
