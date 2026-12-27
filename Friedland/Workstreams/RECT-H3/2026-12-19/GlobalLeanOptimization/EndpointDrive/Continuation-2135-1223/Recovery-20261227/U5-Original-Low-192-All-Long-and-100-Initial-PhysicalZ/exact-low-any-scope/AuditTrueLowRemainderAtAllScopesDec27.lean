@@ -1,0 +1,8 @@
+import U5OriginalLowArmExactlyAfterEntireWidth192FromOffsetThirteenDec27
+namespace RectangularH3.Backwards107.YearEnd
+example (P:Scope) :
+ RootPortFifth198 (U5RealRemainingFiniteLowDegreeThroughSharp51Dec26 P) ↔
+ RootPortFifth198 (FifthLowOutsideTheActualTrueWidth192Offset13Dec27 P) :=
+ original_fifth_low_at_any_scope_iff_after_unconditional_long_low192_grid_dec27 P
+#print axioms original_fifth_low_at_any_scope_iff_after_unconditional_long_low192_grid_dec27
+end RectangularH3.Backwards107.YearEnd
