@@ -1,0 +1,1 @@
+未検証の新規研究原稿。真14×55×630, r696、gale七行74 owner、元floorの並びR,S,R,S,R,S,S。各senderに対して先行receiverが1,2,3,3なので4件x3件全てでなく9組の実(14)、4つの実3次元sender核、3つの真direct 4次元receiver商が同じ696点上で得られれば、元#133=positiveと無条件Gridへ。原floor稠密仮定、別に支払う素数、独立な各sender標点を入れない。共有項の最終補題のタイプは条件付きで、新たな真非hit・無条件true pointではない。依存する複素から全十分大素数同一整数実現の原稿は18aa6dcd…別archive。
