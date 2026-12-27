@@ -1,0 +1,49 @@
+{
+  "scope": "Fully stored original checked finite A212 physical witness via delta bytes.",
+  "recovery": "Fetch each part at its pinned Git commit. Decode its base64 data, verify slice and aggregate SHA256, then verify SHA256SUMS inside the reconstructed original archive.",
+  "entries": [
+    {
+      "git": "cb12419be655c1f5fa372acea26a61935abf119b",
+      "archive": "H3-FA212-Actual-Source-Object-Original-Physical-Stage-Stem20r0-Dec27.tar.xz",
+      "bytes": 702168,
+      "sha256": "8bc23f6f375e1ca801ba6d6511a224664325af7377b37f4c28e94b9f75c22b80",
+      "file_id": "file_000000000ec092128d08e7a973febc62",
+      "library_file_id": "libfile_fde3_f-bd7c9520f6088191ae40e167f9750204_d793ecd50af08191a0a41d7e23b43661",
+      "remote_verified_members": 18,
+      "scope": "FA212 true previously W193 and current G missed; this is only the actual original Stem20r0 proof, exact type, independent checker. No claimed full Grid before genuinely checked FASolved19; no integrated root unless separately adopted.",
+      "lean": "4.33.1",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "remaining_full_input": true,
+      "parts": [
+        {
+          "member": "part-00-00.json",
+          "commit": "64523421fa43be2ea35a485759397d3ff98dee9b",
+          "offset": 0,
+          "bytes": 196608,
+          "sha256": "12723444565d6d175dca82c32f088d042de00e1a9e3718487131c2850a2d37fd"
+        },
+        {
+          "member": "part-00-01.json",
+          "commit": "52cbf0b542cbd1a012542cc5266ebdc6859214fa",
+          "offset": 196608,
+          "bytes": 196608,
+          "sha256": "de186164c1984afd1988080dbebde014e920c3b942843f512a41ac293cf1b5e3"
+        },
+        {
+          "member": "part-00-02.json",
+          "commit": "a3f60565d225b98f74cd33e637ac3ab676ad2070",
+          "offset": 393216,
+          "bytes": 196608,
+          "sha256": "6aa8e4598eb2eef224585ed3c38d1bf9a9dda5e9d61550a3bd03957fe30b4eb1"
+        },
+        {
+          "member": "part-00-03.json",
+          "commit": "ba865b1093e880058318c6c7104fd2ad208b017c",
+          "offset": 589824,
+          "bytes": 112344,
+          "sha256": "b069ea93a5e60dd9eef56b8a8167eca84493fded74d6cdb693bb7af021177fff"
+        }
+      ]
+    }
+  ]
+}
