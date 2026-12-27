@@ -1,0 +1,15 @@
+@V24Central.roundedSlices : ∀ {c L E r lo hi : ℕ} [NeZero c],
+  3 ≤ c →
+    0 < L →
+      L % 2 = 1 ∨ E % 2 = 0 →
+        c * E ≤ r * L →
+          (lo + 1) * L ≤ E →
+            E + 2 * L + (r * L - c * E) ≤ (hi + 1) * L →
+              ∃ K F,
+                ∑ i, K i = r ∧
+                  ∀ (i : Fin c), lo ≤ K i ∧ K i ≤ hi ∧ F i < L ∧ E + 2 * F i ≤ L * K i + 2 * F ((finRotate c) i)
+'RectangularH3.V24Central.roundedSlices' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m14.192s
+user	0m7.337s
+sys	0m6.779s

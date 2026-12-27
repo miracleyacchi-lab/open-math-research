@@ -1,0 +1,4 @@
+import U4OriginalNearSquareRoundedSlicesDec27
+open RectangularH3 RectangularH3.Backwards107 RectangularH3.Backwards107.YearEnd
+#check @RectangularH3.V24Central.roundedSlices
+#print axioms RectangularH3.V24Central.roundedSlices
