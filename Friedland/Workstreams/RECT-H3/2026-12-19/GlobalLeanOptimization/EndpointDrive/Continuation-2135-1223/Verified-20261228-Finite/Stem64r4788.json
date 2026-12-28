@@ -1,0 +1,42 @@
+{
+  "archive": "H3-FA212-Actual-Source-Object-Original-Physical-Stage-Stem64r4788-Dec28.tar.xz",
+  "bytes": 8417576,
+  "sha256": "bcfb207c12b7ec5ac27d656213fe04808a140dfe2f0d9e0a0c3575a1675b243c",
+  "library_file_id": "libfile_fde3_f-55c7567c26c48191b2dc951e1a4da8fb_d793ecd50af08191a0a41d7e23b43661",
+  "file_id": "file_0000000090389211a9329807a480ae2a",
+  "remote_verified_members": 18,
+  "restore": "Download the immutable Library version with the above file IDs, verify archive SHA256 then internal SHA256SUMS; use recover.py on the fixed physical parent path, respecting module order in reproduction/pinned-replay-plan.json. Do not redo previously accepted rows.",
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "physical_stage": {
+    "mod": "Stem64r4788",
+    "src": "dc76730ea34521154bac98f961a7cc33ec2f7748fc69293d124e54528be2d7c5",
+    "raw": "1c2f33f91716dad42e3dda94dd83f8e873ed5b9bd48e4c535d15a268a13d6b24",
+    "checks": {
+      "strict": {
+        "exit": 0,
+        "seconds": 15.084,
+        "sha256": "f59752dee518c7c92a602c52a318deb8fbfae5ff26aa40072a04a45b1ea6ab3f"
+      },
+      "exact-type-3axioms": {
+        "exit": 0,
+        "seconds": 2.098,
+        "sha256": "2c9f07f993928d5ec5ee7a81ebd2b744a13f04de1295c2d30f7564acd08680d1"
+      },
+      "independentK": {
+        "exit": 0,
+        "seconds": 10.512,
+        "sha256": "b816fabb589897ed9c34deb9f7e1ccb4a9ec07efc9b4996e7e954e7a2b51dec3"
+      }
+    },
+    "kernel_generated": true,
+    "doCheck": true,
+    "original_range": [
+      4788,
+      5187
+    ],
+    "accurate_scope": "FACombo.Part 19 21 212 64 51",
+    "bytes": 37926952
+  },
+  "whole_input_closed": false
+}
