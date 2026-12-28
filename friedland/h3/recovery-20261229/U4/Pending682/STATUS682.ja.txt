@@ -1,0 +1,21 @@
+長方形 H3 U4　2026年12月29日　再開位置
+このフォルダは未検証。検証済みの最終保存は Limit680、元のU4への最終統合検査は Exchange668。
+
+元の定義と確認済みの結果
+  U(P)=Backwards107.YearEnd.RootPortFourth198 P。Unified269.fourth は適用先の一つ。L=a+b−2、R=⌈abc/(L+c)⌉、E=ab−R。
+  任意の P について共有点側 U(Link.groupScope P) を証明した。U(P) ↔ U(Upper.Ridge.final668 P) まで公式の定義で確認。Exchange668/official/Verify668.lean と ZIP 内 official/Check668.log はカーネルで1387宣言と13定理を再検査した記録。actual... は検査実行時の宣言。単独の .olean への書き出しは失敗したため、書き出さずに成功した実行を保存した。
+  高欠損側 E>6L は全域未完。Strict、48≤a、L<c、6L≤E の下、(n,b₀)=(7,79),(8,120),(9,195),(10,245),(11,350) のどれかで E≤nL かつ b≥b₀ なら GridSpan a b c R。2L≤c+5 かつ 4(⌊(E+6)/L⌋+4)²≤b でも同じ。E>11L の全域を有限の表で処理できる保証はない。
+  Exchange668 の1353組は GridSpan まで検証済み。Limit680 の別の5374組は整数配分 Plan と第24版の数値記録 profile678 の不存在まで検証済み。後者に対する GridSpan は未証明。既存の除外があるため、件数は公式残件数の減少を意味しない。Limit680 の追加調査744組は Python のみ。
+  第22～24版の該当節のハッシュ照合、抜粋と既存の Lean は Shared635 と Limit680 の ZIP の references にある。
+
+未検証部分
+  実行環境がオフラインになった。以下は直前の作業から再構成した再開用ソース。検査成功ログ、.olean、.PASS はない。
+  Verify681.lean は Exchange668 の検査に Physical681.all681 と Bank29.offer91 の適用を追加。初回は Physical681 だけを読み込み、Final668 が欠けて type failure for actual U4 split で停止した。修正版は両方を読み込む。再検査の完了は未確認。成功時には前回の13定理の型と証明を比較し、14件目 actualAll681 の型を読む。この定理は標点の指定まで。
+  Middle682.lean は旧 U2Wide29.gridCuts の数値条件を old682 として定義。5374組に対して old682 が成立すれば 2(k−1)≤w<(k−1)+(a−1) となることを確認する試み。実在する幾何データからの抽出は含まない。境界例 (48,48,289;1739), k=8, w=43, p=243 も収録。幅13までは旧判定を通り43では通らないこと自体は Exchange668 の Width671 で検証済み。U4の反例ではない。
+  本質的な残りは Use679.lean の obstruction679。単射の破れから同一の組について式(48)～(50)を得る幾何学的な含意。第24版 §7.61～63、§7.69 と §8.112 に従い、w≥2(k−1) で δ=B₁=0 を同時に得る必要がある。旧 gridCuts で両方の強い評価を適用する条件は w≥(k−1)+(a−1)。検査区間だけを狭めても証明にならない。この接続の後も表に含まれない高欠損全域の被覆が必要。
+
+復元
+  GitHub の分割 ZIP は番号順に連結。Parity526 → Bands625 → Shared635 → High645 → Gap648 → Exchange668 → Limit680 を順に展開。親の復元手順は Bands625 の README.ja.txt。旧依存は Parity526 の FILES.tsv に従う。
+  検証済み分の再検査は bash replay680.sh width /input /work/new680
+  追加分の未試験スクリプトは python3 retry682.py /merged-through-Limit680 /input /work/new682
+  Lean 4.33.1 を使用。重い検査は一度に一つ実行する。表全体での decide がメモリを使いすぎるなら、Table680.lean の64バッチごとに分けて各 all の証明を合成する。
