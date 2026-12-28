@@ -1,0 +1,36 @@
+再検査の手順
+  通常のモジュールの再現には recheck.sh、元のU4との接続には下の replay/rebuild.sh を使う。
+  Lean 4.33.1 を用いる。元の H3_Range117_Lean.zip が親。SHA-256 は bbdc27c12c5268d69338ce4dd8632069eb0e72d23b3864940b7414a635eee78a。
+  保存先 ID は libfile_fde3_f-cecdfea3b0fc81919227f9383f5918e4_d793ecd50af08191a0a41d7e23b43661。
+  親アーカイブの README.ja.txt と base339/FILES.tsv を参照。prior/FILES.tsv にも同じ識別子、版、ハッシュを入れた。元の環境を使う場合は env65.sh があるディレクトリを H3_BASE にする。
+  まずこのフォルダで以下を実行する。
+    sha256sum -c --quiet SHA256SUMS
+    python3 audit.py
+    python3 evidence/scan.py
+    python3 evidence/measure.py
+    (cd evidence && python3 ledger97.py && python3 fivegap.py && python3 ineq97.py)
+  次に親の展開先を H3_117、ランタイムと Mathlib を戻した場所を H3_BASE として両方の絶対パスを export する。
+    bash recheck.sh compare
+    bash recheck.sh quick
+    bash recheck.sh top
+  compare は保存した構文木比較の再現。quick は UpperLimit を厳格 Lean と異なるプロセスの leanchecker で再生成し、比較も行う。top は PortSix、Band62、Whole97、Split97、SharedGrid、FinishUpper、Overlap97、Clip61、Sixty を再検査する。H3_RUN で空の作業用フォルダを指定可能。H3_HOT=1 は既設キャッシュを使える場合だけ指定する。
+  全親を元通りに復元した環境では、次を実行する。
+    bash recheck.sh fresh
+    bash recheck.sh last
+  fresh は ORDER.txt の検査済みソースを依存順にビルドする。last は四つの旧幾何定理と最新の数値証明を一度のインポートで統合する LastBridge を検査する。official では部分経路の OfficialUpper も先に検査する。巨大な幾何モジュールを読み込む検査はメモリーに余裕のある環境で行う。全体の H3 の無条件証明には未閉鎖の範囲がある。検査が通っても H3 の提出用ファイルとして扱わない。
+
+  過去の検査経路として大きな import を C++ のカーネル検査で確かめる補助手段も含めた。
+    bash recheck.sh kernel
+  PortSix に既存の4定理を代入した証明項を元の Lean 環境で検査する。ここで検査するのは幅67以上を含む Link.result。幅62以上への接続を含む LastBridge 全体の確認には last を使う。kernel は完了時のみ checked RectangularH3.Upper.Link.completeSlice と出力する。testprivate.log は旧版 PortCheck 単独の試運転なので、これを接続の成功と解釈しない。
+  Python 数値診断で使う fivegap.py は partialFan の一部の候補を探す簡易探索。必要十分判定には使えない。sample97.tsv は ledger97.py で別個に再計算できる。これらを Lean の証明に読み込む経路はない。
+
+  replay/ には、元のプロジェクトをまとめて読み込む経路と別に、旧4定理とU4定義に必要な宣言を取り出して検査する手順を入れた。REPLAY_INPUT.tsv は保存台帳 routes65.tsv と照合した元の97ファイルの一覧。objects/ にそれらの .olean を収録した。Closure.lean と RootNames.lean は必要なファイルを選んだ調査用である。前者は4定理と Test、後者は RootPortFourth198 と hard を対象とした。探索の対象は FinishUpper の環境に含まれない元プロジェクトの宣言。
+    H3_BASE="$B" H3_117="$P" bash replay/rebuild.sh
+  B はランタイムと依存を復元したフォルダ、P は H3_Range117_Lean.zip の展開先。解析学を含む Mathlib の拡張分が必要。上記のスクリプトは Lean の addDeclCore で doCheck を有効にして宣言を再投入し、4定理を Link.joined に適用した結果をカーネルで検査する。途中で失敗した場合、それ以降の検査を通ったものと扱わない。
+  旧版の replay/ReplayUsed.lean と ReplayCompact.lean は大きな .olean の出力を試みた旧経路。今回の受理の再現には上記の replay/rebuild.sh を使う。VerifyU4.lean がカーネルで直接検査し、統合済みの巨大な .olean の生成は行わない。次の4行と終了コード0が合格の目印。
+    kernel verified RectangularH3.Upper.Link.allUpper
+    kernel verified RectangularH3.Upper.Link.actualU4Three
+    kernel verified RectangularH3.Upper.Link.actualGridThrough61
+    kernel verified RectangularH3.Upper.Link.actualGridTest62
+  シェルは元の環境で実行した処理を再現用にまとめたもの。実行した Lean 本体、入力、標準出力、処理時間等を replay/ に収録し、再展開したクリーン環境での一括実行は未検査。
+  未受理フォルダの ActualU4.lean は、再生した旧4定理のモジュール OriginalFour を取り込む版。元の環境にある同名の定理と同時に import せずに使う。LastBridge.lean は元の幾何モジュールから直接取り込む版。前の試行の失敗ログを replay/logs に保存している。
