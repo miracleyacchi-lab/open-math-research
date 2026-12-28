@@ -1,0 +1,90 @@
+name: H3 actual native both U2 second leaves original Sector40 and I/W29 only
+on:
+  push:
+    branches:
+      - research/rect-h3-global-lean-plan-20261219
+    paths:
+      - Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Triggers/u2-both-second-leaves-sector40-native-one-hydration-once-dec29.txt
+concurrency:
+  group: h3-native-both-second-sector40-once
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  actual-native-both-second-sector40-checked-root:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    env:
+      CAPSULE_ID: u2-both-second-sector40-native
+      CAPSULE_COMMIT: '6fb7ad9ac5aecf51a4db8efa6b4d6e25ea8afefd'
+      CAPSULE_PATH: 'Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/u2-both-second-leaves-original-sector40-iw29-native-one-hydration-dec29.sh'
+      CAPSULE_SHA: 'adcea992b44e960b60094cc6641865cb14ee8d1a0c1e2ddbbc201f613210dbea'
+      PUBLISHER_COMMIT: '6fb7ad9ac5aecf51a4db8efa6b4d6e25ea8afefd'
+      PUBLISHER_SHA: '8923d0581de40de9cc843ecb75a4e67dacf71a2f8cfbfe22273c009927cea589'
+    steps:
+      - name: Verify unique activation and exact immutable source/publisher
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          unset GH_TOKEN GITHUB_TOKEN
+          test "$GITHUB_REPOSITORY" = miracleyacchi-lab/open-math-research
+          test "$GITHUB_REF_NAME" = research/rect-h3-global-lean-plan-20261219
+          [[ "$PUBLISHER_COMMIT" =~ ^[0-9a-f]{40}$ ]]
+          raw=https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research
+          root=Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 2 "$raw/$GITHUB_SHA/$root/Triggers/u2-both-second-leaves-sector40-native-one-hydration-once-dec29.txt" -o "$RUNNER_TEMP/both-second40-activate.txt"
+          printf '%s  %s\n' 'fabfbb63596aed3d26c0eb433a8ff737fd97afdc31504fd49f2c95146a9a8229' "$RUNNER_TEMP/both-second40-activate.txt" | sha256sum -c -
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 2 "$raw/$CAPSULE_COMMIT/$CAPSULE_PATH" -o "$RUNNER_TEMP/both-second40-math.sh"
+          printf '%s  %s\n' "$CAPSULE_SHA" "$RUNNER_TEMP/both-second40-math.sh" | sha256sum -c -
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 2 "$raw/$PUBLISHER_COMMIT/$root/publish-actual-native-both-second-leaves-sector40-only-dec29.py" -o "$RUNNER_TEMP/both-second40-publisher.py"
+          printf '%s  %s\n' "$PUBLISHER_SHA" "$RUNNER_TEMP/both-second40-publisher.py" | sha256sum -c -
+          python3 "$RUNNER_TEMP/both-second40-publisher.py" --selftest
+      - name: Actual latest native FA931 same physical restore and original two second leaves only
+        id: math
+        timeout-minutes: 105
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          bash "$RUNNER_TEMP/both-second40-math.sh"
+      - name: Keep only the actual independently K accepted two-leaf root, even after failure
+        id: collect
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          if [[ ! -f "$RUNNER_TEMP/both-second40-publisher.py" ]];then echo 'ready=0' >> "$GITHUB_OUTPUT";exit 0;fi
+          python3 "$RUNNER_TEMP/both-second40-publisher.py" --collect
+      - name: Temporary fallback for exact accepted result only
+        if: ${{ always() && steps.collect.outputs.ready == '1' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        continue-on-error: true
+        with:
+          name: h3-native-both-second40-actual-accepted-${{ github.run_id }}
+          path: |
+            ${{ steps.collect.outputs.archive }}
+            ${{ steps.collect.outputs.index }}
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+      - name: Check exact two-leaf receipt, original providers/raw body and independent K before token
+        id: precheck
+        if: ${{ always() && steps.collect.outputs.ready == '1' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          python3 "$RUNNER_TEMP/both-second40-publisher.py" --check-only
+      - name: Append only independently verified actual new two-leaf root without force
+        if: ${{ always() && steps.collect.outputs.ready == '1' && steps.precheck.outcome == 'success' }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 "$RUNNER_TEMP/both-second40-publisher.py"
