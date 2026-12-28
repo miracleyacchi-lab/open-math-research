@@ -1,0 +1,15 @@
+長方形H3 U4　高欠損側の縮約　Lean 4.33.1 / 2026年12月29日
+共有点側の全域証明は Shared635。U4全体は未完了。
+L=a+b−2, R=⌈abc/(L+c)⌉, E=ab−R, s=⌊(E+6)/L⌋。s は補正後の添字。
+U(P)=Backwards107.YearEnd.RootPortFourth198 P。任意の P に対する
+  U(P) ↔ U(Upper.Ridge.still P)
+を公式の定義で確認した。actualHigh645 は実行中のカーネル環境に構築する定理。公式の P は Unified269.fourth。旧オブジェクトから1387宣言を再検査したログと検査プログラムは official/。通常のモジュールでは Narrow645 の finish645 に実定理を与える。
+actualHighGrid645　Strict、48≤a、L<c、6L≤E のもとで以下のいずれかなら GridSpan a b c R。
+  79≤b かつ E≤7L
+  120≤b かつ E≤8L
+  2L≤c+5 かつ 4(s+4)²≤b
+第22～24版 §8.112–114 の考え方と既存の費用判定を使用。9標点と10標点では幅が小さい場合の二次式を評価し、部分的な列の割当てと式(89)の両方を利用。Pencil530, Columns531, Late532, Outer533 は並行作業の検査済み成果。後続の Supply642 と Price643 は同じ割当てと費用の見積もりを 4(s+4)² に改良。従来の 8(s+1)² と両方を使用。
+残りの必要条件は still に明記。6L<E≤7L では b≤78,c≤859,R≤5159。7L<E≤8L では b≤119,c≤1786,R≤12508。E>8L は全域の有限化に未到達。2L≤c+5 の場合は b<min(4(s+4)²,8(s+1)²,a²)。どの区間もこれらだけで公式の残件になるわけではない。
+diagnostic/ 内で python3 census645.py を実行。最初の2区間の右端を E と c から別々に列挙して一致を検査。過去の除外条件の一部と十分条件だけをPythonで判定した参考値。inspect645.tsv は次の検討候補であり、公式の未解決件数ではない。カーネルの証明はこの表を一切参照しない。
+GitHub 上の H3_U4_High645.zip.001 と .002 は番号順にバイナリ連結してから展開する。
+復元　展開した Parity526 に Bands625 → Shared635 → 本差分 の順に重ねる。親の START.ja.txt と FILES.tsv に従い入力を用意し、bash replay645.sh high /input /work/new645 を実行。親の復元方法は Bands625 の README.ja.txt を参照。
