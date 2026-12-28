@@ -1,0 +1,130 @@
+name: H3 Recover Prior Actual Native Grid Raw After Custody Failure R4
+on:
+  push:
+    branches:
+      - research/rect-h3-global-lean-plan-20261219
+    paths:
+      - 'Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Triggers/h3-fbfc-common-latest267-recover-prior-r4-once.txt'
+permissions:
+  contents: read
+concurrency:
+  group: h3-fbfc-common-latest267-three-grid-r2-one-time
+  cancel-in-progress: false
+jobs:
+  recover-old-accepted-exact-raw-and-custody:
+    if: github.repository == 'miracleyacchi-lab/open-math-research' && github.ref == 'refs/heads/research/rect-h3-global-lean-plan-20261219'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 130
+    permissions:
+      contents: write
+    steps:
+      - name: Recovery only, reconstruct exact old accepted raw by prior actual SHA with no independent K or old proof replay
+        env:
+          GITHUB_TOKEN: ''
+          GH_TOKEN: ''
+          H3_RESULT_TOKEN: ''
+          H3_TRIGGER_COMMIT: ${{ github.sha }}
+          CAPSULE_ID: fbfc-common-latest267-custody-recovery-r4
+          CAPSULE_COMMIT: 'a8fcf4b956e3b49e762894d91f0adbe34a4353fa'
+          CAPSULE_PATH: 'Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/fbfc-recover-common-latest267-previous-accepted-r4.sh'
+          CAPSULE_SHA: '963305ac93fe6c02f6a2aefd8f758c5dd332a26cc5f85f2520fd15f241f38a5c'
+        run: |
+          set -euo pipefail
+          set +x
+          umask 077
+          [[ "$H3_TRIGGER_COMMIT" =~ ^[0-9a-f]{40}$ && "$CAPSULE_COMMIT" =~ ^[0-9a-f]{40}$ ]]
+          raw=https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research
+          curl --retry 4 --retry-all-errors --retry-delay 2 --proto '=https' --tlsv1.2 -fsSL --connect-timeout 30 --max-time 90 "$raw/$H3_TRIGGER_COMMIT/Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Triggers/h3-fbfc-common-latest267-recover-prior-r4-once.txt" -o "$RUNNER_TEMP/h3-fbfc-common-grid-recovery-trigger.txt"
+          printf '%s  %s\n' '05ab7a20c1ca6245e352a13697bb820151cc3d0bb29e69f763aabec7c2a28c6f' "$RUNNER_TEMP/h3-fbfc-common-grid-recovery-trigger.txt" | sha256sum -c -
+          curl --retry 4 --retry-all-errors --retry-delay 2 --proto '=https' --tlsv1.2 -fsSL --connect-timeout 30 --max-time 120 "$raw/$CAPSULE_COMMIT/$CAPSULE_PATH" -o "$RUNNER_TEMP/h3-fbfc-common-grid-recovery-math.sh"
+          printf '%s  %s\n' "$CAPSULE_SHA" "$RUNNER_TEMP/h3-fbfc-common-grid-recovery-math.sh" | sha256sum -c -
+          export H3_ACTUAL_COMMON_GRID_PUBLISH_STAGE_DIR="$RUNNER_TEMP/h3-fbfc-common-latest267-recovered-grid-stage-dec28"
+          bash "$RUNNER_TEMP/h3-fbfc-common-grid-recovery-math.sh"
+      - name: Verify visible recovered-stage fallback custody list and bounded size
+        id: recovered_stage
+        if: ${{ always() && !cancelled() }}
+        run: |
+          set -euo pipefail
+          set +x
+          python3 - <<'PY'
+          import hashlib,os,json
+          from pathlib import Path
+          p=Path(os.environ['RUNNER_TEMP'])/'h3-fbfc-common-latest267-recovered-grid-stage-dec28'
+          ready=p/'actual-proof-ready.tsv';idx=p/'actual-grid-stage-index.json'
+          if not ready.is_file() or not idx.is_file():
+            print('No exact previous accepted raw ready for fallback custody')
+            with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('ready=false\n')
+            raise SystemExit(0)
+          rows=json.loads(idx.read_text())
+          assert 0<len(rows)<=3
+          allowed={x['archive'] for x in rows}|{'actual-proof-ready.tsv','actual-grid-stage-index.json'}
+          assert {x.name for x in p.iterdir() if x.is_file()}==allowed
+          assert sum(x['bytes'] for x in rows)<=64*1024*1024
+          assert all((p/x['archive']).stat().st_size==x['bytes'] and hashlib.sha256((p/x['archive']).read_bytes()).hexdigest()==x['sha256'] for x in rows)
+          assert ready.read_text()==''.join(f"{x['archive']}\t{x['bytes']}\t{x['sha256']}\t{x['module']}\t{x['raw_sha256']}\n" for x in rows)
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('ready=true\n')
+          print('Exact recovered archive fallback rows verified',len(rows))
+          PY
+      - name: Temporary one-day exact proof archive fallback before Git publisher
+        if: ${{ always() && !cancelled() && steps.recovered_stage.outputs.ready == 'true' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: h3-fbfc-prior-exact-accepted-grid-raw-recovery-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/h3-fbfc-common-latest267-recovered-grid-stage-dec28/*.tar.xz
+            ${{ runner.temp }}/h3-fbfc-common-latest267-recovered-grid-stage-dec28/actual-proof-ready.tsv
+            ${{ runner.temp }}/h3-fbfc-common-latest267-recovered-grid-stage-dec28/actual-grid-stage-index.json
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+      - name: Check separate explicitly unaccepted SHA mismatch candidate fallback
+        id: candidate_stage
+        if: ${{ always() && !cancelled() }}
+        run: |
+          set -euo pipefail
+          set +x
+          python3 - <<'PY'
+          import hashlib,os,json,re
+          from pathlib import Path
+          p=Path(os.environ['RUNNER_TEMP'])/'h3-fbfc-common-latest267-unaccepted-recovery-candidates-dec28'
+          index=p/'candidate-index.json'
+          if not index.is_file():
+            with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('ready=false\n')
+            raise SystemExit(0)
+          rows=json.loads(index.read_text())
+          assert 0<len(rows)<=3 and sum(x['bytes'] for x in rows)<=16*1024*1024
+          allowed={x['archive'] for x in rows}|{'candidate-index.json'}
+          assert {x.name for x in p.iterdir() if x.is_file()}==allowed
+          assert all(x['accepted'] is False and x['actual_raw']!=x['expected_prior_raw'] and re.fullmatch('[0-9a-f]{64}',x['actual_raw']) and re.fullmatch('[0-9a-f]{64}',x['expected_prior_raw']) and x['archive']=='H3-UNACCEPTED-Recovery-Raw-SHA-Mismatch-'+x['label']+'-Dec28.tar.xz' for x in rows)
+          assert all((p/x['archive']).stat().st_size==x['bytes'] and hashlib.sha256((p/x['archive']).read_bytes()).hexdigest()==x['sha256'] for x in rows)
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('ready=true\n')
+          print('UNACCEPTED different raw diagnostic artifact only; independent K required; accepted publisher blocked')
+          PY
+      - name: Temporary separate UNACCEPTED raw mismatch diagnostic fallback only
+        if: ${{ always() && !cancelled() && steps.candidate_stage.outputs.ready == 'true' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: h3-fbfc-UNACCEPTED-raw-mismatch-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/h3-fbfc-common-latest267-unaccepted-recovery-candidates-dec28/*.tar.xz
+            ${{ runner.temp }}/h3-fbfc-common-latest267-unaccepted-recovery-candidates-dec28/candidate-index.json
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+      - name: Append only exact byte-identical recovered prior accepted raw archives to Git
+        if: ${{ always() && !cancelled() }}
+        env:
+          H3_RESULT_TOKEN: ${{ github.token }}
+          H3_EXPECTED_COMMON_GRID_RECOVERY_SOURCE_COMMIT: 'a8fcf4b956e3b49e762894d91f0adbe34a4353fa'
+          H3_EXPECTED_COMMON_GRID_RECOVERY_SCRIPT_SHA: '963305ac93fe6c02f6a2aefd8f758c5dd332a26cc5f85f2520fd15f241f38a5c'
+        run: |
+          set -euo pipefail
+          set +x
+          umask 077
+          raw=https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research
+          root=Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE
+          env -u H3_RESULT_TOKEN curl --retry 4 --retry-all-errors --retry-delay 2 --proto '=https' --tlsv1.2 -fsSL --connect-timeout 30 --max-time 120 "$raw/$H3_EXPECTED_COMMON_GRID_RECOVERY_SOURCE_COMMIT/$root/verify-actual-prior-native-grid-acceptance-recovery-dec28.py" -o "$RUNNER_TEMP/verify-actual-prior-native-grid-acceptance-recovery-dec28.py"
+          printf '%s  %s\n' 'b131d7d33e459ec456ec803998cb410b66134b6a941ed4cea254481a1b11bcda' "$RUNNER_TEMP/verify-actual-prior-native-grid-acceptance-recovery-dec28.py"|sha256sum -c -
+          env -u H3_RESULT_TOKEN curl --retry 4 --retry-all-errors --retry-delay 2 --proto '=https' --tlsv1.2 -fsSL --connect-timeout 30 --max-time 120 "$raw/$H3_EXPECTED_COMMON_GRID_RECOVERY_SOURCE_COMMIT/$root/publish-only-recovered-previously-accepted-native-grid-stages-dec28R4.py" -o "$RUNNER_TEMP/publish-only-recovered-previously-accepted-native-grid-stages-dec28R4.py"
+          printf '%s  %s\n' 'cedd9ea05534ff910e0b52229f279d9b0bdac7cfc8143797d01add01980475f0' "$RUNNER_TEMP/publish-only-recovered-previously-accepted-native-grid-stages-dec28R4.py"|sha256sum -c -
+          python3 "$RUNNER_TEMP/publish-only-recovered-previously-accepted-native-grid-stages-dec28R4.py"
