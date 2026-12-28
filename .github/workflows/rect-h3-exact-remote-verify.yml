@@ -1,0 +1,81 @@
+name: Rectangular H3 exact isolated remote verification
+on:
+  push:
+    branches:
+      - research/rect-h3-global-lean-plan-20261219
+    paths:
+      - 'Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/ACTIVATE.json'
+permissions:
+  contents: read
+concurrency:
+  group: rect-h3-remote-verify-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  plan:
+    if: >-
+      github.repository == 'miracleyacchi-lab/open-math-research' &&
+      github.event.repository.private == false &&
+      github.ref == 'refs/heads/research/rect-h3-global-lean-plan-20261219'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - id: plan
+        shell: bash
+        env:
+          EXECUTION_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, re, urllib.request
+          from pathlib import PurePosixPath
+          root='Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/'
+          url='https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research/'+os.environ['EXECUTION_SHA']+'/'+root+'ACTIVATE.json'
+          with urllib.request.urlopen(url,timeout=30) as f: q=json.load(f)
+          assert q['format']=='h3-isolated-verify-v1'
+          rows=q['jobs']
+          assert 1 <= len(rows) <= 6
+          ids=set()
+          for row in rows:
+              assert set(row)=={'id','commit','path','sha256'}
+              assert re.fullmatch(r'[a-z0-9-]{1,48}',row['id']) and row['id'] not in ids
+              ids.add(row['id'])
+              assert re.fullmatch(r'[0-9a-f]{40}',row['commit'])
+              assert re.fullmatch(r'[0-9a-f]{64}',row['sha256'])
+              p=row['path']
+              assert p.startswith(root) and p.endswith('.sh')
+              assert re.fullmatch(r'[A-Za-z0-9_./-]+',p)
+              assert '..' not in PurePosixPath(p).parts
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f: f.write('matrix='+json.dumps({'include':rows},separators=(',',':'))+'\n')
+          PY
+  verify:
+    needs: plan
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    name: ${{ matrix.id }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Fetch pinned exact verification script and execute
+        shell: bash
+        env:
+          CAPSULE_ID: ${{ matrix.id }}
+          CAPSULE_COMMIT: ${{ matrix.commit }}
+          CAPSULE_PATH: ${{ matrix.path }}
+          CAPSULE_SHA: ${{ matrix.sha256 }}
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$RUNNER_OS" = Linux
+          W=$(mktemp -d "$RUNNER_TEMP/h3-exact.XXXXXXXX")
+          cd "$W"
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 2 --max-time 100 "https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research/$CAPSULE_COMMIT/$CAPSULE_PATH" -o capsule.sh
+          printf '%s  capsule.sh\n' "$CAPSULE_SHA" | sha256sum -c -
+          printf 'capsule=%s pinned_commit=%s runner=%s\n' "$CAPSULE_ID" "$CAPSULE_COMMIT" "$RUNNER_NAME"
+          nproc
+          grep -E '^Mem(Total|Available):' /proc/meminfo
+          df -k "$W"
+          bash ./capsule.sh
