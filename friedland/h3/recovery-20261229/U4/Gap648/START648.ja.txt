@@ -1,0 +1,15 @@
+長方形H3 U4　高欠損の最初の2区間　Lean 4.33.1　2026-12-29
+High645 の差分。U4 全域の閉鎖ではない。
+L=a+b−2, R=⌈abc/(L+c)⌉, E=ab−R。ここでは補正しない s=⌊E/L⌋, Y=E mod L。
+seam647（Seam647.lean）（名前空間 RectangularH3.Upper.Ridge）
+High645 の still P において 48≤a≤b, L<c なら次のいずれか。
+  (1) s=6, 0<Y, 2L≤c で、下の二択が成立
+  (2) s=7, 0<Y, 2L≤c で、同じ二択が成立
+  (3) E>8L
+前二者の二択
+  Y+s(s+1)<L のとき、式(97)の全数値条件を満たす 1≤m≤4 が存在。K≤6。
+  L≤Y+s(s+1) のとき、covered が偽で、L か Y の少なくとも一方が奇数。
+Shared646 の numeric6 と numeric7 は、前者を区間全体で直接証明。旧 Choose97.seating の端数処理を再使用。第24版の式(97)は Shared635 の references/shared_V24.tex を参照。この結果は §8.106–110 の幾何学的主張を代替しない。後者への旧 Market501.realise は切片の高さを 5,6 に限定している。
+gap648（Gap648.lean）（同じ名前空間）では (48,48,289;1739) が式(97)を m=1 で満たし、done と extra635 の両判定が偽であることを確認。公式の全除外条件を満たすという主張は含まない。
+diagnostic/counts646.py は High645 の inspect645.tsv に対して走らせる参考集計。pair は第二の場合の不等式のみで分類したもの。Lean 証明はこの表に依存しない。
+復元　High645 まで展開した先に重ねて bash replay648.sh audit /input /work/new648 を実行。元の公式定理への接続は High645 の original645.sh。追加3モジュールは通常の import と leanchecker を使用。scripts/ は補助生成用で、再検査に不要。
