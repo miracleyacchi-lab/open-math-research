@@ -1,0 +1,56 @@
+name: H3 Exact Original FBFC Three Physical Grids On Common Latest267 Transport Retry
+on:
+  push:
+    branches:
+      - research/rect-h3-global-lean-plan-20261219
+    paths:
+      - 'Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Triggers/h3-fbfc-common-latest267-three-grid-r2-transport-retry-once.txt'
+permissions:
+  contents: read
+concurrency:
+  group: h3-fbfc-common-latest267-three-grid-r2-one-time
+  cancel-in-progress: false
+jobs:
+  actual-original-three-physical-grids-and-custody:
+    if: github.repository == 'miracleyacchi-lab/open-math-research' && github.ref == 'refs/heads/research/rect-h3-global-lean-plan-20261219'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 130
+    permissions:
+      contents: write
+    steps:
+      - name: Exact original public physical restore, strict audit sources, one stock kernel import and independent K
+        env:
+          GITHUB_TOKEN: ''
+          GH_TOKEN: ''
+          H3_RESULT_TOKEN: ''
+          H3_TRIGGER_COMMIT: ${{ github.sha }}
+          CAPSULE_ID: fbfc-common-latest267-actual-three-geometries-r2
+          CAPSULE_COMMIT: '683fe2d49a7eca5f12f98c4636040a9a02aa6b7b'
+          CAPSULE_PATH: 'Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/fbfc-actual-common-latest267-three-geometries-r2.sh'
+          CAPSULE_SHA: '906327c7789ced7f3f625451509e1e69ab9c3730ed3487b8d6f6014fca992cef'
+        run: |
+          set -euo pipefail
+          set +x
+          umask 077
+          [[ "$H3_TRIGGER_COMMIT" =~ ^[0-9a-f]{40}$ && "$CAPSULE_COMMIT" =~ ^[0-9a-f]{40}$ ]]
+          raw=https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research
+          curl --retry 4 --retry-all-errors --retry-delay 2 --proto '=https' --tlsv1.2 -fsSL --connect-timeout 30 --max-time 90 "$raw/$H3_TRIGGER_COMMIT/Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Triggers/h3-fbfc-common-latest267-three-grid-r2-transport-retry-once.txt" -o "$RUNNER_TEMP/h3-fbfc-common-grid-trigger.txt"
+          printf '%s  %s\n' 'c198f9f94731cde1c7ca95b1264894276aa5177203a4f38ec7f6baad10440f0d' "$RUNNER_TEMP/h3-fbfc-common-grid-trigger.txt" | sha256sum -c -
+          curl --retry 4 --retry-all-errors --retry-delay 2 --proto '=https' --tlsv1.2 -fsSL --connect-timeout 30 --max-time 120 "$raw/$CAPSULE_COMMIT/$CAPSULE_PATH" -o "$RUNNER_TEMP/h3-fbfc-common-grid-math.sh"
+          printf '%s  %s\n' "$CAPSULE_SHA" "$RUNNER_TEMP/h3-fbfc-common-grid-math.sh" | sha256sum -c -
+          export H3_ACTUAL_COMMON_GRID_PUBLISH_STAGE_DIR="$RUNNER_TEMP/h3-fbfc-common-latest267-actual-grid-publish-stage-dec28"
+          bash "$RUNNER_TEMP/h3-fbfc-common-grid-math.sh"
+      - name: Append only actual independent-K accepted physical Grid archive stages
+        if: ${{ always() && !cancelled() }}
+        env:
+          H3_RESULT_TOKEN: ${{ github.token }}
+          H3_EXPECTED_COMMON_GRID_SOURCE_COMMIT: '683fe2d49a7eca5f12f98c4636040a9a02aa6b7b'
+          H3_EXPECTED_COMMON_GRID_SCRIPT_SHA: '906327c7789ced7f3f625451509e1e69ab9c3730ed3487b8d6f6014fca992cef'
+        run: |
+          set -euo pipefail
+          set +x
+          umask 077
+          raw=https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research
+          env -u H3_RESULT_TOKEN curl --retry 4 --retry-all-errors --retry-delay 2 --proto '=https' --tlsv1.2 -fsSL --connect-timeout 30 --max-time 120 "$raw/$H3_EXPECTED_COMMON_GRID_SOURCE_COMMIT/Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/publish-only-actual-common-latest267-native-grid-stages-dec28R2.py" -o "$RUNNER_TEMP/h3-fbfc-common-grid-publisher.py"
+          printf '%s  %s\n' '7df23663a1763069add42049ab4f8f9e07c96f6c5aca2b8cc9b6390cb7809dce' "$RUNNER_TEMP/h3-fbfc-common-grid-publisher.py" | sha256sum -c -
+          python3 "$RUNNER_TEMP/h3-fbfc-common-grid-publisher.py"
