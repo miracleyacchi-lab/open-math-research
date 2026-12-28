@@ -1,0 +1,90 @@
+name: H3 actual native current I/W29 then exact FA931 original intersection one hydration
+on:
+  push:
+    branches:
+      - research/rect-h3-global-lean-plan-20261219
+    paths:
+      - Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Triggers/u2-iw29-fa931-native-one-hydration-once-dec29.txt
+concurrency:
+  group: h3-native-iw29-fa931-one-hydration-once
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  actual-native-IW29-FA931-checked-leaves:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    env:
+      CAPSULE_ID: u2-iw29-fa931-native-one-hydration
+      CAPSULE_COMMIT: '11a6f7a3ecd50670f6fdf82d6eec82bf2584ac17'
+      CAPSULE_PATH: 'Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/u2-iw29-fa931-current-native-one-hydration-original-source-only-serial-dec29.sh'
+      CAPSULE_SHA: '9ab0b99d71d839a9d47f11e117aa2d4dc9ff4e4958a08a045ec8b9c711f0f1a4'
+      PUBLISHER_COMMIT: '11a6f7a3ecd50670f6fdf82d6eec82bf2584ac17'
+      PUBLISHER_SHA: 'd37de2c9cf07e91ad0d43bd2ccf7ec0cff7fb5a1e80ec33834e33709fed9c97d'
+    steps:
+      - name: Verify unique activation and exact immutable source/publisher
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          unset GH_TOKEN GITHUB_TOKEN
+          test "$GITHUB_REPOSITORY" = miracleyacchi-lab/open-math-research
+          test "$GITHUB_REF_NAME" = research/rect-h3-global-lean-plan-20261219
+          [[ "$PUBLISHER_COMMIT" =~ ^[0-9a-f]{40}$ ]]
+          raw=https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research
+          root=Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 2 "$raw/$GITHUB_SHA/$root/Triggers/u2-iw29-fa931-native-one-hydration-once-dec29.txt" -o "$RUNNER_TEMP/iw29-fa931-activate.txt"
+          printf '%s  %s\n' 'c1d19b91ca132e9d194c31701a57e6056ac6bc069e79b31c2a100f693196654d' "$RUNNER_TEMP/iw29-fa931-activate.txt" | sha256sum -c -
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 2 "$raw/$CAPSULE_COMMIT/$CAPSULE_PATH" -o "$RUNNER_TEMP/iw29-fa931-math.sh"
+          printf '%s  %s\n' "$CAPSULE_SHA" "$RUNNER_TEMP/iw29-fa931-math.sh" | sha256sum -c -
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 2 "$raw/$PUBLISHER_COMMIT/$root/publish-actual-shared-native-IW29-and-FA931-verified-stages-only-dec29R2.py" -o "$RUNNER_TEMP/iw29-fa931-publisher.py"
+          printf '%s  %s\n' "$PUBLISHER_SHA" "$RUNNER_TEMP/iw29-fa931-publisher.py" | sha256sum -c -
+          python3 "$RUNNER_TEMP/iw29-fa931-publisher.py" --selftest
+      - name: Actual one native physical restore and verified I/W29 then FA931 only
+        id: math
+        timeout-minutes: 105
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          bash "$RUNNER_TEMP/iw29-fa931-math.sh"
+      - name: Keep each actually independently K accepted leaf stage even after failure
+        id: collect
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          if [[ ! -f "$RUNNER_TEMP/iw29-fa931-publisher.py" ]];then echo 'ready=0' >> "$GITHUB_OUTPUT";exit 0;fi
+          python3 "$RUNNER_TEMP/iw29-fa931-publisher.py" --collect
+      - name: Temporary fallback for exact accepted result only
+        if: ${{ always() && steps.collect.outputs.ready == '1' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        continue-on-error: true
+        with:
+          name: h3-iw29-fa931-actual-stages-${{ github.run_id }}
+          path: |
+            ${{ steps.collect.outputs.artifact_dir }}/*.tar.xz
+            ${{ steps.collect.outputs.artifact_dir }}/*-RETURN-READY.json
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+      - name: Check each exact original leaf receipt, raw and K logs, every SHA before token
+        id: precheck
+        if: ${{ always() && steps.collect.outputs.ready == '1' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          python3 "$RUNNER_TEMP/iw29-fa931-publisher.py" --check-only
+      - name: Append only individually verified accepted stages without force and public readback
+        if: ${{ always() && steps.collect.outputs.ready == '1' && steps.precheck.outcome == 'success' }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 "$RUNNER_TEMP/iw29-fa931-publisher.py"
