@@ -1,0 +1,22 @@
+長方形H3 第1入力 U1　V24→原Lean→現Dot受入対応（完了報告用補助台帳）
+現状: 元チャット配布の任意Scope第一入力全称原証明・元検証記録は取得・実SHA確認済。Dot公式根への実受入は専用R1 run52289215676、job161708309603進行中。現時点Dot九入力を加算しない。有限表/既証明の再探索は行わない。
+
+対象: V24 §6.130～6.132、§8.97～8.110、付録L（配布版START.ja.txtの出典記載）。原文の個別補題対応では、下記実Lean定義/証明本体に従い、紙面の単なる数値該当を全称閉鎖として扱わない。
+1. 原第1入力の真条件（任意Scope P）: RectangularH3.Backwards107.YearEnd.RootPortFirst198 P。原rank crossing/奇偶・高域・下側正の完全形を RectangularH3.FirstCombine65.direct P が実同値 directFirst P ≡ First198OutsideOddAndHighWithExactLowerTest P directNaturalFirstCrossing に接続（DotMode65.lean）。元のScope、rank window、全nonhit、Hard等を持つ。
+2. 旧幅/軸小型領域と整数・被覆の先行成果: FirstCombine65.step / throughTen / accept（FirstCombine65.lean）により a≤10 と分割済小幅を処理。旧原Transfer109とTransfer115.sameは任意Pの真条件を変えず、Window115.close と Family117.remove によって remainingを exact equivalence に縮約。Transfer115.bounds は真内側Pに対して 13≤a≤71、b≤79、L(a,b)<c+41 と元all103、Handoff113.table/seven除外を返す（Root115.lean）。
+3. 有限長方形全行被覆の厳密判定: Scan127.allowed, remaining, allRows, restrict（Fin128.lean）。原row13～row71 59軸すべて、4 credit の元bit配列と全行coverageをLeanで結合。Pencil125.reduce は216元候補のうちHardと非両立5件を除外した真211集合への帰着。既元表 9961等の置き場所と証明数は別集計、二重加算しない。
+4. 211残余の全GridSpan: Square130.allChecked/allPaid/complete/reduce（Combine131.lean）で188件実検査済表＋23件tail全被覆。Finish133.last（最後23件の実GridSpan、例(17,20,38;177),(25,25,51;322)を含む）、all211、all216（Finish133.lean）で真Hardの全元残余。FullFirst133.lean の Finish133.bounded は任意Pで真限定領域すべてを閉鎖。
+5. 公式全称: RectangularH3.Unified133.first (P:Scope) : RootPortFirst198 P は (Transfer115.same P).mpr、Finish133.bounded、Transfer115.bounds の元証明本体だけを実利用（Root133.lean）。firstDirect P : FirstCombine65.directFirst P、useSix P I F prior : H3Exact ↔ I∧Fは元外部供給。Root133のIntegrate148/U4 importは第一のみのDot受入に不要。
+6. Dot現行Scopeのexact式: fun a b c => Native1171Stamped.precedingPhysicalFirst33150Scope a b c ∧ ¬Native1171Stamped.nativeFourHeightPass a b c。元公式Eighth exact root (FA1045/FB7195・FC、U2/U4) を保持。原Root133.first のtype/body/levelsを原rawから厳密選択、stock doCheck=true。FirstCombine65.directの本物の型に実適用、元第一slotの証明を供給。旧その他5欄のExprを完全保持した新公式根を独立K+原raw再読戻しで確認後だけU1を公式閉鎖と数える。Optional原FA949/FB5618の同一環境での実証明はA/Bのみを変え、failure時既Eighthの旧上限保持。
+
+元proof objects原SHA（ユーザー直接添付から実計算）:
+Root115 source SHA256 f650d010f78f34a85f9ab319a48a8f3278c414890c469ea1b168c375af082e3b; raw SHA256 914b183f9289c39dde049a075d79d8d857d4c1db00aab24a611cb6b7f544374a; original log SHA256 d11c61627459cd4a2a6deecb0f7a1451439784445470aa4748fdb9fe4df25eba
+Root109 source SHA256 b2f9a08abd96c7ddd740e0f5e4a7fa2a5c90c9bb4e45f3a34f36b7a852165fa0; raw SHA256 f717ac725a2b112dd3a5fcf8d7048abe9b1cfdfb0a2e590e4225498ee86beeca; original log SHA256 e4703625912c6af68c0b195dc388212f9b44da332e66452b5a508ca5a9db7730
+FullFirst133 source SHA256 5916c29ee0aac7619e627f5f7fc31edebece1de6da203b165d0a0ab963a7a448; raw SHA256 d2e2b31cd6247ad3da2396ea2d1d6a996a593c1c15335a4f642d675307826a1e; original log SHA256 37c4fa0fd500a566021aaf62fe4e28b19180bcb59c4ff4087c7b7ace507c908c
+Finish133 source SHA256 1c6d0fd41c53911ef6c549eebf6310d58596226478fc88bda78d930ae3df8afc; raw SHA256 9bd3779992fce10d432e6b80ff17bcbf6b61dcaf3083e199ffd3cdd9ea157111; original log SHA256 0bf84f758f3146b609ce76ba05936dcb1eb147b3e8f9571ee1cddfb8caaa9b52
+Fin128 source SHA256 2c0088d985db2a54fe8ebf4c7d4621245a4adc2455dac6c6952e822d354c65ed; raw SHA256 42f50ba487327320f9ebb753a9ca528f6878f284e03d36491972a1b9cf72c21c; original log SHA256 cf6da0fe5ff72a234fb6af5daab257a2244e72367ccd1c2a2e3fcf5d30315f72
+Combine131 source SHA256 55e4fdf0574d79751091cd66dc69579b8c0b9f390357b812811aa545eb7062db; raw SHA256 af31427d5a488bc312ea77d9f2dbdd151bf23bcb9e0cd203913a18ec9a23da1f; original log SHA256 38c4e4062aa3293aeab47c981341165aab75927b5cedb7b7ecc0d8e745496ac7
+Pencil125 source SHA256 e4f942ca359f65eac404bd24ae9d12a7d4c731bbe49956a8396c8b17b8b3b00a; raw SHA256 42a29b8b19f840d6dba7f4b2cb9e999e2354916dbb70cc73bc3aeb336b13afbb; original log SHA256 7adc922833ae202211f47f3a8c78bfd914f46f3eb17ae06fda3e2eb01c383fab
+Root133 source SHA256 596407948fd1e843951234d930a8bb504dbd7674c6f40960d5880bbff5eb9c98; raw SHA256 37de777d8ee19aa4e0e95e50eaaca1bc0f59ac13ad96e962d9a05d665c4ff506; original log SHA256 21c1bccef9b0b750d78bf67d99eb25b42636ccf68996999382b43ffcab85ce5e
+
+受入 source commit 26e1f634f2978bc513304e4a0304c92982791b33、input archive SHA7efb91679284196930e7999e46a3c311f1f1125084216121d9314f2454d0d78b、生成器source SHA4faa37b3b923f5db85b42ec8429ae62b6cb39f22847f06ab77cb29505ed78da0（通常strict実PASS、最終rawの実proof statusはrunner結果待ち）。
