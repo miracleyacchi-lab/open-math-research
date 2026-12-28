@@ -1,0 +1,35 @@
+{
+  "archive": "H3-FB-FC-True-Original-Two-Donor-Whole-Grid-Physical-Room-Width15-And-ThreeDplus8-Exactly-Generalized-Five-Source-Chain-With-Original-4-Verified-Sources-Not-Yet-K-Dec28.tar.xz",
+  "bytes": 12744,
+  "sha256": "92efcb65d897db76af442aae409b8ba7d159c7e6b42ec2209028519071415c3b",
+  "git_parts": [
+    {
+      "bytes": 12744,
+      "sha256": "92efcb65d897db76af442aae409b8ba7d159c7e6b42ec2209028519071415c3b",
+      "git": "c854ebd60fa2d89623f4d1cdd6ecade1c242cc1a",
+      "path": "Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/Verified-20261228-Finite/archives/H3-FB-FC-True-Original-Two-Donor-Whole-Grid-Physical-Room-Width15-And-ThreeDplus8-Exactly-Generalized-Five-Source-Chain-With-Original-4-Verified-Sources-Not-Yet-K-Dec28.tar.xz"
+    }
+  ],
+  "library_file_id": "libfile_fde3_f-a22a3f429a008191bbc9e1d29822d56e_d793ecd50af08191a0a41d7e23b43661",
+  "file_id": "file_0000000084d09209b3ff66d779e6b972",
+  "checked": {
+    "status": "source only exact physical room width generalization, no Lean verification for new theorem yet",
+    "original_4_archives_verified_all_members": 48,
+    "original_same_mark_and_all_geometry_unchanged": true,
+    "old_b120_original_theorems_unchanged": true,
+    "room": "15<=b and 3*D+8<=m; D=2*m-b, m=expected/a",
+    "why_true": {
+      "reverse": "0<D<14, balanced M_i<=m+1 -> M_i<=b with b>=15",
+      "packets": "D<=d_i<=D+2 and m<=M_i ->3*d_i+2<=M_i with 3*D+8<=m",
+      "existing_Two": "n>=3 and n*(D+3)+3<=m directly supplies room; actual all other original Two conditions retained"
+    },
+    "new_numerical_candidates_not_actual_W_G_or_scope": {
+      "FB_below120": 30057,
+      "FC_below120": 1581
+    },
+    "fixed_Lean": "4.33.1",
+    "fixed_Mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "no_grid_or_cut_credit": true
+  },
+  "fetch": "Read Git parts in listed order, verify each part SHA256 and size, concatenate, verify final archive and SHA256SUMS."
+}
