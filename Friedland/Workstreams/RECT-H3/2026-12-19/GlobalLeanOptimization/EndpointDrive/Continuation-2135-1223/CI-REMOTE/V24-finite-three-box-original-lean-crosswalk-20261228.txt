@@ -1,0 +1,38 @@
+長方形H3・有限3箱：V24原証明／実Lean／現残余の対応監査
+固定V24本文 Friedland-V24.tex（2026-12-22第24版、1,182,201B、SHA256 786e66283a4e056daf832f70ff8357bc6cdc0aef5854fef35bb4fde2e1412ab7）。
+原証明の存在、実K合格、公式採用、復元保存を区別する。論文修正・新幾何の推測を行わない。
+
+1. §8.36（4514–4537行、式(68)）
+r=am+h、床差u_i、M_i=m+u_i、D=2m−b、d_i=D+u_i+u_{i+1}、K_i=b−M_i、ℓ_g=c−b−d_{g−1}、N_g=r−b−d_{g−1}、S_i=M_i d_i。σ_gも床差。k=2の場合の同じC_iの巡回差、共通シフト、隣接受手。
+Lean：EarlyTransport46.balancedOwner100 / thirdDegree100、PaperPencil.nativeSupplyU6 / nativeZtoTwoU6。FBFCExactNativeCyclicFlowMinPrefixDec28R2、FBFCFiniteOwnerExactCyclicFlowCompletionDec28R2、FBFCPhysicalFinIntervalCycleIsTheOriginalVariableIncomingBudgetDec28R4、FBFCPhysicalFinVariableIncomingBudgetOnePassBoolIffDec28R2。元ownerと回転・流入を固定した整数流の同値・完全判定は実strict/type/std3/独K合格。
+残：各真残存点で元Core/Reserveの全比較を証明する全称被覆。流存在だけでは公式Gridにならない。
+
+2. §8.52（4795–4823行、(79)–(81)）
+D・mの評価、商幅、Cの変動幅。原V24Flux.lean SHA66a97168e17bb530bba4e39a7abe5b5d216652adac3432a6a86ec918986bc2b1のfluxExact/fluxBoxは(68),(81)を明示し、元符号付きCを最小値で正規化して全owner同一baseを供給。(a−1)(2b+t+a−4)+4a<a(A+1)、ha=13≤a、hb、expected、σ、b≤2m、m+1≤b、small/enoughの正確な元型を保持。原稿の幅適用域を勝手に輸送せず、幅仮定のない実Lean元定理本体をカーネルで消費。
+Lean：H3BroadOriginalTwoLiteActualScalarRoomDec28R4b / H3BroadOriginalTwoLiteSharpDegreeFloorDec28R4、ActualBroadOriginalTwoLiteReadyWithLiteralNativeFluxAndRulerProofArgumentsDec28R4、R3実 actual_original_broad_scalar_certificate_implies_canonical_ready_consuming_the_original_V24_fluxBox_no_width_dec28、actual_original_broad_scalar_certificate_grids_using_exact_native_flux_ruler_and_existing_TwoLite40_geometry_dec28。実stock doCheck=true・独K・型合格。
+残：元BroadScalarCertificateの真成立域、例外、公式根への実消費。紙面の全域被覆は別の型。
+
+3. §§7.77–7.84、8.37、8.44–8.51（(73)–(78)）
+元番号の点群分割、差商、全owner同一配置、予約列／通常列／補充。原Flex40.lean SHA7e5f94b9ef416c528fc5866ed9e276f7ca8c37cc0d9185ed5b56e410797edcda、TwoLite40.lean SHA57fec77821b22859013d0c72921de5ffe2ef91c2b89b75573c407b9f46ddf5c6。
+元の各packets, realSize, tiny193…outside/arm…, places, singleSplit, donors, authentic, grid。元grid実型は4≤a→1≤b→u5OriginalRealTwoPacketSeatsDec26 a b t→Core a b t→GridSpan a b (L+t) (expected a b (L+t))。同じmark roster、originalRankedBankWithTrueDonorNames1225、same_true_source_local_ranks_and_only_their_actual_transfers_give_the_root_GridSpan1225を元証明本体が消費する。
+Flex Core：A+B=S、変動するReserve（W≤cells+incoming、incoming+reserved cost≤W）、正d、3d+2≤M、正商長。TwoLite Core：厳密Z'_g均衡、受手予約/cell/slack。
+R3実 actual_unconditional_Flex40_grid_at_every_original_complete_interval_ready_dec28、actual_unconditional_TwoLite40_grid_at_every_original_complete_canonical_ready_dec28、actual_grid_from_original_true_positive_core_and_exact_real_seats_without_any_width_dec28 は実K合格。原稿(73)～(78)の一般全部を一つずつ置き換えたとは主張せず、証明済Core→Gridの十分条件を使用。
+残：真残存点で十分条件を全称供給する算術被覆。Coreの外にある非整列・多群・collision等は元他構成であり、一般(77)・全Rado済とは数えない。
+
+4. §8.55、T.2–T.3（10834–10909）、§8.121(106)（6391–6402）、V.6–V.7（12956以降）
+原稿I/F/H/G/P条件、区間比較、残りの分割・重み・整数割当。紙面T.3の1936、V.6の690,042,704等は紙面集計で現Lean残余とは別。元位相床差・(68)を使い、固定(a,t,D,h)で同一owner配列を線形化する。既Kの整数循環共通分母補間 H3FlexOriginalSignedCycleIntegralInterpolationAcrossAffineOwnerArraysDec28R3 を消費。
+新source-only、未K：元4配列の実固定位相式、元expected／次rank crossing／E>3b、純実行可能端点判定、実中間Flex-ready、現FCの幅<16a,≤751,rank≤25116の整数位相window。元Scope・Q/非hitを保持する。以前の8.15M旧FC数値候補は現残余件数ではない。旧払い込み再検証・中間全点列挙禁止。
+
+5. §9.4–9.5（6498–6515行）・9.6
+元rの右端、Strict、元expected、必要十分性。Target.lean:18はNat.ceilDiv、元Upper40Sound.lean:19の正確ceilDiv-to-div橋を使用。literalFiniteWindow0031, Q193, direct_rank_top_window0711から同じ(a,b,c=smallRankHigh0225 a b r;r)のStrictとexpected=rを確保する。公式cutは実Gridをそのまま消費したときのみ。
+
+6. 実公式の有限3欄
+BoxExceptActual199 G B：∀a b r, B a b r → literalFiniteWindow0031 a b r → Q193 a b r → (a.gcd r≤2 → ¬mixedCollisionShortHit1225 a b c) → ¬rosterOneMarkedHit0031 a b c → ¬rosterEitherMarkedHit1007 a b c → ¬rosterAnyMarkLongHit1019 a b c → ¬G a b c → GridSpan a b c r（c=smallRankHigh0225 a b r）。
+FA原13≤a≤24,b≤64,r≤1343。現r≤1045、元実点94/267/122/212/143等とregular prunes。外部原QuickChecked55.exactAの949縮約は存在・原型確認済、同じ現根へ実K接続するまで正式採用に数えない。
+FB原25≤a≤47,b<4a,b≤187,r≤8227。現r≤7195、真middle-two parity模式除外。外部原Checked52.exactBの5618縮約は存在・原型確認済、実根消費待ち。
+FC原25≤a≤47,4a≤b<400a,b≤18799,r≤827155。既実FCRealRosterWithOnlyOriginalWidthsAndRankTo25116Dec27でb<16a,b≤751,r≤25116。¬FCFinitePeakActualRangeDec27、¬exactWholePhysicalInitialFourByOneAxisFloorDec27、RegularTight/ActualFiniteTwoChecksAndOriginalSixUnpaidなど元除外を保持。t≥5の有利位相をこの実狭域で供給。t≤4、Core/Reserve不成立、例外は元V.5–7・既他構成へ。原稿欠落とLeanの未接続・未検証を混同しない。
+
+7. R3実検証と保存
+2026-12-28 22:15 JST run52302167375/job161751481377。原Latest267共通anchor6153 native、4873標準29238facets、原4archive SHA、同一stock kernel import。実strict generator5件、Flex1/TwoLite2/Broad2正確型、標準3公理のみ、累積独K、各stage raw全exact subset/body（135/209/232定数）。
+Flex raw382ab48a68a8d95037f077f90f1d5bc0bd9089679375dc88089daf65bc534c23、TwoLite rawa477d8ed02465cf1f456f3cc471e80bde136a1476edd295074afbfc11fcf9b55、Broad raw0761398cc1ce0ed609fadd66dcacc8080c69d911beefceb03d71eb396a466847。
+数学step合格後publisherのruntime digestログ表記照合のみ失敗。旧アーカイブ実体は未永続（artifact無し、Git404）。元実proof log SHA8178250dc2c2af93353553164b3c17ff319572adc3a04ea8bd1fe289d6fc2a40 はimmutable Git a8fcf4b956e3b49e762894d91f0adbe34a4353fa に実読戻し保存済。R4は同SHArawのみの復旧、旧独K再計算不要、異なる raw は明示UNACCEPTED別隔離、復旧実artifact→Git/Libraryへ。局所実K合格を有限箱閉鎖・公式cut増加に数えない。
