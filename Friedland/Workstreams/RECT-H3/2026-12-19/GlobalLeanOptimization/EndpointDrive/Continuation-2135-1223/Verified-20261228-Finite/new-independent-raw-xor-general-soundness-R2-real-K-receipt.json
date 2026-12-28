@@ -1,0 +1,47 @@
+{
+  "archive": "H3-Independent-Raw-Input-XOR-Mask-Arbitrary-Width-Soundness-Real-Original-Physical-ValidInterval-Strict-Independent-K-R2-Dec28.tar.xz",
+  "bytes": 20328,
+  "sha256": "59cab09581b806dfb50faa4d3f895d0046c6ca2a8b9155bef245513649b78e1f",
+  "git_binary_path": "Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/Verified-20261228-Finite/archives/H3-Independent-Raw-Input-XOR-Mask-Arbitrary-Width-Soundness-Real-Original-Physical-ValidInterval-Strict-Independent-K-R2-Dec28.tar.xz",
+  "library_file_id": "libfile_fde3_f-1a255a533d20819199f92433dc058cb4_d793ecd50af08191a0a41d7e23b43661",
+  "file_id": "file_0000000018e89211adc5ef666b8ea76e",
+  "checked": {
+    "accepted_general_soundness": {
+      "module": "IndependentOriginalInputXorMaskSoundnessForEveryPhysicalBitPivotDec28R2",
+      "source": "204ccf93c444237563c9d8e12a1949aea388d96e627b96ea35ae0a2b85019381",
+      "object": "0ff19ae3a9f306d1e57ac87201636f3c1db46a50ca6cd99cefd26b74ce2da02f",
+      "checks": {
+        "actual-frontend-or-checked-generator": {
+          "exit": 0,
+          "seconds": 1.522,
+          "sha256": "f2997a68337b6ed5c9871929e199940fca61165aa2fb89f95f23ec90fcca917f",
+          "peak_rss_KiB": 1593764,
+          "stop_reason": null
+        },
+        "exact-type-standard-axioms": {
+          "exit": 0,
+          "seconds": 1.313,
+          "sha256": "1b554fb29cfb40f52849b359f2fc36179636ed0b986c57c1ad4408eda0c8888d",
+          "peak_rss_KiB": 1576116,
+          "stop_reason": null
+        },
+        "independentK": {
+          "exit": 0,
+          "seconds": 1.617,
+          "sha256": "6daabb7ea058c14a0aaebd037915ac6a346f25cbe137c307f5e3d323fefb884a",
+          "peak_rss_KiB": 1370760,
+          "stop_reason": null
+        }
+      },
+      "no_physical_bridge_or_cut_yet": true
+    },
+    "proof_exact_type": "forall input mask width i, lowBit (xorSelectedOriginalInputs input mask width) i = 2^i -> ValidInterval input i (i+1)",
+    "scope": "arbitrary original source row function, arbitrary bitset and width; no prior pivot hypothesis",
+    "R1": "rewrite notation mismatch, no accepted object",
+    "fixed_suffix_witness_archive_sha": "17f10465eb9d94cd7de952e5092725adf0cc7eaec4e168b662d5964dad7888c3",
+    "common_parent_archive_sha": "31c7be640f5591c61af45e5f86e401a3b8cc718162243ddaf82c9d0a0d82644f",
+    "Lean": "4.33.1",
+    "no_new_point_Grid_or_cut": true
+  },
+  "fetch": "Use the binary archives/ path on this research branch, verify archive SHA256 and member SHA256SUMS; cold verify instructions inside."
+}
