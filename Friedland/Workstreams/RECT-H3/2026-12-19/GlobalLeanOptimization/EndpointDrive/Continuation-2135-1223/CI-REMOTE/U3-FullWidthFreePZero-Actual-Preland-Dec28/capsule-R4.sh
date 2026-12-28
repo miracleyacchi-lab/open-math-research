@@ -1,0 +1,202 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+: "${CAPSULE_ID:?}" "${CAPSULE_COMMIT:?}" "${CAPSULE_PATH:?}" "${CAPSULE_SHA:?}" "${RUNNER_TEMP:?}"
+script_file=$(readlink -f "$0"); script_sha=$(sha256sum "$script_file"|cut -d' ' -f1)
+[[ "$script_sha" == "$CAPSULE_SHA" ]]
+W=$(mktemp -d "$RUNNER_TEMP/h3-u3-full-free-pzero.XXXXXXXX")
+mkdir -p "$W/cap/base/raw" "$W/results"
+INDEX_COMMIT=bc875d959442b4253346919639c421f9c6d119ad
+INDEX_PATH=Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/U3-FullWidthFreePZero-Actual-Preland-Dec28/exact-free-preland-on-u2-r4-donor-and-standard-index.json
+INDEX_SHA=283819dc108f111cae0d82c093d58aaa01be6ceb60267b9b8793ae6dc02918da
+cd "$W"
+df -Pk "$W"; grep -E '^Mem(Total|Available):' /proc/meminfo
+awk '/^MemAvailable:/{ok=($2>=7532768)} END{exit !ok}' /proc/meminfo
+df -Pk "$W" | awk 'NR==2{exit($4<9500000)}'
+curl --proto '=https' --tlsv1.2 -fsSL --retry 2 --max-time 90 "https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research/$INDEX_COMMIT/$INDEX_PATH" -o pinned-index.json
+printf '%s  pinned-index.json\n' "$INDEX_SHA" | sha256sum -c -
+python3 - "$W" <<'FETCH'
+import hashlib,json,pathlib,base64,subprocess,tarfile,re,sys,io
+w=pathlib.Path(sys.argv[1]); cap=w/'cap'; index=json.loads((w/'pinned-index.json').read_text())
+H=lambda b:hashlib.sha256(b).hexdigest()
+def get(commit,path):
+ assert re.fullmatch(r'[0-9a-f]{40}',commit) and not path.startswith('/') and '..' not in pathlib.PurePosixPath(path).parts
+ assert re.fullmatch(r'[A-Za-z0-9_./-]+',path),path
+ return subprocess.check_output(['curl','--proto','=https','--tlsv1.2','-fsSL','--retry','2','--max-time','180',f'https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research/{commit}/{path}'])
+def unpack(b):
+ with tarfile.open(fileobj=io.BytesIO(b),mode='r:xz') as t:
+  out={}
+  for m in t.getmembers():
+   z=pathlib.PurePosixPath(m.name);assert m.isfile() and not z.is_absolute() and '..' not in z.parts and m.name not in out,m.name
+   out[m.name]=t.extractfile(m).read()
+  sums={n:h for h,n in (row.split('  ',1) for row in out['SHA256SUMS'].decode().splitlines())}
+  assert set(sums)==set(out)-{'SHA256SUMS'},(set(out)-set(sums),set(sums)-set(out))
+  for n,h in sums.items():assert H(out[n])==h,n
+  return out
+
+# The earlier selected raw passed actual doCheck/K/nine named axioms. Reuse
+# the returned object exactly; never fetch/replay the old 44 donors again.
+bb=base64.b64decode(b''.join(get('d7805136666eea56ef66d7da4307c5214534f0e1','Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/U3-FullWidthFreePZero-Actual-Preland-Dec28/H3-Free-Pzero-R4-Split-Frontend-Explicit-Observed-Eval-SetFinrank-Whnf-Repairs-No-Old-Replay-Dec28.tar.xz.b64').split()),validate=True)
+assert len(bb)==27056 and H(bb)=='40a2c1682ab625c87100416be065d8ac9fa99669ad95267552a92f4f356a0340'
+pack=unpack(bb)
+for n,b in pack.items():
+ dest=cap/n;dest.parent.mkdir(parents=True,exist_ok=True);assert not dest.exists();dest.write_bytes(b)
+selected_parts=[
+ ('56b0f11d3016fe7227b34951506a4befc64c93af','Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Returns/161592000578-H3-Actual-Original-Free-Row-Native-Pzero-Selected-Old-Roots-On-Checked-U2-R4-Kernel-Replay-Independent-K-Dec28.tar.xz.part000.b64.txt',600000,'dded8d11675723a9ab131a7a3a8f7cb2767be2d968a5f6ddd8cda89ef012aa08'),
+ ('57249a6b0d5024732a4e8c7cde2fa4f3eb28f207','Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Returns/161592000578-H3-Actual-Original-Free-Row-Native-Pzero-Selected-Old-Roots-On-Checked-U2-R4-Kernel-Replay-Independent-K-Dec28.tar.xz.part001.b64.txt',600000,'bf4454bb605f8410f398cc10e0a597ebdec1c884545fd6d400b81dc300c86e71'),
+ ('62f6348cc2156bc9ec11e09614dc445c318adabd','Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Returns/161592000578-H3-Actual-Original-Free-Row-Native-Pzero-Selected-Old-Roots-On-Checked-U2-R4-Kernel-Replay-Independent-K-Dec28.tar.xz.part002.b64.txt',349824,'b27a2c3dd42ae7115d4fdf990d90a6e04991e5a72dc4f35c663ca50c27d52ffb')]
+bb=b''
+for commit,path,size,sha in selected_parts:
+ b=base64.b64decode(b''.join(get(commit,path).split()),validate=True)
+ assert len(b)==size and H(b)==sha,path;bb+=b
+assert len(bb)==1549824 and H(bb)=='3dda4711a8a5f01f8f46e302da2d2a07148461a84bc98d5b4b550029f2c53189'
+old=unpack(bb);assert len(old)-1==19
+assert old['R4-EXACT-25-BASE-RAW.json']==pack['R4-EXACT-25-BASE-RAW.json']
+sel='SelectedActualOriginalFreeNativePrecutAndCutsOnExactU2R4Dec28.olean'
+assert H(old[sel])=='ae1243a37e3b3fd57018fa47b1245d2a0f4d82409e0a2f1811c7ae5061e1b2da'
+assert b'STOCK_KERNEL_REPLAY_DO_CHECK_TRUE 138' in old['SELECTED-KERNEL-REPLAY.log']
+assert b'Exit status: 0' in old['SELECTED-INDEPENDENT-K.log']
+axioms=json.loads(old['selected-axioms.json']);assert len(axioms)==9 and all(set(x)<= {'propext','Classical.choice','Quot.sound'} for x in axioms.values())
+(w/'results'/sel).write_bytes(old[sel])
+(w/'results'/'REUSED-EXACT-SELECTED-OLD-ROOTS.json').write_text(json.dumps({'source_job':161592000578,'archive_sha256':H(bb),'raw_sha256':H(old[sel]),'selected_kernel_checked':138,'nine_named_axioms':axioms,'replayed_again':False},indent=2)+'\n')
+print('REUSED_ACTUAL_OLD_SELECTED_RAW_NO_REPLAY',H(old[sel]),flush=True)
+basepins=json.loads(pack['R4-EXACT-25-BASE-RAW.json']);assert len(basepins)==25
+restored={}
+for obj in index['prior_r4_exact']:
+ b=get(obj['commit'],obj['path'])
+ if obj['base64']:b=base64.b64decode(b''.join(b.split()),validate=True)
+ assert len(b)==obj['bytes'] and H(b)==obj['sha256'],obj['name']
+ fs=unpack(b)
+ for n,raw in fs.items():
+  if not re.fullmatch(r'(raw|accepted)/[A-Za-z0-9_]+\.olean',n):continue
+  stem=pathlib.PurePosixPath(n).stem
+  if stem not in basepins:continue
+  pins=basepins[stem]
+  assert len(raw)==pins['bytes'] and H(raw)==pins['sha256'],stem
+  if stem in restored:assert restored[stem]==raw,stem
+  restored[stem]=raw
+ if obj['name']=='base14-r2':
+  for n,key in [('all-actual-standard-and-runtime-facets-r2.tsv.gz','base_gz_SHA'),('mathlib-cache-roots.txt','base_roots_SHA')]:
+   assert H(fs[n])==index['standard'][key];(cap/'base'/n).write_bytes(fs[n])
+ print('EXACT_PRIOR_R4_ARCHIVE',obj['name'],len(fs)-1,flush=True)
+assert set(restored)==set(basepins),(set(basepins)-set(restored),set(restored)-set(basepins))
+for n,raw in restored.items():(cap/'base'/'raw'/(n+'.olean')).write_bytes(raw)
+print('EXACT_PRIOR_R4_RAW',len(restored),'NO_OLD_DONOR_REPLAY',flush=True)
+FETCH
+
+# Actual fixed runtime and mathlib, full 3698 standard+runtime facets checked.
+ML=0df444a360eaa60ab8c11dca51a86af692955474; LVER=4.33.1
+curl --proto '=https' --tlsv1.2 -fsSL --retry 2 --connect-timeout 30 --max-time 320 "https://github.com/leanprover/lean4/releases/download/v$LVER/lean-$LVER-linux.tar.zst" -o runtime.tar.zst
+printf '%s  runtime.tar.zst\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 | sha256sum -c - | tee "$W/results/runtime-archive-sha.log"
+timeout 180 tar --zstd -xf runtime.tar.zst
+fixed_bin="$W/lean-$LVER-linux/bin";export PATH="$fixed_bin:$PATH" LEAN_NUM_THREADS=1
+"$fixed_bin/lean" --version | tee "$W/results/runtime-lean-version.txt"
+grep -Fx 'Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)' "$W/results/runtime-lean-version.txt"
+git init -q mathlib;git -C mathlib remote add origin https://github.com/leanprover-community/mathlib4.git
+timeout 250 git -C mathlib fetch -q --depth=1 --no-tags origin "$ML"
+git -C mathlib checkout -q --detach FETCH_HEAD;test "$(git -C mathlib rev-parse HEAD)" = "$ML"
+cd "$W/mathlib"
+printf '%s  %s\n' 1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03 lake-manifest.json 3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71 lean-toolchain | sha256sum -c - | tee "$W/results/mathlib-manifest-pin.log"
+mapfile -t DIRECT < <(cat "$W/cap/base/mathlib-cache-roots.txt" "$W/cap/additional-mathlib-cache-roots.txt" | LC_ALL=C sort -u)
+(( ${#DIRECT[@]} > 0 ))
+timeout 800 lake exe cache get "${DIRECT[@]}"
+git diff --exit-code -- lake-manifest.json lean-toolchain
+LP=$(lake env printenv LEAN_PATH);export STDPATH=$(python3 -c 'import os,sys;print(":".join(os.path.realpath(p) for p in sys.argv[1].split(":") if p))' "$LP")
+RV="$W/lean-$LVER-linux/lib/lean";export RV
+python3 - "$W" <<'STDVERIFY' | tee "$W/results/standard-facets.log"
+import os,sys,pathlib,hashlib,gzip,json
+w=pathlib.Path(sys.argv[1]);cap=w/'cap';idx=json.loads((w/'pinned-index.json').read_text())
+lp=[pathlib.Path(x).resolve() for x in os.environ['STDPATH'].split(':') if x]+[pathlib.Path(os.environ['RV']).resolve()]
+core=pathlib.Path(os.environ['RV']).resolve()
+def label(p):
+ if p==core:return 'lean-runtime'
+ parts=p.parts
+ if '.lake' in parts and 'packages' in parts:return 'mathlib-package:'+parts[parts.index('packages')+1]
+ if p.as_posix().endswith('/mathlib/.lake/build/lib/lean'):return 'mathlib-main'
+ return 'other'
+lookup={};rows=set();matched=absent=0
+old=gzip.open(cap/'base'/'all-actual-standard-and-runtime-facets-r2.tsv.gz','rt').read().splitlines()
+new=(cap/'EXTRA-SEVEN-STANDARD-FACETS.tsv').read_text().splitlines();assert len(new)==42
+for row in old+new:
+ n,provider,ext,sz,h=row.split('\t');assert (n,ext) not in rows;rows.add((n,ext))
+ provider={'runtime':'lean-runtime','mathlib':'mathlib-main'}.get(provider,provider)
+ if n not in lookup:
+  rel=n.replace('.','/')+'.olean';p=next((d for d in lp if (d/rel).is_file()),None)
+  assert p and label(p)==provider,(n,p,provider)
+  lookup[n]=p/rel
+ p=lookup[n].with_suffix(ext)
+ if sz=='-':
+  assert not p.exists(),(n,ext);absent+=1;continue
+ assert p.is_file() and p.stat().st_size==int(sz)
+ with p.open('rb') as f:assert hashlib.file_digest(f,'sha256').hexdigest()==h,(n,ext)
+ matched+=1
+wanted=set((cap/'ALL-3698-STANDARD-REQUIRED.txt').read_text().splitlines())
+assert set(lookup)==wanted and len(wanted)==idx['standard']['modules']
+assert matched==idx['standard']['all_present_facets'] and absent==0,(matched,absent)
+print('EXACT_FIXED_STANDARD_RUNTIME_MODULES',len(lookup),'PRESENT_FACETS',matched,'ABSENT_FACETS',absent,flush=True)
+STDVERIFY
+awk '/^MemAvailable:/{ok=($2>=7532768)} END{exit !ok}' /proc/meminfo
+CAP="$W/cap";R="$W/results"
+export LEAN_PATH="$R:$CAP/base/raw:$STDPATH:$RV" LEAN_KERNEL_PATH="$R:$CAP/base/raw:$STDPATH:$RV"
+sel=SelectedActualOriginalFreeNativePrecutAndCutsOnExactU2R4Dec28
+m1=ActualFreeNativeFullWidthBankAndAllOriginalRawAnchorCutsWithSameFreeRowsDec28R4
+m2=OneGenuineFullWidthFreeNativePrecutAndItsSelectedZeroPrivateSenderAndReceiverDirectionsAllUseTheSameOriginalRawAnchorAndFreeArrayDec28R4
+cp "$CAP/$m1.lean" "$CAP/$m1.audit.lean" "$CAP/$m2.lean" "$CAP/$m2.audit.lean" "$CAP/R4-ONLY-OBSERVED-ERROR-REPAIR-SPLIT.json" "$R/"
+cp "$W/pinned-index.json" "$R/exact-donor-and-standard-index.json"
+cd "$R"
+printf '%s  %s\n%s\n%s\n' "$script_sha" "$CAPSULE_PATH" "$CAPSULE_COMMIT" "$CAPSULE_ID" > CAPSULE-PIN.txt
+emit_verified_return() {
+  local a="$1" n="$2" bytes sha p ps pn pc
+  bytes=$(wc -c < "$a");sha=$(sha256sum "$a"|cut -d' ' -f1)
+  if (( bytes<=1048576 ));then
+    printf 'H3_ARTIFACT_BEGIN %s %s %s\n' "$n" "$bytes" "$sha"
+    base64 -w 3000 "$a" | sed 's/^/H3_ARTIFACT_CHUNK /'
+    printf '\nH3_ARTIFACT_END %s\n' "$sha"
+  else
+    # Numbered pieces (600,000 bytes or less), ordered and aggregate checked.
+    split -b 600000 -d -a 3 "$a" "$a.part"
+    local -a parts=("$a".part[0-9][0-9][0-9])
+    pc=${#parts[@]}
+    [[ "$pc" -ge 2 ]]
+    [[ "$(cat "${parts[@]}" | sha256sum | cut -d' ' -f1)" == "$sha" ]]
+    printf 'H3_ARTIFACT_AGGREGATE_BEGIN %s %s %s %s\n' "$n" "$bytes" "$sha" "$pc"
+    for p in "${parts[@]}"; do
+      ps=$(sha256sum "$p"|cut -d' ' -f1);pn=$(wc -c < "$p")
+      (( pn<=600000 && pn>0 ))
+      printf 'H3_ARTIFACT_BEGIN %s %s %s\n' "$(basename "$p")" "$pn" "$ps"
+      base64 -w 3000 "$p" | sed 's/^/H3_ARTIFACT_CHUNK /'
+      printf '\nH3_ARTIFACT_END %s\n' "$ps"
+    done
+    printf 'H3_ARTIFACT_AGGREGATE_END %s %s %s\n' "$n" "$sha" "$pc"
+  fi
+}
+# Stage 1 is ordinary frontend for true free bank and all-u raw cut only;
+# stage2 uses its real checked object, not the old long whnf path.
+for stage in 1 2;do
+ if (( stage==1 ));then m="$m1";else m="$m2";fi
+ if ! /usr/bin/time -v timeout 240 "$fixed_bin/lean" -j1 -M3350 -DwarningAsError=true -Ddebug.skipKernelTC=false -o "$m.olean" "$m.lean" > "$m-STRICT.log" 2>&1;then tail -160 "$m-STRICT.log";exit 75;fi
+ if ! /usr/bin/time -v timeout 180 "$fixed_bin/lean" -j1 -M3350 -DwarningAsError=true -Ddebug.skipKernelTC=false "$m.audit.lean" > "$m-TYPE-AXIOMS.log" 2>&1;then tail -120 "$m-TYPE-AXIOMS.log";exit 76;fi
+ python3 - "$stage" "$m" <<'AUDIT'
+import re,json,sys
+from pathlib import Path
+stage=int(sys.argv[1]);m=sys.argv[2];s=Path(m+'-TYPE-AXIOMS.log').read_text();assert 'sorryAx' not in s
+ns='RectangularH3.Gale.Actual6110.'
+names=['nativeFreeFullWidthCoordDec28','nativeFreeFullWidthOwnerReadDec28','actual_full_width_free_bank_before_any_pzero_roster_owns_the_same_all_original_owner_slots_dec28','nativeFreeActualAnchorRowsDec28','every_chosen_actual_free_native_plane_is_cut_by_one_original_anchor_array_and_all_the_same_free_columns_dec28'] if stage==1 else ['actual_full_width_free_pzero_preland_at_one_original_free_table_has_the_full_receiver_and_all_sender_directions_and_one_exact_raw_cut_dec28']
+want={ns+n for n in names};allowed={'propext','Classical.choice','Quot.sound'};found={}
+for n,a in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]",s,re.S):
+ v=[x.strip() for x in a.split(',') if x.strip()];assert set(v)<=allowed and n not in found;found[n]=v
+for n in re.findall(r"'([^']+)' does not depend on any axioms",s):assert n not in found;found[n]=[]
+assert set(found)==want,(found,want)
+Path(m+'-EXACT-TYPES-AXIOMS.json').write_text(json.dumps({'exact_type_examples':2 if stage==1 else 1,'axioms':found,'official_effect':'none; true global spectral/marks and original grid consumption separate'},indent=2)+'\n')
+AUDIT
+ if ! /usr/bin/time -v timeout 240 "$fixed_bin/leanchecker" -v "$m" > "$m-INDEPENDENT-K.log" 2>&1;then tail -100 "$m-INDEPENDENT-K.log";exit 77;fi
+ grep -F "replaying $m" "$m-INDEPENDENT-K.log"
+ delta="$W/returned-stage-$stage";mkdir "$delta"
+ cp "$m.olean" "$m.lean" "$m.audit.lean" "$m-STRICT.log" "$m-TYPE-AXIOMS.log" "$m-EXACT-TYPES-AXIOMS.json" "$m-INDEPENDENT-K.log" CAPSULE-PIN.txt exact-donor-and-standard-index.json R4-ONLY-OBSERVED-ERROR-REPAIR-SPLIT.json REUSED-EXACT-SELECTED-OLD-ROOTS.json standard-facets.log "$delta/"
+ sha256sum "$sel.olean" > "$delta/EXACT-SELECTED-PARENT-SHA256.txt"
+ if (( stage==2 ));then sha256sum "$m1.olean" > "$delta/EXACT-FRONTEND-STAGE1-PARENT-SHA256.txt";fi
+ (cd "$delta";find . -maxdepth 1 -type f -printf '%f\n'|LC_ALL=C sort|while IFS= read -r f;do sha256sum "$f";done > "$W/sums-stage-$stage";cp "$W/sums-stage-$stage" SHA256SUMS
+ outname=H3-Actual-Free-Native-Preland-R4-Frontend-Stage-$stage-Exact-Types-And-Independent-K-Dec28.tar.xz
+ artifact="$W/$outname";tar -cJf "$artifact" -T <(awk -F'  ' '{print $2}' SHA256SUMS;printf 'SHA256SUMS\n')
+ emit_verified_return "$artifact" "$outname")
+done
