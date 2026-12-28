@@ -1,0 +1,506 @@
+﻿2026-12-28T13:12:10.9587281Z Current runner version: '2.338.2'
+2026-12-28T13:12:10.9611350Z ##[group]Runner Image Provisioner
+2026-12-28T13:12:10.9612582Z Hosted Compute Agent
+2026-12-28T13:12:10.9613357Z Version: 20261111.635
+2026-12-28T13:12:10.9613984Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-28T13:12:10.9614766Z Build Date: 2026-11-11T01:49:01Z
+2026-12-28T13:12:10.9615489Z Worker ID: {36729b5c-fc15-4519-a121-bd2a8a782ac8}
+2026-12-28T13:12:10.9616209Z Region: centralus
+2026-12-28T13:12:10.9616763Z Cloud: Azure
+2026-12-28T13:12:10.9617286Z ##[endgroup]
+2026-12-28T13:12:10.9618648Z ##[group]Operating System
+2026-12-28T13:12:10.9619287Z Ubuntu
+2026-12-28T13:12:10.9619824Z 24.04.5
+2026-12-28T13:12:10.9620379Z LTS
+2026-12-28T13:12:10.9620878Z ##[endgroup]
+2026-12-28T13:12:10.9621390Z ##[group]Runner Image
+2026-12-28T13:12:10.9621992Z Image: ubuntu-24.04
+2026-12-28T13:12:10.9622873Z Version: 20261129.29.1
+2026-12-28T13:12:10.9624135Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-28T13:12:10.9625558Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-28T13:12:10.9627006Z ##[endgroup]
+2026-12-28T13:12:10.9628113Z ##[group]GITHUB_TOKEN Permissions
+2026-12-28T13:12:10.9630436Z Contents: write
+2026-12-28T13:12:10.9631009Z Metadata: read
+2026-12-28T13:12:10.9631566Z ##[endgroup]
+2026-12-28T13:12:10.9634444Z Secret source: Actions
+2026-12-28T13:12:10.9635388Z Cache mode: write
+2026-12-28T13:12:10.9636061Z Prepare workflow directory
+2026-12-28T13:12:10.9997038Z Prepare all required actions
+2026-12-28T13:12:11.0110567Z Complete job name: actual-original-three-physical-grids-and-custody
+2026-12-28T13:12:11.1464099Z ##[group]Run set -euo pipefail
+2026-12-28T13:12:11.1465337Z [36;1mset -euo pipefail[0m
+2026-12-28T13:12:11.1466169Z [36;1mset +x[0m
+2026-12-28T13:12:11.1467164Z [36;1mumask 077[0m
+2026-12-28T13:12:11.1468231Z [36;1m[[ "$H3_TRIGGER_COMMIT" =~ ^[0-9a-f]{40}$ && "$CAPSULE_COMMIT" =~ ^[0-9a-f]{40}$ ]][0m
+2026-12-28T13:12:11.1469836Z [36;1mraw=https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research[0m
+2026-12-28T13:12:11.1474135Z [36;1mcurl --retry 4 --retry-all-errors --retry-delay 2 --proto '=https' --tlsv1.2 -fsSL --connect-timeout 30 --max-time 90 "$raw/$H3_TRIGGER_COMMIT/Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Triggers/h3-fbfc-common-latest267-three-grid-r3-parser-only-once.txt" -o "$RUNNER_TEMP/h3-fbfc-common-grid-trigger.txt"[0m
+2026-12-28T13:12:11.1479246Z [36;1mprintf '%s  %s\n' '62c471d2657c19b802379c16aa1f9b68c9af25f1b22600295c5b690ed55a41dd' "$RUNNER_TEMP/h3-fbfc-common-grid-trigger.txt" | sha256sum -c -[0m
+2026-12-28T13:12:11.1482654Z [36;1mcurl --retry 4 --retry-all-errors --retry-delay 2 --proto '=https' --tlsv1.2 -fsSL --connect-timeout 30 --max-time 120 "$raw/$CAPSULE_COMMIT/$CAPSULE_PATH" -o "$RUNNER_TEMP/h3-fbfc-common-grid-math.sh"[0m
+2026-12-28T13:12:11.1485408Z [36;1mprintf '%s  %s\n' "$CAPSULE_SHA" "$RUNNER_TEMP/h3-fbfc-common-grid-math.sh" | sha256sum -c -[0m
+2026-12-28T13:12:11.1487587Z [36;1mexport H3_ACTUAL_COMMON_GRID_PUBLISH_STAGE_DIR="$RUNNER_TEMP/h3-fbfc-common-latest267-actual-grid-publish-stage-dec28"[0m
+2026-12-28T13:12:11.1489458Z [36;1mbash "$RUNNER_TEMP/h3-fbfc-common-grid-math.sh"[0m
+2026-12-28T13:12:11.2097424Z shell: /usr/bin/bash -e {0}
+2026-12-28T13:12:11.2098321Z env:
+2026-12-28T13:12:11.2098924Z   GITHUB_TOKEN: 
+2026-12-28T13:12:11.2099446Z   GH_TOKEN: 
+2026-12-28T13:12:11.2100326Z   H3_RESULT_TOKEN: 
+2026-12-28T13:12:11.2101053Z   H3_TRIGGER_COMMIT: 45218a37fd9fe6d8835cb371f111e5114b30ff01
+2026-12-28T13:12:11.2101964Z   CAPSULE_ID: fbfc-common-latest267-actual-three-geometries-r3
+2026-12-28T13:12:11.2102981Z   CAPSULE_COMMIT: a788d755433de1013055460ba8d50fa4b13dd89a
+2026-12-28T13:12:11.2104545Z   CAPSULE_PATH: Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/fbfc-actual-common-latest267-three-geometries-r3.sh
+2026-12-28T13:12:11.2106480Z   CAPSULE_SHA: 034543af0b5640bd1707fb8a831208e50a81374e3f1a920db69b67fa25c0a6b2
+2026-12-28T13:12:11.2107364Z ##[endgroup]
+2026-12-28T13:12:11.4355986Z /home/runner/work/_temp/h3-fbfc-common-grid-trigger.txt: OK
+2026-12-28T13:12:11.5894179Z /home/runner/work/_temp/h3-fbfc-common-grid-math.sh: OK
+2026-12-28T13:12:11.5987147Z Filesystem     1K-blocks     Used Available Use% Mounted on
+2026-12-28T13:12:11.5991309Z /dev/root      151263856 62278468  88969004  42% /
+2026-12-28T13:12:11.5999037Z MemTotal:       16366488 kB
+2026-12-28T13:12:11.6000207Z MemAvailable:   15520172 kB
+2026-12-28T13:12:11.9508959Z data-parts/fbfc-common-latest267-three-original-physical-grid-input-dec28R2.tar.xz.part000.b64.txt: OK
+2026-12-28T13:12:11.9562259Z data-parts/fbfc-common-latest267-three-original-physical-grid-input-dec28R2.tar.xz.part000: OK
+2026-12-28T13:12:12.1592718Z data-parts/fbfc-common-latest267-three-original-physical-grid-input-dec28R2.tar.xz.part001.b64.txt: OK
+2026-12-28T13:12:12.1637977Z data-parts/fbfc-common-latest267-three-original-physical-grid-input-dec28R2.tar.xz.part001: OK
+2026-12-28T13:12:12.1681023Z input.tar.xz: OK
+2026-12-28T13:12:12.2243618Z ACTUAL_COMMON_ANCHOR_INPUT_ALL_HASHES_EXACT 20; 4 original public archives; 15 exact previous proof returns /19 raw
+2026-12-28T13:12:12.2323234Z input/ActualCommonAnchorGridSingleImportDec28.lean: OK
+2026-12-28T13:12:12.3786445Z input/ActualCommonAnchorGridSingleImportDec28.lean: OK
+2026-12-28T13:12:14.4465313Z lean-4.33.1-linux.tar.zst: OK
+2026-12-28T13:12:22.4146373Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-28T13:12:24.0159032Z ACTUAL_PHASE strict-ActualCommonAnchorGridSingleImportDec28 ok True rc 0 reason None peakKiB 396992
+2026-12-28T13:12:24.0161690Z 	Command being timed: "/home/runner/work/_temp/h3-fbfc-original-latest267-common-three-grids.pf8eXV4Y/rt/lean-4.33.1-linux/bin/lean -j1 -M3350 -DwarningAsError=true -Ddebug.skipKernelTC=false /home/runner/work/_temp/h3-fbfc-original-latest267-common-three-grids.pf8eXV4Y/input/ActualCommonAnchorGridSingleImportDec28.lean"
+2026-12-28T13:12:24.0163796Z 	User time (seconds): 1.28
+2026-12-28T13:12:24.0164396Z 	System time (seconds): 0.08
+2026-12-28T13:12:24.0165030Z 	Percent of CPU this job got: 100%
+2026-12-28T13:12:24.0165630Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.35
+2026-12-28T13:12:24.0166389Z 	Average shared text size (kbytes): 0
+2026-12-28T13:12:24.0167104Z 	Average unshared data size (kbytes): 0
+2026-12-28T13:12:24.0167727Z 	Average stack size (kbytes): 0
+2026-12-28T13:12:24.0168374Z 	Average total size (kbytes): 0
+2026-12-28T13:12:24.0169061Z 	Maximum resident set size (kbytes): 395252
+2026-12-28T13:12:24.0169793Z 	Average resident set size (kbytes): 0
+2026-12-28T13:12:24.0170537Z 	Major (requiring I/O) page faults: 0
+2026-12-28T13:12:24.0171230Z 	Minor (reclaiming a frame) page faults: 11227
+2026-12-28T13:12:24.0172024Z 	Voluntary context switches: 1505
+2026-12-28T13:12:24.0172852Z 	Involuntary context switches: 13
+2026-12-28T13:12:24.0173500Z 	Swaps: 0
+2026-12-28T13:12:24.0174018Z 	File system inputs: 0
+2026-12-28T13:12:24.0174585Z 	File system outputs: 0
+2026-12-28T13:12:24.0175292Z 	Socket messages sent: 0
+2026-12-28T13:12:24.0175918Z 	Socket messages received: 0
+2026-12-28T13:12:24.0176516Z 	Signals delivered: 0
+2026-12-28T13:12:24.0177156Z 	Page size (bytes): 4096
+2026-12-28T13:12:24.0177749Z 	Exit status: 0
+2026-12-28T13:12:24.0178014Z 
+2026-12-28T13:12:24.5254045Z ACTUAL_PHASE strict-AuditCommonAnchorStageExactSubsetDec28 ok True rc 0 reason None peakKiB 714580
+2026-12-28T13:12:24.5256736Z 	Command being timed: "/home/runner/work/_temp/h3-fbfc-original-latest267-common-three-grids.pf8eXV4Y/rt/lean-4.33.1-linux/bin/lean -j1 -M3350 -DwarningAsError=true -Ddebug.skipKernelTC=false /home/runner/work/_temp/h3-fbfc-original-latest267-common-three-grids.pf8eXV4Y/input/AuditCommonAnchorStageExactSubsetDec28.lean"
+2026-12-28T13:12:24.5258815Z 	User time (seconds): 0.30
+2026-12-28T13:12:24.5259410Z 	System time (seconds): 0.14
+2026-12-28T13:12:24.5260228Z 	Percent of CPU this job got: 100%
+2026-12-28T13:12:24.5260840Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.44
+2026-12-28T13:12:24.5261511Z 	Average shared text size (kbytes): 0
+2026-12-28T13:12:24.5262082Z 	Average unshared data size (kbytes): 0
+2026-12-28T13:12:24.5262836Z 	Average stack size (kbytes): 0
+2026-12-28T13:12:24.5263350Z 	Average total size (kbytes): 0
+2026-12-28T13:12:24.5263907Z 	Maximum resident set size (kbytes): 714580
+2026-12-28T13:12:24.5264561Z 	Average resident set size (kbytes): 0
+2026-12-28T13:12:24.5265251Z 	Major (requiring I/O) page faults: 0
+2026-12-28T13:12:24.5265893Z 	Minor (reclaiming a frame) page faults: 20142
+2026-12-28T13:12:24.5266532Z 	Voluntary context switches: 107
+2026-12-28T13:12:24.5267165Z 	Involuntary context switches: 6
+2026-12-28T13:12:24.5273380Z 	Swaps: 0
+2026-12-28T13:12:24.5274005Z 	File system inputs: 0
+2026-12-28T13:12:24.5275014Z 	File system outputs: 0
+2026-12-28T13:12:24.5275734Z 	Socket messages sent: 0
+2026-12-28T13:12:24.5276506Z 	Socket messages received: 0
+2026-12-28T13:12:24.5277214Z 	Signals delivered: 0
+2026-12-28T13:12:24.5277875Z 	Page size (bytes): 4096
+2026-12-28T13:12:24.5279940Z 	Exit status: 0
+2026-12-28T13:12:24.5280299Z 
+2026-12-28T13:12:25.0368608Z ACTUAL_PHASE strict-AuditActualFlexIntervalReadyToExistingFlex40GridRawDec28R2 ok True rc 0 reason None peakKiB 717684
+2026-12-28T13:12:25.0370909Z 	Command being timed: "/home/runner/work/_temp/h3-fbfc-original-latest267-common-three-grids.pf8eXV4Y/rt/lean-4.33.1-linux/bin/lean -j1 -M3350 -DwarningAsError=true -Ddebug.skipKernelTC=false /home/runner/work/_temp/h3-fbfc-original-latest267-common-three-grids.pf8eXV4Y/input/AuditActualFlexIntervalReadyToExistingFlex40GridRawDec28R2.lean"
+2026-12-28T13:12:25.0372548Z 	User time (seconds): 0.35
+2026-12-28T13:12:25.0372916Z 	System time (seconds): 0.13
+2026-12-28T13:12:25.0373371Z 	Percent of CPU this job got: 99%
+2026-12-28T13:12:25.0374087Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.49
+2026-12-28T13:12:25.0374734Z 	Average shared text size (kbytes): 0
+2026-12-28T13:12:25.0375189Z 	Average unshared data size (kbytes): 0
+2026-12-28T13:12:25.0375611Z 	Average stack size (kbytes): 0
+2026-12-28T13:12:25.0376075Z 	Average total size (kbytes): 0
+2026-12-28T13:12:25.0376573Z 	Maximum resident set size (kbytes): 717684
+2026-12-28T13:12:25.0377097Z 	Average resident set size (kbytes): 0
+2026-12-28T13:12:25.0377705Z 	Major (requiring I/O) page faults: 0
+2026-12-28T13:12:25.0378313Z 	Minor (reclaiming a frame) page faults: 20391
+2026-12-28T13:12:25.0378986Z 	Voluntary context switches: 156
+2026-12-28T13:12:25.0379512Z 	Involuntary context switches: 8
+2026-12-28T13:12:25.0380023Z 	Swaps: 0
+2026-12-28T13:12:25.0380476Z 	File system inputs: 0
+2026-12-28T13:12:25.0380966Z 	File system outputs: 0
+2026-12-28T13:12:25.0381587Z 	Socket messages sent: 0
+2026-12-28T13:12:25.0382104Z 	Socket messages received: 0
+2026-12-28T13:12:25.0382795Z 	Signals delivered: 0
+2026-12-28T13:12:25.0383314Z 	Page size (bytes): 4096
+2026-12-28T13:12:25.0383875Z 	Exit status: 0
+2026-12-28T13:12:25.0384184Z 
+2026-12-28T13:12:25.7999406Z ACTUAL_PHASE strict-AuditActualCanonicalAndOriginalCoreToExistingTwoLite40GridRawDec28 ok True rc 0 reason None peakKiB 718000
+2026-12-28T13:12:25.8002327Z 	Command being timed: "/home/runner/work/_temp/h3-fbfc-original-latest267-common-three-grids.pf8eXV4Y/rt/lean-4.33.1-linux/bin/lean -j1 -M3350 -DwarningAsError=true -Ddebug.skipKernelTC=false /home/runner/work/_temp/h3-fbfc-original-latest267-common-three-grids.pf8eXV4Y/input/AuditActualCanonicalAndOriginalCoreToExistingTwoLite40GridRawDec28.lean"
+2026-12-28T13:12:25.8004313Z 	User time (seconds): 0.37
+2026-12-28T13:12:25.8004753Z 	System time (seconds): 0.13
+2026-12-28T13:12:25.8005286Z 	Percent of CPU this job got: 100%
+2026-12-28T13:12:25.8005908Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.51
+2026-12-28T13:12:25.8006611Z 	Average shared text size (kbytes): 0
+2026-12-28T13:12:25.8007006Z 	Average unshared data size (kbytes): 0
+2026-12-28T13:12:25.8007632Z 	Average stack size (kbytes): 0
+2026-12-28T13:12:25.8008071Z 	Average total size (kbytes): 0
+2026-12-28T13:12:25.8008439Z 	Maximum resident set size (kbytes): 718000
+2026-12-28T13:12:25.8008841Z 	Average resident set size (kbytes): 0
+2026-12-28T13:12:25.8009242Z 	Major (requiring I/O) page faults: 0
+2026-12-28T13:12:25.8009645Z 	Minor (reclaiming a frame) page faults: 20492
+2026-12-28T13:12:25.8010971Z 	Voluntary context switches: 158
+2026-12-28T13:12:25.8011470Z 	Involuntary context switches: 1
+2026-12-28T13:12:25.8011881Z 	Swaps: 0
+2026-12-28T13:12:25.8012419Z 	File system inputs: 0
+2026-12-28T13:12:25.8012883Z 	File system outputs: 0
+2026-12-28T13:12:25.8013436Z 	Socket messages sent: 0
+2026-12-28T13:12:25.8013934Z 	Socket messages received: 0
+2026-12-28T13:12:25.8014387Z 	Signals delivered: 0
+2026-12-28T13:12:25.8014880Z 	Page size (bytes): 4096
+2026-12-28T13:12:25.8015316Z 	Exit status: 0
+2026-12-28T13:12:25.8015562Z 
+2026-12-28T13:12:26.8170170Z ACTUAL_PHASE strict-AuditActualBroadUnconditionalReadyAndGridFromNativeFluxRawDec28 ok True rc 0 reason None peakKiB 1608208
+2026-12-28T13:12:26.8175072Z 	Command being timed: "/home/runner/work/_temp/h3-fbfc-original-latest267-common-three-grids.pf8eXV4Y/rt/lean-4.33.1-linux/bin/lean -j1 -M3350 -DwarningAsError=true -Ddebug.skipKernelTC=false /home/runner/work/_temp/h3-fbfc-original-latest267-common-three-grids.pf8eXV4Y/input/AuditActualBroadUnconditionalReadyAndGridFromNativeFluxRawDec28.lean"
+2026-12-28T13:12:26.8177422Z 	User time (seconds): 0.59
+2026-12-28T13:12:26.8177900Z 	System time (seconds): 0.22
+2026-12-28T13:12:26.8178426Z 	Percent of CPU this job got: 100%
+2026-12-28T13:12:26.8179237Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.81
+2026-12-28T13:12:26.8179841Z 	Average shared text size (kbytes): 0
+2026-12-28T13:12:26.8180370Z 	Average unshared data size (kbytes): 0
+2026-12-28T13:12:26.8180848Z 	Average stack size (kbytes): 0
+2026-12-28T13:12:26.8181316Z 	Average total size (kbytes): 0
+2026-12-28T13:12:26.8181774Z 	Maximum resident set size (kbytes): 1608208
+2026-12-28T13:12:26.8182461Z 	Average resident set size (kbytes): 0
+2026-12-28T13:12:26.8183027Z 	Major (requiring I/O) page faults: 0
+2026-12-28T13:12:26.8183559Z 	Minor (reclaiming a frame) page faults: 39665
+2026-12-28T13:12:26.8184077Z 	Voluntary context switches: 166
+2026-12-28T13:12:26.8184540Z 	Involuntary context switches: 10
+2026-12-28T13:12:26.8184998Z 	Swaps: 0
+2026-12-28T13:12:26.8185441Z 	File system inputs: 0
+2026-12-28T13:12:26.8185835Z 	File system outputs: 0
+2026-12-28T13:12:26.8186256Z 	Socket messages sent: 0
+2026-12-28T13:12:26.8186714Z 	Socket messages received: 0
+2026-12-28T13:12:26.8187121Z 	Signals delivered: 0
+2026-12-28T13:12:26.8187585Z 	Page size (bytes): 4096
+2026-12-28T13:12:26.8187976Z 	Exit status: 0
+2026-12-28T13:12:26.8188199Z 
+2026-12-28T13:12:26.8188573Z ALL_ACTUAL_COMMON_ANCHOR_GENERATORS_AND_TYPE_AUDITS_STRICT_BEFORE_BULK_RESTORE
+2026-12-28T13:12:27.0529282Z fixed-base.tar.xz: OK
+2026-12-28T13:12:27.0765145Z base-input/standard-pins.tsv.gz: OK
+2026-12-28T13:12:27.2503856Z data-parts/u4-native-six-eighth-external-data.tar.xz.part000: OK
+2026-12-28T13:12:27.4495728Z data-parts/u4-native-six-eighth-external-data.tar.xz.part001: OK
+2026-12-28T13:12:27.6591309Z data-parts/u4-native-six-eighth-external-data.tar.xz.part002: OK
+2026-12-28T13:12:27.8163782Z data-parts/u4-native-six-eighth-external-data.tar.xz.part003: OK
+2026-12-28T13:12:27.9606541Z data-parts/u4-native-six-eighth-external-data.tar.xz.part004: OK
+2026-12-28T13:12:28.1197174Z data-parts/u4-native-six-eighth-external-data.tar.xz.part005: OK
+2026-12-28T13:12:28.2749692Z data-parts/u4-native-six-eighth-external-data.tar.xz.part006: OK
+2026-12-28T13:12:28.4171469Z data-parts/u4-native-six-eighth-external-data.tar.xz.part007: OK
+2026-12-28T13:12:28.6495584Z data-parts/u4-native-six-eighth-external-data.tar.xz.part008: OK
+2026-12-28T13:12:28.8039205Z data-parts/u4-native-six-eighth-external-data.tar.xz.part009: OK
+2026-12-28T13:12:28.8079700Z standard-delta-source.tar.xz: OK
+2026-12-28T13:12:28.8238758Z input/new-8688-standard-facet-delta.tsv.gz: OK
+2026-12-28T13:12:36.9334207Z From https://github.com/leanprover-community/mathlib4
+2026-12-28T13:12:36.9335191Z  * branch            0df444a360eaa60ab8c11dca51a86af692955474 -> FETCH_HEAD
+2026-12-28T13:12:37.5516253Z 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-28T13:12:37.5537558Z lean-toolchain: OK
+2026-12-28T13:12:37.5537996Z lake-manifest.json: OK
+2026-12-28T13:13:16.0284579Z fixed standard facets 6000
+2026-12-28T13:13:16.0285816Z fixed standard facets 12000
+2026-12-28T13:13:16.0286774Z fixed standard facets 18000
+2026-12-28T13:13:16.0287265Z fixed standard facets 24000
+2026-12-28T13:13:16.0287842Z ACTUAL_STANDARD_ALL_SIX_FACETS 29238 4873 3995117380
+2026-12-28T13:14:50.4041154Z verified original parts H3_Common64_2.tar.zst 42 / 50
+2026-12-28T13:14:50.4043743Z verified original parts H3_Common64_2.tar.zst 48 / 50
+2026-12-28T13:14:50.4044468Z verified original parts H3_Common64_2.tar.zst 50 / 50
+2026-12-28T13:14:50.4045547Z old exact physical object restored, no proof replay H3_Common64_2.tar.zst 3031 39834aaae3090f0075944076e459e0df50095634846e166fddbeb3439cb50f8c
+2026-12-28T13:14:50.4047502Z ACTUAL_NATIVE_ALL_SELECTED 6153 2846429176 root {'Actual267': '59ce17d97e12ce56dff9bf6db1b753893ee76b68db81ce80eb9af91b8e6fb90d', 'Flex40': 'c02239b5c17e2212711fc218056039ff592293f481e20d569dec7a23a1a37c62', 'Latest267': 'a126045207392f1021370e6cb29cd80fc088daf18c18db7643b335651e0fa76e', 'TwoLite40': 'fbe75881c5aa201048e049db78da1b8a9cf6deb50366098f5ed63e18e5715109', 'V24Flux': '61a5b6388a0e1bbc6209a90c74c24c828490c03200f34130dd56c4944bae930c'}
+2026-12-28T13:14:50.4345517Z ACTUAL_NATIVE_ORIGINAL_FACET_EXACT H3ConjHelperSlim2135.olean.server 592 d3bd41c25eaa649fdfddbc342e3d3d80c349cabbba62e3f712aea2eb6f850abd
+2026-12-28T13:14:50.4346620Z ACTUAL_NATIVE_ORIGINAL_FACET_EXACT H3ConjHelperSlim2135.olean.private 1944 af643717a1846493baeadcf4f4edee1bb23a999a1961d90a36d7c3d00cf5e4b3
+2026-12-28T13:14:50.4347576Z ACTUAL_NATIVE_ORIGINAL_FACET_EXACT H3ConjHelperSlim2135.ir 1192 020346b79ff2c04e054f7c4b0dceb72bfbdc3893ea1972f4e69a4acb3a0c4043
+2026-12-28T13:14:50.4348466Z ACTUAL_NATIVE_ORIGINAL_FACET_EXACT H3ConjHelperSlim2135.ir.sig 176 13c4606d43b5f6858104704f02f04da41e869a2a81a4e44a27d8dd46016da2c8
+2026-12-28T13:14:50.4355235Z Filesystem     1K-blocks     Used Available Use% Mounted on
+2026-12-28T13:14:50.4355692Z /dev/root      151263856 71817660  79429812  48% /
+2026-12-28T13:14:50.4368457Z MemTotal:       16366488 kB
+2026-12-28T13:14:50.4369091Z MemAvailable:   14798520 kB
+2026-12-28T13:14:50.7067892Z ACTUAL_ACCEPTED_EXACT_DONOR FBFCExactNativeCyclicFlowMinPrefixDec28R2.olean 41b9ba275c1b83c0f6aa5eb75bcd9ff71e1ad7aacd9179e0449709a8b57a9b6e 0c33aef1e267dcdbb2c4a8e42056fcdd0ce8dff3
+2026-12-28T13:14:50.8978911Z ACTUAL_ACCEPTED_EXACT_DONOR FBFCFiniteOwnerExactCyclicFlowCompletionDec28R2.olean f1e99f37cd9a03628f8f3a2d8e282c22ff18b062be6531582a18779e87135326 cf85a1e5fbc17e32ff09e33c588904e26dbb741e
+2026-12-28T13:14:51.2620271Z ACTUAL_ACCEPTED_EXACT_DONOR FBFCWidthCoreScalarsDec28.olean 79d49c04ef0c4aa9444048a44019f7b0c97c991686c00afd46f4b4516ba15866 27f3590666c960504b56471ff7e288b1d3485c2c
+2026-12-28T13:14:51.4788224Z ACTUAL_ACCEPTED_EXACT_DONOR FBFCActualOriginalCoreDefinitionsSelectedDec28.olean 7c1c02e8da4748c1803555890809ee0c61cb5177163fcdbee1a84cf11053af6f 6afe3ee5dd5f3b14d7ec612ec55bad4006eb778d
+2026-12-28T13:14:51.4790241Z ACTUAL_ACCEPTED_EXACT_DONOR FBFCNativeOriginalCoreNumericalEquivalenceDec28.olean fb91bd53262170c0e33799b602c89eae129bc90d5aef0dcdcdf326799c9d0cbc 6afe3ee5dd5f3b14d7ec612ec55bad4006eb778d
+2026-12-28T13:14:51.6898016Z ACTUAL_ACCEPTED_EXACT_DONOR FBFCSelectedOriginalNativePacketProofsDec28.olean ccaa9f39e5a81515ba6a6bc44c6bc28475c03c5c937f537ff8e376a190d377e5 cf2fb3a8035c304a28f6356bd8039fe61acd27dd
+2026-12-28T13:14:51.6901251Z ACTUAL_ACCEPTED_EXACT_DONOR U5GeneralPositiveOriginalPacketPlansOnExactExistingCoreOnlyDec28.olean 7eef653811262484f847ae5d26cd225f97f4f1cac0ab2e90d49f4abbf7fda2be cf2fb3a8035c304a28f6356bd8039fe61acd27dd
+2026-12-28T13:14:51.9904060Z ACTUAL_ACCEPTED_EXACT_DONOR FBFCSelectedActualExternalTwoLite40CoreOnlyDec28.olean 5d46f2653be2dca1c76d7cd3161b94bba6b7741e6a38417e5b3070080bf03810 946ef4605b5ec5adabb21b8a511abe3f82180b29
+2026-12-28T13:14:51.9907266Z ACTUAL_ACCEPTED_EXACT_DONOR FBFCOriginalCoreToActualExternalTwoLite40CoreDec28.olean 8871db50b727818993175b3022229393c49ff2d225e458aece73574f9dd487ed 946ef4605b5ec5adabb21b8a511abe3f82180b29
+2026-12-28T13:14:52.1393510Z ACTUAL_ACCEPTED_EXACT_DONOR FBFCActualExternalTwoLite40CompleteCanonicalCoreCheckDec28.olean 2f370bd96e6dcdb7e8571fd0aeb9f17db0e4ada938bcad7e18764a64c02e3311 41fd24935c129ec39722d115294ff3809abcc7f0
+2026-12-28T13:14:52.4010459Z ACTUAL_ACCEPTED_EXACT_DONOR H3BroadOriginalTwoLiteActualScalarRoomDec28R4b.olean 5b9943816351b8c3aca7b3d66e5518bb06afccbff85091c6e8282a87ab3bcfd9 f9c9b8511f08803e0f38d53245ba9fab4f387f6b
+2026-12-28T13:14:52.6973939Z ACTUAL_ACCEPTED_EXACT_DONOR H3BroadOriginalTwoLiteSharpDegreeFloorDec28R4.olean 2029e79f8e9171c79a29ef7eb0f91b1e2341dc30ad8a3088d9e4c8e73e6ad31a 5a1028ab1c564e8f4888e4bac1444ab39aae6055
+2026-12-28T13:14:53.2373990Z ACTUAL_ACCEPTED_EXACT_DONOR ActualBroadOriginalTwoLiteReadyWithLiteralNativeFluxAndRulerProofArgumentsDec28R4.olean 2cfe6ef21375e65894fad627fde9c07c7db4cbbf912b5d7cc0d658b18597a256 894317abadea365c49b3480926ef8ec634f70c53
+2026-12-28T13:14:53.5331449Z ACTUAL_ACCEPTED_EXACT_DONOR H3CompleteOriginalFlexCycleIntervalDec28R4.olean 7cfa29b530ba759ce94e2acb6e1645af956586b70a52c7d0ede839266a146730 3acb1cf9b84c00711bb64a8900e8ca3342fdef87
+2026-12-28T13:14:53.7549749Z ACTUAL_ACCEPTED_EXACT_DONOR H3CompleteOriginalFlexCycleIntervalLinearCheckerDec28R3.olean 5ee09f4256f599897d7c22fdc41290819336ba13c20d0174dfb1082edd4df420 f6cb5d5f172364eb619f4b781583eae2aefcc91e
+2026-12-28T13:14:53.9614542Z ACTUAL_ACCEPTED_EXACT_DONOR FBFCPhysicalFinIntervalCycleIsTheOriginalVariableIncomingBudgetDec28R4.olean c082ffd4d167ea9862904df22c1d94f815ab9441001db112475e487938e44ad6 7db20065ab51e36e8a5797e48a93a0d9b954c41d
+2026-12-28T13:14:54.2487470Z ACTUAL_ACCEPTED_EXACT_DONOR FBFCPhysicalFinVariableIncomingBudgetOnePassBoolIffDec28R2.olean 1ed1b9720a354c32608b4bb0027c023070446d762f974abc2f737908c5361ef3 e55e0e3f27e8fe39f7faa1e2df77e8b5aac92bb5
+2026-12-28T13:14:54.4642285Z ACTUAL_ACCEPTED_EXACT_DONOR FBFCActualExternalFlex40CoreReserveCapSelectedDec28.olean dc6a7bdffeba9ea69f37b76e4ef584bdbf2491b6e90ba3e534b101108764afb0 aaf3642966f7d50860bac0ad0e7c3886d2b6ffbc
+2026-12-28T13:14:54.4644649Z ACTUAL_ACCEPTED_EXACT_DONOR ActualOriginalFlex40CoreIffCompleteVariableIntervalCheckerDec28R5.olean 81a0f52c0d1fc28fe42a1036f8bcffe15dd8da720f92f421ebcac7ddacf219a1 aaf3642966f7d50860bac0ad0e7c3886d2b6ffbc
+2026-12-28T13:15:04.1187286Z ACTUAL_PHASE stock-kernel-one-native-import-three-physical-consumers ok True rc 0 reason None peakKiB 5525364
+2026-12-28T13:15:04.1189102Z ACTUAL_COMMON_ANCHOR_LATEST267_STOCK_KERNEL_IMPORT_START
+2026-12-28T13:15:04.1190283Z ACTUAL_COMMON_ANCHOR_LATEST267_STOCK_KERNEL_IMPORT_DONE
+2026-12-28T13:15:04.1191071Z ACTUAL_EXACT_ACCEPTED_DONOR_REGIONS 19
+2026-12-28T13:15:04.1192879Z ACTUAL_SELECTED_ACCEPTED_DONORS_STOCK_KERNEL_REPLAY roots=[RectangularH3.Backwards107.YearEnd.actual_Flex40_complete_interval_bool_iff_the_exact_original_geometry_dec28] count=134
+2026-12-28T13:15:04.1194570Z EXACT_EXISTING_GRID_ORIGINAL_CONST RectangularH3.Backwards107.YearEnd.Flex40.grid
+2026-12-28T13:15:04.1196251Z STOCK_KERNEL_DO_CHECK_TRUE_ORIGINAL_GRID_CONSUMER RectangularH3.Backwards107.YearEnd.actual_unconditional_Flex40_grid_at_every_original_complete_interval_ready_dec28
+2026-12-28T13:15:04.1197467Z ACTUAL_GRID_TRANSITIVE_KERNEL_AXIOMS [Quot.sound, Classical.choice, propext]; visited=27093
+2026-12-28T13:15:04.1199111Z ACTUAL_STAGE_ROOTS_STANDARD3 ActualCommonAnchorNativeFlexGridDec28 [RectangularH3.Backwards107.YearEnd.actual_unconditional_Flex40_grid_at_every_original_complete_interval_ready_dec28]
+2026-12-28T13:15:04.1200725Z ACTUAL_CUMULATIVE_STAGE_RAW_WRITTEN ActualCommonAnchorNativeFlexGridDec28 135; independent type and K still required
+2026-12-28T13:15:04.1203432Z ACTUAL_SELECTED_ACCEPTED_DONORS_STOCK_KERNEL_REPLAY roots=[RectangularH3.Backwards107.YearEnd.actual_TwoLite_ready_iff_original_true_geometry_and_complete_flow_dec28, RectangularH3.Backwards107.YearEnd.actual_original_core_and_seats_pass_the_broader_TwoLite_canonical_check_dec28] count=72
+2026-12-28T13:15:04.1206481Z EXACT_EXISTING_GRID_ORIGINAL_CONST RectangularH3.Backwards107.YearEnd.TwoLite40.grid
+2026-12-28T13:15:04.1208317Z STOCK_KERNEL_DO_CHECK_TRUE_ORIGINAL_GRID_CONSUMER RectangularH3.Backwards107.YearEnd.actual_unconditional_TwoLite40_grid_at_every_original_complete_canonical_ready_dec28
+2026-12-28T13:15:04.1210639Z STOCK_KERNEL_DO_CHECK_TRUE_ORIGINAL_GRID_CONSUMER RectangularH3.Backwards107.YearEnd.actual_grid_from_original_true_positive_core_and_exact_real_seats_without_any_width_dec28
+2026-12-28T13:15:04.1212613Z ACTUAL_GRID_TRANSITIVE_KERNEL_AXIOMS [Quot.sound, Classical.choice, propext]; visited=27036
+2026-12-28T13:15:04.1215480Z ACTUAL_STAGE_ROOTS_STANDARD3 ActualCommonAnchorNativeTwoLiteGridDec28 [RectangularH3.Backwards107.YearEnd.actual_unconditional_TwoLite40_grid_at_every_original_complete_canonical_ready_dec28, RectangularH3.Backwards107.YearEnd.actual_grid_from_original_true_positive_core_and_exact_real_seats_without_any_width_dec28]
+2026-12-28T13:15:04.1218448Z ACTUAL_CUMULATIVE_STAGE_RAW_WRITTEN ActualCommonAnchorNativeTwoLiteGridDec28 209; independent type and K still required
+2026-12-28T13:15:04.1220490Z ACTUAL_SELECTED_ACCEPTED_DONORS_STOCK_KERNEL_REPLAY roots=[RectangularH3.Backwards107.YearEnd.actual_original_broad_ready_with_exact_native_existing_flux_and_ruler_terms_dec28] count=21
+2026-12-28T13:15:04.1223302Z ACTUAL_ORIGINAL_V24_FLUX_AND_RULER_SUPPLIES_DISCHARGED; broad certificate only; stock doCheck=true; no unproved owner/flux premise retained
+2026-12-28T13:15:04.1226001Z ACTUAL_EXISTING_NATIVE_V24FLUX_RULER_AND_TWOLITE_GRID_FULLY_CONSUMED RectangularH3.Backwards107.YearEnd.actual_original_broad_scalar_certificate_grids_using_exact_native_flux_ruler_and_existing_TwoLite40_geometry_dec28; only scalar certificate hypothesis; no width assumption
+2026-12-28T13:15:04.1228370Z ACTUAL_GRID_TRANSITIVE_KERNEL_AXIOMS [Quot.sound, Classical.choice, propext]; visited=27180
+2026-12-28T13:15:04.1231350Z ACTUAL_STAGE_ROOTS_STANDARD3 ActualCommonAnchorNativeBroadGridDec28 [RectangularH3.Backwards107.YearEnd.actual_original_broad_scalar_certificate_implies_canonical_ready_consuming_the_original_V24_fluxBox_no_width_dec28, RectangularH3.Backwards107.YearEnd.actual_original_broad_scalar_certificate_grids_using_exact_native_flux_ruler_and_existing_TwoLite40_geometry_dec28]
+2026-12-28T13:15:04.1234614Z ACTUAL_CUMULATIVE_STAGE_RAW_WRITTEN ActualCommonAnchorNativeBroadGridDec28 232; independent type and K still required
+2026-12-28T13:15:04.1238776Z 	Command being timed: "/home/runner/work/_temp/h3-fbfc-original-latest267-common-three-grids.pf8eXV4Y/rt/lean-4.33.1-linux/bin/lean -j1 -M11800 -DwarningAsError=true -Ddebug.skipKernelTC=false --run /home/runner/work/_temp/h3-fbfc-original-latest267-common-three-grids.pf8eXV4Y/input/ActualCommonAnchorGridSingleImportDec28.lean /home/runner/work/_temp/h3-fbfc-original-latest267-common-three-grids.pf8eXV4Y/input/donor-paths.txt /home/runner/work/_temp/h3-fbfc-original-latest267-common-three-grids.pf8eXV4Y/new"
+2026-12-28T13:15:04.1242466Z 	User time (seconds): 8.48
+2026-12-28T13:15:04.1249009Z 	System time (seconds): 1.07
+2026-12-28T13:15:04.1255360Z 	Percent of CPU this job got: 100%
+2026-12-28T13:15:04.1256006Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:09.55
+2026-12-28T13:15:04.1256815Z 	Average shared text size (kbytes): 0
+2026-12-28T13:15:04.1257411Z 	Average unshared data size (kbytes): 0
+2026-12-28T13:15:04.1257987Z 	Average stack size (kbytes): 0
+2026-12-28T13:15:04.1258509Z 	Average total size (kbytes): 0
+2026-12-28T13:15:04.1259035Z 	Maximum resident set size (kbytes): 5525364
+2026-12-28T13:15:04.1259677Z 	Average resident set size (kbytes): 0
+2026-12-28T13:15:04.1260131Z 	Major (requiring I/O) page faults: 0
+2026-12-28T13:15:04.1260645Z 	Minor (reclaiming a frame) page faults: 202691
+2026-12-28T13:15:04.1261511Z 	Voluntary context switches: 1413
+2026-12-28T13:15:04.1262021Z 	Involuntary context switches: 67
+2026-12-28T13:15:04.1262763Z 	Swaps: 0
+2026-12-28T13:15:04.1263070Z 	File system inputs: 0
+2026-12-28T13:15:04.1263389Z 	File system outputs: 17144
+2026-12-28T13:15:04.1263758Z 	Socket messages sent: 0
+2026-12-28T13:15:04.1264088Z 	Socket messages received: 0
+2026-12-28T13:15:04.1264456Z 	Signals delivered: 0
+2026-12-28T13:15:04.1264787Z 	Page size (bytes): 4096
+2026-12-28T13:15:04.1265104Z 	Exit status: 0
+2026-12-28T13:15:04.1265296Z 
+2026-12-28T13:15:04.8837331Z ACTUAL_PHASE exact-raw-type-Flex ok True rc 0 reason None peakKiB 720972
+2026-12-28T13:15:04.8838365Z INDEPENDENT_ORIGINAL_FLEX40_EXACT_GRID_TYPE_AND_INTERVAL_PROOF_BODY_MATCH; regions=3
+2026-12-28T13:15:04.8843180Z 	Command being timed: "/home/runner/work/_temp/h3-fbfc-original-latest267-common-three-grids.pf8eXV4Y/rt/lean-4.33.1-linux/bin/lean -j1 -M3350 -DwarningAsError=true -Ddebug.skipKernelTC=false --run /home/runner/work/_temp/h3-fbfc-original-latest267-common-three-grids.pf8eXV4Y/input/AuditActualFlexIntervalReadyToExistingFlex40GridRawDec28R2.lean /home/runner/work/_temp/h3-fbfc-original-latest267-common-three-grids.pf8eXV4Y/objects/Flex40.olean /home/runner/work/_temp/h3-fbfc-original-latest267-common-three-grids.pf8eXV4Y/donors/ActualOriginalFlex40CoreIffCompleteVariableIntervalCheckerDec28R5.olean /home/runner/work/_temp/h3-fbfc-original-latest267-common-three-grids.pf8eXV4Y/new/ActualCommonAnchorNativeFlexGridDec28.olean"
+2026-12-28T13:15:04.8847675Z 	User time (seconds): 0.39
+2026-12-28T13:15:04.8848194Z 	System time (seconds): 0.17
+2026-12-28T13:15:04.8849055Z 	Percent of CPU this job got: 100%
+2026-12-28T13:15:04.8849617Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.56
+2026-12-28T13:15:04.8850185Z 	Average shared text size (kbytes): 0
+2026-12-28T13:15:04.8850808Z 	Average unshared data size (kbytes): 0
+2026-12-28T13:15:04.8851366Z 	Average stack size (kbytes): 0
+2026-12-28T13:15:04.8851859Z 	Average total size (kbytes): 0
+2026-12-28T13:15:04.8852525Z 	Maximum resident set size (kbytes): 720972
+2026-12-28T13:15:04.8853026Z 	Average resident set size (kbytes): 0
+2026-12-28T13:15:04.8853629Z 	Major (requiring I/O) page faults: 0
+2026-12-28T13:15:04.8854200Z 	Minor (reclaiming a frame) page faults: 20709
+2026-12-28T13:15:04.8855132Z 	Voluntary context switches: 161
+2026-12-28T13:15:04.8855684Z 	Involuntary context switches: 10
+2026-12-28T13:15:04.8856173Z 	Swaps: 0
+2026-12-28T13:15:04.8856611Z 	File system inputs: 0
+2026-12-28T13:15:04.8857074Z 	File system outputs: 8
+2026-12-28T13:15:04.8857563Z 	Socket messages sent: 0
+2026-12-28T13:15:04.8858050Z 	Socket messages received: 0
+2026-12-28T13:15:04.8858551Z 	Signals delivered: 0
+2026-12-28T13:15:04.8859042Z 	Page size (bytes): 4096
+2026-12-28T13:15:04.8859541Z 	Exit status: 0
+2026-12-28T13:15:04.8859744Z 
+2026-12-28T13:15:05.6486151Z ACTUAL_PHASE exact-raw-type-TwoLite ok True rc 0 reason None peakKiB 721080
+2026-12-28T13:15:05.6487721Z INDEPENDENT_ORIGINAL_TWOLITE40_TWO_EXACT_GRID_TYPES_AND_CANONICAL_ORIGINAL_BODIES_MATCH; regions=3
+2026-12-28T13:15:05.6492672Z 	Command being timed: "/home/runner/work/_temp/h3-fbfc-original-latest267-common-three-grids.pf8eXV4Y/rt/lean-4.33.1-linux/bin/lean -j1 -M3350 -DwarningAsError=true -Ddebug.skipKernelTC=false --run /home/runner/work/_temp/h3-fbfc-original-latest267-common-three-grids.pf8eXV4Y/input/AuditActualCanonicalAndOriginalCoreToExistingTwoLite40GridRawDec28.lean /home/runner/work/_temp/h3-fbfc-original-latest267-common-three-grids.pf8eXV4Y/objects/TwoLite40.olean /home/runner/work/_temp/h3-fbfc-original-latest267-common-three-grids.pf8eXV4Y/donors/FBFCActualExternalTwoLite40CompleteCanonicalCoreCheckDec28.olean /home/runner/work/_temp/h3-fbfc-original-latest267-common-three-grids.pf8eXV4Y/new/ActualCommonAnchorNativeTwoLiteGridDec28.olean"
+2026-12-28T13:15:05.6497301Z 	User time (seconds): 0.42
+2026-12-28T13:15:05.6497913Z 	System time (seconds): 0.18
+2026-12-28T13:15:05.6498453Z 	Percent of CPU this job got: 100%
+2026-12-28T13:15:05.6499280Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.60
+2026-12-28T13:15:05.6499906Z 	Average shared text size (kbytes): 0
+2026-12-28T13:15:05.6500462Z 	Average unshared data size (kbytes): 0
+2026-12-28T13:15:05.6501022Z 	Average stack size (kbytes): 0
+2026-12-28T13:15:05.6501589Z 	Average total size (kbytes): 0
+2026-12-28T13:15:05.6502371Z 	Maximum resident set size (kbytes): 721080
+2026-12-28T13:15:05.6502952Z 	Average resident set size (kbytes): 0
+2026-12-28T13:15:05.6503491Z 	Major (requiring I/O) page faults: 0
+2026-12-28T13:15:05.6504069Z 	Minor (reclaiming a frame) page faults: 20897
+2026-12-28T13:15:05.6504731Z 	Voluntary context switches: 160
+2026-12-28T13:15:05.6505191Z 	Involuntary context switches: 5
+2026-12-28T13:15:05.6505699Z 	Swaps: 0
+2026-12-28T13:15:05.6506088Z 	File system inputs: 0
+2026-12-28T13:15:05.6506617Z 	File system outputs: 8
+2026-12-28T13:15:05.6507126Z 	Socket messages sent: 0
+2026-12-28T13:15:05.6507557Z 	Socket messages received: 0
+2026-12-28T13:15:05.6508080Z 	Signals delivered: 0
+2026-12-28T13:15:05.6508508Z 	Page size (bytes): 4096
+2026-12-28T13:15:05.6508974Z 	Exit status: 0
+2026-12-28T13:15:05.6509272Z 
+2026-12-28T13:15:06.6734951Z ACTUAL_PHASE exact-raw-type-Broad ok True rc 0 reason None peakKiB 1616844
+2026-12-28T13:15:06.6735741Z EXACT_RAW_NATIVE_BROAD_READY_AND_GRID_TYPES_AND_REAL_ORIGINAL_FLUX_RULER_CONSUMPTION; regions=3
+2026-12-28T13:15:06.6739027Z 	Command being timed: "/home/runner/work/_temp/h3-fbfc-original-latest267-common-three-grids.pf8eXV4Y/rt/lean-4.33.1-linux/bin/lean -j1 -M3350 -DwarningAsError=true -Ddebug.skipKernelTC=false --run /home/runner/work/_temp/h3-fbfc-original-latest267-common-three-grids.pf8eXV4Y/input/AuditActualBroadUnconditionalReadyAndGridFromNativeFluxRawDec28.lean /home/runner/work/_temp/h3-fbfc-original-latest267-common-three-grids.pf8eXV4Y/donors/ActualBroadOriginalTwoLiteReadyWithLiteralNativeFluxAndRulerProofArgumentsDec28R4.olean /home/runner/work/_temp/h3-fbfc-original-latest267-common-three-grids.pf8eXV4Y/new/ActualCommonAnchorNativeTwoLiteGridDec28.olean /home/runner/work/_temp/h3-fbfc-original-latest267-common-three-grids.pf8eXV4Y/new/ActualCommonAnchorNativeBroadGridDec28.olean"
+2026-12-28T13:15:06.6742075Z 	User time (seconds): 0.69
+2026-12-28T13:15:06.6742712Z 	System time (seconds): 0.25
+2026-12-28T13:15:06.6743089Z 	Percent of CPU this job got: 100%
+2026-12-28T13:15:06.6743478Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.95
+2026-12-28T13:15:06.6743887Z 	Average shared text size (kbytes): 0
+2026-12-28T13:15:06.6744327Z 	Average unshared data size (kbytes): 0
+2026-12-28T13:15:06.6744720Z 	Average stack size (kbytes): 0
+2026-12-28T13:15:06.6745133Z 	Average total size (kbytes): 0
+2026-12-28T13:15:06.6745489Z 	Maximum resident set size (kbytes): 1616844
+2026-12-28T13:15:06.6745856Z 	Average resident set size (kbytes): 0
+2026-12-28T13:15:06.6746259Z 	Major (requiring I/O) page faults: 0
+2026-12-28T13:15:06.6746673Z 	Minor (reclaiming a frame) page faults: 39504
+2026-12-28T13:15:06.6747064Z 	Voluntary context switches: 171
+2026-12-28T13:15:06.6747431Z 	Involuntary context switches: 13
+2026-12-28T13:15:06.6747759Z 	Swaps: 0
+2026-12-28T13:15:06.6748090Z 	File system inputs: 0
+2026-12-28T13:15:06.6748429Z 	File system outputs: 8
+2026-12-28T13:15:06.6748749Z 	Socket messages sent: 0
+2026-12-28T13:15:06.6749090Z 	Socket messages received: 0
+2026-12-28T13:15:06.6749415Z 	Signals delivered: 0
+2026-12-28T13:15:06.6749750Z 	Page size (bytes): 4096
+2026-12-28T13:15:06.6750091Z 	Exit status: 0
+2026-12-28T13:15:06.6750280Z 
+2026-12-28T13:15:12.5238530Z ACTUAL_PHASE independent-K-latest-cumulative ok True rc 0 reason None peakKiB 5146116
+2026-12-28T13:15:12.5239206Z replaying ActualCommonAnchorNativeBroadGridDec28
+2026-12-28T13:15:12.5240374Z 	Command being timed: "/home/runner/work/_temp/h3-fbfc-original-latest267-common-three-grids.pf8eXV4Y/rt/lean-4.33.1-linux/bin/leanchecker -v ActualCommonAnchorNativeBroadGridDec28"
+2026-12-28T13:15:12.5241206Z 	User time (seconds): 3.33
+2026-12-28T13:15:12.5241605Z 	System time (seconds): 2.29
+2026-12-28T13:15:12.5242534Z 	Percent of CPU this job got: 99%
+2026-12-28T13:15:12.5242932Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:05.64
+2026-12-28T13:15:12.5243393Z 	Average shared text size (kbytes): 0
+2026-12-28T13:15:12.5243795Z 	Average unshared data size (kbytes): 0
+2026-12-28T13:15:12.5244147Z 	Average stack size (kbytes): 0
+2026-12-28T13:15:12.5244527Z 	Average total size (kbytes): 0
+2026-12-28T13:15:12.5244887Z 	Maximum resident set size (kbytes): 5146116
+2026-12-28T13:15:12.5245282Z 	Average resident set size (kbytes): 0
+2026-12-28T13:15:12.5245670Z 	Major (requiring I/O) page faults: 0
+2026-12-28T13:15:12.5246098Z 	Minor (reclaiming a frame) page faults: 76395
+2026-12-28T13:15:12.5246506Z 	Voluntary context switches: 15
+2026-12-28T13:15:12.5246849Z 	Involuntary context switches: 94
+2026-12-28T13:15:12.5247220Z 	Swaps: 0
+2026-12-28T13:15:12.5247546Z 	File system inputs: 0
+2026-12-28T13:15:12.5247863Z 	File system outputs: 8
+2026-12-28T13:15:12.5248211Z 	Socket messages sent: 0
+2026-12-28T13:15:12.5248541Z 	Socket messages received: 0
+2026-12-28T13:15:12.5248851Z 	Signals delivered: 0
+2026-12-28T13:15:12.5249199Z 	Page size (bytes): 4096
+2026-12-28T13:15:12.5249543Z 	Exit status: 0
+2026-12-28T13:15:12.5249719Z 
+2026-12-28T13:15:13.2930322Z ACTUAL_PHASE exact-cumulative-subset-Flex ok True rc 0 reason None peakKiB 721164
+2026-12-28T13:15:13.2932098Z ALL_STAGE_EXACT_TYPES_AND_BODIES_PRESENT_IN_LATEST_CUMULATIVE_INDEPENDENT_K_RAW 135; regions=2
+2026-12-28T13:15:13.2936545Z 	Command being timed: "/home/runner/work/_temp/h3-fbfc-original-latest267-common-three-grids.pf8eXV4Y/rt/lean-4.33.1-linux/bin/lean -j1 -M3350 -DwarningAsError=true -Ddebug.skipKernelTC=false --run /home/runner/work/_temp/h3-fbfc-original-latest267-common-three-grids.pf8eXV4Y/input/AuditCommonAnchorStageExactSubsetDec28.lean /home/runner/work/_temp/h3-fbfc-original-latest267-common-three-grids.pf8eXV4Y/new/ActualCommonAnchorNativeFlexGridDec28.olean /home/runner/work/_temp/h3-fbfc-original-latest267-common-three-grids.pf8eXV4Y/new/ActualCommonAnchorNativeBroadGridDec28.olean"
+2026-12-28T13:15:13.2940058Z 	User time (seconds): 0.38
+2026-12-28T13:15:13.2941206Z 	System time (seconds): 0.16
+2026-12-28T13:15:13.2941841Z 	Percent of CPU this job got: 100%
+2026-12-28T13:15:13.2942849Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.54
+2026-12-28T13:15:13.2943573Z 	Average shared text size (kbytes): 0
+2026-12-28T13:15:13.2944287Z 	Average unshared data size (kbytes): 0
+2026-12-28T13:15:13.2944935Z 	Average stack size (kbytes): 0
+2026-12-28T13:15:13.2945482Z 	Average total size (kbytes): 0
+2026-12-28T13:15:13.2946574Z 	Maximum resident set size (kbytes): 721164
+2026-12-28T13:15:13.2947273Z 	Average resident set size (kbytes): 0
+2026-12-28T13:15:13.2947914Z 	Major (requiring I/O) page faults: 0
+2026-12-28T13:15:13.2948563Z 	Minor (reclaiming a frame) page faults: 20172
+2026-12-28T13:15:13.2949266Z 	Voluntary context switches: 108
+2026-12-28T13:15:13.2949807Z 	Involuntary context switches: 8
+2026-12-28T13:15:13.2950382Z 	Swaps: 0
+2026-12-28T13:15:13.2950870Z 	File system inputs: 0
+2026-12-28T13:15:13.2951376Z 	File system outputs: 8
+2026-12-28T13:15:13.2951899Z 	Socket messages sent: 0
+2026-12-28T13:15:13.2952576Z 	Socket messages received: 0
+2026-12-28T13:15:13.2953146Z 	Signals delivered: 0
+2026-12-28T13:15:13.2953678Z 	Page size (bytes): 4096
+2026-12-28T13:15:13.2954167Z 	Exit status: 0
+2026-12-28T13:15:13.2954512Z 
+2026-12-28T13:15:14.1841534Z ACTUAL_PHYSICAL_GRID_ACCEPTED Flex ActualCommonAnchorNativeFlexGridDec28 382ab48a68a8d95037f077f90f1d5bc0bd9089679375dc88089daf65bc534c23 902352 b8013ea9241c022a28406f6309f3ffa3b403eaffb3e8146c4cbac8d480f10dc3
+2026-12-28T13:15:14.9508513Z ACTUAL_PHASE exact-cumulative-subset-TwoLite ok True rc 0 reason None peakKiB 723264
+2026-12-28T13:15:14.9509479Z ALL_STAGE_EXACT_TYPES_AND_BODIES_PRESENT_IN_LATEST_CUMULATIVE_INDEPENDENT_K_RAW 209; regions=2
+2026-12-28T13:15:14.9511833Z 	Command being timed: "/home/runner/work/_temp/h3-fbfc-original-latest267-common-three-grids.pf8eXV4Y/rt/lean-4.33.1-linux/bin/lean -j1 -M3350 -DwarningAsError=true -Ddebug.skipKernelTC=false --run /home/runner/work/_temp/h3-fbfc-original-latest267-common-three-grids.pf8eXV4Y/input/AuditCommonAnchorStageExactSubsetDec28.lean /home/runner/work/_temp/h3-fbfc-original-latest267-common-three-grids.pf8eXV4Y/new/ActualCommonAnchorNativeTwoLiteGridDec28.olean /home/runner/work/_temp/h3-fbfc-original-latest267-common-three-grids.pf8eXV4Y/new/ActualCommonAnchorNativeBroadGridDec28.olean"
+2026-12-28T13:15:14.9514739Z 	User time (seconds): 0.37
+2026-12-28T13:15:14.9515166Z 	System time (seconds): 0.16
+2026-12-28T13:15:14.9515518Z 	Percent of CPU this job got: 100%
+2026-12-28T13:15:14.9515922Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.53
+2026-12-28T13:15:14.9516696Z 	Average shared text size (kbytes): 0
+2026-12-28T13:15:14.9517075Z 	Average unshared data size (kbytes): 0
+2026-12-28T13:15:14.9517498Z 	Average stack size (kbytes): 0
+2026-12-28T13:15:14.9517883Z 	Average total size (kbytes): 0
+2026-12-28T13:15:14.9518243Z 	Maximum resident set size (kbytes): 723264
+2026-12-28T13:15:14.9518632Z 	Average resident set size (kbytes): 0
+2026-12-28T13:15:14.9518997Z 	Major (requiring I/O) page faults: 0
+2026-12-28T13:15:14.9519417Z 	Minor (reclaiming a frame) page faults: 20192
+2026-12-28T13:15:14.9519797Z 	Voluntary context switches: 111
+2026-12-28T13:15:14.9520119Z 	Involuntary context switches: 8
+2026-12-28T13:15:14.9520477Z 	Swaps: 0
+2026-12-28T13:15:14.9520767Z 	File system inputs: 0
+2026-12-28T13:15:14.9521167Z 	File system outputs: 8
+2026-12-28T13:15:14.9521482Z 	Socket messages sent: 0
+2026-12-28T13:15:14.9521787Z 	Socket messages received: 0
+2026-12-28T13:15:14.9522284Z 	Signals delivered: 0
+2026-12-28T13:15:14.9522777Z 	Page size (bytes): 4096
+2026-12-28T13:15:14.9523133Z 	Exit status: 0
+2026-12-28T13:15:14.9523338Z 
+2026-12-28T13:15:16.2946523Z ACTUAL_PHYSICAL_GRID_ACCEPTED TwoLite ActualCommonAnchorNativeTwoLiteGridDec28 a477d8ed02465cf1f456f3cc471e80bde136a1476edd295074afbfc11fcf9b55 1154072 1b92a450a33e8a2bea7c508903917b76938e9132884fbfc222d470c3b54c3d38
+2026-12-28T13:15:17.0626184Z ACTUAL_PHASE exact-cumulative-subset-Broad ok True rc 0 reason None peakKiB 725344
+2026-12-28T13:15:17.0627374Z ALL_STAGE_EXACT_TYPES_AND_BODIES_PRESENT_IN_LATEST_CUMULATIVE_INDEPENDENT_K_RAW 232; regions=2
+2026-12-28T13:15:17.0629824Z 	Command being timed: "/home/runner/work/_temp/h3-fbfc-original-latest267-common-three-grids.pf8eXV4Y/rt/lean-4.33.1-linux/bin/lean -j1 -M3350 -DwarningAsError=true -Ddebug.skipKernelTC=false --run /home/runner/work/_temp/h3-fbfc-original-latest267-common-three-grids.pf8eXV4Y/input/AuditCommonAnchorStageExactSubsetDec28.lean /home/runner/work/_temp/h3-fbfc-original-latest267-common-three-grids.pf8eXV4Y/new/ActualCommonAnchorNativeBroadGridDec28.olean /home/runner/work/_temp/h3-fbfc-original-latest267-common-three-grids.pf8eXV4Y/new/ActualCommonAnchorNativeBroadGridDec28.olean"
+2026-12-28T13:15:17.0632025Z 	User time (seconds): 0.37
+2026-12-28T13:15:17.0632654Z 	System time (seconds): 0.17
+2026-12-28T13:15:17.0633054Z 	Percent of CPU this job got: 99%
+2026-12-28T13:15:17.0633469Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.55
+2026-12-28T13:15:17.0633882Z 	Average shared text size (kbytes): 0
+2026-12-28T13:15:17.0634304Z 	Average unshared data size (kbytes): 0
+2026-12-28T13:15:17.0634679Z 	Average stack size (kbytes): 0
+2026-12-28T13:15:17.0635043Z 	Average total size (kbytes): 0
+2026-12-28T13:15:17.0635427Z 	Maximum resident set size (kbytes): 724268
+2026-12-28T13:15:17.0635803Z 	Average resident set size (kbytes): 0
+2026-12-28T13:15:17.0636154Z 	Major (requiring I/O) page faults: 0
+2026-12-28T13:15:17.0636605Z 	Minor (reclaiming a frame) page faults: 21390
+2026-12-28T13:15:17.0637016Z 	Voluntary context switches: 111
+2026-12-28T13:15:17.0637358Z 	Involuntary context switches: 8
+2026-12-28T13:15:17.0637727Z 	Swaps: 0
+2026-12-28T13:15:17.0637994Z 	File system inputs: 0
+2026-12-28T13:15:17.0638337Z 	File system outputs: 8
+2026-12-28T13:15:17.0638677Z 	Socket messages sent: 0
+2026-12-28T13:15:17.0638997Z 	Socket messages received: 0
+2026-12-28T13:15:17.0639601Z 	Signals delivered: 0
+2026-12-28T13:15:17.0639912Z 	Page size (bytes): 4096
+2026-12-28T13:15:17.0640238Z 	Exit status: 0
+2026-12-28T13:15:17.0640457Z 
+2026-12-28T13:15:18.8141101Z ACTUAL_PHYSICAL_GRID_ACCEPTED Broad ActualCommonAnchorNativeBroadGridDec28 0761398cc1ce0ed609fadd66dcacc8080c69d911beefceb03d71eb396a466847 1383480 f63309e74a6c5066f679c01215f05c5f239a6073d8bc59776b263c3851525a22
+2026-12-28T13:15:18.8160334Z ACTUAL_COMMON_ANCHOR_GRID_PROOF_STAGES_FINISHED 3 cut unchanged
+2026-12-28T13:15:18.8430159Z ##[group]Run set -euo pipefail
+2026-12-28T13:15:18.8430568Z [36;1mset -euo pipefail[0m
+2026-12-28T13:15:18.8430899Z [36;1mset +x[0m
+2026-12-28T13:15:18.8431213Z [36;1mumask 077[0m
+2026-12-28T13:15:18.8431738Z [36;1mraw=https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research[0m
+2026-12-28T13:15:18.8433757Z [36;1menv -u H3_RESULT_TOKEN curl --retry 4 --retry-all-errors --retry-delay 2 --proto '=https' --tlsv1.2 -fsSL --connect-timeout 30 --max-time 120 "$raw/$H3_EXPECTED_COMMON_GRID_SOURCE_COMMIT/Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/publish-only-actual-common-latest267-native-grid-stages-dec28R3.py" -o "$RUNNER_TEMP/h3-fbfc-common-grid-publisher.py"[0m
+2026-12-28T13:15:18.8435718Z [36;1mprintf '%s  %s\n' 'd4e56a771e3cc63be4fde183e144cb0b131f1f4b1463858eb832c8b939272bf0' "$RUNNER_TEMP/h3-fbfc-common-grid-publisher.py" | sha256sum -c -[0m
+2026-12-28T13:15:18.8436623Z [36;1mpython3 "$RUNNER_TEMP/h3-fbfc-common-grid-publisher.py"[0m
+2026-12-28T13:15:18.8465133Z shell: /usr/bin/bash -e {0}
+2026-12-28T13:15:18.8465531Z env:
+2026-12-28T13:15:18.8468155Z   H3_RESULT_TOKEN: ***
+2026-12-28T13:15:18.8468567Z   H3_EXPECTED_COMMON_GRID_SOURCE_COMMIT: a788d755433de1013055460ba8d50fa4b13dd89a
+2026-12-28T13:15:18.8469254Z   H3_EXPECTED_COMMON_GRID_SCRIPT_SHA: 034543af0b5640bd1707fb8a831208e50a81374e3f1a920db69b67fa25c0a6b2
+2026-12-28T13:15:18.8469764Z ##[endgroup]
+2026-12-28T13:15:19.0000663Z /home/runner/work/_temp/h3-fbfc-common-grid-publisher.py: OK
+2026-12-28T13:15:19.3072302Z Traceback (most recent call last):
+2026-12-28T13:15:19.3073874Z   File "/home/runner/work/_temp/h3-fbfc-common-grid-publisher.py", line 100, in <module>
+2026-12-28T13:15:19.3075138Z     assert '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235' in f['fixed-runtime-mathlib-pins.log'].decode()
+2026-12-28T13:15:19.3076078Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-28T13:15:19.3076565Z AssertionError
+2026-12-28T13:15:19.3251612Z ##[error]Process completed with exit code 1.
+2026-12-28T13:15:19.3361409Z Cleaning up orphan processes
