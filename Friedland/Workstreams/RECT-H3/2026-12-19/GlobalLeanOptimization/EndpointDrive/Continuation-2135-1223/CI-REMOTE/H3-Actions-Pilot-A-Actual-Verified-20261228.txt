@@ -1,0 +1,34 @@
+H3 GitHub Actions Pilot A verified (2026-12-28 16:09 JST)
+run https://github.com/miracleyacchi-lab/open-math-research/actions/runs/52245264347
+job 161563747657; conclusion success
+activation commit e90225dac58ddf1d49415028ddd5f04c2382b76e
+PUBLIC standard ubuntu-24.04; token contents:read; no artifact/cache write by script; no official proof or cut increment
+Selected actual runner logs (credential-free):
+2026-12-28T07:08:47.0661583Z run=52245264347 attempt=1 job=pilot-a execution_sha=e90225dac58ddf1d49415028ddd5f04c2382b76e proof_base=8b83ce6ee11fbbb11663cd1a94f751628792b1e1
+2026-12-28T07:08:47.0662633Z mathlib=0df444a360eaa60ab8c11dca51a86af692955474 lean=4.33.1 threads=1 leanMB=3350 strict_s=22 audit_s=22 independent_s=17
+2026-12-28T07:08:47.0686001Z MemTotal:       16367500 kB
+2026-12-28T07:08:47.0686341Z MemAvailable:   15426148 kB
+2026-12-28T07:08:47.0702179Z /dev/root      151263856 62301136  88946336  42% /
+2026-12-28T07:08:48.9896268Z lean.tar.zst: OK
+2026-12-28T07:08:57.5021777Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-28T07:08:57.5061625Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-28T07:09:05.7652720Z lake-manifest.json: OK
+2026-12-28T07:09:05.7653251Z lean-toolchain: OK
+2026-12-28T07:09:38.4142895Z pinned dependency objects verified=6309
+2026-12-28T07:09:38.5353834Z staging_kib=4053948
+2026-12-28T07:09:38.5368682Z /dev/root      151263856 66413588  84833884  44% /
+2026-12-28T07:09:38.5381208Z phase=strict
+2026-12-28T07:09:39.5986583Z 'RectangularH3.ThirdG9.g8_dp_le_each_label_path0027' depends on axioms: [propext, Quot.sound]
+2026-12-28T07:09:39.5989318Z 'RectangularH3.ThirdG9.g8_dp_attains_label_path0027' depends on axioms: [propext]
+2026-12-28T07:09:39.6561500Z wall=1.101 peakKiB=1642032 exit=0
+2026-12-28T07:09:39.6617305Z phase=axiom_audit
+2026-12-28T07:09:40.5203223Z 'RectangularH3.ThirdG9.g8_dp_le_each_label_path0027' depends on axioms: [propext, Quot.sound]
+2026-12-28T07:09:40.5203750Z 'RectangularH3.ThirdG9.g8_dp_attains_label_path0027' depends on axioms: [propext]
+2026-12-28T07:09:40.5759695Z wall=0.897 peakKiB=1610608 exit=0
+2026-12-28T07:09:40.6036002Z phase=independent
+2026-12-28T07:09:41.8181965Z replaying ThirdG8RankDP0027
+2026-12-28T07:09:41.8217978Z wall=1.202 peakKiB=1417416 exit=0
+2026-12-28T07:09:41.8275100Z de882b67bb3e71c053d8f865df0355772f03deb7e29d30931042ea56aea53a2d  ThirdG8RankDP0027.lean
+2026-12-28T07:09:41.8276334Z 001f92f7feae836324eb7c6ed0283c19a5b9b4fda27c895ad52b26595fc8898b  ThirdG8RankDP0027.olean
+2026-12-28T07:09:41.8477863Z old_object_sha=001f92f7feae836324eb7c6ed0283c19a5b9b4fda27c895ad52b26595fc8898b exact_old_object=true
+2026-12-28T07:09:41.8511721Z CI_A_verification=accepted; publication=none; official_acceptance=none
