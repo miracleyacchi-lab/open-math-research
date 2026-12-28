@@ -1,0 +1,46 @@
+name: H3 Closed133 exact 48 original parent custody (one time)
+'on':
+  push:
+    branches:
+      - research/rect-h3-global-lean-plan-20261219
+    paths:
+      - Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/TRIGGER-U1-CLOSED133-EXACT48-MARKER.txt
+permissions: {}
+concurrency:
+  group: h3-original-parent-custody-publisher
+  cancel-in-progress: false
+jobs:
+  exact48-parent-publish:
+    if: github.repository == 'miracleyacchi-lab/open-math-research' && github.ref == 'refs/heads/research/rect-h3-global-lean-plan-20261219'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    steps:
+      - name: Verify immutable source and explicit activation marker (no token)
+        shell: bash
+        run: |
+          set -euo pipefail
+          readonly P='Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE'
+          readonly BASE='https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research/'
+          mkdir -p "$RUNNER_TEMP/h3-u1-closed133-exact48-publisher"
+          cd "$RUNNER_TEMP/h3-u1-closed133-exact48-publisher"
+          curl --proto '=https' --tlsv1.2 --fail --silent --show-error --max-time 60 "$BASE$GITHUB_SHA/$P/TRIGGER-U1-CLOSED133-EXACT48-MARKER.txt" -o marker.txt
+          printf '%s\n' 'H3_PUBLISH_APPROVED_EXACT_48=1e52c0fb88edd30e3982d810220a6b30899167aff6d2a86810be1994a2ec1fa4' > expected-marker.txt
+          cmp marker.txt expected-marker.txt
+          curl --proto '=https' --tlsv1.2 --fail --silent --show-error --max-time 60 "${BASE}ecfdd6d7b1c72736f9906c13f2f950a9847566b6/$P/H3-Closed133-Exact48-Immutable-Blob-Publisher-Source-And-Manifest-ReviewOnly-Dec28.tar.xz" -o capsule.tar.xz
+          printf '%s  %s\n' 4890da16f12abdd3c84fac16807d9ebe48299fda1ef8e44f7969a2dc037ac0a3 capsule.tar.xz | sha256sum -c -
+          tar -tJf capsule.tar.xz | LC_ALL=C sort > capsule-members.txt
+          printf '%s\n' actual-48-original-immutable-blobs-manifest.json publish-exact-48-original-h3-parent-parts-once.py > expected-members.txt
+          cmp capsule-members.txt expected-members.txt
+          tar -xJf capsule.tar.xz --no-same-owner --no-same-permissions
+          printf '%s  %s\n' 1e52c0fb88edd30e3982d810220a6b30899167aff6d2a86810be1994a2ec1fa4 actual-48-original-immutable-blobs-manifest.json 84656b19269df27b8c8caac66d44aa9f178415b035f60def9127e23b5b130233 publish-exact-48-original-h3-parent-parts-once.py | sha256sum -c -
+      - name: Verify 48 immutable originals, append once, public byte readback
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          H3_PUBLISH_APPROVED_EXACT_48: '1e52c0fb88edd30e3982d810220a6b30899167aff6d2a86810be1994a2ec1fa4'
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/h3-u1-closed133-exact48-publisher"
+          python3 publish-exact-48-original-h3-parent-parts-once.py
