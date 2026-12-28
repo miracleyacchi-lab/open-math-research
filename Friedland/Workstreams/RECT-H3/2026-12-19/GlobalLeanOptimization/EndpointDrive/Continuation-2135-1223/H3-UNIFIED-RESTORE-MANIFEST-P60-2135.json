@@ -1,6 +1,6 @@
 {
   "format": "H3 unified restore manifest v1",
-  "checkpoint": "2026-12-28 17:34 JST",
+  "checkpoint": "2026-12-28 17:48 JST",
   "research_branch": "miracleyacchi-lab/open-math-research:research/rect-h3-global-lean-plan-20261219",
   "fixed_toolchain": {
     "lean": "4.33.1",
@@ -974,6 +974,39 @@
       "verification": "Actual job161600492460 partial exact original reverse lists and seven receipts all seam parity, rawb46020c8d474def320bbcd5d4004a68738661c4a225850c2050407e8a298aeec; strict/type/std3/independent K all accepted, previous10 reused, 11/12 current local roster. All member SHA and both actual readbacks.",
       "classification": "Original true roster local proof, not whole input closure.",
       "stage": "delta-3545-H3-CI-B-R8-Actual-Original-Seven-Receipts-Roster-20261228.tar.xz"
+    },
+    {
+      "archive": "H3-U2-R12-Actual-Sender-Budget-And-Preregular-Row-20261228.tar.xz",
+      "bytes": 235472,
+      "sha256": "1ad68aeefe84c60c8b14af63c92915c8b480e6b7fd981d9427d69ca7dc90763b",
+      "library_file_id": "libfile_fde3_f-0b3b0f86727c8191886c1534f5c1c9af_d793ecd50af08191a0a41d7e23b43661",
+      "file_id": "file_00000000834492099e8714911797ade3",
+      "location": "Git fdccdbb0a34c6b740fb27cb5a36b57c3932847c4 Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Returns/161605540414-H3-U2-Actions-Return.tar.xz.b64.txt; exact Library binary",
+      "verification": "Actual job161605540414 R12 partial 2 actual modules (true sender rank budget and actual preregular cut row), raw620528130382d89a5272d7cc8f54f8caf7feb45cbf52b8b6127d1a63832a85ac / 7efdc813162b3edb2901cd089b2e21d89e800729699ef25b6e8e5c71a7500a69 exact usual strict/type/std3/K, all13 member SHA. Other 4 not accepted, no prior proof replay.",
+      "classification": "Original verified proof/selected dependency exact; official whole-input count unchanged; actual Git/Library both byte readbacks.",
+      "stage": "delta-3546-H3-U2-R12-Actual-Sender-Budget-And-Preregular-Row-20261228.tar.xz"
+    },
+    {
+      "archive": "H3-FBFC-Exact-Selected-Original-Core-Arithmetic-Definitions-DoCheck-And-Independent-K-Dec28.tar.xz",
+      "bytes": 121360,
+      "sha256": "e11599799feba8b998363928b25e60544cd197dcb3c17487c9761db1fb70bbfe",
+      "library_file_id": "libfile_fde3_f-38e4e57ddbb481918d70e5805b85d8b0_d793ecd50af08191a0a41d7e23b43661",
+      "file_id": "file_000000005eb89211b6047050bce2745f",
+      "location": "Git 94b7f1945207af7ff7c1188ea7153bd7728a4610 Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Returns/161605540500-H3-FBFC-Exact-Selected-Original-Core-Arithmetic-Definitions-DoCheck-And-Independent-K-Dec28.tar.xz.b64.txt; exact Library binary",
+      "verification": "Actual job161605540500 partial original selected definitions (8 name exact type/body and std3, generator strict + doCheck=true + selected independent K) raw7c1c02e8da4748c1803555890809ee0c61cb5177163fcdbee1a84cf11053af6f, all29 member SHA. New frontend failed namespace names, corrected R4 LCNF codegen failure only, selected raw saved for proof-only use no new generation.",
+      "classification": "Original verified proof/selected dependency exact; official whole-input count unchanged; actual Git/Library both byte readbacks.",
+      "stage": "delta-3547-H3-FBFC-Exact-Selected-Original-Core-Arithmetic-Definitions-DoCheck-And-Independent-K-Dec28.tar.xz"
+    },
+    {
+      "archive": "H3-CI-Shared-Grid-R6-Actual-Bounded-GridSpan-Transaction-20261228.tar.xz",
+      "bytes": 67688,
+      "sha256": "3fd4b1b781bfea51fe6218256cba6e51d8ae64944f2182372e9d5995ee9762a1",
+      "library_file_id": "libfile_fde3_f-5860e4cc09a48191bcd5cb3bb851c539_d793ecd50af08191a0a41d7e23b43661",
+      "file_id": "file_00000000eec49211a0fb219108395bb7",
+      "location": "Git ce89c53f8413d5c7a3feb3589fa56657b9fb426f Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Returns/161608265280-H3-CI-Shared-Original-Extension-Grid-Independent-Results.tar.xz.b64.txt; exact Library binary",
+      "verification": "Actual job161608265280 SUCCESS common extension field bounded Grid transaction `RectangularH3.PaperPencil.v24_original_no_annihilator_over_any_complex_extension_gives_the_actual_bounded_grid_dec27` raw8e080541ea08812c629c8492f2049b127dd7016cb37b7f38ae93fdd0594f3743; actual strict/type/std3/independent K, all12 member SHA. Previously accepted five used, common chain6/6. Conditional original chart/annihilator premises still must be discharged by each input.",
+      "classification": "Original verified proof/selected dependency exact; official whole-input count unchanged; actual Git/Library both byte readbacks.",
+      "stage": "delta-3548-H3-CI-Shared-Grid-R6-Actual-Bounded-GridSpan-Transaction-20261228.tar.xz"
     }
   ],
   "provider_index": {
@@ -1103,10 +1136,10 @@
     "P70_shortest_import_s": 14.636,
     "P70_shortest_kernel_s": 2.566
   },
-  "revision": 607,
+  "revision": 608,
   "prior_manifest": {
-    "git_commit": "335b30275bd2545bf5aa9b53d4f99538029bd218",
-    "sha256": "58cd7d77961ca5ffa0564efcbb2db87f1be722a0cc1f690007187536f4afdc02"
+    "git_commit": "fd96c3f53f29aef34446e5899a0e2ea97e44574b",
+    "sha256": "7c239fd6e3e1b92d45a0353682da27c1ea472ecdccd0bd5349e59b93e12dbe51"
   },
   "previous_shortest_root": {
     "status": "P69 exact shortest and separate root restore pending after priority M2 proof slot. P68 actual shortest and isolated real verification remain accepted, not presented as P69."
@@ -1624,7 +1657,7 @@
     "u2": "All actual pivot/path mark initial pencil and all Y on common gauged raw source K, d3 genuine width/divisibility entire critical GridSpan accepted, #48 remote. Strong both native charts actual standalone K, current root queue awaits U3.",
     "monitor": "6 existing tasks; environment temporary detach by clock wait reattached healthy original root and objects unchanged. Next wake 14:25 JST."
   },
-  "delta_catalog_total_count": 3545,
+  "delta_catalog_total_count": 3548,
   "delta_tail_first_record": 3471,
   "delta_catalog_shards": [
     {
@@ -7002,7 +7035,8 @@
       "eighth": "05ae64f1d519ba60a8350e352e79f3a94eebab6896b13c7e5d3d4deccffbef8b",
       "caps": "c78747cf8f39f0e8b8d37a8555316dfc7a26c960fd8ae6a3563b6bd3d9438198"
     },
-    "agents": "Instruction passed to all six active lanes; external U1 agent intake only, U4 and finite native joint root primary."
+    "agents": "Instruction passed to all six active lanes; external U1 agent intake only, U4 and finite native joint root primary.",
+    "status": "All 6 lanes confirmed instruction. U1 no new candidate search; direct exact transfer intake source prepared, old65 original theorem verified; missing actual Root115/Intake116 and older109 .olean/source. Actual Band115 ZIP normal Library 403; small guides 403; no bypass. External branch no new verified raw visible. Current Eighth+caps attempt failed memory; select small exact original theorem/type instead. Physical local existing tasks finish only."
   },
   "progress_20261228_1734": "Actual large native root run52256698568: restore 7739 raw exact, 47 archives, 29,238 standard proof facets verified, 5.369GB native, 15,371,292KiB memory; first new frontend fails before math H3ConjHelperSlim2135.olean.server missing. Exact native facet audit shows only this one module's 4 original companions (3904B), known original archive SHA5ad9af73..., no fabrication, R3 new correction prepared; no old proof recompile/OOM. Eighth not yet accepted, U3 hook unstarted. U1 roster 11/12 local, no new table/coverage search. Official root df4f0c current 3/9, no new cut. User latest integration priority forwarded.",
   "remote_actions_20261228_1734": {
@@ -7038,6 +7072,31 @@
     "free": {
       "job": 161602743957,
       "status": "in progress at latest check"
+    }
+  },
+  "progress_20261228_1748": "Official 3/9 and exact source root df4f0c unchanged. Actual restore R3 7739/7739 native, 29238 fixed standard facets, four original helper facets done; ordinary frontend actual memory exception at interpreter 19.617s, exit134 peak7291436KiB, runner free14999172KiB. Same huge import route prohibited. U4 selected plan actual SwapFront49 anchor 11070 modules (6197 native; 4873 standard), excludes 1542 native imports 2.437GiB, exact original old root terms selected and doCheck with independent K, separate scope theorem then exact Eighth and FA/FB cap. Actual shared6/6 common conditional GridSpan complete, actual U2 R12 two more same-mark rank lemmas, finite selected arithmetic definitions early returned; p0 true physical and allr, p≠0 separate. Six lanes working. No new U1 coverage. No paid frames and no PR/submission.",
+  "remote_actions_20261228_1748": {
+    "root": {
+      "run": 52258423268,
+      "job": 161606126080,
+      "result": "Actual all dependency+four native companions verified, first new ordinary strict failed memory_exception excessive memory consumption at interpreter. No mathematical result, caps not started. New reduced import original anchor + selected exact term path, not same OOM."
+    },
+    "U2R12": {
+      "job": 161605540414,
+      "result": "partial2 actual original helper proofs"
+    },
+    "finiteCoreR3": {
+      "job": 161605540500,
+      "result": "selected arithmetic definitions actual accepted, frontend not; proof-only noncomputable correction next"
+    },
+    "sharedR6": {
+      "job": 161608265280,
+      "result": "SUCCESS full6/6 chart-to-complex bounded GridSpan chain, no premises erased"
+    },
+    "other": {
+      "prefixR4": "actual strict but audit binder mismatch, type must match exactly",
+      "centreR7": "source strict actual errors only, 7/8",
+      "freeR5": "stage1 real unsolved cases, fix exact with no selected replay"
     }
   }
 }
