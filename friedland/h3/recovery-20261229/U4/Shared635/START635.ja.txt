@@ -1,0 +1,10 @@
+長方形H3 U4　共有点分岐の閉鎖　Lean 4.33.1
+2026年12月29日。高欠損分岐は未完了。定理はすべて天井ランクについて。
+U(P)=Backwards107.YearEnd.RootPortFourth198 P とすると、任意の P について
+  U(Link.groupScope P)  および  U(P) ↔ U(Link.last635 P)
+が成立する。official/Check635.log の actualShared635, actualOnlyHigh635 を参照。
+Link.last635 は E>6L の高欠損側で、従来の除外と4種類の割当てのほか、Move.fuel と cycleTest49 が両立する場合も除く。元の公式入力には P=Unified269.fourth を代入する。
+第22～24版で同じ記述の §8.113–114 と付録V.3を参照。式(103)の有理配分を参考に、整数配分を直接構成。式(97)の幾何補題全域は使わない。
+Move626–Supply628 で全方向の使用回数の差を1以下に保ち、残りから一方向に使わない座標を選ぶ。Plan629–Pay630 で列ごとにスカラー個数を変えて旧Plan91の条件を満たす。Book631 は 48≤a≤b≤60, 51L<10E, E+30<6L の全整数をカーネル内で確認。Quadratic632–Test633 は幅ごとに二次式の下限を証明。Apply634 で offer91 と cycleGrid49 を接続。One635 で Bands625 と合成。
+通常の import 入口は One635 の sharedAll, onlyHigh。旧オブジェクト内の幾何証明を実際に適用するのは Verify635.lean。元定義と依存1387宣言を再検査し、新しい9定理をその実行内でカーネルが受理した。actual...は通常モジュールの宣言ではない。
+復元　H3_U4_Parity526.zip の展開先に H3_U4_Bands625.zip と本差分を順に展開。GitHubの親復元方法は Bands625 の README.ja.txt 参照。親の START.ja.txt と FILES.tsv に従って入力を用意し、新しい絶対パスを指定して bash replay635.sh shared /input /work/new635 を実行。
