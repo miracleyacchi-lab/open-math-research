@@ -1,0 +1,26 @@
+長方形H3 U4　幅の制限と第24版の式（100）　2026年12月29日　Lean 4.33.1
+状況
+  公式の対象を U(P) = Backwards107.YearEnd.RootPortFourth198 P と書く。P は Unified269.fourth。任意の P に対して使える。共有点側の U(Link.groupScope P) は無条件で証明済み。高欠損側の一般証明が残っている。U(P) ↔ U(Upper.Ridge.final668 P) が最後に公式の定義で認証した同値。
+  L=a+b−2、R=⌈abc/(L+c)⌉、E=ab−R。6L<E≤11L で残る可能性がある範囲の上限は Exchange668 の START668.ja.txt 参照。E>11L 全体を有限の表で網羅する根拠はない。
+  第22・23・24版から §7.58～63、§7.69、§8.112 を抽出して比較し、各抜粋の同一性を検査した。references/editions680.tsv に SHA-256 を収録。元の式は original48to50.tex、lemma728.tex、width100.tex にある。対応する旧Leanを references/U2Convex29.lean、U2Clipped29.lean、U2Wide29.lean に収録。
+今回の無条件の証明
+  名前空間 RectangularH3.Upper.Ridge。自然数の引き算と整数の引き算を区別している。
+  Limit672 と Restrict673 は補題7.28の数値部分。w≥2(k−1) のとき式（49）は δ=0、式（50）は ℓ=k により B₁=0。これらと式（48）、（51）および第8.112節の仮定から矛盾を導く。b≥65 や k≤10 は不要。比較する量は E w−L p。
+  Impossible674 で既存の exactTwo を使い、小さい幅について二つの整数二次式を判定する方法と結合。前回の (48,48,289;1739) では k=8 で数値記録が存在しないことを証明。次に Small675 と Paper676 は式（100）で H=0 の場合を一括証明。
+  Full677 と Paper678 で H>0 の場合も含めた。W=2k−3、d=L−W、n=kd−k(k−1) として K=n/d を使用する。式（100）の G と H はいずれも dL² 倍して検査。H に対応する自然数は nL²+2EdW−(dL(E+c)+nLW)。D≥1+Rw−cp、δ≤k−2 による式（49）、式（50）の B₁ と粗い B₂ の小さい側の評価を同一の組に課す。これを満たす組の存在が profile678。paper678 は test678 とランクの不等式などの下でその不存在を示す。
+  Use679 の supply679 は整数配分 Plan と数値記録の不存在を同時に証明。Table680.table は相異なる 5374 組。count, checked, uniqueTriples, all を Lean と leanchecker で検証した。この証明は外部の列挙プログラムを信頼せず、各行の数値判定をカーネル内で行う。
+  Physical681 の all681 は、既存の offer から全組について標点指定を取り出す定理であり、provider はその引数として明示した。Exchange668 の実行で Bank29.offer91 が Move.offer に使えることを検査している。ここでは直接適用版の検査は数に含めない。
+残っている接続
+  Use679 の obstruction679 が未証明。指定した標点で GridSpan が成り立たないなら、式（48）～（50）に必要な同じ w,p,D,t を取れるという幾何学的主張。use679 はこれを明記した条件付き定理。旧 gridCuts で両方の強い評価を使える分岐には w≥(k−1)+(a−1) が必要。小さい側で使っているのは粗い B₂ のみ。第24版では §7.61～63 の計数により w≥2(k−1) で δ=B₁=0 を使う。この違いがあるので、旧定理の全幅検査を単に省略することはできない。
+  5374 組を GridSpan の証明に数えていない。幾何が完成してもこの表だけで全域を覆うとは言えない。式（97）の数値部分を使う経路は Gap648 に記録した。
+再現
+  Parity526 → Bands625 → Shared635 → High645 → Gap648 → Exchange668 → Limit680 の順に展開。分割 ZIP は番号順にバイナリ結合。GitHub での親復元は Bands625 の README.ja.txt、入力は Parity526 の FILES.tsv を使用。
+  bash replay680.sh width /input /work/new680
+  python3 diagnostic/audit668.py
+  python3 diagnostic/list679.py
+  python3 diagnostic/make680.py
+  python3 diagnostic/exact683.py
+  Python では以前の参考表 7606 組から Exchange668 の 1353 組を除き、残る 6253 組について k=⌊E/L⌋+2 から +7 までで最初に適合したものを採用。H=0 が 5231 組、H>0 が 143 組。ほかの 879 組はこの探索で拾わなかっただけで未証明件数を示さない。参考表自体にも元の U4 で既に除外された形式が含まれ得る。
+  各新規モジュールを個別にコンパイルし再検査。復元は別ディレクトリへの全差分展開、全台帳と新規ソース・オブジェクトの照合、両表の再生成で確認。親の全モジュールをゼロから再ビルドする試験は含まない。
+追加調査　Python のみ
+  exact683.py は残る879組に限って k=6～21 の範囲で配分を探し、補題7.28の数値条件の下で w=0～2k−3、p=w～E を全探索。式（49）の δ と式（50）の B₁,B₂,B₃ を第24版どおりに計算した。diagnostic683.tsv の arithmetic_stage は 3 が数値的な候補なし744組、2 がこの条件だけで候補を消し切れない92組、1 が大きい幅を除く仮定に未達34組、0 が配分判定に未達9組。数値判定の分類であり、幾何の存在や不存在を言うものではない。
