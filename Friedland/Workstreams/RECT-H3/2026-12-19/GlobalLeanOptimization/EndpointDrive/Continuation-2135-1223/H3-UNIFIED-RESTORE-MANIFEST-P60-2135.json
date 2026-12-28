@@ -1,6 +1,6 @@
 {
   "format": "H3 unified restore manifest v1",
-  "checkpoint": "2026-12-28 18:01 JST",
+  "checkpoint": "2026-12-28 18:04 JST",
   "research_branch": "miracleyacchi-lab/open-math-research:research/rect-h3-global-lean-plan-20261219",
   "fixed_toolchain": {
     "lean": "4.33.1",
@@ -1169,10 +1169,10 @@
     "P70_shortest_import_s": 14.636,
     "P70_shortest_kernel_s": 2.566
   },
-  "revision": 610,
+  "revision": 611,
   "prior_manifest": {
-    "git_commit": "ab959b5d2159246805c81583a1da99b1793a5bb7",
-    "sha256": "89c88a5bc1274f43bc624d875cb7af4a4e8c22861f329bd6669f5a8bdb1a0e9a"
+    "git_commit": "f9bbc8aa0e53d963109ff59775eed958c8b2b32e",
+    "sha256": "9934d12b8374f7228a603927c64253c58458341918c83aa4dbc706af76e8bac3"
   },
   "previous_shortest_root": {
     "status": "P69 exact shortest and separate root restore pending after priority M2 proof slot. P68 actual shortest and isolated real verification remain accepted, not presented as P69."
@@ -7180,5 +7180,38 @@
       "isError": false
     }
   },
-  "progress_20261228_1801": "R13 actual first 2 proofs accepted before third audit linter; both raw preserved and actual byte readback. PA1 0/3 type/proof errors, no OOM; PA2 corrected 3 only. 18:00 user intermediate sent. Hourly backup confirmed all six running, no restart."
+  "progress_20261228_1801": "R13 actual first 2 proofs accepted before third audit linter; both raw preserved and actual byte readback. PA1 0/3 type/proof errors, no OOM; PA2 corrected 3 only. 18:00 user intermediate sent. Hourly backup confirmed all six running, no restart.",
+  "eighth_partial_ordinary_20261228_1804": {
+    "archive": "H3-CI-R4-eighth-scope-only-Ordinary-Raw-Only-Pending-Type-Or-K-Dec28.tar.xz",
+    "sha256": "0b0f9b2cced1f0c93799229a02b58f54937ac69434eae3f8e458fbf06f5f1bf2",
+    "bytes": 8376,
+    "location": "Git a6340ee7eae2feda3335873cb3e0514a3de0296e Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Returns/161615903562-H3-CI-R4-eighth-scope-only-Ordinary-Raw-Only-Pending-Type-Or-K-Dec28.tar.xz.b64.txt; Library exact byte readback",
+    "library_file_id": "libfile_fde3_f-67c868fcb850819194b91444857dcbab_d793ecd50af08191a0a41d7e23b43661",
+    "file_id": "file_00000000b3ac9209819967b0650f1a30",
+    "raw": "a155e1145b74c3fb086bc86aa998fe38f071b813d14f259d5de43c740c4b0bcc",
+    "verification": "R4 job161615903562 actual ordinary strict 2.004s exit0 peak 5565552 KiB, prior generator strict 0.534s. Exact-type audit missing qualified YearEnd.RootPortFourth198, independent K not initiated. All8 archive SHA. NOT accepted; corrected audit only and independent K then selected old exact current root and caps; no ordinary rerun and no OOM repeat."
+  },
+  "remote_actions_20261228_1804": {
+    "activation": {
+      "commit_sha": "03d70892409964c2233b678d55346159ceb003d2",
+      "content_sha": "683913a0f5b96fd2f24966f6f1acd27eb8b96f83"
+    },
+    "run": 52262024675,
+    "active": [
+      161618047058,
+      161618047137
+    ],
+    "failed_pending_diagnostic": [
+      161618046997,
+      161618047036,
+      161618047159
+    ],
+    "large_p0_R2": {
+      "commit": "72213decbb3fa017750ec3f133940f793d3e621e",
+      "sha256": "2c0bc27c5509be56144437f37a87487459cd374e31fd4c3e24ef7685487986bf",
+      "reason": "28 SHA members, old 27 count mismatch before Lean; corrected count only"
+    },
+    "centre_R8": "twice setup503 no proof started; no identical retry"
+  },
+  "progress_20261228_1804": "Eighth generic exact Scope proof ordinary succeeded; audit missing namespace not mathematical failure. Partial candidate raw custody, no acceptance/cut. All 6 lanes active, U1 no new search."
 }
