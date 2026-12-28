@@ -1,0 +1,55 @@
+name: H3 actual original first-only native root reverse anchor R1
+on:
+  push:
+    branches:
+      - research/rect-h3-global-lean-plan-20261219
+    paths:
+      - Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Triggers/u1-actual-original-first-native-reverse-once-r1-dec28.txt
+concurrency:
+  group: h3-actual-original-first-native-reverse-r1-one-time
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  actual-original-first-native-root:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    env:
+      CAPSULE_ID: actual-original-first-native-reverse-r1
+      CAPSULE_COMMIT: '26e1f634f2978bc513304e4a0304c92982791b33'
+      CAPSULE_PATH: 'Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/u1-actual-original-first-reverse-anchor-r1-dec28.sh'
+      CAPSULE_SHA: '5275a70c8a5460d92bc084c5e0f213e6142f637e1183d723bcca9bc639b3c6d0'
+    steps:
+      - name: Verify exact unique activation and actual public source pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$GITHUB_REPOSITORY" = miracleyacchi-lab/open-math-research
+          test "$GITHUB_REF_NAME" = research/rect-h3-global-lean-plan-20261219
+          raw=https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 2 "$raw/$GITHUB_SHA/Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Triggers/u1-actual-original-first-native-reverse-once-r1-dec28.txt" -o "$RUNNER_TEMP/u1-actual-first-activation.txt"
+          printf '%s  %s\n' '61e8da9d1e5052f960513d9a1ad06a5abd2c9893cb82f5eaf46e5049cb83d8be' "$RUNNER_TEMP/u1-actual-first-activation.txt" | sha256sum -c -
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 2 "$raw/$CAPSULE_COMMIT/$CAPSULE_PATH" -o "$RUNNER_TEMP/u1-actual-first-native-reverse.sh"
+          printf '%s  %s\n' "$CAPSULE_SHA" "$RUNNER_TEMP/u1-actual-first-native-reverse.sh" | sha256sum -c -
+      - name: Restore exact originals, one metadata-limited stock check, fresh independent K
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          bash "$RUNNER_TEMP/u1-actual-first-native-reverse.sh"
+      - name: Append only exact independently accepted result with actual public readback
+        if: success()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          umask 077
+          work=$(cat "$RUNNER_TEMP/h3-u1-actual-first-reverse-result-dir.txt")
+          [[ "$work" == "$RUNNER_TEMP"/h3-u1-exact-first-native-reverse.* ]]
+          publisher="$work/first-input/publish-only-actual-original-first-native-five-append-dec28.py"
+          printf '%s  %s\n' '4868efa4e760bce1317efbc22d769b73cc7b24e00995ebd56a3898bb80f59308' "$publisher" | sha256sum -c -
+          python3 "$publisher"
