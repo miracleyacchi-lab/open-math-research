@@ -1,0 +1,39 @@
+{
+  "archive": "H3-FA212-Native-6783-Actual-Rows-To-Unconditional-True-Grid-Terminal-Dec28.tar.xz",
+  "bytes": 16276,
+  "sha256": "b8b93ce736b1f0584457221c462ce8bd04058ee8403163e8ab792be1895c4821",
+  "library_file_id": "libfile_fde3_f-b58f6e12f2908191af0815e17aa993a1_d793ecd50af08191a0a41d7e23b43661",
+  "file_id": "file_00000000532c92118f3812407b41be40",
+  "remote_verified_members": 18,
+  "restore": "Download the immutable Library version with the above file IDs, verify archive SHA256 then internal SHA256SUMS; use recover.py on the fixed physical parent path, respecting module order in reproduction/pinned-replay-plan.json. Do not redo previously accepted rows.",
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "physical_stage": {
+    "mod": "FASolved19",
+    "src": "cf76025dc0a3c5f4281bf0b58ecb231bcd64000c7dd7f37420bfae6d7dbe83ab",
+    "raw": "62a1920f0055253772fb06e5da1c86ab377552db90766ed3d035df9bbea73ec9",
+    "checks": {
+      "strict": {
+        "exit": 0,
+        "seconds": 5.119,
+        "sha256": "b1430e1305fda7bb862c58fbc1b6e31ed709f48a3ccf0754840ae83aa4410ffe"
+      },
+      "exact-type-3axioms": {
+        "exit": 0,
+        "seconds": 2.398,
+        "sha256": "b1430e1305fda7bb862c58fbc1b6e31ed709f48a3ccf0754840ae83aa4410ffe"
+      },
+      "independentK": {
+        "exit": 0,
+        "seconds": 5.052,
+        "sha256": "3c77071c31c99879d30fa3b1ba9ddaf84bfdbb57aace4f250fe3b81091c03227"
+      }
+    },
+    "kernel_generated": false,
+    "doCheck": true,
+    "original_range": null,
+    "accurate_scope": "GridSpan 19 21 43 212",
+    "bytes": 23624
+  },
+  "whole_input_closed": false
+}
