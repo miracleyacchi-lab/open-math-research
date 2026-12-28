@@ -1,6 +1,6 @@
 {
   "format": "H3 unified restore manifest v1",
-  "checkpoint": "2026-12-28 19:57 JST",
+  "checkpoint": "2026-12-28 20:10 JST",
   "research_branch": "miracleyacchi-lab/open-math-research:research/rect-h3-global-lean-plan-20261219",
   "fixed_toolchain": {
     "lean": "4.33.1",
@@ -390,9 +390,9 @@
       "sha256": "60cd0a90c16ed555cb65236c5b8e9fb9b406a99ff85a20cd36b5b1ae295d249d",
       "library_file_id": "libfile_fde3_f-598d4c93582c8191b4f0256e40688350_d793ecd50af08191a0a41d7e23b43661",
       "file_id": "file_0000000000b89209b0a249d732da115e",
-      "location": "Git 5b47574826b66bcf4abe02389081df571430add0 Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Returns/161671008545-H3-U2-PA7s-Actual-All-Four-Original-Marked-Rank-Test-Row-Permutation-Dec28.tar.xz.b64.txt; Library create verified",
-      "verification": "4 actual exact original all-r same marked point row permutation declarations, all strict+K. Last raw5fa4ad3259ebebcbc8cb3f769c932dd77c50f025c6879d43c3b8f658447a483f, 25 inner SHA, exact Git byte reread, Library create and size only, no Library byte reread at current disk floor.",
-      "classification": "Actual accepted local new proof, no whole closure increment; Git readback exact; Library bytes not reread",
+      "location": "Git 5b47574826b66bcf4abe02389081df571430add0 Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Returns/161671008545-H3-U2-PA7s-Actual-All-Four-Original-Marked-Rank-Test-Row-Permutation-Dec28.tar.xz.b64.txt; Library exact separate readback",
+      "verification": "4 actual exact original all-r same marked point row permutation declarations, all strict+K. Last raw5fa4ad3259ebebcbc8cb3f769c932dd77c50f025c6879d43c3b8f658447a483f, 25 inner SHA, exact Git byte reread, Library separate actual byte readback and inner SHA success 19:59 JST.",
+      "classification": "Actual accepted local new proof, no whole closure increment; Git and Library exact byte readbacks.",
       "stage": "delta-3600-H3-U2-PA7s-Actual-All-Four-Original-Marked-Rank-Test-Row-Permutation-Dec28.tar.xz"
     },
     {
@@ -401,10 +401,76 @@
       "sha256": "11b2fe6dabaebc26a3c946b73ae5f19aad890c3565b6b8c3561fbedeff5f1cd5",
       "library_file_id": "libfile_fde3_f-4e2a1e3dfa40819192096e47bd0299fb_d793ecd50af08191a0a41d7e23b43661",
       "file_id": "file_0000000037b0920990f54fb6c6c2469f",
-      "location": "Git 5b47574826b66bcf4abe02389081df571430add0 Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Returns/161671008438-H3-U2-PA8s-Actual-Two-Original-Coefficient-Sum-And-Beforeowner-Augmented-Range-Dec28.tar.xz.b64.txt; Library create verified",
-      "verification": "2 actual exact original coefficient sum and beforeowner augmented range raw414c7555… and a502393c…, strict and independent K, 13 inner SHA; remaining4 not accepted. Exact Git byte reread, Library create and size only, no Library byte reread at disk floor.",
-      "classification": "Actual accepted local new proof, no whole closure increment; Git readback exact; Library bytes not reread",
+      "location": "Git 5b47574826b66bcf4abe02389081df571430add0 Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Returns/161671008438-H3-U2-PA8s-Actual-Two-Original-Coefficient-Sum-And-Beforeowner-Augmented-Range-Dec28.tar.xz.b64.txt; Library exact separate readback",
+      "verification": "2 actual exact original coefficient sum and beforeowner augmented range raw414c7555… and a502393c…, strict and independent K, 13 inner SHA; remaining4 not accepted. Exact Git byte reread, Library separate actual byte readback and inner SHA success 19:59 JST.",
+      "classification": "Actual accepted local new proof, no whole closure increment; Git and Library exact byte readbacks.",
       "stage": "delta-3601-H3-U2-PA8s-Actual-Two-Original-Coefficient-Sum-And-Beforeowner-Augmented-Range-Dec28.tar.xz"
+    },
+    {
+      "archive": "H3-Closed133-Actual48-Public-Whole3-Immutable-Receipt-Original-Source-Map-Dec28.tar.xz",
+      "bytes": 7116,
+      "sha256": "b4870d5444e567509f45fdc0f37c3ff091fae5f046b4c0dccf1a435a3c96c1c6",
+      "library_file_id": "libfile_fde3_f-61d49aa5d0e0819183cf8a110c034349_d793ecd50af08191a0a41d7e23b43661",
+      "file_id": "file_00000000ecb8921189e51e5746c57ce7",
+      "location": "Git 3bc19a382a83809737d2eea0950fc187ea1f8332 Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/H3-Closed133-Actual48-Public-Whole3-Immutable-Receipt-Original-Source-Map-Dec28.tar.xz; Library exact",
+      "verification": "Git actual readback and Library separately exact, 7116B verified original actual success log receipt + source map.",
+      "classification": "Original full parent transport proof of custody; no new theorem acceptance.",
+      "stage": "delta-3602-H3-Closed133-Actual48-Public-Whole3-Immutable-Receipt-Original-Source-Map-Dec28.tar.xz"
+    },
+    {
+      "archive": "H3-U1-Handoff-Original-46-Nonlarge-Outer-Members-Exact-Extra-U4-Custody-Dec28.tar.xz",
+      "bytes": 986776,
+      "sha256": "678ed7aa1e371d79f43a42042f59b626fc3ba8b83c332a55545084f847d75c77",
+      "library_file_id": "libfile_fde3_f-a5a2d9d4b97c8191b44ffcd398ce4785_d793ecd50af08191a0a41d7e23b43661",
+      "file_id": "file_00000000e83c9211af03c68bcef6eab8",
+      "location": "Git 5d869f76b85a6e7a40a491638735edc09efcb5c1 Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/H3-U1-Handoff-Original-46-Nonlarge-Outer-Members-Exact-Extra-U4-Custody-Dec28.tar.xz; Library exact",
+      "verification": "Git and separate Library byte exact SHA, 45/45 original named hashes plus identical SHA256SUMS; only three large separately saved; 46 original nonlarge physical members. Additional custody receipt included.",
+      "classification": "Original exact 46 nonlarge input documents and U4 extra original objects, custody only.",
+      "stage": "delta-3603-H3-U1-Handoff-Original-46-Nonlarge-Outer-Members-Exact-Extra-U4-Custody-Dec28.tar.xz"
+    },
+    {
+      "archive": "H3-Actual-Free-Native-Stage6-R3-And-Stage7-Compact-Stage-6-Exact-Types-And-Independent-K-Dec28.tar.xz",
+      "bytes": 167136,
+      "sha256": "a684899ebe2b5a694d1719efef13bba7a037b79099aed9fa4c8855fae8b7f61a",
+      "library_file_id": "libfile_fde3_f-afa7284b4e308191a0d267a71be5f06f_d793ecd50af08191a0a41d7e23b43661",
+      "file_id": "file_0000000068549209b385c87ef593974d",
+      "location": "Git b66f0e9ef35e3da5a98e6a655087b1c06d324dc1 Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Returns/161679274567-H3-Actual-Free-Native-Stage6-R3-And-Stage7-Compact-Stage-6-Exact-Types-And-Independent-K-Dec28.tar.xz.b64.txt; Library exact",
+      "verification": "20/20 inner SHA; strict2.20/type1.65/K4.84s; 5 exact types std3; Library actual separate readback exact; Git actual readback exact. raw a9af7b1bb7f74ae98bdbff8bf92087f6b32d6c58e8f64b5a12a028fe4b482b40",
+      "classification": "Actual new U2 positive-free p0 physical prerequisites (U3 lane); no native whole closure increment.",
+      "stage": "delta-3604-H3-Actual-Free-Native-Stage6-R3-And-Stage7-Compact-Stage-6-Exact-Types-And-Independent-K-Dec28.tar.xz"
+    },
+    {
+      "archive": "H3-Actual-Free-Native-Stage6-R3-And-Stage7-Compact-Stage-7-Exact-Types-And-Independent-K-Dec28.tar.xz",
+      "bytes": 121468,
+      "sha256": "5a31be8e1e0508dc9678fea57f13e8493da28c707d27eedeb5fc8f68b4e27a61",
+      "library_file_id": "libfile_fde3_f-362d7bf35cc08191b943db9244ac77bc_d793ecd50af08191a0a41d7e23b43661",
+      "file_id": "file_000000005d1c92098c552537ba5e49de",
+      "location": "Git cf4b7e1df7b826f24d31dedbd0d555b7b94e24d3 Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Returns/161679274567-H3-Actual-Free-Native-Stage6-R3-And-Stage7-Compact-Stage-7-Exact-Types-And-Independent-K-Dec28.tar.xz.b64.txt; Library exact",
+      "verification": "20/20 inner SHA; strict2.50/type1.69/K5.03s; 7 exact types std3; Library actual separate readback exact; Git actual readback exact. raw 4c1a5f2c830df5ff309b728917fe4108f26790d7870b437e31c2cb1547d4de1b",
+      "classification": "Actual new U2 positive-free p0 physical prerequisites (U3 lane); no native whole closure increment.",
+      "stage": "delta-3605-H3-Actual-Free-Native-Stage6-R3-And-Stage7-Compact-Stage-7-Exact-Types-And-Independent-K-Dec28.tar.xz"
+    },
+    {
+      "archive": "H3-U2-R24-Actual-Single-Small-Genuine-Spectral-Omega-L-All-Direction-Postcut-Point-Dec28.tar.xz",
+      "bytes": 316208,
+      "sha256": "fefa805262e9b56a80dd134e76198cd242d543ad5b3f2bc070de74695fdecf3f",
+      "library_file_id": "libfile_fde3_f-cdb9cde31d7081918500750ccba08e7d_d793ecd50af08191a0a41d7e23b43661",
+      "file_id": "file_00000000ec549211a8c7c40e92a1be69",
+      "location": "Git 7f7efd297709ff49e6465c7213dfa602f2f55262 Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Returns/161679274568-H3-U2-R24-Actual-Single-Small-Genuine-Spectral-Omega-L-All-Direction-Postcut-Point-Dec28.tar.xz.b64.txt; Library exact",
+      "verification": "Actual separate Library readback full SHA and inner7/7; Git actual independent raw readback exact.; exact strict, type/std3, independent K. One genuine small marked spectral point all direction coefficients raw7a272b1a…",
+      "classification": "Actual accepted U2 new local proof; no whole closure increment.",
+      "stage": "delta-3606-H3-U2-R24-Actual-Single-Small-Genuine-Spectral-Omega-L-All-Direction-Postcut-Point-Dec28.tar.xz"
+    },
+    {
+      "archive": "H3-U2-PA8t-Actual-Three-Original-PZero-Quadratic-Core-Genuine-Coefficient-Family-And-Reverse-Receiver-Shapes-Dec28.tar.xz",
+      "bytes": 314392,
+      "sha256": "d4a7ac6ffa89f3ff5f1464161b890f4b09e21ba33be6ddb6b3dc89c1c8c2a1fa",
+      "library_file_id": "libfile_fde3_f-f3b78b04a1208191a8676f5d0c75edb9_d793ecd50af08191a0a41d7e23b43661",
+      "file_id": "file_0000000072989209abab330a103e9b2b",
+      "location": "Git 7f7efd297709ff49e6465c7213dfa602f2f55262 Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Returns/161679274593-H3-U2-PA8t-Actual-Three-Original-PZero-Quadratic-Core-Genuine-Coefficient-Family-And-Reverse-Receiver-Shapes-Dec28.tar.xz.b64.txt; Library exact",
+      "verification": "Actual separate Library readback full SHA and inner19/19; Git actual independent raw readback exact.; exact strict, type/std3, independent K. Three actual original p0 rank/pay prerequisites raw96e11459…,9923ede9…,7e55f443…; 2 remain.",
+      "classification": "Actual accepted U2 new local proof; no whole closure increment.",
+      "stage": "delta-3607-H3-U2-PA8t-Actual-Three-Original-PZero-Quadratic-Core-Genuine-Coefficient-Family-And-Reverse-Receiver-Shapes-Dec28.tar.xz"
     }
   ],
   "provider_index": {
@@ -534,10 +600,10 @@
     "P70_shortest_import_s": 14.636,
     "P70_shortest_kernel_s": 2.566
   },
-  "revision": 630,
+  "revision": 631,
   "prior_manifest": {
-    "git_commit": "b5992469d03f827648d57bc2c721627de70e2277",
-    "sha256": "d240f9bb29e595a6a0a4a76317ec104ea9dc5b8708a2e2be1f11301b748bba30"
+    "git_commit": "c7a4b8ed6cd17d87e4ddd7fc9c4feeae48aa994c",
+    "sha256": "250383c80825f50b18f182f2275a19b06df0783dd89c7039f9ee2559fc7a84e9"
   },
   "previous_shortest_root": {
     "status": "P69 exact shortest and separate root restore pending after priority M2 proof slot. P68 actual shortest and isolated real verification remain accepted, not presented as P69."
@@ -1076,7 +1142,7 @@
     "u2": "All actual pivot/path mark initial pencil and all Y on common gauged raw source K, d3 genuine width/divisibility entire critical GridSpan accepted, #48 remote. Strong both native charts actual standalone K, current root queue awaits U3.",
     "monitor": "6 existing tasks; environment temporary detach by clock wait reattached healthy original root and objects unchanged. Next wake 14:25 JST."
   },
-  "delta_catalog_total_count": 3601,
+  "delta_catalog_total_count": 3607,
   "delta_tail_first_record": 3571,
   "delta_catalog_shards": [
     {
@@ -7082,7 +7148,7 @@
     "original_source_archive_bytes": 376507089,
     "payload_immutable_git_blobs": 48,
     "bytes": 372762539,
-    "verification": "Original 48/48 actual Git blob creation and SHA exact, NOT committed/reachable yet. Dedicated publisher reviewed script fixed source manifest and nonforce unique append; no repeated proof. Wait until actual public raw readback of all48 and whole3 before Git custody accepted.",
+    "verification": "All 48 original immutable payload Git blob creation, exact nonforce append commit 0dea14bd45753637940568e325559924c68e810b and separate public readback all48/whole3 exact, actual job161679992097 SUCCESS. Parent source bytes fully available from immutable Git and original full direct Library; no native first proof yet.",
     "publisher_git_commit": "ecfdd6d7b1c72736f9906c13f2f950a9847566b6",
     "publisher_archive_sha256": "4890da16f12abdd3c84fac16807d9ebe48299fda1ef8e44f7969a2dc037ac0a3",
     "publisher_manifest_sha256": "1e52c0fb88edd30e3982d810220a6b30899167aff6d2a86810be1994a2ec1fa4",
@@ -7093,9 +7159,43 @@
       "sha256": "678ed7aa1e371d79f43a42042f59b626fc3ba8b83c332a55545084f847d75c77",
       "library_file_id": "libfile_fde3_f-a5a2d9d4b97c8191b44ffcd398ce4785_d793ecd50af08191a0a41d7e23b43661",
       "file_id": "file_00000000e83c9211af03c68bcef6eab8",
-      "status": "Git actual readback exact; Library separate readback pending."
+      "status": "Git and separate Library byte exact SHA, 45/45 original named hashes plus identical SHA256SUMS; only three large separately saved; 46 original nonlarge physical members. Additional custody receipt included."
     },
-    "native_parent_compatibility": "7739 native planned modules vs selected345 U1 name collision 0; full 408 only one NativeEightPortPureProjectionExactlyKeepsSixUnchangedDec28 with bytes SHA exact. Cross-module declaration body/type collision audit still necessary."
+    "native_parent_compatibility": "7739 native planned modules vs selected345 U1 name collision 0; full 408 only one NativeEightPortPureProjectionExactlyKeepsSixUnchangedDec28 with bytes SHA exact. Cross-module declaration body/type collision audit still necessary.",
+    "actual_published_commit": "0dea14bd45753637940568e325559924c68e810b",
+    "actual_manifest_path": "Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/U1-Closed133-Direct-Handoff-Original-Parent-Parts-f25b757dc50b428b/ACTUAL-48-ORIGINAL-BLOBS-MANIFEST.json",
+    "actual_manifest_blob": "9d4e5dfd72944c3917e4e2a73cb7b57406eb977f",
+    "exact_original_payload_archives": [
+      {
+        "name": "H3_U1_Closed133.zip",
+        "bytes": 23311475,
+        "sha256": "1c63db50dbbe735d695a221eb6927a25d5fda66d347bcae38cb2d0a6b181b8f7"
+      },
+      {
+        "name": "old-text.tar.xz",
+        "bytes": 2080684,
+        "sha256": "5b0ddeb220d305cea330fbac32f9215e1601261567bbeb45858818972d108862"
+      },
+      {
+        "name": "old-compiled.tar.xz",
+        "bytes": 347370380,
+        "sha256": "c8abe1bffc4dc380420189f47bd83f86a2b4d678484466be26ca516857fa6920"
+      }
+    ],
+    "publisher_log_archive": {
+      "bytes": 7116,
+      "sha256": "b4870d5444e567509f45fdc0f37c3ff091fae5f046b4c0dccf1a435a3c96c1c6",
+      "library_file_id": "libfile_fde3_f-61d49aa5d0e0819183cf8a110c034349_d793ecd50af08191a0a41d7e23b43661",
+      "file_id": "file_00000000ecb8921189e51e5746c57ce7",
+      "status": "Git actual readback and Library separately exact, 7116B verified original actual success log receipt + source map.",
+      "git_commit": "3bc19a382a83809737d2eea0950fc187ea1f8332"
+    },
+    "restore_steps": [
+      "Fetch the immutable public manifest at commit0dea14bd45753637940568e325559924c68e810b, verify its exact SHA and blob identity.",
+      "Fetch each of 48 named binary parts from the same immutable commit; check per-part bytes, SHA256 and Git blob SHA; concatenate in numerical order per member. Check exact three original member SHA256 and byte totals.",
+      "Fetch the exact nonlarge46 archive at commit5d869f76b85a6e7a40a491638735edc09efcb5c1; check archive SHA and original manifest. Combine with the three original member archives into a separate restore directory without overwriting current workspace. Follow original START.ja.txt and restore.py, fixed old 65 basis and Mathlib pin; verify exact object/source/check records before import.",
+      "Read actual complete public independent receipt Git3bc19a382a83809737d2eea0950fc187ea1f8332, no reconstruction of original theorem bodies. This is durable restoration source, not yet actual full offline total restoration or native first acceptance."
+    ]
   },
   "u2_old_11_exact_physical_parents_20261228_1946": {
     "archive": "H3-U2-Only-Eleven-Previously-Verified-Original-Small-Postcut-Physical-Parents-Needed-To-Reuse-The-Actual-PA2-Rank-Many-Roster-Bridge-No-Common64-Replay-Dec28.tar.xz",
@@ -7137,7 +7237,7 @@
       "PA7s": "4/4 accepted",
       "PA8s": "2/6 accepted",
       "R23": "parser failure",
-      "status": "6 accepted raw objects saved Git and Library create; Git independent actual byte readback passed, Library separately not reread due disk floor. R24 only parser fix, PA8t remaining4 plus one small new planned."
+      "status": "All six accepted proof records Git and Library separate actual byte readback exact, inner25/13."
     }
   },
   "progress_20261228_1953": "Official Eighth root fresh cold verified. Whole3/9 unchanged. U1 direct 48 exact immutable Git blobs awaiting final append. Cap R3 running. U3 five exact Stage5 new declarations dual-custody; stage6 corrected and stage7 prepared. U2 new six declarations accepted; Git pending. Six live lanes. Hourly backup real state validated at 19:54: Git HEAD 5b475748… latest remote manifest629/current root exact, six agents running; no intervention. U2 PA7s four and PA8s two exact source/object/receipts now Git independent readback, Library create confirmed size but no separate reread.  Cap R3 ended with stale embedded SHA (not math); strict corrected selector preflight success, prior root8 actual cold evidence remains. R11 packaging repair before next actual run. U4 15 exact raw metadata-only scan new external both/half 799 declarations in 33 modules, 981 boundary names, no proof verification yet. Standard next activation 62819cdf… .",
@@ -7171,5 +7271,88 @@
     ],
     "u1_publisher_workflow_commit": "b8bfb6c039d8f77c21208c0afe291814299bd6f1",
     "u1_publisher_status": "Workflow installed, marker not yet triggered; actual 48 original blob custody not yet Git ref-reachable. No proof replay."
-  }
+  },
+  "remote_actions_20261228_2001": {
+    "v76": {
+      "run": 52280467863,
+      "stage6stage7": "actual success both, exact receipts in recovery; Git pending HOLD",
+      "r24": "actual success raw7a272b1ab78299ad6fa4eda6f436dfaec7225845ff28c27a340fa83d4fd0f03c",
+      "pa8t": "3/5 actual success, remaining forward Max Type parentheses, final consumer not started",
+      "finite": "R1 no acceptance, exact local k omega and Nat.le_trans source R2 prepared",
+      "stage6": {
+        "raw_sha256": "a9af7b1bb7f74ae98bdbff8bf92087f6b32d6c58e8f64b5a12a028fe4b482b40",
+        "bytes": 595464,
+        "archive_bytes": 167136,
+        "archive_sha256": "a684899ebe2b5a694d1719efef13bba7a037b79099aed9fa4c8855fae8b7f61a",
+        "library_file_id": "libfile_fde3_f-afa7284b4e308191a0d267a71be5f06f_d793ecd50af08191a0a41d7e23b43661",
+        "verification": "20/20 inner SHA; strict2.20/type1.65/K4.84s; 5 exact types std3; Library actual separate readback exact; Git actual readback exact.",
+        "git_commit": "b66f0e9ef35e3da5a98e6a655087b1c06d324dc1",
+        "file_id": "file_0000000068549209b385c87ef593974d"
+      },
+      "stage7": {
+        "raw_sha256": "4c1a5f2c830df5ff309b728917fe4108f26790d7870b437e31c2cb1547d4de1b",
+        "bytes": 439056,
+        "archive_bytes": 121468,
+        "archive_sha256": "5a31be8e1e0508dc9678fea57f13e8493da28c707d27eedeb5fc8f68b4e27a61",
+        "library_file_id": "libfile_fde3_f-362d7bf35cc08191b943db9244ac77bc_d793ecd50af08191a0a41d7e23b43661",
+        "verification": "20/20 inner SHA; strict2.50/type1.69/K5.03s; 7 exact types std3; Library actual separate readback exact; Git actual readback exact.",
+        "git_commit": "cf4b7e1df7b826f24d31dedbd0d555b7b94e24d3",
+        "file_id": "file_000000005d1c92098c552537ba5e49de"
+      },
+      "r24_library_exact": {
+        "archive": "H3-U2-R24-Actual-Single-Small-Genuine-Spectral-Omega-L-All-Direction-Postcut-Point-Dec28.tar.xz",
+        "sha256": "fefa805262e9b56a80dd134e76198cd242d543ad5b3f2bc070de74695fdecf3f",
+        "bytes": 316208,
+        "library_file_id": "libfile_fde3_f-cdb9cde31d7081918500750ccba08e7d_d793ecd50af08191a0a41d7e23b43661",
+        "file_id": "file_00000000ec549211a8c7c40e92a1be69",
+        "status": "Actual separate Library readback full SHA and inner7/7; Git actual independent raw readback exact.",
+        "git_commit": "7f7efd297709ff49e6465c7213dfa602f2f55262"
+      },
+      "pa8t_library_exact": {
+        "archive": "H3-U2-PA8t-Actual-Three-Original-PZero-Quadratic-Core-Genuine-Coefficient-Family-And-Reverse-Receiver-Shapes-Dec28.tar.xz",
+        "sha256": "d4a7ac6ffa89f3ff5f1464161b890f4b09e21ba33be6ddb6b3dc89c1c8c2a1fa",
+        "bytes": 314392,
+        "library_file_id": "libfile_fde3_f-f3b78b04a1208191a8676f5d0c75edb9_d793ecd50af08191a0a41d7e23b43661",
+        "file_id": "file_0000000072989209abab330a103e9b2b",
+        "status": "Actual separate Library readback full SHA and inner19/19; Git actual independent raw readback exact.",
+        "git_commit": "7f7efd297709ff49e6465c7213dfa602f2f55262"
+      },
+      "stage8_pin": {
+        "commit": "d61d4cc8ea555f50d759472d9b08d90ddb535028",
+        "sha256": "01543aa543a81d893d34a20fe2b49be52474b61452f1fd381b5536ee044df3d7",
+        "path": "Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/U3-FullWidthFreePZero-Actual-Preland-Dec28/capsule-stage8-actual-stage6-7.sh"
+      },
+      "pa8u_pin": {
+        "commit": "affe0371bf6f968b330c6b30fd8eab6c1f8d9b4e",
+        "path": "Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/u2-canonical-same-actual-mark-and-all-beforeowner-projected-unrounded-row-bills-thin-final-grid-pa8u.sh",
+        "sha256": "1fc53c46265750f7465185fdd1e410cdced0ebc3b213c47ad8e3273a64c9ebb7"
+      },
+      "finite_r2_pin": {
+        "commit": "664e812d7e9b0ad6bfce8348ff5f8a66e3aacddf",
+        "path": "Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/fbfc-broad-scalar-exact-pure-room-r2.sh",
+        "sha256": "b9de6c1f9638c9787048cacb7bc182b0d6dd1e8aa9ef36c26238a7abc139d15a"
+      }
+    },
+    "u1_publisher": {
+      "job": 161679992097,
+      "run": 52280688291,
+      "marker": "2a2b92bdd4d1d89840a1d4dd41c457349c23d094",
+      "head_seen": "0dea14bd45753637940568e325559924c68e810b",
+      "part_manifest_blob": "9d4e5dfd72944c3917e4e2a73cb7b57406eb977f",
+      "status": "Actual run completed success, 48/48 immutable API + 48/48 public raw exact, all three whole exact, 372762539 bytes. Commit 0dea14bd45753637940568e325559924c68e810b parent 2a2b92… public readback completed 20:02:21 JST; no old proof generation."
+    },
+    "caps": "R11 77808B SHA e7396daacd6c0d7379d405eaf3f8fb6d72121b2ccf2b067e19e4dc34226fd656 full sandbox no-Lean dry run all nested checksum/source pins passed; ready wrapper R4 after U1 publisher.",
+    "capR4": {
+      "workflow": "ee1282207f1bfe3350ce559552e485c5ec1ad9dd",
+      "marker": "898f0cf012944294f492529475b913f797bc6865",
+      "hook_commit": "61ddb1afe725aaed5291aab407d42f3caca04acf",
+      "hook_sha256": "e7396daacd6c0d7379d405eaf3f8fb6d72121b2ccf2b067e19e4dc34226fd656",
+      "wrapper_commit": "ee696a0a389bbf37e068229e937ac47e7ba42ea7",
+      "wrapper_sha256": "26d640f4d6ecb9b076f4bc15761c07642cf3a670306c3d728365d3892ce5311b",
+      "status": "Actual activation, static R11 full nested hash and strict selector preflight before restore. No old root audit/K replay. New cap not accepted yet.",
+      "run": 52281565126,
+      "job": 161682876321
+    }
+  },
+  "progress_20261228_2002": "U1 direct original 48 parts Git durable + exact public readback, no native acceptance until exact first-only root. Six active lanes, cap R11 all checks static dry-run ready. User intermediate sent. Official current root 0e2a687… U3/U5/U6 3/9 unchanged. U1 publisher log receipt dual verified; nonlarge46 Git and separate Library SHA exact. U2 R24/PA8t Library readback full/inner7/19 exact, Git queue. Cap R4 actual job161682876321 in progress. Stage6/7 actual12 U2-shared proofs now Git+Library exact. R24 and PA8t accepted four actual new proofs also Git/Library readback exact. Exact U1 native compatibility overlay source-only reviewed, not executed. U2 next PA8u exact five source-only stages pin affe0371… . Cap R4 still active. Six real agents."
 }
