@@ -4,7 +4,7 @@ on:
     branches:
       - research/rect-h3-global-lean-plan-20261219
     paths:
-      - 'Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Triggers/h3-native-caps949-5618-after-exact-eighth-once-dec28.txt'
+      - 'Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Triggers/h3-native-caps949-5618-after-exact-eighth-corrected-R10-once-dec28.txt'
 permissions:
   contents: read
 concurrency:
@@ -18,24 +18,24 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Restore already verified root8, fresh exact audit and K, then actual caps and optional Grid
+      - name: Restore identical root8 and prior fresh exact audit/K receipt, strict preflight then actual caps and optional Grid
         env:
           GITHUB_TOKEN: ''
           GH_TOKEN: ''
           H3_RESULT_TOKEN: ''
           H3_TRIGGER_COMMIT: ${{ github.sha }}
           CAPSULE_ID: h3-native-caps949-5618-after-exact-eighth-once
-          CAPSULE_COMMIT: 'dc083b8cc2ea2c43c055c3db99a832620dddb4f3'
-          CAPSULE_PATH: 'Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/h3-postselected-actual-eighth-root8-restore-only-and-next-cap.sh'
-          CAPSULE_SHA: 'ef35b8f1a2509afecbcfd937d899a1aee5bd91959d4abac39e849d5af6f95ea0'
+          CAPSULE_COMMIT: 'a0b520f6711d8aa8e02e47acd2698bdd9680fb25'
+          CAPSULE_PATH: 'Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/h3-postselected-actual-eighth-root8-restore-only-and-next-cap-R3.sh'
+          CAPSULE_SHA: '72e9e417aa5a8b0180882621755043374b16dfffe4d58c05e15b2b3b240d94fc'
         run: |
           set -euo pipefail
           set +x
           umask 077
           [[ "$H3_TRIGGER_COMMIT" =~ ^[0-9a-f]{40}$ ]]
           raw=https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research
-          curl --proto '=https' --tlsv1.2 -fsSL --connect-timeout 30 --max-time 90 "$raw/$H3_TRIGGER_COMMIT/Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Triggers/h3-native-caps949-5618-after-exact-eighth-once-dec28.txt" -o "$RUNNER_TEMP/h3-native-caps-trigger.txt"
-          printf '%s  %s\n' 'b0c6ef171849422ec994764f541e70885c791f44c86ae666d923c97b9dab3a65' "$RUNNER_TEMP/h3-native-caps-trigger.txt" | sha256sum -c -
+          curl --proto '=https' --tlsv1.2 -fsSL --connect-timeout 30 --max-time 90 "$raw/$H3_TRIGGER_COMMIT/Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Triggers/h3-native-caps949-5618-after-exact-eighth-corrected-R10-once-dec28.txt" -o "$RUNNER_TEMP/h3-native-caps-trigger.txt"
+          printf '%s  %s\n' 'aafbedf553c2a8f9391f375de48ff59afb9b99e15134a6fcccfe00e3ec391986' "$RUNNER_TEMP/h3-native-caps-trigger.txt" | sha256sum -c -
           curl --proto '=https' --tlsv1.2 -fsSL --connect-timeout 30 --max-time 120 "$raw/$CAPSULE_COMMIT/$CAPSULE_PATH" -o "$RUNNER_TEMP/h3-native-caps-math.sh"
           printf '%s  %s\n' "$CAPSULE_SHA" "$RUNNER_TEMP/h3-native-caps-math.sh" | sha256sum -c -
           bash "$RUNNER_TEMP/h3-native-caps-math.sh"
@@ -43,8 +43,8 @@ jobs:
         if: ${{ always() && !cancelled() }}
         env:
           H3_RESULT_TOKEN: ${{ github.token }}
-          H3_EXPECTED_VERIFIED_CAP_SOURCE_COMMIT: '0f72022cbb8d7d1a25745806cc810312c7dea42d'
-          H3_EXPECTED_VERIFIED_CAP_HOOK_SHA: '91c618299fa22923e108f13f557bb6b73b7915231c7cc6c5b530a1ed3dcee133'
+          H3_EXPECTED_VERIFIED_CAP_SOURCE_COMMIT: '8589829d71a7d2029bccf4799c972c7921fc2366'
+          H3_EXPECTED_VERIFIED_CAP_HOOK_SHA: '40c4502eb03be725d31dec975df8d076e43680bab185d9fec1b21788868024c8'
           H3_EXPECTED_VERIFIED_GRID_SOURCE_COMMIT: '06d021d6ab934e56090ef8807dd22304de47dc56'
           H3_EXPECTED_VERIFIED_GRID_HOOK_SHA: 'ab10737946b22e21cc3444d453a76e2df03019be83d9fa3a3a74d3da8eebf455'
         run: |
