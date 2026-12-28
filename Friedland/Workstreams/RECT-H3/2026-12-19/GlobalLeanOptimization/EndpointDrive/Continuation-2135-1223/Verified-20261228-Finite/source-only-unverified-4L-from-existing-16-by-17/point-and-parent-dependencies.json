@@ -1,0 +1,77 @@
+{
+  "available_actual_object_shas": {
+    "H3Forward16_17_37_148_5_20": {
+      "archive": "H3_ProofPool63_2.tar.zst",
+      "external_git": "a38138f31a2ed39821d378e8a4f8690391c6044b",
+      "member": "local63/H3Forward16_17_37_148_5_20.olean",
+      "object": "b38395a3dfc85d57b3a01a5522f02a6cb47455acd2d8f8496e415c74f4395b41",
+      "bytes": 3414152,
+      "imports": [
+        "Init",
+        "Init",
+        "H3Steps"
+      ]
+    },
+    "H3Forward16_17_37_148_6_24": {
+      "archive": "H3_ProofPool63_2.tar.zst",
+      "external_git": "a38138f31a2ed39821d378e8a4f8690391c6044b",
+      "member": "local63/H3Forward16_17_37_148_6_24.olean",
+      "object": "9bb6a69cead44a812f764569df6be3493899f0e255e7f23b5ed8d593e43a0420",
+      "bytes": 5120704,
+      "imports": [
+        "Init",
+        "Init",
+        "H3Steps"
+      ]
+    },
+    "H3More": {
+      "archive": "H3_ProofPool63_2.tar.zst",
+      "external_git": "a38138f31a2ed39821d378e8a4f8690391c6044b",
+      "member": "local63/H3More.olean",
+      "object": "c4127b8d6f69010c158a087d22dc5508aa97e0df62e64dc495101d2fdfdbce0c",
+      "bytes": 261368,
+      "imports": [
+        "Init",
+        "Init",
+        "H3Paid16",
+        "H3Forward13_13_31_96_11_34",
+        "H3Forward13_13_31_96_9_28",
+        "H3Forward15_15_34_124_8_29",
+        "H3Forward15_18_39_151_4_16",
+        "H3Forward15_18_39_151_7_27",
+        "H3Forward16_16_39_145_7_26",
+        "H3Forward16_17_37_148_5_20",
+        "H3Forward16_17_37_148_6_24"
+      ]
+    },
+    "JDirect": {
+      "archive": "H3_ProofPool63_2.tar.zst",
+      "external_git": "a38138f31a2ed39821d378e8a4f8690391c6044b",
+      "member": "local63/JDirect.olean",
+      "object": "d1de11362939471eedd67b9d068261114886c48db0b41a3eeb8c0c7c95efe092",
+      "bytes": 1076104,
+      "imports": [
+        "Init",
+        "Init",
+        "H3More",
+        "RealJoin47"
+      ]
+    }
+  },
+  "conditional_work_not_K_or_adoption": true,
+  "fixed_point_receives": {
+    "tuple": [
+      16,
+      17,
+      37,
+      148
+    ],
+    "previous_true_table_positive": "FACombo.grid_16_17_37_148 in H3More, literal checked in JDirect source; local physical object/shape yet to be audited.",
+    "final_true_W_G_148": "unknown; do not count any cut before using actual nonhit evidence."
+  },
+  "paid_geometric_target": "a>=16 b>=17 c>=20 E=4L => GridSpan a b c (expected a b c)",
+  "reason": "16*17+8-4*(16+17)=148. Keep 4 per slice; each new ambient coordinate preserves quotient and uses #other_axis-4 new marks. 5/6 positive repeat populations cover c>=20. This uses existing original two physical external blocks, avoiding new numerical seed generation.",
+  "original_upstream_pending": "actual formal ambient-axis extension has not yet been kernel-accepted. Exact typed original physical supplies must be probed before scheduling long checks.",
+  "source_sha256": "8dedcc2f151304c97cec46f4decffe7d45fdc3b32159a4330b932cf8a8b8c971",
+  "original_source_template_sha256": "c27d3b9771f054f773f813ea1098be86f4c6392deb43cb1a5e195fed17982d28"
+}
