@@ -4,7 +4,7 @@ on:
     branches:
       - research/rect-h3-global-lean-plan-20261219
     paths:
-      - 'Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Triggers/u4-eighth-selected-custody-abdbf4fe-once-dec28.txt'
+      - 'Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Triggers/u4-eighth-selected-custody-abdbf4fe-once-r2-dec28.txt'
 permissions:
   contents: read
 concurrency:
@@ -26,30 +26,30 @@ jobs:
           GH_TOKEN: ''
           H3_RESULT_TOKEN: ''
           H3_TRIGGER_COMMIT: ${{ github.sha }}
-          CAPSULE_ID: h3-selected-only-exact-abdbf4fe-custody
-          CAPSULE_COMMIT: 'fa9b04181e27725de7295d8b9d2a47ed0a6e18be'
-          CAPSULE_PATH: 'Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/u4-native-six-eighth-selected-only-raw-custody-math.sh'
-          CAPSULE_SHA: 'fb0a5eeebc1c293e15c6fc2889c44c156a7c6d813ed1eb248cb64dac726211f0'
+          CAPSULE_ID: h3-selected-only-exact-abdbf4fe-custody-r2
+          CAPSULE_COMMIT: '02053405962bb1faf6943e6240929d99a5685399'
+          CAPSULE_PATH: 'Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/u4-native-six-eighth-selected-only-raw-custody-math-r2.sh'
+          CAPSULE_SHA: '0f384aa6f71c76ff63d50b58ec32c58f69bb9dabd9a9df1e55bade39dcd1ccdf'
         run: |
           set -euo pipefail
           set +x
           umask 077
           [[ "$H3_TRIGGER_COMMIT" =~ ^[0-9a-f]{40}$ ]]
           raw=https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research
-          curl --proto '=https' --tlsv1.2 -fsSL --connect-timeout 30 --max-time 90 "$raw/$H3_TRIGGER_COMMIT/Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Triggers/u4-eighth-selected-custody-abdbf4fe-once-dec28.txt" -o "$RUNNER_TEMP/h3-selected-custody-trigger.txt"
-          printf '%s  %s\n' 'ee67b4a3832679f96688b94e4c7293c57bc57ec93fc6ace044fd9a5b023678ce' "$RUNNER_TEMP/h3-selected-custody-trigger.txt" | sha256sum -c -
+          curl --proto '=https' --tlsv1.2 -fsSL --connect-timeout 30 --max-time 90 "$raw/$H3_TRIGGER_COMMIT/Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Triggers/u4-eighth-selected-custody-abdbf4fe-once-r2-dec28.txt" -o "$RUNNER_TEMP/h3-selected-custody-trigger.txt"
+          printf '%s  %s\n' '82c350333e804381bbd71fc7b64d0bdecf4486f4ceec601b8ada47b8fab26b20' "$RUNNER_TEMP/h3-selected-custody-trigger.txt" | sha256sum -c -
           curl --proto '=https' --tlsv1.2 -fsSL --connect-timeout 30 --max-time 120 "$raw/$CAPSULE_COMMIT/$CAPSULE_PATH" -o "$RUNNER_TEMP/h3-selected-custody-math.sh"
           printf '%s  %s\n' "$CAPSULE_SHA" "$RUNNER_TEMP/h3-selected-custody-math.sh" | sha256sum -c -
           bash "$RUNNER_TEMP/h3-selected-custody-math.sh"
       - name: Append only the SHA-verified actual dependency to the authorized research branch
         env:
           H3_RESULT_TOKEN: ${{ github.token }}
-          H3_EXPECTED_CUSTODY_SOURCE_COMMIT: 'fa9b04181e27725de7295d8b9d2a47ed0a6e18be'
+          H3_EXPECTED_CUSTODY_SOURCE_COMMIT: '02053405962bb1faf6943e6240929d99a5685399'
         run: |
           set -euo pipefail
           set +x
           umask 077
           raw=https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research
-          env -u H3_RESULT_TOKEN curl --proto '=https' --tlsv1.2 -fsSL --connect-timeout 30 --max-time 120 "$raw/fa9b04181e27725de7295d8b9d2a47ed0a6e18be/Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/publish-only-expected-eighth-selected-custody-append-dec28.py" -o "$RUNNER_TEMP/h3-selected-custody-publisher.py"
+          env -u H3_RESULT_TOKEN curl --proto '=https' --tlsv1.2 -fsSL --connect-timeout 30 --max-time 120 "$raw/02053405962bb1faf6943e6240929d99a5685399/Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/publish-only-expected-eighth-selected-custody-append-dec28.py" -o "$RUNNER_TEMP/h3-selected-custody-publisher.py"
           printf '%s  %s\n' '0801f81b8d789876f21cf48ad79a8143ecffda868b8a1a433ee14e04c73364a4' "$RUNNER_TEMP/h3-selected-custody-publisher.py" | sha256sum -c -
           python3 "$RUNNER_TEMP/h3-selected-custody-publisher.py"
