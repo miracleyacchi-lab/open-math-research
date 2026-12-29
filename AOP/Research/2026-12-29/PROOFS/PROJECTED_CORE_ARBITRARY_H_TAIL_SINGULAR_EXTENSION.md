@@ -1,0 +1,38 @@
+# Arbitrary h-tail extension for a projected full (h+1)×2×2 core with extra pair rows
+
+This symbolically extends any proven full h-slot weighted square on the projected core consisting of h+1 full A slices and t additional pair A slices (retaining binary rows 00 and11 only). In particular t=1 residue-3 square from AOP-Symbolic-Residue3-Mixed-Square-Secant-Line-Poles.md, and any further proven t case. It is the arbitrary-type synchronized singular block lemma adapted to the pair-extended concentrated core; pending independent audit.
+
+Let h≥2, t≥0. Put S0=h+2+t, q0=2h+2+t, r0=q0. The projected core has 2q0 coordinate rows, parametrized by normalized wide-axis vector X in C^{h+1+t}, with first coordinate1 and binary A coordinate second, and variables B,C. Write X=(x,T_1,...,T_t) with x the h+1 full A coordinates. The core map p(X,B,C) consists of x⊗(1,B,C,BC) and pairs (T_l,T_l BC). Its covector λ=(λ00,λ10,λ01,λ11) consists of four linear forms on X, with λ10,λ01 identically zero on the last t coordinate subspace. Its evaluation is (λ00+Bλ10+Cλ01+BCλ11)(X). All chart variables occur linearly and projective marks correspond to actual pure Segre points before coordinate projection.
+
+Retain arbitrary additional tail labels with their two-star pairs x_e,x_e s_type, types A:BC,B:AC,C:AB,D:ABC. Coordinate rows remain distinct and genuine (core extra pair rows are chosen A labels; other tails disjoint). With r0 independent pure core marks, one mark per later tail and pure coordinate marks on every omitted row, the full base marked span has rank N−(S+h), quotient dimension S+h; the h-dimensional core conormal charts and tail coefficient formula are exactly those used in previous two-star proofs. In particular nonown tail coefficient = λ(p(v_e))/(s_type(e)(owner)−s_type(e)(target)), own uses d(λp)+ρ_e ds_type=0.
+
+## 1. Synchronized arbitrary-type h-owner block
+
+Choose h normalized basis y_i of H0={A=0,T_1=...=T_t=0} (dimension h) within the full x-coordinate subspace. Set X_i=y_i+u_i ε e_A with all extra T_l=0, B_i=v_i ε,C_i=w_i ε, where nonzero slopes can be u_i=v_i=w_i=i. Distinct scalar product coefficients for every type ensured. Assign h arbitrary new tail labels to these owners. The limiting core conormal λ for owner i satisfies:
+- λ annihilates all r0 core marks;
+- λ00 annihilates H={A=0} in full X-space, of dimension h+t. Indeed all distinguished A-tail fiber directions (including every extra T_l) and the own value give this at ε=0;
+- (L,p_i,q_i) lies in span of the nonzero scalar support normal n_i, where L=λ00(e_A), p_i=λ10(y_i), q_i=λ01(y_i), and n_i=(1_A/u_i,1_B/v_i,1_C/w_i) with support indicators of owner's type. This follows by using two constant independent kernel directions of scalar gradient in A,B,C, proportional to n_i after dividing by ε^{degree−1}.
+
+There are S0=h+t+2 limiting own equations. The following checks prove maximal rank after including core marks.
+
+For different target j, own value and all distinguished fiber directions imply (λ00+B_iλ10+C_iλ01+B_i C_iλ11)(y_j)=−u_i ε times the same form on e_A, because y_j lies in the affine A=0 chart. Thus scaling the j column by ε^{k_j−1}, k_j scalar degree 2 or3, gives exactly the residue
+[(u_j−u_i)L+(v_j−v_i)p_j+(w_j−w_i)q_j]/[σ_j(i)−σ_j(j)],
+where σ_j(i) is the scalar support product of slopes at i. The own coefficient after this scaling is any coordinate derivative along the own scalar support divided by its scalar derivative; it vanishes iff all of (L,p_i,q_i) vanish, by parallel-normal condition. These are the same exact synchronized singular formulas as for t=0.
+
+## 2. Explicit core generic rank and all h residues
+
+Choose normalized z outside H0 but in the full x-space, A(z)=a≠0, and full x basis z_i=(y_i+z)/2, z_*=z. Place two core marks per basis vector with (B,C)=(1,1) and (2,c_j), c_j=2/3 for j≤h, c_*=1/2. This accounts for 2h+2 independent core marks. Additionally take t core marks, one each with exactly its extra T_l coordinate=1, all other extra coords0, and any normalized full x vector with A≠0 and B,C nonzero. These marks are independent modulo the full-x marks because their extra pair rows are distinct and have own coefficient1. Thus r0=q0 core marks independent. All may be chosen with every scalar type nonzero.
+
+After λ00|H=0, λ00 determined by L. The full-x core mark pairs imply uniquely
+λ01(z_j)=α_j λ00(z_j)+β_j λ10(z_j)
+with β_j=2(1/c_j−1)=1 for j≤h and β_*=2, and solve all full-x λ11 values. Each extra core mark then solves its λ11(T_l) coefficient uniquely, because λ00(T_l)=0, λ10(T_l)=λ01(T_l)=0 by the projected coordinate rows, and its scalar BC is nonzero. They impose no other condition. Thus after core marks and λ00|H=0 the variables L,p_1,...,p_h,P=λ10(z) are freely prescribable, dimension h+2. Exactly as in t=0,
+q_j=p_j−P+a(α_j−α_*)L.
+The map to (L,p_i,q_i) is surjective since P coefficient −1, so the two independent parallel-normal equations leave dimension h. Regular limiting conormal bases exist on rank pivots.
+
+Set all slopes u_i=v_i=w_i=i. If every residue entry for owner i vanishes, its own residue gives L=p_i=q_i=0, hence P=0. Then all q_j=p_j, and each different target numerator equals 2(j−i)p_j, so all p_j vanish. This proves injective, hence invertible, h×h residue minor for every owner and any type of every new label. All these nonempty rank opens on the free original core mark tuple and block variable space project to a set containing a nonempty open of original core tuples (nonzero numerator coefficient argument). Thus intersect with whichever proven original projected-core weighted-square minor open is used.
+
+## 3. Iteration and precise remaining restriction
+
+Assign one new owner each h-slot relation basis row (or only e selected owners for an existing partial e-slot witness). In each slot scale the h new tail columns by their ε^{k_j−1}. The scaled singular residue block invertible; all older core/owner coefficients on these columns regular with nonzero scalar limits, so tend to zero after scaling, while new owner coefficients on older columns regular. Hence the enlarged full weighted determinant (or partial row/column minor) is block triangular in the limit with nonzero diagonal minors. Fix this block at finite nonzero scalar parameters and repeat for all later disjoint h-tail blocks. Common core opens can be chosen initially for all finite block type patterns, each new block's core covector constraints independent of previous tail params. No simultaneous unrelated-degeneration assumption.
+
+Consequently with t=1, any base dimensions containing a full wide factor ≥h+2 and two other ≥2, S≡3 mod h, support a full h-slot q-label weighted conormal square at fixed rank r=N−S−h, on its actual quotient (discarded coordinate marks included). More generally same statement for every proven projected t core with wide factor≥h+1+t and S≡t+2 mod h. This guarantees maximal weighted rank at relation dimensions divisible by h by full-block grouping on generic q-label subsets, or at widths whose leftover label counts are covered by a separately proved partial core witness or independently audited generic ordinary group rank. It does NOT by itself assert all d, since arbitrary mixed remainder packing is still needed when e≠0. For h≥5, residue3 e=1 is covered on both room sides by the prior generic conormal group theorem (any two independent, any three span, since q/h=2+3/h in (2,3)). The e=1 row-full side is already enough for the concrete near-perfect (2,2,h+2,h+4) family in the original residue3 proof. No blanket AOP closure.
