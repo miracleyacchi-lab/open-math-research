@@ -1,0 +1,9 @@
+# Explicit primitive all-ternary room-one family still outside final rotation gate
+
+For every odd prime p≥7 let n=(3^p−3)/4, X=(P²)^n, D=2n+1=(3^p−1)/2 and N=3^n. Fermat gives p|n, hence N≡1 mod D since 3^p≡1 mod D. The lower critical s=(N−1)/D is an integer with room R=1, and s≡2 mod3 because D≡1 mod3. Primitive G=1. Any axis d=3 has L_j=D−3≥3, so the room-one split obstruction excludes every same-sign first binary or multiway split.
+
+Choose one ternary axis. The other projective sum L=D−3 and block h=2, M=3^(L/2). The effective r=(2L+7)/3, k=(L−7)/3, q=r−2=(2L+1)/3. These satisfy the previous genuine cubic size gates and the two-radial divisor inequality for all p≥7 (then L≥1090). Indeed H2dim=L²/2−L, H3dim=L³/6−L²+4L/3, B=L³/6−3L²/2+5L/6. The two-radial left side is 3B=L³/2−9L²/2+5L/2. The right-side terms satisfy rH2dim=L³/3+L²/2−7L/3, Lr≤L², and 2kr≤2L²/3. Thus the right side is ≤L³/3+(13/6)L²−4L/3, and the difference is ≥L³/6−(20/3)L²+(23/6)L>0 for L≥1090. Consequently the true lower rank has defect at most one by that theorem (subject to its independent audit), and the upper rank is full by grouping.
+
+However the strengthened FinalRotation-Saturation gate (A) necessarily fails:
+2B=L³/3−3L²+5L/3 < rH2dim=L³/3+L²/2−7L/3.
+Hence even arbitrarily large homogeneous all-ternary formats are not covered by that final gate. Explicitly identify this as an unresolved sector of the present method, not a claim that the forms are defective or that no other literature addresses them. The goal is to eliminate their one remaining rotation defect by a different argument, e.g. the genuine diagonal/critical-pair alternative.

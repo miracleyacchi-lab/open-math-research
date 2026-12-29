@@ -1,0 +1,3 @@
+# Accepted statuses
+
+Full a3 gap4 all strict b≥7 and all ranks expected; b≤6 use exact classical unbalanced/boundary formula, e.g. (3,3,7) r6 affine rank60 rather than63. Independent odd-ceil + parity union audit included. Gap5 even floor accepted by root independently; no odd/ceil claim. Incomplete cluster t=h/h−1 exact width reduction independent PASS; proposed Loewner–Gale t=h+k with k|h and p≥4 GF4 family extend prior proof but pending separate audit. Room-one obstruction and diagonal exact identity preserved as remaining method constraints, not new defects. True local terminal block consumption for j≤floor(2c/3) under stated binary/ternary/BC gates accepted after audited FinalRotation; pure21 room35 infinite family independently root PASS with true upper.

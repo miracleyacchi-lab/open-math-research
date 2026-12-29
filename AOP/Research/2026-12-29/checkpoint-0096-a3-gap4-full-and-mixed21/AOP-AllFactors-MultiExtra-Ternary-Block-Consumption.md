@@ -1,0 +1,17 @@
+# All-axis lower block consumption using audited ternary two-extra terminal
+
+Status: conditional on acceptance of FinalRotation-Saturation for local ternary blocks. This is an exact extension to many larger chosen axes, not a claim of all ranks in those formats.
+
+Let the chosen vector axis have dimension c≥3, other product Y of projective dimension L, ambient M, and γ common pure-direction marks along that axis only. Write s=ct+j, 0≤j<c, q=M−γ−t(L+c)−j. Assume the parent is lower subabundant, room R_global=cq−jL≥0, and
+q≥2L/3, 0≤j≤floor(2c/3).
+Assume the mixed binary terminal hypotheses for t and Y, and, if j>floor(c/2), the local ternary FinalRotation-Saturation hypotheses at q: r=q+2, k=L−r≥1, R3=3q−2L≥0, size/h/cubic gates A,B. (If using a local partial defect theorem instead, retain its exact defect bound per triple and do not assume a mixed-state primitive congruence.)
+
+If j≤floor(c/2), decompose c into j binary blocks with j_i=1 extra each and c−2j singleton blocks with j_i=0. If floor(c/2)<j≤floor(2c/3), put a=2j−c and b=2c−3j. Both are nonnegative integers and 3a+2b=c, 2a+b=j. Decompose into a ternary blocks, each with j_i=2, and b binary blocks, each with j_i=1. This is a true coordinate decomposition of the chosen vector factor.
+
+Specialize d_i t+j_i full marks into block i of dimension d_i, retaining the common γ pure points. Every full mark in another block contributes one actual common pure-direction fiber along this block, so its common pure budget is
+γ_i=γ+(c−d_i)t+j−j_i.
+Its effective q_i=M−γ_i−t(L+d_i)−j_i=q exactly, and room R_i=d_i q−j_i L. Each room is nonnegative by q≥2L/3; the sum is cq−jL, the parent room. For singleton j_i=0, independent grouped tangents plus common pure lines give exact rank under the same BC size bounds. Binary j_i=1 is the audited all-remainder mixed terminal. Ternary j_i=2 is the stated final rotation theorem at exactly its local numerical gates. Each local nonempty rank-open is pulled back to the same irreducible global mark parameter space by projecting to the block's full-mark tuple and its common pure marks (actual remaining marks and original common points). These projections are dominant, so all opens are simultaneously nonempty, as in AOP. Summing the ranks of the complementary ambient blocks gives the exact expected lower parent rank cγ+s(L+c). No arbitrary independent shared section is assumed and no change of counts.
+
+This extends the earlier one-shared lower block range j≤floor(c/2) literally to j≤floor(2c/3) on the stated local gate, including all c where j is larger than half. It does not establish the neighboring upper critical rank: at s+1 the effective q decreases by one and the block signs/rounding must be checked anew. In particular for R3≥4 the ternary j_i=2 blocks remain lower after that shift, so they cannot simply be reused in a superabundant split. This is lower-rank proof only; full-format promotion needs a separate upper witness.
+
+For a concrete infinite mixed application, take the Y of the room-five family previously constructed and q=(2L+5)/3. Fix any c divisible by 3, choose j=2c/3, take t=e3, and set γ=M−t(L+c)−j−q. This γ is nonnegative for sufficiently large primes p of the family, since M grows exponentially in L. The local ternary q and all size gates are unchanged, and c/3 ternary blocks have total parent room 5c/3. This is a mixed-state example; setting γ=0 is not asserted to preserve the arithmetic.
