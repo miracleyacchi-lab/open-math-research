@@ -1,2 +1,2 @@
-# Checkpoint 0193
-Independent PASS all concentrated full/partial and exact fixed R_h all d under Xpool≥h+t. No individual width gate; arbitrary t>0 mixed physical beyond gate remains open. No full AOP/Lean.
+# Checkpoint 0194
+New exact arithmetic manuscripts for lower long-third thresholds; independent audit pending. Earlier t1–6 a≥30000 arithmetic PASS verbally, long upper-half review ongoing. No threshold promotion yet.
