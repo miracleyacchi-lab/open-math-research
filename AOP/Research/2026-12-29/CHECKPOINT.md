@@ -1,2 +1,2 @@
-# Checkpoint 0242
-Complete independent actual heterogeneous mixed fixed R_h theorem for gcd≥3 or gcd2 m≥4, arbitrary base width/all last d; primitive/adjacent remain separate. Root independent even W polynomial chain balanced packet and exact binary perfect discrete rays. Other new structural sources candidates. No Lean/global AOP.
+# Checkpoint 0243
+Independent adaptive L≥10^6(j+1)c²,h≤L/(20c) for offset j, actual both signs, pure both critical residues gate separately, no uniform c² claim. Odd bipartite same-ruling GF1009 literal all6 exact local diagnostic only. Other candidate sources separate. No global AOP/Lean.
