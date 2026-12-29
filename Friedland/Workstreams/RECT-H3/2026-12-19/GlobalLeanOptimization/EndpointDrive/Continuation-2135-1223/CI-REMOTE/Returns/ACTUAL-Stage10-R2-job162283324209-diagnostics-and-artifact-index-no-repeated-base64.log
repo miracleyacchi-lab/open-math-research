@@ -1,0 +1,247 @@
+﻿2026-12-29T05:46:52.1663881Z Current runner version: '2.338.2'
+2026-12-29T05:46:52.1680907Z ##[group]Runner Image Provisioner
+2026-12-29T05:46:52.1681894Z Hosted Compute Agent
+2026-12-29T05:46:52.1682356Z Version: 20261111.635
+2026-12-29T05:46:52.1682816Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-29T05:46:52.1683346Z Build Date: 2026-11-11T01:49:01Z
+2026-12-29T05:46:52.1683885Z Worker ID: {b2701f0e-3af9-436b-ad6b-13ff0bb6be45}
+2026-12-29T05:46:52.1684386Z Region: us-west-2
+2026-12-29T05:46:52.1684775Z Cloud: AWS
+2026-12-29T05:46:52.1685169Z ##[endgroup]
+2026-12-29T05:46:52.1686364Z ##[group]Operating System
+2026-12-29T05:46:52.1686827Z Ubuntu
+2026-12-29T05:46:52.1687195Z 24.04.5
+2026-12-29T05:46:52.1687541Z LTS
+2026-12-29T05:46:52.1687932Z ##[endgroup]
+2026-12-29T05:46:52.1688318Z ##[group]Runner Image
+2026-12-29T05:46:52.1688790Z Image: ubuntu-24.04
+2026-12-29T05:46:52.1689186Z Version: 20261129.29.1
+2026-12-29T05:46:52.1690131Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-29T05:46:52.1691341Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-29T05:46:52.1692109Z ##[endgroup]
+2026-12-29T05:46:52.1692872Z ##[group]GITHUB_TOKEN Permissions
+2026-12-29T05:46:52.1694594Z Contents: read
+2026-12-29T05:46:52.1694998Z Metadata: read
+2026-12-29T05:46:52.1695360Z ##[endgroup]
+2026-12-29T05:46:52.1697112Z Secret source: Actions
+2026-12-29T05:46:52.1697897Z Cache mode: write
+2026-12-29T05:46:52.1698453Z Prepare workflow directory
+2026-12-29T05:46:52.1923569Z Prepare all required actions
+2026-12-29T05:46:52.2001568Z Complete job name: u3-positive-free-stage10-r2-exact-three-old
+2026-12-29T05:46:52.2709036Z ##[group]Run set -euo pipefail
+2026-12-29T05:46:52.2709684Z [36;1mset -euo pipefail[0m
+2026-12-29T05:46:52.2710122Z [36;1mumask 077[0m
+2026-12-29T05:46:52.2710604Z [36;1mtest "$RUNNER_OS" = Linux[0m
+2026-12-29T05:46:52.2711193Z [36;1mW=$(mktemp -d "$RUNNER_TEMP/h3-exact.XXXXXXXX")[0m
+2026-12-29T05:46:52.2712048Z [36;1mcd "$W"[0m
+2026-12-29T05:46:52.2713069Z [36;1mcurl --proto '=https' --tlsv1.2 -fsSL --retry 2 --max-time 100 "https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research/$CAPSULE_COMMIT/$CAPSULE_PATH" -o capsule.sh[0m
+2026-12-29T05:46:52.2714266Z [36;1mprintf '%s  capsule.sh\n' "$CAPSULE_SHA" | sha256sum -c -[0m
+2026-12-29T05:46:52.2715052Z [36;1mprintf 'capsule=%s pinned_commit=%s runner=%s\n' "$CAPSULE_ID" "$CAPSULE_COMMIT" "$RUNNER_NAME"[0m
+2026-12-29T05:46:52.2715785Z [36;1mnproc[0m
+2026-12-29T05:46:52.2716224Z [36;1mgrep -E '^Mem(Total|Available):' /proc/meminfo[0m
+2026-12-29T05:46:52.2716737Z [36;1mdf -k "$W"[0m
+2026-12-29T05:46:52.2717211Z [36;1mbash ./capsule.sh[0m
+2026-12-29T05:46:53.0856314Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-29T05:46:53.0857273Z env:
+2026-12-29T05:46:53.0858008Z   CAPSULE_ID: u3-positive-free-stage10-r2-exact-three-old
+2026-12-29T05:46:53.0858785Z   CAPSULE_COMMIT: 17f35585211c8e1eb9131b4e2e537ee9aab0f035
+2026-12-29T05:46:53.0860532Z   CAPSULE_PATH: Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/capsule-positive-free-Stage10-R2-exact-three-old-original-providers-and-two-fixed-stock-imports-Dec29.sh
+2026-12-29T05:46:53.0862643Z   CAPSULE_SHA: d63aca914c5d462ba5a606f10e2d0aaa04cb161bbcc16f4b8f32faa4a52412c8
+2026-12-29T05:46:53.0863374Z ##[endgroup]
+2026-12-29T05:46:53.6527770Z capsule.sh: OK
+2026-12-29T05:46:53.6530002Z capsule=u3-positive-free-stage10-r2-exact-three-old pinned_commit=17f35585211c8e1eb9131b4e2e537ee9aab0f035 runner=GitHub Actions 1000011180
+2026-12-29T05:46:53.6532393Z 4
+2026-12-29T05:46:53.6538522Z MemTotal:       16078396 kB
+2026-12-29T05:46:53.6539400Z MemAvailable:   15242320 kB
+2026-12-29T05:46:53.6547205Z Filesystem           1K-blocks     Used Available Use% Mounted on
+2026-12-29T05:46:53.6548644Z /dev/mapper/cow-root 151263856 58917712  92329760  39% /
+2026-12-29T05:46:53.6608522Z Filesystem           1024-blocks     Used Available Capacity Mounted on
+2026-12-29T05:46:53.6610388Z /dev/mapper/cow-root   151263856 58917732  92329740      39% /
+2026-12-29T05:46:53.6615592Z MemTotal:       16078396 kB
+2026-12-29T05:46:53.6616699Z MemAvailable:   15241916 kB
+2026-12-29T05:46:53.9459996Z pinned-index.json: OK
+2026-12-29T05:46:55.5555704Z REUSED_ACTUAL_OLD_SELECTED_RAW_NO_REPLAY ae1243a37e3b3fd57018fa47b1245d2a0f4d82409e0a2f1811c7ae5061e1b2da
+2026-12-29T05:46:55.9558999Z REUSED_EXACT_ACTUAL_STAGE1_RAW f26e152389e284067a110941149473267947360ec7f8fbdf2a6a7ea791b2f911 NO_RECOMPILATION
+2026-12-29T05:46:56.4291489Z REUSED_EXACT_ACTUAL_STAGE2_RAW e88c3a1ca399a444b21384bcfece6413356b2c94ab7b058e18a181f7d3345be8 NO_RECOMPILATION
+2026-12-29T05:46:56.6427920Z REUSED_REAL_K_STAGE_RAW 3 2b265f5e5a44af154ac9afee9585379368badd42ee6aceb406b0041b4d52059f
+2026-12-29T05:46:57.0240004Z REUSED_REAL_K_STAGE_RAW 4 2cd9396500ba026cb7583aa5d8558c36f88573c96a5ecaf8e5011dcafb0a1b15
+2026-12-29T05:46:57.3706999Z REUSED_REAL_K_STAGE_RAW 5 2bbe250c7b8a9ba4a496cdfc0fd461dea82ab35b6e2db31d7eb4e15d007a9959
+2026-12-29T05:46:57.7894130Z REUSED_REAL_K_STAGE_RAW 6 a9af7b1bb7f74ae98bdbff8bf92087f6b32d6c58e8f64b5a12a028fe4b482b40
+2026-12-29T05:46:57.9795086Z REUSED_REAL_K_STAGE_RAW 7 4c1a5f2c830df5ff309b728917fe4108f26790d7870b437e31c2cb1547d4de1b
+2026-12-29T05:46:58.1980029Z REUSED_REAL_K_STAGE_RAW 8 1f19058b4ae4252ecea24529b27042eb2c08334c871f6b2144eb29f1b01d9f46
+2026-12-29T05:46:58.8155569Z REUSED_REAL_K_STAGE_RAW 9 b5ce4daa1767c43df9efeaf4ce52bb995ef16791ef3e80c57916503135cdda8d
+2026-12-29T05:46:59.7058087Z REUSED_U2_INDEPENDENT_K_GENERIC OneFullLowerBlockAndTheExactTopOnlyPullbackOfTheSameRawGraphDetermineItsWholeRankWithoutConstructingOrMovingTheKernelBasisDec28 fb5db42f99d8ac0dca08a1b85fa89b769bb06dd39b0127e416c6b46c3bfd31c9
+2026-12-29T05:46:59.8877967Z REUSED_U2_INDEPENDENT_K_GENERIC AllUnroundedAmountsOfTheActualPostcutReceiverAndItsDirectionAugmentedColumnsFollowFromTheSeparateOriginalRanksAndTheSingleBlockGraphWithoutChoosingAFrameForTheMovingKernelsDec28 c237798c2a30effbc17262dfdac5ff87ea5e311d9bdb76d9b32b74ab4d78ddcb
+2026-12-29T05:47:00.4650621Z REUSED_ACTUAL_R18_COMPACT_GENERIC OriginalJointMarkedPhysicalPolynomialEvaluationAtEveryComplexParameterIsContinuousUsingTheFixedEvalAndTopologicalRingOnlyDec28.olean 7c133b1a9cf8a8fd16d54e5bd1be81b29d5ff5db73493dcbd24fe915cb34d1df
+2026-12-29T05:47:00.4653208Z REUSED_ACTUAL_R18_COMPACT_GENERIC TheGenuinePZeroSenderCutCoordinatesSumAndUnroundedRankThresholdExactlyNeedOnlyOneCompactSphereOfTheOriginalAllOwnerSourceCoefficientsDec28.olean df6415ce3b6f5da6b98defb136a0d2caef9b8f96799e2faeabb8b8ced7be9e97
+2026-12-29T05:47:00.4657438Z REUSED_ACTUAL_R18_COMPACT_GENERIC TrueCompactAllDirectionL8ReceiverCutFailuresAreClosedUsingOnlyTheActualContinuousLinearMatricesAndTheirNumericUnroundedRankThresholdDec28.olean 02bd7118a3c331d72e8d88c40e935adba8a973f1d0ee1e4923d01c396fce8d1d
+2026-12-29T05:47:02.3150967Z REUSED_ORIGINAL_PHYSICAL_SELECTED_53_RAW ff972c5e0195c4f68931353fb6bb991d20f3a8fab017f4c92e36c6914dcc7591 NO_REPLAY
+2026-12-29T05:47:02.6203870Z REUSED_ACTUAL_PREVIOUS_CARRIER_STAGE 101 cd311768411d89bcdd66d6b760b11b7c37e4a48a14389e6eda5cbeee17d17242 STRICT_TYPE_AXIOMS_INDEPENDENT_K_NO_REPEAT
+2026-12-29T05:47:02.8422225Z REUSED_ACTUAL_PREVIOUS_CARRIER_STAGE 102 547b2e10056be763fbd65aa2140ec126b42f5892f2bee00ba1a793372348050f STRICT_TYPE_AXIOMS_INDEPENDENT_K_NO_REPEAT
+2026-12-29T05:47:03.4380616Z REUSED_TRUE_PZERO_FULL_R_PHYSICAL_PARENT 10 04d38efbaf92125198adcafb9b2799badfec495e39ff4cc05cb5cf998bed0aa2 NO_REPLAY
+2026-12-29T05:47:03.8207137Z REUSED_TRUE_PZERO_FULL_R_PHYSICAL_PARENT 11 38133ace3f0d940f0919d140c11e40310baf9d8fef8f2a21c1d15cee0aa3dbf7 NO_REPLAY
+2026-12-29T05:47:04.0734833Z SOURCE_ONLY_POSITIVE_FREE_FIRST_SEVEN 7 NO_NEW_PROOF_CHECK_YET
+2026-12-29T05:47:04.2639051Z REUSED_ACTUAL_V109_STAGE1_RAW_NO_PREVIOUS_PROOF_REPLAY e9f875f87b194696d422f8a148c162d1c4d85d547fc63df4228a547c817943ac
+2026-12-29T05:47:04.4274098Z REUSED_ACTUAL_V112_STAGE_RAW_NO_PREVIOUS_PROOF_REPLAY 2 9133902f5edbad483789995a21cd474c26ba34559e21ac4cd70485f73b136b94
+2026-12-29T05:47:04.6350570Z REUSED_ACTUAL_V112_STAGE_RAW_NO_PREVIOUS_PROOF_REPLAY 3 5e5080754b4611f6b65d48502ab4398e9c1f9c9e3f058fb56887ce9880441dfd
+2026-12-29T05:47:04.8138896Z REUSED_ACTUAL_V112_STAGE_RAW_NO_PREVIOUS_PROOF_REPLAY 4 bed3f37c7838965259639fb6c3fe77d778f0016e60b29f7486685092791ce3de
+2026-12-29T05:47:05.2079331Z REUSED_ACTUAL_V112_STAGE_RAW_NO_PREVIOUS_PROOF_REPLAY 5 8011738db2fb74aa67e3a7273baefd83ae4791401bd68ef6234e4fed38bc8fcd
+2026-12-29T05:47:05.4029594Z REUSED_ACTUAL_V116_STAGE6_RAW_NO_PREVIOUS_PROOF_REPLAY cc2d17c40e36020848be9ba4eaf9ab633083fad3e59880b06c40c6e298578cd8
+2026-12-29T05:47:05.6039511Z REUSED_ACTUAL_V120_STAGE7_RAW_NO_PREVIOUS_PROOF_REPLAY 2a74c48ea916485d23304e9ceeaa01a1125e3ee7706ac4941d39e3d811af5450
+2026-12-29T05:47:06.1940366Z EXACT_PRIOR_R4_ARCHIVE base14-r2 44
+2026-12-29T05:47:06.3626201Z EXACT_PRIOR_R4_ARCHIVE patch-one-original-sup 11
+2026-12-29T05:47:06.7974228Z EXACT_PRIOR_R4_ARCHIVE r3-eight-actual-verified 49
+2026-12-29T05:47:07.2050957Z EXACT_PRIOR_R4_ARCHIVE r4-three-actual-verified 19
+2026-12-29T05:47:07.2067749Z EXACT_PRIOR_R4_RAW 25 NO_OLD_DONOR_REPLAY
+2026-12-29T05:47:10.7548529Z runtime.tar.zst: OK
+2026-12-29T05:47:15.8661825Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-29T05:47:15.8695163Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-29T05:47:27.3531576Z lake-manifest.json: OK
+2026-12-29T05:47:27.3532062Z lean-toolchain: OK
+2026-12-29T05:47:28.1484564Z info: plausible: cloning https://github.com/leanprover-community/plausible
+2026-12-29T05:47:28.7536709Z info: plausible: checking out revision 'b7eb3304aeae834b12dda98993a37f6a41f6f0bb'
+2026-12-29T05:47:28.7640041Z info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+2026-12-29T05:47:29.0904150Z info: LeanSearchClient: checking out revision '5f4d51b81cbd3f6b32b156bfad9056621a040404'
+2026-12-29T05:47:29.0999426Z info: importGraph: cloning https://github.com/leanprover-community/import-graph
+2026-12-29T05:47:29.4889502Z info: importGraph: checking out revision '16f02aa7642864af59f1ff0e384a015994db9118'
+2026-12-29T05:47:29.5026839Z info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+2026-12-29T05:47:30.0831015Z info: proofwidgets: checking out revision '4be2e3d5087eeb272cf5a8853b8f9dd025ef5957'
+2026-12-29T05:47:30.5720934Z info: aesop: cloning https://github.com/leanprover-community/aesop
+2026-12-29T05:47:31.8403184Z info: aesop: checking out revision '3448c0bcc5ce01b2d1546e483ec3620e32df3d0e'
+2026-12-29T05:47:31.8548206Z info: Qq: cloning https://github.com/leanprover-community/quote4
+2026-12-29T05:47:32.2578235Z info: Qq: checking out revision '92c15be17b7caf78c2ad767ec40f89052d908d81'
+2026-12-29T05:47:32.2676393Z info: batteries: cloning https://github.com/leanprover-community/batteries
+2026-12-29T05:47:35.8489454Z info: batteries: checking out revision '4488d40d070b9700d4d5a6aa342f0d40c31b2a2d'
+2026-12-29T05:47:35.8756411Z info: Cli: cloning https://github.com/leanprover/lean4-cli
+2026-12-29T05:47:36.2399144Z info: Cli: checking out revision '6130a47896ce867c6a4a55373441e59e565bad0f'
+2026-12-29T05:47:36.5819540Z ✔ [1/5] Built Cache.Cli (205ms)
+2026-12-29T05:47:36.9507916Z ✔ [3/10] Built Cache.Lean (249ms)
+2026-12-29T05:47:37.5514323Z ✔ [5/11] Built Batteries.Tactic.OpenPrivate (573ms)
+2026-12-29T05:47:37.8519265Z ✔ [6/11] Built Cache.Infra (246ms)
+2026-12-29T05:47:38.7529272Z ✔ [7/12] Built Cache.IO (928ms)
+2026-12-29T05:47:39.2534513Z ✔ [9/26] Built Cache.Hashing (521ms)
+2026-12-29T05:47:40.5537223Z ✔ [10/26] Built Cache.Requests (1.3s)
+2026-12-29T05:47:40.6538244Z ✔ [11/26] Built Cache.Cli:c.o (86ms)
+2026-12-29T05:47:40.7539475Z ✔ [12/26] Built Cache.Lean:c.o (97ms)
+2026-12-29T05:47:41.6553269Z ✔ [13/26] Built Batteries.Tactic.OpenPrivate:c.o (837ms)
+2026-12-29T05:47:42.6566218Z ✔ [14/26] Built Cache.IO:c.o (1.1s)
+2026-12-29T05:47:42.9571872Z ✔ [15/26] Built Cache.Hashing:c.o (297ms)
+2026-12-29T05:47:43.1573805Z ✔ [16/26] Built Cache.Infra:c.o (142ms)
+2026-12-29T05:47:45.0598911Z ✔ [17/26] Built Cache.Requests:c.o (1.0s)
+2026-12-29T05:47:45.4596249Z ✔ [18/26] Built Cache.Marker (384ms)
+2026-12-29T05:47:45.5598380Z ✔ [19/26] Built Cache.Marker:c.o (77ms)
+2026-12-29T05:47:46.0604552Z ✔ [20/26] Built Cache.Query (472ms)
+2026-12-29T05:47:46.2608199Z ✔ [21/26] Built Cache.Query:c.o (201ms)
+2026-12-29T05:47:46.6613169Z ✔ [22/26] Built Cache.Warning (429ms)
+2026-12-29T05:47:46.8614122Z ✔ [23/26] Built Cache.Warning:c.o (175ms)
+2026-12-29T05:47:47.5621032Z ✔ [24/26] Built Cache.Main (774ms)
+2026-12-29T05:47:48.2629039Z ✔ [25/26] Built Cache.Main:c.o (700ms)
+2026-12-29T05:47:48.9638766Z ✔ [26/26] Built cache:exe (619ms)
+2026-12-29T05:47:50.3151879Z Current branch: HEAD
+2026-12-29T05:47:50.3152373Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-12-29T05:47:50.3153124Z Attempting to download 2910 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+2026-12-29T05:47:51.4100456Z 
+2026-12-29T05:47:51.5161091Z Downloaded: 1 file(s) [attempted 1/2910 = 0%, 27 KB/s], Decompressed: 0
+2026-12-29T05:47:51.6163182Z Downloaded: 26 file(s) [attempted 26/2910 = 0%, 38 KB/s], Decompressed: 20
+2026-12-29T05:47:51.7166814Z Downloaded: 80 file(s) [attempted 80/2910 = 2%, 81 KB/s], Decompressed: 51
+2026-12-29T05:47:51.8188681Z Downloaded: 120 file(s) [attempted 120/2910 = 4%, 436 KB/s], Decompressed: 83
+2026-12-29T05:47:51.9202759Z Downloaded: 192 file(s) [attempted 192/2910 = 6%, 185 KB/s], Decompressed: 131
+2026-12-29T05:47:52.0242884Z Downloaded: 253 file(s) [attempted 253/2910 = 8%, 809 KB/s], Decompressed: 131
+2026-12-29T05:47:52.1245574Z Downloaded: 318 file(s) [attempted 318/2910 = 10%, 199 KB/s], Decompressed: 192
+2026-12-29T05:47:52.2280525Z Downloaded: 384 file(s) [attempted 384/2910 = 13%, 211 KB/s], Decompressed: 192
+2026-12-29T05:47:52.3344818Z Downloaded: 449 file(s) [attempted 449/2910 = 15%, 495 KB/s], Decompressed: 279
+2026-12-29T05:47:52.4431719Z Downloaded: 505 file(s) [attempted 505/2910 = 17%, 2561 KB/s], Decompressed: 279
+2026-12-29T05:47:52.5411034Z Downloaded: 592 file(s) [attempted 592/2910 = 20%, 289 KB/s], Decompressed: 279
+2026-12-29T05:47:52.6410945Z Downloaded: 659 file(s) [attempted 659/2910 = 22%, 1832 KB/s], Decompressed: 402
+2026-12-29T05:47:52.7423059Z Downloaded: 739 file(s) [attempted 739/2910 = 25%, 3155 KB/s], Decompressed: 402
+2026-12-29T05:47:52.8503873Z Downloaded: 790 file(s) [attempted 790/2910 = 27%, 675 KB/s], Decompressed: 402
+2026-12-29T05:47:52.9502885Z Downloaded: 883 file(s) [attempted 883/2910 = 30%, 1347 KB/s], Decompressed: 402
+2026-12-29T05:47:53.0492393Z Downloaded: 958 file(s) [attempted 958/2910 = 32%, 1152 KB/s], Decompressed: 402
+2026-12-29T05:47:53.1527157Z Downloaded: 1026 file(s) [attempted 1026/2910 = 35%, 951 KB/s], Decompressed: 402
+2026-12-29T05:47:53.2552354Z Downloaded: 1110 file(s) [attempted 1110/2910 = 38%, 380 KB/s], Decompressed: 402
+2026-12-29T05:47:53.3592690Z Downloaded: 1179 file(s) [attempted 1179/2910 = 40%, 1190 KB/s], Decompressed: 638
+2026-12-29T05:47:53.4604905Z Downloaded: 1259 file(s) [attempted 1259/2910 = 43%, 339 KB/s], Decompressed: 638
+2026-12-29T05:47:53.5624919Z Downloaded: 1336 file(s) [attempted 1336/2910 = 45%, 1675 KB/s], Decompressed: 638
+2026-12-29T05:47:53.6798246Z Downloaded: 1410 file(s) [attempted 1410/2910 = 48%, 708 KB/s], Decompressed: 638
+2026-12-29T05:47:53.7848445Z Downloaded: 1471 file(s) [attempted 1471/2910 = 50%, 218 KB/s], Decompressed: 638
+2026-12-29T05:47:53.8882732Z Downloaded: 1566 file(s) [attempted 1566/2910 = 53%, 485 KB/s], Decompressed: 638
+2026-12-29T05:47:53.9886262Z Downloaded: 1641 file(s) [attempted 1641/2910 = 56%, 271 KB/s], Decompressed: 638
+2026-12-29T05:47:54.0886427Z Downloaded: 1713 file(s) [attempted 1713/2910 = 58%, 525 KB/s], Decompressed: 638
+2026-12-29T05:47:54.1909160Z Downloaded: 1790 file(s) [attempted 1790/2910 = 61%, 818 KB/s], Decompressed: 638
+2026-12-29T05:47:54.2946339Z Downloaded: 1869 file(s) [attempted 1869/2910 = 64%, 1809 KB/s], Decompressed: 638
+2026-12-29T05:47:54.3942250Z Downloaded: 1939 file(s) [attempted 1939/2910 = 66%, 338 KB/s], Decompressed: 638
+2026-12-29T05:47:54.4952947Z Downloaded: 2016 file(s) [attempted 2016/2910 = 69%, 352 KB/s], Decompressed: 638
+2026-12-29T05:47:54.5984387Z Downloaded: 2089 file(s) [attempted 2089/2910 = 71%, 385 KB/s], Decompressed: 1121
+2026-12-29T05:47:54.7023483Z Downloaded: 2158 file(s) [attempted 2158/2910 = 74%, 1084 KB/s], Decompressed: 1121
+2026-12-29T05:47:54.8063172Z Downloaded: 2245 file(s) [attempted 2245/2910 = 77%, 882 KB/s], Decompressed: 1121
+2026-12-29T05:47:54.9128408Z Downloaded: 2315 file(s) [attempted 2315/2910 = 79%, 318 KB/s], Decompressed: 1121
+2026-12-29T05:47:55.0122843Z Downloaded: 2399 file(s) [attempted 2399/2910 = 82%, 2195 KB/s], Decompressed: 1121
+2026-12-29T05:47:55.1118146Z Downloaded: 2471 file(s) [attempted 2471/2910 = 84%, 380 KB/s], Decompressed: 1121
+2026-12-29T05:47:55.2243815Z Downloaded: 2524 file(s) [attempted 2524/2910 = 86%, 3003 KB/s], Decompressed: 1121
+2026-12-29T05:47:55.3322902Z Downloaded: 2592 file(s) [attempted 2592/2910 = 89%, 769 KB/s], Decompressed: 1121
+2026-12-29T05:47:55.4330337Z Downloaded: 2690 file(s) [attempted 2690/2910 = 92%, 2413 KB/s], Decompressed: 1121
+2026-12-29T05:47:55.5409629Z Downloaded: 2753 file(s) [attempted 2753/2910 = 94%, 559 KB/s], Decompressed: 1121
+2026-12-29T05:47:55.6442876Z Downloaded: 2841 file(s) [attempted 2841/2910 = 97%, 1329 KB/s], Decompressed: 1121
+2026-12-29T05:47:55.6871910Z Downloaded: 2907 file(s) [attempted 2907/2910 = 99%, 1501 KB/s], Decompressed: 1121
+2026-12-29T05:47:55.6911087Z Downloaded: 2910 file(s) [attempted 2910/2910 = 100%, 1501 KB/s], Decompressed: 1121
+2026-12-29T05:47:59.0029651Z Decompressed 2910 file(s)
+2026-12-29T05:47:59.0030492Z Already decompressed 2910 file(s)
+2026-12-29T05:48:02.9246591Z EXACT_FIXED_STANDARD_RUNTIME_MODULES 4441 PRESENT_FACETS 26646 ABSENT_FACETS 0
+2026-12-29T05:48:02.9469564Z SKIP_ALREADY_ACCEPTED_V109_V112_V116_V120_POSITIVE_STAGE_1 ActualAnyFiniteFreeAndPrivateReceiverOwnerCutsAreOneOriginalAnchorArrayAndAnyOpenGoodNativeChartMeetsTheWholeOriginalSpectralRosterDec28
+2026-12-29T05:48:02.9471771Z SKIP_ALREADY_ACCEPTED_V109_V112_V116_V120_POSITIVE_STAGE_2 ActualFullFreePositivePrivateStackIsExactlyTheOriginalSenderGraphAndEachNativePrivateReceiverGraphWithOneTrueTopOnlyReadDec28
+2026-12-29T05:48:02.9473372Z SKIP_ALREADY_ACCEPTED_V109_V112_V116_V120_POSITIVE_STAGE_3 AnyActualRegularFullWidthFreeNativePrivateAndSharedOwnerRosterOnOneOriginalRawChartHasTheExactRankManyNodalKernelAndAllPhysicalPolarsDec28
+2026-12-29T05:48:02.9474616Z SKIP_ALREADY_ACCEPTED_V109_V112_V116_V120_POSITIVE_STAGE_4 OriginalFullWidthFreePositivePrivateGraphRanksAndEveryRemainingDirectionAreOpenOnOneActualRawChartDec28
+2026-12-29T05:48:02.9475719Z SKIP_ALREADY_ACCEPTED_V109_V112_V116_V120_POSITIVE_STAGE_5 TheActualFreePrivateStackKernelMapsInjectivelyToItsTrueOriginalPostPrivateSenderSubspaceAndNeverLosesAnySurvivingDirectionDec28
+2026-12-29T05:48:02.9476900Z SKIP_ALREADY_ACCEPTED_V109_V112_V116_V120_POSITIVE_STAGE_6 AtAnActualFullFreePrivateRawWithAllRankTestsEveryTrueCutReceiverAndSurvivingPhysicalSenderIsRecoveredWithNoExtraGeometryDec28
+2026-12-29T05:48:02.9478027Z SKIP_ALREADY_ACCEPTED_V109_V112_V116_V120_POSITIVE_STAGE_7 TheGenuineSameRawFullFreePrivateSourcePaysAllInitialPrivateSharedAndPostPrivateRankBillsBeforeSpectrumDec28
+2026-12-29T05:48:03.7164213Z REUSED_ACTUAL_V122_SELECTOR_RAW_NO_PREVIOUS_PROOF_REPLAY 4c0395454c24913f20c50ec91c09d72adf5ac7f7f1dc5551e0c5a52d3d72c81f
+2026-12-29T05:48:03.9603142Z REUSED_ACTUAL_V128_NATIVE_POSTPRIVATE_DEFINITION_NO_PREVIOUS_PROOF_REPLAY 3197113476634fd9e7c9a753d7dd387349f490d6e08328683a316814e860d5bf
+2026-12-29T05:48:04.1874598Z REUSED_ACTUAL_V131_STAGE8_RAW_NO_PREVIOUS_PROOF_REPLAY 2f962118b6cc3765f54c988df9d783d1e8ab6cf67d7b0abbbc125ee50392953b
+2026-12-29T05:48:04.5440300Z REUSED_EXACT_ACTUAL_STAGE9_RAW_NO_PREVIOUS_LEAN_REPLAY 10d10ee392c95c7fa15b6e0333f46109ba1716691a625cd92bb232388745d301
+2026-12-29T05:48:05.0673499Z /home/runner/work/_temp/h3-u3-full-free-pzero.6Y7aDHRs/stage10-source-only.tar.xz: OK
+2026-12-29T05:48:07.1905161Z RESTORED_ONLY_SEVEN_ACTUAL_P3_RAW_FOR_STAGE10_DECLARATION_SELECTION_NO_LEAN
+2026-12-29T05:48:10.7873572Z RESTORED_ONLY_FIFTEEN_ACTUAL_OLD_RAW_STAGE10_NO_PREVIOUS_LEAN_REPLAY
+2026-12-29T05:48:10.8185164Z RESTORED_EXACT_THREE_MISSING_ORIGINAL_OLD_RAW_PROVIDERS_STAGE10_R2_ONLY_NO_LEAN
+2026-12-29T05:48:10.8559464Z ACTUAL_STAGE10_RAW_INPUTS_READY_NO_OLD_PROOF_REPLAY
+2026-12-29T05:48:17.0386325Z replaying SelectedActualCommonNativePositivePrivateFinalRootsOnExactFreeOriginalPhysicalStagesDec29
+2026-12-29T05:48:17.0387017Z ACTUAL_STAGE10_FOUR_ROOTS_SELECTED_RAW_KERNEL_ACCEPTED
+2026-12-29T05:48:18.9753385Z H3_STAGE10_ACTUAL_ACCEPTED selected 77b0bc7ab1a1e6b6234e02c9ea5ffa3064f980148c11ce74481edb29e65544a0 1007916 {"kind": "selected", "actual_accepted": true, "actual_stage9_pin": {"module": "EveryActualFreeRegularPositivePrivateRawRankTestGivesTheTrueAbstractUncutAndRestrictedSenderReceiverPaymentsForTheCommonNativeFullRConsumerDec28", "actual_root": "RectangularH3.Gale.Actual6110.nativeFreeActualPositivePrivateGoodRawGivesAllTruePhysicalPaymentsAndExactOwnerDimensionsForTheCommonAllRankMarkConsumerDec28", "actual_accepted": true, "actual_strict_exact_type_independent_K": true, "remote_readback": true, "library_readback": true, "git": "9c162b3efcde20fed428eed0e6abbad7f2bab0bc", "path": "CI-REMOTE/Returns/162269944925-H3-Actual-Free-Positive-Private-Stage9-True-Same-Raw-Physical-Payments-For-Shared-Original-All-R-Consumer-Dec29.tar.xz.b64.txt", "git_blob": "367ddecb6d8d6a632ee1761150c281e329d2b5e8", "representation": "base64", "archive_bytes": 222572, "archive_sha": "f5e21748714ed4685e9d80b7ad3cc1860894b738ad501326669b6a695d542b5b", "sha_members": 17, "source_sha": "f1d2d7a8895799c65aa0a4303d62f18cc33b5ee1ab337d2d49db45eb7c12cd1a", "audit_sha": "bef3517552a26aa4b5e4bb31c6a9df9297cc864cb1d4facf9ab1eb16243cb3d2", "raw_bytes": 814088, "raw_sha": "10d10ee392c95c7fa15b6e0333f46109ba1716691a625cd92bb232388745d301", "library_file_id": "libfile_fde3_f-b253b1653c1c8191aa8d0f0149593858_d793ecd50af08191a0a41d7e23b43661", "file_id": "file_00000000d2c092128f6e923662029bcb", "run": 52454990137, "job": 162269944925, "strict_seconds": 2.27, "type_audit_seconds": 1.39, "independent_K_seconds": 2.42, "std3": ["propext", "Classical.choice", "Quot.sound"], "same_original_prior_Stage8": "2f962118b6cc3765f54c988df9d783d1e8ab6cf67d7b0abbbc125ee50392953b", "same_original_prior_selected_nativePostprivate": "3197113476634fd9e7c9a753d7dd387349f490d6e08328683a316814e860d5bf", "old_proof_replay": false}, "selected": {"module": "SelectedActualCommonNativePositivePrivateFinalRootsOnExactFreeOriginalPhysicalStagesDec29", "raw_sha": "4e28b852a6253bbc64159999cc038b3dd46edc43bca68262274d18d003b0da5a", "raw_bytes": 3761008}, "selected_declarations": 71, "exact_four_original_roots": ["RectangularH3.Nodal.ArbitraryUnroundedOwnerRowsDec28.trueInitialAndAllPostPrivateMarkedBillsDec28", "RectangularH3.Nodal.ArbitraryUnroundedOwnerRowsDec28.positivePrivateActualSenderRosterDec28", "RectangularH3.Nodal.ArbitraryUnroundedOwnerRowsDec28.positivePrivateActualReceiverRosterDec28", "RectangularH3.Nodal.ArbitraryUnroundedOwnerRowsDec28.one_original_all_marked_ambient_equivalence_with_the_same_owner_images_on_every_native_private_and_last_receiver_pays_the_complete_original_uncut_and_stacked_mark_tests_dec28"], "exact_original_type_body_or_checked_same_prop_existing_compare": true, "kernel_generated_doCheck_true": true, "independent_K_exit0": true, "std3": ["Classical.choice", "Quot.sound", "propext"], "old_proof_replay": false, "r2_exact_three_original_old_raws_and_two_fixed_standard_imports": {"state": "source-only R2, original Stage10 actual old provider preflight missing3 repaired; not proved or adopted", "prior_run": 52456729576, "prior_job": 162275715192, "prior_actual_preflight_selected": 63, "same_prior_source_sha": "d8e94453019744c18b4817919d385ab75275992b180e94cf79167dd08dc1c432", "same_prior_launcher_sha": "ca04091367d2596a8eac252d8cfea37b03d661e4ac02dab36b40ce9e6a377b78", "same_selector_and_stage10_ordinary_sources_sha256": {"SelectActualCommonNativePositivePrivateStage10FourOriginalRootsOnExactFreePhysicalStagesDec29.lean": "d239616ac44bd50dc2a7e06540d7c304ed8945eb1e3451eb756940f5d9043cb2", "TheTrueFullWidthFreePositivePrivatePaperPrelandAndItsOneRegularRawGiveOneExactOriginalRankManyMarkedStackWitnessForTheSharedNativeGridConsumerDec28.audit.lean": "956b0f5af92174ffc184355ed6f36a03901ee06c7c52c6a1b1f702cd0d59d701", "TheTrueFullWidthFreePositivePrivatePaperPrelandAndItsOneRegularRawGiveOneExactOriginalRankManyMarkedStackWitnessForTheSharedNativeGridConsumerDec28.lean": "96d121ef9cdd3aaccb7c941450bd867efafa0d6c07359495c8b56a3e5198cbec"}, "three_exact_old_raw_provider_pins": [{"status": "actual exact previous original Nodal.Vars provider raw restored from already held authorized original archive, no proof replay", "module": "NodalGeneric", "member": "H3Work/finish/M193/NodalGeneric.olean", "raw_sha": "6e9209a7e63ba6bc75afc2b6dfe85751a8a7144872094864b5f1ae62e57e0860", "raw_bytes": 508856, "actual_definition_body_metadata": "\u03bb A:Sort, \u03bb B:Sort, \u03bb R:Sort, (Prod R (Sum A B))", "archive": "H3_Common64_1.tar.zst", "archive_sha": "7cc95b891126decadffb2a944f3cb3e5fd9689f49103bd21790e9964da78f1e7", "git_commit": "a38138f31a2ed39821d378e8a4f8690391c6044b", "git_path": "friedland/h3/recovery-20261228/", "original_archive_full_hash_verified": true, "all_parts_verified": 52, "original_plan_sha": "7c6dab4cb98c239bf12746df4ea5f1f29f95289292ec51d95176b10bb8a60aac"}, {"status": "actual accepted old original raw and receipt verified; restore only no Lean", "root": "RectangularH3.Nodal.ArbitraryUnroundedOwnerRowsDec28.the_genuine_beforemarked_owner_group_reads_all_four_original_equation_blocks_at_one_full_mark_list_dec28", "module": "EveryOneOfTheFourLiteralBeforemarkedOwnerEquationBlocksReadsTheOriginalMarkedTensorAndAllItsTrueOwnerComponentsExactlyDec28", "git": "a7816f7c09fdc0313644359b17fed746d5b61779", "path": "Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Returns/161646537007-H3-U2-PA5-Actual-Six-Original-Same-Mark-Row-And-Budget-20261228.tar.xz.b64.txt", "archive_sha": "caff0d29335bbfe92db98fd5fa2c9e4c6a0d713e93b0484193685a32d05d2f3d", "archive_bytes": 382516, "archive_ledger_count": 37, "member": "accepted/EveryOneOfTheFourLiteralBeforemarkedOwnerEquationBlocksReadsTheOriginalMarkedTensorAndAllItsTrueOwnerComponentsExactlyDec28.olean", "raw_sha": "b1083965e9b2ea0999375c76c95a5b88de6dfd548f3e012701da022d9ee8fa40", "raw_bytes": 201096, "actual_receipt": {"module": "EveryOneOfTheFourLiteralBeforemarkedOwnerEquationBlocksReadsTheOriginalMarkedTensorAndAllItsTrueOwnerComponentsExactlyDec28", "inputSHA": "f18ead684aa5409ba9ba902e3ca407257993a59da31eb2d22a19aa040fd88882", "phases": [{"phase": "strict", "run_start_unix": 1798451822.5717025, "exit": 0, "wall_seconds": 3.373, "parent_and_sons_peak_kib": 2906796, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"phase": "audit", "run_start_unix": 1798451825.9445581, "exit": 0, "wall_seconds": 1.518, "parent_and_sons_peak_kib": 2906796, "log_sha256": "19000cacc2183d6fd6660227431337182fc31e4234a400e2f90e8654e974c7de", "axioms": {"RectangularH3.Nodal.ArbitraryUnroundedOwnerRowsDec28.the_genuine_beforemarked_owner_group_reads_all_four_original_equation_blocks_at_one_full_mark_list_dec28": "propext,\n Classical.choice,\n Quot.sound"}, "exact_type_ascriptions": ["RectangularH3.Nodal.ArbitraryUnroundedOwnerRowsDec28.the_genuine_beforemarked_owner_group_reads_all_four_original_equation_blocks_at_one_full_mark_list_dec28"]}, {"phase": "independent-K", "run_start_unix": 1798451827.4631245, "exit": 0, "wall_seconds": 2.822, "parent_and_sons_peak_kib": 2906796, "log_sha256": "456dad6158e2b69c06bb786e15e0715a11f64a074cca7217386c79b7bf918c48"}], "accepted": true, "objectSHA": "b1083965e9b2ea0999375c76c95a5b88de6dfd548f3e012701da022d9ee8fa40"}}, {"status": "actual accepted old original raw and receipt verified; restore only no Lean", "root": "RectangularH3.Gale.FullOriginalSeparateRowsDec28.the_literal_augmented_original_receiver_graph_attains_its_expected_extra_rank_iff_the_true_added_sender_and_original_receiver_span_the_actual_nodal_kernel", "module": "NativeReceiverConstraintGraphRankIncreaseIsExactlyTheUnroundedAddedPhysicalSpanMinusTheSameOriginalReceiverSumWithoutChoosingAnyOwnerBasisAtVariableMarksDec28", "git": "4b18f5be960106ea1f30fedc6424a5c9c581ebc5", "path": "Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Returns/161633249023-H3-U2-R17-Actual-Five-Original-Regular-Transforms-20261228.tar.xz.b64.txt", "archive_sha": "58e61e222f0dd5516a7fade07fab9e04a23095546dd62721f80407273ba7f84c", "archive_bytes": 275904, "archive_ledger_count": 31, "member": "accepted/NativeReceiverConstraintGraphRankIncreaseIsExactlyTheUnroundedAddedPhysicalSpanMinusTheSameOriginalReceiverSumWithoutChoosingAnyOwnerBasisAtVariableMarksDec28.olean", "raw_sha": "39a482a930234ab6a4d1f9e2637808b0bbd19d3303599d9f89fdd7d95dfd9dab", "raw_bytes": 265216, "actual_receipt": {"module": "NativeReceiverConstraintGraphRankIncreaseIsExactlyTheUnroundedAddedPhysicalSpanMinusTheSameOriginalReceiverSumWithoutChoosingAnyOwnerBasisAtVariableMarksDec28", "inputSHA": "c2a636a08fe10b54041ac85671bc74e007d9752379d8fc6348ea945bf4ec3f11", "phases": [{"phase": "strict", "run_start_unix": 1798450343.6071267, "exit": 0, "wall_seconds": 1.318, "parent_and_sons_peak_kib": 2857008, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"phase": "audit", "run_start_unix": 1798450344.9248724, "exit": 0, "wall_seconds": 1.068, "parent_and_sons_peak_kib": 2857008, "log_sha256": "d7d337be6fe49ccbfa1aa562088d92ba1b3a7b695c133fd568a43182b580d1bd", "axioms": {"RectangularH3.Gale.FullOriginalSeparateRowsDec28.the_increase_of_the_original_constraint_matrix_column_rank_on_marked_sender_directions_is_its_actual_extra_span_modulo_the_true_receiver": "propext,\n Classical.choice,\n Quot.sound", "RectangularH3.Gale.FullOriginalSeparateRowsDec28.the_literal_augmented_original_receiver_graph_attains_its_expected_extra_rank_iff_the_true_added_sender_and_original_receiver_span_the_actual_nodal_kernel": "propext,\n Classical.choice,\n Quot.sound"}, "exact_type_ascriptions": ["RectangularH3.Gale.FullOriginalSeparateRowsDec28.the_increase_of_the_original_constraint_matrix_column_rank_on_marked_sender_directions_is_its_actual_extra_span_modulo_the_true_receiver", "RectangularH3.Gale.FullOriginalSeparateRowsDec28.the_literal_augmented_original_receiver_graph_attains_its_expected_extra_rank_iff_the_true_added_sender_and_original_receiver_span_the_actual_nodal_kernel"]}, {"phase": "independent-K", "run_start_unix": 1798450345.9927318, "exit": 0, "wall_seconds": 2.07, "parent_and_sons_peak_kib": 2857008, "log_sha256": "e3fb5186d6f1e9d9c02d9eb9c51e7a3d34af30001ae1c4ca24ce62fbfeef0c22"}], "accepted": true, "objectSHA": "39a482a930234ab6a4d1f9e2637808b0bbd19d3303599d9f89fdd7d95dfd9dab"}}], "static_original_four_root_closure": {"sha": "6dad08cec719989ffd3e43616fe1db303a04f7f468614a44e8d6a22f26498283", "old_22_upper": 83, "fixed_25_upper": 92, "remaining_project_external_prior_anchor_already_present": ["RectangularH3.Gale.AllTrueRawUnroundedBeforeSpectrumDec28.the_augmented_native_graph_matrix_uses_exactly_the_old_physical_range_and_the_top_embedding_of_its_all_owner_direction_span_dec28", "RectangularH3.Gale.AllTrueRawUnroundedBeforeSpectrumDec28.the_genuine_sum_of_the_true_postcut_owner_inclusions_has_range_the_supremum_of_the_same_owners_dec28"], "new_standard_six": ["FiniteDimensional.instSubtypeMemSubmoduleMap", "Submodule.eq_of_le_of_finrank_le", "Submodule.finrank_sup_add_finrank_inf_eq", "Submodule.instFiniteDimensionalSubtypeMemComapOfKer", "Subtype.val_injective", "sup_le"], "new_project_dependencies": []}, "exact_original_unchanged_anchor_modules": ["ActualFullWidthFreeNativePositivePrivateBeforeSpectrumRankWitnessAtEveryOriginalJointRosterFromTheTruePaperIntegerPaymentsDec28", "EveryActualFreeRegularPositivePrivateRawRankTestGivesTheTrueAbstractUncutAndRestrictedSenderReceiverPaymentsForTheCommonNativeFullRConsumerDec28", "AnyActualRegularFullWidthFreeNativePrivateAndSharedOwnerRosterOnOneOriginalRawChartHasTheExactRankManyNodalKernelAndAllPhysicalPolarsDec28"], "original_R17_exact_two_standard_imports": ["Mathlib.LinearAlgebra.FiniteDimensional.Lemmas", "Mathlib.LinearAlgebra.Dimension.Finrank"], "verified_standard_4441_sha": "0208faa24f823b1c9628d7d85d18a7054c71284648b67d9c26fcc115ee6db8ed", "verified_standard_4441_source_archive_sha": "cb3c231776a5740b04d2930d319d979518f92fc972937b9eca827550d109d4b6", "verified_standard_4441_source_git": "3e0b4cef12520956656fa4105e7da9839acb31d2", "old_proof_replay": false, "new_standard_six_anchor_evidence": {"SHA": "492c746de1f98d2ddf36b5696a40f414b747daba3cbeae9c11261a8aa4e7a434", "four_already_directly_referenced_by_exact_original_accepted_anchor_raws": ["sup_le", "Submodule.eq_of_le_of_finrank_le", "Submodule.finrank_sup_add_finrank_inf_eq", "FiniteDimensional.instSubtypeMemSubmoduleMap"], "two_no_direct_receipt_but_exact_stock_imports": ["Subtype.val_injective", "Submodule.instFiniteDimensionalSubtypeMemComapOfKer"], "actual_Ann_prior_physical53_readonly_type_body_rendered_equal": true}}, "official_effect": "none; actual positive-free marked witness preland not whole U2"}
+2026-12-29T05:48:18.9789095Z H3_ARTIFACT_AGGREGATE_BEGIN H3-Actual-Free-Stage10-selected-Four-Original-Roots-And-True-One-Original-Marked-Witness-Dec29.tar.xz 1007916 77b0bc7ab1a1e6b6234e02c9ea5ffa3064f980148c11ce74481edb29e65544a0 3
+2026-12-29T05:48:18.9790723Z H3_ARTIFACT_BEGIN H3-Actual-Free-Stage10-selected-Four-Original-Roots-And-True-One-Original-Marked-Witness-Dec29.tar.xz.part000 393216 d0134c6b40c8639261852aa2bc80efc08cd86069e8b2765c400c588eb1501aa8
+2026-12-29T05:48:19.3355712Z H3_ARTIFACT_END d0134c6b40c8639261852aa2bc80efc08cd86069e8b2765c400c588eb1501aa8
+2026-12-29T05:48:19.3356847Z H3_ARTIFACT_BEGIN H3-Actual-Free-Stage10-selected-Four-Original-Roots-And-True-One-Original-Marked-Witness-Dec29.tar.xz.part001 393216 93ca0b0e80696a176badaf3f858173838d245e727e26a6cf04545144034f0037
+2026-12-29T05:48:19.6796273Z H3_ARTIFACT_END 93ca0b0e80696a176badaf3f858173838d245e727e26a6cf04545144034f0037
+2026-12-29T05:48:19.6797163Z H3_ARTIFACT_BEGIN H3-Actual-Free-Stage10-selected-Four-Original-Roots-And-True-One-Original-Marked-Witness-Dec29.tar.xz.part002 221484 96004b55cee9f19b468e28627b3759e64d2c2953b58a28e0840fd32cd9e8861c
+2026-12-29T05:48:19.8729220Z H3_ARTIFACT_END 96004b55cee9f19b468e28627b3759e64d2c2953b58a28e0840fd32cd9e8861c
+2026-12-29T05:48:19.8730107Z H3_ARTIFACT_AGGREGATE_END H3-Actual-Free-Stage10-selected-Four-Original-Roots-And-True-One-Original-Marked-Witness-Dec29.tar.xz 77b0bc7ab1a1e6b6234e02c9ea5ffa3064f980148c11ce74481edb29e65544a0 3
+2026-12-29T05:48:24.5657245Z 'RectangularH3.Gale.Actual6110.actual_full_width_free_positive_private_has_one_genuine_original_critical_rank_many_mark_witness_with_all_native_uncut_and_postprivate_tests_dec28' depends on axioms: [propext,
+2026-12-29T05:48:24.5658096Z  Classical.choice,
+2026-12-29T05:48:24.5658310Z  Quot.sound]
+2026-12-29T05:48:24.5659089Z @nativeFreeActualPrivateAndExtraRowIndexToOriginalPositivePrivateRosterDec28 : {p : ℕ} → Fin p ⊕ Unit ↪ Fin (p + 1)
+2026-12-29T05:48:24.5660196Z TheTrueFullWidthFreePositivePrivatePaperPrelandAndItsOneRegularRawGiveOneExactOriginalRankManyMarkedStackWitnessForTheSharedNativeGridConsumerDec28.audit.lean:18:84: error: unexpected token ':'; expected command
+2026-12-29T05:48:24.5662016Z Command exited with non-zero status 1
+2026-12-29T05:48:24.5663374Z 	Command being timed: "timeout 300 /home/runner/work/_temp/h3-u3-full-free-pzero.6Y7aDHRs/lean-4.33.1-linux/bin/lean -j1 -M6000 -DwarningAsError=true -Ddebug.skipKernelTC=false TheTrueFullWidthFreePositivePrivatePaperPrelandAndItsOneRegularRawGiveOneExactOriginalRankManyMarkedStackWitnessForTheSharedNativeGridConsumerDec28.audit.lean"
+2026-12-29T05:48:24.5664859Z 	User time (seconds): 0.99
+2026-12-29T05:48:24.5665119Z 	System time (seconds): 0.38
+2026-12-29T05:48:24.5665399Z 	Percent of CPU this job got: 100%
+2026-12-29T05:48:24.5665706Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.37
+2026-12-29T05:48:24.5666028Z 	Average shared text size (kbytes): 0
+2026-12-29T05:48:24.5666369Z 	Average unshared data size (kbytes): 0
+2026-12-29T05:48:24.5666850Z 	Average stack size (kbytes): 0
+2026-12-29T05:48:24.5667130Z 	Average total size (kbytes): 0
+2026-12-29T05:48:24.5667445Z 	Maximum resident set size (kbytes): 3373996
+2026-12-29T05:48:24.5667740Z 	Average resident set size (kbytes): 0
+2026-12-29T05:48:24.5668042Z 	Major (requiring I/O) page faults: 0
+2026-12-29T05:48:24.5668330Z 	Minor (reclaiming a frame) page faults: 65389
+2026-12-29T05:48:24.5668639Z 	Voluntary context switches: 84
+2026-12-29T05:48:24.5668907Z 	Involuntary context switches: 6
+2026-12-29T05:48:24.5669140Z 	Swaps: 0
+2026-12-29T05:48:24.5669378Z 	File system inputs: 0
+2026-12-29T05:48:24.5669618Z 	File system outputs: 8
+2026-12-29T05:48:24.5669858Z 	Socket messages sent: 0
+2026-12-29T05:48:24.5670154Z 	Socket messages received: 0
+2026-12-29T05:48:24.5670390Z 	Signals delivered: 0
+2026-12-29T05:48:24.5670649Z 	Page size (bytes): 4096
+2026-12-29T05:48:24.5670888Z 	Exit status: 1
+2026-12-29T05:48:24.5685971Z ##[error]Process completed with exit code 88.
+2026-12-29T05:48:24.5819643Z Cleaning up orphan processes
