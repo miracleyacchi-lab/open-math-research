@@ -1,0 +1,170 @@
+﻿2026-12-29T10:49:54.9562645Z Current runner version: '2.338.2'
+2026-12-29T10:49:54.9583484Z ##[group]Runner Image Provisioner
+2026-12-29T10:49:54.9584191Z Hosted Compute Agent
+2026-12-29T10:49:54.9584800Z Version: 20261111.635
+2026-12-29T10:49:54.9585339Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-29T10:49:54.9585924Z Build Date: 2026-11-11T01:49:01Z
+2026-12-29T10:49:54.9586590Z Worker ID: {78efaaf6-3878-43fc-b10d-7a56a3c0f6e0}
+2026-12-29T10:49:54.9587232Z Region: northcentralus
+2026-12-29T10:49:54.9587820Z Cloud: Azure
+2026-12-29T10:49:54.9588276Z ##[endgroup]
+2026-12-29T10:49:54.9589406Z ##[group]Operating System
+2026-12-29T10:49:54.9590002Z Ubuntu
+2026-12-29T10:49:54.9590452Z 24.04.5
+2026-12-29T10:49:54.9590933Z LTS
+2026-12-29T10:49:54.9591392Z ##[endgroup]
+2026-12-29T10:49:54.9591935Z ##[group]Runner Image
+2026-12-29T10:49:54.9592538Z Image: ubuntu-24.04
+2026-12-29T10:49:54.9593269Z Version: 20261129.29.1
+2026-12-29T10:49:54.9594359Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-29T10:49:54.9595598Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-29T10:49:54.9596482Z ##[endgroup]
+2026-12-29T10:49:54.9597389Z ##[group]GITHUB_TOKEN Permissions
+2026-12-29T10:49:54.9599227Z Contents: read
+2026-12-29T10:49:54.9599732Z Metadata: read
+2026-12-29T10:49:54.9600544Z ##[endgroup]
+2026-12-29T10:49:54.9602501Z Secret source: Actions
+2026-12-29T10:49:54.9603700Z Cache mode: write
+2026-12-29T10:49:54.9604566Z Prepare workflow directory
+2026-12-29T10:49:54.9871625Z Prepare all required actions
+2026-12-29T10:49:54.9997225Z Complete job name: u2-m2-compressed-original-three-generic-r2
+2026-12-29T10:49:55.1156230Z ##[group]Run set -euo pipefail
+2026-12-29T10:49:55.1157127Z [36;1mset -euo pipefail[0m
+2026-12-29T10:49:55.1158062Z [36;1mumask 077[0m
+2026-12-29T10:49:55.1158988Z [36;1mtest "$RUNNER_OS" = Linux[0m
+2026-12-29T10:49:55.1160009Z [36;1mW=$(mktemp -d "$RUNNER_TEMP/h3-exact.XXXXXXXX")[0m
+2026-12-29T10:49:55.1160968Z [36;1mcd "$W"[0m
+2026-12-29T10:49:55.1163072Z [36;1mcurl --proto '=https' --tlsv1.2 -fsSL --retry 2 --max-time 100 "https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research/$CAPSULE_COMMIT/$CAPSULE_PATH" -o capsule.sh[0m
+2026-12-29T10:49:55.1165287Z [36;1mprintf '%s  capsule.sh\n' "$CAPSULE_SHA" | sha256sum -c -[0m
+2026-12-29T10:49:55.1166759Z [36;1mprintf 'capsule=%s pinned_commit=%s runner=%s\n' "$CAPSULE_ID" "$CAPSULE_COMMIT" "$RUNNER_NAME"[0m
+2026-12-29T10:49:55.1168115Z [36;1mnproc[0m
+2026-12-29T10:49:55.1168951Z [36;1mgrep -E '^Mem(Total|Available):' /proc/meminfo[0m
+2026-12-29T10:49:55.1169920Z [36;1mdf -k "$W"[0m
+2026-12-29T10:49:55.1170789Z [36;1mbash ./capsule.sh[0m
+2026-12-29T10:49:55.2326692Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-29T10:49:55.2327953Z env:
+2026-12-29T10:49:55.2328525Z   CAPSULE_ID: u2-m2-compressed-original-three-generic-r2
+2026-12-29T10:49:55.2329228Z   CAPSULE_COMMIT: cd9e965b402c1049278d387e9cc1e226c58aaa92
+2026-12-29T10:49:55.2330834Z   CAPSULE_PATH: Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/u2-m2-compressed-original-three-generic-consumers-Module-Prod-import-r2-dec29.sh
+2026-12-29T10:49:55.2332397Z   CAPSULE_SHA: bb0eb8b06e665772d9878805dd2c64295f4eb4268c1df11488137c9ad0aea9c7
+2026-12-29T10:49:55.2333358Z ##[endgroup]
+2026-12-29T10:49:55.4084617Z capsule.sh: OK
+2026-12-29T10:49:55.4085850Z capsule=u2-m2-compressed-original-three-generic-r2 pinned_commit=cd9e965b402c1049278d387e9cc1e226c58aaa92 runner=GitHub Actions 1000011319
+2026-12-29T10:49:55.4086991Z 4
+2026-12-29T10:49:55.4092260Z MemTotal:       16367500 kB
+2026-12-29T10:49:55.4093231Z MemAvailable:   15531860 kB
+2026-12-29T10:49:55.4107902Z Filesystem     1K-blocks     Used Available Use% Mounted on
+2026-12-29T10:49:55.4185158Z /dev/root      151263856 62278908  88968564  42% /
+2026-12-29T10:49:55.4224871Z /home/runner/work/_temp/u2-o1-exact-raw-only-source.pgSveEcw.tar.xz: OK
+2026-12-29T10:49:55.4872525Z EXACT_O1_REMOTE_SOURCE_MEMBER_READBACK 23
+2026-12-29T10:49:55.4964219Z ACTUAL-M2-GENERIC-FIRST3-EXACT-STANDARD-CLOSURE-RECEIPT.json: OK
+2026-12-29T10:49:55.4964990Z ACTUAL-M2-GENERIC-PLAN.json: OK
+2026-12-29T10:49:55.4965537Z ACTUAL-M2-PROD-EXACT-ADDITIONAL-FACETS-RECEIPT.json: OK
+2026-12-29T10:49:55.4968564Z ACTUAL-O1-EXACT-RAW-DIRECT-MINIMAL-SELECTOR-STANDARD-CLOSURE-RECEIPT.json: OK
+2026-12-29T10:49:55.4973833Z ACTUAL-O1-EXACT-RAW-DIRECT-STANDARD-CLOSURE-RECEIPT.json: OK
+2026-12-29T10:49:55.4974848Z ACTUAL-O1-R2-FIELD-EXACT-EXTRA-IMPORT-CLOSURE-RECEIPT.json: OK
+2026-12-29T10:49:55.4975544Z ACTUAL-O1-R3-BIGOPERATORS-PI-EXACT-EXTRA-CLOSURE-RECEIPT.json: OK
+2026-12-29T10:49:55.4978324Z ActualM2CompressedOriginalCellAndAllSharedRetractionCertificateRawFieldDirectDec29.audit.lean: OK
+2026-12-29T10:49:55.4980362Z ActualM2CompressedOriginalCellAndAllSharedRetractionCertificateRawFieldDirectDec29.lean: OK
+2026-12-29T10:49:55.4981547Z ActualM2OriginalFiniteCellSupportEvaluationCompletenessDec29.audit.lean: OK
+2026-12-29T10:49:55.4982392Z ActualM2OriginalFiniteCellSupportEvaluationCompletenessDec29.lean: OK
+2026-12-29T10:49:55.4983498Z ActualM2OriginalMultipleSharedColumnsSameMarkedBlockAnnihilatorDec29.audit.lean: OK
+2026-12-29T10:49:55.4984420Z ActualM2OriginalMultipleSharedColumnsSameMarkedBlockAnnihilatorDec29.lean: OK
+2026-12-29T10:49:55.4985155Z H3-Actual-O1-RawFieldDirect-bridge1-R3-Dec29.tar.xz: OK
+2026-12-29T10:49:55.4985742Z H3-Actual-O1-RawFieldDirect-selected-Dec29.tar.xz: OK
+2026-12-29T10:49:55.4986341Z pack-actual-M2-generic-only-phase-receipt-dec29.py: OK
+2026-12-29T10:49:55.4986918Z restore-bridge1-actual-load-only-dec29.py: OK
+2026-12-29T10:49:55.4987823Z restore-selected-original-raw-direct-accepted-load-only-dec29.py: OK
+2026-12-29T10:49:55.4988485Z run-one-O1-remote-2_5GiB-only-dec29.py: OK
+2026-12-29T10:49:55.4989169Z run-only-new-actual-M2-three-compressed-generic-original-consumers-dec29.sh: OK
+2026-12-29T10:49:55.4990098Z verify-M2-generic-first3-exact-standard-closure-dec29.py: OK
+2026-12-29T10:49:55.4991376Z verify-actual-fixed-standard-object-closure-from-prior-SHA-dec29.py: OK
+2026-12-29T10:49:55.4993660Z H3target=M2-compressed-original-3-generic-same-roster-actual-proof-only run=52504549702 work=/home/runner/work/_temp/h3-actual-o1-three-remote.dbW6acsC
+2026-12-29T10:49:57.0376644Z runtime.tar.zst: OK
+2026-12-29T10:50:04.9361244Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-29T10:50:04.9362368Z /home/runner/work/_temp/h3-actual-o1-three-remote.dbW6acsC/lean-4.33.1-linux/bin/leanchecker
+2026-12-29T10:50:13.2775730Z lake-manifest.json: OK
+2026-12-29T10:50:13.2776388Z lean-toolchain: OK
+2026-12-29T10:50:14.1237764Z info: plausible: cloning https://github.com/leanprover-community/plausible
+2026-12-29T10:50:14.6901428Z info: plausible: checking out revision 'b7eb3304aeae834b12dda98993a37f6a41f6f0bb'
+2026-12-29T10:50:14.7151671Z info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+2026-12-29T10:50:15.5452181Z info: LeanSearchClient: checking out revision '5f4d51b81cbd3f6b32b156bfad9056621a040404'
+2026-12-29T10:50:15.6685619Z info: importGraph: cloning https://github.com/leanprover-community/import-graph
+2026-12-29T10:50:16.6491550Z info: importGraph: checking out revision '16f02aa7642864af59f1ff0e384a015994db9118'
+2026-12-29T10:50:16.6664802Z info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+2026-12-29T10:50:17.1520459Z info: proofwidgets: checking out revision '4be2e3d5087eeb272cf5a8853b8f9dd025ef5957'
+2026-12-29T10:50:17.6439041Z info: aesop: cloning https://github.com/leanprover-community/aesop
+2026-12-29T10:50:18.0986316Z info: aesop: checking out revision '3448c0bcc5ce01b2d1546e483ec3620e32df3d0e'
+2026-12-29T10:50:18.1158122Z info: Qq: cloning https://github.com/leanprover-community/quote4
+2026-12-29T10:50:18.4369605Z info: Qq: checking out revision '92c15be17b7caf78c2ad767ec40f89052d908d81'
+2026-12-29T10:50:18.4499195Z info: batteries: cloning https://github.com/leanprover-community/batteries
+2026-12-29T10:50:21.5492038Z info: batteries: checking out revision '4488d40d070b9700d4d5a6aa342f0d40c31b2a2d'
+2026-12-29T10:50:21.5826504Z info: Cli: cloning https://github.com/leanprover/lean4-cli
+2026-12-29T10:50:21.8481757Z info: Cli: checking out revision '6130a47896ce867c6a4a55373441e59e565bad0f'
+2026-12-29T10:50:22.1672674Z ✔ [1/5] Built Cache.Cli (243ms)
+2026-12-29T10:50:22.6606177Z ✔ [3/10] Built Cache.Lean (294ms)
+2026-12-29T10:50:23.2611952Z ✔ [5/11] Built Batteries.Tactic.OpenPrivate (644ms)
+2026-12-29T10:50:23.5615067Z ✔ [6/11] Built Cache.Infra (290ms)
+2026-12-29T10:50:24.5615518Z ✔ [7/12] Built Cache.IO (1.0s)
+2026-12-29T10:50:25.1626160Z ✔ [9/26] Built Cache.Hashing (624ms)
+2026-12-29T10:50:26.6633692Z ✔ [10/26] Built Cache.Requests (1.4s)
+2026-12-29T10:50:26.7635032Z ✔ [11/26] Built Cache.Cli:c.o (97ms)
+2026-12-29T10:50:26.8637166Z ✔ [12/26] Built Cache.Lean:c.o (111ms)
+2026-12-29T10:50:27.7648365Z ✔ [13/26] Built Batteries.Tactic.OpenPrivate:c.o (876ms)
+2026-12-29T10:50:28.8659477Z ✔ [14/26] Built Cache.IO:c.o (1.1s)
+2026-12-29T10:50:29.1662231Z ✔ [15/26] Built Cache.Hashing:c.o (319ms)
+2026-12-29T10:50:29.3665486Z ✔ [16/26] Built Cache.Infra:c.o (160ms)
+2026-12-29T10:50:31.3687626Z ✔ [17/26] Built Cache.Requests:c.o (2.0s)
+2026-12-29T10:50:31.7691257Z ✔ [18/26] Built Cache.Marker (466ms)
+2026-12-29T10:50:31.8693160Z ✔ [19/26] Built Cache.Marker:c.o (88ms)
+2026-12-29T10:50:32.4698256Z ✔ [20/26] Built Cache.Query (550ms)
+2026-12-29T10:50:32.6700868Z ✔ [21/26] Built Cache.Query:c.o (220ms)
+2026-12-29T10:50:33.1706116Z ✔ [22/26] Built Cache.Warning (534ms)
+2026-12-29T10:50:33.3709221Z ✔ [23/26] Built Cache.Warning:c.o (190ms)
+2026-12-29T10:50:34.2717248Z ✔ [24/26] Built Cache.Main (893ms)
+2026-12-29T10:50:34.9725547Z ✔ [25/26] Built Cache.Main:c.o (702ms)
+2026-12-29T10:50:35.6733426Z ✔ [26/26] Built cache:exe (657ms)
+2026-12-29T10:50:38.1743385Z Current branch: HEAD
+2026-12-29T10:50:38.1743878Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-12-29T10:50:38.1744856Z Attempting to download 861 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+2026-12-29T10:50:39.0349596Z 
+2026-12-29T10:50:39.1355672Z Downloaded: 1 file(s) [attempted 1/861 = 0%, 48 KB/s], Decompressed: 0
+2026-12-29T10:50:39.2364241Z Downloaded: 173 file(s) [attempted 173/861 = 20%, 2422 KB/s], Decompressed: 11
+2026-12-29T10:50:39.3348981Z Downloaded: 342 file(s) [attempted 342/861 = 39%, 945 KB/s], Decompressed: 40
+2026-12-29T10:50:39.4364380Z Downloaded: 551 file(s) [attempted 551/861 = 63%, 1721 KB/s], Decompressed: 40
+2026-12-29T10:50:39.5784108Z Downloaded: 746 file(s) [attempted 746/861 = 86%, 387 KB/s], Decompressed: 40
+2026-12-29T10:50:39.5785595Z Downloaded: 860 file(s) [attempted 860/861 = 99%, 4730 KB/s], Decompressed: 40
+2026-12-29T10:50:39.5786242Z Downloaded: 861 file(s) [attempted 861/861 = 100%, 4730 KB/s], Decompressed: 40
+2026-12-29T10:50:41.3634055Z Decompressed 861 file(s)
+2026-12-29T10:50:41.3634545Z Already decompressed 861 file(s)
+2026-12-29T10:50:43.0531629Z ACTUAL_STANDARD_COLD_EXACT_FACETS 5166 BAD 0
+2026-12-29T10:50:43.0532541Z []
+2026-12-29T10:50:43.0867989Z ACTUAL_ORIGINAL_SELECTOR_RESTORED_EXACT_PRIOR_TYPE_STD3_K_LOAD_ONLY 13 465bf09a9e7d42a1286683478182d3adb133b8c3e18351193fb3ac55687f9be7
+2026-12-29T10:50:43.1230835Z ACTUAL_BRIDGE1_RESTORED_EXACT_PRIOR_STRICT_TYPE_STD3_K_LOAD_ONLY 16 fb2c064620b65075ae91d62046dd80858896e74cc44e4763c502d98992d98128
+2026-12-29T10:50:44.4177500Z ACTUAL_SINGLE_PROCESS {"command": ["/home/runner/work/_temp/h3-actual-o1-three-remote.dbW6acsC/lean-4.33.1-linux/bin/lean", "-j1", "-M2200", "-DwarningAsError=true", "-Ddebug.skipKernelTC=false", "-o", "ActualM2OriginalFiniteCellSupportEvaluationCompletenessDec29.olean", "ActualM2OriginalFiniteCellSupportEvaluationCompletenessDec29.lean"], "exit": 0, "wall_s": 1.268, "peak_rss_bytes": 1816092672, "termination": null, "min_available_before_KiB": 7000000}
+2026-12-29T10:50:44.4180390Z 'RectangularH3.Gale.actual_original_M2_full_evaluation_completeness_from_selected_cell_retraction_and_actual_complement_marks_dec29' depends on axioms: [propext,
+2026-12-29T10:50:44.4181606Z  Classical.choice,
+2026-12-29T10:50:44.4181851Z  Quot.sound]
+2026-12-29T10:50:44.4181990Z 
+2026-12-29T10:50:44.4477155Z ACTUAL_M2_RAW_UNACCEPTED_BEFORE_TYPE_K ActualM2OriginalFiniteCellSupportEvaluationCompletenessDec29 216776 60b4e47fea28ca58a7fd5fc9a8dc90a7fb5689958ede296838e6b1ebf1b31df6
+2026-12-29T10:50:45.5301769Z ACTUAL_SINGLE_PROCESS {"command": ["/home/runner/work/_temp/h3-actual-o1-three-remote.dbW6acsC/lean-4.33.1-linux/bin/lean", "-j1", "-M2200", "-DwarningAsError=true", "-Ddebug.skipKernelTC=false", "ActualM2OriginalFiniteCellSupportEvaluationCompletenessDec29.audit.lean"], "exit": 0, "wall_s": 1.056, "peak_rss_bytes": 1795284992, "termination": null, "min_available_before_KiB": 7000000}
+2026-12-29T10:50:45.5304513Z 'RectangularH3.Gale.actual_original_M2_full_evaluation_completeness_from_selected_cell_retraction_and_actual_complement_marks_dec29' depends on axioms: [propext,
+2026-12-29T10:50:45.5305332Z  Classical.choice,
+2026-12-29T10:50:45.5305548Z  Quot.sound]
+2026-12-29T10:50:45.5305681Z 
+2026-12-29T10:50:48.2678244Z ACTUAL_SINGLE_PROCESS {"command": ["/home/runner/work/_temp/h3-actual-o1-three-remote.dbW6acsC/lean-4.33.1-linux/bin/leanchecker", "-v", "ActualM2OriginalFiniteCellSupportEvaluationCompletenessDec29"], "exit": 0, "wall_s": 2.711, "peak_rss_bytes": 1585201152, "termination": null, "min_available_before_KiB": 7000000}
+2026-12-29T10:50:48.2680050Z replaying ActualM2OriginalFiniteCellSupportEvaluationCompletenessDec29
+2026-12-29T10:50:48.2680455Z 
+2026-12-29T10:50:48.4122771Z Traceback (most recent call last):
+2026-12-29T10:50:48.4123693Z   File "/home/runner/work/_temp/u2-o1-exact-raw-only-source.pgSveEcw/pack-actual-M2-generic-only-phase-receipt-dec29.py", line 25, in <module>
+2026-12-29T10:50:48.4125765Z     files={n:(p/n).read_bytes()for n in [raw.name,source,mod+'.audit.lean']+lognames+[x+'.receipt.json'for x in lognames]+['ACTUAL-M2-GENERIC-PLAN.json','actual-standard-facets-check.log','REMOTE-SOURCE-PIN.txt','ACTUAL-O1-R2-FIELD-EXACT-EXTRA-IMPORT-CLOSURE-RECEIPT.json','ACTUAL-O1-R3-BIGOPERATORS-PI-EXACT-EXTRA-CLOSURE-RECEIPT.json','ACTUAL-M2-GENERIC-FIRST3-EXACT-STANDARD-CLOSURE-RECEIPT.json','ACTUAL-M2-PROD-EXACT-ADDITIONAL-FACETS-RECEIPT.json','H3-Actual-M2-Generic-selected-Dec29.tar.xz','H3-Actual-M2-Generic-bridge1-R3-Dec29.tar.xz']}
+2026-12-29T10:50:48.4127499Z              ^^^^^^^^^^^^^^^^^^
+2026-12-29T10:50:48.4127768Z   File "/usr/lib/python3.12/pathlib.py", line 1021, in read_bytes
+2026-12-29T10:50:48.4145369Z     with self.open(mode='rb') as f:
+2026-12-29T10:50:48.4145755Z          ^^^^^^^^^^^^^^^^^^^^
+2026-12-29T10:50:48.4146114Z   File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+2026-12-29T10:50:48.4147185Z     return io.open(self, mode, buffering, encoding, errors, newline)
+2026-12-29T10:50:48.4147630Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-29T10:50:48.4148470Z FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/_temp/u2-o1-exact-raw-only-source.pgSveEcw/H3-Actual-M2-Generic-selected-Dec29.tar.xz'
+2026-12-29T10:50:48.4295536Z ##[error]Process completed with exit code 1.
+2026-12-29T10:50:48.4420474Z Cleaning up orphan processes
