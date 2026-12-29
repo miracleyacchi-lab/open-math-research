@@ -1,0 +1,71 @@
+name: H3 original FA Screen705 lower13 R3 observed raw numeral only prior wrapper11 load-only
+on:
+  push:
+    branches:
+      - research/rect-h3-global-lean-plan-20261219
+    paths:
+      - Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Triggers/fa-original-screen705-lower13-R3-observed-raw-numeral-wrapper11-load-only-once-dec29.txt
+concurrency:
+  group: h3-original-fa-screen705-lower13-R3-exact-native-no-root-once-dec29
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  actual-lower13-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions:
+      contents: read
+    steps:
+      - name: Exact root-authorized one-time marker and immutable source inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          unset GH_TOKEN GITHUB_TOKEN
+          test "$GITHUB_REPOSITORY" = miracleyacchi-lab/open-math-research
+          test "$GITHUB_REF_NAME" = research/rect-h3-global-lean-plan-20261219
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          raw=https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research
+          root=Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 2 --connect-timeout 30 --max-time 120 "$raw/$GITHUB_SHA/$root/Triggers/fa-original-screen705-lower13-R3-observed-raw-numeral-wrapper11-load-only-once-dec29.txt" -o "$RUNNER_TEMP/lower13-activate.txt"
+          printf '%s  %s\n' ae321655d608825df3821474e5b13f840068e501fb102f9f0991308a86aecdbf "$RUNNER_TEMP/lower13-activate.txt" | sha256sum -c -
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 2 --connect-timeout 30 --max-time 120 "$raw/$GITHUB_SHA/$root/launch-actual-fa-original-screen705-lower13-R3-raw-numeral-wrapper11-load-only-no-root-dec29.sh" -o "$RUNNER_TEMP/lower13-math.sh"
+          printf '%s  %s\n' 76423252c6a4b118beaa71f6f77145fafc7020e0c85396e44f869f8e1c1330d6 "$RUNNER_TEMP/lower13-math.sh" | sha256sum -c -
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 2 --connect-timeout 30 --max-time 120 "$raw/$GITHUB_SHA/$root/collect-actual-lower13-R3-kernel14-only-no-root-dec29.py" -o "$RUNNER_TEMP/lower13-collect.py"
+          printf '%s  %s\n' 361490779eae19bb3c56d5635127af87dcab2e0340974eb41586b8932ae8ec16 "$RUNNER_TEMP/lower13-collect.py" | sha256sum -c -
+      - name: Actual historical e30 cold25 raw-only plus accepted U4 prefix6 sharedAB then actual wrapper11 load-only and NEW doCheck14 only
+        id: math
+        shell: bash
+        timeout-minutes: 145
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          bash "$RUNNER_TEMP/lower13-math.sh"
+      - name: Always collect accepted stage independently and separate diagnostics
+        id: collect
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          if [[ ! -f "$RUNNER_TEMP/lower13-collect.py" ]];then echo 'ready=0' >> "$GITHUB_OUTPUT";exit 0;fi
+          python3 "$RUNNER_TEMP/lower13-collect.py"
+      - name: Return exact accepted new proof capsules only, no root
+        if: ${{ always() && steps.collect.outputs.ready == '1' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: actual-fa-screen705-lower13-R3-kernel14-accepted-${{ github.run_id }}
+          path: ${{ runner.temp }}/lower13-actual-accepted-return/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - name: Return exact source and validation diagnostics separately, no acceptance inferred
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: actual-fa-screen705-lower13-R3-diagnostics-${{ github.run_id }}
+          path: ${{ runner.temp }}/lower13-actual-diagnostics-return/
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 1
