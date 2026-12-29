@@ -1,2 +1,2 @@
-# Checkpoint 0162
-2026-12-30 04:10 JST. Written independent all fixed δ≥0, fixed ℓ≥2 smaller dimensions all ≥27, eventual all ranks both parity; no 6D or unsupported low child assumption. Written independent universal K>e cross+actual regular partial rank PASS; K=e separate. Refresh main ledgers with f1, c5 full j2 and other scopes. No global AOP or Lean.
+# Checkpoint 0163
+2026-12-30 04:13 JST. Signed short-core high f≥2 actual shared pencil independently PASS exact charge/aspect gates. Preserve universal K=e actual partial rank, bounded-normal fixed-rank all f union, and broader one-large-factor fixed-gap synthesis sources as independent-audit candidates. No arbitrary remaining range promotion; no global AOP/Lean.
