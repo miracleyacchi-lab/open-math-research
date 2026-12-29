@@ -183,3 +183,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0261 9182ec56390eae45d16fd62f218d8ec069f3faee root independent actual multi-slot and nonperfect pooling. 0262 minimum-axis182 DAG, tiny scalar check, new structural candidate sources.
 
 - 0262 034eb87e2c37fecbfb1f457db23c2d2a397166d7 integrated 182 DAG and candidates. 0263 root mixed-radix and five-control mathematical PASS.
+
+- 0263 202a89c5eae7ea4c46c6855d19d46d3f74b5eacc independent mixed-radix and five-control. 0264 BRAID182 immutable V2 correction, 161 three-group draft.

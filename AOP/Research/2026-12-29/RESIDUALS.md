@@ -325,3 +325,5 @@ At 03:15 JST arbitrary chosen-axis c≥2 one-extra all-room induction independen
 07:17 JST: full minimum-axis 182 integrated paper DAG, near-aspect upper-half V2, and independently checked 14,106 tiny-gap scalar cases saved; full geometric and integrated audit remains. New 161 short/square, five-control multipuncture perfect, and mixed-radix maximal q−1 physical quotient drafts saved as candidates, not accepted global results.
 
 07:18 JST: root independent mathematical PASS for mixed-radix maximal q−1 quotient and five-control multipunctured perfect family, exact stated packet or width gates only; higher-degree code additive candidate recorded separately. Full 182 integration audit pending; scalar 14,106/14,106 pass.
+
+07:19 JST: threshold182 early BRAID immutable V2 fixes a false loose intermediate bound using sharper sqrt(100a/3+3)+2<a/2−5 at a≥182. No scope change, final integrated audit pending. Threshold161 early 3-group structural draft remains candidate.
