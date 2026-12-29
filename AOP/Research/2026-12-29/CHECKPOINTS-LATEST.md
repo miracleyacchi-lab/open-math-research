@@ -61,3 +61,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0187 be1d4c3abd06f836e4a4b5760c8609b44fa6c182 independent arbitrary ell≥5 quadratic, root known boundary/unbalanced PASS,20/20. 0188 signed very-wide independent PASS, threshold450 root arithmetic, exact special W2888 certificate and root mathematical review, ledger final large-a lower union.
 
 - 0188 a58206f7b16de24ee69cec631cb41bb385daad2b signed very-wide, threshold450, entire a≥100000 true lower, W2888 actual minor and transfer,28/28. 0189 divisible-slope all signs independent PASS, even ell4 low root mathematical PASS, conditional off-divisible source, ledger.
+
+- 0189 5ee8faebf9217fca13fd52744c39bc308571d8a9 independent divisible offsets all signs, even ell4 low root review, conditional offdiv source,20/20. 0190 mixed-type t0 actual core+tail extension independent root review, signed gaps1..6 threshold30000 candidate, ledger.

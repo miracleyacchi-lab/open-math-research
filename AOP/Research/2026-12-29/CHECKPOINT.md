@@ -1,2 +1,2 @@
-# Checkpoint 0189
-Independent half/divisible slopes c=bj+1 all signs actual gates PASS; root even fixed ell4 low-gap actual mixed bases and dual transfer PASS. Conditional off-divisible single-source relation restriction only. No full AOP/Lean.
+# Checkpoint 0190
+Root independently reviewed genuine mixed-type t0 core all weighted signs and arbitrary h-tail residue extension, under prior audited grouping. Exact no-width fixed rank at S≥h+2 and S≡2 mod h, m≥3; t>0 open. Long gaps1..6 threshold30000 candidate archived. No full AOP/Lean.

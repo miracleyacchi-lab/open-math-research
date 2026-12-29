@@ -86,3 +86,5 @@ Verified arbitrary-a true floor band a≥4000,b≥a,16≤t,c<2b; controlled smal
 04:55 JST all ordered strict rectangular balanced three-factor formats with a≥100000 now true lower critical rank, all aspect ratios, independent signed outer-code final residual closure. Signed very-wide strip itself broadened to a≥450,b≥10^5a,7b/4≤c≤3b (independent geometry + root exact arithmetic). Prior true upper remains a separately labelled paper dependency. Special four small factors W=(2,8,8,8) all ranks quadratic after exact independent physical rank22 witness. AOP global remains open.
 
 04:57 JST grouped many-factor distinct-site offsets c=bj+1 arbitrary b≥2,j≥2, both critical signs including perfect, independently audited under explicit broad actual-chart conditions. Even fixed four-small-factor W low gaps now all ranks eventual; high separate. Full AOP open.
+
+04:59 JST for any m≥3 physical base factors, S≥h+2 and S≡2 mod h, fixed rank R_h=N−S−h expected for every last dimension d, no wide axis requirement, root independently checked actual mixed-type construction. General all residues/global open.
