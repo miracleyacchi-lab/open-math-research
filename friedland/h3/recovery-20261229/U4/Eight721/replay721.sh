@@ -8,4 +8,4 @@ sha256sum -c --quiet Seven709.PASS
 cp "$src"/work/*.lean .
 read -r -a mods < "$src/ORDER721"
 ./check "${mods[@]}"
-sha256sum -c --quiet Seven721.PASS
+sha256sum -c --quiet Eight721.PASS
