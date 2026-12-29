@@ -147,3 +147,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0243 33e663144046e91185e98b5b87334cf700d73fb3 24/24 adaptive offset gate independent and odd cube literal. 0244 proportional/packet independent corroboration and bipartite all-width Hall candidate.
 
 - 0244 1ef9fd37c9609b5a98d06f07bcfb02242edd6b68 16/16 independent proportional/packet corroboration and mixed all-width Hall candidate. 0245 general even q>w actual perfect seed root review.
+
+- 0245 e910506adbbced9e194b66765aaf74cf718ae603 16/16 general even actual far-perfect seed. 0246 independent corroboration appended and threshold250 8492 exact scalar checks.

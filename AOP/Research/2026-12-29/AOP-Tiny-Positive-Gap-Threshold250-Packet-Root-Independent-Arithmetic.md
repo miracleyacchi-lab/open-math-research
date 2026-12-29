@@ -1,0 +1,2 @@
+# Exact finite scalar packet audit only, 06:35 JST
+Root independent explicit sorted star list implementation at parity-minimum B for each actual six overflow cap classes. Exact integer bounds, alternate first paired packet search (no actual tensor/format scan), monotone plain-size, group counts, per-star greedy slack and total actual degree. 8492/8492 match. Minimum slacks30/78/364/124/23/80, alternate counts0/188/0/12/0/83, max filled24/36/24/33/16/29, max plain3/6/5/6/3/6. Geometry/coverage t1–6 threshold250 source independent review pending. No Lean.
