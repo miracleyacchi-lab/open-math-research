@@ -211,3 +211,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0275 a89c3bd3d9a67e00db084df0a0d5864d19e6cf3e final independent half-balance and a3/outside density root PASS. 0276 partial-gauge root PASS and shortened FOLDED candidate.
 
 - 0276 6cf44f2757f541659185a60b9349a2b4b399721d partial gauge fixed cross PASS and FOLDED candidate. 0277 BC arbitrary shape balanced root PASS and min161 near/a3 mixed candidate sources.
+
+- 0277 1141691723917fa8f7fc328f38a9b900a717aad4 BC arbitrary shape and all counts perfect PASS, near161/a3 candidates. 0278 far ranks explicit and arbitrary slopes perfect root PASS; min161 DAG candidate.
