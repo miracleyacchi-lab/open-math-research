@@ -1,2 +1,2 @@
-# Checkpoint 0226
-Threshold400 upper-half conditional synthesis, required revised private slot independence and old physical domain review. All-binary rank-one lifts remove grouped purity obstacle for harmonic baseline only; expected critical remains open. No global AOP or Lean.
+# Checkpoint 0227
+Whole odd ell2 p≥m≥3,p≥5 uniform quadratic all-gap/all-ranks independent mathematical PASS, excludes W33 and finite smaller a. Actual C3 proposed projected primal marker has independent GF31 nine-frame certificate determinant1, symbolic lifting audit pending. No Lean/global AOP.

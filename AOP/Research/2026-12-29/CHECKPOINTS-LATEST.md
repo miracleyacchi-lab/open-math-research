@@ -109,3 +109,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0224 81553f03f06a31f7012e7ad381ca63edb2579d97 26/26 independent q1 odd-width, W33 transfer, mixed conditional sources. 0225 threshold400 components and arbitrary-order harmonic baseline (candidates; exact critical excluded).
 
 - 0225 8054f159c0bdecf407e80c85df3d941385c4604d 22/22 threshold400 component drafts and arbitrary-order harmonic. 0226 upper-half400 conditional synthesis, partial-folded V2 root physical review, all-binary harmonic lift.
+
+- 0226 4542fb467e31823c80c0490d1bc7520ec8c4d839 20/20 corrected partial folded and conditional upper-half400/all-binary harmonic. 0227 complete odd ell2 at least5 independent and C3 local GF31 double-pole regression + symbolic candidate.
