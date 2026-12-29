@@ -1,0 +1,3 @@
+# Reflexive RoomOne acceptance
+
+Independent mathematical audit PASS on full R≥1 reflexive room1 theorem within explicit C0,C1,B, actual osculating size and dimension gates; actual all-ternary primitive room-one infinite family now closed. Exact codim≥3 rank drop of true quotient, reflexive graded module, UFD/divisor uniform parameter count and prior audited true 3 higher-order repairs, no generic surrogate. Relaxed fiber endpoint broadening source is a new draft pending independent audit, especially h>k and k=0. Room1 generic theorem still scoped, not all cases. General arbitrary-axis/any factor focus direction now replaces individual min7+ enumeration.
