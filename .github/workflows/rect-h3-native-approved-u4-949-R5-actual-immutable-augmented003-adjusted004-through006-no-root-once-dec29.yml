@@ -1,0 +1,244 @@
+name: H3 actual U4 949 R5 immutable augmented 003 and adjusted 004 through 006
+on:
+  push:
+    branches:
+      - research/rect-h3-global-lean-plan-20261219
+    paths:
+      - Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Triggers/u4-approved-original949-R5-actual-immutable-augmented003-adjusted004-through006-no-root-once-dec29.txt
+concurrency:
+  group: h3-u4-approved-original949-R5-actual-immutable-augmented003-adjusted004-through006-no-root-once-dec29
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  math-native-one-cold-u4-949:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    permissions:
+      contents: read
+    outputs:
+      ready: ${{ steps.collect.outputs.ready }}
+    steps:
+      - name: Exact one-time activation and immutable outer source
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          unset GITHUB_TOKEN GH_TOKEN
+          test "$GITHUB_REPOSITORY" = miracleyacchi-lab/open-math-research
+          test "$GITHUB_REF_NAME" = research/rect-h3-global-lean-plan-20261219
+          raw=https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research
+          root=Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --max-time 120 "$raw/$GITHUB_SHA/$root/Triggers/u4-approved-original949-R5-actual-immutable-augmented003-adjusted004-through006-no-root-once-dec29.txt" -o "$RUNNER_TEMP/u4-949-activation.txt"
+          printf '%s  %s\n' 'adb0e78a8889ac6a9c245982fdb5da48b9f299f2b7de333671e0d614f3fcc6d2' "$RUNNER_TEMP/u4-949-activation.txt" | sha256sum -c -
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --max-time 120 "$raw/$GITHUB_SHA/$root/launch-u4-approved949-R5-exact-augmented003-Adjusted004-through006-historical-e30-dec29.sh" -o "$RUNNER_TEMP/u4-949-math.sh"
+          printf '%s  %s\n' 'd3de3c3bd51ddfa3ed8b3fdf29a69eeffa9434f36fa1880bff8d95a03c202de6' "$RUNNER_TEMP/u4-949-math.sh" | sha256sum -c -
+      - name: Exact historical e30a restore, three accepted SCCs and actual inventory load-only
+        id: native-math
+        shell: bash
+        timeout-minutes: 35
+        run: |
+          set -euo pipefail
+          unset GITHUB_TOKEN GH_TOKEN
+          bash "$RUNNER_TEMP/u4-949-math.sh"
+      - name: Actual immutable SCC003 augmentation old500 preserved plus exactly new independent-K recursor, new object independent K
+        shell: bash
+        timeout-minutes: 36
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          source "$RUNNER_TEMP/h3-u4-native949-R5-actual-range-env.sh"
+          export LEAN_NUM_THREADS=1
+          test -x "$LEAN_FIXED_BIN/lean"
+          fixed_bin="$(realpath "$LEAN_FIXED_BIN")"
+          fixed_sysroot="$(realpath "$fixed_bin/..")"
+          test -d "$fixed_sysroot/lib/lean"
+          test "$(realpath "$(env -u LEAN_SYSROOT "$fixed_bin/lean" --print-prefix)")" = "$fixed_sysroot"
+          export PATH="$fixed_bin:$PATH" LEAN_SYSROOT="$fixed_sysroot"
+          test "$(realpath "$(command -v lean)")" = "$(realpath "$fixed_bin/lean")"
+          v="$(lean --version)"
+          case "$v" in *"version 4.33.1,"*"commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6"*) ;; *) exit 9;; esac
+          test "$(realpath "$(lean --print-prefix)")" = "$fixed_sysroot"
+          printf 'ACTUAL_FIXED_RUNTIME_PATH_GUARD %s\n' "$v"
+          printf 'ACTUAL_FIXED_RUNTIME_PREFIX_MATCH %s\n' "$fixed_sysroot"
+          bash "$H3_R3_NEXT_SOURCE_DIR/RUN_ONLY_ACTUAL_AUGMENTED003_OR_ADJUSTED004_STAGE_NO_ROOT.sh" augment
+      - name: Immediate artifact for independently accepted new augmented SCC003
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: actual-native-u4-949-R5-augmented-003-${{ github.run_id }}
+          path: ${{ runner.temp }}/h3-u4-native949-R5-augmentation-accepted/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - name: Actual adjusted exact SCC004 original499 stock, standard3, raw audit and independent K
+        shell: bash
+        timeout-minutes: 36
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          source "$RUNNER_TEMP/h3-u4-native949-R5-actual-range-env.sh"
+          export LEAN_NUM_THREADS=1
+          test -x "$LEAN_FIXED_BIN/lean"
+          fixed_bin="$(realpath "$LEAN_FIXED_BIN")"
+          fixed_sysroot="$(realpath "$fixed_bin/..")"
+          test -d "$fixed_sysroot/lib/lean"
+          test "$(realpath "$(env -u LEAN_SYSROOT "$fixed_bin/lean" --print-prefix)")" = "$fixed_sysroot"
+          export PATH="$fixed_bin:$PATH" LEAN_SYSROOT="$fixed_sysroot"
+          test "$(realpath "$(command -v lean)")" = "$(realpath "$fixed_bin/lean")"
+          v="$(lean --version)"
+          case "$v" in *"version 4.33.1,"*"commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6"*) ;; *) exit 9;; esac
+          test "$(realpath "$(lean --print-prefix)")" = "$fixed_sysroot"
+          printf 'ACTUAL_FIXED_RUNTIME_PATH_GUARD %s\n' "$v"
+          printf 'ACTUAL_FIXED_RUNTIME_PREFIX_MATCH %s\n' "$fixed_sysroot"
+          bash "$H3_R3_NEXT_SOURCE_DIR/RUN_ONLY_ACTUAL_AUGMENTED003_OR_ADJUSTED004_STAGE_NO_ROOT.sh" fourth
+      - name: Immediate artifact for independently accepted SCC 004
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: actual-native-u4-949-R5-SCC-004-${{ github.run_id }}
+          path: ${{ runner.temp }}/h3-u4-native949-R5-shard-004-accepted/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - name: Actual new exact SCC 005 stock, standard3, raw audit and independent K
+        shell: bash
+        timeout-minutes: 36
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          source "$RUNNER_TEMP/h3-u4-native949-R5-actual-range-env.sh"
+          export LEAN_NUM_THREADS=1
+          test -x "$LEAN_FIXED_BIN/lean"
+          fixed_bin="$(realpath "$LEAN_FIXED_BIN")"
+          fixed_sysroot="$(realpath "$fixed_bin/..")"
+          test -d "$fixed_sysroot/lib/lean"
+          test "$(realpath "$(env -u LEAN_SYSROOT "$fixed_bin/lean" --print-prefix)")" = "$fixed_sysroot"
+          export PATH="$fixed_bin:$PATH" LEAN_SYSROOT="$fixed_sysroot"
+          test "$(realpath "$(command -v lean)")" = "$(realpath "$fixed_bin/lean")"
+          v="$(lean --version)"
+          case "$v" in *"version 4.33.1,"*"commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6"*) ;; *) exit 9;; esac
+          test "$(realpath "$(lean --print-prefix)")" = "$fixed_sysroot"
+          printf 'ACTUAL_FIXED_RUNTIME_PATH_GUARD %s\n' "$v"
+          printf 'ACTUAL_FIXED_RUNTIME_PREFIX_MATCH %s\n' "$fixed_sysroot"
+          bash "$H3_R3_NEXT_SOURCE_DIR/RUN_ONE_ACTUAL_949_NEXT_APPROVED_SCC_LOAD_PRIOR_ONLY_NO_ROOT.sh" 5
+      - name: Immediate artifact for independently accepted SCC 005
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: actual-native-u4-949-R4-SCC-005-${{ github.run_id }}
+          path: ${{ runner.temp }}/h3-u4-native949-R4-shard-005-accepted/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - name: Actual new exact SCC 006 stock, standard3, raw audit and independent K
+        shell: bash
+        timeout-minutes: 36
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          source "$RUNNER_TEMP/h3-u4-native949-R5-actual-range-env.sh"
+          export LEAN_NUM_THREADS=1
+          test -x "$LEAN_FIXED_BIN/lean"
+          fixed_bin="$(realpath "$LEAN_FIXED_BIN")"
+          fixed_sysroot="$(realpath "$fixed_bin/..")"
+          test -d "$fixed_sysroot/lib/lean"
+          test "$(realpath "$(env -u LEAN_SYSROOT "$fixed_bin/lean" --print-prefix)")" = "$fixed_sysroot"
+          export PATH="$fixed_bin:$PATH" LEAN_SYSROOT="$fixed_sysroot"
+          test "$(realpath "$(command -v lean)")" = "$(realpath "$fixed_bin/lean")"
+          v="$(lean --version)"
+          case "$v" in *"version 4.33.1,"*"commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6"*) ;; *) exit 9;; esac
+          test "$(realpath "$(lean --print-prefix)")" = "$fixed_sysroot"
+          printf 'ACTUAL_FIXED_RUNTIME_PATH_GUARD %s\n' "$v"
+          printf 'ACTUAL_FIXED_RUNTIME_PREFIX_MATCH %s\n' "$fixed_sysroot"
+          bash "$H3_R3_NEXT_SOURCE_DIR/RUN_ONE_ACTUAL_949_NEXT_APPROVED_SCC_LOAD_PRIOR_ONLY_NO_ROOT.sh" 6
+      - name: Immediate artifact for independently accepted SCC 006
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: actual-native-u4-949-R4-SCC-006-${{ github.run_id }}
+          path: ${{ runner.temp }}/h3-u4-native949-R4-shard-006-accepted/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - name: Collect actual contiguous accepted prefix only, even if next shard failed
+        id: collect
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          env="$RUNNER_TEMP/h3-u4-native949-R5-actual-range-env.sh"
+          p="$RUNNER_TEMP/h3-u4-native949-R5-augmented003-004-006-exact-partial-early-return"
+          if [[ ! -f "$env" ]];then echo 'ready=0' >> "$GITHUB_OUTPUT";exit 0;fi
+          source "$env"
+          python3 "$H3_R3_NEXT_SOURCE_DIR/PackageActualAugmented003AndAdjusted004Dec29.py" aggregate "$H3_WORK_NEW" "$H3_R3_SOURCE_PACK" "$H3_R3_NEXT_SOURCE_PACK" "$RUNNER_TEMP" "$p"
+          if [[ ! -f "$p/SEPARATE_PUBLISHER_RETURN_READY.json" ]];then echo 'ready=0' >> "$GITHUB_OUTPUT";exit 0;fi
+          echo 'ready=1' >> "$GITHUB_OUTPUT"
+      - name: Preserve later failure logs and unaccepted raw if any without marking it accepted
+        if: ${{ always() && failure() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          env="$RUNNER_TEMP/h3-u4-native949-R5-actual-range-env.sh"
+          d="$RUNNER_TEMP/h3-u4-native949-R5-later-diagnostics"
+          mkdir -p "$d"
+          if [[ -f "$env" ]];then
+            source "$env"
+            cp -a "$H3_WORK_NEW/logs" "$H3_WORK_NEW/accepted" "$d/"
+            mkdir -p "$d/raw-not-accepted-unless-receipt"
+            for f in "$H3_WORK_NEW/shards/"*.olean;do
+              [[ ! -f "$f" ]] || cp -f "$f" "$d/raw-not-accepted-unless-receipt/"
+            done
+          fi
+      - name: Preserve comprehensive actual preaudit and failure diagnostics separately
+        if: ${{ always() && failure() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: actual-native-u4-949-R5-prepare-and-partial-diagnostics-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/h3-u4-native949-R5-actual-prepare-diagnostics/
+            ${{ runner.temp }}/h3-u4-native949-R5-later-diagnostics/
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 1
+      - name: Independent artifact custody for contiguous actual accepted SCC partial range, no root
+        if: ${{ always() && steps.collect.outputs.ready == '1' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: actual-native-u4-approved-949-R5-augmented003-004-006-partial-return-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/h3-u4-native949-R5-augmented003-004-006-exact-partial-early-return/*.tar.xz
+            ${{ runner.temp }}/h3-u4-native949-R5-augmented003-004-006-exact-partial-early-return/SEPARATE_PUBLISHER_RETURN_READY.json
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+  publish-actual-u4-949-candidate-only:
+    needs: math-native-one-cold-u4-949
+    if: ${{ always() && needs.math-native-one-cold-u4-949.outputs.ready == '1' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    permissions:
+      contents: write
+    steps:
+      - name: Get immutable separately returned verified native candidate
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          name: actual-native-u4-approved-949-R5-augmented003-004-006-partial-return-${{ github.run_id }}
+          path: ${{ runner.temp }}/actual-u4-949-publisher-input
+      - name: Precheck exact raw, proof receipts and SHA without token
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          unset GH_TOKEN GITHUB_TOKEN
+          raw=https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research
+          root=Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --max-time 120 "$raw/$GITHUB_SHA/$root/publish-only-actual-u4-949-R5-augmented003-adjusted004-through006-partial-dec29.py" -o "$RUNNER_TEMP/u4-949-publisher.py"
+          printf '%s  %s\n' '6ed19dc78cfda656ce7fd596efeef40a51038277e0fffee0d95765e610364290' "$RUNNER_TEMP/u4-949-publisher.py" | sha256sum -c -
+          python3 "$RUNNER_TEMP/u4-949-publisher.py" "$RUNNER_TEMP/actual-u4-949-publisher-input" --check-only
+      - name: Publish partial augmented and following SCCs without force and verify immutable archive
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 "$RUNNER_TEMP/u4-949-publisher.py" "$RUNNER_TEMP/actual-u4-949-publisher-input"
