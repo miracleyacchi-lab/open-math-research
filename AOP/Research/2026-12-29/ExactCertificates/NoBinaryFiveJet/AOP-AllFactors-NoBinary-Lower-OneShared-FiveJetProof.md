@@ -1,0 +1,23 @@
+# Five exact lower one-shared cubic/radial witnesses in formats without binary factors
+
+Status: finite actual mathematical certificates; no claim of bibliographic novelty or uniform all-format closure. The companion checker replays five fixed sets of original integer factor points, all arithmetic exact modulo 101. Unlike direct tangent determinant checking at an extra point, these certificates prove an actual lower critical rank from the coupled leading-direction derivatives and one essential radial derivative.
+
+| format | N | lower s | room | grouped slice rank | direction rank | including radial | selected minor mod101 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| (5,5,5,7) | 875 | 46 | 1 | 171 | 13 | 14 | 72 |
+| (4,6,7,8) | 1344 | 61 | 2 | 330 | 17 | 18 | 55 |
+| (3,3,3,3,3,7) | 1701 | 100 | 1 | 561 | 13 | 14 | 6 |
+| (4,4,4,5,6) | 1920 | 101 | 1 | 475 | 14 | 15 | 94 |
+| (3,3,3,4,4,5) | 2160 | 127 | 1 | 714 | 13 | 14 | 85 |
+
+For each format let c be the first vector dimension, Y the product of the remaining factors, L=dim Y, D=L+c, M=dim ambient tensor space of Y. The displayed lower s=ct+1. Put q=M−tD−1. The proof is the genuine common-site quotient formula: starting with t points in each of the c basis slices, let A_i contain the t tangents of its own slice and the (c−1)t other pure lines. Their nominal dimension is tD. The checker finds this rank exactly mod101 for every slice; the rational rank is equal by the nominal upper bound. Its pivot-normalized annihilator bases reduce exactly from the rational ones with the same nonzero pivots. Each annihilator dimension is q+1.
+
+At the first actual mark u of the first slice the first evaluation vector vanishes doubly and the remaining c−1 evaluation vectors vanish at least simply. For a true product-coordinate path u+εv, divide the first evaluations by ε² and others by ε. At ε=0 their leading coefficients are respectively mixed quadrics and linear forms, and the radial column is the cubic coefficients of the first vector and quadratic coefficients of the others, all genuine Taylor coefficients. The direction columns are the derivatives in the chart v_0=1. Project everything modulo each leading value line; the checker uses nonzero leading pivots and the corresponding exact derivative rows. The given nonzero L×L minor proves rational nonvanishing of the normalized direction+radial differential at ε=0 (all pivot denominators invertible mod101). The same minor is nonzero at some actual ε≠0 by regularity, giving rank L of the genuine coupled differential at a shared pure p. In each example the direction-only rank is L−1, so one radial direction is genuinely required.
+
+Adding (e_1+...+e_c,p) gives independent extra lines in all slices, raising each dimension to M−q, and the shared Y tangent contributes L more quotient directions, giving c(M−q)+L=sD, the exact lower expected rank. The upper expected rank fills from this lower witness by the residual-room≤3 transfer: here room is 1 or 2; projecting the pure Segre into the 1- or 2-dimensional remaining quotient spans it, and the nonconstant projective image (if quotient dimension 2) is P¹ and has full generic derivative. Thus an additional actual generic tangent fills. All other ranks follow by monotonicity.
+
+Every format has an exact pure first-split obstruction. For the four room-one formats every axis d has remaining projective sum D−d≥d, so the earlier room-one divisibility argument excludes all proper first splits. For the room-two format (4,6,7,8), D=22,s=61. In a split of a dimension d with left size x and count k, a necessary condition is
+−2x/(D−d) ≤ xs−dk ≤ 2(d−x)/(D−d),
+with the middle term an integer congruent to xs modulo d. For d≤7 both bounds lie strictly between −1 and 1; zero is impossible since gcd(61,d)=1 and 0<x<d. For d=8 the only nonzero boundary integers possible are −1 at x=7 or +1 at x=1, but 61x≡3 or5 modulo8, respectively; zero is again impossible. This excludes every pure same-sign binary split and hence every same-sign multiway first split by grouping one block versus the rest.
+
+Notably in the c=5 example (5,5,5,7), L=14,q=3; the four linear first-jet output blocks total dimension 16>L, so the proof cannot rely on their joint linear surjectivity. The actual coupled leading/radial stack provides the needed rank despite that bottleneck. In the larger c=3 examples (room one) the combined linear output dimension is 12<L; these are near-critical lower cases outside the existing uniform upper one-shared theorem. They are concrete test instances for a future uniform lower geometric argument, not a substitute for one.
