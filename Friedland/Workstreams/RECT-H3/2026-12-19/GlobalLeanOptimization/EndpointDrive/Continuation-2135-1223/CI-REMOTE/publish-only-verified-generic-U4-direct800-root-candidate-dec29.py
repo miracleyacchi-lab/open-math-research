@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""Separate publisher only. Never executes any archived proof and never changes official manifest.
+Tokenless --check-only; bounded serial transfer; fast-forward only; immutable whole/member readback."""
+import sys,os,json,hashlib,tarfile,re,pathlib,urllib.request,urllib.parse,urllib.error,time,base64,io
+P=pathlib.Path;repo='miracleyacchi-lab/open-math-research';branch='research/rect-h3-global-lean-plan-20261219';base='Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223'
+PARENT='53207f2e1baa21ff297499fdcdddef474de0a32fc0a913c925a521a683c5022c';SRC='345daa5652b31df73f1c8cbf6d93c4aad9c241ebdc4bb84f3243c2f65dd8f089';DONOR='b10788c143255b4040a93f6778deb8a30c960ceb0712623678af8edba79886c0';CHAIN='88e046c262e96df2215351b6bdb4b45702dae21d45ffe030e13971f09284639c';PRIOR_SPEC='bcb576fc2e0a4a22b4f89da92a5da66f2fa873581c27de8418b3d1a4b6aca092';PRIOR_RECEIPT='5681b66fa2ba4fade1de4893f6ac1756180c97b42f1fb567bafeec076936ebc5'
+def H(b):return hashlib.sha256(b).hexdigest()
+def hf(p):
+ with p.open('rb')as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def gid(b):return hashlib.sha1(f'blob {len(b)}\0'.encode()+b).hexdigest()
+def get(url,method='GET',obj=None,token=None,retries=3):
+ headers={'User-Agent':'H3-u4-actual-original-root-candidate-publisher','Accept':'application/vnd.github+json'}
+ if token:headers['Authorization']='Bearer '+token
+ data=None if obj is None else json.dumps(obj,separators=(',',':')).encode()
+ if data:headers['Content-Type']='application/json'
+ for i in range(retries):
+  try:
+   with urllib.request.urlopen(urllib.request.Request(url,data=data,method=method,headers=headers),timeout=90)as f:return f.read()
+  except urllib.error.HTTPError as e:
+   if e.code not in (429,500,502,503,504)or i+1==retries:raise
+  except (TimeoutError,urllib.error.URLError):
+   if i+1==retries:raise
+  time.sleep(2**i+1)
+def api(rel,method='GET',obj=None,token=None,retries=3):return json.loads(get('https://api.github.com/repos/'+repo+'/'+rel,method,obj,token,retries))
+def pubraw(commit,path):return get('https://raw.githubusercontent.com/'+repo+'/'+commit+'/'+path)
+def check_stage(out):
+ r=out/'SEPARATE_PUBLISHER_RETURN_READY.json';j=json.load(open(r));n=j['actual_module'];assert n=='NativeFiveAfterExactOriginalFourthDonor800DirectOnVerifiedLatestCurrentDec29'
+ assert j['official_previous_exact_parent_sha']==PARENT and j['whole_U4_closed'] is False and j['root_review_and_remote_readback_fresh_restore_required'] is True
+ arc=out/j['return_archive'];assert arc.name==n+'.tar.xz' and arc.is_file()and arc.stat().st_size==j['archive_bytes']and hf(arc)==j['archive_sha256']
+ with tarfile.open(arc)as z:
+  s=z.extractfile('SHA256SUMS').read();table={f:h for h,f in [l.split('  ',1)for l in s.decode().splitlines()]}
+  assert len(table)==j['inner_sha_count'] and set(z.getnames())==set(table)|{'SHA256SUMS'}
+  for f,h in sorted(table.items()):
+   p=P(f);assert not p.is_absolute()and '..'not in p.parts and z.getmember(f).isfile()
+   assert hashlib.file_digest(z.extractfile(f),'sha256').hexdigest()==h,('member hash mismatch',f)
+  rec=json.load(z.extractfile('logs/ACTUAL-READY-FOR-ROOT-REVIEW-NOT-YET-REMOTE.json'))
+  for k in ['actual_accepted','stock_doCheck_true','std3_only','fresh_prior_and_final_independent_K_exit0','original_approved_selected_type_and_body_and_other_five_verified','official_remote_readback_and_independent_cold_restore_still_required']:assert rec[k] is True
+  assert rec['whole_U4_closed'] is False and rec['actual_changed_only_literal_path']=='LR' and rec['actual_module']==n and rec['actual_parent_sha256']==PARENT and table[n+'.olean']==j['actual_raw_sha256']==rec['actual_raw_sha256'] and z.getmember(n+'.olean').size==rec['actual_raw_bytes']==j['actual_raw_bytes']
+  assert rec['exact_type']==f'RectangularH3.H3Exact ↔ RectangularH3.Backwards107.YearEnd.{n}.after'
+  d='exact-runner-source/H3-U4-Reviewed-Generic-Original-Donor-788-Actual-Latest-R4T-Root-589-Sparse-Raws-Single-Native-Runner-Two-Strict-Core-Dec29.tar.xz'
+  for k,h in [('logs/EXACT-APPROVED-FINAL-DONOR-REVIEW.json',DONOR),('logs/EXACT-APPROVED-CHAIN-REVIEW.json',CHAIN),('logs/APPROVED-LATEST-PRIOR-SPEC.json',PRIOR_SPEC),('logs/APPROVED-LATEST-PRIOR-RECEIPT.json',PRIOR_RECEIPT),(d,SRC),('logs/actual-approved-new-800-source-supplement.tar.xz','5b99ee2b0ec706b44cce81f3ed07d7e3b8b86b30dfe0f9f50dcdc8cce7458250')]:assert table[k]==h
+  norm=json.load(z.extractfile('logs/actual-normalized-only-optional-Cli-search-path.json'));assert norm['required_standard_Cli_module_count']==0 and len(norm['exact_omitted'])<=1 and all(p.endswith('/mathlib/.lake/packages/Cli/.lake/build/lib/lean')for p in norm['exact_omitted'])
+  st=z.extractfile('logs/stock.log').read().decode();audit=z.extractfile('logs/raw-audit.log').read().decode();pk=z.extractfile('logs/prior-K.log').read().decode();fk=z.extractfile('logs/final-K.log').read().decode()
+  for text in ['ACTUAL_FOURTH_ROOT_TRANSITIVE_STD3_ONLY','ACTUAL_NATIVE_FOURTH_ONLY_LR_OTHER_FIVE_LITERAL_IDENTICAL','ACTUAL_APPROVED_ORIGINAL_DONOR_NATIVE_LR_SAVED_AWAITS_EXACT_AUDIT_AND_INDEPENDENT_K']:assert text in st
+  assert 'INDEPENDENT_ACTUAL_FOURTH_LR_APPROVED_DONOR_OTHER_FIVE_LITERAL_IDENTICAL' in audit and 'RectangularH3.Upper.Ridge.reduced800' in audit
+  assert 'replaying '+n in fk and 'replaying '+rec['actual_parent_module'] in pk
+  assert 'sorryAx' not in st and not any(q in fk for q in ('error:','sorryAx','panic:','Lean.ofReduceBool'))
+  for k in ['raw-selection/'+n+'.olean.selected.tsv','raw-selection/'+n+'.olean.compared.tsv','raw-selection/'+n+'.olean.boundary.tsv','actual-approved-donor/approved-latest-original-provider-catalog.json','actual-selection/native-union-report.json']:assert k in table
+ print('ACTUAL_800_ROOT_CANDIDATE_PRECHECK',n,j['actual_raw_sha256'],j['archive_bytes'],j['inner_sha_count'],flush=True)
+ return j,rec,arc,r
+def current_parent(head):
+ m=json.loads(pubraw(head,base+'/H3-UNIFIED-RESTORE-MANIFEST-P60-2135.json'));ks=[k for k,v in m.items()if k.startswith('current_counts_')and isinstance(v,dict)and 'raw'in v];r=m[max(ks)]
+ assert int(m['revision'])>=662 and r['raw']==PARENT and r['whole_inputs_closed']==4 and 'U4'in r['remaining'],('official parent changed; artifact retained; no publish',r.get('raw'))
+ return m['revision']
+def publish(out,token):
+ j,rec,arc,ready=check_stage(out)
+ ref='git/ref/heads/'+urllib.parse.quote(branch,safe='')
+ head=api(ref,token=token)['object']['sha'];rev=current_parent(head);tree0=api('git/commits/'+head,token=token)['tree']['sha']
+ run=os.environ['GITHUB_RUN_ID'];assert run.isdigit()
+ dest=base+'/CI-REMOTE/Returns/Actual-Native-U4-Original-Donor800-'+run+'-'+j['archive_sha256']+'/'
+ blobs=[];parts=[];verify=[]
+ def put(path,b):
+  h=gid(b);q=api('git/blobs','POST',{'encoding':'base64','content':base64.b64encode(b).decode()},token)
+  assert q['sha']==h;blobs.append({'path':path,'mode':'100644','type':'blob','sha':h});verify.append((path,H(b),len(b)));return h
+ with arc.open('rb')as f:
+  i=0
+  while b:=f.read(1000000):
+   path=dest+arc.name+'.part%03d'%i;g=put(path,b);parts.append({'path':path,'sha256':H(b),'git_blob':g,'bytes':len(b)});i+=1
+ manifest={'status':'Actual root candidate strict/source+stock/fullCI/exact type+independent prior and final K verified; publisher custody only; official manifest/root still needs separate fresh restore and root adoption','actual_stage':rec,'original_parent_manifest_revision_at_publication':rev,'archive':arc.name,'archive_bytes':j['archive_bytes'],'archive_sha256':j['archive_sha256'],'archive_member_count':j['inner_sha_count'],'parts':parts,'root_review_source_pack_sha':SRC,'actual_approved_donor_review_sha':DONOR,'actual_approved_chain_review_sha':CHAIN,'run_id':run,'whole_U4_closed':False}
+ mb=(json.dumps(manifest,sort_keys=True,indent=2)+'\n').encode();put(dest+'MANIFEST.json',mb);put(dest+'SEPARATE_PUBLISHER_RETURN_READY.json',ready.read_bytes())
+ # No force, no mutation of any existing file, and no official pointer/manifest edit.
+ assert api(ref,token=token)['object']['sha']==head,'branch moved; candidate artifact retained for later publication';current_parent(head)
+ nt=api('git/trees','POST',{'base_tree':tree0,'tree':blobs},token)['sha']
+ co=api('git/commits','POST',{'message':'Preserve exact actual native U4 original donor800 root candidate; no adoption yet','tree':nt,'parents':[head]},token)['sha']
+ assert api(ref,token=token)['object']['sha']==head,'branch moved before CAS; no force'
+ api('git/refs/heads/'+urllib.parse.quote(branch,safe=''),'PATCH',{'sha':co,'force':False},token,retries=1)
+ # Full immutable public readback, independent of current branch moving after push.
+ hasher=hashlib.sha256();size=0
+ for x in parts:
+  b=pubraw(co,x['path']);assert H(b)==x['sha256'] and len(b)==x['bytes'] and gid(b)==x['git_blob'];hasher.update(b);size+=len(b)
+ assert size==j['archive_bytes'] and hasher.hexdigest()==j['archive_sha256']
+ for p,h,n in verify[len(parts):]:
+  b=pubraw(co,p);assert H(b)==h and len(b)==n
+ print('ACTUAL_NATIVE_U4_800_REMOTE_CUSTODY_ONLY',co,dest,H(mb),j['archive_sha256'],len(parts),flush=True)
+if __name__=='__main__':
+ f=P(sys.argv[1]);check_stage(f)
+ if len(sys.argv)>2 and sys.argv[2]=='--check-only':sys.exit(0)
+ token=os.environ.get('GH_TOKEN');assert token,'separate publisher token required'
+ publish(f,token)
