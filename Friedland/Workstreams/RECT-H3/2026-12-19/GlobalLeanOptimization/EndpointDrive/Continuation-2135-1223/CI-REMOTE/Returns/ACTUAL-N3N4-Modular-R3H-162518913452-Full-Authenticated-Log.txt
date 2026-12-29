@@ -1,0 +1,671 @@
+﻿2026-12-29T13:20:53.3507177Z Current runner version: '2.338.2'
+2026-12-29T13:20:53.3527219Z ##[group]Runner Image Provisioner
+2026-12-29T13:20:53.3527872Z Hosted Compute Agent
+2026-12-29T13:20:53.3528327Z Version: 20261111.635
+2026-12-29T13:20:53.3528778Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-29T13:20:53.3529464Z Build Date: 2026-11-11T01:49:01Z
+2026-12-29T13:20:53.3529998Z Worker ID: {561af8ec-d70f-4628-9dd5-16c4b2e13323}
+2026-12-29T13:20:53.3530505Z Region: us-west-2
+2026-12-29T13:20:53.3530943Z Cloud: AWS
+2026-12-29T13:20:53.3531325Z ##[endgroup]
+2026-12-29T13:20:53.3532571Z ##[group]Operating System
+2026-12-29T13:20:53.3533056Z Ubuntu
+2026-12-29T13:20:53.3533422Z 24.04.5
+2026-12-29T13:20:53.3533777Z LTS
+2026-12-29T13:20:53.3534147Z ##[endgroup]
+2026-12-29T13:20:53.3534533Z ##[group]Runner Image
+2026-12-29T13:20:53.3534982Z Image: ubuntu-24.04
+2026-12-29T13:20:53.3535378Z Version: 20261129.29.1
+2026-12-29T13:20:53.3536311Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-29T13:20:53.3537446Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-29T13:20:53.3538156Z ##[endgroup]
+2026-12-29T13:20:53.3539026Z ##[group]GITHUB_TOKEN Permissions
+2026-12-29T13:20:53.3540986Z Contents: read
+2026-12-29T13:20:53.3541443Z Metadata: read
+2026-12-29T13:20:53.3542095Z ##[endgroup]
+2026-12-29T13:20:53.3543741Z Secret source: Actions
+2026-12-29T13:20:53.3544382Z Cache mode: write
+2026-12-29T13:20:53.3545013Z Prepare workflow directory
+2026-12-29T13:20:53.3815973Z Prepare all required actions
+2026-12-29T13:20:53.3869883Z Getting action download info
+2026-12-29T13:20:53.8848633Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-29T13:20:54.9495527Z Complete job name: native-actual-high6
+2026-12-29T13:20:55.0057207Z ##[group]Run set -euo pipefail
+2026-12-29T13:20:55.0057950Z [36;1mset -euo pipefail[0m
+2026-12-29T13:20:55.0058448Z [36;1mumask 077[0m
+2026-12-29T13:20:55.0058903Z [36;1munset GH_TOKEN GITHUB_TOKEN[0m
+2026-12-29T13:20:55.0059838Z [36;1mtest "$GITHUB_REPOSITORY" = miracleyacchi-lab/open-math-research[0m
+2026-12-29T13:20:55.0060696Z [36;1mtest "$GITHUB_REF_NAME" = research/rect-h3-global-lean-plan-20261219[0m
+2026-12-29T13:20:55.0061436Z [36;1mtest "$RUNNER_OS" = Linux[0m
+2026-12-29T13:20:55.0062305Z [36;1mgrep -E '^Mem(Total|Available):' /proc/meminfo[0m
+2026-12-29T13:20:55.0063039Z [36;1mawk '/^MemAvailable:/{ok=($2>=14000000)} END{exit !ok}' /proc/meminfo[0m
+2026-12-29T13:20:55.0063743Z [36;1mdf -Pk "$RUNNER_TEMP"[0m
+2026-12-29T13:20:55.0064443Z [36;1mraw=https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research[0m
+2026-12-29T13:20:55.0065703Z [36;1mroot=Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE[0m
+2026-12-29T13:20:55.0067432Z [36;1mcurl --proto '=https' --tlsv1.2 -fsSL --retry 2 --max-time 100 "$raw/$GITHUB_SHA/$root/Triggers/u2-native-original-n3n4-modular-r3h-e297-once-dec29.txt" -o "$RUNNER_TEMP/actual-c587-high6-activation.txt"[0m
+2026-12-29T13:20:55.0069396Z [36;1mprintf '%s  %s\n' 'd69b076da6f7d9c4be82f7a90a64b105dd8356d1dd845f9e3c6cf80ddbcaa0e9' "$RUNNER_TEMP/actual-c587-high6-activation.txt" | sha256sum -c -[0m
+2026-12-29T13:20:55.0071001Z [36;1mcurl --proto '=https' --tlsv1.2 -fsSL --retry 2 --max-time 100 "$raw/$CAPSULE_COMMIT/$CAPSULE_PATH" -o "$RUNNER_TEMP/actual-c587-high6-actual.sh"[0m
+2026-12-29T13:20:55.0072440Z [36;1mprintf '%s  %s\n' "$CAPSULE_SHA" "$RUNNER_TEMP/actual-c587-high6-actual.sh" | sha256sum -c -[0m
+2026-12-29T13:20:55.3289574Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-29T13:20:55.3290808Z env:
+2026-12-29T13:20:55.3291538Z   CAPSULE_ID: u2-native-original-n3n4-modular-r3h-e297
+2026-12-29T13:20:55.3292964Z   CAPSULE_COMMIT: 03c3f7508cb5594c6021a5575a3a5a25a88eb815
+2026-12-29T13:20:55.3294762Z   CAPSULE_PATH: Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/capsule-native-original-N3N4-r3h-historical-da0a-live-e297-dec29.sh
+2026-12-29T13:20:55.3297091Z   CAPSULE_SHA: 719d047d5f3aebd9a7e1c375513b3d62be93ac6a519600ecfe85ef8d26c5f2d5
+2026-12-29T13:20:55.3297889Z ##[endgroup]
+2026-12-29T13:20:55.3429070Z MemTotal:       16078396 kB
+2026-12-29T13:20:55.3429751Z MemAvailable:   15242652 kB
+2026-12-29T13:20:55.3442889Z Filesystem           1024-blocks     Used Available Capacity Mounted on
+2026-12-29T13:20:55.3444019Z /dev/mapper/cow-root   151263856 58929140  92318332      39% /
+2026-12-29T13:20:55.5300427Z /home/runner/work/_temp/actual-c587-high6-activation.txt: OK
+2026-12-29T13:20:55.7443674Z /home/runner/work/_temp/actual-c587-high6-actual.sh: OK
+2026-12-29T13:20:55.7566424Z ##[group]Run set -euo pipefail
+2026-12-29T13:20:55.7567695Z [36;1mset -euo pipefail[0m
+2026-12-29T13:20:55.7568893Z [36;1munset GH_TOKEN GITHUB_TOKEN[0m
+2026-12-29T13:20:55.7570287Z [36;1mbash "$RUNNER_TEMP/actual-c587-high6-actual.sh"[0m
+2026-12-29T13:20:55.7602916Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-29T13:20:55.7604356Z env:
+2026-12-29T13:20:55.7605562Z   CAPSULE_ID: u2-native-original-n3n4-modular-r3h-e297
+2026-12-29T13:20:55.7607133Z   CAPSULE_COMMIT: 03c3f7508cb5594c6021a5575a3a5a25a88eb815
+2026-12-29T13:20:55.7610630Z   CAPSULE_PATH: Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/capsule-native-original-N3N4-r3h-historical-da0a-live-e297-dec29.sh
+2026-12-29T13:20:55.7614587Z   CAPSULE_SHA: 719d047d5f3aebd9a7e1c375513b3d62be93ac6a519600ecfe85ef8d26c5f2d5
+2026-12-29T13:20:55.7616218Z ##[endgroup]
+2026-12-29T13:20:55.7702831Z /home/runner/work/_temp/actual-c587-high6-actual.sh: OK
+2026-12-29T13:20:55.7747013Z /home/runner/work/_temp/reviewed-actual-c587-high6-new-source.tar.xz: OK
+2026-12-29T13:20:55.9296580Z /home/runner/work/_temp/prior-cold-recovered-root-source-load-only.tar.xz: OK
+2026-12-29T13:20:56.1118698Z /home/runner/work/_temp/prior-native-final-candidate-source-load-only.tar.xz: OK
+2026-12-29T13:20:56.2949528Z /home/runner/work/_temp/prior-actual-small-native-launcher-source-load-only.tar.xz: OK
+2026-12-29T13:20:56.3229034Z EXACT_SOURCE_LAUNCHER_MEMBER_READBACK /home/runner/work/_temp/reviewed-actual-c587-high6-new-source 21
+2026-12-29T13:20:56.3242676Z EXACT_SOURCE_LAUNCHER_MEMBER_READBACK /home/runner/work/_temp/prior-cold-recovered-root-source-load-only 7
+2026-12-29T13:20:56.3276906Z EXACT_SOURCE_LAUNCHER_MEMBER_READBACK /home/runner/work/_temp/prior-native-final-candidate-source-load-only 20
+2026-12-29T13:20:56.3304542Z EXACT_SOURCE_LAUNCHER_MEMBER_READBACK /home/runner/work/_temp/prior-actual-small-native-launcher-source-load-only 10
+2026-12-29T13:20:56.6535404Z EXACT_ADOPTED_V685_C587_ACTUAL_DONOR_BASE_NO_ROOT_GRAFT e877fec4d820dd261cb99d66091613af7790a0de c587fd84a5c230bc2f985b49d3e4dafa661e49979ca9a0b16921997b5402c03d 7b12644a5979f7de7afdfe326366ebc972306357c0350c750c9b53b90b017668
+2026-12-29T13:20:57.7330835Z EXACT_HISTORICAL_DA0A_CURRENT_E297_LLR_LITERAL_UNCHANGED da0a0a745515d4321c67dc11c5ddb06c5fc53ed1f197abc688f6a64caa69aecc e29798971221589365e3c78f650e90600c14c6245907aee36fc299a5bfb843c5 699 5b36d3d577a9092b4607abef6116a9fd1a33c96b948abf2e89f7ddd071c8bc8d
+2026-12-29T13:20:57.7887049Z /home/runner/work/_temp/actual-LLR-graft-old-exact-native.tar.xz: OK
+2026-12-29T13:20:57.8592898Z /home/runner/work/_temp/actual-LLR-graft-r4-donor-final-old.tar.xz: OK
+2026-12-29T13:20:57.9270902Z /home/runner/work/_temp/actual-LLR-graft-r4t-old-transport.tar.xz: OK
+2026-12-29T13:20:58.0115296Z /home/runner/work/_temp/actual-LLR-old-exact-low-d.tar.xz: OK
+2026-12-29T13:20:58.0842676Z /home/runner/work/_temp/actual-LLR-cold7-verified-original-source.tar.xz: OK
+2026-12-29T13:20:58.1549049Z /home/runner/work/_temp/actual-native-square-poly-on-LLR-source.tar.xz: OK
+2026-12-29T13:20:58.2262869Z /home/runner/work/_temp/actual-native-piecewise-low-on-e30-source.tar.xz: OK
+2026-12-29T13:20:58.5724453Z /home/runner/work/_temp/actual-small-native-donor-base-source.tar.xz: OK
+2026-12-29T13:20:58.8542412Z /home/runner/work/_temp/actual-small-native-donor-gate66-source.tar.xz: OK
+2026-12-29T13:20:59.0352411Z /home/runner/work/_temp/actual-both-width-arbitrary-donor-source.tar.xz: OK
+2026-12-29T13:20:59.6150073Z EXACT_ADOPTED_HISTORICAL_DONOR_BASE_NO_CURRENT_ROOT_GRAFT_V679 a295e08d570da5c1ff02f4c4962c613683d69871 e30a5a4f4f41d93d23b8ab875994fbd529eb9fe84f804b988e6629b4efa76898 85e7326412d8f05d4620753454fab45de63a2b83631d40c56fece10788e8b38f
+2026-12-29T13:20:59.6300956Z ACTUAL-OLD-ARBITRARY-P-15-ORIGINAL-PROVIDER-AND-LITERAL-CURRENT-LEFT-TAKEOFF.json: OK
+2026-12-29T13:20:59.6302048Z ACTUAL-THREE-NEW-CORE-ONLY-STRICT-RECEIPT.json: OK
+2026-12-29T13:20:59.6303050Z ActualAcceptedDonorAndOneNativeLLLCallerDec29.core-source-strict.log: OK
+2026-12-29T13:20:59.6303901Z ActualAcceptedDonorAndOneNativeLLLCallerDec29.core-source-strict.log.metrics.json: OK
+2026-12-29T13:20:59.6304630Z ActualAcceptedDonorAndOneNativeLLLCallerDec29.lean: OK
+2026-12-29T13:20:59.6305190Z ActualAcceptedDonorAndOneNativeLLLCallerDec29.lean.tail: OK
+2026-12-29T13:20:59.6306256Z ActualCurrentNativeLeftAfterTheOriginalSectorSixConsumesTheFourTrueOldThinPhysicalAndCheckedRootScopesAndTheFourLateOriginalChargesDec29.audit.lean: OK
+2026-12-29T13:20:59.6314819Z ActualCurrentNativeLeftAfterTheOriginalSectorSixConsumesTheFourTrueOldThinPhysicalAndCheckedRootScopesAndTheFourLateOriginalChargesDec29.lean: OK
+2026-12-29T13:20:59.6315709Z AuditActualCombinedU2LiteralOriginalLeftDonorDec29.core-source-strict.log: OK
+2026-12-29T13:20:59.6316301Z AuditActualCombinedU2LiteralOriginalLeftDonorDec29.core-source-strict.log.metrics.json: OK
+2026-12-29T13:20:59.6316838Z AuditActualCombinedU2LiteralOriginalLeftDonorDec29.lean: OK
+2026-12-29T13:20:59.6317490Z AuditSavedOnlyActualNativeLLLArbitraryScopePaymentsDec29.lean: OK
+2026-12-29T13:20:59.6318098Z EXTENDED-EIGHT-ORIGINAL-EXACT-RAW-TYPES-AND-PROVIDERS.json: OK
+2026-12-29T13:20:59.6318894Z GraftOnlyTheActualCurrentNativeLeftAfterAllVerifiedOriginalArbitraryScopePaymentsDec29R2.lean.part: OK
+2026-12-29T13:20:59.6319615Z ORIGINAL-EXACT-RAW-TYPES-AND-PROVIDERS.json: OK
+2026-12-29T13:20:59.6320050Z REMOTE-CAPSULE-SOURCE-ONLY-EXACT-LLL-STATUS.txt: OK
+2026-12-29T13:20:59.6320720Z SelectOnlyMissingOriginalLLLArbitraryScopeActualNativeDec29.core-source-strict.log: OK
+2026-12-29T13:20:59.6321886Z SelectOnlyMissingOriginalLLLArbitraryScopeActualNativeDec29.core-source-strict.log.metrics.json: OK
+2026-12-29T13:20:59.6322758Z SelectOnlyMissingOriginalLLLArbitraryScopeActualNativeDec29.lean: OK
+2026-12-29T13:20:59.6323977Z TheActualNativeLeftAfterTheOriginalFullTwelveAndSixOldSectorPaymentsCanConsumeTheExactOldReduce66Charge90Charge92AndCharge101AtTheSameArbitraryScopeDec29.audit.lean: OK
+2026-12-29T13:20:59.6325415Z TheActualNativeLeftAfterTheOriginalFullTwelveAndSixOldSectorPaymentsCanConsumeTheExactOldReduce66Charge90Charge92AndCharge101AtTheSameArbitraryScopeDec29.lean: OK
+2026-12-29T13:20:59.6326966Z TheLiteralCurrentBothSecondLeftRetainsAllOriginalHardAndTwelveGatesWhileTheOldArbitraryScopeSector40EdgeRimAndDualBorderProofsPayTheSameOriginalGridDec29.audit.lean: OK
+2026-12-29T13:20:59.6328677Z TheLiteralCurrentBothSecondLeftRetainsAllOriginalHardAndTwelveGatesWhileTheOldArbitraryScopeSector40EdgeRimAndDualBorderProofsPayTheSameOriginalGridDec29.lean: OK
+2026-12-29T13:20:59.6329875Z compose-exact-U2-left-source-with-only-current-native-selected-import-dec29.py: OK
+2026-12-29T13:20:59.6330708Z launch-exact-native-LLL-original-arbitrary-scope-one-hydration-dec29.template.sh: OK
+2026-12-29T13:20:59.6331331Z olean_header.py: OK
+2026-12-29T13:20:59.6331908Z original_decls.py: OK
+2026-12-29T13:20:59.6332287Z pack-actual-native-LLL-staged-receipts-dec29.py: OK
+2026-12-29T13:20:59.6332836Z prepare-exact-LLL-original-provider-delta-native-once-dec29.py: OK
+2026-12-29T13:20:59.6333540Z prepare-exact-latest-native-IW-FA-original-physical-once-no-old-rerun.sh: OK
+2026-12-29T13:20:59.6334188Z publish-only-actual-native-LLL-staged-original-scope-dec29.py: OK
+2026-12-29T13:20:59.6335105Z rect-h3-native-LLL-original-arbitrary-scope-one-hydration-dec29.workflow-template.yml: OK
+2026-12-29T13:20:59.6335910Z restore-actual-IW29-FA931-two-new-native-roots-public-commit-dec29.py: OK
+2026-12-29T13:20:59.6336497Z restore-actual-both-U2-second-leaves-one-extra-native-root-public-commit-dec29.py: OK
+2026-12-29T13:20:59.6337171Z restore-actual-u1-r6-final-and-carrier-public-commit-dec28.py: OK
+2026-12-29T13:20:59.6337752Z restore-actual-u2-r6-LLR-final-and-selected-public-commit-dec29.py: OK
+2026-12-29T13:20:59.6338427Z run-native-LLL-15-or11-original-proof-consumption-one-hydration-dec29.sh: OK
+2026-12-29T13:20:59.6339064Z unique-activation-LLL-original-arbitrary-scope-dec29.template.txt: OK
+2026-12-29T13:20:59.6345047Z Filesystem           1K-blocks     Used Available Use% Mounted on
+2026-12-29T13:20:59.6346669Z /dev/mapper/cow-root 151263856 58932632  92314840  39% /
+2026-12-29T13:20:59.6353678Z MemTotal:       16078396 kB
+2026-12-29T13:20:59.6354014Z MemAvailable:   15218172 kB
+2026-12-29T13:20:59.6823024Z data-parts/u4-native-six-eighth-external-data.tar.xz.part000: OK
+2026-12-29T13:20:59.7267822Z data-parts/u4-native-six-eighth-external-data.tar.xz.part001: OK
+2026-12-29T13:20:59.7727960Z data-parts/u4-native-six-eighth-external-data.tar.xz.part002: OK
+2026-12-29T13:20:59.8182382Z data-parts/u4-native-six-eighth-external-data.tar.xz.part003: OK
+2026-12-29T13:20:59.8655283Z data-parts/u4-native-six-eighth-external-data.tar.xz.part004: OK
+2026-12-29T13:20:59.9126357Z data-parts/u4-native-six-eighth-external-data.tar.xz.part005: OK
+2026-12-29T13:20:59.9587442Z data-parts/u4-native-six-eighth-external-data.tar.xz.part006: OK
+2026-12-29T13:21:00.0084117Z data-parts/u4-native-six-eighth-external-data.tar.xz.part007: OK
+2026-12-29T13:21:00.0550488Z data-parts/u4-native-six-eighth-external-data.tar.xz.part008: OK
+2026-12-29T13:21:00.0929601Z data-parts/u4-native-six-eighth-external-data.tar.xz.part009: OK
+2026-12-29T13:21:00.0973780Z native-data.tar.xz: OK
+2026-12-29T13:21:00.1096601Z AuditNativeSixAfterTheExactOriginalEighthGapOnCurrentFourthAndOtherFiveIdenticalDec28.lean: OK
+2026-12-29T13:21:00.1097760Z NativeSixAfterTheExactOriginalEighthGapOnCurrentFourthAndOtherFiveIdenticalDec28.lean: OK
+2026-12-29T13:21:00.1098492Z exact-native-provider-plan.json.gz: OK
+2026-12-29T13:21:00.1102232Z new-8688-standard-facet-delta.tsv.gz: OK
+2026-12-29T13:21:00.1102707Z restore-and-verify-actual-native-six-eighth.py: OK
+2026-12-29T13:21:00.1496313Z native-facets-r3.tar.xz: OK
+2026-12-29T13:21:00.1537238Z H3ConjHelperSlim2135.accepted: OK
+2026-12-29T13:21:00.1537704Z H3ConjHelperSlim2135.ir: OK
+2026-12-29T13:21:00.1538163Z H3ConjHelperSlim2135.ir.sig: OK
+2026-12-29T13:21:00.1538539Z H3ConjHelperSlim2135.kernel.log: OK
+2026-12-29T13:21:00.1539015Z H3ConjHelperSlim2135.lean: OK
+2026-12-29T13:21:00.1539544Z H3ConjHelperSlim2135.olean.private: OK
+2026-12-29T13:21:00.1539934Z H3ConjHelperSlim2135.olean.server: OK
+2026-12-29T13:21:00.1540338Z H3ConjHelperSlim2135.strict.log: OK
+2026-12-29T13:21:00.1540841Z native-four-facets-original-custody-and-actual-restore-diagnostic.json: OK
+2026-12-29T13:21:00.1541363Z restore-and-verify-actual-native-six-eighth-r3.py: OK
+2026-12-29T13:21:00.1551980Z transport-r3/restore-and-verify-actual-native-six-eighth-r3.py: OK
+2026-12-29T13:21:00.1572357Z transport-r3/restore-and-verify-actual-native-six-eighth-r3-bounded2.py: OK
+2026-12-29T13:21:00.2191434Z first-input.tar.xz: OK
+2026-12-29T13:21:00.2507390Z AuditOriginalFirstAndNativeExactFiveSlotsFromSavedRawDec28.lean: OK
+2026-12-29T13:21:00.2508191Z CompareOriginalJointDuplicateConstantInfoMetadataOnlyDec28.lean: OK
+2026-12-29T13:21:00.2508908Z CompareTwoActualOriginalHelperFacetPrivateConstantsDec28.lean: OK
+2026-12-29T13:21:00.2509790Z DirectOriginalFirstOnTemporaryPreEighthJointNativeBaselineExactLiteralReapplicationDec28.lean: OK
+2026-12-29T13:21:00.2510753Z NativeSixAfterTheExactOriginalEighthGapOnCurrentFourthAndOtherFiveIdenticalDec28.olean: OK
+2026-12-29T13:21:00.2511481Z OLD-EXTERNAL.tsv: OK
+2026-12-29T13:21:00.2512089Z ReadOneOriginalNativeMetadataOnlyDec28.lean: OK
+2026-12-29T13:21:00.2512827Z actual-48-original-immutable-blobs-manifest.json: OK
+2026-12-29T13:21:00.2513282Z actual-first-only-closure-summary.json: OK
+2026-12-29T13:21:00.2513729Z actual-first-parent-original-import-module-plan.json: OK
+2026-12-29T13:21:00.2514248Z actual-known-two-original-facet-sha.json: OK
+2026-12-29T13:21:00.2514687Z actual-metadata-receipt.json: OK
+2026-12-29T13:21:00.2515098Z eighth-selected-pins.json: OK
+2026-12-29T13:21:00.2515483Z exact-external-cap-related-donor-plan.json: OK
+2026-12-29T13:21:00.2515937Z helper-preflight-external65/H3ConjHelperSlim2135.ir: OK
+2026-12-29T13:21:00.2516469Z helper-preflight-external65/H3ConjHelperSlim2135.ir.sig: OK
+2026-12-29T13:21:00.2517109Z helper-preflight-external65/H3ConjHelperSlim2135.olean: OK
+2026-12-29T13:21:00.2517647Z helper-preflight-external65/H3ConjHelperSlim2135.olean.private: OK
+2026-12-29T13:21:00.2518234Z helper-preflight-external65/H3ConjHelperSlim2135.olean.server: OK
+2026-12-29T13:21:00.2518772Z helper-preflight-native-p61/H3ConjHelperSlim2135.ir: OK
+2026-12-29T13:21:00.2519331Z helper-preflight-native-p61/H3ConjHelperSlim2135.ir.sig: OK
+2026-12-29T13:21:00.2519824Z helper-preflight-native-p61/H3ConjHelperSlim2135.olean: OK
+2026-12-29T13:21:00.2520352Z helper-preflight-native-p61/H3ConjHelperSlim2135.olean.private: OK
+2026-12-29T13:21:00.2520797Z helper-preflight-native-p61/H3ConjHelperSlim2135.olean.server: OK
+2026-12-29T13:21:00.2521182Z inside65.sha256: OK
+2026-12-29T13:21:00.2521455Z legacy-old65-original-public-parts.json: OK
+2026-12-29T13:21:00.2522000Z olean_header.py: OK
+2026-12-29T13:21:00.2522266Z one-actual-remote-rss-bound.py: OK
+2026-12-29T13:21:00.2522648Z original-grid65-InsideG65.sha256: OK
+2026-12-29T13:21:00.2523057Z original-joined65-raw-receipt.json: OK
+2026-12-29T13:21:00.2523448Z original_decls.py: OK
+2026-12-29T13:21:00.2523825Z preflight-exact-distinct-original-helper-facets.py: OK
+2026-12-29T13:21:00.2524266Z prepare-pre-eighth-direct-joint-census.py: OK
+2026-12-29T13:21:00.2524694Z publish-only-actual-original-first-native-five-append-dec28.py: OK
+2026-12-29T13:21:00.2525093Z restore-original-first-anchor-exact-r4.py: OK
+2026-12-29T13:21:00.2525399Z route-index-exact-receipt.json: OK
+2026-12-29T13:21:00.2525686Z routes65.tsv: OK
+2026-12-29T13:21:00.2533168Z first-input/restore-original-first-anchor-exact-r4.py: OK
+2026-12-29T13:21:00.2555933Z first-input/restore-original-first-anchor-exact-r4-bounded2.py: OK
+2026-12-29T13:21:00.2564925Z R4 actual math source unchanged; patched only exact original physical transport max2 and bounded transient failures
+2026-12-29T13:21:00.3257935Z fixed-base.tar.xz: OK
+2026-12-29T13:21:00.3426895Z base-input/standard-pins.tsv.gz: OK
+2026-12-29T13:21:02.7613066Z lean-4.33.1-linux.tar.zst: OK
+2026-12-29T13:21:03.1291926Z ACTUAL_FIXED_RUNTIME_SHA256 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+2026-12-29T13:21:08.7133373Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-29T13:21:08.7340967Z ACTUAL_HELPER_PREFLIGHT_KNOWN_ORIGINAL_PAIR .olean 7b7e181a139f01a5d744ad23f621b3c7dbf6b9e926c82da7a6d3fc8853e8a3c6 7b7e181a139f01a5d744ad23f621b3c7dbf6b9e926c82da7a6d3fc8853e8a3c6 3872 3872
+2026-12-29T13:21:08.7342752Z ACTUAL_HELPER_PREFLIGHT_KNOWN_ORIGINAL_PAIR .olean.server ab93ea2d13ce11fc894f20be1d7023041b4204b79578119e91fe75f37852cc42 d3bd41c25eaa649fdfddbc342e3d3d80c349cabbba62e3f712aea2eb6f850abd 592 592
+2026-12-29T13:21:08.7344041Z ACTUAL_HELPER_PREFLIGHT_KNOWN_ORIGINAL_PAIR .olean.private af643717a1846493baeadcf4f4edee1bb23a999a1961d90a36d7c3d00cf5e4b3 af643717a1846493baeadcf4f4edee1bb23a999a1961d90a36d7c3d00cf5e4b3 1944 1944
+2026-12-29T13:21:08.7345689Z ACTUAL_HELPER_PREFLIGHT_KNOWN_ORIGINAL_PAIR .ir 020346b79ff2c04e054f7c4b0dceb72bfbdc3893ea1972f4e69a4acb3a0c4043 020346b79ff2c04e054f7c4b0dceb72bfbdc3893ea1972f4e69a4acb3a0c4043 1192 1192
+2026-12-29T13:21:08.7347189Z ACTUAL_HELPER_PREFLIGHT_KNOWN_ORIGINAL_PAIR .ir.sig 13c4606d43b5f6858104704f02f04da41e869a2a81a4e44a27d8dd46016da2c8 13c4606d43b5f6858104704f02f04da41e869a2a81a4e44a27d8dd46016da2c8 176 176
+2026-12-29T13:21:08.7348592Z ACTUAL_KNOWN_ONLY_ONE_SERVER_FACET_ORIGINAL_DISTINCTION_FULLY_SHA_PINNED_BEFORE_HUGE_NATIVE_RESTORE
+2026-12-29T13:21:08.7612871Z ACTUAL_KNOWN_ORIGINAL_PRIMARY_CATALOG_ALL_EXACT native7739 old65routes8215 7675
+2026-12-29T13:21:08.7613641Z ACTUAL_KNOWN_ORIGINAL_PRIMARY_CATALOG_ALL_EXACT native7739 first385 1
+2026-12-29T13:21:08.7614177Z ACTUAL_KNOWN_ORIGINAL_PRIMARY_CATALOG_ALL_EXACT native7739 proofs65Inner 1
+2026-12-29T13:21:08.7622769Z ACTUAL_KNOWN_ORIGINAL_PRIMARY_CATALOG_ALL_EXACT old65routes8215 proofs65Inner 1
+2026-12-29T13:21:08.7623360Z ACTUAL_KNOWN_ORIGINAL_PRIMARY_CATALOG_ALL_EXACT first385 proofs65Inner 2
+2026-12-29T13:21:08.7624087Z ACTUAL_ORIGINAL_KNOWN_PRIMARY_DUPLICATE_CATALOG_PREFLIGHT_ALL_EXACT_NO_MATH
+2026-12-29T13:21:16.8881979Z From https://github.com/leanprover-community/mathlib4
+2026-12-29T13:21:16.8882688Z  * branch            0df444a360eaa60ab8c11dca51a86af692955474 -> FETCH_HEAD
+2026-12-29T13:21:17.3824996Z lean-toolchain: OK
+2026-12-29T13:21:17.3825431Z lake-manifest.json: OK
+2026-12-29T13:21:18.1928198Z info: plausible: cloning https://github.com/leanprover-community/plausible
+2026-12-29T13:21:18.9114062Z info: plausible: checking out revision 'b7eb3304aeae834b12dda98993a37f6a41f6f0bb'
+2026-12-29T13:21:18.9217924Z info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+2026-12-29T13:21:19.3605611Z info: LeanSearchClient: checking out revision '5f4d51b81cbd3f6b32b156bfad9056621a040404'
+2026-12-29T13:21:19.3701257Z info: importGraph: cloning https://github.com/leanprover-community/import-graph
+2026-12-29T13:21:19.9535962Z info: importGraph: checking out revision '16f02aa7642864af59f1ff0e384a015994db9118'
+2026-12-29T13:21:19.9667480Z info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+2026-12-29T13:21:20.7168755Z info: proofwidgets: checking out revision '4be2e3d5087eeb272cf5a8853b8f9dd025ef5957'
+2026-12-29T13:21:21.2049277Z info: aesop: cloning https://github.com/leanprover-community/aesop
+2026-12-29T13:21:21.8807732Z info: aesop: checking out revision '3448c0bcc5ce01b2d1546e483ec3620e32df3d0e'
+2026-12-29T13:21:21.8947832Z info: Qq: cloning https://github.com/leanprover-community/quote4
+2026-12-29T13:21:22.4238096Z info: Qq: checking out revision '92c15be17b7caf78c2ad767ec40f89052d908d81'
+2026-12-29T13:21:22.4339964Z info: batteries: cloning https://github.com/leanprover-community/batteries
+2026-12-29T13:21:26.3808621Z info: batteries: checking out revision '4488d40d070b9700d4d5a6aa342f0d40c31b2a2d'
+2026-12-29T13:21:26.4071567Z info: Cli: cloning https://github.com/leanprover/lean4-cli
+2026-12-29T13:21:26.8153952Z info: Cli: checking out revision '6130a47896ce867c6a4a55373441e59e565bad0f'
+2026-12-29T13:21:27.0287603Z ✔ [1/5] Built Cache.Cli (197ms)
+2026-12-29T13:21:27.6282885Z ✔ [3/10] Built Cache.Lean (242ms)
+2026-12-29T13:21:28.1284613Z ✔ [5/11] Built Batteries.Tactic.OpenPrivate (582ms)
+2026-12-29T13:21:28.4284748Z ✔ [6/11] Built Cache.Infra (249ms)
+2026-12-29T13:21:29.3293450Z ✔ [7/12] Built Cache.IO (928ms)
+2026-12-29T13:21:29.8328373Z ✔ [9/26] Built Cache.Hashing (524ms)
+2026-12-29T13:21:31.2318502Z ✔ [10/26] Built Cache.Requests (1.3s)
+2026-12-29T13:21:31.3319856Z ✔ [11/26] Built Cache.Cli:c.o (84ms)
+2026-12-29T13:21:31.4322735Z ✔ [12/26] Built Cache.Lean:c.o (97ms)
+2026-12-29T13:21:32.2333849Z ✔ [13/26] Built Batteries.Tactic.OpenPrivate:c.o (828ms)
+2026-12-29T13:21:33.3348713Z ✔ [14/26] Built Cache.IO:c.o (1.1s)
+2026-12-29T13:21:33.6351290Z ✔ [15/26] Built Cache.Hashing:c.o (296ms)
+2026-12-29T13:21:33.7352884Z ✔ [16/26] Built Cache.Infra:c.o (140ms)
+2026-12-29T13:21:35.6366733Z ✔ [17/26] Built Cache.Requests:c.o (1.0s)
+2026-12-29T13:21:36.0371059Z ✔ [18/26] Built Cache.Marker (377ms)
+2026-12-29T13:21:36.1373641Z ✔ [19/26] Built Cache.Marker:c.o (77ms)
+2026-12-29T13:21:36.6379211Z ✔ [20/26] Built Cache.Query (452ms)
+2026-12-29T13:21:36.8380492Z ✔ [21/26] Built Cache.Query:c.o (202ms)
+2026-12-29T13:21:37.2386642Z ✔ [22/26] Built Cache.Warning (433ms)
+2026-12-29T13:21:37.4387384Z ✔ [23/26] Built Cache.Warning:c.o (174ms)
+2026-12-29T13:21:38.1397333Z ✔ [24/26] Built Cache.Main (774ms)
+2026-12-29T13:21:38.8407120Z ✔ [25/26] Built Cache.Main:c.o (692ms)
+2026-12-29T13:21:39.5437367Z ✔ [26/26] Built cache:exe (640ms)
+2026-12-29T13:21:40.8908903Z Current branch: HEAD
+2026-12-29T13:21:40.8909433Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-12-29T13:21:40.8910391Z Attempting to download 2947 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+2026-12-29T13:21:41.9708786Z 
+2026-12-29T13:21:42.0733298Z Downloaded: 1 file(s) [attempted 1/2947 = 0%, 26 KB/s], Decompressed: 0
+2026-12-29T13:21:42.1753770Z Downloaded: 32 file(s) [attempted 32/2947 = 1%, 22 KB/s], Decompressed: 23
+2026-12-29T13:21:42.2749465Z Downloaded: 75 file(s) [attempted 75/2947 = 2%, 593 KB/s], Decompressed: 45
+2026-12-29T13:21:42.3782623Z Downloaded: 122 file(s) [attempted 122/2947 = 4%, 449 KB/s], Decompressed: 61
+2026-12-29T13:21:42.5098144Z Downloaded: 185 file(s) [attempted 185/2947 = 6%, 310 KB/s], Decompressed: 85
+2026-12-29T13:21:42.6154069Z Downloaded: 251 file(s) [attempted 251/2947 = 8%, 600 KB/s], Decompressed: 124
+2026-12-29T13:21:42.7235551Z Downloaded: 337 file(s) [attempted 337/2947 = 11%, 792 KB/s], Decompressed: 124
+2026-12-29T13:21:42.8210570Z Downloaded: 395 file(s) [attempted 395/2947 = 13%, 218 KB/s], Decompressed: 124
+2026-12-29T13:21:42.9272839Z Downloaded: 463 file(s) [attempted 463/2947 = 15%, 399 KB/s], Decompressed: 234
+2026-12-29T13:21:43.0373367Z Downloaded: 515 file(s) [attempted 515/2947 = 17%, 606 KB/s], Decompressed: 234
+2026-12-29T13:21:43.1375949Z Downloaded: 601 file(s) [attempted 601/2947 = 20%, 3099 KB/s], Decompressed: 234
+2026-12-29T13:21:43.2623276Z Downloaded: 673 file(s) [attempted 673/2947 = 22%, 1751 KB/s], Decompressed: 234
+2026-12-29T13:21:43.3672988Z Downloaded: 743 file(s) [attempted 743/2947 = 25%, 217 KB/s], Decompressed: 234
+2026-12-29T13:21:43.4683008Z Downloaded: 830 file(s) [attempted 830/2947 = 28%, 1123 KB/s], Decompressed: 234
+2026-12-29T13:21:43.5692575Z Downloaded: 900 file(s) [attempted 900/2947 = 30%, 889 KB/s], Decompressed: 234
+2026-12-29T13:21:43.6722956Z Downloaded: 974 file(s) [attempted 974/2947 = 33%, 604 KB/s], Decompressed: 459
+2026-12-29T13:21:43.7743087Z Downloaded: 1051 file(s) [attempted 1051/2947 = 35%, 765 KB/s], Decompressed: 459
+2026-12-29T13:21:43.8705355Z Downloaded: 1123 file(s) [attempted 1123/2947 = 38%, 1073 KB/s], Decompressed: 459
+2026-12-29T13:21:43.9778778Z Downloaded: 1196 file(s) [attempted 1196/2947 = 40%, 1063 KB/s], Decompressed: 459
+2026-12-29T13:21:44.0835394Z Downloaded: 1268 file(s) [attempted 1268/2947 = 43%, 487 KB/s], Decompressed: 459
+2026-12-29T13:21:44.1860233Z Downloaded: 1326 file(s) [attempted 1326/2947 = 44%, 870 KB/s], Decompressed: 459
+2026-12-29T13:21:44.3200090Z Downloaded: 1420 file(s) [attempted 1420/2947 = 48%, 711 KB/s], Decompressed: 459
+2026-12-29T13:21:44.4256799Z Downloaded: 1485 file(s) [attempted 1485/2947 = 50%, 3548 KB/s], Decompressed: 459
+2026-12-29T13:21:44.5295889Z Downloaded: 1573 file(s) [attempted 1573/2947 = 53%, 545 KB/s], Decompressed: 459
+2026-12-29T13:21:44.6309805Z Downloaded: 1643 file(s) [attempted 1643/2947 = 55%, 318 KB/s], Decompressed: 459
+2026-12-29T13:21:44.7305010Z Downloaded: 1720 file(s) [attempted 1720/2947 = 58%, 2651 KB/s], Decompressed: 459
+2026-12-29T13:21:44.8353517Z Downloaded: 1793 file(s) [attempted 1793/2947 = 60%, 122 KB/s], Decompressed: 459
+2026-12-29T13:21:44.9513254Z Downloaded: 1872 file(s) [attempted 1872/2947 = 63%, 936 KB/s], Decompressed: 459
+2026-12-29T13:21:45.0516402Z Downloaded: 1937 file(s) [attempted 1937/2947 = 65%, 1069 KB/s], Decompressed: 459
+2026-12-29T13:21:45.1589900Z Downloaded: 2021 file(s) [attempted 2021/2947 = 68%, 1194 KB/s], Decompressed: 459
+2026-12-29T13:21:45.2883220Z Downloaded: 2103 file(s) [attempted 2103/2947 = 71%, 1262 KB/s], Decompressed: 958
+2026-12-29T13:21:45.4153720Z Downloaded: 2170 file(s) [attempted 2170/2947 = 73%, 228 KB/s], Decompressed: 958
+2026-12-29T13:21:45.5145949Z Downloaded: 2270 file(s) [attempted 2270/2947 = 77%, 339 KB/s], Decompressed: 958
+2026-12-29T13:21:45.6489634Z Downloaded: 2355 file(s) [attempted 2355/2947 = 79%, 682 KB/s], Decompressed: 958
+2026-12-29T13:21:45.7695136Z Downloaded: 2436 file(s) [attempted 2436/2947 = 82%, 589 KB/s], Decompressed: 958
+2026-12-29T13:21:45.8703112Z Downloaded: 2536 file(s) [attempted 2536/2947 = 86%, 257 KB/s], Decompressed: 958
+2026-12-29T13:21:45.9713623Z Downloaded: 2618 file(s) [attempted 2618/2947 = 88%, 186 KB/s], Decompressed: 958
+2026-12-29T13:21:46.0733420Z Downloaded: 2681 file(s) [attempted 2681/2947 = 90%, 128 KB/s], Decompressed: 958
+2026-12-29T13:21:46.1793568Z Downloaded: 2760 file(s) [attempted 2760/2947 = 93%, 275 KB/s], Decompressed: 958
+2026-12-29T13:21:46.2888367Z Downloaded: 2835 file(s) [attempted 2835/2947 = 96%, 627 KB/s], Decompressed: 958
+2026-12-29T13:21:46.3888445Z Downloaded: 2862 file(s) [attempted 2862/2947 = 97%, 414 KB/s], Decompressed: 958
+2026-12-29T13:21:46.4343314Z Downloaded: 2944 file(s) [attempted 2944/2947 = 99%, 414 KB/s], Decompressed: 958
+2026-12-29T13:21:46.4344304Z Downloaded: 2947 file(s) [attempted 2947/2947 = 100%, 414 KB/s], Decompressed: 958
+2026-12-29T13:21:50.2635484Z Decompressed 2947 file(s)
+2026-12-29T13:21:50.2636090Z Already decompressed 2947 file(s)
+2026-12-29T13:21:51.8071554Z fixed standard facets 6000
+2026-12-29T13:21:53.0145673Z fixed standard facets 12000
+2026-12-29T13:21:54.0598505Z fixed standard facets 18000
+2026-12-29T13:21:55.2100183Z fixed standard facets 24000
+2026-12-29T13:21:56.1660101Z ACTUAL_STANDARD_ALL_SIX_FACETS 29238 4873 3995117380
+2026-12-29T13:21:56.4075001Z verified original parts H3_Release63.zip 2 / 3
+2026-12-29T13:21:56.4612209Z verified original parts H3_Release63.zip 3 / 3
+2026-12-29T13:21:56.5248517Z old exact physical object restored, no proof replay H3_Release63.zip 2 68248aa88c4ba8484d39d1464a7e122498786318c26860e602c752ef4a6d9265
+2026-12-29T13:21:56.6351623Z verified original parts H3_ProofPool63_2.tar.zst 2 / 47
+2026-12-29T13:21:56.7471885Z verified original parts H3_ProofPool63_2.tar.zst 4 / 47
+2026-12-29T13:21:56.8543029Z verified original parts H3_ProofPool63_2.tar.zst 6 / 47
+2026-12-29T13:21:56.9608898Z verified original parts H3_ProofPool63_2.tar.zst 8 / 47
+2026-12-29T13:21:57.0771873Z verified original parts H3_ProofPool63_2.tar.zst 10 / 47
+2026-12-29T13:21:57.1815812Z verified original parts H3_ProofPool63_2.tar.zst 12 / 47
+2026-12-29T13:21:57.2934724Z verified original parts H3_ProofPool63_2.tar.zst 14 / 47
+2026-12-29T13:21:57.4124945Z verified original parts H3_ProofPool63_2.tar.zst 16 / 47
+2026-12-29T13:21:57.5255383Z verified original parts H3_ProofPool63_2.tar.zst 18 / 47
+2026-12-29T13:21:57.6319315Z verified original parts H3_ProofPool63_2.tar.zst 20 / 47
+2026-12-29T13:21:57.7830496Z verified original parts H3_ProofPool63_2.tar.zst 22 / 47
+2026-12-29T13:21:57.8849400Z verified original parts H3_ProofPool63_2.tar.zst 24 / 47
+2026-12-29T13:21:58.0004482Z verified original parts H3_ProofPool63_2.tar.zst 26 / 47
+2026-12-29T13:21:58.1061859Z verified original parts H3_ProofPool63_2.tar.zst 28 / 47
+2026-12-29T13:21:58.2188370Z verified original parts H3_ProofPool63_2.tar.zst 30 / 47
+2026-12-29T13:21:58.3278278Z verified original parts H3_ProofPool63_2.tar.zst 32 / 47
+2026-12-29T13:21:58.4354284Z verified original parts H3_ProofPool63_2.tar.zst 34 / 47
+2026-12-29T13:21:58.5690714Z verified original parts H3_ProofPool63_2.tar.zst 36 / 47
+2026-12-29T13:21:58.7011390Z verified original parts H3_ProofPool63_2.tar.zst 38 / 47
+2026-12-29T13:21:58.8257151Z verified original parts H3_ProofPool63_2.tar.zst 40 / 47
+2026-12-29T13:21:58.9507900Z verified original parts H3_ProofPool63_2.tar.zst 42 / 47
+2026-12-29T13:21:59.0600477Z verified original parts H3_ProofPool63_2.tar.zst 44 / 47
+2026-12-29T13:21:59.1543513Z verified original parts H3_ProofPool63_2.tar.zst 46 / 47
+2026-12-29T13:21:59.2294474Z verified original parts H3_ProofPool63_2.tar.zst 47 / 47
+2026-12-29T13:22:00.7035497Z old exact physical object restored, no proof replay H3_ProofPool63_2.tar.zst 295 7e4cf07a77a91ef55b45098466bdcb3272947549942f1028e8cb0f1f3d5e80e4
+2026-12-29T13:22:00.8017366Z verified original parts H3_ProofPool63_1.tar.zst 2 / 53
+2026-12-29T13:22:00.9034580Z verified original parts H3_ProofPool63_1.tar.zst 4 / 53
+2026-12-29T13:22:01.0066395Z verified original parts H3_ProofPool63_1.tar.zst 6 / 53
+2026-12-29T13:22:01.1068688Z verified original parts H3_ProofPool63_1.tar.zst 8 / 53
+2026-12-29T13:22:01.2087627Z verified original parts H3_ProofPool63_1.tar.zst 10 / 53
+2026-12-29T13:22:01.3181327Z verified original parts H3_ProofPool63_1.tar.zst 12 / 53
+2026-12-29T13:22:01.4216393Z verified original parts H3_ProofPool63_1.tar.zst 14 / 53
+2026-12-29T13:22:01.5249092Z verified original parts H3_ProofPool63_1.tar.zst 16 / 53
+2026-12-29T13:22:01.6284897Z verified original parts H3_ProofPool63_1.tar.zst 18 / 53
+2026-12-29T13:22:01.7378635Z verified original parts H3_ProofPool63_1.tar.zst 20 / 53
+2026-12-29T13:22:01.8439707Z verified original parts H3_ProofPool63_1.tar.zst 22 / 53
+2026-12-29T13:22:02.0351895Z verified original parts H3_ProofPool63_1.tar.zst 24 / 53
+2026-12-29T13:22:02.1399977Z verified original parts H3_ProofPool63_1.tar.zst 26 / 53
+2026-12-29T13:22:02.2394154Z verified original parts H3_ProofPool63_1.tar.zst 28 / 53
+2026-12-29T13:22:02.3468714Z verified original parts H3_ProofPool63_1.tar.zst 30 / 53
+2026-12-29T13:22:02.4506682Z verified original parts H3_ProofPool63_1.tar.zst 32 / 53
+2026-12-29T13:22:02.5561530Z verified original parts H3_ProofPool63_1.tar.zst 34 / 53
+2026-12-29T13:22:02.6603841Z verified original parts H3_ProofPool63_1.tar.zst 36 / 53
+2026-12-29T13:22:02.7663782Z verified original parts H3_ProofPool63_1.tar.zst 38 / 53
+2026-12-29T13:22:02.8794663Z verified original parts H3_ProofPool63_1.tar.zst 40 / 53
+2026-12-29T13:23:04.2311589Z verified original parts H3_ProofPool63_1.tar.zst 42 / 53
+2026-12-29T13:23:04.3325505Z verified original parts H3_ProofPool63_1.tar.zst 44 / 53
+2026-12-29T13:23:04.4456735Z verified original parts H3_ProofPool63_1.tar.zst 46 / 53
+2026-12-29T13:23:04.5548223Z verified original parts H3_ProofPool63_1.tar.zst 48 / 53
+2026-12-29T13:23:04.6636228Z verified original parts H3_ProofPool63_1.tar.zst 50 / 53
+2026-12-29T13:23:04.7816312Z verified original parts H3_ProofPool63_1.tar.zst 52 / 53
+2026-12-29T13:23:04.8798854Z verified original parts H3_ProofPool63_1.tar.zst 53 / 53
+2026-12-29T13:23:07.3741413Z old exact physical object restored, no proof replay H3_ProofPool63_1.tar.zst 1311 d0c9145dac3eda690d335e787c6a2e4dc7be44b80d39b43ec4143b6ced4335df
+2026-12-29T13:23:07.4796209Z verified original parts H3_Common64_1.tar.zst 2 / 52
+2026-12-29T13:23:07.5882628Z verified original parts H3_Common64_1.tar.zst 4 / 52
+2026-12-29T13:23:07.6952972Z verified original parts H3_Common64_1.tar.zst 6 / 52
+2026-12-29T13:23:07.7976587Z verified original parts H3_Common64_1.tar.zst 8 / 52
+2026-12-29T13:23:07.9025856Z verified original parts H3_Common64_1.tar.zst 10 / 52
+2026-12-29T13:23:08.0118222Z verified original parts H3_Common64_1.tar.zst 12 / 52
+2026-12-29T13:23:08.1174525Z verified original parts H3_Common64_1.tar.zst 14 / 52
+2026-12-29T13:23:08.2232201Z verified original parts H3_Common64_1.tar.zst 16 / 52
+2026-12-29T13:23:08.3443201Z verified original parts H3_Common64_1.tar.zst 18 / 52
+2026-12-29T13:23:08.4642193Z verified original parts H3_Common64_1.tar.zst 20 / 52
+2026-12-29T13:23:08.5841264Z verified original parts H3_Common64_1.tar.zst 22 / 52
+2026-12-29T13:23:08.6998286Z verified original parts H3_Common64_1.tar.zst 24 / 52
+2026-12-29T13:23:08.8143428Z verified original parts H3_Common64_1.tar.zst 26 / 52
+2026-12-29T13:23:08.9154469Z verified original parts H3_Common64_1.tar.zst 28 / 52
+2026-12-29T13:23:09.0250234Z verified original parts H3_Common64_1.tar.zst 30 / 52
+2026-12-29T13:23:09.1325200Z verified original parts H3_Common64_1.tar.zst 32 / 52
+2026-12-29T13:23:09.2543985Z verified original parts H3_Common64_1.tar.zst 34 / 52
+2026-12-29T13:23:09.3611204Z verified original parts H3_Common64_1.tar.zst 36 / 52
+2026-12-29T13:23:09.4657346Z verified original parts H3_Common64_1.tar.zst 38 / 52
+2026-12-29T13:23:09.5874222Z verified original parts H3_Common64_1.tar.zst 40 / 52
+2026-12-29T13:23:09.6955447Z verified original parts H3_Common64_1.tar.zst 42 / 52
+2026-12-29T13:23:09.7931058Z verified original parts H3_Common64_1.tar.zst 44 / 52
+2026-12-29T13:23:09.9561057Z verified original parts H3_Common64_1.tar.zst 46 / 52
+2026-12-29T13:23:10.0628136Z verified original parts H3_Common64_1.tar.zst 48 / 52
+2026-12-29T13:23:10.1678105Z verified original parts H3_Common64_1.tar.zst 50 / 52
+2026-12-29T13:23:10.2747105Z verified original parts H3_Common64_1.tar.zst 52 / 52
+2026-12-29T13:23:12.9153329Z old exact physical object restored, no proof replay H3_Common64_1.tar.zst 3031 7cc95b891126decadffb2a944f3cb3e5fd9689f49103bd21790e9964da78f1e7
+2026-12-29T13:23:13.0309366Z verified original parts H3_Common64_2.tar.zst 2 / 50
+2026-12-29T13:23:13.1548057Z verified original parts H3_Common64_2.tar.zst 4 / 50
+2026-12-29T13:23:13.2759861Z verified original parts H3_Common64_2.tar.zst 6 / 50
+2026-12-29T13:23:13.5072947Z verified original parts H3_Common64_2.tar.zst 8 / 50
+2026-12-29T13:23:13.6129339Z verified original parts H3_Common64_2.tar.zst 10 / 50
+2026-12-29T13:23:13.7204082Z verified original parts H3_Common64_2.tar.zst 12 / 50
+2026-12-29T13:23:13.8311613Z verified original parts H3_Common64_2.tar.zst 14 / 50
+2026-12-29T13:23:13.9411592Z verified original parts H3_Common64_2.tar.zst 16 / 50
+2026-12-29T13:23:14.0437448Z verified original parts H3_Common64_2.tar.zst 18 / 50
+2026-12-29T13:23:14.1461257Z verified original parts H3_Common64_2.tar.zst 20 / 50
+2026-12-29T13:23:14.2487417Z verified original parts H3_Common64_2.tar.zst 22 / 50
+2026-12-29T13:23:14.3521439Z verified original parts H3_Common64_2.tar.zst 24 / 50
+2026-12-29T13:23:14.4493211Z verified original parts H3_Common64_2.tar.zst 26 / 50
+2026-12-29T13:23:14.5480094Z verified original parts H3_Common64_2.tar.zst 28 / 50
+2026-12-29T13:23:14.6949311Z verified original parts H3_Common64_2.tar.zst 30 / 50
+2026-12-29T13:23:14.7954076Z verified original parts H3_Common64_2.tar.zst 32 / 50
+2026-12-29T13:23:14.8964790Z verified original parts H3_Common64_2.tar.zst 34 / 50
+2026-12-29T13:23:14.9985791Z verified original parts H3_Common64_2.tar.zst 36 / 50
+2026-12-29T13:23:15.1097724Z verified original parts H3_Common64_2.tar.zst 38 / 50
+2026-12-29T13:23:15.2186881Z verified original parts H3_Common64_2.tar.zst 40 / 50
+2026-12-29T13:23:15.3226149Z verified original parts H3_Common64_2.tar.zst 42 / 50
+2026-12-29T13:23:15.4603973Z verified original parts H3_Common64_2.tar.zst 44 / 50
+2026-12-29T13:23:15.5748986Z verified original parts H3_Common64_2.tar.zst 46 / 50
+2026-12-29T13:23:15.6801777Z verified original parts H3_Common64_2.tar.zst 48 / 50
+2026-12-29T13:23:15.9104895Z verified original parts H3_Common64_2.tar.zst 50 / 50
+2026-12-29T13:23:18.4252578Z old exact physical object restored, no proof replay H3_Common64_2.tar.zst 3031 39834aaae3090f0075944076e459e0df50095634846e166fddbeb3439cb50f8c
+2026-12-29T13:23:18.6217378Z old exact physical object restored, no proof replay H3-Official-Native-Six-After-Paying-Only-Original-Third-On-The-Verified-Fifth-Only-Seven-And-The-Fa143-212-Predecessor-Dec28.tar.xz 7 e8e06f6e91013b2b6f575572f12c1e9d2672f9075c7527d879abaf50a03ca5e7
+2026-12-29T13:23:19.3536320Z verified original parts H3_Dot_Snapshot64.zip 2 / 12
+2026-12-29T13:23:19.8883282Z verified original parts H3_Dot_Snapshot64.zip 4 / 12
+2026-12-29T13:23:20.4444703Z verified original parts H3_Dot_Snapshot64.zip 6 / 12
+2026-12-29T13:23:20.8914138Z verified original parts H3_Dot_Snapshot64.zip 8 / 12
+2026-12-29T13:23:21.5918567Z verified original parts H3_Dot_Snapshot64.zip 10 / 12
+2026-12-29T13:23:22.1087423Z verified original parts H3_Dot_Snapshot64.zip 12 / 12
+2026-12-29T13:23:22.2046005Z old exact physical object restored, no proof replay H3_Dot_Snapshot64.zip 6 7fb51a349cfc60bde61a5e6616baf739c0fb1a36fe467dc6d0babe534ae788c9
+2026-12-29T13:23:22.6469617Z old exact physical object restored, no proof replay H3-U3-exact-current-arbitrary-P-third-iff-keeping-original-guards-except-the-two-authentic-upper-offset-families-on-73a-Dec26.tar.xz 1 44f056e114f64d18ee602af7e8997c9a906ed712d4fd985bfd3cfb25ee704c1c
+2026-12-29T13:23:23.3976461Z old exact physical object restored, no proof replay H3-U3-canonical-73a-two-actual-nine-upper-offset-four-and-five-grid-parents-only-242-missing-declarations-in-real-original-proof-bodies-Dec26.tar.xz 1 42982298bb0e1586da5681ed3cfb4e390d9554ffdd052d5b89355f80f00cddfa
+2026-12-29T13:23:23.5288518Z old exact physical object restored, no proof replay H3-Both-Genuine-Finite-A-Points-143-212-Portable-On-Every-Original-Native-Guard-Dec28.tar.xz 1 1007d84a8f60492ca4c6593e2fcedce05656adc00985d85428b4bdef8d089c93
+2026-12-29T13:23:23.8937034Z verified original parts H3-Original1171-SelectedReverse-True-Kernel-Stages-07-08-On-Genuine-External-Parents-Native-Body-And-Type-Receipt-Dec28.tar.xz 2 / 3
+2026-12-29T13:23:24.3073714Z verified original parts H3-Original1171-SelectedReverse-True-Kernel-Stages-07-08-On-Genuine-External-Parents-Native-Body-And-Type-Receipt-Dec28.tar.xz 3 / 3
+2026-12-29T13:23:24.4645247Z old exact physical object restored, no proof replay H3-Original1171-SelectedReverse-True-Kernel-Stages-07-08-On-Genuine-External-Parents-Native-Body-And-Type-Receipt-Dec28.tar.xz 2 db2042d34038de15779c7d9d0a09bfb4ecf75a47bde62badc0d42fd79320cd04
+2026-12-29T13:23:24.8580977Z verified original parts H3-Original1171-SelectedReverse-True-Kernel-Stages-05-06-On-Genuine-External-Parents-Native-Body-And-Type-Receipt-Dec28.tar.xz 2 / 3
+2026-12-29T13:23:25.1046780Z verified original parts H3-Original1171-SelectedReverse-True-Kernel-Stages-05-06-On-Genuine-External-Parents-Native-Body-And-Type-Receipt-Dec28.tar.xz 3 / 3
+2026-12-29T13:23:25.2470808Z old exact physical object restored, no proof replay H3-Original1171-SelectedReverse-True-Kernel-Stages-05-06-On-Genuine-External-Parents-Native-Body-And-Type-Receipt-Dec28.tar.xz 2 740168ccab2aa514ee43cf44ae70381a1e7e69e6f26b231a7c4dd978541633ed
+2026-12-29T13:23:25.7171158Z verified original parts H3-Original1171-SelectedReverse-True-Kernel-Stages-04-04-On-Genuine-External-Parents-Native-Body-And-Type-Receipt-Dec28.tar.xz 2 / 4
+2026-12-29T13:23:26.2929646Z verified original parts H3-Original1171-SelectedReverse-True-Kernel-Stages-04-04-On-Genuine-External-Parents-Native-Body-And-Type-Receipt-Dec28.tar.xz 4 / 4
+2026-12-29T13:23:26.4922665Z old exact physical object restored, no proof replay H3-Original1171-SelectedReverse-True-Kernel-Stages-04-04-On-Genuine-External-Parents-Native-Body-And-Type-Receipt-Dec28.tar.xz 1 f635b98c488bcb6d5b48dc947fae37cb9e30d5c2ec6b7096117618076158c14d
+2026-12-29T13:23:26.7153887Z verified original parts H3-Reverse-Original-1171-On-Real-U3-U5-Native-Kernel-Stages-01-03-Original-Types-And-Bodies-No-New-Root-Dec28.tar.xz 2 / 9
+2026-12-29T13:23:27.0739113Z verified original parts H3-Reverse-Original-1171-On-Real-U3-U5-Native-Kernel-Stages-01-03-Original-Types-And-Bodies-No-New-Root-Dec28.tar.xz 4 / 9
+2026-12-29T13:23:27.4420615Z verified original parts H3-Reverse-Original-1171-On-Real-U3-U5-Native-Kernel-Stages-01-03-Original-Types-And-Bodies-No-New-Root-Dec28.tar.xz 6 / 9
+2026-12-29T13:23:27.6010764Z verified original parts H3-Reverse-Original-1171-On-Real-U3-U5-Native-Kernel-Stages-01-03-Original-Types-And-Bodies-No-New-Root-Dec28.tar.xz 8 / 9
+2026-12-29T13:23:27.9298019Z verified original parts H3-Reverse-Original-1171-On-Real-U3-U5-Native-Kernel-Stages-01-03-Original-Types-And-Bodies-No-New-Root-Dec28.tar.xz 9 / 9
+2026-12-29T13:23:28.3974085Z old exact physical object restored, no proof replay H3-Reverse-Original-1171-On-Real-U3-U5-Native-Kernel-Stages-01-03-Original-Types-And-Bodies-No-New-Root-Dec28.tar.xz 4 fa6f68fe51f10881f07a6c40e8f6295cb4d4735a408ec7e6d4105cd46a704589
+2026-12-29T13:23:28.8004930Z old exact physical object restored, no proof replay H3-U2-U4-Slim-Pure-Quota-Frontend-Strict-Real-Object-Pending-Independent-K-And-U2-Positive-Remainder-Candidate-Dec27.tar.xz 1 d6779a82a1685ead85194c30c2782e3e4f78c6a44b79a90971f83a9abd980f15
+2026-12-29T13:23:28.9242997Z old exact physical object restored, no proof replay H3-Actual-U1-First-200-And-U2-All-Variable-Integer-Pivots-Official-Exact-Root-Dec27.tar.xz 1 5cc18e3647acd17953bba576f96a80a4480bea2e68c0bdb3bb0e6df643a22b05
+2026-12-29T13:23:29.6389554Z old exact physical object restored, no proof replay H3-U2-Original-High-K5-K6-pure-lower-five-six-Only-True-Integer-Pivots-And-Exact-Gate-Dec26.tar.xz 1 d2832b0a94be5ed233543e49f02f3acfac2f30778440f306464ffe4ac1448119
+2026-12-29T13:23:29.9612607Z old exact physical object restored, no proof replay H3-U2-Original-661-True-Physical-true-high-five-all-30-original-r2-Differential-Dec26.tar.xz 1 e55d641753e0c1d9132461f08802da859cca2aebd86e14c60012998b9e61480b
+2026-12-29T13:23:30.4924738Z old exact physical object restored, no proof replay H3-Actual-FA22-Validated-Exact-267-Point-TerminalPointAndAxiomAudit-Dec27.tar.xz 1 cf00047680daaa1a975ec28b7c7255cdf3f17af4d885f3d023a3b3754d7dbd0a
+2026-12-29T13:23:35.5543355Z old exact physical object restored, no proof replay H3-Actual-FA22-Validated-Exact-267-Point-Rows7084through8095-Dec27.tar.xz 2 57f39e870fe0f943e69736c05bb7bcab0230bb5ab632d6f4bf751c3c11ff5674
+2026-12-29T13:23:40.2007003Z old exact physical object restored, no proof replay H3-Actual-FA22-Validated-Exact-267-Point-Rows6072through7083-Dec27.tar.xz 2 25e6acb6f633f45731e87923e21ffc93dffb8188d4cf14794e8165ffed593701
+2026-12-29T13:23:43.2970072Z old exact physical object restored, no proof replay H3-Actual-FA22-Validated-Exact-267-Point-Rows5060through6071-Dec27.tar.xz 2 729f2e8f6cdc6d1e64e6d08a15d50d2ec90ee67f2892b315b5e240847f51ec22
+2026-12-29T13:23:45.0574226Z old exact physical object restored, no proof replay H3-Actual-FA22-Validated-Exact-267-Point-Rows4048through5059-Dec27.tar.xz 2 86a667c78fc58be236cde82959e995a4aa65d99f3a600a38cbc419b9d1354f77
+2026-12-29T13:23:47.7823400Z old exact physical object restored, no proof replay H3-Actual-FA22-Validated-Exact-267-Point-Rows3036through4047-Dec27.tar.xz 2 128d41994142fed87bb142baee1a4f04190dbf51663a4df755bdd9b76c21368f
+2026-12-29T13:23:48.9806046Z old exact physical object restored, no proof replay H3-Actual-FA22-Validated-Exact-267-Point-Rows2024through3035-Dec27.tar.xz 2 f340509d0e2fbc46b3391719708177075e93dbbfe554f87837738d3a5e124556
+2026-12-29T13:23:49.3249952Z old exact physical object restored, no proof replay H3-Actual-FA22-Validated-Exact-267-Point-Rows1012through2023-Dec27.tar.xz 2 20d31e7a86b63b72f4c10b210677c166c0f42bcb8cdc4e869c110c42e480476b
+2026-12-29T13:23:49.7513846Z old exact physical object restored, no proof replay H3-Actual-FA22-Validated-Exact-267-Point-Rows0000through1011-Dec27.tar.xz 2 9be6d77bebb6902c7ac3d5e0cd403782cd367d048b158b8986f01698929abd5b
+2026-12-29T13:23:50.0693043Z old exact physical object restored, no proof replay H3-Actual-FA22-Validated-Exact-267-Point-OriginalCheckedGenerators-Dec27.tar.xz 4 58ad8c07025764f81a0efe091ca02a503619256e43528be2c8042a7f02d7d5ab
+2026-12-29T13:23:50.5532740Z old exact physical object restored, no proof replay H3-Physical-Original-All-4500-FA122-From-Fourteen-Remotely-Read-Archives-And-Independent-True-Grid-Dec27.tar.xz 1 8f27deb571929d3d3bf87315f23ff55f7cbb55e8b528607b6dbf15f3533ffe0f
+2026-12-29T13:23:50.8036686Z old exact physical object restored, no proof replay H3-FA122-Source-Object-Generator-Audit-And-Independent-K-At-Genuine-Leg48r2700-Dec27.tar.xz 1 b715b2fbe107cdbeb2234dc1ca4a1590b8824443def753a2fa4eeccb888f5054
+2026-12-29T13:23:51.1906593Z old exact physical object restored, no proof replay H3-FA122-Source-Object-Generator-Audit-And-Independent-K-At-Genuine-Leg48r2250-Dec27.tar.xz 1 83649062743d301076c0d7776abeb903311c7530dbbe4fed030e255eae2a22d2
+2026-12-29T13:23:51.9915012Z old exact physical object restored, no proof replay H3-FA122-Source-Object-Generator-Audit-And-Independent-K-At-Genuine-Leg48r1800-Dec27.tar.xz 1 e8bb3c30bab769d9e77790b2a84398fb4810c9b4f68e9b8ccef9653ce53129a2
+2026-12-29T13:23:52.5266035Z old exact physical object restored, no proof replay H3-FA122-Source-Object-Generator-Audit-And-Independent-K-At-Genuine-Leg48r1350-Dec27.tar.xz 1 e4063d1ac775d65a80d12a814ffd1776b73eefb403d2bdbdf64e985940db7753
+2026-12-29T13:23:53.1552956Z old exact physical object restored, no proof replay H3-FA122-Source-Object-Generator-Audit-And-Independent-K-At-Genuine-Leg48r900-Dec27.tar.xz 1 1e7e3f838bbc4813708f7e980da6b8d69ec86d5565ff13bddb12931a9f1daa16
+2026-12-29T13:23:53.3078492Z old exact physical object restored, no proof replay H3-FA122-Source-Object-Generator-Audit-And-Independent-K-At-Genuine-Leg48r450-Dec27.tar.xz 1 a96ed3bc61b2e1b119e872ab98bc47dd96c305d9955110b439a8b3ca60543ac0
+2026-12-29T13:23:53.8317082Z old exact physical object restored, no proof replay H3-FA122-Source-Object-Generator-Audit-And-Independent-K-At-Genuine-Leg48r0-Dec27.tar.xz 1 2afb40a498ed811a57cd891be7ba6f50723879b2c96096cd3c100fd791c0bc5a
+2026-12-29T13:23:53.9286500Z old exact physical object restored, no proof replay H3-FA122-Source-Object-Generator-Audit-And-Independent-K-At-Genuine-Leg48-Dec27.tar.xz 1 2ba5815e9c1a812979b3acb0d0b9e2c97c04a636583bb31951ce39fc91e737c3
+2026-12-29T13:23:55.4463433Z old exact physical object restored, no proof replay H3-FA122-Source-Object-Generator-Audit-And-Independent-K-At-Genuine-Leg26r1350-Dec27.tar.xz 1 6411e0c7b67c7b3840c1f26272520b42bee6d7b5860622e57234a36b42a00310
+2026-12-29T13:23:55.7714371Z old exact physical object restored, no proof replay H3-FA122-Source-Object-Generator-Audit-And-Independent-K-At-Genuine-Leg26r900-Dec27.tar.xz 1 6fed156a41d86434777cefe2262a7fcefda92f0420af98c2db5eac2c3d932ac7
+2026-12-29T13:23:55.9030056Z old exact physical object restored, no proof replay H3-FA122-True-Original-Rows450through899-At-15-By-15-By-33-Without-Replaying-The-First-450-Dec27.tar.xz 1 227c3f1c2c5097c8198a09fd6cf38f1df4801c07798932757cc12e8508cb70a6
+2026-12-29T13:23:56.0290670Z old exact physical object restored, no proof replay H3-FA122-True-First-450-Of-4500-Original-15-By-15-By-33-Physical-Rows-Dec27.tar.xz 1 dd15bd5987846eaecc14d849b46d05f197e90f1ad74b8faf5b8c70b82274bf8f
+2026-12-29T13:23:56.1231336Z old exact physical object restored, no proof replay H3-FA122-Original-Unaltered-First-26-Owner-Generator-And-Its-True-1575-Row-Physical-Consumer-Dec27.tar.xz 1 54b83a4d8ed17506487ef9a22aaf5415010e7420ab86780b144a5b51c715dce7
+2026-12-29T13:23:56.4745491Z old exact physical object restored, no proof replay H3-Original-Both-Middle-Two-Degree-Rules-Exactly-One-Sharp-Floor-And-Final-Even44-Odd45-Dec27.tar.xz 1 6bd513708a8f37f6af7bec651bdfeba3967f7802678f8cb866ac8022a02db8c1
+2026-12-29T13:23:56.5706460Z old exact physical object restored, no proof replay H3-All-Original-Positive-Recipient-Degrees-Exactly-One-Parity-Corrected-Axis-Floor-Both-Directions-Dec27.tar.xz 1 60bbef2fe8aaf1f24a09be4e51a2104159da8a71235107b95d4b45ae4133be15
+2026-12-29T13:23:57.3239266Z old exact physical object restored, no proof replay H3-Verified-FA22-And-FC16-Physical-Any-Positive-Original-Rank-Degree-At-Every-Axis-and-Width-Exact-Unrounded-Lower-Offset-Dec27.tar.xz 1 8eb5664286dd5c59f2bc332617e6e62cf02e0558fb0e5297f265a83c02717002
+2026-12-29T13:23:57.9455920Z old exact physical object restored, no proof replay H3-U2-True-Unrounded-661-Canonical-Only-New-Stock-1-of-8-Dec26.tar.xz 1 a40ca6f3fed6f5b1a223eb060661aca2bff35cd46ab40d6fac83953594671845
+2026-12-29T13:23:58.3377685Z old exact physical object restored, no proof replay H3-Reverse-Native-Pair-Kernel-And-All-7099-Original-Retrieval-Locations-On-Latest-FA977963BA-Before-Full-Integration-Dec28.tar.xz 1 604efa4ad2aa21b5979265480ad79499291dbcaf7d250a43ac4f63a4241b1a76
+2026-12-29T13:23:58.3551542Z ACTUAL_NATIVE_ALL_SELECTED 7739 5369978560 root df4f0c7dce881ffdb30b71fd57e04a5069d4d8f067725dfddb4873e568019cac
+2026-12-29T13:23:58.3905908Z ORIGINAL NATIVE SIDE FACET EXACT H3ConjHelperSlim2135.olean.server 592 d3bd41c25eaa649fdfddbc342e3d3d80c349cabbba62e3f712aea2eb6f850abd
+2026-12-29T13:23:58.3907365Z ORIGINAL NATIVE SIDE FACET EXACT H3ConjHelperSlim2135.olean.private 1944 af643717a1846493baeadcf4f4edee1bb23a999a1961d90a36d7c3d00cf5e4b3
+2026-12-29T13:23:58.3908440Z ORIGINAL NATIVE SIDE FACET EXACT H3ConjHelperSlim2135.ir 1192 020346b79ff2c04e054f7c4b0dceb72bfbdc3893ea1972f4e69a4acb3a0c4043
+2026-12-29T13:23:58.3909803Z ORIGINAL NATIVE SIDE FACET EXACT H3ConjHelperSlim2135.ir.sig 176 13c4606d43b5f6858104704f02f04da41e869a2a81a4e44a27d8dd46016da2c8
+2026-12-29T13:23:58.3949024Z Filesystem           1K-blocks     Used Available Use% Mounted on
+2026-12-29T13:23:58.3949441Z /dev/mapper/cow-root 151263856 71717316  79530156  48% /
+2026-12-29T13:23:58.3959306Z MemTotal:       16078396 kB
+2026-12-29T13:23:58.3959626Z MemAvailable:   15082724 kB
+2026-12-29T13:24:00.3012578Z EXACT_OLD65_POOLED_ADDITIONS H3_ProofPool63_1.tar.zst 105
+2026-12-29T13:24:02.7106711Z EXACT_OLD65_POOLED_ADDITIONS H3_ProofPool63_2.tar.zst 426
+2026-12-29T13:24:08.9313660Z EXACT_ORIGINAL_ARCHIVE_RESTORED H3_Proofs65.zip 142985096 419fbb5d9fa48873b01f7c320192334d00e6019be51fe393c833c3d714fe5425
+2026-12-29T13:24:09.9651387Z EXACT_ORIGINAL_ARCHIVE_RESTORED H3_Joined65.zip 155063 8e1e5ecbb9fa0bb739d6c788b8cb0f56a918a4497ab26ac5202c1c3761af3a78
+2026-12-29T13:25:23.3150821Z EXACT_ORIGINAL_ARCHIVE_RESTORED H3_Grid10_65.zip 291652330 b3497cb7372f63b0c171bc3053c74c217a172ed77539550ae0c97ad8c4ac9f68
+2026-12-29T13:25:25.5187632Z ACTUAL_DISTINCT_ORIGINAL_HELPER_FACETS_PRESERVED .olean external65 7b7e181a139f01a5d744ad23f621b3c7dbf6b9e926c82da7a6d3fc8853e8a3c6 nativeP61 7b7e181a139f01a5d744ad23f621b3c7dbf6b9e926c82da7a6d3fc8853e8a3c6
+2026-12-29T13:25:25.5189510Z ACTUAL_DISTINCT_ORIGINAL_HELPER_FACETS_PRESERVED .olean.server external65 ab93ea2d13ce11fc894f20be1d7023041b4204b79578119e91fe75f37852cc42 nativeP61 d3bd41c25eaa649fdfddbc342e3d3d80c349cabbba62e3f712aea2eb6f850abd
+2026-12-29T13:25:25.5191013Z ACTUAL_DISTINCT_ORIGINAL_HELPER_FACETS_PRESERVED .olean.private external65 af643717a1846493baeadcf4f4edee1bb23a999a1961d90a36d7c3d00cf5e4b3 nativeP61 af643717a1846493baeadcf4f4edee1bb23a999a1961d90a36d7c3d00cf5e4b3
+2026-12-29T13:25:25.5192596Z ACTUAL_DISTINCT_ORIGINAL_HELPER_FACETS_PRESERVED .ir external65 020346b79ff2c04e054f7c4b0dceb72bfbdc3893ea1972f4e69a4acb3a0c4043 nativeP61 020346b79ff2c04e054f7c4b0dceb72bfbdc3893ea1972f4e69a4acb3a0c4043
+2026-12-29T13:25:25.5193693Z ACTUAL_DISTINCT_ORIGINAL_HELPER_FACETS_PRESERVED .ir.sig external65 13c4606d43b5f6858104704f02f04da41e869a2a81a4e44a27d8dd46016da2c8 nativeP61 13c4606d43b5f6858104704f02f04da41e869a2a81a4e44a27d8dd46016da2c8
+2026-12-29T13:25:25.8253681Z EXACT_ORIGINAL_ARCHIVE_RESTORED H3_U1_Closed133.zip 23311475 1c63db50dbbe735d695a221eb6927a25d5fda66d347bcae38cb2d0a6b181b8f7
+2026-12-29T13:25:35.2285734Z EXACT_ORIGINAL_ARCHIVE_RESTORED old-compiled.tar.xz 347370380 c8abe1bffc4dc380420189f47bd83f86a2b4d678484466be26ca516857fa6920
+2026-12-29T13:25:46.9382310Z KNOWN_U4_ONLY_OLD_EXTERNAL_RAW_NOT_USED_IN_FIRST_ANCHOR Mathlib.NumberTheory.SumFourSquares a0a746ffb875a0452bc5499dbf55349c0fd4d3779b00a637a9a28253bdf5d9a7
+2026-12-29T13:25:46.9405901Z ACTUAL_ORIGINAL_EXTERNAL_FIRST_DIRECT_OLD_BOUNDARIES_EXACT
+2026-12-29T13:25:47.2561199Z EXACT_ORIGINAL_ARCHIVE_RESTORED H3-R6-Exact-Selected-Eighth-Dependency-Actual-Byte-Identical-Custody-Dec28.tar.xz 7397824 eb4c768e774758fdce950c4831bc9e52324babb343e38f674ecd03c3be562faf
+2026-12-29T13:25:48.6259348Z ACTUAL_ORIGINAL_EXTERNAL_FIRST_ANCHOR_EXACT_RAW_BANK 8787 native donor candidates 8054
+2026-12-29T13:25:48.8938105Z ACTUAL_PUBLIC_IMMUTABLE_R6_PART_RESTORED H3-Actual-Original-First133-And-The-Exact-Verified-Native-Five-Remaining-Dec28.tar.xz.part000 8000000 9920abe26ac5e67310e6dcbfc9c3f7e08cf811e47aeb140ee1eea3c857ea8151
+2026-12-29T13:25:48.9920829Z ACTUAL_PUBLIC_IMMUTABLE_R6_PART_RESTORED H3-Actual-Original-First133-And-The-Exact-Verified-Native-Five-Remaining-Dec28.tar.xz.part001 5673728 5859d643d7c0f8cf2cbf8678095529ed3a7e6187b34ad915b8dde80a4e569683
+2026-12-29T13:25:49.9223019Z ACTUAL_R6_CURRENT_FIVE_FRESH_ISOLATED_DERIVED_RESTORE_83_MEMBERS_9_RAW_EXACT_NO_MATH_REPLAY 8b26a5c66cb298c4734d10bc22678633bfccaa47877e257e323fe95e955118e4 6b4e9474791c110e2362789f020bc80e2c95fe0bac6f0ece1399d012366cdbc2 /home/runner/work/_temp/h3-r6-exact-shared-u2-physical.s2tKPlzU/R6-fresh-cold/derived
+2026-12-29T13:25:50.5678360Z ACTUAL_CURRENT_NATIVE_U2_LLR_COLD_RESTORED_47_MEMBERS_2_NEW_9_PRIOR_EXACT_BYTES_NO_PROOF_RERUN 2867482eecbff288808a1368b71a7f5ebff79b510030de1e1ce70cb9e6ca6dd0 /home/runner/work/_temp/h3-r6-exact-shared-u2-physical.s2tKPlzU/U2-current-fresh-cold/derived
+2026-12-29T13:25:50.7728552Z ACTUAL_CURRENT_NATIVE_IW29_FA931_FRESH_RESTORE_NEW_2_PRIOR_11_RAW_EXACT_NO_OLD_PROOF_REPLAY aa2faa2b509c4897a34baee039a3db19ebedb1cf4fd7c8b9a58e78f92ec23f4b /home/runner/work/_temp/h3-r6-exact-shared-u2-physical.s2tKPlzU/IW-FA-current-fresh-cold/derived
+2026-12-29T13:25:50.9922370Z ACTUAL_CURRENT_NATIVE_BOTH_SECOND40_FRESH_RESTORE_NEW_1_PRIOR_13_RAW_EXACT_NO_OLD_PROOF_REPLAY a9a62031fa01d4f04b2a4d9281c1a49b779fc71fc338ee0d8fcb58e5de2a5491 /home/runner/work/_temp/h3-r6-exact-shared-u2-physical.s2tKPlzU/BOTH-current-fresh-cold/derived
+2026-12-29T13:25:51.5947762Z ACTUAL_R4T_EXACT_TWO_NEW_RAW_ABOVE_COLD14_RESTORED 53207f2e1baa21ff297499fdcdddef474de0a32fc0a913c925a521a683c5022c 87a12d245377e2acf9890a25e64bb7ecf8887a93cd108cb7be8e947c3ff8920d
+2026-12-29T13:25:53.2481528Z REUSED_EXACT_OLD_D2_AND_3499_AND_184_OBJECTS_NO_PREVIOUS_PROOF_REPLAY
+2026-12-29T13:25:53.2482671Z U2EverySecondExcessHasFullGridFromTheTwoTrueHistoricalEndpointsAndRecovery1225 528edfb43951b575d8194c07d0ae2b0c92a504622c4470e3faa905429ef99fc1
+2026-12-29T13:25:53.2483625Z OriginalSector40AndTheActualHighHalfAndPZeroWedgeGiveTheTrue3499BoundWithoutAnyAdditionalGeometryDec29 971caad8a7dbaecf07bda1e1b27ba3e4e5fe9f2c0d352105c6ef1ec878bf9e6d
+2026-12-29T13:25:53.2484573Z OriginalHighSecondSector40Width3499AndEveryIntegerPivotForceDefectAtMost184Dec29 9fbb77b208941f0dcd1d4aff0fbc7694c40747700e6ce69c42bd3926166f40e3
+2026-12-29T13:25:53.7759150Z ACTUAL_PREVIOUS_LLR_ABC_IMMUTABLE_ARCHIVE_RESTORED_NO_PROOF_REPLAY AtEveryOriginalHighAxisOfSizeFourteenAllPositiveDefectsThreeAndFourHaveTheActualLiteral679BillEvenBelowTheOldWidth24WithoutAnyFiniteRecheckDec28 1ce0a9150b9b80479de7990af3769cdc27f27b9019bf70bc33f946940a692488
+2026-12-29T13:25:54.0147712Z ACTUAL_PREVIOUS_LLR_ABC_IMMUTABLE_ARCHIVE_RESTORED_NO_PROOF_REPLAY ActualNativeW193FortiethGateAndOriginalSector40DirectNecessaryConditionConsumeTheExistingPure3499BoundDec29 9fc70c79d89a66b7c4e3a57f9fe652e5e4caaa110eb78e5a4d81c6a6258bb777
+2026-12-29T13:25:54.2285795Z ACTUAL_PREVIOUS_LLR_ABC_IMMUTABLE_ARCHIVE_RESTORED_NO_PROOF_REPLAY ActualNativeHighRightLowDefectPaidAndExactSector40AllPivotsSevenThrough184Dec29 47eac0d5d715aca81db166623c0a1a528ef64bb455f13255e8528f7e415d9b45
+2026-12-29T13:25:54.3047145Z ACTUAL_RESTORED_ACCEPTED_A_B_C_RAW_ONLY_SEVEN_EXACT_ORIGINAL_FULLCI_ROWS_NO_PROOF_REPLAY 75e8a6878a89364f317e423722405b2cd9a74c70285dcb245afc1108c16a47f8 c8a9ac3a9960f026cca32831ebac5bf9c6d92d5c16fb90f2e960e03cdec72e9f c7690d6d77bdb65fb086f4b6138d21c4750f75df4e468c32383bb888266ed2e8
+2026-12-29T13:25:54.3156432Z ACTUAL_LLR_EXACT_SEVEN_RAW_OVERLAY_RESTORED_NO_PREVIOUS_PROOF_REPLAY 0bbad5ed8740e003ba8520941d1b0a388ab7c823ba01bc27dae2697687e48a89
+2026-12-29T13:25:54.3307632Z /home/runner/work/_temp/actual-c587-high6-new-root-output-52529475441/ACTUAL-LLR-PARENT-ACCEPTED-RECEIPT.json: OK
+2026-12-29T13:25:54.3319421Z /home/runner/work/_temp/h3-r6-exact-shared-u2-physical.s2tKPlzU/LLR-current-fresh-cold23/derived/NativeFiveAfterActualOriginalSecondHighRightSevenThrough184Width3499Dec29.olean: OK
+2026-12-29T13:25:55.5892115Z ACTUAL_SQUARE_POLY_EXACT_TWO_RAW_OVERLAY_NO_PREVIOUS_PROOF_REPLAY e30a5a4f4f41d93d23b8ab875994fbd529eb9fe84f804b988e6629b4efa76898
+2026-12-29T13:25:55.6018903Z /home/runner/work/_temp/h3-r6-exact-shared-u2-physical.s2tKPlzU/LLL-SQUARE-POLY-current-fresh-cold25/derived/NativeFiveAfterActualOriginalSquareAndDedicatedSecondLeftOnActualHighRight184Dec29.olean: OK
+2026-12-29T13:25:55.6020394Z /home/runner/work/_temp/h3-r6-exact-shared-u2-physical.s2tKPlzU/LLL-SQUARE-POLY-current-fresh-cold25/derived/ActualOriginalSecondAnyScopeSquareAndDedicatedExactGuardAfterCurrentNativeDec29.olean: OK
+2026-12-29T13:25:55.6022567Z /home/runner/work/_temp/h3-r6-exact-shared-u2-physical.s2tKPlzU/LLR-current-fresh-cold23/derived/ActualNativeW193FortiethGateAndOriginalSector40DirectNecessaryConditionConsumeTheExistingPure3499BoundDec29.olean: OK
+2026-12-29T13:25:55.7153422Z EXACT_ADOPTED_HISTORICAL_DONOR_BASE_NO_CURRENT_ROOT_GRAFT_V679 a295e08d570da5c1ff02f4c4962c613683d69871 e30a5a4f4f41d93d23b8ab875994fbd529eb9fe84f804b988e6629b4efa76898 85e7326412d8f05d4620753454fab45de63a2b83631d40c56fece10788e8b38f
+2026-12-29T13:25:58.0731484Z ACTUAL_FREE_NATIVE_THREE_DONOR_RAW_LOAD_ONLY_AND_EXACT_66_ORIGINAL_REUSE_EVIDENCE 3 66
+2026-12-29T13:26:00.4823837Z ACTUAL_SMALL_FOUR_ACCEPTED_DONORS_SHA_EXACT_LOAD_ONLY [{'phase': 'selected', 'module': 'SelectedActualOriginalSmallStrictGridOnExactFreeNativeAnchorDec29', 'raw_bytes': 5557632, 'raw_sha': '291b2155b8da9c314d9834c0dc2ab4a7a251445fd443f18bad2f8720922a8366', 'sha256': '63f64e4c7b2cc7746a92622a0261eba56284475ae29d549770cfbfda798f0c21', 'load_only': True, 'members': 28}, {'phase': 'pointwise', 'module': 'ActualSmallOnlyOriginalUnpaidSecondPointTruePrivatePaperBudgetOnTheSameSmallWidthDec29', 'raw_bytes': 336080, 'raw_sha': '1368f5b58b267965f8a964120d7c190b0960e99d800a99cc94be9f38a4ab59ab', 'sha256': '31d22221e27d3db6839c5cc680726c76060c5233d688d49e66f3599b322d2ad5', 'load_only': True, 'members': 11}, {'phase': 'scope', 'module': 'ActualBothNativeSecondLeavesCompletePrivate661AfterActualPositiveFreeOnlyDec29', 'raw_bytes': 91232, 'raw_sha': 'a7ef768bdd2d66562fb614435bebeac5616d7f00dc49334b0b6a9d34a72ed644', 'sha256': '367fa486aa112743827e97d753088c1407f5ff33ea5ac28a4d66ea5bb479ea21', 'load_only': True, 'members': 12}, {'phase': 'direct', 'module': 'ActualBothWidthsCompletePrivatePaper661DirectArbitraryScopeDonorDec29', 'raw_bytes': 53528, 'raw_sha': '87cd2cff7c63ccc8fb09baa4a0e7b5698f03f46663e98e1b8fadbcbba13f735a', 'sha256': '7358ee21e251c439bda71eaddef2569c7c0e9308387da1f024677eee36aefe12', 'load_only': True, 'members': 13}]
+2026-12-29T13:26:00.7106330Z RECOVERED_PRIOR_ACTUAL_ROOT_LOAD_ONLY_EXACT c587fd84a5c230bc2f985b49d3e4dafa661e49979ca9a0b16921997b5402c03d
+2026-12-29T13:26:00.7235185Z /home/runner/work/_temp/high6-actual-adopted-c587-load-only/NativeAfterActualCompletePrivatePaper661BothSecondLeavesDirectDec29.olean: OK
+2026-12-29T13:26:00.7236308Z /home/runner/work/_temp/high6-actual-small4-load-only/raw/ActualBothNativeSecondLeavesCompletePrivate661AfterActualPositiveFreeOnlyDec29.olean: OK
+2026-12-29T13:26:00.7260049Z /home/runner/work/_temp/reviewed-actual-c587-high6-new-source/H3-U2-Actual-High6-New-Root-Exact-Seven-Raw-Overlay-On-C587-LoadOnly-Restore-Hook-Dec29.tar.xz: OK
+2026-12-29T13:26:01.2630284Z ACTUAL_HIGH6_R3_PRIOR_ACCEPTED_LOAD_ONLY s1-arithmetic dd2c1221b1fb5addd8ecc270b9921be7580929d9d01afbe673f9831774017a90 767512
+2026-12-29T13:26:01.7978985Z ACTUAL_HIGH6_R3_PRIOR_ACCEPTED_LOAD_ONLY mids2-half eb91b7add19c5fb6aecdab9d23a7c7c64607a90631ea69e849202152662d314a 2694224
+2026-12-29T13:26:02.1920209Z ACTUAL_HIGH6_R3_PRIOR_ACCEPTED_LOAD_ONLY mids3-plus a3024d01b216eef6f4435549095fff78158702e332256bd85acb272f59a5d16c 934320
+2026-12-29T13:26:02.5440849Z ACTUAL_HIGH6_R4_PRIOR_ACCEPTED_LOAD_ONLY s1-scope 30c743e3a1f664f02afb2737603160101376f09de46eecdaaddfcd912182ee09 69736
+2026-12-29T13:26:03.1108621Z ACTUAL_HIGH6_R4_PRIOR_ACCEPTED_LOAD_ONLY mids2-all 45347e61f6264752ca56c5534fa1f58e4387a83882e1921d50d3891d224120b9 2400896
+2026-12-29T13:26:03.3883233Z ACTUAL_HIGH6_R4_PRIOR_ACCEPTED_LOAD_ONLY mid-scope ab92057a1ec21b305492cc90154657699546524cb3cc38d27ba9d0cf873164a8 174584
+2026-12-29T13:26:03.5986230Z ACTUAL_HIGH6_NEW_ROOT_SEVEN_RAW_OVERLAY_LOAD_ONLY 5232e6179ebf1e3181b798018ced48715ac003579bf06e1d2f97a48e9f4f8ab8 7
+2026-12-29T13:26:03.6288374Z ACTUAL_EXACT_EXISTING_PROVIDER_ORDER_AND_ONLY_NONEXISTENT_FIXED_STANDARD_SEARCH_DIRS 33 1 ["/home/runner/work/_temp/h3-r6-exact-shared-u2-physical.s2tKPlzU/mathlib/.lake/packages/Cli/.lake/build/lib/lean"]
+2026-12-29T13:26:03.6350869Z /home/runner/work/_temp/reviewed-actual-c587-high6-new-source/H3-U2-Actual-M3-New-Root-Exact-Four-Raw-Overlay-On-5232-LoadOnly-Restore-Hook-Dec29.tar.xz: OK
+2026-12-29T13:26:04.9689627Z ACTUAL_M3_NEW_ROOT_FOUR_RAW_OVERLAY_LOAD_ONLY 4 da0a0a745515d4321c67dc11c5ddb06c5fc53ed1f197abc688f6a64caa69aecc
+2026-12-29T13:26:04.9775683Z /home/runner/work/_temp/actual-da0a-m3-four-raw-overlay-load-only/raw/NativeAfterActualCompletePrivateHighRightSingleMidThirdEven35Dec29.olean: OK
+2026-12-29T13:26:05.8358008Z EXACT_ORIGINAL_N3_SCALAR_AND_THREE_NATIVE_GALE_MODULES_LOAD_ONLY 6019321fe1b7ef3901e5e022406c06b11fbb37afbcfd0f270ea05860c1f8dde2
+2026-12-29T13:26:06.0762383Z EXACT_ACTUAL_PRIOR_N3_DENSE_GRID_LOAD_ONLY 5401d654dba90a0dc8ad182219f1ecd68621e40a23bedb92c8c7cb0372557730
+2026-12-29T13:26:06.0877871Z ACTUAL_N3N4_ASSEMBLY_MEM 15103772
+2026-12-29T13:26:11.2178705Z ACTUAL_REMOTE_SINGLE_PROCESS {"actual_exit": 0, "wall_s": 5.109, "peak_rss_bytes": 2634440704, "reviewed_limit_bytes": 13500000000, "reason": null, "log": "ActualOriginalN3N4ModularRawPeriodGaleGridDec29-STRICT.log"}
+2026-12-29T13:26:11.2295648Z ACTUAL_N3N4_ASSEMBLY_MEM 15126572
+2026-12-29T13:26:12.7819962Z ACTUAL_REMOTE_SINGLE_PROCESS {"actual_exit": 0, "wall_s": 1.532, "peak_rss_bytes": 2462838784, "reviewed_limit_bytes": 13500000000, "reason": null, "log": "ActualOriginalN3N4ModularRawPeriodGaleGridDec29-TYPE.log"}
+2026-12-29T13:26:12.7823387Z @RectangularH3.Backwards107.YearEnd.V24SameP.original_N4_same_integer_physical_raw_block_gives_actual_gale_block_dec29 : ∀
+2026-12-29T13:26:12.7823931Z   {a b r n k : ℕ},
+2026-12-29T13:26:12.7824373Z   RectangularH3.Backwards107.YearEnd.V24SameP.OriginalN3ActualModularRawBlockDec29 a b r n k →
+2026-12-29T13:26:12.7824987Z     RectangularH3.Backwards107.YearEnd.V24SameP.OriginalN3ActualGaleBlockDec29 a b r n k
+2026-12-29T13:26:12.7825735Z 'RectangularH3.Backwards107.YearEnd.V24SameP.original_N4_same_integer_physical_raw_block_gives_actual_gale_block_dec29' depends on axioms: [propext,
+2026-12-29T13:26:12.7826259Z  Classical.choice,
+2026-12-29T13:26:12.7826479Z  Quot.sound]
+2026-12-29T13:26:12.7826911Z @RectangularH3.Backwards107.YearEnd.V24SameP.actual_original_N3_N4_exact_native_raw_periods_give_grid_dec29 : ∀
+2026-12-29T13:26:12.7827389Z   {a b c d : ℕ},
+2026-12-29T13:26:12.7827640Z   RectangularH3.Strict a b c →
+2026-12-29T13:26:12.7827926Z     RectangularH3.deficit a b c = 2 * d + 1 →
+2026-12-29T13:26:12.7828212Z       d + 1 = RectangularH3.L a b →
+2026-12-29T13:26:12.7828530Z         0 < d →
+2026-12-29T13:26:12.7828867Z           RectangularH3.deficit a b c + 2 ≤ RectangularH3.expected a b c →
+2026-12-29T13:26:12.7829259Z             c ≤ RectangularH3.expected a b c →
+2026-12-29T13:26:12.7829758Z               RectangularH3.expected a b c * d ≤ RectangularH3.deficit a b c * (RectangularH3.expected a b c - c) →
+2026-12-29T13:26:12.7830307Z                 RectangularH3.Backwards107.YearEnd.V24SameP.OriginalN3ActualModularRawBlockDec29 a b
+2026-12-29T13:26:12.7830853Z                     (RectangularH3.expected a b c) (RectangularH3.deficit a b c) d →
+2026-12-29T13:26:12.7831310Z                   (RectangularH3.expected a b c % RectangularH3.deficit a b c = 2 →
+2026-12-29T13:26:12.7831992Z                       RectangularH3.Backwards107.YearEnd.V24SameP.OriginalN3ActualModularRawBlockDec29 a b
+2026-12-29T13:26:12.7832625Z                         (RectangularH3.expected a b c) (RectangularH3.deficit a b c + 2) (d + 1)) →
+2026-12-29T13:26:12.7833067Z                     (have v := RectangularH3.expected a b c % RectangularH3.deficit a b c;
+2026-12-29T13:26:12.7833464Z                       0 < v →
+2026-12-29T13:26:12.7833722Z                         v ≠ 2 →
+2026-12-29T13:26:12.7834126Z                           RectangularH3.Backwards107.YearEnd.V24SameP.OriginalN3ActualModularRawBlockDec29 a b
+2026-12-29T13:26:12.7834616Z                             (RectangularH3.expected a b c) v ((v + 1) / 2)) →
+2026-12-29T13:26:12.7834998Z                       RectangularH3.GridSpan a b c (RectangularH3.expected a b c)
+2026-12-29T13:26:12.7835606Z 'RectangularH3.Backwards107.YearEnd.V24SameP.actual_original_N3_N4_exact_native_raw_periods_give_grid_dec29' depends on axioms: [propext,
+2026-12-29T13:26:12.7836097Z  Classical.choice,
+2026-12-29T13:26:12.7837730Z  Quot.sound]
+2026-12-29T13:26:12.7902751Z ACTUAL_N3N4_ASSEMBLY_MEM 15014068
+2026-12-29T13:26:19.4508861Z ACTUAL_REMOTE_SINGLE_PROCESS {"actual_exit": 0, "wall_s": 6.64, "peak_rss_bytes": 2344194048, "reviewed_limit_bytes": 13500000000, "reason": null, "log": "ActualOriginalN3N4ModularRawPeriodGaleGridDec29-K.log"}
+2026-12-29T13:26:19.4509678Z replaying ActualOriginalN3N4ModularRawPeriodGaleGridDec29
+2026-12-29T13:26:19.5089834Z H3_ARTIFACT_BEGIN H3-Actual-N3N4-Assembly-ActualOriginalN3N4ModularRawPeriodGaleGridDec29-Dec29.tar.xz 27000 451e66c53c908342961732935b23f646256e7cf3e09437eb1c63cc47bb3cc8e1
+2026-12-29T13:26:19.5107446Z H3_ARTIFACT_CHUNK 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
+2026-12-29T13:26:19.5138298Z H3_ARTIFACT_CHUNK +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
+2026-12-29T13:26:19.5163058Z H3_ARTIFACT_CHUNK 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
+2026-12-29T13:26:19.5182249Z H3_ARTIFACT_CHUNK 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
+2026-12-29T13:26:19.5202206Z H3_ARTIFACT_CHUNK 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
+2026-12-29T13:26:19.5221920Z H3_ARTIFACT_CHUNK eLA+IAZbJC593KohBuduKdKZ4pYFR2eX6wx+nKhFeTOjqSir7VvCXPyNRAG6fo74nXPmU3JkGNbCoddExt8KjHj5T8bDprYm7TienQ2YFr5gBO9cf5395WVxupFWq25QfXe3FdaA+zxaU8symwmRl+AI5dVxvFGIMNfUrSTAtp2jddyBphmvk+8U3d/YCV+xKuVdSBdxG3bCXq0MdVNp8jE6GYLvwWC+7aHpBeSoIk/NpgSOqAJy8HYMyB8Iswwn6WHx+0miuLbOJKcMQwRIrxeCMJ0/7gVRpFq+x3fiFlX0/9ZlFFFkltMaxrjOkUuBA2GWhtcu+5h6qmiFCnPlS3lT2ifporVaiDBbFEBMl7I7fAqDkwFRT35izBQz/dFbuFWv5ujTavdGoVv3MpgVPPxmbJfDr/1bq7DAWbwNrGeEMvDvy8npVacX7vdrIo21hrf/R32/A2HdFHwim8NkPxhRI1sCKLDYWEeQc22FEJ6HxFvO+N5/3eUKrqvCKnib8wdBQwR3vS94N/Zh6P+RikXkHlMqOEr7k8vf4WcqdUqyFdqrCQYkmBIDQTj+5q88Z+21UMb88gMp+R9qG6vZTgrWaR9HNu9G8+wv869WvFdI/eciz1FH+heQmdEt417M2xLR1WFKki99zuosBMZ6bwakbOT0Ul98FCd8czAO65YZns+vcniydjb98xg/F8Mx2EtzDWVKCv2tsnZmncuwqJjc4fhgcoRHSC9Af1mbTgUoXDxoKr8rRZt9rWAeNrtfolaSEaOKPSx44HNww8KZpQLLkCpp5j71ZxLoOiLCuqfVJssOIr3DmfhMVxwzJoIexu0WgOUjiEcN5vFRbJnIYfnV9m21g4CDDBGl0mj8CfpyqX+gdOm0DjoaSw3jWawWSICU/ZL3/Qxem48zVdU9sLoO+fsaqvGNlpMy7zzXm9rE+ZJUkXQAtWP2rrWeu0YHoLYfs39B4/GUJVycm8SUxumCzxg17RUamtD1RNmFG5D4e6yz7FBvRHi3/xH1ajM1g9OvIqu1WV91pQy3hjH/LZHHLR47hNYYn1YE8ruknijv6rMN9FnJXT7VWaBBMnEkZwTk8QLnjOczDiCp/SPghn3N+NXgjGkshkseML+rZa4le8Ku6fmfsSztYlka6PhlS6ymbQMYWV2OLrHzxhVjZJkR4K3JM8hh2Rwbvuzf4y1g5AtQarGCgvAM3AN6cLvemHUT/D1h39nMy5ZMqWV+b432+8uHAM/o+If/SDMO0cV8yhQiYD61wssPb6Hx8pqVYkWP4O4wVn9Z6W3BqP4WKdrXZP1djsh4qJLUgbaUcOy6X9eHljHgAIHCWsYV4tQJqocjOqGPspwhhZtUchHlPFdyrIViybfZCwel0L8JJz7XXH5L3AD3Eo4bp9MWuY+Sn+/a8W5E2I0F6cmip4RQXHGDynVqeu7Yb9TMo15+XNgznrzgS770D/ryx4LYO/hu7CjqIS460/hx4mZTuBQvChnKMtBGx2WU9JhpOSkhYamafQFWTPhE9XCV3EYhq2cBEmZk/qLMI267juAD85/KwT/F9NvenszyrjbP0n5PQj6MTgjfgbgDCY719bIkY6QSjeYwBjtSFI/lC4cFTnDsSt7dZ3R3Qv3xljmkKQLJxodhOiLxVdYnotwWbDuypIp9mB8LaVoEBFN5KCgevPLcB4vZ73/NJ7J+AiJqeJTV5zF2t7i9M8KCYKRu6qkayaRluWb03ZabRcoti6XkMTbJQ4/7gKDIcPkK8T6/17id6mDP1yV15Nng/+XhStTnRoIr00zGFNaw6XbfCYs15YPNNYO4eDycdBIG9bGMGJDn1wcW6Zzx4IQ5Ir22iLYaiOapTdAH46lKzeWpwPIGULAKMtqOqGR3V7Yd5CLkuQMvNEfunmBfjVsvEkefmu/gS83SfpwRx+GzRdNDvVONUPWPCYrVyvr45o1ex4kcqtacJowOxk3cI69tnp0BfPFkThRgjKylwXSzNwZIZmlkQKzZBCxHUdxMG/gks6HELnMfOIjnUX86ORzuAl2DH3nVVvuQYYdYtgkyLQg/7B0mjMSHVK60Oq5+Wl5Jtd2ZxNC8Y6biawySEg2Tj2cgF/zqXOsh7dyVMWTAEWpK2AtIB6ysS75rJzgYyYqtSh5juTLtuWTjeHRWYGhqGhFF7rD3/iPfvOKf76TE8P4EJms8cMiqY6E7zo0JCbPe4kZOcF95xRJ59BsmL0ES561iT92Wt7vJ0aTUK8TXEga48zb1WKUv6J5HvDFy1+uQyVpjBXONUfe2mEoan3ocbHMgBeosWzCUIXSzzWTI2LvTiBwkwcABhzNDV5K6TvUE4yk7n3YT2pORSvNOdMLztYThEOHivvvraYZDoQoYjRWicksKs4L/NoGam8p3OkLxKaSRVtNoKCJDTn4E9pMjNKGwoENXgSpWJMPrSmQWkJ12c8qxb77tX+vA3ZEKyEmIDy1iAd1lN6p/0V/IAeFY9GQg1c9QrQzxBEagS0BRi5nZsqS4aNsjqMAnI5VrqCx7RZqWFo/831hB2jW0ufxENA9oblGATHej+trTWosWx9u7/QgILS1yR0Tv3aRpFwiaRdU/0dFWre0bWtm+DeEtu/bX1zKsCSMT8Z/W14Sqluc5rjqADSDYUjBwNUDeEn+aGwbK93cemCW3h28j32H0WDItl8VA3yl0nn6HPv/iQo1UbEyieXn6GKe/tW53UkiK7qYpZTZ+0Ige7kvCt//15tbhN70NvKl0UK5kYyVZSJsZ7nsWgL0ZeCcwNS+t9Rf59bUHaCoy+cXmLiAsey4i2ArFWURNI83iVyNDGHL8Im2LDw2I/UG0DaUrgqyr8/wgiL5DOa1wJLnObE+IBS7i9AgdOyWp1x1q89Wi83SIVDTIFgaQfq1JPrMowaLqUU8+ObRCyxnza2ai9WDecQRtK4z2NZcccisfViN2/J4SnAHRM9JALzSabbCXGgmcLc7AArQmbPR9MNje2J/1b0lnwxbG
+2026-12-29T13:26:19.5241361Z H3_ARTIFACT_CHUNK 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
+2026-12-29T13:26:19.5261065Z H3_ARTIFACT_CHUNK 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
+2026-12-29T13:26:19.5280677Z H3_ARTIFACT_CHUNK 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
+2026-12-29T13:26:19.5300454Z H3_ARTIFACT_CHUNK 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
+2026-12-29T13:26:19.5321148Z H3_ARTIFACT_CHUNK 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
+2026-12-29T13:26:19.5341097Z H3_ARTIFACT_CHUNK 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
+2026-12-29T13:26:19.5351327Z H3_ARTIFACT_END 451e66c53c908342961732935b23f646256e7cf3e09437eb1c63cc47bb3cc8e1
+2026-12-29T13:26:19.5354010Z ACTUAL_N3N4_ASSEMBLY_PHASE ActualOriginalN3N4ModularRawPeriodGaleGridDec29 27000 451e66c53c908342961732935b23f646256e7cf3e09437eb1c63cc47bb3cc8e1 {"actual_accepted": true, "ordinary_strict": true, "type_and_std3": true, "independent_K_cold": true, "module": "ActualOriginalN3N4ModularRawPeriodGaleGridDec29", "raw_sha256": "04fad3ea6f77c162b731df850d53b398bdc24c75cd2f018500952e462b43a3b6", "raw_bytes": 63232, "roots": ["original_N4_same_integer_physical_raw_block_gives_actual_gale_block_dec29", "actual_original_N3_N4_exact_native_raw_periods_give_grid_dec29"], "actual_current_root_sha256": "da0a0a745515d4321c67dc11c5ddb06c5fc53ed1f197abc688f6a64caa69aecc", "old_math_replay": false, "no_root_writer": true, "specific_physical_supplier_proved": false, "no_candidate_numeric_executed": true, "actual_live_official_root_sha256": "e29798971221589365e3c78f650e90600c14c6245907aee36fc299a5bfb843c5", "historical_provider_only": true}
+2026-12-29T13:26:19.5412372Z ##[group]Run set -euo pipefail
+2026-12-29T13:26:19.5412764Z [36;1mset -euo pipefail[0m
+2026-12-29T13:26:19.5413054Z [36;1munset GH_TOKEN GITHUB_TOKEN[0m
+2026-12-29T13:26:19.5413362Z [36;1mpython3 - "$RUNNER_TEMP" "$GITHUB_OUTPUT" <<'PY'[0m
+2026-12-29T13:26:19.5413703Z [36;1mimport pathlib,tarfile,hashlib,json,shutil,sys[0m
+2026-12-29T13:26:19.5414198Z [36;1mW=pathlib.Path(sys.argv[1]);O=pathlib.Path(sys.argv[2]);D=W/'actual-c587-high6-accepted-exact';D.mkdir()[0m
+2026-12-29T13:26:19.5414647Z [36;1mH=lambda b:hashlib.sha256(b).hexdigest()[0m
+2026-12-29T13:26:19.5414988Z [36;1mps=sorted(W.glob('H3-Actual-N3N4-Assembly-*.tar.xz'))[0m
+2026-12-29T13:26:19.5415375Z [36;1mif not ps:[0m
+2026-12-29T13:26:19.5415619Z [36;1m with O.open('a')as o:o.write('ready=0\n')[0m
+2026-12-29T13:26:19.5415931Z [36;1m raise SystemExit(0)[0m
+2026-12-29T13:26:19.5416199Z [36;1mfor p in ps:[0m
+2026-12-29T13:26:19.5416703Z [36;1m b=p.read_bytes()[0m
+2026-12-29T13:26:19.5417079Z [36;1m with tarfile.open(p,'r:xz')as t:[0m
+2026-12-29T13:26:19.5417545Z [36;1m  n=t.getnames();assert len(n)==len(set(n))and all(m.isfile()and pathlib.Path(m.name).name==m.name for m in t.getmembers())[0m
+2026-12-29T13:26:19.5418020Z [36;1m  x={n:t.extractfile(n).read()for n in n}[0m
+2026-12-29T13:26:19.5418390Z [36;1m sums={n:h for h,n in(l.split('  ',1)for l in x['SHA256SUMS'].decode().splitlines())}[0m
+2026-12-29T13:26:19.5418903Z [36;1m assert set(sums)|{'SHA256SUMS'}==set(x) and all(H(x[n])==h for n,h in sums.items())[0m
+2026-12-29T13:26:19.5419295Z [36;1m r=json.loads(x['ACTUAL-RECEIPT.json'])[0m
+2026-12-29T13:26:19.5419866Z [36;1m assert r['actual_accepted'] and r['ordinary_strict'] and r['type_and_std3'] and r['independent_K_cold'][0m
+2026-12-29T13:26:19.5420826Z [36;1m assert r['actual_current_root_sha256']=='da0a0a745515d4321c67dc11c5ddb06c5fc53ed1f197abc688f6a64caa69aecc' and r['actual_live_official_root_sha256']=='e29798971221589365e3c78f650e90600c14c6245907aee36fc299a5bfb843c5' and r['historical_provider_only'][0m
+2026-12-29T13:26:19.5422014Z [36;1m assert not r['old_math_replay'] and r['no_root_writer'] and not r['specific_physical_supplier_proved'] and r['no_candidate_numeric_executed'][0m
+2026-12-29T13:26:19.5422727Z [36;1m assert H(x[r['module']+'.olean'])==r['raw_sha256'] and len(x[r['module']+'.olean'])==r['raw_bytes'][0m
+2026-12-29T13:26:19.5423121Z [36;1m shutil.copyfile(p,D/p.name)[0m
+2026-12-29T13:26:19.5423496Z [36;1m print('ACTUAL_N3N4_ASSEMBLY_STAGE_ACCEPTED',r['module'],r['raw_sha256'],flush=True)[0m
+2026-12-29T13:26:19.5423908Z [36;1mwith O.open('a')as o:o.write('ready=1\n')[0m
+2026-12-29T13:26:19.5424294Z [36;1mPY[0m
+2026-12-29T13:26:19.5791540Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-29T13:26:19.5792113Z env:
+2026-12-29T13:26:19.5792406Z   CAPSULE_ID: u2-native-original-n3n4-modular-r3h-e297
+2026-12-29T13:26:19.5792776Z   CAPSULE_COMMIT: 03c3f7508cb5594c6021a5575a3a5a25a88eb815
+2026-12-29T13:26:19.5793535Z   CAPSULE_PATH: Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/capsule-native-original-N3N4-r3h-historical-da0a-live-e297-dec29.sh
+2026-12-29T13:26:19.5794316Z   CAPSULE_SHA: 719d047d5f3aebd9a7e1c375513b3d62be93ac6a519600ecfe85ef8d26c5f2d5
+2026-12-29T13:26:19.5794668Z ##[endgroup]
+2026-12-29T13:26:19.6102105Z ACTUAL_N3N4_ASSEMBLY_STAGE_ACCEPTED ActualOriginalN3N4ModularRawPeriodGaleGridDec29 04fad3ea6f77c162b731df850d53b398bdc24c75cd2f018500952e462b43a3b6
+2026-12-29T13:26:19.6282106Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-29T13:26:19.6282487Z with:
+2026-12-29T13:26:19.6282854Z   name: h3-native-c587-high6-one-root-candidate-52529475441
+2026-12-29T13:26:19.6283232Z   path: /home/runner/work/_temp/actual-c587-high6-accepted-exact
+2026-12-29T13:26:19.6283555Z   if-no-files-found: error
+2026-12-29T13:26:19.6283817Z   retention-days: 2
+2026-12-29T13:26:19.6284036Z   compression-level: 0
+2026-12-29T13:26:19.6284277Z   overwrite: false
+2026-12-29T13:26:19.6284499Z   include-hidden-files: false
+2026-12-29T13:26:19.6284764Z   archive: true
+2026-12-29T13:26:19.6284997Z env:
+2026-12-29T13:26:19.6285243Z   CAPSULE_ID: u2-native-original-n3n4-modular-r3h-e297
+2026-12-29T13:26:19.6285589Z   CAPSULE_COMMIT: 03c3f7508cb5594c6021a5575a3a5a25a88eb815
+2026-12-29T13:26:19.6286393Z   CAPSULE_PATH: Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/capsule-native-original-N3N4-r3h-historical-da0a-live-e297-dec29.sh
+2026-12-29T13:26:19.6287158Z   CAPSULE_SHA: 719d047d5f3aebd9a7e1c375513b3d62be93ac6a519600ecfe85ef8d26c5f2d5
+2026-12-29T13:26:19.6287530Z ##[endgroup]
+2026-12-29T13:26:21.4113473Z With the provided path, there will be 1 file uploaded
+2026-12-29T13:26:21.4114339Z Artifact name is valid!
+2026-12-29T13:26:21.4114896Z Root directory input is valid!
+2026-12-29T13:26:21.9647408Z Uploading artifact: h3-native-c587-high6-one-root-candidate-52529475441.zip
+2026-12-29T13:26:21.9674933Z Beginning upload of artifact content to blob storage
+2026-12-29T13:26:22.4386974Z Uploaded bytes 27282
+2026-12-29T13:26:22.5250014Z Finished uploading artifact content to blob storage!
+2026-12-29T13:26:22.5251053Z SHA256 digest of uploaded artifact is bbdf88d8ae02c009b17687e758b6bd630972dd3e6131c0a5837ae4a1cb8c9a55
+2026-12-29T13:26:22.5251938Z Finalizing artifact upload
+2026-12-29T13:26:23.1104202Z Artifact h3-native-c587-high6-one-root-candidate-52529475441 successfully finalized. Artifact ID 18148975882
+2026-12-29T13:26:23.1105336Z Artifact h3-native-c587-high6-one-root-candidate-52529475441 has been successfully uploaded! Final size is 27282 bytes. Artifact ID is 18148975882
+2026-12-29T13:26:23.1108156Z Artifact download URL: https://github.com/miracleyacchi-lab/open-math-research/actions/runs/52529475441/artifacts/18148975882
+2026-12-29T13:26:23.1249353Z Cleaning up orphan processes
