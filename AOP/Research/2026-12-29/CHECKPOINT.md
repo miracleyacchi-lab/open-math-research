@@ -1,2 +1,2 @@
-# Checkpoint 0276
-Root mathematical PASS fixed operator partial gauge codim only; source candidate shortened physical record FOLDED pending audit. No unrestricted AOP or Lean.
+# Checkpoint 0277
+Root independently checked BC primary and arbitrary shape equal-rounding perfect criteria incl all factor counts. Mixed Gale and min161 near sources are candidates. No whole AOP or Lean.
