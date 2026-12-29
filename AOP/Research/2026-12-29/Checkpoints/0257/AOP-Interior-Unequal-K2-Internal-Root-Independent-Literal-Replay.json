@@ -1,0 +1,66 @@
+[
+  {
+    "name": "AOP-Interior-Unequal-K2-H1L2-Internal-Literal.json",
+    "starCoordinates": 126,
+    "pureRank": 84,
+    "expectedPure": 84,
+    "quotient": 42,
+    "freeEq": true,
+    "tests": [
+      {
+        "hi": true,
+        "dim": 12,
+        "expected": 12,
+        "basisEq": true
+      },
+      {
+        "hi": false,
+        "dim": 6,
+        "expected": 6,
+        "basisEq": true
+      },
+      {
+        "hi": false,
+        "dim": 6,
+        "expected": 6,
+        "basisEq": true
+      }
+    ],
+    "transferEq": true,
+    "rank": 12,
+    "det": 794,
+    "expectedDet": 794
+  },
+  {
+    "name": "AOP-Interior-Unequal-K2-H2L1-Internal-Literal.json",
+    "starCoordinates": 168,
+    "pureRank": 112,
+    "expectedPure": 112,
+    "quotient": 56,
+    "freeEq": true,
+    "tests": [
+      {
+        "hi": true,
+        "dim": 7,
+        "expected": 7,
+        "basisEq": true
+      },
+      {
+        "hi": true,
+        "dim": 7,
+        "expected": 7,
+        "basisEq": true
+      },
+      {
+        "hi": false,
+        "dim": 14,
+        "expected": 14,
+        "basisEq": true
+      }
+    ],
+    "transferEq": true,
+    "rank": 14,
+    "det": 247,
+    "expectedDet": 247
+  }
+]

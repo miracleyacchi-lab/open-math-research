@@ -1,0 +1,42 @@
+# Two unequal-rounding k=2 universal interior extension families
+
+Exact characteristic-zero infinite families from two fixed projected internal packet witnesses plus symbolic external rank-one channel construction. Uses AOP-Interior-Unequal-Rounding-External-RankOne-Channel.md. Independent literal replay requested. This is a small fixed packet certificate, not a sweep of unbounded complete tensor formats. No universal k,ratio seed theorem yet.
+
+## 1. Exact internal packet seed geometry
+
+Use k=2 either H=1,L=2 or H=2,L=1. Total packet M=k(H+L)+H=7 or8. Choose three base axes of dimension M and M actual coordinate centers (i,i,i), i=0,...,M−1. Their tangent coordinate stars disjoint by Hamming distance3. Remove their radial coords; remaining projected tangent support dimension M S0, S0=3(M−1) (18 or21). Let a=S0 L/(H+L), b=S0 H/(H+L), q0=k S0+b. Thus
+ H=1,L=2,M7,S0=18,a12,b6,q42; projected extra pure relation count MS0−q=84.
+ H=2,L=1,M8,S0=21,a7,b14,q56; projected extra pure relation count MS0−q=112.
+Actual full base dimension N0=M³. Include all coordinate pure marks OUTSIDE union of affine tangent stars (N0−M(S0+1)); they vanish under projection. Along with M radial center marks and exactly MS0−q0 additional genuine pure marks, total N0−q0 actual base pure marks. Additional pure marks given as literal integer arrays of three factor vectors; projection to each retained tangent coordinate (axis deviation along star) is actual monomial product (e.g x_j y_i z_i). Nonzero minors in these projected rows show full independent relation span of dimension MS0−q0, actual pure-mark baseline independent.
+
+Two exact GF1009 witnesses saved:
+ AOP-Interior-Unequal-K2-Packet-Internal-Seeds.js
+ AOP-Interior-Unequal-K2-H1L2-Internal-Literal.json (fixed seed 0x61201)
+ AOP-Interior-Unequal-K2-H2L1-Internal-Literal.json (fixed seed 0x61202).
+Literal data includes ALL actual integer factor arrays for extra marks, exact projected relation elimination pivots/free cols and determinant, high kernel/low coker basis, actual last-axis motion coefficients independently per high mark and low target, actual transfer matrix and its elimination rank/pivots/determinant. No random retry: exactly fixed two seeds. Independent direct replay should construct actual projected products, compute Q^* nullspace then quotient columns, group matrices, kernel/coker and transfer.
+
+For high group labels k+1=3, their coordinate tangent block in quotient is formed by actual corresponding S0 columns from Q images. Exact rank q0, kernel dimension a. For each low group k=2, exact independent k S0 columns, coker dim b. Compute true first-order transfer using actual last-coordinate deformation of its high marks to chosen low group, independent coefficients λ_{H,i,L}; each entry sum of λ times low coker normal evaluated on actual high relation component U_i x_i. In exact GF witnesses:
+ H1,L2: transfer rank12 (Ha=Lb), determinant794.
+ H2,L1: transfer rank14, determinant247.
+All critical input/quotient/groups true finite field rank computations, determinants nonzero. Lift to characteristic zero at same integer actual pure vectors and motion coefficients: nonzero projected relation pivot minors ensure baseline rank (equal row count); rational kernel/coker basis from same pivots lifts and specializes; group ranks maximal by dimensions; transfer determinant rational with nonzero mod1009 pivots/denominators and numerator thus nonzero char0. These are actual packet parameter nonzero minors, not claiming arbitrary finite extrapolation.
+
+## 2. Extension to any number of external width3 blocks
+
+Enlarge each original axis of dimension M by any nonnegative multiple of3, keep M coordinate centers in original coordinate subspaces. May add any number of other actual nontrivial factors of affine dimension 1+3v, v≥1, keep common coordinate center there. Tangent stars of same M packet marks remain disjoint because first three coordinates distance3. New chart tangent variables at each packet mark are exactly external coordinates, grouped into width e0=3 blocks per actual axis (no mixing variables across factors). Each block obeys external rank-one channel theorem with a0=2,b0=1 for H1,L2, or a0=1,b0=2 for H2,L1. For each, actual relation pure marks supported in corresponding external axis block and remaining factors at center-index coordinates (choose product values to assign w_i), so projection to union tangent stars is exactly desired block rank-one relation, zero internal and other blocks. Old internal seed pure marks supported old actual dims and new axes center, so project only to internal. Include all pure coordinate marks outside now larger union tangent supports and radial centers, as before. Relation counts add; resulting quotient Q splits direct into original q0 and new q_block=k e0+b0 per external block. Each group tangent matrix splits corresponding coordinate source subspaces; high kernel and low coker split. Use SAME λ motion variables across internal and all external blocks; each individual block transfer determinant nonzero polynomial in freely chosen actual per-mark-to-low last-motion coefficients (for external block use convenient specialization only extra mark moves; rank open permits generic others). Finite nonempty open intersection yields full transfer on every block simultaneously, total rank H a=L b with a=S L/3,b=S H/3. This is an explicit structural extension, not recomputation for each enlarged format.
+
+## 3. Complete perfect ordinary format families
+
+Let N full base product, S full sum dims−1, after above extension S multiple3, same three center axes dimensions≥M congruent M mod3 (extras any 1 mod3 dims). Assume M|N. Set
+ d=3N/M−S.
+Require d positive (for listed families automatic), then d divisible3. Expected rank perfect
+ r=Nd/(S+d)=M d/3,
+ q=N−r=M S/3=2S+(H/3)S,
+ h=q−S=(1+H/3)S>S−2.
+Take d/3 disjoint packets, each M base mark labels, H high last groups of 3 marks and L low last groups of 2 marks. Total r marks. For each packet separately construct actual base-mark pure projection witness from §§1–2: choose its M active marks coordinate centers, all other r−M actual pure points exactly coordinate complement and specified relation points. Count total marks N−q matches r, all pure baseline independent. This shows its actual group ranks and perfect within-packet transfer on a nonempty open on global r-mark parameter space. For each other packet permute labels, possibly different convenient specialization; intersect all genuine nonzero opens on the SAME actual generic r base marks. No simultaneous compatibility of coordinate specializations needed. At common tuple, all high group kernels dim a and low cokers dim b. Last basis grouping gives blockwise image, kernel and coker. Choose first-order motion of high mark last vector into low target ONLY within its own packet, using independently free coefficients for each packet. Each packet induced kernel-to-coker map full square rank by generic nonzero opens, and overall direct block diagonal. Actual F(ε) finite last-axis perturbation, Schur rank lemma proves full N d at perfect r. Columns independent too (perfect count), so all smaller secants expected by deleting whole marked points; all larger span.
+
+Simple unconditional subfamilies after finite seed audit:
+- base (7,7+3u,7+3v), u,v≥0, N divisible7, S=18+3u+3v, d=3N/7−S>0, affine four-factor complete formats (7,7+3u,7+3v,d), perfect r=7d/3. Example (7,7,7,129) gives r301,N343,q42,h24>S−2=16.
+- base (8,8+3u,8+3v), u,v≥0, N divisible8, S=21+3u+3v, d=3N/8−S>0, affine four-factor complete formats (8,8+3u,8+3v,d), perfect r=8d/3. Example (8,8,8,171) gives r456,N512,q56,h35>S−2=19.
+- More base factors of dims1 mod3 may be added arbitrarily (each tangent variable grouped in blocks3 along its own axis), N divisibility retained if one original axis unchanged M, same formula d. More generally any allowed extension with M|N works. These are balanced d≤N−S since 3/M<1; no claim arbitrary dimensions or all ratios.
+
+These two genuine fixed internal packet certificates plus one explicit symbolic channel solve infinite UNEQUAL rounding perfect families, including h>S−2. Novelty against all prior literature not asserted, root/auditor should compare separately. General unequal k,H,L can use same projected finite seed method if actual full witness found, but existence for every parameter not established. No arbitrary testing sweep replaces that general obligation.
