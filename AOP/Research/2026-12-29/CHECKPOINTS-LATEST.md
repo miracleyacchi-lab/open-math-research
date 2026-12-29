@@ -175,3 +175,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0257 1d2c2ef00eede0e6f6904f2cdff34c5bb101cc4d (32/32) variable pure packet and near-critical upper. 0258 punctured symbolic all-ratio perfect family root proof and other candidates.
 
 - 0258 148ace2df9ef0cc9c836c4b3dff6d875e2efa123 30/30 after stale live LEAN-DAG exact reread, punctured root and candidates. 0259 final independent quarter-balance and punctured all-ratios minimal width; nonperfect/multi-slot/182 candidates.
+
+- 0259 a23c7d268016ee194765cf50fdfafd2563e63b5a 26/26 quarter-balance and arbitrary-ratio perfect independent. 0260 universal variable queue true root proof, weighted permutation exact regressions, new pooling/182/half balance candidates.
