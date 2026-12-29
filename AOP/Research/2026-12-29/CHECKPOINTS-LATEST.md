@@ -173,3 +173,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0256 d04dce2a9521fd2111b03d002426ef4ce73cb166 22/22 variable quotient and interior candidate. 0257 variable pure packet root independent theorem, unconditional nearcritical upper independent, two unequal actual internal seeds/other candidate custody.
 
 - 0257 1d2c2ef00eede0e6f6904f2cdff34c5bb101cc4d (32/32) variable pure packet and near-critical upper. 0258 punctured symbolic all-ratio perfect family root proof and other candidates.
+
+- 0258 148ace2df9ef0cc9c836c4b3dff6d875e2efa123 30/30 after stale live LEAN-DAG exact reread, punctured root and candidates. 0259 final independent quarter-balance and punctured all-ratios minimal width; nonperfect/multi-slot/182 candidates.

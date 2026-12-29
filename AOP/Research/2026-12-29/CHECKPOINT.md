@@ -1,2 +1,2 @@
-# Checkpoint 0258
-Root independent actual punctured rank-one construction all coprime rounding ratios and k, explicit physical congruence perfect families. Minimal padding extension and full quarter balance new drafts pending independent audit. No global AOP/Lean.
+# Checkpoint 0259
+Final independent stronger adaptive quarter-balance and all-ratio punctured actual perfect interior families, minimal width incl b=0. Nonperfect, arbitrary widths, complete AOP remain open. Other draft candidates separate. No Lean.
