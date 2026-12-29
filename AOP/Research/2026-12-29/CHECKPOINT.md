@@ -1,2 +1,2 @@
-# Checkpoint 0200
-All remaining exact h5/6 raw shards (already independently replayed) plus portable manifest and alternate root replay source, previous first seven in 0199. Off-divisible c=bj+2 sparse shared-slot actual candidate narrow gates, independent audit pending, deeper lower not claimed.
+# Checkpoint 0201
+Independent actual two-scale q1 odd a≥7 even b eventual lower at δ=a−1, earlier ceiling separate actual same parity scope; all ranks there. Mixed t1 full/partial physical candidate and revised largeBJ off-divisible manuscript, independent reviews pending. Low-layer source under audit. No global AOP or Lean.
