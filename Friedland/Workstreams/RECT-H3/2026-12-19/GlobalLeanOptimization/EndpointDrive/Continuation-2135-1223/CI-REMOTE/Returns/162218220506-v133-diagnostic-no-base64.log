@@ -1,0 +1,591 @@
+﻿2026-12-29T03:14:15.4003060Z Current runner version: '2.338.2'
+2026-12-29T03:14:15.4026476Z ##[group]Runner Image Provisioner
+2026-12-29T03:14:15.4027167Z Hosted Compute Agent
+2026-12-29T03:14:15.4027715Z Version: 20261111.635
+2026-12-29T03:14:15.4028242Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-29T03:14:15.4028832Z Build Date: 2026-11-11T01:49:01Z
+2026-12-29T03:14:15.4029416Z Worker ID: {eae0e967-a808-476b-918c-d29416a1ebd3}
+2026-12-29T03:14:15.4029951Z Region: us-west-2
+2026-12-29T03:14:15.4030420Z Cloud: AWS
+2026-12-29T03:14:15.4030821Z ##[endgroup]
+2026-12-29T03:14:15.4031891Z ##[group]Operating System
+2026-12-29T03:14:15.4032363Z Ubuntu
+2026-12-29T03:14:15.4032761Z 24.04.5
+2026-12-29T03:14:15.4033180Z LTS
+2026-12-29T03:14:15.4033574Z ##[endgroup]
+2026-12-29T03:14:15.4034287Z ##[group]Runner Image
+2026-12-29T03:14:15.4034812Z Image: ubuntu-24.04
+2026-12-29T03:14:15.4035240Z Version: 20261129.29.1
+2026-12-29T03:14:15.4036259Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-29T03:14:15.4037390Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-29T03:14:15.4038166Z ##[endgroup]
+2026-12-29T03:14:15.4039001Z ##[group]GITHUB_TOKEN Permissions
+2026-12-29T03:14:15.4040955Z Contents: read
+2026-12-29T03:14:15.4041396Z Metadata: read
+2026-12-29T03:14:15.4042011Z ##[endgroup]
+2026-12-29T03:14:15.4043918Z Secret source: Actions
+2026-12-29T03:14:15.4044704Z Cache mode: write
+2026-12-29T03:14:15.4045235Z Prepare workflow directory
+2026-12-29T03:14:15.4292025Z Prepare all required actions
+2026-12-29T03:14:15.4378046Z Complete job name: fb-d0-440-old771-113-five-shared
+2026-12-29T03:14:15.5166466Z ##[group]Run set -euo pipefail
+2026-12-29T03:14:15.5167129Z [36;1mset -euo pipefail[0m
+2026-12-29T03:14:15.5167623Z [36;1mumask 077[0m
+2026-12-29T03:14:15.5168163Z [36;1mtest "$RUNNER_OS" = Linux[0m
+2026-12-29T03:14:15.5168790Z [36;1mW=$(mktemp -d "$RUNNER_TEMP/h3-exact.XXXXXXXX")[0m
+2026-12-29T03:14:15.5169390Z [36;1mcd "$W"[0m
+2026-12-29T03:14:15.5170494Z [36;1mcurl --proto '=https' --tlsv1.2 -fsSL --retry 2 --max-time 100 "https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research/$CAPSULE_COMMIT/$CAPSULE_PATH" -o capsule.sh[0m
+2026-12-29T03:14:15.5171755Z [36;1mprintf '%s  capsule.sh\n' "$CAPSULE_SHA" | sha256sum -c -[0m
+2026-12-29T03:14:15.5172652Z [36;1mprintf 'capsule=%s pinned_commit=%s runner=%s\n' "$CAPSULE_ID" "$CAPSULE_COMMIT" "$RUNNER_NAME"[0m
+2026-12-29T03:14:15.5173434Z [36;1mnproc[0m
+2026-12-29T03:14:15.5174285Z [36;1mgrep -E '^Mem(Total|Available):' /proc/meminfo[0m
+2026-12-29T03:14:15.5174877Z [36;1mdf -k "$W"[0m
+2026-12-29T03:14:15.5175414Z [36;1mbash ./capsule.sh[0m
+2026-12-29T03:14:17.6716661Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-29T03:14:17.6717428Z env:
+2026-12-29T03:14:17.6717774Z   CAPSULE_ID: fb-d0-440-old771-113-five-shared
+2026-12-29T03:14:17.6718236Z   CAPSULE_COMMIT: 0579ef49b6da62679195ef16dbfcfdaa9bb771f3
+2026-12-29T03:14:17.6719034Z   CAPSULE_PATH: Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/fb-d0-440-old771-113-five-shared.sh
+2026-12-29T03:14:17.6719867Z   CAPSULE_SHA: f2ec1c5819c0e43e2d79e2ac0cb8abaeed5ce147be79a60cbf6424a800fb7498
+2026-12-29T03:14:17.6720330Z ##[endgroup]
+2026-12-29T03:14:18.1620385Z capsule.sh: OK
+2026-12-29T03:14:18.1621815Z capsule=fb-d0-440-old771-113-five-shared pinned_commit=0579ef49b6da62679195ef16dbfcfdaa9bb771f3 runner=GitHub Actions 1000011129
+2026-12-29T03:14:18.1629414Z 4
+2026-12-29T03:14:18.1636065Z MemTotal:       16078388 kB
+2026-12-29T03:14:18.1636562Z MemAvailable:   15210816 kB
+2026-12-29T03:14:18.1646259Z Filesystem           1K-blocks     Used Available Use% Mounted on
+2026-12-29T03:14:18.1646755Z /dev/mapper/cow-root 151263856 58919640  92327832  39% /
+2026-12-29T03:14:18.1682196Z capsule=fb-d0-440-old771-113-five-shared commit=0579ef49b6da62679195ef16dbfcfdaa9bb771f3 path=Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/fb-d0-440-old771-113-five-shared.sh sha=f2ec1c5819c0e43e2d79e2ac0cb8abaeed5ce147be79a60cbf6424a800fb7498 mathlib_pin=0df444a360eaa60ab8c11dca51a86af692955474 mathlib_imported=Rotate_Floor_Div_List_Basic_Ring lean=4.33.1 runtime_sha=890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+2026-12-29T03:14:18.1692307Z 4
+2026-12-29T03:14:18.1702055Z MemTotal:       16078388 kB
+2026-12-29T03:14:18.1702520Z MemAvailable:   15210824 kB
+2026-12-29T03:14:18.1711812Z Filesystem           1K-blocks     Used Available Use% Mounted on
+2026-12-29T03:14:18.1712568Z /dev/mapper/cow-root 151263856 58919656  92327816  39% /
+2026-12-29T03:14:21.3538539Z lean.tar.zst: OK
+2026-12-29T03:14:27.1809616Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-29T03:14:27.1844163Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-29T03:14:27.1865956Z Init.olean: OK
+2026-12-29T03:14:27.1866379Z Init/Data/Nat/Div/Lemmas.olean: OK
+2026-12-29T03:14:27.2991873Z ACTUAL_EXACT_PRIOR_ORIGINAL_RAW FBFCExactNativeCyclicFlowMinPrefixDec28R2.olean 353784 41b9ba275c1b83c0f6aa5eb75bcd9ff71e1ad7aacd9179e0449709a8b57a9b6e 17
+2026-12-29T03:14:27.3544309Z ACTUAL_EXACT_PRIOR_ORIGINAL_RAW FBFCFiniteOwnerExactCyclicFlowCompletionDec28R2.olean 88696 f1e99f37cd9a03628f8f3a2d8e282c22ff18b062be6531582a18779e87135326 20
+2026-12-29T03:14:27.4396275Z ACTUAL_EXACT_PRIOR_ORIGINAL_RAW FBFCActualOriginalCoreDefinitionsSelectedDec28.olean 30304 7c1c02e8da4748c1803555890809ee0c61cb5177163fcdbee1a84cf11053af6f 26
+2026-12-29T03:14:27.4427779Z ACTUAL_EXACT_PRIOR_ORIGINAL_RAW FBFCNativeOriginalCoreNumericalEquivalenceDec28.olean 196368 fb91bd53262170c0e33799b602c89eae129bc90d5aef0dcdcdf326799c9d0cbc 26
+2026-12-29T03:14:27.5427874Z ACTUAL_EXACT_PRIOR_ORIGINAL_RAW complete-2601-proof-facets-pins.tsv 285792 29b096ec17465e19336b2b5cc9bb68a3f4d09865fb1cb8ecd14b078931a3c47c 23
+2026-12-29T03:14:27.5495258Z ACTUAL_EXACT_PRIOR_ORIGINAL_RAW FBFCSelectedOriginalNativePacketProofsDec28.olean 411136 ccaa9f39e5a81515ba6a6bc44c6bc28475c03c5c937f537ff8e376a190d377e5 23
+2026-12-29T03:14:27.5539458Z ACTUAL_EXACT_PRIOR_ORIGINAL_RAW U5GeneralPositiveOriginalPacketPlansOnExactExistingCoreOnlyDec28.olean 271264 7eef653811262484f847ae5d26cd225f97f4f1cac0ab2e90d49f4abbf7fda2be 23
+2026-12-29T03:14:27.6934254Z ACTUAL_EXACT_PRIOR_ORIGINAL_RAW H3CompleteOriginalFlexCycleIntervalDec28R4.olean 1516424 7cfa29b530ba759ce94e2acb6e1645af956586b70a52c7d0ede839266a146730 15
+2026-12-29T03:14:27.7603736Z ACTUAL_EXACT_PRIOR_ORIGINAL_RAW H3CompleteOriginalFlexCycleIntervalLinearCheckerDec28R3.olean 385616 5ee09f4256f599897d7c22fdc41290819336ba13c20d0174dfb1082edd4df420 15
+2026-12-29T03:14:27.8357725Z ACTUAL_EXACT_PRIOR_ORIGINAL_RAW FBFCPhysicalFinIntervalCycleIsTheOriginalVariableIncomingBudgetDec28R4.olean 312040 c082ffd4d167ea9862904df22c1d94f815ab9441001db112475e487938e44ad6 20
+2026-12-29T03:14:27.8942200Z ACTUAL_EXACT_PRIOR_ORIGINAL_RAW FBFCPhysicalFinVariableIncomingBudgetOnePassBoolIffDec28R2.olean 13664 1ed1b9720a354c32608b4bb0027c023070446d762f974abc2f737908c5361ef3 20
+2026-12-29T03:14:27.9697219Z ACTUAL_EXACT_PRIOR_ORIGINAL_RAW FBFCActualExternalFlex40CoreReserveCapSelectedDec28.olean 21000 dc6a7bdffeba9ea69f37b76e4ef584bdbf2491b6e90ba3e534b101108764afb0 20
+2026-12-29T03:14:27.9728590Z ACTUAL_EXACT_PRIOR_ORIGINAL_RAW ActualOriginalFlex40CoreIffCompleteVariableIntervalCheckerDec28R5.olean 195848 81a0f52c0d1fc28fe42a1036f8bcffe15dd8da720f92f421ebcac7ddacf219a1 20
+2026-12-29T03:14:28.0262695Z ACTUAL_EXACT_PRIOR_ORIGINAL_RAW H3FlexOriginalSignedCycleIntegralInterpolationAcrossAffineOwnerArraysDec28R3.olean 237488 784d577878300c3f7ba61a9a896be5014b84ee3d0e428cc472c85be4fec74f37 17
+2026-12-29T03:14:28.0698605Z ACTUAL_EXACT_PRIOR_ORIGINAL_RAW H3BroadOriginalTwoLiteSharpDegreeFloorDec28R4.olean 95408 2029e79f8e9171c79a29ef7eb0f91b1e2341dc30ad8a3088d9e4c8e73e6ad31a 15
+2026-12-29T03:14:28.1148787Z ACTUAL_EXACT_PRIOR_ORIGINAL_RAW H3ExactCeilAndNextRankTopAsOneSignedSlackWindowDec28R2.olean 186104 13005c503d280191d651702de85fa2fed53f29dd6772d34ce89b89a214c93cc0 18
+2026-12-29T03:14:28.2049936Z ACTUAL_EXACT_PRIOR_ORIGINAL_RAW H3OriginalRankTopPhaseAffineNumericWindowDec28R5.olean 742048 30c5cf4cf21969954f4ca31a2da3479a4a13ccf6541120d60c0fe03ac09efbd4 18
+2026-12-29T03:14:28.2800494Z ACTUAL_EXACT_PRIOR_ORIGINAL_RAW H3FlexExactFixedRemainderDegreePhaseAffineOriginalScalarsDec28.olean 538336 993a229e512162313bdb0155092d70036a866ac3f324661b0f57719274203c3f 18
+2026-12-29T03:14:28.3443273Z ACTUAL_EXACT_PRIOR_ORIGINAL_RAW H3ExactIntegerAffineWindowSolverDec28R2.olean 343104 532c20be5428354eeef94177fd2b136bb5f22d666cae5bafa15643756d66b209 18
+2026-12-29T03:14:28.3873282Z ACTUAL_EXACT_PRIOR_ORIGINAL_RAW ActualFiniteOwnerVariableIncomingFlowIntegralInterpolationDec28.olean 111392 a9dd9bb60b9087843e8159709694897ed4e1cc3b2eb54fdbc518b3ea6c6a26e0 18
+2026-12-29T03:14:28.4415572Z ACTUAL_EXACT_PRIOR_ORIGINAL_RAW ActualOriginalFlex40ReadyFromSameOwnerAffineEndpointFlowAndExactGuardsDec28.olean 193552 1690c032c3f387c4a0b60c5a5d87a9aa3a95b305f4e367292fd8542301c63cd3 18
+2026-12-29T03:14:28.4829979Z ACTUAL_EXACT_PRIOR_ORIGINAL_RAW PureOriginalFlexFinitePhaseEndpointCheckerDec28.olean 127464 aa08a3efdc8bc08a78db7264c255a5d60794bcb508127b21e934c0a79f38d9a2 18
+2026-12-29T03:14:28.5672284Z ACTUAL_EXACT_PRIOR_ORIGINAL_RAW ActualOriginalFiniteRankTopMinUpperHasStrictExpectedSuccessorDec28.olean 532272 b8cf4ba4d6bdcae4d2c85efaf56f4b53d6c9428420e7bcacbc5c0857aed52b85 18
+2026-12-29T03:14:28.6281681Z ACTUAL_EXACT_PRIOR_ORIGINAL_RAW ActualOriginalFlex40AllFourPhysicalOwnerArraysExactFixedRemainderAffineDec28.olean 254160 54738631f8986207fbac8d3039766dc38251c7ec58bd9ae8ff06459697b46b92 18
+2026-12-29T03:14:28.7126868Z ACTUAL_EXACT_PRIOR_ORIGINAL_RAW H3ExactOriginalFinitePhaseWindowForTrueNativeAndExternalBoxBoundsDec28.olean 547040 585e65347d28608de90db35151e571230c0233521c3332063a66652460e4fad6 18
+2026-12-29T03:14:28.8062162Z ACTUAL_EXACT_PRIOR_ORIGINAL_RAW ActualOriginalExpectedRankTopAndDeficitIffEveryTrueEuclideanPhaseDec28R2.olean 563880 c7070ba8e150ab2d78de282305c0d7f8a54032378b0a6708178a2655b91be331 18
+2026-12-29T03:14:28.8434721Z ACTUAL_EXACT_PRIOR_ORIGINAL_RAW ActualOriginalFlex40FourSameOwnerArraysEqualPurePhaseDec29.olean 71528 9a5f0a92ddcea9aed3b4e8410528ff16537662dfd7f3824ed39373ef8d1499b2 18
+2026-12-29T03:14:28.9961985Z ACTUAL_EXACT_PRIOR_ORIGINAL_RAW PureOriginalZeroDFourFrameAlternativeWithActualFinitePhaseArraysDec28.olean 146304 373f1b2e6420ac49b499b127001887c74524b7ba978e73de0fe34bd9eca68b5d 18
+2026-12-29T03:14:29.0504495Z ACTUAL_EXACT_PRIOR_ORIGINAL_RAW PureOriginalD0FourCertificateExactLiteralDataHeaderDec29.olean 53120 c5be45fdce0a26273ba3b2eba8f5c21d4bb347bd99bea09cfb27031bfdbe6116 18
+2026-12-29T03:14:29.2688980Z ACTUAL_EXACT_PRIOR_ORIGINAL_RAW PureOriginalD0FourReceiptExactLiteralChunks00To03Dec29.olean 2709968 5f6d4496368e79be0b08bbbe14e11c0145dca40d91caa2fb0c2c7e1642dd9246 18
+2026-12-29T03:14:29.4279613Z ACTUAL_EXACT_PRIOR_ORIGINAL_RAW PureOriginalD0FourReceiptExactLiteralChunks04To07Dec29.olean 3045704 12da762ec1a56d6a38e95076f9304724863fbbc6e3d387613915df22e86e46af 18
+2026-12-29T03:14:29.6050676Z ACTUAL_EXACT_PRIOR_ORIGINAL_RAW PureOriginalD0FourReceiptExactLiteralChunks08To11Dec29.olean 3423280 e22b0c5d935f495646fbb65ed686e0a8108380bc6775dca849402fb846b65325 18
+2026-12-29T03:14:29.8270319Z ACTUAL_EXACT_PRIOR_ORIGINAL_RAW PureOriginalD0FourReceiptExactLiteralChunks12To15Dec29.olean 3730840 64baf8ccd49b1f74bc12c74daed6dce732ed8cc5814e9248fdb0ef8a5f0d26ee 18
+2026-12-29T03:14:30.0297093Z ACTUAL_EXACT_PRIOR_ORIGINAL_RAW PureOriginalD0FourReceiptExactLiteralChunks16To19Dec29.olean 4116104 f433b9b8638ef43e08a29f25afb4e7aff2d32a7f43435a1c4b85d9a2d9381bef 18
+2026-12-29T03:14:30.1760115Z ACTUAL_EXACT_PRIOR_ORIGINAL_RAW PureOriginalD0FourReceiptExactLiteralChunks20To21Dec29.olean 2413720 023a30cfa15cbca6fbb9ec48a72de7c56034acbf83d4619ca3b026049bd30bdc 18
+2026-12-29T03:14:30.2151096Z ACTUAL_EXACT_PRIOR_ORIGINAL_RAW PureOnlyTheFourHundredFortyAdditionalNarrowD0CandidatesPayAllActualFourFrameNumericReceiptsDec28.olean 96144 5633ac3490a5c6ff1b67bec08855bf23559a1f20fb4587c228932cbd97746da1 18
+2026-12-29T03:14:38.2530508Z From https://github.com/leanprover-community/mathlib4
+2026-12-29T03:14:38.7249056Z  * branch            0df444a360eaa60ab8c11dca51a86af692955474 -> FETCH_HEAD
+2026-12-29T03:14:38.7249444Z lake-manifest.json: OK
+2026-12-29T03:14:38.7249759Z lean-toolchain: OK
+2026-12-29T03:14:39.4828587Z info: plausible: cloning https://github.com/leanprover-community/plausible
+2026-12-29T03:14:39.9253900Z info: plausible: checking out revision 'b7eb3304aeae834b12dda98993a37f6a41f6f0bb'
+2026-12-29T03:14:39.9362549Z info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+2026-12-29T03:14:40.2672704Z info: LeanSearchClient: checking out revision '5f4d51b81cbd3f6b32b156bfad9056621a040404'
+2026-12-29T03:14:40.2767893Z info: importGraph: cloning https://github.com/leanprover-community/import-graph
+2026-12-29T03:14:40.6954164Z info: importGraph: checking out revision '16f02aa7642864af59f1ff0e384a015994db9118'
+2026-12-29T03:14:40.7098837Z info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+2026-12-29T03:14:41.3069725Z info: proofwidgets: checking out revision '4be2e3d5087eeb272cf5a8853b8f9dd025ef5957'
+2026-12-29T03:14:41.7834768Z info: aesop: cloning https://github.com/leanprover-community/aesop
+2026-12-29T03:14:42.3850132Z info: aesop: checking out revision '3448c0bcc5ce01b2d1546e483ec3620e32df3d0e'
+2026-12-29T03:14:42.3991814Z info: Qq: cloning https://github.com/leanprover-community/quote4
+2026-12-29T03:14:42.9825399Z info: Qq: checking out revision '92c15be17b7caf78c2ad767ec40f89052d908d81'
+2026-12-29T03:14:42.9922255Z info: batteries: cloning https://github.com/leanprover-community/batteries
+2026-12-29T03:14:46.3318164Z info: batteries: checking out revision '4488d40d070b9700d4d5a6aa342f0d40c31b2a2d'
+2026-12-29T03:14:46.3567336Z info: Cli: cloning https://github.com/leanprover/lean4-cli
+2026-12-29T03:14:46.7357459Z info: Cli: checking out revision '6130a47896ce867c6a4a55373441e59e565bad0f'
+2026-12-29T03:14:46.9907720Z ✔ [1/5] Built Cache.Cli (198ms)
+2026-12-29T03:14:47.2450545Z ✔ [2/10] Built Cache.Lean (239ms)
+2026-12-29T03:14:47.7454879Z ✔ [5/11] Built Batteries.Tactic.OpenPrivate (547ms)
+2026-12-29T03:14:48.0458081Z ✔ [6/11] Built Cache.Infra (237ms)
+2026-12-29T03:14:48.9470892Z ✔ [7/12] Built Cache.IO (875ms)
+2026-12-29T03:14:49.3491629Z ✔ [9/26] Built Cache.Hashing (492ms)
+2026-12-29T03:14:50.7512364Z ✔ [10/26] Built Cache.Requests (1.3s)
+2026-12-29T03:14:50.7513180Z ✔ [11/26] Built Cache.Cli:c.o (83ms)
+2026-12-29T03:14:50.8514077Z ✔ [12/26] Built Cache.Lean:c.o (94ms)
+2026-12-29T03:14:51.6534480Z ✔ [13/26] Built Batteries.Tactic.OpenPrivate:c.o (817ms)
+2026-12-29T03:14:52.7528807Z ✔ [14/26] Built Cache.IO:c.o (1.1s)
+2026-12-29T03:14:53.0532426Z ✔ [15/26] Built Cache.Hashing:c.o (293ms)
+2026-12-29T03:14:53.1533438Z ✔ [16/26] Built Cache.Infra:c.o (139ms)
+2026-12-29T03:14:55.1555882Z ✔ [17/26] Built Cache.Requests:c.o (1.9s)
+2026-12-29T03:14:55.4558409Z ✔ [18/26] Built Cache.Marker (366ms)
+2026-12-29T03:14:55.5560232Z ✔ [19/26] Built Cache.Marker:c.o (76ms)
+2026-12-29T03:14:55.9564010Z ✔ [20/26] Built Cache.Query (436ms)
+2026-12-29T03:14:56.1567088Z ✔ [21/26] Built Cache.Query:c.o (199ms)
+2026-12-29T03:14:56.5570654Z ✔ [22/26] Built Cache.Warning (411ms)
+2026-12-29T03:14:56.7573893Z ✔ [23/26] Built Cache.Warning:c.o (172ms)
+2026-12-29T03:14:57.5583326Z ✔ [24/26] Built Cache.Main (759ms)
+2026-12-29T03:14:58.2591694Z ✔ [25/26] Built Cache.Main:c.o (685ms)
+2026-12-29T03:14:58.8609866Z ✔ [26/26] Built cache:exe (595ms)
+2026-12-29T03:15:00.1940449Z Current branch: HEAD
+2026-12-29T03:15:00.1940980Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-12-29T03:15:00.1941930Z Attempting to download 867 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+2026-12-29T03:15:01.2663711Z 
+2026-12-29T03:15:01.3662061Z Downloaded: 1 file(s) [attempted 1/867 = 0%, 42 KB/s], Decompressed: 0
+2026-12-29T03:15:01.4658769Z Downloaded: 25 file(s) [attempted 25/867 = 2%, 26 KB/s], Decompressed: 23
+2026-12-29T03:15:01.5733755Z Downloaded: 55 file(s) [attempted 55/867 = 6%, 61 KB/s], Decompressed: 37
+2026-12-29T03:15:01.6734393Z Downloaded: 91 file(s) [attempted 91/867 = 10%, 515 KB/s], Decompressed: 69
+2026-12-29T03:15:01.7764400Z Downloaded: 139 file(s) [attempted 139/867 = 16%, 450 KB/s], Decompressed: 99
+2026-12-29T03:15:01.8753345Z Downloaded: 189 file(s) [attempted 189/867 = 21%, 2003 KB/s], Decompressed: 120
+2026-12-29T03:15:01.9805576Z Downloaded: 241 file(s) [attempted 241/867 = 27%, 750 KB/s], Decompressed: 150
+2026-12-29T03:15:02.0786285Z Downloaded: 294 file(s) [attempted 294/867 = 33%, 90 KB/s], Decompressed: 192
+2026-12-29T03:15:02.1830170Z Downloaded: 360 file(s) [attempted 360/867 = 41%, 542 KB/s], Decompressed: 264
+2026-12-29T03:15:02.2844343Z Downloaded: 421 file(s) [attempted 421/867 = 48%, 288 KB/s], Decompressed: 264
+2026-12-29T03:15:02.3828246Z Downloaded: 496 file(s) [attempted 496/867 = 57%, 412 KB/s], Decompressed: 264
+2026-12-29T03:15:02.4894452Z Downloaded: 556 file(s) [attempted 556/867 = 64%, 1450 KB/s], Decompressed: 264
+2026-12-29T03:15:02.5923946Z Downloaded: 631 file(s) [attempted 631/867 = 72%, 225 KB/s], Decompressed: 360
+2026-12-29T03:15:02.6914403Z Downloaded: 698 file(s) [attempted 698/867 = 80%, 1934 KB/s], Decompressed: 360
+2026-12-29T03:15:02.8042321Z Downloaded: 766 file(s) [attempted 766/867 = 88%, 1649 KB/s], Decompressed: 360
+2026-12-29T03:15:03.1053113Z Downloaded: 838 file(s) [attempted 838/867 = 96%, 733 KB/s], Decompressed: 360
+2026-12-29T03:15:03.1074790Z Downloaded: 866 file(s) [attempted 866/867 = 99%, 4189 KB/s], Decompressed: 577
+2026-12-29T03:15:03.1075449Z Downloaded: 867 file(s) [attempted 867/867 = 100%, 4189 KB/s], Decompressed: 577
+2026-12-29T03:15:03.8101032Z Decompressed 867 file(s)
+2026-12-29T03:15:03.8101414Z Already decompressed 867 file(s)
+2026-12-29T03:15:04.8455028Z actual exact 2601 proof facets 569045864
+2026-12-29T03:15:04.8536411Z PureFiveOldD0TransposedOriginalFlexEndpointsHaveTheSameExactNumericReadinessDec29.lean: OK
+2026-12-29T03:15:04.8559339Z AuditPureFiveOldD0TransposedOriginalFlexEndpointsHaveTheSameExactNumericReadinessDec29.lean: OK
+2026-12-29T03:15:04.8579974Z U5EveryOldFreeD0OriginalPointPaysOriginalScopeFree48Dec29.lean: OK
+2026-12-29T03:15:04.8599993Z AuditU5EveryOldFreeD0OriginalPointPaysOriginalScopeFree48Dec29.lean: OK
+2026-12-29T03:15:04.8803403Z U5 440 actual exact accepted load-only ActualOriginalFlex40FourSameOwnerArraysEqualPurePhaseDec29 9a5f0a92ddcea9aed3b4e8410528ff16537662dfd7f3824ed39373ef8d1499b2
+2026-12-29T03:15:04.8805390Z U5 440 actual exact accepted load-only PureOriginalZeroDFourFrameAlternativeWithActualFinitePhaseArraysDec28 373f1b2e6420ac49b499b127001887c74524b7ba978e73de0fe34bd9eca68b5d
+2026-12-29T03:15:04.8807172Z U5 440 actual exact accepted load-only PureOnlyTheFourHundredFortyAdditionalNarrowD0CandidatesPayAllActualFourFrameNumericReceiptsDec28 5633ac3490a5c6ff1b67bec08855bf23559a1f20fb4587c228932cbd97746da1
+2026-12-29T03:15:07.1072687Z AuditU5ActualZeroBaselineFourFrameDataFromTheSameAcceptedOriginalPhaseArraysDec29.lean: OK
+2026-12-29T03:15:07.1073835Z AuditU5ActualZeroBaselineOriginalFourFlowAndFreeFrameDataOnlyDec29.lean: OK
+2026-12-29T03:15:07.1074748Z AuditU5EveryAdditionalNarrowD0FourFrameNumericPointPaysExactOriginalFreeScopeDec29.lean: OK
+2026-12-29T03:15:07.1075580Z InspectExactOriginalNumericalDeclarationDependencyNamesOnlyDec29.lean: OK
+2026-12-29T03:15:07.1076266Z ReplayOnlyExactOriginalFourFlowAndFreeDataDeclarationsDec29.lean: OK
+2026-12-29T03:15:07.1077012Z U5ActualNativeAfterFourFrameScopeInstall440GridConsumerDec29.WIP.lean: OK
+2026-12-29T03:15:07.1077820Z U5ActualZeroBaselineFourFrameDataFromTheSameAcceptedOriginalPhaseArraysDec29.lean: OK
+2026-12-29T03:15:07.1078581Z U5ActualZeroBaselineOriginalFourFlowAndFreeFrameDataOnlyDec29.lean: OK
+2026-12-29T03:15:07.1079423Z U5EveryAdditionalNarrowD0FourFrameNumericPointPaysExactOriginalFreeScopeDec29.lean: OK
+2026-12-29T03:15:07.1080398Z actual-four-flow-numeric-metadata-only.log: OK
+2026-12-29T03:15:07.1080863Z actual-numeric-closure-names-only.log: OK
+2026-12-29T03:15:07.1081275Z base-actual-accepted-original-UWC.txt: OK
+2026-12-29T03:15:07.1083602Z raw/EarlyBalancedOwners100.olean: OK
+2026-12-29T03:15:07.1133656Z raw/FreeApply48.olean: OK
+2026-12-29T03:15:07.1144624Z raw/Low28Data.olean: OK
+2026-12-29T03:15:07.1148410Z raw/U6OriginalSignedFiniteArray738.olean: OK
+2026-12-29T03:15:07.1150891Z raw/V24Four.olean: OK
+2026-12-29T03:15:07.1152615Z raw/V24FourFlow.olean: OK
+2026-12-29T03:15:07.1153053Z raw-providers-pinned.json: OK
+2026-12-29T03:15:07.1153398Z raw-providers-relative.txt: OK
+2026-12-29T03:15:07.1153824Z requested-exact-original-numeric-declarations.txt: OK
+2026-12-29T03:15:07.1305156Z U5 original physical provider Low28Data e24d5accd132528f5765414ff85662a1b1767f95d8affc028ceec59bedbd58ab
+2026-12-29T03:15:07.1305814Z U5 original physical provider V24Four bc74b13feae42d3d8cf6ba709049f5b6172e137bbb3808cecca7750cc9e4427d
+2026-12-29T03:15:07.1306546Z U5 original physical provider V24FourFlow c67b94fa030e79dbc3628647fa04478aa39a0657a726d694adac77303a8c061a
+2026-12-29T03:15:07.1307132Z U5 original physical provider FreeApply48 2a37c3b36032d1ba07ff3affa05743b21def27f2dfbf4074962cd8f2bc03739c
+2026-12-29T03:15:07.1307758Z U5 original physical provider EarlyBalancedOwners100 c31da60e0ed4e92021de68cc658717daaaf692ae16e73ab2b368198b374b4c24
+2026-12-29T03:15:07.1308411Z U5 original physical provider U6OriginalSignedFiniteArray738 e4d109b2cf784f1236b0c8b671e229494f45d64d8f3ee0b708e5beb9574bb443
+2026-12-29T03:15:07.1308971Z U5 6 exact original raw provider members; old geometry not imported
+2026-12-29T03:15:08.5198163Z Command exited with non-zero status 1
+2026-12-29T03:15:08.5199512Z selector_s=1.37 peak_rss_kib=2039560 exit=1
+2026-12-29T03:15:08.5208395Z RAW_ORIGINAL_PROVIDER /home/runner/work/_temp/h3-fbfc-current-narrow-phase.NGf9okea/u5-original-four-data-selected/raw/Low28Data.olean 25
+2026-12-29T03:15:08.5209727Z RAW_ORIGINAL_PROVIDER /home/runner/work/_temp/h3-fbfc-current-narrow-phase.NGf9okea/u5-original-four-data-selected/raw/V24Four.olean 7
+2026-12-29T03:15:08.5210863Z RAW_ORIGINAL_PROVIDER /home/runner/work/_temp/h3-fbfc-current-narrow-phase.NGf9okea/u5-original-four-data-selected/raw/V24FourFlow.olean 11
+2026-12-29T03:15:08.5211825Z RAW_ORIGINAL_PROVIDER /home/runner/work/_temp/h3-fbfc-current-narrow-phase.NGf9okea/u5-original-four-data-selected/raw/FreeApply48.olean 176
+2026-12-29T03:15:08.5212794Z RAW_ORIGINAL_PROVIDER /home/runner/work/_temp/h3-fbfc-current-narrow-phase.NGf9okea/u5-original-four-data-selected/raw/EarlyBalancedOwners100.olean 22
+2026-12-29T03:15:08.5213980Z RAW_ORIGINAL_PROVIDER /home/runner/work/_temp/h3-fbfc-current-narrow-phase.NGf9okea/u5-original-four-data-selected/raw/U6OriginalSignedFiniteArray738.olean 11
+2026-12-29T03:15:08.5214972Z ACTUAL_DO_CHECK_ORIGINAL RectangularH3.V24Central.cap28 /home/runner/work/_temp/h3-fbfc-current-narrow-phase.NGf9okea/u5-original-four-data-selected/raw/Low28Data.olean
+2026-12-29T03:15:08.5216015Z ACTUAL_DO_CHECK_ORIGINAL RectangularH3.V24Central.FourFlow /home/runner/work/_temp/h3-fbfc-current-narrow-phase.NGf9okea/u5-original-four-data-selected/raw/V24Four.olean
+2026-12-29T03:15:08.5217043Z ACTUAL_DO_CHECK_ORIGINAL RectangularH3.V24Central.four_of_balance._proof_1_1 /home/runner/work/_temp/h3-fbfc-current-narrow-phase.NGf9okea/u5-original-four-data-selected/raw/V24Four.olean
+2026-12-29T03:15:08.5218097Z ACTUAL_DO_CHECK_ORIGINAL RectangularH3.V24Central.four_of_balance._proof_1_2 /home/runner/work/_temp/h3-fbfc-current-narrow-phase.NGf9okea/u5-original-four-data-selected/raw/V24Four.olean
+2026-12-29T03:15:08.5219284Z ACTUAL_DO_CHECK_ORIGINAL RectangularH3.V24Central.four_of_balance._proof_1_3 /home/runner/work/_temp/h3-fbfc-current-narrow-phase.NGf9okea/u5-original-four-data-selected/raw/V24Four.olean
+2026-12-29T03:15:08.5220644Z ACTUAL_DO_CHECK_ORIGINAL RectangularH3.V24Central.four_of_balance._proof_1_4 /home/runner/work/_temp/h3-fbfc-current-narrow-phase.NGf9okea/u5-original-four-data-selected/raw/V24Four.olean
+2026-12-29T03:15:08.5222190Z ACTUAL_DO_CHECK_ORIGINAL RectangularH3.V24Central.four_of_balance._proof_1_5 /home/runner/work/_temp/h3-fbfc-current-narrow-phase.NGf9okea/u5-original-four-data-selected/raw/V24Four.olean
+2026-12-29T03:15:08.5223685Z ACTUAL_DO_CHECK_ORIGINAL RectangularH3.V24Central.four_of_balance /home/runner/work/_temp/h3-fbfc-current-narrow-phase.NGf9okea/u5-original-four-data-selected/raw/V24Four.olean
+2026-12-29T03:15:08.5225163Z ACTUAL_DO_CHECK_ORIGINAL RectangularH3.V24Central.fourAt /home/runner/work/_temp/h3-fbfc-current-narrow-phase.NGf9okea/u5-original-four-data-selected/raw/V24FourFlow.olean
+2026-12-29T03:15:08.5226530Z ACTUAL_DO_CHECK_ORIGINAL RectangularH3.V24Central.dataFree48 /home/runner/work/_temp/h3-fbfc-current-narrow-phase.NGf9okea/u5-original-four-data-selected/raw/FreeApply48.olean
+2026-12-29T03:15:08.5227963Z ACTUAL_DO_CHECK_ORIGINAL RectangularH3.V24Central.scopeFree48 /home/runner/work/_temp/h3-fbfc-current-narrow-phase.NGf9okea/u5-original-four-data-selected/raw/FreeApply48.olean
+2026-12-29T03:15:08.5229462Z ACTUAL_DO_CHECK_ORIGINAL RectangularH3.V24Central.localCells48 /home/runner/work/_temp/h3-fbfc-current-narrow-phase.NGf9okea/u5-original-four-data-selected/raw/FreeApply48.olean
+2026-12-29T03:15:08.5230519Z uncaught exception: MISSING_EXACT_ORIGINAL_DECLARATION Mathlib.Meta.NormNum.IsNat.of_raw
+2026-12-29T03:15:08.5231165Z U5_440_DATA_CHAIN_UNACCEPTED
+2026-12-29T03:15:08.7085060Z new-source/AuditPure113ExistingOriginalD0SlicePaymentsAtTheSameRankDec29.lean: OK
+2026-12-29T03:15:08.7086017Z new-source/AuditPureAll771OldFreeD0PointReceiptsFromSameOriginalFourFrameNumericCheckDec29.lean: OK
+2026-12-29T03:15:08.7086755Z new-source/AuditPureOldFreeD0ExactOriginalCertificateGroup00Dec29.lean: OK
+2026-12-29T03:15:08.7087364Z new-source/AuditPureOldFreeD0ExactOriginalCertificateGroup01Dec29.lean: OK
+2026-12-29T03:15:08.7088031Z new-source/AuditPureOldFreeD0ExactOriginalCertificateGroup02Dec29.lean: OK
+2026-12-29T03:15:08.7088736Z new-source/AuditPureOldFreeD0ExactOriginalCertificateGroup03Dec29.lean: OK
+2026-12-29T03:15:08.7089447Z new-source/AuditPureOldFreeD0ExactOriginalCertificateGroup04Dec29.lean: OK
+2026-12-29T03:15:08.7090160Z new-source/AuditPureOldFreeD0ExactOriginalCertificateGroup05Dec29.lean: OK
+2026-12-29T03:15:08.7090877Z new-source/AuditPureOldFreeD0ExactOriginalCertificateGroup06Dec29.lean: OK
+2026-12-29T03:15:08.7091618Z new-source/AuditPureOldFreeD0ExactOriginalCertificateGroup07Dec29.lean: OK
+2026-12-29T03:15:08.7092327Z new-source/AuditPureOldFreeD0ExactOriginalCertificateGroup08Dec29.lean: OK
+2026-12-29T03:15:08.7093231Z new-source/AuditPureOldFreeD0ExactOriginalCertificateGroup09Dec29.lean: OK
+2026-12-29T03:15:08.7094023Z new-source/Pure113ExistingOriginalD0SlicePaymentsAtTheSameRankDec29.lean: OK
+2026-12-29T03:15:08.7094901Z new-source/PureAll771OldFreeD0PointReceiptsFromSameOriginalFourFrameNumericCheckDec29.lean: OK
+2026-12-29T03:15:08.7095786Z new-source/PureOldFreeD0ExactOriginalCertificateGroup00Dec29.lean: OK
+2026-12-29T03:15:08.7096472Z new-source/PureOldFreeD0ExactOriginalCertificateGroup01Dec29.lean: OK
+2026-12-29T03:15:08.7097125Z new-source/PureOldFreeD0ExactOriginalCertificateGroup02Dec29.lean: OK
+2026-12-29T03:15:08.7097866Z new-source/PureOldFreeD0ExactOriginalCertificateGroup03Dec29.lean: OK
+2026-12-29T03:15:08.7098526Z new-source/PureOldFreeD0ExactOriginalCertificateGroup04Dec29.lean: OK
+2026-12-29T03:15:08.7099232Z new-source/PureOldFreeD0ExactOriginalCertificateGroup05Dec29.lean: OK
+2026-12-29T03:15:08.7099905Z new-source/PureOldFreeD0ExactOriginalCertificateGroup06Dec29.lean: OK
+2026-12-29T03:15:08.7100603Z new-source/PureOldFreeD0ExactOriginalCertificateGroup07Dec29.lean: OK
+2026-12-29T03:15:08.7101322Z new-source/PureOldFreeD0ExactOriginalCertificateGroup08Dec29.lean: OK
+2026-12-29T03:15:08.7101954Z new-source/PureOldFreeD0ExactOriginalCertificateGroup09Dec29.lean: OK
+2026-12-29T03:15:08.7102481Z new-stage-plan.json: OK
+2026-12-29T03:15:08.7103253Z source-only-stage-receipt.json: OK
+2026-12-29T03:15:08.7105222Z ACTUAL_EXACT_D0_OLD_RECEIPT_REQUIRED_K_RAW PureOnlyTheFourHundredFortyAdditionalNarrowD0CandidatesPayAllActualFourFrameNumericReceiptsDec28 5633ac3490a5c6ff1b67bec08855bf23559a1f20fb4587c228932cbd97746da1
+2026-12-29T03:15:08.7106990Z ACTUAL_EXACT_D0_OLD_RECEIPT_REQUIRED_K_RAW PureOriginalD0FourCertificateExactLiteralDataHeaderDec29 c5be45fdce0a26273ba3b2eba8f5c21d4bb347bd99bea09cfb27031bfdbe6116
+2026-12-29T03:15:08.7108215Z ACTUAL_EXACT_D0_OLD_RECEIPT_REQUIRED_K_RAW PureOriginalZeroDFourFrameAlternativeWithActualFinitePhaseArraysDec28 373f1b2e6420ac49b499b127001887c74524b7ba978e73de0fe34bd9eca68b5d
+2026-12-29T03:15:08.7109264Z ACTUAL_EXACT_U5_OLD771_113_STORED_SOURCE_BYTES 12 296047e668f870aa457df259f04b291020d93035be393873e60a6ca86f24f2af
+2026-12-29T03:15:24.9615114Z replaying PureOldFreeD0ExactOriginalCertificateGroup00Dec29
+2026-12-29T03:15:24.9633551Z strict_s=8.00 peak_rss_kib=1996608 exit=0
+2026-12-29T03:15:24.9634105Z exact_types_s=0.64 peak_rss_kib=1581844 exit=0
+2026-12-29T03:15:24.9634489Z independent_K_s=7.52 peak_rss_kib=1711084 exit=0
+2026-12-29T03:15:24.9642647Z FBFC_CURRENT_EXACT_PHASE_AND_AFFINE_DEPENDENCIES_ACCEPTED; module=PureOldFreeD0ExactOriginalCertificateGroup00Dec29; exact_named_types=4; std3; independent_K; no_cut
+2026-12-29T03:15:24.9687269Z PureOldFreeD0ExactOriginalCertificateGroup00Dec29.lean: OK
+2026-12-29T03:15:24.9705576Z PureOldFreeD0ExactOriginalCertificateGroup00Dec29.olean: OK
+2026-12-29T03:15:24.9706484Z AuditPureOldFreeD0ExactOriginalCertificateGroup00Dec29.lean: OK
+2026-12-29T03:15:24.9706973Z PureOldFreeD0ExactOriginalCertificateGroup00Dec29.strict.log: OK
+2026-12-29T03:15:24.9707821Z PureOldFreeD0ExactOriginalCertificateGroup00Dec29.type-axioms.log: OK
+2026-12-29T03:15:24.9708470Z PureOldFreeD0ExactOriginalCertificateGroup00Dec29.type-axioms.json: OK
+2026-12-29T03:15:24.9709069Z PureOldFreeD0ExactOriginalCertificateGroup00Dec29.kernel.log: OK
+2026-12-29T03:15:24.9709644Z PureOldFreeD0ExactOriginalCertificateGroup00Dec29.strict.metrics: OK
+2026-12-29T03:15:24.9710095Z PureOldFreeD0ExactOriginalCertificateGroup00Dec29.type.metrics: OK
+2026-12-29T03:15:24.9710561Z PureOldFreeD0ExactOriginalCertificateGroup00Dec29.kernel.metrics: OK
+2026-12-29T03:15:24.9711064Z PureOldFreeD0ExactOriginalCertificateGroup00Dec29.acceptance.log: OK
+2026-12-29T03:15:24.9711421Z fixed-pins.log: OK
+2026-12-29T03:15:24.9711653Z lean.version: OK
+2026-12-29T03:15:24.9711874Z runtime-check.log: OK
+2026-12-29T03:15:24.9712110Z standard-check.log: OK
+2026-12-29T03:15:24.9712401Z exact-flex-core-parent-and-donor-pins.json: OK
+2026-12-29T03:15:24.9712735Z all-native-flex-original-parent-raw-check.log: OK
+2026-12-29T03:15:24.9713217Z mathlib-raw-facet-check.log: OK
+2026-12-29T03:15:25.9658200Z H3_ARTIFACT_BEGIN H3-FB-D0-Old771-113-PureOldFreeD0ExactOriginalCertificateGroup00Dec29-Strict-Type-Independent-K-Dec29.tar.xz 411852 be82595fc0f58e631e136c9f296bc6bb26f8ac3b8e4fe8c4ab89272210f7a0e2
+2026-12-29T03:15:26.3311305Z 
+2026-12-29T03:15:26.3311492Z H3_ARTIFACT_END be82595fc0f58e631e136c9f296bc6bb26f8ac3b8e4fe8c4ab89272210f7a0e2
+2026-12-29T03:15:26.3312152Z ACTUAL_NEW_STAGE_ACCEPTED PureOldFreeD0ExactOriginalCertificateGroup00Dec29 d53fb99b5093cd672ee198e1dc10ba01dd3c2ba900a0b7fc8e26a516772cd7a3
+2026-12-29T03:15:45.6258795Z replaying PureOldFreeD0ExactOriginalCertificateGroup01Dec29
+2026-12-29T03:15:45.6275841Z strict_s=9.81 peak_rss_kib=2069656 exit=0
+2026-12-29T03:15:45.6276213Z exact_types_s=0.65 peak_rss_kib=1583400 exit=0
+2026-12-29T03:15:45.6276611Z independent_K_s=9.12 peak_rss_kib=1766332 exit=0
+2026-12-29T03:15:45.6287885Z FBFC_CURRENT_EXACT_PHASE_AND_AFFINE_DEPENDENCIES_ACCEPTED; module=PureOldFreeD0ExactOriginalCertificateGroup01Dec29; exact_named_types=4; std3; independent_K; no_cut
+2026-12-29T03:15:45.6334641Z PureOldFreeD0ExactOriginalCertificateGroup01Dec29.lean: OK
+2026-12-29T03:15:45.6355144Z PureOldFreeD0ExactOriginalCertificateGroup01Dec29.olean: OK
+2026-12-29T03:15:45.6355744Z AuditPureOldFreeD0ExactOriginalCertificateGroup01Dec29.lean: OK
+2026-12-29T03:15:45.6356478Z PureOldFreeD0ExactOriginalCertificateGroup01Dec29.strict.log: OK
+2026-12-29T03:15:45.6356943Z PureOldFreeD0ExactOriginalCertificateGroup01Dec29.type-axioms.log: OK
+2026-12-29T03:15:45.6357432Z PureOldFreeD0ExactOriginalCertificateGroup01Dec29.type-axioms.json: OK
+2026-12-29T03:15:45.6357892Z PureOldFreeD0ExactOriginalCertificateGroup01Dec29.kernel.log: OK
+2026-12-29T03:15:45.6358361Z PureOldFreeD0ExactOriginalCertificateGroup01Dec29.strict.metrics: OK
+2026-12-29T03:15:45.6358852Z PureOldFreeD0ExactOriginalCertificateGroup01Dec29.type.metrics: OK
+2026-12-29T03:15:45.6359302Z PureOldFreeD0ExactOriginalCertificateGroup01Dec29.kernel.metrics: OK
+2026-12-29T03:15:45.6359753Z PureOldFreeD0ExactOriginalCertificateGroup01Dec29.acceptance.log: OK
+2026-12-29T03:15:45.6360109Z fixed-pins.log: OK
+2026-12-29T03:15:45.6360500Z lean.version: OK
+2026-12-29T03:15:45.6360750Z runtime-check.log: OK
+2026-12-29T03:15:45.6360985Z standard-check.log: OK
+2026-12-29T03:15:45.6361249Z exact-flex-core-parent-and-donor-pins.json: OK
+2026-12-29T03:15:45.6361632Z all-native-flex-original-parent-raw-check.log: OK
+2026-12-29T03:15:45.6361943Z mathlib-raw-facet-check.log: OK
+2026-12-29T03:15:46.7649950Z H3_ARTIFACT_BEGIN H3-FB-D0-Old771-113-PureOldFreeD0ExactOriginalCertificateGroup01Dec29-Strict-Type-Independent-K-Dec29.tar.xz 470340 c642cecbd58469a132dd6e3d4dfdc79edb03c451c559ccd9074fd5779d752a37
+2026-12-29T03:15:47.1759988Z 
+2026-12-29T03:15:47.1760210Z H3_ARTIFACT_END c642cecbd58469a132dd6e3d4dfdc79edb03c451c559ccd9074fd5779d752a37
+2026-12-29T03:15:47.1760883Z ACTUAL_NEW_STAGE_ACCEPTED PureOldFreeD0ExactOriginalCertificateGroup01Dec29 831e415cb5312ca488b8cdc5d1e1bdd88e70992cca3a1732c0ee01cf193b2fad
+2026-12-29T03:16:06.6822811Z replaying PureOldFreeD0ExactOriginalCertificateGroup02Dec29
+2026-12-29T03:16:06.6841386Z strict_s=9.99 peak_rss_kib=2157024 exit=0
+2026-12-29T03:16:06.6841894Z exact_types_s=0.63 peak_rss_kib=1581784 exit=0
+2026-12-29T03:16:06.6842521Z independent_K_s=9.23 peak_rss_kib=1811700 exit=0
+2026-12-29T03:16:06.6852025Z FBFC_CURRENT_EXACT_PHASE_AND_AFFINE_DEPENDENCIES_ACCEPTED; module=PureOldFreeD0ExactOriginalCertificateGroup02Dec29; exact_named_types=4; std3; independent_K; no_cut
+2026-12-29T03:16:06.6900276Z PureOldFreeD0ExactOriginalCertificateGroup02Dec29.lean: OK
+2026-12-29T03:16:06.6922786Z PureOldFreeD0ExactOriginalCertificateGroup02Dec29.olean: OK
+2026-12-29T03:16:06.6923597Z AuditPureOldFreeD0ExactOriginalCertificateGroup02Dec29.lean: OK
+2026-12-29T03:16:06.6924220Z PureOldFreeD0ExactOriginalCertificateGroup02Dec29.strict.log: OK
+2026-12-29T03:16:06.6925042Z PureOldFreeD0ExactOriginalCertificateGroup02Dec29.type-axioms.log: OK
+2026-12-29T03:16:06.6925691Z PureOldFreeD0ExactOriginalCertificateGroup02Dec29.type-axioms.json: OK
+2026-12-29T03:16:06.6926354Z PureOldFreeD0ExactOriginalCertificateGroup02Dec29.kernel.log: OK
+2026-12-29T03:16:06.6926872Z PureOldFreeD0ExactOriginalCertificateGroup02Dec29.strict.metrics: OK
+2026-12-29T03:16:06.6927352Z PureOldFreeD0ExactOriginalCertificateGroup02Dec29.type.metrics: OK
+2026-12-29T03:16:06.6927811Z PureOldFreeD0ExactOriginalCertificateGroup02Dec29.kernel.metrics: OK
+2026-12-29T03:16:06.6928270Z PureOldFreeD0ExactOriginalCertificateGroup02Dec29.acceptance.log: OK
+2026-12-29T03:16:06.6928663Z fixed-pins.log: OK
+2026-12-29T03:16:06.6928904Z lean.version: OK
+2026-12-29T03:16:06.6929233Z runtime-check.log: OK
+2026-12-29T03:16:06.6929478Z standard-check.log: OK
+2026-12-29T03:16:06.6929749Z exact-flex-core-parent-and-donor-pins.json: OK
+2026-12-29T03:16:06.6930095Z all-native-flex-original-parent-raw-check.log: OK
+2026-12-29T03:16:06.6930405Z mathlib-raw-facet-check.log: OK
+2026-12-29T03:16:07.9095974Z H3_ARTIFACT_BEGIN H3-FB-D0-Old771-113-PureOldFreeD0ExactOriginalCertificateGroup02Dec29-Strict-Type-Independent-K-Dec29.tar.xz 534308 a18d63f68fdaa45d8fd5e52fd4fb18641628a8207da74bbdb14d722bab609c19
+2026-12-29T03:16:08.3891500Z 
+2026-12-29T03:16:08.3891721Z H3_ARTIFACT_END a18d63f68fdaa45d8fd5e52fd4fb18641628a8207da74bbdb14d722bab609c19
+2026-12-29T03:16:08.3892401Z ACTUAL_NEW_STAGE_ACCEPTED PureOldFreeD0ExactOriginalCertificateGroup02Dec29 c1e9b236c6a2e12d78c6d9440c8d069072ae2536b2dd13500aca4a252a03f93e
+2026-12-29T03:16:29.6196453Z replaying PureOldFreeD0ExactOriginalCertificateGroup03Dec29
+2026-12-29T03:16:29.6215519Z strict_s=10.81 peak_rss_kib=2153924 exit=0
+2026-12-29T03:16:29.6215931Z exact_types_s=0.63 peak_rss_kib=1583072 exit=0
+2026-12-29T03:16:29.6216216Z independent_K_s=10.19 peak_rss_kib=1841780 exit=0
+2026-12-29T03:16:29.6225742Z FBFC_CURRENT_EXACT_PHASE_AND_AFFINE_DEPENDENCIES_ACCEPTED; module=PureOldFreeD0ExactOriginalCertificateGroup03Dec29; exact_named_types=4; std3; independent_K; no_cut
+2026-12-29T03:16:29.6275792Z PureOldFreeD0ExactOriginalCertificateGroup03Dec29.lean: OK
+2026-12-29T03:16:29.6299852Z PureOldFreeD0ExactOriginalCertificateGroup03Dec29.olean: OK
+2026-12-29T03:16:29.6300469Z AuditPureOldFreeD0ExactOriginalCertificateGroup03Dec29.lean: OK
+2026-12-29T03:16:29.6301140Z PureOldFreeD0ExactOriginalCertificateGroup03Dec29.strict.log: OK
+2026-12-29T03:16:29.6301713Z PureOldFreeD0ExactOriginalCertificateGroup03Dec29.type-axioms.log: OK
+2026-12-29T03:16:29.6302427Z PureOldFreeD0ExactOriginalCertificateGroup03Dec29.type-axioms.json: OK
+2026-12-29T03:16:29.6303350Z PureOldFreeD0ExactOriginalCertificateGroup03Dec29.kernel.log: OK
+2026-12-29T03:16:29.6303995Z PureOldFreeD0ExactOriginalCertificateGroup03Dec29.strict.metrics: OK
+2026-12-29T03:16:29.6304607Z PureOldFreeD0ExactOriginalCertificateGroup03Dec29.type.metrics: OK
+2026-12-29T03:16:29.6305198Z PureOldFreeD0ExactOriginalCertificateGroup03Dec29.kernel.metrics: OK
+2026-12-29T03:16:29.6305719Z PureOldFreeD0ExactOriginalCertificateGroup03Dec29.acceptance.log: OK
+2026-12-29T03:16:29.6306096Z fixed-pins.log: OK
+2026-12-29T03:16:29.6306342Z lean.version: OK
+2026-12-29T03:16:29.6306564Z runtime-check.log: OK
+2026-12-29T03:16:29.6306784Z standard-check.log: OK
+2026-12-29T03:16:29.6307088Z exact-flex-core-parent-and-donor-pins.json: OK
+2026-12-29T03:16:29.6307420Z all-native-flex-original-parent-raw-check.log: OK
+2026-12-29T03:16:29.6307997Z mathlib-raw-facet-check.log: OK
+2026-12-29T03:16:30.9460266Z H3_ARTIFACT_BEGIN H3-FB-D0-Old771-113-PureOldFreeD0ExactOriginalCertificateGroup03Dec29-Strict-Type-Independent-K-Dec29.tar.xz 567980 2d14b551ae306cef48c44c913a7e6e98c206a8d400779e1b58410852f2c4661a
+2026-12-29T03:16:31.4494108Z 
+2026-12-29T03:16:31.4494283Z H3_ARTIFACT_END 2d14b551ae306cef48c44c913a7e6e98c206a8d400779e1b58410852f2c4661a
+2026-12-29T03:16:31.4494882Z ACTUAL_NEW_STAGE_ACCEPTED PureOldFreeD0ExactOriginalCertificateGroup03Dec29 67c6a0575cf60897852117666d6493cc0245a598d26fba677a37c80b120d6955
+2026-12-29T03:16:54.5355465Z replaying PureOldFreeD0ExactOriginalCertificateGroup04Dec29
+2026-12-29T03:16:54.5372023Z strict_s=11.92 peak_rss_kib=2162340 exit=0
+2026-12-29T03:16:54.5372563Z exact_types_s=0.63 peak_rss_kib=1582900 exit=0
+2026-12-29T03:16:54.5373059Z independent_K_s=10.96 peak_rss_kib=1898952 exit=0
+2026-12-29T03:16:54.5383945Z FBFC_CURRENT_EXACT_PHASE_AND_AFFINE_DEPENDENCIES_ACCEPTED; module=PureOldFreeD0ExactOriginalCertificateGroup04Dec29; exact_named_types=4; std3; independent_K; no_cut
+2026-12-29T03:16:54.5436109Z PureOldFreeD0ExactOriginalCertificateGroup04Dec29.lean: OK
+2026-12-29T03:16:54.5461866Z PureOldFreeD0ExactOriginalCertificateGroup04Dec29.olean: OK
+2026-12-29T03:16:54.5462348Z AuditPureOldFreeD0ExactOriginalCertificateGroup04Dec29.lean: OK
+2026-12-29T03:16:54.5463028Z PureOldFreeD0ExactOriginalCertificateGroup04Dec29.strict.log: OK
+2026-12-29T03:16:54.5463615Z PureOldFreeD0ExactOriginalCertificateGroup04Dec29.type-axioms.log: OK
+2026-12-29T03:16:54.5464198Z PureOldFreeD0ExactOriginalCertificateGroup04Dec29.type-axioms.json: OK
+2026-12-29T03:16:54.5464660Z PureOldFreeD0ExactOriginalCertificateGroup04Dec29.kernel.log: OK
+2026-12-29T03:16:54.5465053Z PureOldFreeD0ExactOriginalCertificateGroup04Dec29.strict.metrics: OK
+2026-12-29T03:16:54.5465597Z PureOldFreeD0ExactOriginalCertificateGroup04Dec29.type.metrics: OK
+2026-12-29T03:16:54.5465981Z PureOldFreeD0ExactOriginalCertificateGroup04Dec29.kernel.metrics: OK
+2026-12-29T03:16:54.5466371Z PureOldFreeD0ExactOriginalCertificateGroup04Dec29.acceptance.log: OK
+2026-12-29T03:16:54.5466666Z fixed-pins.log: OK
+2026-12-29T03:16:54.5466829Z lean.version: OK
+2026-12-29T03:16:54.5466995Z runtime-check.log: OK
+2026-12-29T03:16:54.5467227Z standard-check.log: OK
+2026-12-29T03:16:54.5467438Z exact-flex-core-parent-and-donor-pins.json: OK
+2026-12-29T03:16:54.5467706Z all-native-flex-original-parent-raw-check.log: OK
+2026-12-29T03:16:54.5467958Z mathlib-raw-facet-check.log: OK
+2026-12-29T03:16:55.9651255Z H3_ARTIFACT_BEGIN H3-FB-D0-Old771-113-PureOldFreeD0ExactOriginalCertificateGroup04Dec29-Strict-Type-Independent-K-Dec29.tar.xz 595936 66afa89cccd4c3e404a5c087873f4a67c1b1443d2c7d17dc37e59ea5c8d1fccc
+2026-12-29T03:16:56.4937354Z 
+2026-12-29T03:16:56.4937522Z H3_ARTIFACT_END 66afa89cccd4c3e404a5c087873f4a67c1b1443d2c7d17dc37e59ea5c8d1fccc
+2026-12-29T03:16:56.4938134Z ACTUAL_NEW_STAGE_ACCEPTED PureOldFreeD0ExactOriginalCertificateGroup04Dec29 7e332b1fd50ea1726a8fada45fedc81cf7f6fb5678169c7cf6de37a7f8f630f0
+2026-12-29T03:17:20.9959358Z replaying PureOldFreeD0ExactOriginalCertificateGroup05Dec29
+2026-12-29T03:17:20.9977741Z strict_s=12.79 peak_rss_kib=2242524 exit=0
+2026-12-29T03:17:20.9978110Z exact_types_s=0.64 peak_rss_kib=1582876 exit=0
+2026-12-29T03:17:20.9978540Z independent_K_s=11.52 peak_rss_kib=1905312 exit=0
+2026-12-29T03:17:20.9989230Z FBFC_CURRENT_EXACT_PHASE_AND_AFFINE_DEPENDENCIES_ACCEPTED; module=PureOldFreeD0ExactOriginalCertificateGroup05Dec29; exact_named_types=4; std3; independent_K; no_cut
+2026-12-29T03:17:21.0041753Z PureOldFreeD0ExactOriginalCertificateGroup05Dec29.lean: OK
+2026-12-29T03:17:21.0068539Z PureOldFreeD0ExactOriginalCertificateGroup05Dec29.olean: OK
+2026-12-29T03:17:21.0069074Z AuditPureOldFreeD0ExactOriginalCertificateGroup05Dec29.lean: OK
+2026-12-29T03:17:21.0069598Z PureOldFreeD0ExactOriginalCertificateGroup05Dec29.strict.log: OK
+2026-12-29T03:17:21.0070121Z PureOldFreeD0ExactOriginalCertificateGroup05Dec29.type-axioms.log: OK
+2026-12-29T03:17:21.0070525Z PureOldFreeD0ExactOriginalCertificateGroup05Dec29.type-axioms.json: OK
+2026-12-29T03:17:21.0070918Z PureOldFreeD0ExactOriginalCertificateGroup05Dec29.kernel.log: OK
+2026-12-29T03:17:21.0071294Z PureOldFreeD0ExactOriginalCertificateGroup05Dec29.strict.metrics: OK
+2026-12-29T03:17:21.0071858Z PureOldFreeD0ExactOriginalCertificateGroup05Dec29.type.metrics: OK
+2026-12-29T03:17:21.0072312Z PureOldFreeD0ExactOriginalCertificateGroup05Dec29.kernel.metrics: OK
+2026-12-29T03:17:21.0072705Z PureOldFreeD0ExactOriginalCertificateGroup05Dec29.acceptance.log: OK
+2026-12-29T03:17:21.0073169Z fixed-pins.log: OK
+2026-12-29T03:17:21.0073340Z lean.version: OK
+2026-12-29T03:17:21.0073507Z runtime-check.log: OK
+2026-12-29T03:17:21.0073682Z standard-check.log: OK
+2026-12-29T03:17:21.0073899Z exact-flex-core-parent-and-donor-pins.json: OK
+2026-12-29T03:17:21.0074187Z all-native-flex-original-parent-raw-check.log: OK
+2026-12-29T03:17:21.0074440Z mathlib-raw-facet-check.log: OK
+2026-12-29T03:17:22.4884404Z H3_ARTIFACT_BEGIN H3-FB-D0-Old771-113-PureOldFreeD0ExactOriginalCertificateGroup05Dec29-Strict-Type-Independent-K-Dec29.tar.xz 618356 c921df87deea817a25d032645a9deeb2e9c4a44d7eb251727665b4a8bce311ac
+2026-12-29T03:17:23.0241449Z 
+2026-12-29T03:17:23.0241663Z H3_ARTIFACT_END c921df87deea817a25d032645a9deeb2e9c4a44d7eb251727665b4a8bce311ac
+2026-12-29T03:17:23.0242351Z ACTUAL_NEW_STAGE_ACCEPTED PureOldFreeD0ExactOriginalCertificateGroup05Dec29 1ca9a30a63c91a47ce8f3c7c33d0038449522a0c4c8620bf0a8f75a16b1a6671
+2026-12-29T03:17:47.9399716Z replaying PureOldFreeD0ExactOriginalCertificateGroup06Dec29
+2026-12-29T03:17:47.9419047Z strict_s=12.81 peak_rss_kib=2256284 exit=0
+2026-12-29T03:17:47.9420847Z exact_types_s=0.62 peak_rss_kib=1585948 exit=0
+2026-12-29T03:17:47.9421099Z independent_K_s=11.94 peak_rss_kib=1931796 exit=0
+2026-12-29T03:17:47.9429489Z FBFC_CURRENT_EXACT_PHASE_AND_AFFINE_DEPENDENCIES_ACCEPTED; module=PureOldFreeD0ExactOriginalCertificateGroup06Dec29; exact_named_types=4; std3; independent_K; no_cut
+2026-12-29T03:17:47.9484675Z PureOldFreeD0ExactOriginalCertificateGroup06Dec29.lean: OK
+2026-12-29T03:17:47.9512032Z PureOldFreeD0ExactOriginalCertificateGroup06Dec29.olean: OK
+2026-12-29T03:17:47.9512690Z AuditPureOldFreeD0ExactOriginalCertificateGroup06Dec29.lean: OK
+2026-12-29T03:17:47.9513243Z PureOldFreeD0ExactOriginalCertificateGroup06Dec29.strict.log: OK
+2026-12-29T03:17:47.9513640Z PureOldFreeD0ExactOriginalCertificateGroup06Dec29.type-axioms.log: OK
+2026-12-29T03:17:47.9514087Z PureOldFreeD0ExactOriginalCertificateGroup06Dec29.type-axioms.json: OK
+2026-12-29T03:17:47.9514620Z PureOldFreeD0ExactOriginalCertificateGroup06Dec29.kernel.log: OK
+2026-12-29T03:17:47.9515158Z PureOldFreeD0ExactOriginalCertificateGroup06Dec29.strict.metrics: OK
+2026-12-29T03:17:47.9515675Z PureOldFreeD0ExactOriginalCertificateGroup06Dec29.type.metrics: OK
+2026-12-29T03:17:47.9516210Z PureOldFreeD0ExactOriginalCertificateGroup06Dec29.kernel.metrics: OK
+2026-12-29T03:17:47.9516608Z PureOldFreeD0ExactOriginalCertificateGroup06Dec29.acceptance.log: OK
+2026-12-29T03:17:47.9516916Z fixed-pins.log: OK
+2026-12-29T03:17:47.9517082Z lean.version: OK
+2026-12-29T03:17:47.9517245Z runtime-check.log: OK
+2026-12-29T03:17:47.9517414Z standard-check.log: OK
+2026-12-29T03:17:47.9517623Z exact-flex-core-parent-and-donor-pins.json: OK
+2026-12-29T03:17:47.9517896Z all-native-flex-original-parent-raw-check.log: OK
+2026-12-29T03:17:47.9518142Z mathlib-raw-facet-check.log: OK
+2026-12-29T03:17:49.5135686Z H3_ARTIFACT_BEGIN H3-FB-D0-Old771-113-PureOldFreeD0ExactOriginalCertificateGroup06Dec29-Strict-Type-Independent-K-Dec29.tar.xz 650320 18261b9a75ff03a707c5da858dda0cb64514c01dd7bf78003d028b4d776f2847
+2026-12-29T03:17:50.0784350Z 
+2026-12-29T03:17:50.0784524Z H3_ARTIFACT_END 18261b9a75ff03a707c5da858dda0cb64514c01dd7bf78003d028b4d776f2847
+2026-12-29T03:17:50.0785072Z ACTUAL_NEW_STAGE_ACCEPTED PureOldFreeD0ExactOriginalCertificateGroup06Dec29 bf88e462a6889b94c01f5f9c76b699259a37748f2dd2ef1cbd7bcd46a34442d2
+2026-12-29T03:18:16.8280955Z replaying PureOldFreeD0ExactOriginalCertificateGroup07Dec29
+2026-12-29T03:18:16.8299493Z strict_s=13.97 peak_rss_kib=2272112 exit=0
+2026-12-29T03:18:16.8299893Z exact_types_s=0.62 peak_rss_kib=1583128 exit=0
+2026-12-29T03:18:16.8302099Z independent_K_s=12.64 peak_rss_kib=1964236 exit=0
+2026-12-29T03:18:16.8309665Z FBFC_CURRENT_EXACT_PHASE_AND_AFFINE_DEPENDENCIES_ACCEPTED; module=PureOldFreeD0ExactOriginalCertificateGroup07Dec29; exact_named_types=4; std3; independent_K; no_cut
+2026-12-29T03:18:16.8364923Z PureOldFreeD0ExactOriginalCertificateGroup07Dec29.lean: OK
+2026-12-29T03:18:16.8393699Z PureOldFreeD0ExactOriginalCertificateGroup07Dec29.olean: OK
+2026-12-29T03:18:16.8394414Z AuditPureOldFreeD0ExactOriginalCertificateGroup07Dec29.lean: OK
+2026-12-29T03:18:16.8394932Z PureOldFreeD0ExactOriginalCertificateGroup07Dec29.strict.log: OK
+2026-12-29T03:18:16.8395498Z PureOldFreeD0ExactOriginalCertificateGroup07Dec29.type-axioms.log: OK
+2026-12-29T03:18:16.8395907Z PureOldFreeD0ExactOriginalCertificateGroup07Dec29.type-axioms.json: OK
+2026-12-29T03:18:16.8396298Z PureOldFreeD0ExactOriginalCertificateGroup07Dec29.kernel.log: OK
+2026-12-29T03:18:16.8396685Z PureOldFreeD0ExactOriginalCertificateGroup07Dec29.strict.metrics: OK
+2026-12-29T03:18:16.8397077Z PureOldFreeD0ExactOriginalCertificateGroup07Dec29.type.metrics: OK
+2026-12-29T03:18:16.8397568Z PureOldFreeD0ExactOriginalCertificateGroup07Dec29.kernel.metrics: OK
+2026-12-29T03:18:16.8398084Z PureOldFreeD0ExactOriginalCertificateGroup07Dec29.acceptance.log: OK
+2026-12-29T03:18:16.8398492Z fixed-pins.log: OK
+2026-12-29T03:18:16.8398678Z lean.version: OK
+2026-12-29T03:18:16.8398842Z runtime-check.log: OK
+2026-12-29T03:18:16.8399014Z standard-check.log: OK
+2026-12-29T03:18:16.8399225Z exact-flex-core-parent-and-donor-pins.json: OK
+2026-12-29T03:18:16.8399576Z all-native-flex-original-parent-raw-check.log: OK
+2026-12-29T03:18:16.8399910Z mathlib-raw-facet-check.log: OK
+2026-12-29T03:18:18.4899993Z H3_ARTIFACT_BEGIN H3-FB-D0-Old771-113-PureOldFreeD0ExactOriginalCertificateGroup07Dec29-Strict-Type-Independent-K-Dec29.tar.xz 664696 587ce873019313f9a2f1b4dba76cfb163755e3419bd2167bc3ff3e087f2961ec
+2026-12-29T03:18:19.0700082Z 
+2026-12-29T03:18:19.0700249Z H3_ARTIFACT_END 587ce873019313f9a2f1b4dba76cfb163755e3419bd2167bc3ff3e087f2961ec
+2026-12-29T03:18:19.0700946Z ACTUAL_NEW_STAGE_ACCEPTED PureOldFreeD0ExactOriginalCertificateGroup07Dec29 27ed8eb69d7b57298e139c8ddcfcd88be16982a2eceaa6ca7ac84f1f1cb0f9db
+2026-12-29T03:18:48.1833555Z replaying PureOldFreeD0ExactOriginalCertificateGroup08Dec29
+2026-12-29T03:18:48.1853551Z strict_s=14.94 peak_rss_kib=2327880 exit=0
+2026-12-29T03:18:48.1853908Z exact_types_s=0.65 peak_rss_kib=1583180 exit=0
+2026-12-29T03:18:48.1855348Z independent_K_s=14.02 peak_rss_kib=1979968 exit=0
+2026-12-29T03:18:48.1863725Z FBFC_CURRENT_EXACT_PHASE_AND_AFFINE_DEPENDENCIES_ACCEPTED; module=PureOldFreeD0ExactOriginalCertificateGroup08Dec29; exact_named_types=4; std3; independent_K; no_cut
+2026-12-29T03:18:48.1919367Z PureOldFreeD0ExactOriginalCertificateGroup08Dec29.lean: OK
+2026-12-29T03:18:48.1949172Z PureOldFreeD0ExactOriginalCertificateGroup08Dec29.olean: OK
+2026-12-29T03:18:48.1949747Z AuditPureOldFreeD0ExactOriginalCertificateGroup08Dec29.lean: OK
+2026-12-29T03:18:48.1950267Z PureOldFreeD0ExactOriginalCertificateGroup08Dec29.strict.log: OK
+2026-12-29T03:18:48.1950803Z PureOldFreeD0ExactOriginalCertificateGroup08Dec29.type-axioms.log: OK
+2026-12-29T03:18:48.1951216Z PureOldFreeD0ExactOriginalCertificateGroup08Dec29.type-axioms.json: OK
+2026-12-29T03:18:48.1951607Z PureOldFreeD0ExactOriginalCertificateGroup08Dec29.kernel.log: OK
+2026-12-29T03:18:48.1951983Z PureOldFreeD0ExactOriginalCertificateGroup08Dec29.strict.metrics: OK
+2026-12-29T03:18:48.1952361Z PureOldFreeD0ExactOriginalCertificateGroup08Dec29.type.metrics: OK
+2026-12-29T03:18:48.1952740Z PureOldFreeD0ExactOriginalCertificateGroup08Dec29.kernel.metrics: OK
+2026-12-29T03:18:48.1953305Z PureOldFreeD0ExactOriginalCertificateGroup08Dec29.acceptance.log: OK
+2026-12-29T03:18:48.1953606Z fixed-pins.log: OK
+2026-12-29T03:18:48.1953778Z lean.version: OK
+2026-12-29T03:18:48.1953939Z runtime-check.log: OK
+2026-12-29T03:18:48.1954108Z standard-check.log: OK
+2026-12-29T03:18:48.1954470Z exact-flex-core-parent-and-donor-pins.json: OK
+2026-12-29T03:18:48.1954752Z all-native-flex-original-parent-raw-check.log: OK
+2026-12-29T03:18:48.1955000Z mathlib-raw-facet-check.log: OK
+2026-12-29T03:18:49.9477393Z H3_ARTIFACT_BEGIN H3-FB-D0-Old771-113-PureOldFreeD0ExactOriginalCertificateGroup08Dec29-Strict-Type-Independent-K-Dec29.tar.xz 675528 b0e03c626269922759dc2326dea28429a82fae1f32a1b8d57a1324a7695b2a3f
+2026-12-29T03:18:50.5382499Z 
+2026-12-29T03:18:50.5382670Z H3_ARTIFACT_END b0e03c626269922759dc2326dea28429a82fae1f32a1b8d57a1324a7695b2a3f
+2026-12-29T03:18:50.5383381Z ACTUAL_NEW_STAGE_ACCEPTED PureOldFreeD0ExactOriginalCertificateGroup08Dec29 4f0c81c1cc8ec96012c9fd579955f329392d811b67ce38854351e92c6953f749
+2026-12-29T03:19:10.2993336Z replaying PureOldFreeD0ExactOriginalCertificateGroup09Dec29
+2026-12-29T03:19:10.3013493Z strict_s=10.16 peak_rss_kib=2243840 exit=0
+2026-12-29T03:19:10.3014018Z exact_types_s=0.66 peak_rss_kib=1581848 exit=0
+2026-12-29T03:19:10.3014798Z independent_K_s=9.45 peak_rss_kib=1996860 exit=0
+2026-12-29T03:19:10.3031615Z FBFC_CURRENT_EXACT_PHASE_AND_AFFINE_DEPENDENCIES_ACCEPTED; module=PureOldFreeD0ExactOriginalCertificateGroup09Dec29; exact_named_types=3; std3; independent_K; no_cut
+2026-12-29T03:19:10.3078743Z PureOldFreeD0ExactOriginalCertificateGroup09Dec29.lean: OK
+2026-12-29T03:19:10.3099228Z PureOldFreeD0ExactOriginalCertificateGroup09Dec29.olean: OK
+2026-12-29T03:19:10.3099756Z AuditPureOldFreeD0ExactOriginalCertificateGroup09Dec29.lean: OK
+2026-12-29T03:19:10.3100283Z PureOldFreeD0ExactOriginalCertificateGroup09Dec29.strict.log: OK
+2026-12-29T03:19:10.3100814Z PureOldFreeD0ExactOriginalCertificateGroup09Dec29.type-axioms.log: OK
+2026-12-29T03:19:10.3101439Z PureOldFreeD0ExactOriginalCertificateGroup09Dec29.type-axioms.json: OK
+2026-12-29T03:19:10.3101856Z PureOldFreeD0ExactOriginalCertificateGroup09Dec29.kernel.log: OK
+2026-12-29T03:19:10.3102246Z PureOldFreeD0ExactOriginalCertificateGroup09Dec29.strict.metrics: OK
+2026-12-29T03:19:10.3102641Z PureOldFreeD0ExactOriginalCertificateGroup09Dec29.type.metrics: OK
+2026-12-29T03:19:10.3103201Z PureOldFreeD0ExactOriginalCertificateGroup09Dec29.kernel.metrics: OK
+2026-12-29T03:19:10.3103599Z PureOldFreeD0ExactOriginalCertificateGroup09Dec29.acceptance.log: OK
+2026-12-29T03:19:10.3103892Z fixed-pins.log: OK
+2026-12-29T03:19:10.3104126Z lean.version: OK
+2026-12-29T03:19:10.3104291Z runtime-check.log: OK
+2026-12-29T03:19:10.3104464Z standard-check.log: OK
+2026-12-29T03:19:10.3104685Z exact-flex-core-parent-and-donor-pins.json: OK
+2026-12-29T03:19:10.3104964Z all-native-flex-original-parent-raw-check.log: OK
+2026-12-29T03:19:10.3105213Z mathlib-raw-facet-check.log: OK
+2026-12-29T03:19:11.4822774Z H3_ARTIFACT_BEGIN H3-FB-D0-Old771-113-PureOldFreeD0ExactOriginalCertificateGroup09Dec29-Strict-Type-Independent-K-Dec29.tar.xz 491920 8fe1186ffe7dec9c7c7b89aacadc2ca469eb6c2e317294c7244ac9972a101e4d
+2026-12-29T03:19:11.9221205Z 
+2026-12-29T03:19:11.9221390Z H3_ARTIFACT_END 8fe1186ffe7dec9c7c7b89aacadc2ca469eb6c2e317294c7244ac9972a101e4d
+2026-12-29T03:19:11.9222015Z ACTUAL_NEW_STAGE_ACCEPTED PureOldFreeD0ExactOriginalCertificateGroup09Dec29 2b94189ca0a7034a898d20fbf8be5079d65e8b85600eef156f35ebd037166dda
+2026-12-29T03:19:15.4023572Z replaying PureAll771OldFreeD0PointReceiptsFromSameOriginalFourFrameNumericCheckDec29
+2026-12-29T03:19:15.4041548Z strict_s=1.85 peak_rss_kib=1772884 exit=0
+2026-12-29T03:19:15.4041845Z exact_types_s=0.66 peak_rss_kib=1606916 exit=0
+2026-12-29T03:19:15.4042241Z independent_K_s=1.33 peak_rss_kib=1534372 exit=0
+2026-12-29T03:19:15.4058702Z FBFC_CURRENT_EXACT_PHASE_AND_AFFINE_DEPENDENCIES_ACCEPTED; module=PureAll771OldFreeD0PointReceiptsFromSameOriginalFourFrameNumericCheckDec29; exact_named_types=2; std3; independent_K; no_cut
+2026-12-29T03:19:15.4080470Z PureAll771OldFreeD0PointReceiptsFromSameOriginalFourFrameNumericCheckDec29.lean: OK
+2026-12-29T03:19:15.4081278Z PureAll771OldFreeD0PointReceiptsFromSameOriginalFourFrameNumericCheckDec29.olean: OK
+2026-12-29T03:19:15.4082291Z AuditPureAll771OldFreeD0PointReceiptsFromSameOriginalFourFrameNumericCheckDec29.lean: OK
+2026-12-29T03:19:15.4083378Z PureAll771OldFreeD0PointReceiptsFromSameOriginalFourFrameNumericCheckDec29.strict.log: OK
+2026-12-29T03:19:15.4083962Z PureAll771OldFreeD0PointReceiptsFromSameOriginalFourFrameNumericCheckDec29.type-axioms.log: OK
+2026-12-29T03:19:15.4084562Z PureAll771OldFreeD0PointReceiptsFromSameOriginalFourFrameNumericCheckDec29.type-axioms.json: OK
+2026-12-29T03:19:15.4085136Z PureAll771OldFreeD0PointReceiptsFromSameOriginalFourFrameNumericCheckDec29.kernel.log: OK
+2026-12-29T03:19:15.4085693Z PureAll771OldFreeD0PointReceiptsFromSameOriginalFourFrameNumericCheckDec29.strict.metrics: OK
+2026-12-29T03:19:15.4086255Z PureAll771OldFreeD0PointReceiptsFromSameOriginalFourFrameNumericCheckDec29.type.metrics: OK
+2026-12-29T03:19:15.4086823Z PureAll771OldFreeD0PointReceiptsFromSameOriginalFourFrameNumericCheckDec29.kernel.metrics: OK
+2026-12-29T03:19:15.4087402Z PureAll771OldFreeD0PointReceiptsFromSameOriginalFourFrameNumericCheckDec29.acceptance.log: OK
+2026-12-29T03:19:15.4087804Z fixed-pins.log: OK
+2026-12-29T03:19:15.4087973Z lean.version: OK
+2026-12-29T03:19:15.4088139Z runtime-check.log: OK
+2026-12-29T03:19:15.4088316Z standard-check.log: OK
+2026-12-29T03:19:15.4088529Z exact-flex-core-parent-and-donor-pins.json: OK
+2026-12-29T03:19:15.4088811Z all-native-flex-original-parent-raw-check.log: OK
+2026-12-29T03:19:15.4089074Z mathlib-raw-facet-check.log: OK
+2026-12-29T03:19:15.4720351Z H3_ARTIFACT_BEGIN H3-FB-D0-Old771-113-PureAll771OldFreeD0PointReceiptsFromSameOriginalFourFrameNumericCheckDec29-Strict-Type-Independent-K-Dec29.tar.xz 42548 024706e63f37f371e696326c8403c817e76f41767cf80280415fa39c5b3fa808
+2026-12-29T03:19:15.5117739Z 
+2026-12-29T03:19:15.5117898Z H3_ARTIFACT_END 024706e63f37f371e696326c8403c817e76f41767cf80280415fa39c5b3fa808
+2026-12-29T03:19:15.5118572Z ACTUAL_NEW_STAGE_ACCEPTED PureAll771OldFreeD0PointReceiptsFromSameOriginalFourFrameNumericCheckDec29 75cc3e31084695754de980adb1b125794da0b5ae5f3cabe3924413eb01769bcd
+2026-12-29T03:21:15.5366852Z NEW_STAGE_STRICT_FAILED Pure113ExistingOriginalD0SlicePaymentsAtTheSameRankDec29
+2026-12-29T03:21:15.5375957Z U5_ORIGINAL_OLD771_SLICE113_PURE_ACTUAL_K_TOTAL 11 12
+2026-12-29T03:21:15.5376308Z U5_OLD771_113_PURE_CHAIN_PARTIAL
+2026-12-29T03:21:15.5389900Z PureOriginalFlexFinitePhaseEndpointCheckerDec28.olean: OK
+2026-12-29T03:21:18.9001691Z replaying PureFiveOldD0TransposedOriginalFlexEndpointsHaveTheSameExactNumericReadinessDec29
+2026-12-29T03:21:18.9020397Z strict_s=1.27 peak_rss_kib=1717348 exit=0
+2026-12-29T03:21:18.9020732Z exact_types_s=0.63 peak_rss_kib=1581724 exit=0
+2026-12-29T03:21:18.9021292Z independent_K_s=1.43 peak_rss_kib=1507360 exit=0
+2026-12-29T03:21:18.9030900Z FBFC_CURRENT_EXACT_PHASE_AND_AFFINE_DEPENDENCIES_ACCEPTED; module=PureFiveOldD0TransposedOriginalFlexEndpointsHaveTheSameExactNumericReadinessDec29; exact_named_types=2; std3; independent_K; no_cut
+2026-12-29T03:21:18.9056693Z PureFiveOldD0TransposedOriginalFlexEndpointsHaveTheSameExactNumericReadinessDec29.lean: OK
+2026-12-29T03:21:18.9057419Z PureFiveOldD0TransposedOriginalFlexEndpointsHaveTheSameExactNumericReadinessDec29.olean: OK
+2026-12-29T03:21:18.9058276Z AuditPureFiveOldD0TransposedOriginalFlexEndpointsHaveTheSameExactNumericReadinessDec29.lean: OK
+2026-12-29T03:21:18.9059127Z PureFiveOldD0TransposedOriginalFlexEndpointsHaveTheSameExactNumericReadinessDec29.strict.log: OK
+2026-12-29T03:21:18.9060039Z PureFiveOldD0TransposedOriginalFlexEndpointsHaveTheSameExactNumericReadinessDec29.type-axioms.log: OK
+2026-12-29T03:21:18.9060896Z PureFiveOldD0TransposedOriginalFlexEndpointsHaveTheSameExactNumericReadinessDec29.type-axioms.json: OK
+2026-12-29T03:21:18.9061703Z PureFiveOldD0TransposedOriginalFlexEndpointsHaveTheSameExactNumericReadinessDec29.kernel.log: OK
+2026-12-29T03:21:18.9062635Z PureFiveOldD0TransposedOriginalFlexEndpointsHaveTheSameExactNumericReadinessDec29.strict.metrics: OK
+2026-12-29T03:21:18.9063644Z PureFiveOldD0TransposedOriginalFlexEndpointsHaveTheSameExactNumericReadinessDec29.type.metrics: OK
+2026-12-29T03:21:18.9064313Z PureFiveOldD0TransposedOriginalFlexEndpointsHaveTheSameExactNumericReadinessDec29.kernel.metrics: OK
+2026-12-29T03:21:18.9064958Z PureFiveOldD0TransposedOriginalFlexEndpointsHaveTheSameExactNumericReadinessDec29.acceptance.log: OK
+2026-12-29T03:21:18.9065385Z fixed-pins.log: OK
+2026-12-29T03:21:18.9065549Z lean.version: OK
+2026-12-29T03:21:18.9065711Z runtime-check.log: OK
+2026-12-29T03:21:18.9065885Z standard-check.log: OK
+2026-12-29T03:21:18.9066090Z exact-flex-core-parent-and-donor-pins.json: OK
+2026-12-29T03:21:18.9066368Z all-native-flex-original-parent-raw-check.log: OK
+2026-12-29T03:21:18.9066624Z mathlib-raw-facet-check.log: OK
+2026-12-29T03:21:18.9472585Z H3_ARTIFACT_BEGIN H3-FB-D0-OldFive-Swapped-Flex-Pure-Actual-Numeric-Receipts-Strict-K-Dec29.tar.xz 26632 4a30ce0cc07a7464bd7c16c9b2c6fa3266b3a044c33c7ec79f54443e82e17ae4
+2026-12-29T03:21:18.9721387Z 
+2026-12-29T03:21:18.9721556Z H3_ARTIFACT_END 4a30ce0cc07a7464bd7c16c9b2c6fa3266b3a044c33c7ec79f54443e82e17ae4
+2026-12-29T03:21:18.9722301Z ACTUAL_NEW_STAGE_ACCEPTED PureFiveOldD0TransposedOriginalFlexEndpointsHaveTheSameExactNumericReadinessDec29 60c6dabba1ac09f3a0f2c75cbcb36797c276f970f6114865045afa839c86517e
+2026-12-29T03:21:18.9723091Z SKIP_DEPENDENT_NO_ACTUAL_K U5EveryOldFreeD0OriginalPointPaysOriginalScopeFree48Dec29
+2026-12-29T03:21:18.9723483Z U5_SHARED_FINITE_440_771_113_FIVE_NEW_ACTUAL_K_TOTAL 12 18
+2026-12-29T03:21:19.5654756Z ##[error]Process completed with exit code 1.
+2026-12-29T03:21:19.5789557Z Cleaning up orphan processes
