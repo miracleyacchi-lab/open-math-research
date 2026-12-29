@@ -253,3 +253,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0296 531363d7a9336dff4fa82161de8bb58a0106784a general sigma factorial independent and a3 Y audit. 0297 universal no-width grouped all-remainder theorem root PASS.
 
 - 0297 51e91cc56ea38a5e0f9db7f4db08914663f1bcf9 root universal grouped no-width proof PASS. 0298 independent cross-audit and a3 extraQ/cross-flow final.
+
+- 0298 ddda62b3c1f0e7d9088a99c65ef09d28cb5b06b7 grouped independent and extraQ/flow audits. 0299 root width-two mixed/disjoint stars PASS and arbitrary-a/f1 overlap candidates.
