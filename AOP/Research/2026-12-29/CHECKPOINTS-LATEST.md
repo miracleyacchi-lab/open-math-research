@@ -195,3 +195,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0267 3d279a45f432cafbb6a4d64040124d9ee13bb28a final min182 independent integrated audit. 0268 half-balance practical candidate and named c5 j3 corrigendum.
 
 - 0268 3af8ee3457ff3180075fad4f88b8735c9a2d01de practical half candidates and c5j3 corrigendum. 0269 root independent mixed-radix variable-chain packets and deeply balanced perfect near-equal family, independent previous corroborations.
+
+- 0269 d98c935afd6b32a2f68b3236f4fe0be918b86782 root variable-chain and deeply balanced equal-perfect PASS, literature corroboration. 0270 min161 wide 12-node draft.

@@ -1,0 +1,15 @@
+# Complete truly wide upper half at a≥161, b≥a²
+
+30 December 2026 JST. Let 161≤a, b≥a², and 2b≤c<(a−1)(b−1). The actual affine rank at critical floor r=floor(abc/(L+c)), L=a+b−2, is r(L+c). New assembly for independent audit. It consumes the exact true mixed twelve-node proof AOP-Three-Factor-Wide-Mixed-Twelve-Nodal-Integrated-Trace-Threshold161-20261230.md SHA256 a2940841f9fe57effa705b586009be93eaeb257ef2d26b47d134c7e72e43af07. Existing lower-wide folded/charged gates and original actual geometry are unchanged. No dimension scan.
+
+As in a182 signed wide assembly SHA256 612b9dfc5d1c9d459918b159429be1dd35f42d24e94142fb0bf41d6533eea9ff, the exact true support prerequisites hold and 3s+1≤a in the canonical layer. At Q=E/L≤a/4 use the accepted wide signed FOLDED+charged theorem. At c≥4b−L+1 this rounded Q≤a/4 is automatic (continuous gap aL/[4(4b+1)]>1).
+
+For Q>a/4, 2b≤c≤4b−L, P=ab/(L+c)≥a/4 forces s≥floor(a/4)≥40. The same actual signed canonical large-Y improved host M=s−1 applies: v>Y−2 gives m≥s−2≥38, ≥8 actual clusters, clean (8/s+2/W)L+17<L; at most one receiving P_i>W, so genuine two selected constant-ratio freedoms d_i≥Y. Actual pair second-side width fraction is ≤(5s+2)/b+L/[(s−1)b]<1/2. The exterior margin ab/L−γa>.943a>2s+3 since γ≤2/s+2/L and a≥3s+1; actual N>4a−6 as before. One-owner image exceeds mL/2, and the weakened two-owners constant-ratio inequality follows from L≥a²≥9s². Every small-Y route or signed positive route already applies at s≥40 (the older audited s≥30). Thus the exact full canonical layer is closed whenever L≤F(s)=(s−1)²s+2s+1, also at the new minimum a161. If b≤a³/75 this is automatic because
+  (s−1)²s ≥ (a/4−2)²(a/4−1) = a³/64−5a²/16+2a−4 > a³/75+a > L.
+The strict comparison uses a(1/64−1/75)≥161·11/4800>5/16.
+
+Suppose b>a³/75 and c≥12b/5. For Q>a/4 use old genuine FOLDED with x=E/b, h=ceil x and k=h+2. As a/b<75/a² and a≥161, x/a<.2948, aη=a(h²+4h+2)/b<75(.2948²+6·.2948/a+7/a²)<7.37. The real row margin >.1156 a−5−7.37>0, since n/b<2. U≤(1+75/a²)/(1.4−75/a²)<.718, Q≥a/4 and W0≤1.2948a, so C_s=C0 and C0−Q<1.763. The inside extra is ≤.541·.2948 a²/b<.075. The outer multiplier increment is ≤.308(a/b)·(.307a)<.045, using b−2k+2≥b[1−2(.2948+2/161)(75/161²)] and the inside subtotal Q+1.838<.307a. Thus C_b−Q<1.883<2≤k−Q and the true coupled source gate follows.
+
+Only b>a³/75,2b≤c≤12b/5 remains. Use the new mixed nodal theorem if b≥609a (a161..163) or b≥637a (a≥164). Otherwise true P≥a/(3.4+1/a)>a/3.407. For 161≤a≤163 this forces s≥47 so F(s)≥99547>610·163≥L in its branch. For 164≤a≤166, s≥48 gives F(s)≥106129>638·166≥L. At a=167 s≥49, which gives stronger margin. For a≥168 the continuous product (a/3.407−2)²(a/3.407−1)>638a holds at a168 and increases in ratio by differentiating the three positive factors divided by a. Thus the same signed full canonical-layer gate consumes everything below the physical mixed nodal shoulder, with exact overlap at each boundary.
+
+This proves true floors for all b≥a²,c≥2b at a≥161, conditional only on the listed new mathematical proof audit. It supplies neither a new ceiling nor any b<a² result.
