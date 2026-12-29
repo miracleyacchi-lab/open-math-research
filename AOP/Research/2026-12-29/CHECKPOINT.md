@@ -1,2 +1,2 @@
-# Checkpoint 0284
-FINAL independent integrated min-vector-dimension≥161 all-three-factor rank classification mathematical/source PASS, inherited strict FORTYEIGHT ceiling explicit. Full new tiny scalar, shortened FOLDED and twelve-node actual geometry and signed thresholds audited. No unrestricted AOP or Lean.
+# Checkpoint 0285
+Root independent PASS genuine σ1 unequal/nonperfect repair under exact hypotheses and explicit balanced infinite family, arbitrary-factor all-parity seam and empty core paired-plane bound; opposite affine a3 independently corroborated. No unrestricted AOP or Lean.
