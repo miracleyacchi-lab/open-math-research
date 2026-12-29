@@ -1,0 +1,3 @@
+# Corrigendum to FiveAxisJ3-HalfBalance-MutualCross
+
+In the final radial paragraph of the initial archived source, the scalar corank bound from a0=2c=10 was printed as L/20+5. Correct bound is **L/(2c)+c=L/10+5** (indeed r/10+5 suffices). The actual global K projection to another site has dim >=.3L-9.5, so scalar restriction rank >=.2L-14.5 > N=15 at L>=2500. Thus corrected bound still satisfies exact conormal incidence margin, all cubic costs and rank results unchanged. No modification of proof scope or previous accepted theorem. Retain this corrigendum with immutable initial source and later audits.

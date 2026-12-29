@@ -216,3 +216,5 @@ Verified arbitrary-a true floor band a≥4000,b≥a,16≤t,c<2b; controlled smal
 07:22 JST: 161 tiny positive gap t1–6 and t7–9 structural sources plus exact arithmetic script (author 17,038 cases) archived as candidates. Does not prove all c<2b until geometry and independent audit; upper half c≥2b still open.
 
 07:23 JST: FINAL independent integrated three-factor mathematical/source audit PASS for all sorted vector dimensions a≥182 and all ranks, including actual 10,213,284 independent literal SEED_BRIDGE checks and root tiny 14,106/14,106. BRAID182 V2 replaces old DAG V1 BRAID citation. Existing FORTYEIGHT paper-level upper explicitly inherited, no Lean; min161 remains candidate. New c3 half-balance union osculation source saved separately pending audit. Global AOP remains open.
+
+07:23 JST: half c5 j3 immutable named corrigendum corank L/10+5, no affected inequality; practical half c5 L≥2500,h≤L/10 and c6 L≥4320,h≤L/12 drafts pending independent audit. Earlier archived original retained; additional general-ratio and balanced routes continue.
