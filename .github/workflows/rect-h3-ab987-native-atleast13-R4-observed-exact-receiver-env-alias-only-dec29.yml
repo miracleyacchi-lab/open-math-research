@@ -1,0 +1,74 @@
+name: H3 AB987 original lower13 R4 observed exact receiver env alias only
+on:
+  push:
+    branches:
+      - research/rect-h3-global-lean-plan-20261219
+    paths:
+      - Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Triggers/ab987-native-atleast13-R4-observed-exact-receiver-env-alias-only-dec29.txt
+concurrency:
+  group: h3-ab987-original-lower13-native-interval-grid-two-new-dec29
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  native-ab987-two-new-donors:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions:
+      contents: read
+    steps:
+      - name: Exact root-authorized marker and immutable AB source-only custody
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          unset GH_TOKEN GITHUB_TOKEN
+          test "$GITHUB_REPOSITORY" = miracleyacchi-lab/open-math-research
+          test "$GITHUB_REF_NAME" = research/rect-h3-global-lean-plan-20261219
+          raw=https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research
+          root=Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 2 --connect-timeout 30 --max-time 120 "$raw/$GITHUB_SHA/$root/Triggers/ab987-native-atleast13-R4-observed-exact-receiver-env-alias-only-dec29.txt" -o "$RUNNER_TEMP/ab987-marker.txt"
+          printf '%s  %s\n' 44223bf8219643d2859eb2accdcb2f05cd01d9efc27a1afc69e57e36e9372f0a "$RUNNER_TEMP/ab987-marker.txt" | sha256sum -c -
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 2 --connect-timeout 30 --max-time 120 "$raw/$GITHUB_SHA/$root/H3-AB987-Native-AtLeast13-R4-Observed-Exact-Receiver-Env-Alias-Only-Source-Dec29.tar.xz.b64.txt" -o "$RUNNER_TEMP/ab987-bound-source.b64.txt"
+          printf '%s  %s\n' 9289f6689d3dec5983341a8250453d10b74cf043d97bb3fb9b6459991452769b "$RUNNER_TEMP/ab987-bound-source.b64.txt" | sha256sum -c -
+          base64 -d "$RUNNER_TEMP/ab987-bound-source.b64.txt" > "$RUNNER_TEMP/ab987-bound-source.tar.xz"
+          printf '%s  %s\n' 9184485e7399014ce44e339732ee9bf7664bc2cef548e49b1b271701642238dc "$RUNNER_TEMP/ab987-bound-source.tar.xz" | sha256sum -c -
+          python3 - "$RUNNER_TEMP/ab987-bound-source.tar.xz" "$RUNNER_TEMP/ab987-bound-source" <<'PY'
+          from pathlib import Path, PurePosixPath
+          import sys,hashlib,tarfile,re
+          p,d=map(Path,sys.argv[1:]);d.mkdir()
+          with tarfile.open(p)as z:
+           data={}
+           for e in z:
+            q=PurePosixPath(e.name);assert e.isfile()and len(q.parts)==1 and not q.is_absolute()and e.name not in data
+            data[e.name]=z.extractfile(e).read()
+           rows=dict((n,h)for h,n in(l.split('  ',1)for l in data['SHA256SUMS'].decode().splitlines()))
+           assert len(rows)==14 and set(data)==set(rows)|{'SHA256SUMS'} and all(hashlib.sha256(data[n]).hexdigest()==h for n,h in rows.items())
+           for n,v in data.items():(d/n).write_bytes(v)
+          PY
+      - name: Prior physical cold25 and sharedAB lower13 exact load-only then only two new AB geometry proof stages
+        id: math
+        shell: bash
+        timeout-minutes: 145
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          export AB_BIND_DIR="$RUNNER_TEMP/ab987-bound-source"
+          bash "$AB_BIND_DIR/bind-ab987-cold25-lower13-raw-only-and-two-new-stages-dec29.sh"
+      - name: Always preserve each actual raw and accepted proof independently, no root writer
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          p="$RUNNER_TEMP/ab987-bound-source/collect-ab987-two-new-donors-early-raw-always-dec29.py"
+          if test -f "$p";then python3 "$p";fi
+      - name: Return actual source receipt and raw proof candidates, only accepted when exact type and independent K passed
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: actual-ab987-r4-original-lower13-two-new-native-donors-${{ github.run_id }}
+          path: ${{ runner.temp }}/ab987-two-new-donors-artifact/
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 0
