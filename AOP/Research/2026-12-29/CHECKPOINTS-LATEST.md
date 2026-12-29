@@ -247,3 +247,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0293 3ccc0bb0403367c2c6df8b945ba373f74685979d FINAL independent arbitrary selected c quadratic all residues PASS. 0294 full independent sigma2 and pure perfect corollaries, positive relay exact residual.
 
 - 0294 b6db4c7ac7ef0a8fa67444301e1962f7b59cd62a sigma2 independent + pure perfect. 0295 independent arbitrary core short gaps baseline final and candidate extra-Q/multiplication sources.
+
+- 0295 cef3dd8baa2876b60a101d3c3dd54c87e4befe26 arbitrary core short independent PASS. 0296 FINAL independent general sigma factorial coker-motion and actual unequal Y corroboration.

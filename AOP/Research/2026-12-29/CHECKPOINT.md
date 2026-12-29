@@ -1,2 +1,2 @@
-# Checkpoint 0295
-FINAL independent actual short baseline nonpositive correction gate, arbitrary core and parities with exact exception. Additional candidates stored without acceptance. No full AOP or Lean.
+# Checkpoint 0296
+FINAL independent mathematical PASS genuine arbitrary sigma under explicit factorial and arithmetic gates, both true signs. Actual nonperfect four/five factor complete families with explicit thresholds. No universal AOP or Lean.
