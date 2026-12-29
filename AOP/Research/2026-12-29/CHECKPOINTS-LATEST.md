@@ -131,3 +131,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0235 a88e91febc80b37c7d2c969a991ef68fc3f64f82 18/18 root rectangular max, proportional rays and W33 manuscript. 0236 final W33 all-gap independent + ALL fixed grouped ell≥2 quadratic union, cubic and other candidates.
 
 - 0236 1bcaefa0456fc5f72b1c3c9bc09ef647a56a8f4a 24/24 complete fixed grouped ell≥2 quadratic union; cubic and other candidates. 0237 final cubic size gate independent, canonical400 root source review, proportional block feasibility candidate.
+
+- 0237 727d3e84f2be99788968e9bd70cece23715c1260 18/18 final cubic gate, canonical400 root source review. 0238 source citation correction, pairwise250 and early400, bipartite mixed full candidate.
