@@ -78,3 +78,5 @@ Verified arbitrary-a true floor band a≥4000,b≥a,16≤t,c<2b; controlled smal
 04:43 JST strict short 182≤a≤b<c<a+b−2 now all ranks combining new independently checked true floor and prior actual ceiling. Largest-axis square c=b<a+b−2 both signs a≥182,b≤17a or any b≥a for a≥250. Dense offset j=c−1 arbitrary axis size under explicit broad actual-chart/size gates now BOTH signs independently audited, including perfect case. Whole AOP remains open. Six smaller factors arbitrary dims quadratic proof candidate remains under independent dependency review.
 
 04:45 JST any six or more fixed small factors of arbitrary vector dimensions ≥2, two further axes a and a+δ, all expected ranks when a≥K_W(δ+1)^2 for all integer δ≥0. Independent mathematical PASS. Full AOP remains open.
+
+04:47 JST even fixed dense smaller product q=M/2≥w²+3w+3, at least two small factors, uniform quadratic all gaps/all ranks now independent PASS without eligible-child condition. Global AOP open.
