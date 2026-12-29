@@ -1,0 +1,46 @@
+{
+  "classification": "ACTUAL pure6, no native or official closure; failed diagnostic separated",
+  "source_only_git": "caab92dda21022a37b8eda8c4b430974c8bec780",
+  "archives": [
+    {
+      "file": "H3-W193-Local-Quota-Knapsack-Actual-Pure4-Exact-Complete-Bounded-States-Strict-Type-Independent-K-Dec29.tar.xz",
+      "bytes": 69284,
+      "sha256": "8f0074e7a0c2744df28d160a6631929ac3ea7306ae4f928f4b355809ac767af5",
+      "representation_bytes": 92381,
+      "path": "Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Returns/Local-Init-Knapsack-20261229-H3-W193-Local-Quota-Knapsack-Actual-Pure4-Exact-Complete-Bounded-States-Strict-Type-Independent-K-Dec29.tar.xz.b64.txt",
+      "blob": "cfd7c392e565ca258858eb0c3b1ea8873dca9a93",
+      "file_id": "file_00000000058c92128b0c624e7aa8767b",
+      "library_file_id": "libfile_fde3_f-d76a52f2cf2081919073ab11f6f81d6c_d793ecd50af08191a0a41d7e23b43661",
+      "classification": "ACTUAL independent K accepted",
+      "accepted_named_types": 4,
+      "actual_raw_sha": "f84d24b149211138e9924301c2927429d31a0645eadeb056e8ad479a5143ecf4"
+    },
+    {
+      "file": "H3-W193-Local-Quota-Knapsack-Actual-Indexed2-Exact-Same-Fin-Vector-Both-Totals-Strict-Type-Independent-K-Dec29.tar.xz",
+      "bytes": 76232,
+      "sha256": "e5571a27d28d5c30d4be827d6874f1f32ae50bc3319361def273e9a3234eefcc",
+      "representation_bytes": 101645,
+      "path": "Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Returns/Local-Init-Knapsack-20261229-H3-W193-Local-Quota-Knapsack-Actual-Indexed2-Exact-Same-Fin-Vector-Both-Totals-Strict-Type-Independent-K-Dec29.tar.xz.b64.txt",
+      "blob": "ec87c42a0b7e5240fc6705a1d99177b92beecb11",
+      "file_id": "file_00000000dc9c921283d993b9e12a7e57",
+      "library_file_id": "libfile_fde3_f-ab48fb0ef70081918b3ef9afc567d9b9_d793ecd50af08191a0a41d7e23b43661",
+      "classification": "ACTUAL independent K accepted",
+      "accepted_named_types": 2,
+      "actual_raw_sha": "42537204a71709f5e98e34d1a8f03a96dacc29283e4a6ee356d7b018d78e0cd1"
+    },
+    {
+      "file": "H3-W193-Local-Quota-Knapsack-Pure4-Initial-Init-NatLeTrans-Name-Diagnostic-No-Acceptance-Dec29.tar.xz",
+      "bytes": 4364,
+      "sha256": "0a631e2f0f5315df2658119aa8b38f1b0dccf32b16eaccdf37f7e8586d050dc9",
+      "representation_bytes": 5821,
+      "path": "Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Returns/Local-Init-Knapsack-20261229-H3-W193-Local-Quota-Knapsack-Pure4-Initial-Init-NatLeTrans-Name-Diagnostic-No-Acceptance-Dec29.tar.xz.b64.txt",
+      "blob": "e4b6c5bcbd17565dbb82ddda8ba208b8736da725",
+      "file_id": "file_000000008f289212b0dce2cb5545223f",
+      "library_file_id": "libfile_fde3_f-d1251126d288819199d050157e6c31a8_d793ecd50af08191a0a41d7e23b43661",
+      "classification": "FAILED diagnostic only, no acceptance",
+      "accepted_named_types": 0,
+      "actual_raw_sha": null
+    }
+  ],
+  "restore_order": "Verify immutable base64 text SHA blob then decode; archive SHA256 + member manifests. Restore first and second in separate dirs; copy exact pure4 parent .olean to second dir and sha256sum accepted-pure4-parent-load-only.sha256 (already actual Library receipt). Retain failed first strict artifact separately. No old recompilation."
+}
