@@ -1,0 +1,21 @@
+# Perfect mixed terminal for many binary factors, two large axes, and common short-axis fibers
+
+**Theorem.** Let k≥1, q=2^{k−1}, δ≥k−1, n≥1. In the Segre tensor space W⊗A_n⊗B_n, W=(C²)^⊗k, A_n=C^n, B_n=C^{n+δ}, include γ=q(δ−k+1) actual generic common directional fibers A_n⊗p_j (pure p_j in W⊗B_n) and s actual generic full rank-one affine tangents, no other directional types. Their generic span has dimension min(N,γ n+sD) for N=2q n(n+δ), D=2n+δ+k−1. The critical perfect full-point count is r=q n. This theorem is seed-free and includes the pure perfect-gap theorem at δ=k−1. It is a precise mixed terminal, not unrestricted AOP or arbitrary γ.
+
+## 1. Perfect arithmetic and parity
+γ n+rD=q(δ−k+1)n+qn(2n+δ+k−1)=N.
+W has q even coordinate basis pure w_v and q odd rows, U=span even, Q=W/U odd. T_v at each even is its even radial and k odd neighbors. K0=ker sum T_v→W, dim q(k−1), maps isomorphically to tuples z_v in spans of odd neighbors with Σ z_v=0. Choose distinct θ_v; moment map (Σ θ_v^j z_v)_{j=1,...,k−1} onto Q^{k−1} is iso, since each odd row meets k distinct even neighbors and degrees0..k−1 give a Vandermonde matrix. This is actual parity geometry (same as independent perfect-gap theorem).
+
+## 2. Base n=1
+The A-axis is trivial. Put q full marks w_v⊗(1,θ_v,...,θ_v^{k−1},0,...,0) in W⊗B of dimension B=δ+1≥k. At each even row the B full-arm supplies all B. At each odd row the k neighboring marks supply the first k B coordinates independently (Vandermonde). Add γ=q(δ−k+1) actual directional pure points, one at each odd W coordinate and each of the δ+1−k remaining B coordinate basis vectors. Since A_dim1, these are exactly γ independent pure lines. They fill the remaining odd row coordinates. Hence full ambient, at exact nominal perfect count.
+
+## 3. Induction n→n+1 (full and partial labels remain physical)
+Embed A_n⊕Ca_+, B_n⊕Cb_+. Use r=qn old full marks and γ old directional A_n-fibers in the interior. By induction their interior span full. In the enlarged tensor space, each old partial marked pure p_j=w'_j⊗b_j stays in W⊗B_n, and its full directional fiber becomes A_{n+1}⊗p_j, adding exactly one pure line to Bedge=W⊗Ca_+⊗B_n (no other block). Old full marks give separate P_A span(w_j⊗a_j) in Aedge and P_B span(w_j⊗b_j) in Bedge. Include the γ new Bedge lines from old partial marks in P_B.
+
+Add q even corner full marks w_v⊗a_+⊗b_+. Corner W filled, edges gain U⊗A_n,U⊗B_n. True edge quotients Q_A=(Q⊗A_n)/̄P_A and Q_B=(Q⊗B_n)/̄P_B. Special old physical configuration proving joint ranks: use q odd W-coordinate basis vectors per matching first n A and B-n coordinates (qn old full marks). For the γ partial labels use q odd coordinate W basis vectors paired with each of the next δ−k+1 B basis coordinates (each partial counts full A-fiber). Then projected Aedge is all Q⊗A_n; projected Bedge fills the first n+δ−k+1 coordinates, leaving Q_B≅Q^{k−1}. Both ranks are maximal for the given numbers of lines.
+
+Move q new corner marks only in B-axis with b_++ε Σ_{j=1}^{k−1} θ_v^j b_{n+δ−k+1+j}. In K0 of actual corner column relations the first-order residue is exactly Σ_v z_v⊗the indicated B slopes, giving the full moment isomorphism to Q_B at special old witness. Thus projected edge and derivative ranks give nonempty polynomial opens of full and partial old physical point data; intersect with the nonempty actual mixed-full-interior open from induction in the same irreducible product (full labels varying all vectors, partial labels varying only W/B pure vectors). The special cross witness need not itself have interior fill.
+
+At ε=0 the interior, Aedge, corner are full; remaining coker Q_B dim q(k−1). K0 is literal relation subspace of corner T_v columns, derivative surj onto this coker. First-order rank lemma gives full ambient at some finite nonzero ε. New list q(n+1) full points, same γ common directional marks, exact nominal perfect count, so all columns independent. Deleting full points while retaining directional base proves all smaller s; adjoining full points proves all greater s. Simultaneous open gives generic mixed statement.
+
+This is a uniform mathematical theorem without dense computation. It does not prove arbitrary asymmetric directional counts, does not include unbalanced nonmatching γ, and should not be used to mark pure equal-gap upper cases closed by itself. Lean/H3 not run.

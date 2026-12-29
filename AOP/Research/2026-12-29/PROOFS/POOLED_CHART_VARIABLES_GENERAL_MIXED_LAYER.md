@@ -1,0 +1,48 @@
+# Pooling physical chart variables: remove two-wide-factor requirement for the mixed-layer theorem
+
+Characteristic-zero proof of an exact coordinate-projection transfer. Pending independent audit. It uses the independently audited full reverse-core weighted square and optimal all-width partial witnesses, and arbitrary h-tail singular extension. The earlier proof assumed two individually wide actual factors; those widths may instead be pooled from multiple actual chart-variable axes, because all rank constructions use specific polynomial projection charts, not full product rows.
+
+## 1. Physical variable allocation
+
+Let the base have m≥3 physical vector dimensions a_j≥2 and N=product a_j, S=sum(a_j−1). On the standard normalized dense chart of the pure Segre product, each factor vector is (1, its a_j−1 independent scalar variables). Every physical tensor coordinate is a squarefree monomial selecting at most one variable per factor (other factors select coordinate0). Distinct such selections are distinct independent polynomial coordinates.
+
+Choose three distinct physical axes and reserve one binary variable from each, named A,B,C. Write s_A,s_B,s_C for their respective full chart variable counts a_j−1; let O be the sum of chart-variable counts of all other axes. Choose h−1 additional variables for the abstract wide B-factor chart. These may be ANY distinct variables from axes other than the physical A and C axes, not the reserved B. Together with B itself this gives h variables B,b_2,...,b_h. Choose t additional distinct variables T_1,...,T_t for abstract extra A-pair slices; these may be ANY variables from axes other than the physical B and C axes, not the reserved A, and disjoint from all B-pool variables. Variables of the two pools can even come from the same other physical axis, since they will never be multiplied with each other.
+
+The following elementary integer conditions are necessary and sufficient for this disjoint allocation from the allowed sets:
+
+h−1 ≤ (s_B−1)+O,
+t ≤ (s_A−1)+O,
+h−1+t ≤ (s_A−1)+(s_B−1)+O.
+
+Indeed the B-pool-only supply is the other s_B−1 variables of its own axis, the T-pool-only supply the other s_A−1 variables of its own axis, and common supply O. Use the supplies private to each pool as much as possible, then the two remaining needs share O; the displayed pair and total inequalities imply the sum of these remaining needs ≤O (if just one need remains, the corresponding pair bound suffices). All variables in physical C axis except reserved C are unused by the core but may be later tails. No numerical search for an allocation is needed.
+
+## 2. Projected coordinates exactly realize the abstract reverse core
+
+Retain all monomials
+(1,A) times X_B times (1,C),
+where X_B=(1,B,b_2,...,b_h), and for each T_l retain pair (T_l,T_l B C).
+These are genuine coordinate monomials of the actual physical Segre: every B-pool variable is on an axis distinct from A and C, and no product ever multiplies two B-pool variables; every T_l is on an axis distinct from B and C, so T_l B C exists. Although a T_l axis may also contain some other B-pool variable, no retained pair multiplies those together. The monomials are all distinct because T labels disjoint from A and B-pool variables and all variables have their physical coordinate identities.
+
+Thus on the normalized chart, the retained coordinate map is IDENTICALLY the abstract reverse projected core polynomial of two full A slices × (h+1) B coordinates ×2 C, plus t projected pair A slices:
+p(A,X_B,C,T)= ((1,A)⊗X_B⊗(1,C), (T_l,T_l B C)_l).
+It is an equality of actual polynomial maps, not an approximate tensor grouping (we do not claim that the original physical Segre tangent equals a full grouped-factor tangent). The projection has dropped the mixed monomials that would obstruct the grouping. All the abstract chart variables are independent scalar variables in the physical normalized chart, even if some came from one physical vector. The projected derivatives with respect to each physical chart variable are exactly the corresponding derivatives of the displayed projected map. Variables not selected in this core are set zero at its marks and added as later tail variables.
+
+Every nonempty maximal-rank open for the abstract projected core previously proved (full h-slot square or optimal partial witness) has a witness with all factor first coordinates nonzero: in the original abstract pure-factor parameter space, maximal-rank minor conditions are nonempty opens and the simultaneous normalized chart is dense. This point is crucial because the constructive split witnesses often used coordinate marks at infinity; one must not pretend those coordinate marks directly realize a physical pooled vector. First move within that nonempty common open to normalized abstract marks. Their projected polynomial map and all its chart derivatives transport EXACTLY to actual physical pure marks by assigning each abstract scalar to its designated physical variable. The genuine last factor vector is unchanged (all marks nonzero), and all relevant tangent columns in the retained projection are preserved. Therefore the full-square and partial-rank witnesses transfer without imposing any fictitious grouped-factor tangent directions.
+
+## 3. Add remaining physical variables and discarded coordinates
+
+For every chart variable e not yet selected, retain one pair e,e s_type: if e is on the physical A axis choose s_type=BC; if physical B axis choose AC; if physical C axis choose AB; otherwise ABC. These monomials are distinct actual coordinate rows and do not duplicate any core monomials or each other's pairs (e is a unique variable not in the selected sets; the support always only uses the reserved binary variables). The total retained projection is now exactly the core p plus its standard two-star pairs for remaining physical tails, with all genuine chart variables participating. The arbitrary h-tail synchronized singular extension for the projected pair core applies here using the physical binary A,B,C variables. Selected extra T_l variables still enter only through (T_l,T_l B C), so at singular owners T_l=0 their fiber derivatives force λ_T0=0 at limit; generic independent core marks solve λ_T1 as in the previous lemma. Pooled B variables are exactly a linear chart wide-axis vector in the projected coordinates, so the singular rank calculation is identical. This works for arbitrary later physical tail types and no assumptions about two actual wide axes.
+
+The core has S0=h+t+2 selected variables, q0=S0+h marked labels and 2q0 retained rows. Each later physical tail adds two retained rows and one selected mark. Add a pure coordinate mark for each omitted physical coordinate row, with all omitted rows distinct; these are ACTUAL coordinate pure vectors. Their span is exactly the discarded-coordinate subspace and quotient by it equals the retained-coordinate projection. By the established projected-core and tail constructions, selected pure marks have independent retained span. Hence the full physical marked span independent with correct count r=N−(S+h), and the selected quotient conormal ranks in that full quotient coincide with the projected calculations. Generic individual quotient tangent dimensions for every physical mark (including discarded-coordinate marks) follow via the standard nonempty open rank argument in the unrestricted physical pure-marker tuple; transported weighted rank witnesses persist in the same irreducible parameter space and can be permuted across subsets. This step does not assume discarded marks' special tangents behave like generic ones. All actual tensor spans and relation-matrix physical corrections are as in the previous full/partial grouping proofs.
+
+## 4. Explicit sufficient gate and complete format consequence
+
+For h≥5 choose L least integer ≥h−1 with L≡S−2 mod h, set t=L(h+1), so t≤(2h−2)(h+1)=2h²−2 and S−(h+t+2) divisible by h. The previously audited full reverse-core square and optimal all-width partial ranks apply, as does generic e=1 theorem. If three physical binary axes can be selected so the allocation inequalities of §1 hold for that t, then R_h=N−S−h has expected rank for EVERY positive last dimension d, all room signs, arbitrary residue S mod h.
+
+A simple more conservative sufficient condition for m≥4 is
+
+O = sum of chart-variable counts outside any three selected axes ≥ h−1+t ≥ needed pool total; in particular O≥2h²+h−3 suffices uniformly.
+
+One may allocate both pools entirely from these other axes, reserving A,B,C alone on selected physical axes. Thus only ONE sufficiently wide other physical axis outside three small factors is enough, or many smaller axes with a sufficiently large total of their chart variables. For exactly three physical base axes, O=0 and the allocation condition reduces to the earlier two-wide-factor requirement.
+
+At a complete format whose actual floor critical rank is R_h with h≥6, impose the allocation conditions for both h and h−1. The uniform O≥2h²+h−3 gate already implies both because the bound decreases at h−1. The two adjacent fixed-rank theorems then prove the actual lower/upper critical ranks and therefore every secant of that complete format. This substantially widens the rectangular-core theorem without changing the demand for genuine projected geometric marks. It does not cover arbitrary balanced formats where available chart-variable count is insufficient. No universal AOP or Lean-certified claim.
