@@ -48,3 +48,5 @@ Verified arbitrary-a true floor band a≥4000,b≥a,16≤t,c<2b; controlled smal
 03:15 JST additional independently audited arbitrary c≥2 one-extra all-room theorem under precise many-factor size gates. No multiple-extra or unrestricted AOP claim.
 
 03:21 JST universal full physical Loewner h≥3,3≤k≤h mathematical PASS plus partial joint regular normalization and stated K≤e improvements. Not all partial widths or full AOP. Odd W high-gap integral odd-width lower order fix, exact first-jet projected row rank, and shared donor batch joint reduction independently root checked at stated gates.
+
+03:25 JST signed true lower floors t=7,8,9 all a≥400 and t=4,5,6 all a≥100000, b≥a; combined all a≥100000,b≥a,4≤t,c<2b with earlier band. Odd W dual axial accepted at precise gates. Regular-grid donor conditional central upper reduction improves limiting shortage to O(a) but seed and asymmetric repair remain. AOP incomplete.
