@@ -1,0 +1,137 @@
+# Recovery and proof index — 30 Dec 2026, 02:21 JST
+Authoritative research branch: research/aop-global-20261229, repo miracleyacchi-lab/open-math-research; root prefix AOP/Research/2026-12-29/. No H3 change or Lean proof execution. Start README, RESIDUALS, LEAN-DAG. Git commit IDs below are immutable; each checkpoint directory has a SHA256 index. Complete proof material remains in older chronological checkpoints. This index intentionally does not label provisional later proofs as accepted. All listed immutable/live reads were verified at save time.
+
+- 0079 min5 assembly d4686031ddfe1cca14109cf7568912b318bff14f; 0081 min5 final audit 90f96d0ff554bd72874fef96d50e90bb3615c653: complete all ranks min5.
+- 0080 grid/radial math drafts b813205a328afe9fa14214bf474395cb27867ca4; 0082 min6 signed preseam and grid/gap3 3c215deecfdf400729ea5cd773a394bdbe3dec0a; 0083 min6 t1 and exact seeds plus audited grid/one-radial 2951c04687625f9e15b47c4d93b6b776ced1c638; 0084 audited two-radial a584529f7fcf9b1d3530be9901220e1d36edf052.
+- 0085 accepted min6 t1 and fixed-gap5..25 d184567d4c9e623df14ba2120c71a203e42ff920; 0086 adjacent grid audited, prior ledger 94a21396efeab02d562ce27585fb4fd6b2d6071d; 0087 min6 t2 and gradient/actual seeds afe01945eb06fc6a2b80a5c077e192f5f23096c9.
+- 0088 full (2,2,2,a,a+3) b85c26a4de92a2efdc316817a1c2b8aff2482e74; 0089 audited gap3 and min6 gaps, grid tail and final rotation source 57c55fcec8f285bdeba47b117e6e7809f4fa9c5a; 0090 high min6 and thin seam, grid family audit 8de92b3bdc9389119104a51484e3c97e5755996a.
+- 0091 even gap4 conic motifs and primitive family e903d5437ec5737ed9593d91d90c6fa26b573983; 0092 full (2,2,2,a,a+4) dfc03c289569b6aae38659cb8c11ff7b581a77ff; 0093 min6 near diagonal, t3/4, all widths b≥2600 and even gap4 audit 821f5e8b354d557f3c93dd8b0d2c8beb73f90151.
+- 0094 final rotation G1 audited, odd gap4 & even gap5 raw 0e1d061e95bf4b31b0afb4cde5fa2047fefe2088; 0095 arbitrary binary fixed high gaps eventual theorem 1ee7875cde05d42fcddbfd14489394dd7905fa2d; 0096 a3 gap4 complete audit, even gap5 floor, pure21 actual terminal 7192da3759601045190f4258720bcb52da1f1d18.
+- 0097 complete min6 frozen bounded input and proof, exact rank verifier/native full run summary and representative literal certificates 5fc9cd377bce5291646402cc1a737cf41025f2b4. Final independent audit in checkpoint-0100 (this directory). The extra minK audit script can be run with the original unchanged file: node AOP-Check-Six-Axis-Frozen-Mixed-Global-Kmin-Independent.mjs ../checkpoint-0097-min6-final-assembly/AOP-Check-Six-Axis-Full-Secant-Closure-Coverage-20261230.mjs. Expected 135 fixtures, 135 distinct, 107 d1, zero violations. To replay whole scope, run node on the original full coverage .mjs and compare parsed/fixed JSON. Witness verifier accepts the fixed input JSON, optional b,c,--literal. All 549 exact actual rank runs already performed; do not repeat without need.
+- 0098 a3 even gap5 ceiling symbolic conic path proof 5f3ae9f3d18442084a0ad37142b6242cabd9f544; 0099 binary small gap eventual upper fe77de5c40f64d73f7b097918f7eadaf7a8b87bc. 
+- Earlier proof directories and literature pins available from history and prior SHA indexes. Complete min4 and min5 remain immutable; no branch rollback. For every future proof: check exact statement, all applicable prior dependencies and whether it is proof, conditional or still a draft. Preserve exact code+raw+audit. No official submission.
+
+Known current gaps: min3 beyond exact bands; min7+ balanced full classification; binary finite-width portions for arbitrary kδ; arbitrary nonbinary/mixed geometry. Stronger room1 reflexive and arbitrary k incomplete-Gale source drafts not accepted in this index. 
+
+## Subsequent exact commits under general strategy
+- 0100 full min6 independent final audit a683a103386d53d3f7f6aace52e7658134bd211e.
+- 0101 odd gap5 raw 35bd13f981f1acd0d538d69a4f64bd969ecddce7, final full gap5 audit at 0103 11aaa1295caacf683f8ea127c26793a8d36b399a.
+- 0102 user general strategy and room1 reflexive audit 1b5fc1c65be93f072c86a5f1c49d2b04800c6dee; 0104 arbitrary-a lower band source/frozen a7 fac974dcd4b301537fa2a1807a3d8bc431df515b; 0105 independent arbitrary-a band + plateau reduction + ternary endpoint audit 9be49c3d8b67abdd13312263b151df1b52055cf6.
+- 0106 general-a commutator and mixed R0 audit b5beafafdf2e44b3eb43fc642972b7e7380cca73; 0108 dense-star radial and narrow partial Gale accepted, W initial caveat fecf5976ac280299989a810a9730e6194473d680; 0109 accepted arbitrary even W foundation + corrected base and BC/direct H addendum aa094ec7a74ff264e73f479b0c2744d41dd5021f.
+- 0110 arbitrary-a f1 and high-gap base audit, preserved validation/drafts f900edfecf65f8856e68f20bc108eec79af720c5. Next checkpoint archives independent f≥2 high-side audit, updated general ledger. Continue new uniform proof results; do not return to fixed-axis scan. 
+
+- 0111 5b7d4f44528a1845f2f890ccc618dc26e6851b21 updated general ledger/high f≥2/odd perfect. 0112 50f4662e794ef1caadc523d60989aa554e875196 folded and high-base source, arbitrary dense star draft. 0113 911e48712b0e880201a2bbc8a49035b843eddc21 dense star/commutator independent PASS. 0114 be15ff1758378926b9ee908fd00a8cb0ac94b192 BRAID V2, early Hall, odd-b drafts, small-k source and audits. 0115 e6e3e330f2a2b28ab6376678f16bcfd9df1959ca independent BRAID+Hall and narrow all-partial small-k, even W eventual all fixed gaps synthesis; ternary j=2 upper / odd W primal candidate sources subsequently independently passed. 0116 latest raw general signed t10–15 source and complement ledger (audit pending), draft upper dense-star radial threshold and refreshed main ledgers. Consult later audit before elevating drafts.
+
+- 0116 db41b9ee873b735f975159019ca2df71e25c5b3f updated ledger and raw Hall t10–15, arbitrary dense-star upper threshold, 18/18 readbacks. 0117 b2104c81965655232a676e9182e1a088849700a2 written independent ternary j2 upper/odd-W primal PASS and actual A2 blindness, candidate multi-channel and Loewner boundary, 12/12. 0118 independently accepted Hall t10–15 and coverage; corrected signed negative-budget draft; refreshed ledgers. No whole theorem.
+
+- 0118 e50df4dea968a19efb6872610388443d347ac5af Hall t10–15 and high coverage PASS, corrected negative budget candidate, 18/18. 0119 19757386f8b3ec3ed31ce5bd9fe95849e71f905a odd-b and dense-star general upper independent written PASS; sharper Hall a≥88 and odd-W corner/one-large Loewner candidate sources, 14/14. 0120 sharper Hall independent PASS and refreshed main ledgers, see exact source/audit pair.
+
+- 0120 8c06d0be9a170354a699bcd164d9fb0c0c0e71c4 sharpened Hall written audit, 14/14. 0121 a35d0639304b3b195d78eb7a25424dd73254a9ac odd W paired corner and root rational ray conditional reduction audit, 14/14. 0122 570f2aaad6b914fb84906155ff5ea0d03e9a8acf ternary odd-L j1 endpoint written PASS and t9 candidate, 8/8. 0123 364c5bf96ccd069d7299ee3c6dcbe35657b6bf51 t9 true signed overflow written PASS, arbitrary one-extra and scalar/odd W dual drafts, scalar conditional root audit, 14/14. 0124 refreshed main ledgers, more candidate sources only where explicitly labeled.
+
+- 0124 883d9d777ec2e81cf0493a7bccefaebf802e3ba3 arbitrary c one-extra written PASS and ledger, 14/14. 0125 16c56d1572b858e9b36d0770fe31e77926e2f263 root conditional shared-batch and universal source, 16/16. 0126 15528f5484c571d9c741d2a9583825d6b3e63575 standalone Loewner seed written PASS and primary first-jet/grid root audits, 12/12. 0127 5f058d00d4fc6ef265157a37035f3bfefab4fdf2 universal full pole written PASS and odd W integral lower root audit, 10/10. 0128 written partial-H independent audit and refreshed ledgers, odd W lowgap oddwidth conditional source.
+
+- 0128 2ef64cd462b75a76b3e4b15c61234edbbc478d4a partial H normalization independent PASS, updated ledger, 16/16. 0129 414b8e9a3ddb5ca7410d54e3ace384af8c557267 t7–9 V2 and odd W dual2 axial written PASS, 12/12; t4–6 source. 0130 e52858cd35184e25aeed82c6427fcfda6c5bda40 regular grid donor root conditional audit, 8/8. 0131 t4–6 independent written PASS and refreshed ledgers.
+
+- 0131 49b6a4ddb4b006bdfdc90f6e75523258538b86a3 t4–6 independent PASS and ledger, 14/14. 0132 5a15a0fd36dc363f5b8f94eebd6064f7c1e311c9 signed concentration conditional F audit and exact specialized pencil root PASS; candidates, 14/14. 0133 4473f9cc1f235135bf5b509b5729722caf495347 nonscalar leading BR/Bott written PASS, 6/6. 0134 ed9a1818efbf0c7e430fcb0d965ed1bd377b64d6 odd W conditional upper audit and drafts, 12/12. 0135 46855cf1c1a5a02a1d0d3266ed3c76aafd88c99f general j rank strata root audit, nine T raw SHA+replay+conditional proof, t1–3 V3 source and odd all-parity draft, 34/34. 0136 t1–3 V3 written independent PASS, all-positive-gap large-a ledger and new odd-factor/nonscalar repair candidates.
+
+- 0136 56387306232ed064126cb346199d6c561bc7fa94 all positive short gaps lower ledger and t1–3 written PASS, 18/18. 0137 b36ba5302d6a378fc07c0cf3dd14be6089431320 actual nonscalar all3 repairs independent PASS, 6/6. 0138 b194dd19a778f4c216f6aca042558d7d4f27773b central V1 and pencil H candidate, 8/8. 0139 2db48b5def7906c765c2033b93f99c742383e45c canonical V1 audit and all-residue source, 8/8. 0140 a0de7e8d4e8e44b75009ddcf724c8dd854075531 odd W half-marker independent PASS and V3/leading drafts, 10/10. 0141 054665db7c9dfd53a8b0eaacd87acda22ff6ceda grid unconditional root proof, negative m1 root audit, all-residue PASS, 14/14. 0142 f40fba8b98bacc802c65896465127daeea37eba4 central V3 audit, 6/6. 0143 71d8af22d858cb10635b53b8a5a30099ce6a5cb0 independent written grid/negative m1, root linear codim audit, V4/pencil candidate, 16/16. 0144 44f7f98a5113a9d97b37cd4db4615c30a7870d9f root even square floor/all-rank direct proof, 8/8. 0145 broad V4 independent written audit and ledgers.
+
+- 0145 3be069d1d2b85df36f5558ca279593d4aa850c8f V4 canonical-positive independent written PASS and ledgers, 14/14. 0146 2e5386b7e628eaacfa5dfab7a279365eae33bd2a root rational aspect actual floor and adjacent all-rank, independent bounded-aspect 14.5L union and one-velocity leading improvement; preserved candidate seven-room/multi-s/mixed-pencil, 24/24. 0147 updated main ledgers with these exact results.
+
+- 0147 4dc2e427c6909d33df8378eaf3f582786ba75cbb seven-room independent PASS, ledger, 14/14. 0148 8a7f6a1fb88867976581e526fe7ff680edc75777 even W multi-s Rado independent PASS; negative source, 8/8. 0149 8e5cc83e81c3b363d3a3365248371adc6bd673f0 negative multicast/tiny and pencil multi-high candidate, 8/8. 0150 942184b7d1ead11251720dd7e077909c22640dc7 true signed Beyond independent PASS and drafts, 16/16. 0151 37c97bbd2e8a2cdd7773064addcd189f5bfd3334 root h2 all-rank and signed multicast/tiny & even conditional independent audits, 14/14. 0152 updated main ledger.
+
+- 0152 2f63ebf0026a382327cb29e4b34e0f1e8d3a61fe ledger h2/negative/conditional even upper, 12/12. 0153 f949e0e670854140942595a572f91c6d98a541b6 root all-aspect wedge arithmetic and candidates, 14/14. 0154 bfbf45b14002dd5d015d7972dcdb891eabc4030e root GD packing theorem and independent aspect-free Folded / odd conditional parity/2small audits, 16/16. 0155 84f9e53bc522a76893bb570b9e285614bd4cd2c1 pencil H/chain written PASS and R1 candidate, 8/8. 0156 a07b46dcdb999a9ad932b4db721a2616ca446ab4 exact symbolic ratio family corollary and high-end drafts, 10/10. 0157 corrected Folded V2 independent written PASS and main ledger.
+
+- 0157 ab4ebb73e47b7df6b2aaed95fad1b5fa9cc9f9b5 Folded wide seam audit and ledger, 14/14. 0158 8f8d0e39f0d1c59db0ce308952bfca8d822a2f50 arbitrary f1 fixed-r all c written PASS, 10/10. 0159 ea01706cff00bdf794ef976649636db758cac9b6 high-min≥27 high-gap eventual all ranks synthesis root, 8/8. 0160 1a597fc5d2829fca7319df0687a7da646c3c94ab independent high-min audit and candidates, 12/12. 0161 930170f697a3393aa5b7ace388ec0d40ef605d50 independent c5 j2 all signs/rooms and root universal K>e audit; exact source/drafts, 14/14. 0162 independent universal K>e written PASS, main ledger.
+
+- 0162 42eec150feef8b78acb10cc9fe83d822081dc98f all fixed gaps min≥27 independent and K>e written independent audits, 16/16 post-reset readback. 0163 77cd1681c8bf6df99c1f4d5f22a985c806926065 short-core high audit and candidate K=e/f union/one-large fixed gaps, 12/12. 0164 c104c7ff07ab0dd2c25073c4af795ff700a03056 K=e actual rank and bounded f independent, root odd even-width floor, 18/18. 0165 9d90484c9a8f072e4d4af570a7fd91b70165a4d8 final all-d linear independent written audit and root final long-third union; pooled candidate, 12/12. 0166 independent long-third union corroboration and ledger.
+
+- 0166 cbd6ce6786478735c10109a9dd6f746d7d3c82d1 pooled arbitrary widths and final union audit, ledger 20/20. 0167 5f43976b66e4c9bf9dab52f60cee5c3a8faabf13 one-large fixed-gap independent PASS, short-third/h4 candidates, 10/10. 0168 1d3fedf33c90244df22d709b888f8077fff8e423 odd-square both parities incl a7 exact raw/replay, eleventh-factor fixed gap independent PASS, 22/22. 0169 h4 ordinary and h3/h4 synthesis written audits, refreshed ledgers, other candidate sources.
+
+- 0169 ac75f7dc5ba5f97929b66ca72e5b00300c595809 h4 ordinary and h3/h4 all-d audit + ledger,18/18. 0170 a1540369599579c4796002c6d4ddf52157a9e014 sixD real multisurplus audit and candidates,16/16. 0171 818b97ef92cd70a8a49c584a52ae9df173f0ccd7 short J≤0 written PASS,8/8. 0172 ca7be39329355195407514f795cfaec4d46c159a root fixed low-gap δ≤a−8 all ranks and bounded-short candidate,8/8. 0173 729cb0656bfb20d2ffb966b3bc6424e9e9803bd8 root δ≤a−4 extension and h4/5/6 exact replay,26/26. 0174 538e8227eb5af38f97e475715e64cbda3c4a3afd candidate quadratic/threshold/concentrated sources,12/12. 0175 independent ℓ8 growing and full short-third true floor audit, threshold182 and next seam candidate, updated ledgers.
+
+- 0175 bbfde716297ba9d322106c14925d51688e0a19f7 independent short-third all a≥40000 and ℓ8 cubic, ledger 22/22. 0176 0cf7e340c05be81c21ae354f6a3b78affdca0098 divisible slope, concentrated odd repairs, arbitrary six-factor quadratic candidates 14/14. 0177 75d7fbd8fb4080f5e4819cc14bab2354608f0e01 min7 symbolic gradient source and root quadratic arithmetic audit 8/8. 0178 final short threshold182 and dense offset all signs independent audits and updated ledgers.
+
+- 0178 c2212d847ee90ae974497ce92b80e1cf0ab265ae final strict short threshold182/square250 and dense j=c−1 all signs independent PASS,16/16. 0179 ee42b65a9b32e1f349819e5ef3cb8ca52b5eb570 next seam odd overlap source and root five-factor arithmetic,8/8. 0180 independent ell6 arbitrary dims quadratic final PASS + six literal next-seam motifs independent root replay, updated ledgers.
+
+- 0180 d0d0c00a3dc64aebf0eb8756b673bec97db6f531 independent arbitrary ell≥6 quadratic PASS and six literal next-seam motifs,32/32. 0181 4f76cf256b0f1c6c1b5e3e6b437995529e2bf708 dense even corner independent PASS, ell5 and coupled cross drafts, alternate columnwise six-motif replay,14/14. 0182 dense even synthesis, concentrated all-partial-width candidate and ledger.
+
+- 0183 41ef3eaed72d82d88494c63212c725add18968de min7 fixed nearhalf independent PASS, off-divisible conditional draft,8/8. 0184 83806e0caf03f9796c9e89e777329932b0552ada signed very-wide candidate/root arithmetic,8/8. 0185 506de63f006793d5298e9d1208e105fffbb2af90 p1/p2 next seam drafts and prior V24 ceiling provenance,10/10. 0186 932564097108830fa68e9fd28101620fb9a7ace1 ell5 final addendum, exact endpoint/unbalanced source, concentrated DAG,10/10. 0187 independent ell5 final PASS, root elementary boundary/unbalanced independent review, further p2 and conditional odd core sources, ledger.
+
+- 0187 be1d4c3abd06f836e4a4b5760c8609b44fa6c182 independent arbitrary ell≥5 quadratic, root known boundary/unbalanced PASS,20/20. 0188 signed very-wide independent PASS, threshold450 root arithmetic, exact special W2888 certificate and root mathematical review, ledger final large-a lower union.
+
+- 0188 a58206f7b16de24ee69cec631cb41bb385daad2b signed very-wide, threshold450, entire a≥100000 true lower, W2888 actual minor and transfer,28/28. 0189 divisible-slope all signs independent PASS, even ell4 low root mathematical PASS, conditional off-divisible source, ledger.
+
+- 0189 5ee8faebf9217fca13fd52744c39bc308571d8a9 independent divisible offsets all signs, even ell4 low root review, conditional offdiv source,20/20. 0190 mixed-type t0 actual core+tail extension independent root review, signed gaps1..6 threshold30000 candidate, ledger.
+
+- 0190 e77a50a6b0a7fbcfa8d62b936c55a6acecf5d147 mixed t0 no-width root review,20/20. 0191 2951a1073c346aeeb8c1060e33b8a75d07aa6103 regular nearhalf direct all widths and full concentrated independent PASS, ell4 and threshold30000 drafts,12/12. 0192 independent arbitrary ell≥4 and all odd ell≥3 final PASS, ledger.
+
+- 0192 5e5e00910c84196a6a0b3152ae21dade81b0f278 arbitrary ell≥4 and all odd ell≥3 quadratic independent PASS,14/14. 0193 concentrated ALL partial and all-d exact physical gate independent PASS, updated ledger.
+
+- 0193 ab78369e2b7d0b0ace3b9841dc636032af641dd6 concentrated all-d independent PASS,14/14. 0194 e4f936ed04c6cd084af6ea49b987c85ba76ed305 threshold12k/15k drafts,8/8. 0195 independent a≥30000 full long-third assembly + q1 odd-a even-b two-scale draft, ledgers.
+
+- 0195 d2d8c399cd43dd21462b3e5666ae4d1379dd7998 independent full a≥30000 lower and q1 probe draft,16/16 (sequential blob retry after precommit failure). 0196 independent all a≥15000 strict lower threshold and early12000, ledger.
+
+- 0196 c4330313f51aef023edae8fa5381e391d09f6d0a independent all a≥15000 strict lower and early12000;14/14 after two stale live rereads verified exact. 0197 next-seam δ=a−3 all parity independent PASS, six targeted ell3 literal certificates/root replay and exact transfer review, ledger.
+
+- 0197 06dffd6c7f5d870bbf2f128c20216c495a93b720 next-seam all parity and six targeted ell3 raw certificates+root replay,40/40. 0198 independent all a≥10000 strict lower, canonical48/local-slack/long signed audited, even ell3 final source (written audit next), ledger.
+
+- 0198 d14849bfe7d30e4092ce1e1b080cd7c6fa9d3654 independent threshold10000 full strict lower,22/22. 0199 arbitrary ell≥3 independent final written PASS, mixed h5/6 root finite replay and first raw shards (split custody pending), ledger.
+
+- 0199 83ea7fb4ead4b856ecb28b66a50a2355adfa7191 arbitrary ell≥3 final written audit, H56 first 7 raw+small explicit factors,42/42. 0200 2f4cdd8f0e9fa0fd0ca422b25bb0c12c38c0988c remaining 7 raw/portable manifest/root alternate code and offdiv candidate,24/24. 0201 051f536fc1c16a21c9f90d3c1ae3a3ce11dc857a q1 odd-a even-b independent PASS, mixed t1 and updated offdiv candidate,14/14. 0202 h0..6 no-width/critical adjacent independent final written PASS and ledger.
+
+- 0202 15399d3ef63f4cb2ecd85544979224a30efa331b fixed h0..6 and critical adjacent h1..6 independent final no-width PASS,14/14. 0203 81fdcd3f7b8dab07b2bf8a0eefa6f341254c9bb6 offdiv all-room manuscript, early4k and even2 selected-core drafts,10/10. 0204 independent off-divisible b≥20,j≥3 all signs and exact remaining drafts, ledger.
+
+- 0204 54aa9b91f357497b03e6585e20392d7f43a39c53 independent off-divisible b≥20,j≥3 all signs/all rooms,28/28. 0205 mixed t1 no-width independent PASS; broad even ell2/root W55 review; full4k and broad offdiv refinement drafts, ledger.
+
+- 0205 8eca301467dff0e0b716e6b757764d99a13a5c97 independent mixed t1 all-d no-width, root selected even ell2 review,22/22. 0206 c9cff372ece9750239352c84c41d999e63152777 independent mixed divisible full and small-j candidate,8/8. 0207 independent full strict true lower a≥4000, updated ledgers.
+
+- 0207 65a2be0a0ec9a4119d1b6f54a4ceabf0ff22d18e independent full strict threshold4000 true lower14/14 after stale checksum live reread exact. 0208 bf1161e74c71c6418cd8e9962b68114b16649f43 ten targeted ell2 actual minors independent root reconstruction,28/28. 0209 a4711c28cb83dfd7c7ac33c9430cf5070924cc23 q1/gcd/2610/early1000 and updated offdiv draft,22/22. 0210 independent b≥3,j≥3 offdiv all signs and new ell2 manuscripts, ledger.
+
+- 0210 816bfaa422ba3ff167c4fb80912bf1e66bb4cd63 independent offdiv b≥3,j≥3, W23/binary low drafts,20/20. 0211 independent mixed general small-j/divisibility2,3 and root W23/binary low mathematical review, factor8 source, ledger.
+
+- 0211 d40d25efd4cfc16c464051665c09f46396f028c4 independent mixed divisor2/3 no-width and root W23/binary low review,18/18. 0212 d464830c5729cabf8b5f18e17368062c70d157b9 even ell2 unified and integer-degree ray candidates, primary W22 known defect,10/10. 0213 independent complete strict lower threshold2610 with exact V3 correction; new early1000 and all endpoints drafts, ledger.
+
+- 0212 d464830c5729cabf8b5f18e17368062c70d157b9 even ell2 unified/ray candidate, primary W22 exact defect,10/10. 0213 fa07c5bc082d26dbb3f770fddb3b60a9eeaca263 independent full strict lower threshold2610 and V3 correction,22/22 after stale live checksum reread exact. 0214 independent full even ell2 + mixed capacity4 candidates, ledger.
+
+- 0214 6d326e56620b26da1bd56c68a12481e83136672a independent complete even ell2, capacity4 drafts,18/18. 0215 0fea9f086ee7aab75177d0db83df28a08127fafd full threshold1000 candidate + root arithmetic,12/12. 0216 independent all one-shared endpoints b≥1,j≥3, arbitrary multi-shared induction candidate, ledger.
+
+- 0216 095d6672db51f8598388d5bfdcf2cbdc2da4667e independent all one-shared endpoints b≥1,j≥3,16/16. 0217 bcc94abf6289bcf5c26b84bc6f71bb3c74134744 odd paired-corner root transfer review/fractional cross/multi-shared update,12/12. 0218 3523bfeab3e073c7480050f899cd255b5d5f33f9 W35 odd alpha3 actual seed+paired transfer root PASS,14/14. 0219 independent full true lower threshold1000, ledger.
+
+- 0216 095d6672db51f8598388d5bfdcf2cbdc2da4667e independent all one-shared endpoints b≥1,j≥3,16/16. 0217 bcc94abf6289bcf5c26b84bc6f71bb3c74134744 odd paired-corner conditional transfer/fractional cross/multi-shared drafts,12/12. 0218 3523bfeab3e073c7480050f899cd255b5d5f33f9 W35 actual odd full seed+paired transfer root PASS,14/14. 0219 d0aca1f62197994cddce8cba796932848d595ac6 independent full strict threefactor lower1000,14/14. 0220 f72f8860f6cdeef060187b23ed6dce01ccc561f6 partial folded/fractional baseline/conditional mixed/odd ell2 drafts,14/14. 0221 independent arbitrary shared all residual slopes and pure two-gate theorem, ledger.
+
+- 0221 7f7140c95f8809c4b3ed2d7995aef93bda9f2f57 independent arbitrary shared all slopes and pure two-gate all-ranks theorem,14/14. 0222 odd single-factor primal axial, fractional five exact local regressions, required q1 metric reserve correction.
+
+- 0222 80fb0665dec49cec2564b6da0093dd5acb33ce5d 24/24 single-factor axial, fractional five literal regressions and q1 metric correction. 0223 W33 high g1 literal seeds and independent actual 32-bit exact minors.
+
+- 0223 967836843abd406e4c9fa55bea3ff4c6b67c1abc 30/30 W33 root exact both physical minors and raw provenance. 0224 q1 final independent audit, W33 strict high transfer source, mixed Gram and two-type candidate.
+
+- 0224 81553f03f06a31f7012e7ad381ca63edb2579d97 26/26 independent q1 odd-width, W33 transfer, mixed conditional sources. 0225 threshold400 components and arbitrary-order harmonic baseline (candidates; exact critical excluded).
+
+- 0225 8054f159c0bdecf407e80c85df3d941385c4604d 22/22 threshold400 component drafts and arbitrary-order harmonic. 0226 upper-half400 conditional synthesis, partial-folded V2 root physical review, all-binary harmonic lift.
+
+- 0226 4542fb467e31823c80c0490d1bc7520ec8c4d839 20/20 corrected partial folded and conditional upper-half400/all-binary harmonic. 0227 complete odd ell2 at least5 independent and C3 local GF31 double-pole regression + symbolic candidate.
+
+- 0227 ddc55125124055e7d8d403df8e55e5124a3eeb82 28/28 final independent odd ell2 p≥5 and C3 exact local regression candidate. 0228 harmonic integer-grid/strict-loss and mixed heterogeneous gcd gate candidates.
+
+- 0228 365d8716a646cac6597679714cddee9189c347a5 16/16 harmonic strict-loss and mixed heterogeneous gcd candidates. 0229 independent q1 even-a shared-axis and a12 patch, full relaxed-h all-residual draft.
+
+- 0229 b10f96d313351f0c90ca20f936d1b41eaaefa934 20/20 independent q1 even-a and a12 lower; relaxed h draft. 0230 threshold400 t1–6 candidate and root 8496/8496 exact scalar packet audit.
+
+- 0230 a74719ee9c4c406d1e72af0cd9c5e4063165c955 20/20 exact 8496 scalar checks & t1–6 candidate. 0231 independent q1 all-width parity assembly, C3 sign patch and W33 high equal child candidate, mixed gcd≥3 candidate.
+
+- 0231 4e1ba938ef1ea0af30f130d79e25b65d953444c8 24/24 final q1 all-width parity, C3 patch and mixed gcd proposal. 0232 final C3 actual axial and W33 high equal child root review; threshold400 full conditional synthesis.
+
+- 0232 c8fb4696fef931fab4b6ef63367490777f08a403 24/24 after stale live manifest reread, final C3 actual axial, W33 high equal, threshold400 conditional synthesis. 0233 all 12 W33 low literal seeds root exact & 11 degree witnesses, preserved failed/repair raw and source.
+
+- 0233 da7298827767db64d6883bafcd7beab802d4c18d 66/66 all W33 low literal+degree custody. 0234 final relaxed h linear balance theorem independent, t1–6 root audit, new wide250 and other conditional candidate sources.
+
+- 0234 5885f8f2786448d25c84d932b3727c529f016a72 28/28 final independent relaxed h theorem and other drafts. 0235 root rectangular algebra, proportional rational ray candidate and W33 unified manuscript.
+
+- 0235 a88e91febc80b37c7d2c969a991ef68fc3f64f82 18/18 root rectangular max, proportional rays and W33 manuscript. 0236 final W33 all-gap independent + ALL fixed grouped ell≥2 quadratic union, cubic and other candidates.
+
+- 0236 1bcaefa0456fc5f72b1c3c9bc09ef647a56a8f4a 24/24 complete fixed grouped ell≥2 quadratic union; cubic and other candidates. 0237 final cubic size gate independent, canonical400 root source review, proportional block feasibility candidate.
+
+- 0237 727d3e84f2be99788968e9bd70cece23715c1260 18/18 final cubic gate, canonical400 root source review. 0238 source citation correction, pairwise250 and early400, bipartite mixed full candidate.
+
+- 0238 0636c8fdc286232d21c631727cf604f8c9fa9ced 24/24 source correction, pairwise250 and mixed full draft. 0239 mandatory eta/heterogeneous boundary corrections, literal cube rank diagnostics and new conditional structural candidates.

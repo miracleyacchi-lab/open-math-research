@@ -1,2 +1,2 @@
-# Checkpoint 0238
-Immutable exact Git source citation correction, new canonical250 two-list candidate with disjoint rectangle sum clarification, early400 source and bipartite mixed full-only candidate. Existing accepted scopes unchanged. No Lean or global AOP.
+# Checkpoint 0239
+Mandatory eta and heterogeneous pair component-diagonal boundary corrections, independent GF1009 local actual cube replay, new conditional structural reductions. All previously accepted gates retained; no global/Lean.
