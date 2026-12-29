@@ -1,0 +1,35 @@
+{
+  "status": "actual R5 setup-only error, no augmentation or new stock/K or native root. Exact log excerpt; previous R4R3 actual diagnostic separately preserved",
+  "run_id": 52490362734,
+  "job_id": 162386686730,
+  "artifact_id": 18132485576,
+  "artifact_bytes": 1926,
+  "artifact_sha256": "4ec85892389a22914c88626a0fd4a8ac9363956fc6fc7e59cf45d0adb7e24246",
+  "exact_lines": [
+    "2026-12-29T09:22:54.3895746Z ACTUAL_HISTORICAL_E30_PUBLIC_RAW_GUARD_NO_ANONYMOUS_REST 56f8de97b7e644b5cb320b2626e7c145477ec882 db1d468c9820f9e2234fb43370556380dde1cd1ab502d6918c8677ad9e7ada30 687 db1d468c9820f9e2234fb43370556380dde1cd1ab502d6918c8677ad9e7ada30 687 c587fd84a5c230bc2f985b49d3e4dafa661e49979ca9a0b16921997b5402c03d",
+    "2026-12-29T09:23:01.3944016Z ACTUAL_R5_RANGE_SOURCE_ALL19_SHA_NO_PROOF_REPLAY",
+    "2026-12-29T09:27:29.8926453Z ACTUAL_HISTORICAL_E30_PUBLIC_RAW_GUARD_NO_ANONYMOUS_REST 56f8de97b7e644b5cb320b2626e7c145477ec882 db1d468c9820f9e2234fb43370556380dde1cd1ab502d6918c8677ad9e7ada30 687 db1d468c9820f9e2234fb43370556380dde1cd1ab502d6918c8677ad9e7ada30 687 c587fd84a5c230bc2f985b49d3e4dafa661e49979ca9a0b16921997b5402c03d",
+    "2026-12-29T09:27:32.0327357Z ACTUAL_HISTORICAL_E30_PUBLIC_RAW_GUARD_NO_ANONYMOUS_REST 56f8de97b7e644b5cb320b2626e7c145477ec882 db1d468c9820f9e2234fb43370556380dde1cd1ab502d6918c8677ad9e7ada30 687 db1d468c9820f9e2234fb43370556380dde1cd1ab502d6918c8677ad9e7ada30 687 c587fd84a5c230bc2f985b49d3e4dafa661e49979ca9a0b16921997b5402c03d",
+    "2026-12-29T09:28:11.5837984Z READY_FOR_CONDITIONAL_ORIGINAL_SELECTION_ONLY 1177 127 4873",
+    "2026-12-29T09:28:11.6782918Z ACTUAL_949_R2_HISTORICAL_PARENTS738_HEADER_ONLY_TEN_FIXED_MATHLIB_UNION_CONFIRMED_NO_SELECTED_RAW",
+    "2026-12-29T09:28:11.7777005Z Traceback (most recent call last):",
+    "2026-12-29T09:28:11.7778249Z   File \"/home/runner/work/_temp/h3-u4-949-direct-original-base-R1-R2-52490362734/exact949-R5-range-source/RestoreActual949AcceptedPrefixWithVerifiedRangeArchivesDec29.py\", line 6, in <module>",
+    "2026-12-29T09:28:11.7779609Z     from RestoreActual949AcceptedSCCPrefixNoProofReplayDec29 import exact_archive,check_members,validate_first,PARENT,HF,H",
+    "2026-12-29T09:28:11.7780534Z ModuleNotFoundError: No module named 'RestoreActual949AcceptedSCCPrefixNoProofReplayDec29'",
+    "2026-12-29T09:28:11.8104940Z ##[error]Process completed with exit code 1."
+  ],
+  "old_R4R3_actual_diagnostic": {
+    "artifact_id": 18129576839,
+    "bytes": 10039412,
+    "sha256": "f8dd69034947cfe9bc97096e366dc82d6848ef3857dd7cded3aa077203d3e238",
+    "library_file_id": "libfile_fde3_f-6b54d722c19c81919f410f8c94190a1b_d793ecd50af08191a0a41d7e23b43661",
+    "file_id": "file_0000000001a09212be175f0efb1e6c45",
+    "library_version": 0,
+    "independent_separate_CMP_CRC_entries": 98,
+    "actual_kernel_failure": "while replaying declaration 'Pay442.Form.casesOn': (kernel) unknown constant 'Pay442.Form.rec'",
+    "actual_exit": 1,
+    "wall_s": 4.526,
+    "peak_rss_bytes": 9090633728,
+    "reason": null
+  }
+}
