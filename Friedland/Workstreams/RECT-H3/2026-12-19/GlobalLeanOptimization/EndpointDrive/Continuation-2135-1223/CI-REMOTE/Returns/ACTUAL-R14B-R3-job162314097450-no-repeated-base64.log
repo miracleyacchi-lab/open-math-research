@@ -1,0 +1,193 @@
+﻿2026-12-29T06:56:19.7854487Z Current runner version: '2.338.2'
+2026-12-29T06:56:19.7881380Z ##[group]Runner Image Provisioner
+2026-12-29T06:56:19.7882333Z Hosted Compute Agent
+2026-12-29T06:56:19.7883018Z Version: 20261111.635
+2026-12-29T06:56:19.7883741Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-29T06:56:19.7884524Z Build Date: 2026-11-11T01:49:01Z
+2026-12-29T06:56:19.7885297Z Worker ID: {8f690fc7-f2d6-4f2f-aba0-54f6b3fd587c}
+2026-12-29T06:56:19.7886018Z Region: westus
+2026-12-29T06:56:19.7886631Z Cloud: Azure
+2026-12-29T06:56:19.7887227Z ##[endgroup]
+2026-12-29T06:56:19.7888772Z ##[group]Operating System
+2026-12-29T06:56:19.7889851Z Ubuntu
+2026-12-29T06:56:19.7890441Z 24.04.5
+2026-12-29T06:56:19.7890944Z LTS
+2026-12-29T06:56:19.7891549Z ##[endgroup]
+2026-12-29T06:56:19.7892186Z ##[group]Runner Image
+2026-12-29T06:56:19.7892840Z Image: ubuntu-24.04
+2026-12-29T06:56:19.7893468Z Version: 20261129.29.1
+2026-12-29T06:56:19.7895029Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-29T06:56:19.7896722Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-29T06:56:19.7897725Z ##[endgroup]
+2026-12-29T06:56:19.7898875Z ##[group]GITHUB_TOKEN Permissions
+2026-12-29T06:56:19.7901230Z Contents: read
+2026-12-29T06:56:19.7901908Z Metadata: read
+2026-12-29T06:56:19.7902440Z ##[endgroup]
+2026-12-29T06:56:19.7905637Z Secret source: Actions
+2026-12-29T06:56:19.7906614Z Cache mode: write
+2026-12-29T06:56:19.7907482Z Prepare workflow directory
+2026-12-29T06:56:19.9318612Z Prepare all required actions
+2026-12-29T06:56:19.9683203Z Complete job name: u2-r14b-r3-ordinary-b-fqn-59-load-only
+2026-12-29T06:56:20.1507477Z ##[group]Run set -euo pipefail
+2026-12-29T06:56:20.1508188Z [36;1mset -euo pipefail[0m
+2026-12-29T06:56:20.1508721Z [36;1mumask 077[0m
+2026-12-29T06:56:20.1509204Z [36;1mtest "$RUNNER_OS" = Linux[0m
+2026-12-29T06:56:20.1510046Z [36;1mW=$(mktemp -d "$RUNNER_TEMP/h3-exact.XXXXXXXX")[0m
+2026-12-29T06:56:20.1510730Z [36;1mcd "$W"[0m
+2026-12-29T06:56:20.1512037Z [36;1mcurl --proto '=https' --tlsv1.2 -fsSL --retry 2 --max-time 100 "https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research/$CAPSULE_COMMIT/$CAPSULE_PATH" -o capsule.sh[0m
+2026-12-29T06:56:20.1513587Z [36;1mprintf '%s  capsule.sh\n' "$CAPSULE_SHA" | sha256sum -c -[0m
+2026-12-29T06:56:20.1514626Z [36;1mprintf 'capsule=%s pinned_commit=%s runner=%s\n' "$CAPSULE_ID" "$CAPSULE_COMMIT" "$RUNNER_NAME"[0m
+2026-12-29T06:56:20.1515508Z [36;1mnproc[0m
+2026-12-29T06:56:20.1516045Z [36;1mgrep -E '^Mem(Total|Available):' /proc/meminfo[0m
+2026-12-29T06:56:20.1516682Z [36;1mdf -k "$W"[0m
+2026-12-29T06:56:20.1517202Z [36;1mbash ./capsule.sh[0m
+2026-12-29T06:56:20.2347819Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-29T06:56:20.2349052Z env:
+2026-12-29T06:56:20.2349867Z   CAPSULE_ID: u2-r14b-r3-ordinary-b-fqn-59-load-only
+2026-12-29T06:56:20.2350633Z   CAPSULE_COMMIT: 3645417ea1ffa4f1a24f4225814fc4224d90cb78
+2026-12-29T06:56:20.2352422Z   CAPSULE_PATH: Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/u2-r14b-r3-only-ordinary-B-four-exact-FQN-selected59-load-only-dec29.sh
+2026-12-29T06:56:20.2354292Z   CAPSULE_SHA: 1d22276267ae5b1e6a70b813aed679bd4e29135be9fe2864b5cf087b6b2c572c
+2026-12-29T06:56:20.2355090Z ##[endgroup]
+2026-12-29T06:56:20.6973407Z capsule.sh: OK
+2026-12-29T06:56:20.6974945Z capsule=u2-r14b-r3-ordinary-b-fqn-59-load-only pinned_commit=3645417ea1ffa4f1a24f4225814fc4224d90cb78 runner=GitHub Actions 1000011208
+2026-12-29T06:56:20.6976263Z 4
+2026-12-29T06:56:20.6983284Z MemTotal:       16367500 kB
+2026-12-29T06:56:20.6984337Z MemAvailable:   15494824 kB
+2026-12-29T06:56:20.7002757Z Filesystem     1K-blocks     Used Available Use% Mounted on
+2026-12-29T06:56:20.7003743Z /dev/root      151263856 62278636  88968836  42% /
+2026-12-29T06:56:20.7739687Z /home/runner/work/_temp/h3-r12-raw-transport.vgqjJrND/inner.sh: OK
+2026-12-29T06:56:20.7742635Z H3_RAW_TRANSPORT_OUTER_CAPSULE_SHA=1d22276267ae5b1e6a70b813aed679bd4e29135be9fe2864b5cf087b6b2c572c VERIFIED_INNER_CAPSULE_SHA=2425085709539e6ccbf14e87cc70616f585e9d031faca9d88b67bbf8110cf9c8
+2026-12-29T06:56:21.1627425Z /home/runner/work/_temp/h3-actual-postprivate-common-native-old.miW3SY6Y: OK
+2026-12-29T06:56:21.6519200Z /home/runner/work/_temp/h3-small-true-arithmetic-original-face.JAMphSpz: OK
+2026-12-29T06:56:21.9819103Z /home/runner/work/_temp/h3-native-actual-paper-supplier.5azGqSIS: OK
+2026-12-29T06:56:22.5095434Z /home/runner/work/_temp/h3-native-entire-original-roster.xiL3XL6o: OK
+2026-12-29T06:56:23.0242794Z /home/runner/work/_temp/h3-real-small-last-original-physical.uJHDLFJo: OK
+2026-12-29T06:56:23.3295598Z /home/runner/work/_temp/h3-pa9o-immutable.2bU7SoAV: OK
+2026-12-29T06:56:23.7432670Z /home/runner/work/_temp/h3-actual-p0-two-original-paying-beforeowner-directions-after-restoring-their-two-real-coefficient-and-augmented-ranges-pa8t-immutable.xRmA1S3j: OK
+2026-12-29T06:56:24.1703483Z /home/runner/work/_temp/h3-actual-physical-augmented-range-two-way-and-original-scalar-sum-split-after-true-pa8r-top-pullback-pa8s-immutable.Hp5uh4K8: OK
+2026-12-29T06:56:24.4844690Z /home/runner/work/_temp/h3-pa8-immutable-recovery-only.CDeaBjB0: OK
+2026-12-29T06:56:24.8924634Z /home/runner/work/_temp/h3-pa7-immutable-recovery-only.6IMzFVi9: OK
+2026-12-29T06:56:25.3421558Z /home/runner/work/_temp/h3-pa6-immutable-recovery-only.VqDiASKO: OK
+2026-12-29T06:56:25.7759843Z /home/runner/work/_temp/h3-pa5-immutable-recovery-only.KH5OD41L: OK
+2026-12-29T06:56:26.2458757Z /home/runner/work/_temp/h3-pa4-immutable-recovery-only.EPFb6cjN: OK
+2026-12-29T06:56:28.9824225Z H3_VERIFIED_DONOR R2-base 44
+2026-12-29T06:56:28.9824785Z H3_VERIFIED_DONOR R2-return 11
+2026-12-29T06:56:28.9825169Z H3_VERIFIED_DONOR R3-return 49
+2026-12-29T06:56:28.9825554Z H3_VERIFIED_DONOR R4-return 19
+2026-12-29T06:56:28.9825927Z H3_VERIFIED_DONOR R5 62
+2026-12-29T06:56:28.9828172Z H3_R5_MERGED_RESTORE 88 members 67 nonstandard 25 prior-CI 22164 pinned compiler facets, exactly one ordinary strict target OneFullNativePZeroPrecutPointBeforeSpectrumIncludesInjectivityOfItsTruePhysicalCEverywhereAndEachRealizedPlaneLiesInThatPhysicalCImageNotOnlyAPreimageIdentityDec28
+2026-12-29T06:56:37.9584141Z H3_PA3_48_RESEARCH_ACTUAL_EXACT_5_R5_42_SPARSE_SMALL_1_37408_ARCHIVE_NO_COMMON64_REPEAT 48 3925808
+2026-12-29T06:56:39.7107360Z H3_EXACT_REAL_FULL_R_SAME_MARK_SUPPLIES 48 26640 3 3706957929
+2026-12-29T06:56:39.8061820Z H3_PA2_REUSE_ORIGINAL_TERMS_IN_REDUCED_PRECISE_NATIVE_SET_FIX_THE_OBSERVED_TRUSTED_FORMULA_AND_EXPLICIT_PHYSICAL_DIMENSION 3 48
+2026-12-29T06:56:41.1169319Z PA4_GENUINE_56_OLD_4440_STANDARD_111_OLD_MEMBER_HASHES_6_NEW_FRONTENDS 56 4440 111 6
+2026-12-29T06:56:42.5932086Z PA5_SELECTED_PHYSICAL_GENUINE_59_PRIOR_4440_STANDARD_7_NEW_ONLY 59 4440 7
+2026-12-29T06:56:43.0147152Z PA6_ONLY_ONE_REAL_GRID_TEST_AFTER_SIX_INDEPENDENT_MARKED_BUDGET_RECEIPTS_VERIFY_ALL_37_MEMBERS 65 1
+2026-12-29T06:56:44.5641727Z PA7_ONLY_4_NEW_AFTER_6_PASS_4_ORIGINAL_SELECTED_PRIORS_69_4440 4 69 4440
+2026-12-29T06:56:46.6411131Z PA8_ACTUAL_NATIVE_SHAPE_RANK_AND_SAME_CRITICAL_WHOLE_MARKING 74 4440 4
+2026-12-29T06:56:47.0389977Z PA8R_ONE_FIXED_THREE_UNSTARTED_PLUS_DISTINCT_EXACT_INIT_ADAPTIVE_ORIGINAL_ROOF 74 4440 5
+2026-12-29T06:56:47.4568345Z VERIFIED_NO_ACCEPTED_MODULE_REPEATED 75 4440 6
+2026-12-29T06:56:47.8280409Z VERIFIED_NO_ACCEPTED_MODULE_REPEATED 77 4440 5
+2026-12-29T06:56:49.8423064Z ONE_ACTUAL_COMMON_FULL_MARK_ROSTER_BEFORE_GRID 88 4440 1
+2026-12-29T06:56:51.0643690Z PA8U_ORIGINAL_SINGLE_WITNESS_TO_COMMON_GRID 92 4440 5
+2026-12-29T06:56:58.4527680Z ACTUAL_ONLY_PREVIOUS_INPUTS_REUSED 198 archives_reused_bytes 5929964 archives_new_bytes 3177316
+2026-12-29T06:57:17.0392935Z R14B_R3_ACTUAL_A_SELECTED59_EXACT_LOAD_ONLY_OLD_K_NOT_REPLAYED bbe4a24e976f4c5ed799c0f8de01de7ac2b3993eb5f2c98a91092a07445f54f7 2a80d58361d4aeed65ff83fb20ae2f273f7c0d6eae878c97f104df768effcec3 255
+2026-12-29T06:57:17.1951343Z H3target=genuine-local-pzero-one-table-all-directions run=52468451640 work=/home/runner/work/_temp/recth3-pzero-verify.FZvFr4aR
+2026-12-29T06:57:17.1965525Z Filesystem     1024-blocks     Used Available Capacity Mounted on
+2026-12-29T06:57:17.1966836Z /dev/root        151263856 62396436  88851036      42% /
+2026-12-29T06:57:17.1980540Z MemTotal:       16367500 kB
+2026-12-29T06:57:17.1981081Z MemAvailable:   15483136 kB
+2026-12-29T06:57:20.3305919Z runtime.tar.zst: OK
+2026-12-29T06:57:25.8526117Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-29T06:57:25.8528804Z /home/runner/work/_temp/recth3-pzero-verify.FZvFr4aR/lean-4.33.1-linux/bin/leanchecker
+2026-12-29T06:57:34.8777423Z lake-manifest.json: OK
+2026-12-29T06:57:34.8778445Z lean-toolchain: OK
+2026-12-29T06:57:36.0212122Z info: plausible: cloning https://github.com/leanprover-community/plausible
+2026-12-29T06:57:36.6432738Z info: plausible: checking out revision 'b7eb3304aeae834b12dda98993a37f6a41f6f0bb'
+2026-12-29T06:57:36.6570494Z info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+2026-12-29T06:57:37.2912871Z info: LeanSearchClient: checking out revision '5f4d51b81cbd3f6b32b156bfad9056621a040404'
+2026-12-29T06:57:37.3053327Z info: importGraph: cloning https://github.com/leanprover-community/import-graph
+2026-12-29T06:57:37.7172560Z info: importGraph: checking out revision '16f02aa7642864af59f1ff0e384a015994db9118'
+2026-12-29T06:57:37.7375051Z info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+2026-12-29T06:57:38.3549769Z info: proofwidgets: checking out revision '4be2e3d5087eeb272cf5a8853b8f9dd025ef5957'
+2026-12-29T06:57:39.0536828Z info: aesop: cloning https://github.com/leanprover-community/aesop
+2026-12-29T06:57:39.7145450Z info: aesop: checking out revision '3448c0bcc5ce01b2d1546e483ec3620e32df3d0e'
+2026-12-29T06:57:39.7365884Z info: Qq: cloning https://github.com/leanprover-community/quote4
+2026-12-29T06:57:40.3493792Z info: Qq: checking out revision '92c15be17b7caf78c2ad767ec40f89052d908d81'
+2026-12-29T06:57:40.3631897Z info: batteries: cloning https://github.com/leanprover-community/batteries
+2026-12-29T06:57:44.9157462Z info: batteries: checking out revision '4488d40d070b9700d4d5a6aa342f0d40c31b2a2d'
+2026-12-29T06:57:44.9576946Z info: Cli: cloning https://github.com/leanprover/lean4-cli
+2026-12-29T06:57:45.3966907Z info: Cli: checking out revision '6130a47896ce867c6a4a55373441e59e565bad0f'
+2026-12-29T06:57:45.8120361Z ✔ [1/5] Built Cache.Cli (317ms)
+2026-12-29T06:57:46.4127842Z ✔ [3/10] Built Cache.Lean (357ms)
+2026-12-29T06:57:47.2135607Z ✔ [5/11] Built Batteries.Tactic.OpenPrivate (831ms)
+2026-12-29T06:57:47.6140293Z ✔ [6/11] Built Cache.Infra (364ms)
+2026-12-29T06:57:48.9153242Z ✔ [7/12] Built Cache.IO (1.3s)
+2026-12-29T06:57:49.7161915Z ✔ [9/26] Built Cache.Hashing (748ms)
+2026-12-29T06:57:51.6172086Z ✔ [10/26] Built Cache.Requests (1.9s)
+2026-12-29T06:57:51.7163677Z ✔ [11/26] Built Cache.Cli:c.o (137ms)
+2026-12-29T06:57:51.9167134Z ✔ [12/26] Built Cache.Lean:c.o (155ms)
+2026-12-29T06:57:53.1182613Z ✔ [13/26] Built Batteries.Tactic.OpenPrivate:c.o (1.2s)
+2026-12-29T06:57:54.7201764Z ✔ [14/26] Built Cache.IO:c.o (1.6s)
+2026-12-29T06:57:55.1202866Z ✔ [15/26] Built Cache.Hashing:c.o (454ms)
+2026-12-29T06:57:55.4198126Z ✔ [16/26] Built Cache.Infra:c.o (220ms)
+2026-12-29T06:57:58.3231482Z ✔ [17/26] Built Cache.Requests:c.o (2.9s)
+2026-12-29T06:57:58.9228245Z ✔ [18/26] Built Cache.Marker (569ms)
+2026-12-29T06:57:59.0230415Z ✔ [19/26] Built Cache.Marker:c.o (133ms)
+2026-12-29T06:57:59.7228181Z ✔ [20/26] Built Cache.Query (683ms)
+2026-12-29T06:58:00.0231826Z ✔ [21/26] Built Cache.Query:c.o (315ms)
+2026-12-29T06:58:00.7229067Z ✔ [22/26] Built Cache.Warning (650ms)
+2026-12-29T06:58:00.9231642Z ✔ [23/26] Built Cache.Warning:c.o (275ms)
+2026-12-29T06:58:02.1233526Z ✔ [24/26] Built Cache.Main (1.2s)
+2026-12-29T06:58:03.1244491Z ✔ [25/26] Built Cache.Main:c.o (996ms)
+2026-12-29T06:58:03.8267828Z ✔ [26/26] Built cache:exe (756ms)
+2026-12-29T06:58:06.7185900Z Current branch: HEAD
+2026-12-29T06:58:06.7186949Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-12-29T06:58:06.7188513Z Attempting to download 2910 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+2026-12-29T06:58:08.0105296Z 
+2026-12-29T06:58:08.1345112Z Downloaded: 1 file(s) [attempted 1/2910 = 0%, 30 KB/s], Decompressed: 0
+2026-12-29T06:58:08.2307714Z Downloaded: 57 file(s) [attempted 57/2910 = 1%, 798 KB/s], Decompressed: 12
+2026-12-29T06:58:08.3308196Z Downloaded: 136 file(s) [attempted 136/2910 = 4%, 1191 KB/s], Decompressed: 41
+2026-12-29T06:58:08.4332035Z Downloaded: 230 file(s) [attempted 230/2910 = 7%, 328 KB/s], Decompressed: 41
+2026-12-29T06:58:08.5367283Z Downloaded: 326 file(s) [attempted 326/2910 = 11%, 184 KB/s], Decompressed: 41
+2026-12-29T06:58:08.6524015Z Downloaded: 428 file(s) [attempted 428/2910 = 14%, 542 KB/s], Decompressed: 99
+2026-12-29T06:58:08.7550767Z Downloaded: 525 file(s) [attempted 525/2910 = 18%, 145 KB/s], Decompressed: 99
+2026-12-29T06:58:08.8550926Z Downloaded: 623 file(s) [attempted 623/2910 = 21%, 1228 KB/s], Decompressed: 99
+2026-12-29T06:58:08.9833921Z Downloaded: 680 file(s) [attempted 680/2910 = 23%, 3512 KB/s], Decompressed: 99
+2026-12-29T06:58:09.0856341Z Downloaded: 777 file(s) [attempted 777/2910 = 26%, 2884 KB/s], Decompressed: 99
+2026-12-29T06:58:09.1901129Z Downloaded: 875 file(s) [attempted 875/2910 = 30%, 1087 KB/s], Decompressed: 99
+2026-12-29T06:58:09.2896433Z Downloaded: 957 file(s) [attempted 957/2910 = 32%, 549 KB/s], Decompressed: 99
+2026-12-29T06:58:09.3895348Z Downloaded: 1038 file(s) [attempted 1038/2910 = 35%, 53 KB/s], Decompressed: 99
+2026-12-29T06:58:09.4991362Z Downloaded: 1138 file(s) [attempted 1138/2910 = 39%, 424 KB/s], Decompressed: 99
+2026-12-29T06:58:09.6360888Z Downloaded: 1192 file(s) [attempted 1192/2910 = 40%, 483 KB/s], Decompressed: 99
+2026-12-29T06:58:09.7385871Z Downloaded: 1292 file(s) [attempted 1292/2910 = 44%, 4654 KB/s], Decompressed: 99
+2026-12-29T06:58:09.8697514Z Downloaded: 1393 file(s) [attempted 1393/2910 = 47%, 1299 KB/s], Decompressed: 385
+2026-12-29T06:58:09.9928943Z Downloaded: 1495 file(s) [attempted 1495/2910 = 51%, 322 KB/s], Decompressed: 385
+2026-12-29T06:58:10.1220954Z Downloaded: 1596 file(s) [attempted 1596/2910 = 54%, 4178 KB/s], Decompressed: 385
+2026-12-29T06:58:10.2651814Z Downloaded: 1696 file(s) [attempted 1696/2910 = 58%, 1573 KB/s], Decompressed: 385
+2026-12-29T06:58:10.3960065Z Downloaded: 1796 file(s) [attempted 1796/2910 = 61%, 1412 KB/s], Decompressed: 385
+2026-12-29T06:58:10.5220918Z Downloaded: 1897 file(s) [attempted 1897/2910 = 65%, 6906 KB/s], Decompressed: 385
+2026-12-29T06:58:10.6443565Z Downloaded: 1997 file(s) [attempted 1997/2910 = 68%, 3527 KB/s], Decompressed: 385
+2026-12-29T06:58:10.7539943Z Downloaded: 2097 file(s) [attempted 2097/2910 = 72%, 3756 KB/s], Decompressed: 385
+2026-12-29T06:58:10.8947257Z Downloaded: 2197 file(s) [attempted 2197/2910 = 75%, 649 KB/s], Decompressed: 385
+2026-12-29T06:58:11.0230823Z Downloaded: 2298 file(s) [attempted 2298/2910 = 78%, 1913 KB/s], Decompressed: 385
+2026-12-29T06:58:11.1471650Z Downloaded: 2398 file(s) [attempted 2398/2910 = 82%, 218 KB/s], Decompressed: 385
+2026-12-29T06:58:11.2621445Z Downloaded: 2498 file(s) [attempted 2498/2910 = 85%, 511 KB/s], Decompressed: 385
+2026-12-29T06:58:11.3755917Z Downloaded: 2598 file(s) [attempted 2598/2910 = 89%, 7373 KB/s], Decompressed: 385
+2026-12-29T06:58:11.5028701Z Downloaded: 2696 file(s) [attempted 2696/2910 = 92%, 249 KB/s], Decompressed: 385
+2026-12-29T06:58:11.6060744Z Downloaded: 2808 file(s) [attempted 2808/2910 = 96%, 10052 KB/s], Decompressed: 385
+2026-12-29T06:58:11.6790820Z Downloaded: 2906 file(s) [attempted 2906/2910 = 99%, 1409 KB/s], Decompressed: 385
+2026-12-29T06:58:11.6796847Z Downloaded: 2910 file(s) [attempted 2910/2910 = 100%, 1409 KB/s], Decompressed: 385
+2026-12-29T06:58:18.0859934Z Decompressed 2910 file(s)
+2026-12-29T06:58:18.0860997Z Already decompressed 2910 file(s)
+2026-12-29T06:58:18.8097852Z Filesystem     1024-blocks     Used Available Capacity Mounted on
+2026-12-29T06:58:18.8098970Z /dev/root        151263856 68532340  82715132      46% /
+2026-12-29T06:58:18.8681287Z CAPSULE ActualSmallPositivePrivateOriginalSingleMarkedFrameConsumesOnlyTheExactSelectedCommonPostprivateBillsDec29 fixedMathlib 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-29T06:58:23.9292659Z TRACE actual recursive modules 4441 all exact facets 26646 absent 0 bytes 3707804727 research original/raw exact 255
+2026-12-29T06:58:26.3070017Z PHASE ActualSmallPositivePrivateOriginalSingleMarkedFrameConsumesOnlyTheExactSelectedCommonPostprivateBillsDec29 strict ok True code 0 sec 2.37
+2026-12-29T06:58:28.4765527Z PHASE ActualSmallPositivePrivateOriginalSingleMarkedFrameConsumesOnlyTheExactSelectedCommonPostprivateBillsDec29 audit ok True code 0 sec 2.169
+2026-12-29T06:58:34.2066172Z PHASE ActualSmallPositivePrivateOriginalSingleMarkedFrameConsumesOnlyTheExactSelectedCommonPostprivateBillsDec29 independent-K ok True code 0 sec 5.73
+2026-12-29T06:58:34.2069043Z VERIFIED_OBJECT ActualSmallPositivePrivateOriginalSingleMarkedFrameConsumesOnlyTheExactSelectedCommonPostprivateBillsDec29 373b2e11124b429b5c2fbfebf35d76ae6227f9d3f59c4d44dd94fe094ec91c7b
+2026-12-29T06:58:34.2721627Z RETURN_ARCHIVE_BYTES 50660 SHA256 0070e5daede56052e126b12487565611d59e115cf360d0c4714db1bda2fa9abd accepted 1 of 1
+2026-12-29T06:58:34.2724122Z H3_ARTIFACT_BEGIN H3-U2-Actions-Return.tar.xz 50660 0070e5daede56052e126b12487565611d59e115cf360d0c4714db1bda2fa9abd
+2026-12-29T06:58:34.3449742Z H3_ARTIFACT_END 0070e5daede56052e126b12487565611d59e115cf360d0c4714db1bda2fa9abd
+2026-12-29T06:58:34.5462274Z Cleaning up orphan processes

@@ -1,0 +1,72 @@
+{
+  "actual_accepted": true,
+  "run": 52468451640,
+  "job": 162314097450,
+  "activation": "d83bfc57f9dd052cb0c7ba12fd56f80e19de7783",
+  "source_commit": "3645417ea1ffa4f1a24f4225814fc4224d90cb78",
+  "archive": "H3-U2-R14B-R3-Actual-One-Small-Original-Critical-Mark-Witness-With-Exact-Uncut-And-Postprivate-Bills-Dec29.tar.xz",
+  "archive_bytes": 50660,
+  "archive_sha": "0070e5daede56052e126b12487565611d59e115cf360d0c4714db1bda2fa9abd",
+  "archive_blob": "60b498d01baf3bf46fbfc0f8fd23f83cf2a995cb",
+  "archive_members": 8,
+  "raw_bytes": 178384,
+  "raw_sha": "373b2e11124b429b5c2fbfebf35d76ae6227f9d3f59c4d44dd94fe094ec91c7b",
+  "actual_receipt": {
+    "run": "52468451640",
+    "attempt": "1",
+    "job_execution_sha": "d83bfc57f9dd052cb0c7ba12fd56f80e19de7783",
+    "capsule": "e704f70d4930b61553092db180d9cab2f45ffbd39901d5e9d7df3914865189b5",
+    "accepted": [
+      "ActualSmallPositivePrivateOriginalSingleMarkedFrameConsumesOnlyTheExactSelectedCommonPostprivateBillsDec29"
+    ],
+    "terminal": "ActualSmallPositivePrivateOriginalSingleMarkedFrameConsumesOnlyTheExactSelectedCommonPostprivateBillsDec29",
+    "terminal_accepted": true,
+    "stages": [
+      {
+        "module": "ActualSmallPositivePrivateOriginalSingleMarkedFrameConsumesOnlyTheExactSelectedCommonPostprivateBillsDec29",
+        "inputSHA": "90b5a279a8d0ce42ca88de7e9a30d414fc5b50f4d416ec478750b7c26d1636cd",
+        "phases": [
+          {
+            "phase": "strict",
+            "run_start_unix": 1798527503.9368207,
+            "exit": 0,
+            "wall_seconds": 2.37,
+            "parent_and_sons_peak_kib": 3418376,
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "phase": "audit",
+            "run_start_unix": 1798527506.3067505,
+            "exit": 0,
+            "wall_seconds": 2.169,
+            "parent_and_sons_peak_kib": 3418376,
+            "log_sha256": "4a2ea92d202e4f9d8f78ea1a484b461ca140872da888e8773b513e5ad57190a1",
+            "axioms": {
+              "RectangularH3.Gale.AllTrueRawUnroundedBeforeSpectrumDec28.actual_small_positive_private_frame_supplies_one_native_critical_mark_witness_with_the_exact_uncut_and_postprivate_bills_dec29": "propext,\n Classical.choice,\n Quot.sound"
+            },
+            "exact_type_ascriptions": [
+              "RectangularH3.Gale.AllTrueRawUnroundedBeforeSpectrumDec28.actual_small_positive_private_frame_supplies_one_native_critical_mark_witness_with_the_exact_uncut_and_postprivate_bills_dec29"
+            ]
+          },
+          {
+            "phase": "independent-K",
+            "run_start_unix": 1798527508.4763446,
+            "exit": 0,
+            "wall_seconds": 5.73,
+            "parent_and_sons_peak_kib": 3418376,
+            "log_sha256": "aa9d830f6b41f1a0c8f727183e2d6e3d87ee9625ceb5c74fa586c8e6d57d5452"
+          }
+        ],
+        "accepted": true,
+        "objectSHA": "373b2e11124b429b5c2fbfebf35d76ae6227f9d3f59c4d44dd94fe094ec91c7b"
+      }
+    ],
+    "official_effect": "none; local original-root consumption and cold archive verification are separate."
+  },
+  "library_id": "libfile_fde3_f-aabe2dcb36b8819181d4d5c0808226a6_d793ecd50af08191a0a41d7e23b43661",
+  "file_id": "file_00000000b9709212820ff1d2b268756d",
+  "library_separate_member_cmp": true,
+  "old_A_selected59_load_only": true,
+  "whole_inputs_closed": 4,
+  "no_whole_input_increment": true
+}
