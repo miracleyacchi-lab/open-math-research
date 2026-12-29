@@ -1,2 +1,2 @@
-# Checkpoint 0218
-Independently reconstructed actual original W35 n3 alpha3 full row minor plus new physical paired +2 full transfer math PASS. Odd n perfect-gap mixed base all n≥3; final low/higher odd ell2 synthesis remains separate. No global AOP/Lean.
+# Checkpoint 0219
+Independent PASS all strict rectangular true lower a≥1000 all aspects; prior FIRST_1000 ceiling + separately accepted short/square/diagonal/inclusive/unbalanced. Global AOP and Lean not complete.

@@ -95,3 +95,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0212 d464830c5729cabf8b5f18e17368062c70d157b9 even ell2 unified/ray candidate, primary W22 exact defect,10/10. 0213 fa07c5bc082d26dbb3f770fddb3b60a9eeaca263 independent full strict lower threshold2610 and V3 correction,22/22 after stale live checksum reread exact. 0214 independent full even ell2 + mixed capacity4 candidates, ledger.
 
 - 0214 6d326e56620b26da1bd56c68a12481e83136672a independent complete even ell2, capacity4 drafts,18/18. 0215 0fea9f086ee7aab75177d0db83df28a08127fafd full threshold1000 candidate + root arithmetic,12/12. 0216 independent all one-shared endpoints b≥1,j≥3, arbitrary multi-shared induction candidate, ledger.
+
+- 0216 095d6672db51f8598388d5bfdcf2cbdc2da4667e independent all one-shared endpoints b≥1,j≥3,16/16. 0217 bcc94abf6289bcf5c26b84bc6f71bb3c74134744 odd paired-corner root transfer review/fractional cross/multi-shared update,12/12. 0218 3523bfeab3e073c7480050f899cd255b5d5f33f9 W35 odd alpha3 actual seed+paired transfer root PASS,14/14. 0219 independent full true lower threshold1000, ledger.
