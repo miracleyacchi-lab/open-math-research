@@ -1,2 +1,2 @@
-# Checkpoint 0286
-Root mathematical PASS exact mixed low owner terminals; independent uniform short-plane V3 audited, nonpositive-J true critical and residual explicit. No full AOP or Lean.
+# Checkpoint 0287
+Root mathematical PASS actual equal-overlap a3 all signs and standalone own partial gauge fibre. Fixed quadratic all-j synthesis explicitly candidate pending full audit. No unrestricted AOP or Lean.
