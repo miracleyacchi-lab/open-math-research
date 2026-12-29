@@ -1,0 +1,5 @@
+# Near-Full Balance quantitative minor correction
+
+The original immutable source AOP-AllFactors-FixedQuadraticSize-NearFullBalance-AllSlopes.md §4 states the c=8, j=6, d=1 low ideal margin is >.40. Its exact value is 253/640=.3953125, still >.39 and far above the proved finite loss <.023. c=7 exact 113/392=.288265306... >.28 (compute 11*(.5*(5/7)−.375*(5/7)^2−.05*(5/7))−(3*(5/7)−1)). The c7/c8 theorem and all other inequalities unchanged. This is only the rational rounding correction, not an additional assumption or scope change.
+
+Also spell the supported row cubic coefficient overhead: (b+d)r+c ≤ (c/2)r+c ≤ jL/2+c(j+3)/2. Multiplying by H2≤L²/2 gives (j/4)L³ + c(j+3)L²/4. The remaining explicit nonmoving aux from the accepted sparse radial incidence consists of ≤j² r L fixed linear operators, ≤N(j−1)L velocity parameters, and ≤N a_prior r (L+1) arbitrary affine-linear prior radial values, with N<4c,a_prior<j,r≤L. Their total, plus the moving finite overhead, is less than 10c² L². This may overcount but does not assume any joint generic linear jets. Original dense separate bound unchanged.
