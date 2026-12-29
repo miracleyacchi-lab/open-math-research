@@ -163,3 +163,5 @@ Pooled arbitrary widths S≥3h+3, m≥4 actual base factors, independent PASS. A
 05:25 JST mixed t1 physical full/all partial independent PASS, no width gate S≡3 mod h under S≥h+3,m≥3,h≥2. Root independent even selected ell2 high and nonbinary low source, and W55 shared A-fiber low lemma. New threshold4k/q1 even-b/offdiv broad draft pending, no Lean.
 
 05:29 JST all strict rectangular true lower a≥4000 independent complete arithmetic/actual flow-compatible source PASS; canonical30/rounded exact and charged high, FOLDED/wide. Prior F1000 upper paper separately. No Lean.
+
+05:33 JST independent offdivisible c=bj+2 all b≥3,j≥3 all critical signs exact actual conditional row spectra and shared Hall, no arbitrary jet independence. W23 g1 full mixed leakage/binary low candidate and threshold2610 arithmetic review archived, not yet full ell2/threshold promotion. No Lean.

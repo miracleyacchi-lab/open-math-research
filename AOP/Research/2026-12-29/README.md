@@ -110,3 +110,5 @@ Verified arbitrary-a true floor band a≥4000,b≥a,16≤t,c<2b; controlled smal
 05:25 JST mixed-type residue t=1 now independent proof all relation widths/full and partial, no individual/pooled wide-axis restriction for S≥h+3,S≡3 mod h,h≥2. Broad even two-small-factor selected p classes all high gaps and nonbinary low root verified. Global AOP remains open.
 
 05:29 JST threshold reduced further: every strict ordered balanced rectangular three-factor a≥4000 true lower critical rank, independent proof all aspect. Prior exact F1000 upper is separate paper dependency. AOP global remains open.
+
+05:33 JST broadened genuine off-divisible c=bj+2 theorem to every b≥3,j≥3, all critical signs/all rooms, independent mathematical PASS within exact actual-chart and size gates. Full AOP open outside proven scopes.

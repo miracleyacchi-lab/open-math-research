@@ -1,2 +1,2 @@
-# Checkpoint 0209
-New exact manuscripts: q1 a divisible4 odd-width ceiling and a12 motif, mixed K≤1/divisibility3 no-width candidate, long threshold2610 and early t≥10 threshold1000 candidates. Updated offdiv b≥3,j≥3 independently verbally PASS (written audit pending); b2,j≥4 candidate. No global proof.
+# Checkpoint 0210
+Independent conditional-spectrum refinement c=bj+2 b≥3,j≥3 all critical signs/all rooms under exact broad gates. W23 g1 actual full mixed and binary low manuscripts pending independent audit. Threshold2610 arithmetic root review conditional. No full AOP/Lean.
