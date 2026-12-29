@@ -275,3 +275,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0307 01061f63bf2bf39fd22c2de3784a28a2573a8ac5 18/18 bundled root and coordinated independent. 0308 bundled independent audit, chosen star corollary and new broad candidates.
 
 - 0308 ef7dac89ee00bcc0224bbd67fd2e79beda1e0b2c 24/24 verified. 0309 root secondary star family and many-receiver proof; two-core independent.
+
+- 0309 3e65690c767e50356deb37fb1494e5be2490e5a3 18/18 root secondary star, many receiver and independent two-core. 0310 root three-scale large fixed product all ranks, independent fractional pair, new certificate/mixed candidates.
