@@ -1,0 +1,20 @@
+# a=7 odd-width ceiling: one exact special donor cross certificate and unconditional uniform transfer
+30 December 2026 JST. This resolves the last a=7 odd-width case omitted by direct symbolic polynomial Odd-Width-Polynomial-Floor-And-Special-Ceiling note, subject to independent finite replay/audit. Only one fixed-size certificate for the exceptional first axis, NOT an individual long-width scan. All odd b=c sufficiently large by true identical pure-core transfer. No a5 duplicate.
+
+Use a=7 (s=3), odd b=2m+1. Eventual floor a m−6, ceiling a m−5. Receiver dimensions b₀=c₀=3 (m₀=1), retain n_+=2 actual marks. Each donor width2×2 has seven labels x_i=e_i, y_i=(1,λ_i),z_i=(1,μ_i), λ=0,1,...,6, μ_i=λ_i² (all distinct). Special donor row i*=0, t_*= (1,1,1,1,1,−5) among six j≠0, sum0, full support. Standing true global zero relations B_i*(t_*) and C_i*(t_*) on every external actual tilt coordinate as previous odd-square pure core theorem. For given rational free w^B,w^C inputs, define label fix=6 coefficients EXACTLY by solving one linear functional equation per B/C coordinate:
+  LB_j=t_j/(λ_j−λ_0), LC_j=t_j/(μ_j−μ_0) for j≠0, and LB_0=−Σ_{j≠0} LB_j, LC_0=−Σ LC_j;
+  w_fix,B,q=−Σ_{j≠fix} LB_j w_j,B,q / LB_fix,
+  w_fix,C,q=−Σ_{j≠fix} LC_j w_j,C,q / LC_fix.
+Stored raw slots at fix are ignored. These rational definitions ensure true standing annihilation over C, not just congruences. Denominators nonzero characteristic0 and mod1009 (slopes unit differences, t_fix=−5 unit). All free values and receiver actual mark factors are literal supplied integers in raw.
+
+Cross quotient by donor radial graph arms identified with A⊗B₀⊕A⊗C₀ dimension42 as earlier. The true normalized local relation leakage columns, for each row i and basis t=e_j−e_{j0} on other labels, are exactly
+  x_i⊗[(w_j^B−w_i^B)/(λ_j−λ_i)−(w_{j0}^B−w_i^B)/(λ_{j0}−λ_i)],
+  x_i⊗[(w_j^C−w_i^C)/(μ_j−μ_i)−(w_{j0}^C−w_i^C)/(μ_{j0}−μ_i)].
+There are 7*5=35 columns, one actual globally zero relation. Each actual receiver mark x⊗y⊗z gives 4 columns x⊗y,Mx⊗y,x⊗z,Lx⊗z. Literal (42×43) matrix evaluated modulo prime1009. Executed rank local leakage34, combined rank42, pivot indices [0,1,2,3,5,6,7,...,42]. All rational evaluation denominators units; nonzero mod-p minor proves characteristic-zero rank at those exact rational free/solved coordinates. No finite-field extrapolation.
+
+Raw and replay:
+* /agent_notes/AOP-2-A7-Odd-Square-Odd-Width-Special-Cross-Exact-Raw.json — 818 bytes, SHA256 d686f1f9b2fef282e7cf281cd1584edc0ed7b5b16c71293f3faefbcae89646c8
+* /agent_notes/AOP-2-Odd-Square-Special-Cross-Exact-Replay.js — 2148 bytes, SHA256 d28c3205b69cb91e14a0f820c068640be6bb122563b51c23dd29c716bcd123f1
+Replay evaluate(raw.parameters) returns exact ranks,pivots, solved residues, shape; compare raw.expected. It verifies actual local relation column formulas, no regeneration needed. GF rank independent root replay pending.
+
+This proves one nonempty cross-full rank open on common unrestricted receiver actual factors and donor x basis, distinct slopes, full-support special t_*, actual global-zero-constrained w (irreducible vector bundle chart). Same exact twice-normalized pure core relation as Odd-Width-Polynomial-Floor-And-Special-Ceiling §8: one true special relation's η² response pure receiver tensor, family contains arbitrary pure vectors under standing global constraint (full α support, nondegenerate scalar pairing on two hyperplanes). Add N≥a*b₀²=63 independent such donors. Pure core span-open and each individual full cross-open on shared receiver parameters intersect with donor diagonal and interdonor commutator ranks. Actual normalized limit spans full and persists η≠0, at n_++Na=2+7N=7m−5. Thus for all sufficiently large integer m (≥64 plus dimensional plateau m>42), true critical ceiling odd width. Direct odd-width floor separate polynomial note proves independence at 7m−6, yielding all ranks in eventual odd square a7. Together with direct symbolic all larger odd axes and even-width theorem, no a≥7 odd-square tail exception remains if audited. No general AOP/literature priority/Lean claim.

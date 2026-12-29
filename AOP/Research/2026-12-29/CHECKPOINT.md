@@ -1,2 +1,2 @@
-# Checkpoint 0167
-2026-12-30 04:20 JST. Independent one-large factor≥27 + remaining projective degree≥26 all fixed gaps eventual every rank PASS, arbitrary other dimensions≥2, precise fixed tuple/δ. Preserve short-third signed nonpositive and h4 ordinary floor exact source candidates pending audit. No global AOP or Lean.
+# Checkpoint 0168
+2026-12-30 04:24 JST. Independent even-width odd square paired Hall ceiling PASS; root independent odd-width polynomial floor/ceiling and a7 exact rational finite gate replay PASS; combined all odd a≥7 every sufficiently large integer b=c all ranks, no width scan. Independent ℓ≥11 arbitrary fixed smaller dimensions≥2, all fixed δ eventual all ranks PASS; ternary low core and dense quadratic exact scope. Preserve ℓ≥8/direct even polynomial candidates, a7 exact raw/replay/corollary; no global AOP/Lean.

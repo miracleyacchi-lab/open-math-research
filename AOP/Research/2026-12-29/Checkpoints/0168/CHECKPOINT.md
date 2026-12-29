@@ -1,0 +1,2 @@
+# Checkpoint 0168
+2026-12-30 04:24 JST. Independent even-width odd square paired Hall ceiling PASS; root independent odd-width polynomial floor/ceiling and a7 exact rational finite gate replay PASS; combined all odd a≥7 every sufficiently large integer b=c all ranks, no width scan. Independent ℓ≥11 arbitrary fixed smaller dimensions≥2, all fixed δ eventual all ranks PASS; ternary low core and dense quadratic exact scope. Preserve ℓ≥8/direct even polynomial candidates, a7 exact raw/replay/corollary; no global AOP/Lean.
