@@ -1,0 +1,3 @@
+# Independent exact local representative replay
+
+2026-12-30 JST. Original frozen verifier and fixed 549-tuple roster; selected b12,c20 radius-one band and b6,c13 interval chain. Both actual literal factors/pivot outputs byte-identical to original, exit0. Band SHA ce26af8ca8963f3f61adf7768d75cd2becc386db62150930a7777d42871481cc; chain SHA 56baeda7152353e33a40c4ec17d6ae31b3f1433bf35f6a1632d68466836dec85. Full original native coverage EXIT0 and 549 actual witnesses in execution summary; independent final complete-coverage, physical gate and band rank invariant audit ongoing. No complete min6 claim until final review. No Lean.
