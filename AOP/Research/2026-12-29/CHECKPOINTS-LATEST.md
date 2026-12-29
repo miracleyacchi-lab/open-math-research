@@ -139,3 +139,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0239 6b5c99927dfb8fad87480c164cd852b3124560c0 28/28 exact boundary patches, local cube rank and conditional reductions. 0240 final threshold400 all strict true lower and entire three-factor classification with prior labeled upper; mixed candidate reviews.
 
 - 0240 de6cd7f360f3d9a954a55d3d7f1076847edffae1 22/22 complete threshold400 classification with prior paper upper. 0241 exact proportional ray root independent math and complementary structural candidates.
+
+- 0241 6d7353dad5239f6c203487a1192710f484d1c54d 26/26 root exact proportional-ray proof and candidates. 0242 final independent mixed gcd≥3/gcd2 m≥4 fixed-rank no-width, root binary perfect rays/packet, other candidates.
