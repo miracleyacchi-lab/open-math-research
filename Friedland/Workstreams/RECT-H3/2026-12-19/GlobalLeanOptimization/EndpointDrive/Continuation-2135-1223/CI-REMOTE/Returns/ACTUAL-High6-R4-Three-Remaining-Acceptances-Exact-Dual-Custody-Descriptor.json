@@ -1,0 +1,277 @@
+{
+  "status": "ACTUAL_ACCEPTED_THREE_NEW_HIGH6_R4_RESTORED_DUAL_STAGED_EXACT",
+  "run": 52495700117,
+  "job": 162404674484,
+  "conclusion": "success",
+  "source_commit": "7b6230d4b0ce47c57d02313ba0f3713d52e7987c",
+  "parent_raw_sha": "c587fd84a5c230bc2f985b49d3e4dafa661e49979ca9a0b16921997b5402c03d",
+  "prior3_immutable_git": "5ff7b74a7e52af9c42ce04a8edffa0bff6ed5195",
+  "prior3_load_only": true,
+  "member_sha_checks": "51/51 verified from log-derived Git objects in new member directories",
+  "library_whole_separate_cmp": true,
+  "actual_accepted_modules": 3,
+  "total_high6_actual": 6,
+  "official_root_mutation": false,
+  "strict_cut_increment": false,
+  "records": [
+    {
+      "phase": "s1-scope",
+      "archive_bytes": 29080,
+      "archive_sha": "ace90af1a10154b2bce935fdd99e7184e3daa2f0c83d6c6ac5cd73c2303845dc",
+      "receipt": {
+        "actual_accepted": true,
+        "phase": "s1-scope",
+        "module": "ActualCompletePrivateHighRightSingleLiteral679ShapeDonorDec29",
+        "raw_sha": "30c743e3a1f664f02afb2737603160101376f09de46eecdaaddfcd912182ee09",
+        "raw_bytes": 69736,
+        "strict_exit0": true,
+        "exact_type_axiom_exit0": true,
+        "independent_K_exit0": true,
+        "per_exact_root_axioms": {
+          "RectangularH3.Backwards107.YearEnd.actual_complete_private_high_right_iff_append_only_exact_single_remainder_guard_dec29": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "actual_parent_c587_sha": "c587fd84a5c230bc2f985b49d3e4dafa661e49979ca9a0b16921997b5402c03d",
+        "actual_small4_scope_sha": "a7ef768bdd2d66562fb614435bebeac5616d7f00dc49334b0b6a9d34a72ed644",
+        "old_proof_replay": false,
+        "official_effect": "new scope donor only, no root update or whole U2 closure or strict cut"
+      },
+      "library": {
+        "operation": "create_library_file",
+        "status": "succeeded",
+        "path": "/H3-Actual-Current-C587-High6-s1-scope-Dec29.tar.xz",
+        "file_id": "file_00000000f1189212be446f197fd30665",
+        "library_file_id": "libfile_fde3_f-d4d048715e448191a389a7aeebf1c1e2_d793ecd50af08191a0a41d7e23b43661",
+        "file_name": "H3-Actual-Current-C587-High6-s1-scope-Dec29.tar.xz",
+        "current_version_number": 0,
+        "restored_from_version_number": null,
+        "xattrs": [
+          {
+            "name": "user.library-file-version",
+            "value": "0"
+          }
+        ],
+        "directory_id": "personal-root:v1",
+        "mime_type": "application/x-tar",
+        "library_artifact_type": "other",
+        "file_size_bytes": 29080,
+        "external_connectors_accessed": false
+      },
+      "parts": [
+        {
+          "file": "H3-Actual-Current-C587-High6-s1-scope-Dec29.tar.xz",
+          "bytes": 29080,
+          "sha": "ace90af1a10154b2bce935fdd99e7184e3daa2f0c83d6c6ac5cd73c2303845dc",
+          "blob": "1c77b9e485ad3fed9422f4297fa56ea63d1e223b"
+        }
+      ],
+      "metrics": [
+        {
+          "actual_exit": 0,
+          "wall_s": 9.214,
+          "peak_rss_bytes": 9058242560,
+          "reviewed_limit_bytes": 13500000000,
+          "reason": null,
+          "log": "s1-scope-STRICT.log"
+        },
+        {
+          "actual_exit": 0,
+          "wall_s": 4.095,
+          "peak_rss_bytes": 8874893312,
+          "reviewed_limit_bytes": 13500000000,
+          "reason": null,
+          "log": "s1-scope-TYPE.log"
+        },
+        {
+          "actual_exit": 0,
+          "wall_s": 8.168,
+          "peak_rss_bytes": 8731262976,
+          "reviewed_limit_bytes": 13500000000,
+          "reason": null,
+          "log": "s1-scope-K.log"
+        }
+      ]
+    },
+    {
+      "phase": "mids2-all",
+      "archive_bytes": 627580,
+      "archive_sha": "806e1b2a56eccd8a5e5814a171253daa70f7bcb4620d69b4fe5282bbc3701dc3",
+      "receipt": {
+        "actual_accepted": true,
+        "phase": "mids2-all",
+        "module": "ActualOriginalHighM4Through10AllDoubleRemaindersExcludedBy679AndCompletePrivateDec29",
+        "raw_sha": "45347e61f6264752ca56c5534fa1f58e4387a83882e1921d50d3891d224120b9",
+        "raw_bytes": 2400896,
+        "strict_exit0": true,
+        "exact_type_axiom_exit0": true,
+        "independent_K_exit0": true,
+        "per_exact_root_axioms": {
+          "RectangularH3.Backwards107.YearEnd.actual_original_high_m4_double_remainder_defects7_through9_are_literal679_paid_dec29": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "RectangularH3.Backwards107.YearEnd.actual_original_high_m4_odd_double_remainder_is_paid679_if_complete_private_region_misses_dec29": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "RectangularH3.Backwards107.YearEnd.actual_true_high_m4_through10_double_remainder_cannot_remain_after_679_and_full_private_dec29": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "actual_parent_c587_sha": "c587fd84a5c230bc2f985b49d3e4dafa661e49979ca9a0b16921997b5402c03d",
+        "actual_small4_scope_sha": "a7ef768bdd2d66562fb614435bebeac5616d7f00dc49334b0b6a9d34a72ed644",
+        "old_proof_replay": false,
+        "official_effect": "new scope donor only, no root update or whole U2 closure or strict cut"
+      },
+      "library": {
+        "operation": "create_library_file",
+        "status": "succeeded",
+        "path": "/H3-Actual-Current-C587-High6-mids2-all-Dec29.tar.xz",
+        "file_id": "file_00000000edf49212a0a5c80e7212c2dd",
+        "library_file_id": "libfile_fde3_f-345543aa0a3881919d98ecd250ac0edd_d793ecd50af08191a0a41d7e23b43661",
+        "file_name": "H3-Actual-Current-C587-High6-mids2-all-Dec29.tar.xz",
+        "current_version_number": 0,
+        "restored_from_version_number": null,
+        "xattrs": [
+          {
+            "name": "user.library-file-version",
+            "value": "0"
+          }
+        ],
+        "directory_id": "personal-root:v1",
+        "mime_type": "application/x-tar",
+        "library_artifact_type": "other",
+        "file_size_bytes": 627580,
+        "external_connectors_accessed": false
+      },
+      "parts": [
+        {
+          "file": "H3-Actual-Current-C587-High6-mids2-all-Dec29.tar.xz.part000",
+          "bytes": 393216,
+          "sha": "ab6ede844073f2a3eba9515fa4f3e9455b0803e54d0c6c5de6d6ca6da53b6848",
+          "blob": "9ec1601625fe19e8a67d05ee8a3bb9a8130aabf4"
+        },
+        {
+          "file": "H3-Actual-Current-C587-High6-mids2-all-Dec29.tar.xz.part001",
+          "bytes": 234364,
+          "sha": "d03e51e6ddf1fa926fc2abbe80d9f28b7dde5db7c652846840bd1c76cc2d352c",
+          "blob": "2fe1f6c64df3aa4b046a859426449a6260ba524d"
+        }
+      ],
+      "metrics": [
+        {
+          "actual_exit": 0,
+          "wall_s": 8.168,
+          "peak_rss_bytes": 9335439360,
+          "reviewed_limit_bytes": 13500000000,
+          "reason": null,
+          "log": "mids2-all-STRICT.log"
+        },
+        {
+          "actual_exit": 0,
+          "wall_s": 3.591,
+          "peak_rss_bytes": 8865968128,
+          "reviewed_limit_bytes": 13500000000,
+          "reason": null,
+          "log": "mids2-all-TYPE.log"
+        },
+        {
+          "actual_exit": 0,
+          "wall_s": 9.197,
+          "peak_rss_bytes": 8731090944,
+          "reviewed_limit_bytes": 13500000000,
+          "reason": null,
+          "log": "mids2-all-K.log"
+        }
+      ]
+    },
+    {
+      "phase": "mid-scope",
+      "archive_bytes": 56628,
+      "archive_sha": "2f31e3d7d7d2a64606afe5eb4e98e2a1dc41b795b01b8af40736e5cf79039a6a",
+      "receipt": {
+        "actual_accepted": true,
+        "phase": "mid-scope",
+        "module": "ActualCompletePrivateHighRightSingleAndMidQuotientExactRemainderScopeDec29",
+        "raw_sha": "ab92057a1ec21b305492cc90154657699546524cb3cc38d27ba9d0cf873164a8",
+        "raw_bytes": 174584,
+        "strict_exit0": true,
+        "exact_type_axiom_exit0": true,
+        "independent_K_exit0": true,
+        "per_exact_root_axioms": {
+          "RectangularH3.Backwards107.YearEnd.actual_native_high_P0_iff_after_exact_single_and_mid_quotient_private_remainder_dec29": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "actual_parent_c587_sha": "c587fd84a5c230bc2f985b49d3e4dafa661e49979ca9a0b16921997b5402c03d",
+        "actual_small4_scope_sha": "a7ef768bdd2d66562fb614435bebeac5616d7f00dc49334b0b6a9d34a72ed644",
+        "old_proof_replay": false,
+        "official_effect": "new scope donor only, no root update or whole U2 closure or strict cut"
+      },
+      "library": {
+        "operation": "create_library_file",
+        "status": "succeeded",
+        "path": "/H3-Actual-Current-C587-High6-mid-scope-Dec29.tar.xz",
+        "file_id": "file_0000000069a891f7a39c3b6010929091",
+        "library_file_id": "libfile_fde3_f-5bc0c92ead4881919ede63d3618cd50d_d793ecd50af08191a0a41d7e23b43661",
+        "file_name": "H3-Actual-Current-C587-High6-mid-scope-Dec29.tar.xz",
+        "current_version_number": 0,
+        "restored_from_version_number": null,
+        "xattrs": [
+          {
+            "name": "user.library-file-version",
+            "value": "0"
+          }
+        ],
+        "directory_id": "personal-root:v1",
+        "mime_type": "application/x-tar",
+        "library_artifact_type": "other",
+        "file_size_bytes": 56628,
+        "external_connectors_accessed": false
+      },
+      "parts": [
+        {
+          "file": "H3-Actual-Current-C587-High6-mid-scope-Dec29.tar.xz",
+          "bytes": 56628,
+          "sha": "2f31e3d7d7d2a64606afe5eb4e98e2a1dc41b795b01b8af40736e5cf79039a6a",
+          "blob": "be013b8bec8deb92a69daab69582b3629b0a9ecb"
+        }
+      ],
+      "metrics": [
+        {
+          "actual_exit": 0,
+          "wall_s": 4.088,
+          "peak_rss_bytes": 9101459456,
+          "reviewed_limit_bytes": 13500000000,
+          "reason": null,
+          "log": "mid-scope-STRICT.log"
+        },
+        {
+          "actual_exit": 0,
+          "wall_s": 4.092,
+          "peak_rss_bytes": 8876560384,
+          "reviewed_limit_bytes": 13500000000,
+          "reason": null,
+          "log": "mid-scope-TYPE.log"
+        },
+        {
+          "actual_exit": 0,
+          "wall_s": 7.656,
+          "peak_rss_bytes": 8733081600,
+          "reviewed_limit_bytes": 13500000000,
+          "reason": null,
+          "log": "mid-scope-K.log"
+        }
+      ]
+    }
+  ]
+}
