@@ -1,0 +1,123 @@
+﻿2026-12-29T09:24:34.9258225Z Current runner version: '2.338.2'
+2026-12-29T09:24:34.9277984Z ##[group]Runner Image Provisioner
+2026-12-29T09:24:34.9278648Z Hosted Compute Agent
+2026-12-29T09:24:34.9279115Z Version: 20261111.635
+2026-12-29T09:24:34.9279563Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-29T09:24:34.9280244Z Build Date: 2026-11-11T01:49:01Z
+2026-12-29T09:24:34.9280765Z Worker ID: {9d28782c-f164-4933-85e9-2729550f5334}
+2026-12-29T09:24:34.9281267Z Region: us-west-2
+2026-12-29T09:24:34.9281658Z Cloud: AWS
+2026-12-29T09:24:34.9282047Z ##[endgroup]
+2026-12-29T09:24:34.9282960Z ##[group]Operating System
+2026-12-29T09:24:34.9283435Z Ubuntu
+2026-12-29T09:24:34.9283801Z 24.04.5
+2026-12-29T09:24:34.9284157Z LTS
+2026-12-29T09:24:34.9284524Z ##[endgroup]
+2026-12-29T09:24:34.9285210Z ##[group]Runner Image
+2026-12-29T09:24:34.9285675Z Image: ubuntu-24.04
+2026-12-29T09:24:34.9286069Z Version: 20261129.29.1
+2026-12-29T09:24:34.9287026Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-29T09:24:34.9288182Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-29T09:24:34.9288876Z ##[endgroup]
+2026-12-29T09:24:34.9289654Z ##[group]GITHUB_TOKEN Permissions
+2026-12-29T09:24:34.9291366Z Contents: read
+2026-12-29T09:24:34.9291767Z Metadata: read
+2026-12-29T09:24:34.9292203Z ##[endgroup]
+2026-12-29T09:24:34.9293811Z Secret source: Actions
+2026-12-29T09:24:34.9294406Z Cache mode: write
+2026-12-29T09:24:34.9295191Z Prepare workflow directory
+2026-12-29T09:24:34.9565433Z Prepare all required actions
+2026-12-29T09:24:34.9619024Z Getting action download info
+2026-12-29T09:24:35.4739262Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-29T09:24:36.4127461Z Complete job name: native-actual-high6
+2026-12-29T09:24:36.4692288Z ##[group]Run set -euo pipefail
+2026-12-29T09:24:36.4693016Z [36;1mset -euo pipefail[0m
+2026-12-29T09:24:36.4693518Z [36;1mumask 077[0m
+2026-12-29T09:24:36.4693965Z [36;1munset GH_TOKEN GITHUB_TOKEN[0m
+2026-12-29T09:24:36.4694655Z [36;1mtest "$GITHUB_REPOSITORY" = miracleyacchi-lab/open-math-research[0m
+2026-12-29T09:24:36.4695733Z [36;1mtest "$GITHUB_REF_NAME" = research/rect-h3-global-lean-plan-20261219[0m
+2026-12-29T09:24:36.4696449Z [36;1mtest "$RUNNER_OS" = Linux[0m
+2026-12-29T09:24:36.4697003Z [36;1mgrep -E '^Mem(Total|Available):' /proc/meminfo[0m
+2026-12-29T09:24:36.4697713Z [36;1mawk '/^MemAvailable:/{ok=($2>=14000000)} END{exit !ok}' /proc/meminfo[0m
+2026-12-29T09:24:36.4698412Z [36;1mdf -Pk "$RUNNER_TEMP"[0m
+2026-12-29T09:24:36.4699140Z [36;1mraw=https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research[0m
+2026-12-29T09:24:36.4700375Z [36;1mroot=Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE[0m
+2026-12-29T09:24:36.4702083Z [36;1mcurl --proto '=https' --tlsv1.2 -fsSL --retry 2 --max-time 100 "$raw/$GITHUB_SHA/$root/Triggers/u2-native-actual-c587-high6-mid-scope-r2-once-dec29.txt" -o "$RUNNER_TEMP/actual-c587-high6-activation.txt"[0m
+2026-12-29T09:24:36.4704004Z [36;1mprintf '%s  %s\n' '8243159a6663d8e289118cf55e8bed89088bb4766686a9b942fd568bfdaae8f0' "$RUNNER_TEMP/actual-c587-high6-activation.txt" | sha256sum -c -[0m
+2026-12-29T09:24:36.4705791Z [36;1mcurl --proto '=https' --tlsv1.2 -fsSL --retry 2 --max-time 100 "$raw/$CAPSULE_COMMIT/$CAPSULE_PATH" -o "$RUNNER_TEMP/actual-c587-high6-actual.sh"[0m
+2026-12-29T09:24:36.4707170Z [36;1mprintf '%s  %s\n' "$CAPSULE_SHA" "$RUNNER_TEMP/actual-c587-high6-actual.sh" | sha256sum -c -[0m
+2026-12-29T09:24:36.9832977Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-29T09:24:36.9834493Z env:
+2026-12-29T09:24:36.9835538Z   CAPSULE_ID: u2-native-actual-c587-high6-mid-scope-r2
+2026-12-29T09:24:36.9836745Z   CAPSULE_COMMIT: 0a05cf9daa8b8306c3b6d3028f745a5f767257bc
+2026-12-29T09:24:36.9839469Z   CAPSULE_PATH: Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/capsule-native-actual-c587-high6-mid-scope-r2-dec29.sh
+2026-12-29T09:24:36.9842720Z   CAPSULE_SHA: 2d6511580756279bb6b08f5dcd36d72c87f2c7e99768048dbb6426bbe2fd4aa0
+2026-12-29T09:24:36.9844030Z ##[endgroup]
+2026-12-29T09:24:36.9982987Z MemTotal:       16078388 kB
+2026-12-29T09:24:36.9985047Z MemAvailable:   15215512 kB
+2026-12-29T09:24:37.0003359Z Filesystem           1024-blocks     Used Available Capacity Mounted on
+2026-12-29T09:24:37.0005607Z /dev/mapper/cow-root   151263856 58929176  92318296      39% /
+2026-12-29T09:24:37.3112145Z /home/runner/work/_temp/actual-c587-high6-activation.txt: OK
+2026-12-29T09:24:37.6728440Z /home/runner/work/_temp/actual-c587-high6-actual.sh: OK
+2026-12-29T09:24:37.6851992Z ##[group]Run set -euo pipefail
+2026-12-29T09:24:37.6853028Z [36;1mset -euo pipefail[0m
+2026-12-29T09:24:37.6853978Z [36;1munset GH_TOKEN GITHUB_TOKEN[0m
+2026-12-29T09:24:37.6855374Z [36;1mbash "$RUNNER_TEMP/actual-c587-high6-actual.sh"[0m
+2026-12-29T09:24:37.6887684Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-29T09:24:37.6888860Z env:
+2026-12-29T09:24:37.6889791Z   CAPSULE_ID: u2-native-actual-c587-high6-mid-scope-r2
+2026-12-29T09:24:37.6891120Z   CAPSULE_COMMIT: 0a05cf9daa8b8306c3b6d3028f745a5f767257bc
+2026-12-29T09:24:37.6893936Z   CAPSULE_PATH: Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/capsule-native-actual-c587-high6-mid-scope-r2-dec29.sh
+2026-12-29T09:24:37.6897153Z   CAPSULE_SHA: 2d6511580756279bb6b08f5dcd36d72c87f2c7e99768048dbb6426bbe2fd4aa0
+2026-12-29T09:24:37.6898521Z ##[endgroup]
+2026-12-29T09:24:37.6977355Z /home/runner/work/_temp/actual-c587-high6-actual.sh: OK
+2026-12-29T09:24:37.7020236Z /home/runner/work/_temp/reviewed-actual-c587-high6-new-source.tar.xz: OK
+2026-12-29T09:24:37.8589493Z /home/runner/work/_temp/prior-cold-recovered-root-source-load-only.tar.xz: OK
+2026-12-29T09:24:38.0537873Z /home/runner/work/_temp/prior-native-final-candidate-source-load-only.tar.xz: OK
+2026-12-29T09:24:38.2223223Z /home/runner/work/_temp/prior-actual-small-native-launcher-source-load-only.tar.xz: OK
+2026-12-29T09:24:38.2491282Z EXACT_SOURCE_LAUNCHER_MEMBER_READBACK /home/runner/work/_temp/reviewed-actual-c587-high6-new-source 22
+2026-12-29T09:24:38.2505180Z EXACT_SOURCE_LAUNCHER_MEMBER_READBACK /home/runner/work/_temp/prior-cold-recovered-root-source-load-only 7
+2026-12-29T09:24:38.2538943Z EXACT_SOURCE_LAUNCHER_MEMBER_READBACK /home/runner/work/_temp/prior-native-final-candidate-source-load-only 20
+2026-12-29T09:24:38.2568346Z EXACT_SOURCE_LAUNCHER_MEMBER_READBACK /home/runner/work/_temp/prior-actual-small-native-launcher-source-load-only 10
+2026-12-29T09:24:38.4923859Z EXACT_ADOPTED_V685_C587_ACTUAL_DONOR_BASE_NO_ROOT_GRAFT e877fec4d820dd261cb99d66091613af7790a0de c587fd84a5c230bc2f985b49d3e4dafa661e49979ca9a0b16921997b5402c03d 7b12644a5979f7de7afdfe326366ebc972306357c0350c750c9b53b90b017668
+2026-12-29T09:24:38.5042456Z ##[error]Process completed with exit code 1.
+2026-12-29T09:24:38.5089379Z ##[group]Run set -euo pipefail
+2026-12-29T09:24:38.5089780Z [36;1mset -euo pipefail[0m
+2026-12-29T09:24:38.5090066Z [36;1munset GH_TOKEN GITHUB_TOKEN[0m
+2026-12-29T09:24:38.5090365Z [36;1mpython3 - "$RUNNER_TEMP" "$GITHUB_OUTPUT" <<'PY'[0m
+2026-12-29T09:24:38.5090706Z [36;1mimport pathlib,tarfile,hashlib,json,shutil,sys[0m
+2026-12-29T09:24:38.5091220Z [36;1mW=pathlib.Path(sys.argv[1]);O=pathlib.Path(sys.argv[2]);D=W/'actual-c587-high6-accepted-exact';D.mkdir()[0m
+2026-12-29T09:24:38.5091662Z [36;1mH=lambda b:hashlib.sha256(b).hexdigest()[0m
+2026-12-29T09:24:38.5092001Z [36;1mkept=[][0m
+2026-12-29T09:24:38.5092338Z [36;1mphases=['s1-arithmetic','s1-scope','mids2-half','mids2-all','mids3-plus','mid-scope'][0m
+2026-12-29T09:24:38.5092700Z [36;1mfor phase in phases:[0m
+2026-12-29T09:24:38.5093053Z [36;1m p=W/('H3-Actual-Current-C587-High6-'+phase+'-Dec29.tar.xz')[0m
+2026-12-29T09:24:38.5093382Z [36;1m if not p.exists():continue[0m
+2026-12-29T09:24:38.5093868Z [36;1m b=p.read_bytes()[0m
+2026-12-29T09:24:38.5094131Z [36;1m with tarfile.open(p,'r:xz')as t:[0m
+2026-12-29T09:24:38.5094619Z [36;1m  n=t.getnames();assert len(n)==len(set(n))and all(m.isfile()and pathlib.Path(m.name).name==m.name for m in t.getmembers())[0m
+2026-12-29T09:24:38.5095253Z [36;1m  x={n:t.extractfile(n).read()for n in n}[0m
+2026-12-29T09:24:38.5095631Z [36;1m sums={n:h for h,n in(l.split('  ',1)for l in x['SHA256SUMS'].decode().splitlines())}[0m
+2026-12-29T09:24:38.5096181Z [36;1m assert set(sums)|{'SHA256SUMS'}==set(x) and all(H(x[n])==h for n,h in sums.items())[0m
+2026-12-29T09:24:38.5096701Z [36;1m r=json.loads(x['ACTUAL-RECEIPT.json']);plan=json.loads(x['HIGH6-EXECUTION-PLAN.json'])[0m
+2026-12-29T09:24:38.5097138Z [36;1m step=next(s for s in plan['steps']if s['phase']==phase)[0m
+2026-12-29T09:24:38.5097632Z [36;1m assert step['module']==r['module'] and set(step['roots'])=={n.rsplit('.',1)[-1]for n in r['per_exact_root_axioms']}[0m
+2026-12-29T09:24:38.5098279Z [36;1m assert r['actual_accepted'] and r['strict_exit0'] and r['exact_type_axiom_exit0'] and r['independent_K_exit0'] and not r['old_proof_replay'][0m
+2026-12-29T09:24:38.5098949Z [36;1m assert r['actual_parent_c587_sha']=='c587fd84a5c230bc2f985b49d3e4dafa661e49979ca9a0b16921997b5402c03d'[0m
+2026-12-29T09:24:38.5099524Z [36;1m assert all(set(v)<={'propext','Classical.choice','Quot.sound'}for v in r['per_exact_root_axioms'].values())[0m
+2026-12-29T09:24:38.5100056Z [36;1m assert H(x[r['module']+'.olean'])==r['raw_sha'] and len(x[r['module']+'.olean'])==r['raw_bytes'][0m
+2026-12-29T09:24:38.5100476Z [36;1m shutil.copyfile(p,D/p.name)[0m
+2026-12-29T09:24:38.5100856Z [36;1m kept.append({'archive':p.name,'bytes':len(b),'sha256':H(b),'members':len(x),'receipt':r})[0m
+2026-12-29T09:24:38.5101533Z [36;1m(D/'VERIFIED-ACTUAL-HIGH6-NEW-STAGES-ONLY.json').write_text(json.dumps({'actual_accepted':kept,'official_root_mutation':False},indent=2)+'\n')[0m
+2026-12-29T09:24:38.5102153Z [36;1mwith O.open('a')as o:o.write('ready='+str(int(bool(kept)))+'\n')[0m
+2026-12-29T09:24:38.5102531Z [36;1mprint('ACTUAL_HIGH6_ACCEPTED_COUNT',len(kept),flush=True)[0m
+2026-12-29T09:24:38.5102837Z [36;1mPY[0m
+2026-12-29T09:24:38.5132976Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-29T09:24:38.5133398Z env:
+2026-12-29T09:24:38.5133712Z   CAPSULE_ID: u2-native-actual-c587-high6-mid-scope-r2
+2026-12-29T09:24:38.5134067Z   CAPSULE_COMMIT: 0a05cf9daa8b8306c3b6d3028f745a5f767257bc
+2026-12-29T09:24:38.5134839Z   CAPSULE_PATH: Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/capsule-native-actual-c587-high6-mid-scope-r2-dec29.sh
+2026-12-29T09:24:38.5135590Z   CAPSULE_SHA: 2d6511580756279bb6b08f5dcd36d72c87f2c7e99768048dbb6426bbe2fd4aa0
+2026-12-29T09:24:38.5135933Z ##[endgroup]
+2026-12-29T09:24:38.5406286Z ACTUAL_HIGH6_ACCEPTED_COUNT 0
+2026-12-29T09:24:38.5570175Z Cleaning up orphan processes
