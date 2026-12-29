@@ -1,2 +1,2 @@
-# Checkpoint 0296
-FINAL independent mathematical PASS genuine arbitrary sigma under explicit factorial and arithmetic gates, both true signs. Actual nonperfect four/five factor complete families with explicit thresholds. No universal AOP or Lean.
+# Checkpoint 0297
+Root independent mathematical PASS grouped no-width universal hyperplane theorem; true all ranks eventually every fixed positive aspect scaling in ≥4 factors, explicit numerical gate and known base far rank. Scope excludes arbitrary dimensions outside gates and whole AOP; no formal Lean or priority claim.
