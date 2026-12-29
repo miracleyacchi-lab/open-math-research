@@ -1,0 +1,23 @@
+長方形 H3　有限 C 箱の全域閉鎖と引継ぎ　2026-12-29
+対象は Unified269.residual の FC。GitHub の作業ブランチは
+miracleyacchi-lab/open-math-research の research/h3-recovery-20261229
+保存先 friedland/h3/recovery-20261229/FC/Root979/
+既存の並行作業ブランチには書き込んでいない。GitHub では RESTORE.ja.txt に従って
+分割ファイルを結合すると、検証記録を含む ZIP を取得できる。
+
+1. H3_FC_Root979.zip を使う。H3_FC_Checkpoint965.zip は途中保存なので置き換える。
+   H3_U4_Recovery951.zip、H3_U4_Objects950.tar.zst、Lean 4.33.1 の固定環境が前提。
+   README.ja.txt の replay.sh と Audit979.lean で本体と型を再確認できる。
+2. 採用する定理は RectangularH3.Unified269.fullFC である。
+   Box193 (Charge101.unmetBox Unified93.fc) を追加の数学的仮定なしに与える。
+   95 個の例外を引数として残さない。最後の一点の定理は
+   RectangularH3.Unified269.last979 : GridSpan 27 193 433 3466。
+3. 残項の正確な定理は RectangularH3.Unified269.residual979 : residual ↔ three979。
+   旧版と同じ residual を使う場合は U2、FA、FB の三つを残す。U4 と FC を再度要求しない。
+   他の経路から既に閉じた項があるときは、同じ宣言型に接続した後に残項を更新する。
+4. 未統合の旧 Root269.olean と復旧用の Remainder269.olean を同じ環境に重複 import しない。
+   旧系統に組み込む場合、旧 Root269 の依存側で必要なモジュール名を照合し、
+   exactRoot の証明本体を持つ環境で exact979 の前提を充足させる。
+   復旧版が照合したのはここで必要な exactRoot の型。H3 全体の閉鎖と報告しない。
+5. 既存の FB、FA、U2 の作業と衝突しないよう、上記の FC 定理のみを必要な箇所で使う。
+   元の宣言、検証記録、ソースを残す。sorry、追加公理、native_decide は不要。

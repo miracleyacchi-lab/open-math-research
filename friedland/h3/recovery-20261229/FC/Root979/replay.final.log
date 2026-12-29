@@ -1,0 +1,44 @@
+Verified 198 source digests, object references, compilation and replay records.
+def RectangularH3.Backwards107.YearEnd.Box193 : (ℕ → ℕ → ℕ → Prop) → Prop :=
+fun B =>
+  ∀ (a b r : ℕ),
+    B a b r →
+      literalFiniteWindow0031 a b r →
+        Q193 a b r →
+          (a.gcd r ≤ 2 → ¬mixedCollisionShortHit1225 a b (smallRankHigh0225 a b r)) →
+            ¬rosterOneMarkedHit0031 a b (smallRankHigh0225 a b r) →
+              ¬rosterEitherMarkedHit1007 a b (smallRankHigh0225 a b r) →
+                ¬rosterAnyMarkLongHit1019 a b (smallRankHigh0225 a b r) → GridSpan a b (smallRankHigh0225 a b r) r
+def RectangularH3.Unified93.fc : Scope :=
+Unified93.boxes Window63.boxC
+def RectangularH3.Unified269.residual : Prop :=
+RootPortSecond198 (Charge101.unmet Unified93.second) ∧
+  RootPortFourth198 fourth ∧
+    Box193 Unified109.finiteA ∧ Box193 (Charge101.unmetBox Unified93.fb) ∧ Box193 (Charge101.unmetBox Unified93.fc)
+def RectangularH3.Unified269.three979 : Prop :=
+RootPortSecond198 (Charge101.unmet Unified93.second) ∧
+  Box193 Unified109.finiteA ∧ Box193 (Charge101.unmetBox Unified93.fb)
+RectangularH3.Unified269.last979 : GridSpan 27 193 433 3466
+RectangularH3.Unified269.fullFC : Box193 (Charge101.unmetBox Unified93.fc)
+RectangularH3.Unified269.afterFC : four951 ↔ three979
+RectangularH3.Unified269.residual979 : residual ↔ three979
+RectangularH3.Unified269.exact979 (previous : H3Exact ↔ residual) : H3Exact ↔ three979
+'RectangularH3.Unified269.last979' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Unified269.fullFC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Unified269.afterFC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Unified269.residual979' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Unified269.exact979' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Unified269.upstream979' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Root979
+MATCH fullFC = original fifth conjunct, RectangularH3.Backwards107.YearEnd.Box193 (RectangularH3.Charge101.unmetBox RectangularH3.Unified93.fc)
+MATCH three979 = original first, third, fourth conjuncts, And (RectangularH3.Backwards107.YearEnd.RootPortSecond198 (RectangularH3.Charge101.unmet RectangularH3.Unified93.second)) (And (RectangularH3.Backwards107.YearEnd.Box193 RectangularH3.Unified109.finiteA) (RectangularH3.Backwards107.YearEnd.Box193 (RectangularH3.Charge101.unmetBox RectangularH3.Unified93.fb)))
+MATCH exact979 premise = type of RectangularH3.Unified269.exactRoot
+Statement comparison only for the old exactRoot theorem.
+Dependency comparison against H3_U4_Recovery951.zip
+Root950 inherited modules 6433
+Original residual recovery modules 2
+Added modules 198
+Unexpected or missing modules 0
+Total modules 6633
+OK	RectangularH3.Backwards107.YearEnd.RootPortFourth198	identical kernel terms
+FC verified for mode root

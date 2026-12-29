@@ -1,0 +1,23 @@
+
+def lowerStep (a b x z k mask : Nat) : Bool :=
+  if k=0 then initial a b x z else
+  if k≤2 then center a b x z (if k=1 then 0 else (2*(rk a b x/a)-b-1)/a) else
+  if k=3 then free a b x z else
+  if k=4 then splitC a b x z else
+  (decide (x=z) && (if k=5 then direct a b x else if k=6 then spot a b x
+    else if k=7 then mask.testBit (x-(a+b-2)) else decide ((a,b,x)∈extra)))
+
+def lower (a b t mask : Nat) : Nat → Nat → Nat → Bool
+  | 0,x,_ => decide (t<x)
+  | n+1,x,code =>
+    let z:=code%1024
+    let k:=(code >>> 10)%16
+    lowerStep a b x z k mask && lower a b t mask n (z+1) (code >>> 14)
+
+def batchL (a b : Nat) : Nat → Nat → Nat → Nat → Bool
+  | 0,_,_,_ => true
+  | n+1,ts,ms,code =>
+    let k:=code%128
+    lower a (b+n) (ts%1024) (ms%2^512) k (a+(b+n)-2+28) (code >>> 7) &&
+    batchL a b n (ts >>> 10) (ms >>> 512) (code >>> (7+14*k))
+end FCCheck

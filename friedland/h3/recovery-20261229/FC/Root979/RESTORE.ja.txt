@@ -1,0 +1,17 @@
+長方形 H3　FC 検証用ファイルの復元方法
+
+このディレクトリにある分割ファイルをすべて取得し、次のコマンドを実行する。
+
+    sha256sum -c parts.sha256
+    cat H3_FC_Root979.zip.part* > H3_FC_Root979.zip
+    sha256sum -c whole.sha256
+    unzip -q H3_FC_Root979.zip -d recovered
+    cd recovered
+    sha256sum -c --quiet SHA256SUMS
+    python3 check_records.py
+
+配布 ZIP に全ソース、全検証記録、オブジェクト、証明書生成器、再検査スクリプトを収録した。
+Lean で再検査する場合は展開先の README.ja.txt に従い、U4 復旧版と固定環境を参照する。
+対象の旧版は同じ研究ブランチの friedland/h3/recovery-20261229/U4/Root951 にある。
+今回は旧5項のうち FC を無条件で証明し、既に証明した U4 とともに取り除いた。
+この経路では U2・FA・FB が残る。
