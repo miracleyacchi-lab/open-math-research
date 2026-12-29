@@ -112,3 +112,5 @@ Verified arbitrary-a true floor band a≥4000,b≥a,16≤t,c<2b; controlled smal
 05:29 JST threshold reduced further: every strict ordered balanced rectangular three-factor a≥4000 true lower critical rank, independent proof all aspect. Prior exact F1000 upper is separate paper dependency. AOP global remains open.
 
 05:33 JST broadened genuine off-divisible c=bj+2 theorem to every b≥3,j≥3, all critical signs/all rooms, independent mathematical PASS within exact actual-chart and size gates. Full AOP open outside proven scopes.
+
+05:35 JST no-width fixed-rank theorem expanded at arbitrary h: t=(S−h−2 mod h) with (t+2)|2h or (t+2)|3h (actual physical chart and S≥h+2,m≥3), independently audited all d. Other t and global AOP open.

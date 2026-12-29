@@ -165,3 +165,5 @@ Pooled arbitrary widths S≥3h+3, m≥4 actual base factors, independent PASS. A
 05:29 JST all strict rectangular true lower a≥4000 independent complete arithmetic/actual flow-compatible source PASS; canonical30/rounded exact and charged high, FOLDED/wide. Prior F1000 upper paper separately. No Lean.
 
 05:33 JST independent offdivisible c=bj+2 all b≥3,j≥3 all critical signs exact actual conditional row spectra and shared Hall, no arbitrary jet independence. W23 g1 full mixed leakage/binary low candidate and threshold2610 arithmetic review archived, not yet full ell2/threshold promotion. No Lean.
+
+05:35 JST independent general mixed small-j exact all partial and divisor grouping (t+2)|2h or |3h, true fixed all-d no-width. Root W23 actual full g1 relation leakage and binary low shared ordinary four-fiber base new math review, finite m1 separate. No Lean.
