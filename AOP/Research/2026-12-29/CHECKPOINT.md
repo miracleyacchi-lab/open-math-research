@@ -1,2 +1,2 @@
-# Checkpoint 0179
-Next-seam odd-width p1 floor residues1..3 actual overlap repair manuscript received; root checked new repair algebra conditional on prior exact donor chart. Five-small-factor bounded child arithmetic verified all 19 values, not whole proof. Other widths, residues and full AOP open.
+# Checkpoint 0180
+Independent PASS all fixed W ell≥6 arbitrary dims≥2, all gaps quadratic window actual true all ranks. Odd-width next seam padded receiver six exact literal GF1009 raw/replay root verified 6/6, full theorem dependency review pending. No full AOP/Lean claim.
