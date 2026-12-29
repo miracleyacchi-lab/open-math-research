@@ -1,0 +1,61 @@
+﻿2026-12-29T12:06:06.8289184Z Current runner version: '2.338.2'
+2026-12-29T12:06:06.8309067Z ##[group]Runner Image Provisioner
+2026-12-29T12:06:06.8309666Z Hosted Compute Agent
+2026-12-29T12:06:06.8310045Z Version: 20261111.635
+2026-12-29T12:06:06.8310479Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-29T12:06:06.8310977Z Build Date: 2026-11-11T01:49:01Z
+2026-12-29T12:06:06.8311394Z Worker ID: {5492bb4d-a762-4fce-8f30-82c5bb087f1c}
+2026-12-29T12:06:06.8311905Z Region: centralus
+2026-12-29T12:06:06.8312261Z Cloud: Azure
+2026-12-29T12:06:06.8312644Z ##[endgroup]
+2026-12-29T12:06:06.8313895Z ##[group]Operating System
+2026-12-29T12:06:06.8314314Z Ubuntu
+2026-12-29T12:06:06.8314710Z 24.04.5
+2026-12-29T12:06:06.8315050Z LTS
+2026-12-29T12:06:06.8315397Z ##[endgroup]
+2026-12-29T12:06:06.8315803Z ##[group]Runner Image
+2026-12-29T12:06:06.8316174Z Image: ubuntu-24.04
+2026-12-29T12:06:06.8316824Z Version: 20261129.29.1
+2026-12-29T12:06:06.8317611Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-29T12:06:06.8318595Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-29T12:06:06.8319166Z ##[endgroup]
+2026-12-29T12:06:06.8319914Z ##[group]GITHUB_TOKEN Permissions
+2026-12-29T12:06:06.8321469Z Contents: read
+2026-12-29T12:06:06.8321933Z Metadata: read
+2026-12-29T12:06:06.8322288Z ##[endgroup]
+2026-12-29T12:06:06.8324151Z Secret source: Actions
+2026-12-29T12:06:06.8324729Z Cache mode: write
+2026-12-29T12:06:06.8325278Z Prepare workflow directory
+2026-12-29T12:06:06.8564596Z Prepare all required actions
+2026-12-29T12:06:06.8648738Z Complete job name: u2-v24-79-principal-open-two-original
+2026-12-29T12:06:06.9543828Z ##[group]Run set -euo pipefail
+2026-12-29T12:06:06.9544668Z [36;1mset -euo pipefail[0m
+2026-12-29T12:06:06.9545256Z [36;1mumask 077[0m
+2026-12-29T12:06:06.9546059Z [36;1mtest "$RUNNER_OS" = Linux[0m
+2026-12-29T12:06:06.9546955Z [36;1mW=$(mktemp -d "$RUNNER_TEMP/h3-exact.XXXXXXXX")[0m
+2026-12-29T12:06:06.9547664Z [36;1mcd "$W"[0m
+2026-12-29T12:06:06.9549066Z [36;1mcurl --proto '=https' --tlsv1.2 -fsSL --retry 2 --max-time 100 "https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research/$CAPSULE_COMMIT/$CAPSULE_PATH" -o capsule.sh[0m
+2026-12-29T12:06:06.9550591Z [36;1mprintf '%s  capsule.sh\n' "$CAPSULE_SHA" | sha256sum -c -[0m
+2026-12-29T12:06:06.9551716Z [36;1mprintf 'capsule=%s pinned_commit=%s runner=%s\n' "$CAPSULE_ID" "$CAPSULE_COMMIT" "$RUNNER_NAME"[0m
+2026-12-29T12:06:06.9552765Z [36;1mnproc[0m
+2026-12-29T12:06:06.9553374Z [36;1mgrep -E '^Mem(Total|Available):' /proc/meminfo[0m
+2026-12-29T12:06:06.9554046Z [36;1mdf -k "$W"[0m
+2026-12-29T12:06:06.9554740Z [36;1mbash ./capsule.sh[0m
+2026-12-29T12:06:07.0389498Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-29T12:06:07.0390187Z env:
+2026-12-29T12:06:07.0390579Z   CAPSULE_ID: u2-v24-79-principal-open-two-original
+2026-12-29T12:06:07.0391120Z   CAPSULE_COMMIT: 4ad977092dfbe269b22ab62c85179aa0f991e2e6
+2026-12-29T12:06:07.0392097Z   CAPSULE_PATH: Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/capsule-v24-79-principal-open-two-original-dec29.sh
+2026-12-29T12:06:07.0393048Z   CAPSULE_SHA: 0f97f5f9ffc9f5c3f2e0efdda022e36d0414101ab8654e80f909f90a1e999398
+2026-12-29T12:06:07.0393650Z ##[endgroup]
+2026-12-29T12:06:07.2420671Z capsule.sh: OK
+2026-12-29T12:06:07.2421890Z capsule=u2-v24-79-principal-open-two-original pinned_commit=4ad977092dfbe269b22ab62c85179aa0f991e2e6 runner=GitHub Actions 1000011343
+2026-12-29T12:06:07.2474835Z 4
+2026-12-29T12:06:07.2486918Z MemTotal:       16367500 kB
+2026-12-29T12:06:07.2487435Z MemAvailable:   15506660 kB
+2026-12-29T12:06:07.2503505Z Filesystem     1K-blocks     Used Available Use% Mounted on
+2026-12-29T12:06:07.2504115Z /dev/root      151263856 62278532  88968940  42% /
+2026-12-29T12:06:07.2533597Z /home/runner/work/_temp/h3-exact.xPZ9Nud5/capsule.sh: OK
+2026-12-29T12:06:07.2622701Z ./capsule.sh: line 15: PREFIXH3: unbound variable
+2026-12-29T12:06:07.2644532Z ##[error]Process completed with exit code 1.
+2026-12-29T12:06:07.2758038Z Cleaning up orphan processes
