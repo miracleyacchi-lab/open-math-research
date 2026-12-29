@@ -1,0 +1,125 @@
+name: H3 actual Biplane68 exact632 then Active29 new Integer native Init shape sound R4 load-only old31 9 pure2
+on:
+  push:
+    branches:
+      - research/rect-h3-global-lean-plan-20261219
+    paths:
+      - Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Triggers/fa-geometry-Biplane68-Active29-R4-exact632-new-integer-native-init-prior31-9-pure2-load-only-once-dec29.txt
+concurrency:
+  group: h3-fa-geometry-shared-historical-e30-Biplane68-Active29-R4-once-dec29
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  actual-fa-geometry-serial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    permissions:
+      contents: read
+    steps:
+      - name: Exact root-authorized marker and immutable source pin
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          unset GH_TOKEN GITHUB_TOKEN
+          test "$GITHUB_REPOSITORY" = miracleyacchi-lab/open-math-research
+          test "$GITHUB_REF_NAME" = research/rect-h3-global-lean-plan-20261219
+          [[ "$GITHUB_SHA" =~ ^[a-f0-9]{40}$ ]]
+          raw=https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research
+          root=Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 2 --connect-timeout 30 --max-time 120 "$raw/$GITHUB_SHA/$root/Triggers/fa-geometry-Biplane68-Active29-R4-exact632-new-integer-native-init-prior31-9-pure2-load-only-once-dec29.txt" -o "$RUNNER_TEMP/fa-geometry-marker.txt"
+          printf '%s  %s\n' adb879c7758ca82c9cc37fc5db7c87eed78e089fdd17d738c1bcd693a31ba034 "$RUNNER_TEMP/fa-geometry-marker.txt" | sha256sum -c -
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 2 --connect-timeout 30 --max-time 120 "$raw/$GITHUB_SHA/$root/launch-actual-fa-shared-e30-cold25-Biplane68-Active29-R4-exact632-new-integer-native-init-independent-dec29.sh" -o "$RUNNER_TEMP/fa-geometry-run.sh"
+          printf '%s  %s\n' f9c9e325d9c33a63716288b0e7c47d074396c14a94a3d8d2fbcab0003b451615 "$RUNNER_TEMP/fa-geometry-run.sh" | sha256sum -c -
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 2 --connect-timeout 30 --max-time 120 "$raw/$GITHUB_SHA/$root/collect-actual-fa-shared-e30-Biplane68-Active29-R4-new-only-no-root-dec29.py" -o "$RUNNER_TEMP/fa-geometry-collect.py"
+          printf '%s  %s\n' d135ff9f6108259d472d2c40dc39ba7df5d0a261966a95af07f6971b0bc59238 "$RUNNER_TEMP/fa-geometry-collect.py" | sha256sum -c -
+      - name: Restore exact old historical native e30 cold25 raw-only and new exact sources and actual raw parents load-only
+        id: prepare
+        shell: bash
+        timeout-minutes: 70
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          bash "$RUNNER_TEMP/fa-geometry-run.sh" prepare
+      - name: Actual Biplane native exact10 CI/fixed632, selected doCheck then direct Grid2
+        id: biplane
+        continue-on-error: true
+        shell: bash
+        timeout-minutes: 30
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          bash "$RUNNER_TEMP/fa-geometry-run.sh" biplane
+      - name: Preserve each actual independently accepted Biplane stage before continuing
+        id: collect_biplane
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          if [[ ! -f "$RUNNER_TEMP/fa-geometry-collect.py" ]];then echo 'ready=0' >> "$GITHUB_OUTPUT";exit 0;fi
+          python3 "$RUNNER_TEMP/fa-geometry-collect.py" biplane
+      - name: Return actual Biplane selected/direct accepted only
+        if: ${{ always() && steps.collect_biplane.outputs.ready == '1' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: actual-fa-shared-e30-Biplane68-R4-accepted-${{ github.run_id }}
+          path: ${{ runner.temp }}/fa-geometry-biplane-accepted-return/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - name: Return Biplane actual diagnostics separately
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: actual-fa-shared-e30-Biplane68-R4-diagnostics-${{ github.run_id }}
+          path: ${{ runner.temp }}/fa-geometry-biplane-diagnostics-return/
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 1
+      - name: Independently recheck same old e30 base then new Active29 IntegerPiece native Init shape and sound source3 only, actual prior31 9 pure2 raw load-only
+        id: active29
+        if: ${{ always() && steps.prepare.outcome == 'success' }}
+        continue-on-error: true
+        shell: bash
+        timeout-minutes: 75
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          bash "$RUNNER_TEMP/fa-geometry-run.sh" active
+      - name: Collect each actual Active29 accepted stage even after a later failure
+        id: collect_active
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          if [[ ! -f "$RUNNER_TEMP/fa-geometry-collect.py" ]];then echo 'ready=0' >> "$GITHUB_OUTPUT";exit 0;fi
+          python3 "$RUNNER_TEMP/fa-geometry-collect.py" active29
+      - name: Return actual independent Active29 accepted source units only
+        if: ${{ always() && steps.collect_active.outputs.ready == '1' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: actual-fa-shared-e30-Active29-R4-accepted-${{ github.run_id }}
+          path: ${{ runner.temp }}/fa-geometry-active29-accepted-return/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - name: Return Active29 actual diagnostics separately
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: actual-fa-shared-e30-Active29-R4-diagnostics-${{ github.run_id }}
+          path: ${{ runner.temp }}/fa-geometry-active29-diagnostics-return/
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 1
+      - name: Final exact state, actual earlier partial receipts remain usable
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "${{ steps.prepare.outcome }}" = success
+          test "${{ steps.biplane.outcome }}" = success
+          test "${{ steps.active29.outcome }}" = success
