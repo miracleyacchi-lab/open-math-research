@@ -1,2 +1,2 @@
-# Checkpoint 0318
-Root mathematical PASS actual arbitrary three-scaled fixed aspect with any fixed list containing d≥3, all ranks eventually. Other source manuscripts not accepted. No full AOP or Lean; H3 paused.
+# Checkpoint 0319
+Root mathematical PASS genuine two-row fractional mixing at fixed r=2035, arbitrary final c. Independent direct finite-field witness replay exact det498. Secondary geometry audit pending. Right-pole source remains candidate. No global proof or Lean; H3 paused.
