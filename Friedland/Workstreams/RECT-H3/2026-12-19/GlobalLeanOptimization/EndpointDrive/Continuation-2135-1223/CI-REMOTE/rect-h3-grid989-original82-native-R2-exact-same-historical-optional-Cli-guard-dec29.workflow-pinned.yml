@@ -1,0 +1,72 @@
+name: H3 Grid989 exact original82 native R2 same historical optional Cli prior guard
+on:
+  push:
+    branches:
+      - research/rect-h3-global-lean-plan-20261219
+    paths:
+      - Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Triggers/grid989-original82-native-R2-exact-same-historical-optional-Cli-guard-dec29.txt
+concurrency:
+  group: h3-grid989-original82-native-e30-three-new-dec29
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  native-grid989-new-CI-stages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions:
+      contents: read
+    steps:
+      - name: Verify exact root-authorized native original Grid989 source
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          unset GH_TOKEN GITHUB_TOKEN
+          test "$GITHUB_REPOSITORY" = miracleyacchi-lab/open-math-research
+          test "$GITHUB_REF_NAME" = research/rect-h3-global-lean-plan-20261219
+          raw=https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research
+          root=Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 2 --max-time 120 "$raw/$GITHUB_SHA/$root/Triggers/grid989-original82-native-R2-exact-same-historical-optional-Cli-guard-dec29.txt" -o "$RUNNER_TEMP/grid989-marker.txt"
+          printf '%s  %s\n' 959f945df58c960cd295e0b98311bfe131821274c0c0786cc24338ef504ab1d6 "$RUNNER_TEMP/grid989-marker.txt"|sha256sum -c -
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 2 --max-time 120 "$raw/$GITHUB_SHA/$root/H3-Grid989-Original82-Native-Bound-R2-Exact-Same-Historical-Optional-Cli-Guard-SourceOnly-Dec29.tar.xz.b64.txt" -o "$RUNNER_TEMP/grid989-bound-source.b64.txt"
+          printf '%s  %s\n' 4132c77a952de1b107229664c8f20fcd751c4dbd47b144fb5d79da205e749f2c "$RUNNER_TEMP/grid989-bound-source.b64.txt"|sha256sum -c -
+          base64 -d "$RUNNER_TEMP/grid989-bound-source.b64.txt" > "$RUNNER_TEMP/grid989-bound-source.tar.xz"
+          printf '%s  %s\n' 3bc04c3e6b1ce4c6375ee73d02eacd0d0126b3c731e7ef7e55a952b9faf20d40 "$RUNNER_TEMP/grid989-bound-source.tar.xz"|sha256sum -c -
+          python3 - "$RUNNER_TEMP/grid989-bound-source.tar.xz" "$RUNNER_TEMP/grid989-bound-source" <<'PY'
+          from pathlib import Path,PurePosixPath
+          import tarfile,hashlib,sys
+          p,d=map(Path,sys.argv[1:]);d.mkdir()
+          with tarfile.open(p)as z:
+           data={}
+           for e in z:
+            q=PurePosixPath(e.name);assert e.isfile()and len(q.parts)==1 and not q.is_absolute()and e.name not in data
+            data[e.name]=z.extractfile(e).read()
+           rows=dict((n,h)for h,n in(l.split('  ',1)for l in data['SHA256SUMS'].decode().splitlines()))
+           assert set(data)==set(rows)|{'SHA256SUMS'} and len(rows)==9 and all(hashlib.sha256(data[n]).hexdigest()==h for n,h in rows.items())
+           for n,v in data.items():(d/n).write_bytes(v)
+          PY
+      - name: Prior historical e30 raw only plus exact original research18 fixed365 then only new 36 28 18 CI stages
+        shell: bash
+        timeout-minutes: 145
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          export GRID_BIND_DIR="$RUNNER_TEMP/grid989-bound-source"
+          bash "$GRID_BIND_DIR/bind-grid989-historical-e30-cold25-and-new82-only-dec29.sh"
+      - name: Always preserve actual produced raw and all independently accepted stage receipts
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          p="$RUNNER_TEMP/grid989-bound-source/collect-grid989-three-new-early-raw-only-custody-dec29.py"
+          if test -f "$p";then python3 "$p";fi
+      - name: Return actual stage independent proof custody (no root writer)
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: actual-grid989-r2-original82-native-e30-new-stages-${{ github.run_id }}
+          path: ${{ runner.temp }}/grid989-native-new-stages-artifact/
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 0
