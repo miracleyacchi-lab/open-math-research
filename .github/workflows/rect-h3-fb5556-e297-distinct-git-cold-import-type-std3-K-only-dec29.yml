@@ -1,0 +1,97 @@
+name: H3 actual accepted e297 distinct immutable Git raw cold import exact type std3 K only
+on:
+  push:
+    branches:
+      - research/rect-h3-global-lean-plan-20261219
+    paths:
+      - Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Triggers/fb5556-e297-distinct-immutable-git-cold-import-type-std3-K-only-once-dec29.txt
+concurrency:
+  group: h3-fb5556-e297-cold-import-only-dec29
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  actual-cold-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 145
+    permissions:
+      contents: read
+    steps:
+      - name: Exact authorized historical c587 conditional donor marker and source
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          unset GH_TOKEN GITHUB_TOKEN
+          test "$GITHUB_REPOSITORY" = miracleyacchi-lab/open-math-research
+          test "$GITHUB_REF_NAME" = research/rect-h3-global-lean-plan-20261219
+          raw=https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research
+          root=Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --max-time 120 "$raw/$GITHUB_SHA/$root/Triggers/fb5556-e297-distinct-immutable-git-cold-import-type-std3-K-only-once-dec29.txt" -o "$RUNNER_TEMP/fb5556-activation.txt"
+          printf '%s  %s\n' 'c1ecd3904c2014d561b80e188da2941221455eef8737f141ab6f25ca882a1da7' "$RUNNER_TEMP/fb5556-activation.txt"|sha256sum -c -
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --max-time 120 "$raw/$GITHUB_SHA/$root/H3-FB5556-Actual-Accepted-R7-DA0A-RRL-Root-Only-R2-Observed-Manifest-Pin-Single-Character-WORKFLOW-SOURCE-ONLY-Dec29.tar.xz.b64.txt" -o "$RUNNER_TEMP/fb5556-wrapper.b64.txt"
+          printf '%s  %s\n' 'e8869fed127c9b06dfe05555024c69d036fe979340efd7b41763e1a3d31e8cdc' "$RUNNER_TEMP/fb5556-wrapper.b64.txt"|sha256sum -c -
+          base64 -d "$RUNNER_TEMP/fb5556-wrapper.b64.txt" > "$RUNNER_TEMP/fb5556-wrapper.tar.xz"
+          printf '%s  %s\n' 'c9f366894fa1b458977b9590cc5bd02dd01fd93fd92c2810a882011e0070ef44' "$RUNNER_TEMP/fb5556-wrapper.tar.xz"|sha256sum -c -
+          test "$(wc -c < "$RUNNER_TEMP/fb5556-wrapper.tar.xz")" = 18592
+          python3 - "$RUNNER_TEMP/fb5556-wrapper.tar.xz" "$RUNNER_TEMP/fb5556-wrapper" <<'PY'
+          from pathlib import Path as P
+          import sys,tarfile,hashlib
+          p,d=map(P,sys.argv[1:]);d.mkdir()
+          with tarfile.open(p)as t:
+           rows={n:h for h,n in(l.split('  ',1)for l in t.extractfile('SHA256SUMS').read().decode().splitlines())}
+           m={x.name:x for x in t if x.isfile()}
+           assert len(rows)==12 and set(m)==set(rows)|{'SHA256SUMS'}
+           for n,v in m.items():
+            q=P(n);assert not q.is_absolute()and '..'not in q.parts and v.size<2000000
+            b=t.extractfile(v).read();assert n=='SHA256SUMS' or hashlib.sha256(b).hexdigest()==rows[n]
+            a=d/q;a.parent.mkdir(exist_ok=True,parents=True);a.write_bytes(b)
+          PY
+          (cd "$RUNNER_TEMP/fb5556-wrapper";sha256sum -c SHA256SUMS)
+      - name: Exact new immutable e297 cold-only source
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          unset GH_TOKEN GITHUB_TOKEN
+          raw=https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research
+          root=Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 2 --max-time 120 "$raw/$GITHUB_SHA/$root/H3-FB5556-Actual-E297-Distinct-Immutable-Git-Two-Raw-Overlay-And-Cold-Import-Type-Std3-K-Only-Source-Dec29.tar.xz.b64.txt" -o "$RUNNER_TEMP/fb-e297-cold-only.b64.txt"
+          printf '%s  %s\n' e92c0fbbca6b1f0b9bb02f1f2096903027647c9d5d103e37c2af0f07ee383d9b "$RUNNER_TEMP/fb-e297-cold-only.b64.txt"|sha256sum -c -
+          base64 -d "$RUNNER_TEMP/fb-e297-cold-only.b64.txt" > "$RUNNER_TEMP/fb-e297-cold-only.tar.xz"
+          printf '%s  %s\n' 609e105349a0441b42ec6fdce53c956537793ec6ddba5455da655462ed3cb694 "$RUNNER_TEMP/fb-e297-cold-only.tar.xz"|sha256sum -c -
+          python3 - "$RUNNER_TEMP/fb-e297-cold-only.tar.xz" "$RUNNER_TEMP/fb-e297-cold-only" <<'PY'
+          from pathlib import Path, PurePosixPath
+          import sys,hashlib,tarfile
+          p,d=map(Path,sys.argv[1:]);d.mkdir()
+          with tarfile.open(p)as z:
+           data={}
+           for e in z:
+            q=PurePosixPath(e.name);assert e.isfile() and len(q.parts)==1 and not q.is_absolute()and e.name not in data
+            data[e.name]=z.extractfile(e).read()
+           rows={n:h for h,n in(x.split('  ',1)for x in data['SHA256SUMS'].decode().splitlines())}
+           assert len(rows)==7 and set(data)==set(rows)|{'SHA256SUMS'} and all(hashlib.sha256(data[n]).hexdigest()==h for n,h in rows.items())
+           for n,v in data.items():(d/n).write_bytes(v)
+          PY
+      - name: Distinct copied immutable Git raw exact root cold import type and standard3 independent K only
+        id: cold-only
+        shell: bash
+        timeout-minutes: 110
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          export H3_FB5556_WRAPPER_SOURCE_DIR="$RUNNER_TEMP/fb5556-wrapper"
+          export H3_FB5556_RESULT_DIR="$RUNNER_TEMP/fb5556-e297-pre-cold-native-restore"
+          export FB_COLD_NEW_SOURCE_DIR="$RUNNER_TEMP/fb-e297-cold-only"
+          bash "$FB_COLD_NEW_SOURCE_DIR/execute-e297-separate-cold-raw-import-exact-type-K-only-dec29.sh"
+      - name: Return actual distinct cold raw and verification receipt (no root writer)
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: actual-e297-distinct-immutable-git-cold-import-only-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/actual-e297-separate-cold-readonly-audit/
+            ${{ runner.temp }}/fb-e297-cold-only/SHA256SUMS
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 0
