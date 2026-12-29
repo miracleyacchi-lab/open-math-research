@@ -231,3 +231,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0285 33af5093d6640e6826bbbd6aeecc999371765de3 sigma1 nonperfect and full seam root PASS. 0286 C1/C2 mixed terminals root PASS and independent threshold-free V3 short proof.
 
 - 0286 e6461a0d232220efea3eb68813139a342f2be6db mixed C1/C2 and short V3 independent PASS. 0287 a3 equal-overlap root PASS, partial own lemma, full fixed quadratic candidate.
+
+- 0287 e6f4efeaed3348bf70c7bd2e2c5223a531fdda05 equal-overlap all-rank and partial own proof, quadratic candidate. 0288 width2 mixed and unequal a3 upper root PASS, affine corollary.
