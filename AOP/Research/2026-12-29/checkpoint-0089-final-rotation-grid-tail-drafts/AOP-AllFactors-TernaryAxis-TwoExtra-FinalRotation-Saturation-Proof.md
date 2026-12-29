@@ -1,0 +1,99 @@
+# Three higher-order repairs in a uniform lower two-extra ternary-axis sector
+
+Status: proposed mathematical proof, independent audit requested. This completes the last skew rotation under additional explicit coefficient-space dimension gates. It does not cover all G=1 cases (in particular room one can fail the divisor-size gate), nor all AOP formats. Uses the audited Uniform-LeadingRank and OneRadial lemmas and the TwoRadial-Divisor proof (pending its audit at time of writing). No H3 theorem used.
+
+## 1. Precise statement and numerical assumptions
+
+Keep the setting of AOP-AllFactors-TernaryAxis-TwoExtra-OneRadial-MixedJet-Proof.md: chosen axis c=3, mixed common pure budget γ in that axis only, other factor sum L, ambient M, largest projective block h, and t grouped points per slice. Put q=M−γ−t(L+3)−2, r=q+2, k=L−r≥1, R=3q−2L≥0. Assume h≤min(L/4,k), M≥(L+2)^5, t≥e3 (order≤3 osculating dimension), and that s=3t+2 is the lower critical rank (R<L+3). Assume at least nine nontrivial other factors and L≥20 (used only for a simple corank-two allowed-Hessian construction).
+
+Write H2dim=Σ n_i n_j, H3dim=Σ n_i n_j n_l for the mixed quadratic and cubic dimensions. Put B=H3dim−L(L+1)/2. Impose the strengthened divisor gate
+(R+1) B > r H2dim + Lr + 2kr + L + r.                    (A)
+
+For critical-root selection put P0=2kr+Lr+r H2dim, choose
+N0 = 2kr + floor(P0/(r−k−2)) + 1,
+and impose
+binom(r,3) − (binom(L+2,3) − H3dim) ≥ N0+1.              (B)
+Here r−k−2>0 (indeed r−2k=R+6). These are explicit integer sufficient conditions, not asymptotic or unchecked genericity. Under them the genuine lower rank s is independent modulo the common-direction base (defect zero). The upper rank s+1=3(t+1) fills in grouped basis slices, where each has t+1 independent Y tangents and all true simple points until saturation. Thus all ranks of this mixed state are expected.
+
+The first inequality is stronger than the two-radial divisor gate, so its entire conclusion applies: for generic pairs v,w the leading direction rank is 2L−3, and the two true radial columns independently repair two units. Only the skew rotation remains.
+
+## 2. Exact rotation first-order residual
+
+Take the two genuine extra axis vectors (1,1,0),(1,0,1), with pure product-chart paths p(ε1,v), p(ε2,w) tending to the same actual old mark u. Evaluate at ε1=ε2=ε≠0 and use the true derivatives in each independent epsilon parameter. As in the earlier proof, row-scale slice1 by ε^−2, slices2,3 by ε^−1, and quotient by the TWO added actual projected pure value lines in each slice. At leading order those are (Q(v),Q(w)), (B2(v),B2(w)), (B3(v),B3(w)), respectively. The genuine direction kernel is the skew pair δv=w, δw=−v modulo the own radial directions. Using unnormalized velocity variations rather than the chart versions changes it by ε times actual radial columns, since varying v in its own radial direction is ε times the true p epsilon derivative. Thus this choice is legitimate modulo the already included radial columns.
+
+At slice1 the leading skew vector is exactly zero because P_Q(v,w)=P_Q(w,v). Its first epsilon term is dC_v(w)−dC_w(v), where C is the genuine third coefficient. In slice2 the leading vector B2(w) is the second point's pure value line; subtract its actual normalized value vector (allowed at each ε≠0), divide the resulting column by ε, and the limit is P_{H2}(v,w)−H2(w). In slice3 the leading vector −B3(v) is killed by adding the first actual normalized value; its limit after division is −P_{H3}(v,w)+H3(v). Here H_i denotes the true quadratic coefficient tuple (not an unrelated Hessian plane).
+
+Cancel these linear-slice components with genuine leading direction columns using fixed right inverses s2 and s3 of B2,B3. Their slice1 residual is the following exact cubic vector modulo the old leading and radial columns:
+T(v,w)=dC_v(w)−dC_w(v)−P_Q(v,s2(P_H2(v,w)−H2(w)))−P_Q(w,s3(−P_H3(v,w)+H3(v))).
+If its limit gives an additional dimension at one same-site pair then a nonzero normalized minor at ε=0 persists for actual ε≠0. The construction uses only column operations in the actual tangent span, as did the individual radial proof.
+
+Its bihomogeneous (2,1) part is
+J_v(w)=dC_v(w)−P_Q(v,s2 P_H2(v,w))−P_Q(w,s3 H3(v)).
+This is linear in w for fixed v. If the rotation never repairs at generic pairs, T lies in
+E(v,w)+C R_v(v)+C R_w(w),
+where E and the two corrected radial vectors are as before. This subspace is invariant under independent nonzero rescalings of v,w. Varying the scale of w and separating the degrees 1 and 2 proves separately that J_v(w) lies in the same subspace for generic pairs.
+
+## 3. Rank-drop has codimension ≥2, now including both radial columns
+
+For each generic fixed v write F_v=H_Q(v)K2+CQ(v), F'_v=F_v+C R_v(v). It has dimension k+2. In the quotient by F'_v the remaining generating columns for E+R_v+R_w are:
+- k+1 linear columns H_Q(w)K3, P_Q(v,w);
+- one quadratic column Q(w);
+- one cubic column R_w(w).
+They are generically independent by the previous two-radial result. We prove their rank-drop locus in affine w has codimension at least two for a generic fixed v.
+
+First, the E rank-drop strata have codim≥δ+3 for rank defect δ, as established in the one-radial proof; in particular the E-bad locus has codim≥4. The original uniform divisor gate for R_v failure gives codimension≥2 on E-good for every eligible fixed w, when varying v. Thus the global E-good failure locus has codim≥2, and a generic fixed v also has w-failure locus codim≥2 by the generic-fiber dimension bound.
+
+Finally on E+R_v full rank, use exactly the cubic row-divisibility argument of TwoRadial-Divisor with the augmented pivot matrix. Now R_v is an additional fixed constant vector (enlarge the auxiliary parameter space by r, allowing it arbitrary). There are R+2 nonpivot residual rows, so the common-factor condition for the new R_w costs at least (R+1)B dimensions in the cubic tuple C, for fixed aux data. Aux dimensions are r H2dim+Lr+2kr+L+r as in (A): H3 (the other linear block's quadratic tuple), its arbitrary right-inverse correction matrix, the two k-planes, fixed v, and fixed augmented constant vector. The determinant polynomials in w remain homogeneous; at a pivot a divisor not dividing the nonzero pivot g must divide all residual rows, and the first nonzero residual row bounds the choices of divisor finitely. Each other cubic row imposes independent restrictions of codim≥B in the allowable cubic space, as proved. Inequality (A) makes this locus uniformly absent for generic C, for ALL such correlated aux choices. Hence on E+R_v good, R_w-failure also has no divisor and has codim≥2. Finite pivot charts cover this open. Together the three bad sets prove the required full rank-drop codimension. This argument still does not assume the linear-block higher jets jointly generic with C.
+
+## 4. Saturation of polynomial columns forces a linear-map identity
+
+Here is the exact elementary saturation step. Over the rational function field of W, the independent columns in §3 have unique rational coefficients expressing the assumed linear map J_v(w) modulo F'_v. For every irreducible polynomial f, some maximal column minor is not divisible by f, because the column rank-drop locus has no divisor. On that minor's chart Cramer's rule shows all the rational coefficients have denominator not divisible by f. The unique coefficients thus have no negative valuation at ANY irreducible polynomial. By the polynomial UFD they are polynomials. Homogeneity forces the coefficient of a degree-d column to have degree 1−d (compare scaling, using independence and uniqueness). Thus only the linear columns can occur, with constant coefficients; the quadratic and cubic coefficients are zero.
+
+Consequently at generic v, the hypothesized failed rotation gives the linear-map containment
+J_v(w) ∈ F'_v + H_Q(w)k_3(v)+ a(v) P_Q(v,w)     for every w,
+where k_3(v)∈K3 and a(v)∈C are constants in w. Interpreted in Hom(W,C^r), the fixed column space consists of all maps with image in F'_v, plus these k+1 specified linear maps. We will specialize this containment at a critical v where that column-space rank remains maximal.
+
+## 5. Good fixed v's: intersection and rank persist beyond generic v
+
+We need one extension of the earlier intersection lemma to ANY v with F_v=H_Q(v)K2+CQ(v) of dimension k+1 and v∉K3. In the quotient by F_v a relation among the remaining columns H_Q(w)K3, P_Q(v,w), Q(w) is
+P_Q(w,k_3+a v)+b Q(w) ∈ F_v
+for (k3,a,b)≠0. If b≠0 scale it to one and complete square in w: the shifted Q value belongs to an affine translate of F_v, dimension k+1. All Q affine fibers have dimension≤k, so solution dimension≤2k+1; parameter (k3,a) dim k+1 gives total≤3k+2≤L−4. If b=0, k3+a v≠0 by v∉K3. Uniform rank of P_Q(·,k3+a v)≥2k+4, and mod F_v at most k+1 is lost, so equation rank≥k+3. Projectivized (k3,a) dim k, giving incidence≤L−3. At rank-drop δ the projective relation fiber has dimension δ−1, hence bad w dimension≤L−δ−2. This proves E(v,w) full for generic w. The same annihilator-height argument as before now holds for THIS fixed v: each ell∈F_v^⊥ imposes k+2 homogeneous equations in w, giving solution dim≥L−k−2, and bad-w incidence loses ≥2 dimensions after accounting for the larger δ fibers. Therefore the intersection of E(v,w) over any generic good open w is exactly F_v.
+
+In particular if R_v∉F_v, there exists w with E(v,w)+C R_v full rank, so the k+1 linear maps in §4 are independent modulo Hom(W,F'_v) (evaluate at such w). Thus the column-space rank used in the linear-map containment is maximal at every v satisfying these three good conditions. The generic-v containment hence specializes to all of that open by closedness of the corresponding fixed-rank matrix containment in Hom(W,C^r). We need a critical v in this open from the next section.
+
+## 6. A generic large family of corank-two Hessian kernel lines
+
+The space of allowable symmetric mixed Hessians contains a form H* of corank exactly two whose kernel plane U has mixed quadratic AND mixed cubic restrictions surjective to Sym² U* and Sym³ U*. To construct it, for even L choose two disjoint sets of four standard tangent coordinates in distinct original factor blocks (eight different blocks available). On each set use the symmetric zero-diagonal row-sum-zero block with opposite edges a,b,c, a+b+c=0, all nonzero, kernel the all-ones line and other eigenvalues 2a,2b,2c. For odd L use one such four-block and one length-four path on five more distinct original blocks, kernel on its three alternating coordinates, rank4. All remaining coordinates can be paired across distinct original blocks with invertible symmetric 2×2 off-diagonal pairs: largest remaining group ≤h≤L/4≤(L−9)/2 when L≥20. Thus H* has exactly two independent kernel vectors of disjoint supports, each supported on ≥3 distinct blocks. Mixed monomials using coordinates from these supports independently give all binary quadratic and binary cubic monomials on U. Every nonzero vector in U has support≥3, so evaluation H→Hv surjects onto W* as previously proved.
+
+Choose an ordered r-tuple Q including H*, and other Hessians general so their restrictions to U span all Sym² U*, and dQ_v has rank r−1 for some v in P(U) and hence generic there (the H→Hv evaluation is surjective and r−1≤L). At this parameter, the locus of coefficient vectors [λ] with H_λ corank exactly two is smooth of codimension three: in a chart splitting the chosen 2D kernel and invertible complement, the corank-two equation is vanishing of the 2×2 symmetric Schur complement (three entries); its derivative in the other coefficient directions is their normal restrictions to U and is surjective. The complex implicit function theorem and constructibility therefore show that for general Q there is an irreducible component of the corank-two coefficient locus, of dimension r−4, with a dense open Λ of such smooth corank-two points, binary-cubic restriction surjectivity on their kernel lines, and rank dQ_v=r−1 and support≥3 for generic v in each kernel line. Choose one such component; all assertions are open near the exhibited witness. The projective kernel-line incidence over Λ is integral of dimension r−3. Its map to P(W) is generically one-to-one because at each good v, rank dQ_v=r−1 makes [λ] unique. Its image closure Z is irreducible of dimension r−3.
+
+The span of genuine mixed cubic evaluation vectors on Z has dimension at least
+J = binom(r,3) − (binom(L+2,3)−H3dim).
+Indeed for any irreducible projective variety of dimension r−3, a general linear projection to P^{r−3} is dominant, so the degree-three restrictions of full forms span at least binom(r,3) independent monomials. Discarding the non-mixed cubics reduces that span by at most the total dimension difference shown. It suffices to use the dense open of good critical kernel directions of Z.
+
+## 7. Choose sufficiently many critical kernel lines and simple roots
+
+Fix such a generic Q. Let m=floor(P0/(r−k−2))+1 and N0=2kr+m. We show there exists, for generic C and ALL auxiliary K2,K3,s2,H2, a critical λ with corank2 and a good v in its kernel line such that
+F_v has rank k+1, v∉K3, R_v(v)∉F_v,
+C_λ(v)=0 and v is a SIMPLE root of the restricted binary cubic C_λ on P(ker H_λ).
+All statements here concern actual algebraic coefficient planes Q,C; the higher linear-block jets still may correlate arbitrarily with them.
+
+First choose N0 generic distinct λ_j∈Λ. For any fixed K2, the bad F_v rank locus has affine dimension≤max(2k,r−5) as in the one-radial proof, projective ≤max(2k−1,r−6)<r−4. Also P(K3) has dim k−1<r−4. Because at good critical v the map back to λ is unique, the coefficient-line locus in Λ having ANY good v with either bad property has dimension at most these bounds and thus codimension≥1 in Λ. Varying (K2,K3) costs 2kr dimensions. Therefore for generic N0-tuples of λ_j, no choice of K2,K3 can have more than 2kr bad-line indices: for any fixed subset of 2kr+1 indices, the incidence over these K parameters has dimension at most 2kr + N0 dim(Λ)−(2kr+1), strictly less than the tuple parameter dimension. There are only finitely many such subsets. On the remaining at least m indices every good point of its kernel line is F_v rank-good and outside K3, for the particular K choices.
+
+We may additionally choose these generic fixed λ_j so that there exist choices of one good direction v_j per kernel line whose mixed cubic evaluation vectors F3(v_j) are independent. This follows from the irreducible kernel-line incidence and the span lower bound J≥N0+1: a generic tuple of N0 point vectors from the dense open of Z is independent, and projecting the corresponding nonempty open of tuples of lines and points to the line parameter product leaves a generic set of line choices having such points. Further, for each j one can impose that the cubic evaluation span of its kernel line is not contained in the span of the N0 selected evaluation vectors. To see this condition is nonempty, choose on its line v_j and another good point with independent cubic vectors (the restricted binary cubic system is full), then choose the other N0−1 generic point vectors outside their span successively, possible by J≥N0+1. Openness of the condition follows from nonvanishing of a minor using some auxiliary direction on that line; the finitely many conditions intersect in the same irreducible tuples. We choose λ_j in the corresponding generic projection and choose such v_j. This selection of λ_j is fixed from Q only, before C and before the arbitrary K parameters to be tested.
+
+For these fixed λ_j, generic C admits a selection of one simple good root on each kernel line with mutually independent F3 evaluation vectors. To prove nonempty genericity impose the N0 linear equations C_{λ_j}(v_j)=0 at the independent evaluation vectors just chosen. They are independent, and for each j the restricted binary cubic is not forced to be zero identically because its line contains an auxiliary vector independent of all those evaluations. Choose a coefficient tuple in the intersection with all binary cubics nonzero. Slight perturbations of the tuple give a root near each prescribed v_j (continuity of roots of a nonzero binary cubic, even if the initial root is multiple). For generic nearby tuples all the binary cubics have simple roots and avoid the finitely many nongood points on their respective lines: the restricted cubic system is full and each λ_j nonzero. The evaluation-vector independence persists. Existence of such a root selection is a constructible condition in C (projective point incidences and rank inequalities). Since it contains a Euclidean open it is a generic condition in C.
+
+Now suppose some fixed auxiliary K2,K3,s2,H2 have R_v∈F_v at every good simple critical root with F_v rank-good and v∉K3. Choose a root selection at the fixed λ_j with independent cubic evaluations. At least m of its indices are F_v rank-good and v∉K3 by the bad-line bound. On any m such indices, for each fixed v_j and aux data, R_vj ∈ F_vj imposes r−k−1 independent linear conditions on C(v_j), since F_vj has dimension k+1. Cubic evaluation on these m independent F3 vectors is surjective component by component, so these conditions are jointly independent linear conditions on the coefficient tuple C. Allow the selected m points to vary on their fixed projective kernel lines (dimension ≤m), and allow all auxiliary parameters K2,K3,s2,H2 (dimension ≤P0). The resulting constructible C locus has codimension at least
+m(r−k−2)−P0>0.
+Only finitely many subsets of indices are involved. This calculation does not require the C-root constraint separately: membership already entails C_λ(v)=0 for the critical λ, and allowing arbitrary points on the fixed lines only enlarges the bad incidence. Thus for general C no correlated auxiliary data can have the asserted failure at all good roots. We have a critical simple root v with F_v rank-good, v∉K3, R_v∉F_v, as claimed. This also justifies the use of the coefficient-size gate (B); no independent choice of the other slices' quadratic jets is used.
+
+## 8. Contradiction at the good critical root gives the actual last rank
+
+At that v, the corank-two H_λ kernel contains v, and the simple root condition gives C_λ(v)=0 and some w0∈ker H_λ with dC_λ(v)(w0)≠0. Since H_λ v=0, λ annihilates F_v and R_v (the latter by C_λ(v)=0). Thus it annihilates F'_v. The other good conditions of §5 show that the linear-map containment of §4, if generic rotation failure held, specializes to THIS v. Pair it with λ and evaluate at w=w0. All terms in F'_v vanish. The right-side H_Q(w0)k3 and P_Q(v,w0) vanish because H_λw0=H_λv=0. In J_v, the two correction terms involving H_Q(v) and H_Q(w0) also vanish for the same reason. It follows that dC_λ(v)(w0)=0, contradicting the simple binary cubic root.
+
+Therefore the hypothetical generic rotation failure is impossible. For some actual generic velocities v,w the full leading directional rank 2L−3, the two radial repairs, and the normalized rotation repair provide 2L independent quotient directions. Their leading determinant persists for the true nonzero small epsilon paths as in §2. With the 3 grouped slices and their 6 added pure lines the actual rank is exactly
+3(M−q)+2L=3γ+(3t+2)(L+3),
+the lower expected rank. At the upper critical rank grouping t+1 points per basis slice fills, giving all ranks.
+
+These arguments leave room-one q cases where gate (A) fails, and any format failing the explicit size or critical cubic-span gates, honestly unresolved by this result. The point is a uniform genuine rotation repair under explicit higher-jet dimension conditions, rather than asserting general independent projected Hessian matrices. Secondary audit should especially check the generic root-selection dimension argument of §7, the saturation step §4, and the actual normalized skew derivative formula §2.
