@@ -60,3 +60,5 @@ Verified arbitrary-a true floor band a≥4000,b≥a,16≤t,c<2b; controlled smal
 03:47 JST true arbitrary odd-axis two-extra lower gate improved to R≥max(7,2b−4), independent math PASS; small room/upper open.
 
 03:55 JST gap-two aspect a=2C+2,C≥3,b=Ct,c=(C+2)t all ranks expected for all sufficiently large integer t, alongside adjacent and even-square prior. Broader signed negative true floor exact gates independent PASS. Even product multi-surplus real axial and conditional upper base. Global proof open.
+
+04:03 JST all a≥100000,24a≤b≤a³/65,L<c strict true lower; extreme wide b beyond also all above narrow seam, exact residual ledger. General rational G/D proof and symbolic ratio family b:c=(M−1):(M+1) eventual all ranks under C/R integer conditions. Odd W conditional all-parity transfer now includes audited n1 base. Global AOP open.

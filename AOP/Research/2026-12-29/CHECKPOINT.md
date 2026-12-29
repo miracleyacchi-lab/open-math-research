@@ -1,2 +1,2 @@
-# Checkpoint 0156
-2026-12-30 04:02 JST. Exact corollary R(M−1)=C(M+1),M≥2,C≥M+1,R integer meets root-audited G/D Upper/Lower gates; root arithmetic PASS, eventual all-rank rays, not all aspects. Preserve f1 actual normal and corrected wide-seam V2 sources pending independent checks. No global AOP or Lean.
+# Checkpoint 0157
+2026-12-30 04:03 JST. Independent written corrected Folded wide-seam V2 PASS and updated main ledger. Entire long-third lower for a≥100000,24a≤b≤a³/65, very-wide shoulder/slab residual explicitly limited; not all c or upper. General G/D ratio families and exact prior results retained. Global AOP open, no Lean.
