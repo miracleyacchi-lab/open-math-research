@@ -1,0 +1,2 @@
+# Checkpoint 0224
+Final independent q1 odd-width mathematics audit with required disjoint metric reserve patch. Both signs under exact stated parity and large width gates. W33 both parity actual fixed g1 seed transfer and strict all-high synthesis documented; equal-upper/low excluded. New mixed Gram generic section and mixed two-type h6 family conditional/candidate documented without full relaxed or global scope. No Lean.

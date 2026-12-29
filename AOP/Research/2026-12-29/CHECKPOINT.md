@@ -1,2 +1,2 @@
-# Checkpoint 0223
-Both literal high g1 W33 actual seed minors independently verified: odd rank188 det2, even corrected rank3562 det1 over GF7, all exact pivots match. Preserve initial duplicate data separately, no defect claim, no low/equal or arbitrary transfer claimed in this checkpoint. No Lean/global AOP.
+# Checkpoint 0224
+Final independent q1 odd-width mathematics audit with required disjoint metric reserve patch. Both signs under exact stated parity and large width gates. W33 both parity actual fixed g1 seed transfer and strict all-high synthesis documented; equal-upper/low excluded. New mixed Gram generic section and mixed two-type h6 family conditional/candidate documented without full relaxed or global scope. No Lean.
