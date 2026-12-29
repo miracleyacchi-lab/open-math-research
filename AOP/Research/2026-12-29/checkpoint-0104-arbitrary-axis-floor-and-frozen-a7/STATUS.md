@@ -1,0 +1,3 @@
+# General priority and frozen earlier evidence
+
+Primary new theorem is the arbitrary minimum-axis (not fixed min7) signed-floor band a≥7,b≥400a,t≥26,c<2b, no finite seeds, proof pending independent mathematical audit. All a7 proof and exact fixed rank logs included here were completed before the user redirected the research; preserve without further width enumeration. a7 first/second gaps and near-diagonal full claims still pending proof acceptance; native actual finite evidence 36/45/149 ranks passed as reported. Do not count a7 full classification or new local width progress. Next research must address general a and general AOP reductions. No H3 Lean run.
