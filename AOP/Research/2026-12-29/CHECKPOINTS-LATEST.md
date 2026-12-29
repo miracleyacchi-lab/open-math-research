@@ -279,3 +279,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0309 3e65690c767e50356deb37fb1494e5be2490e5a3 18/18 root secondary star, many receiver and independent two-core. 0310 root three-scale large fixed product all ranks, independent fractional pair, new certificate/mixed candidates.
 
 - 0310 9d8c1e631349288eaa85bfb5779afff3162a57cb 26/26 verified. 0311 direct owner, C1/C2 all lower and low-k curve boundary root PASS, candidate mixed relaxation.
+
+- 0311 63faa86e91779b45cf364f5de5d010c2160cce2f 22/22 verified. 0312 FINAL independent near-full fixed quadratic all slopes and pure c≥2.

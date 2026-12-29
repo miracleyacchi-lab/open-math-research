@@ -1,2 +1,2 @@
-# Checkpoint 0311
-Root mathematical PASS any-owner near boundary, all C1/C2 one owner lower slacks, true projective curve boundary. Other candidate source status preserved. No global proof or Lean. H3 paused.
+# Checkpoint 0312
+FINAL independent mathematical PASS of fixed quadratic near-full all-residue theorem with both corrected constants and true automatic pure c≥2 dimension gate. Parent source immutable0308 and corrigendum2 0311. No full AOP or Lean; H3 paused.
