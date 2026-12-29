@@ -1,0 +1,82 @@
+name: H3 actual native LLR high-right 7–184 width3499 exact new graft only
+on:
+  push:
+    branches: [research/rect-h3-global-lean-plan-20261219]
+    paths:
+      - CI-REMOTE/Triggers/u2-native-llr-seven184-graft-only-once-dec29.txt
+concurrency:
+  group: h3-native-llr-seven184-graft-only-once-dec29
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  actual-native-llr-seven184-final:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    env:
+      CAPSULE_ID: u2-native-llr-seven184-graft-only
+      CAPSULE_COMMIT: 'cf025878bc161ce8c3ebd422c7a909892b7bb27b'
+      CAPSULE_PATH: CI-REMOTE/launch-exact-actual-native-LLR-seven184-only-latest-dec29.sh
+      CAPSULE_SHA: '792dee3ad972e70dea21f493bf56290402aeed3b020268e7d92fc20af76390a0'
+    steps:
+      - name: Exact unique activation and immutable launcher
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          test "$GITHUB_REPOSITORY" = miracleyacchi-lab/open-math-research
+          test "$GITHUB_REF_NAME" = research/rect-h3-global-lean-plan-20261219
+          raw=https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 2 "$raw/$GITHUB_SHA/CI-REMOTE/Triggers/u2-native-llr-seven184-graft-only-once-dec29.txt" -o "$RUNNER_TEMP/native-LLR-seven184-activation"
+          printf '%s  %s\n' '37c4264e971dbf86b935d86db45702e864acfdc6fbab75837c640d829f82f04c' "$RUNNER_TEMP/native-LLR-seven184-activation"|sha256sum -c -
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 2 "$raw/$CAPSULE_COMMIT/$CAPSULE_PATH" -o "$RUNNER_TEMP/native-LLR-seven184-math.sh"
+          printf '%s  %s\n' "$CAPSULE_SHA" "$RUNNER_TEMP/native-LLR-seven184-math.sh"|sha256sum -c -
+      - name: Exact cold current previous raw and ABC only restore, new LLR stock kernel, saved raw audit and independent K
+        id: math
+        timeout-minutes: 105
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          bash "$RUNNER_TEMP/native-LLR-seven184-math.sh"
+      - name: Collect exact accepted native candidate only
+        id: collect
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          s="$RUNNER_TEMP/actual-native-llr-seven184-source/publish-only-actual-native-LLR-seven184-dec29.py"
+          if [[ ! -f "$s" || ! -f "$RUNNER_TEMP/h3-native-LLR-seven184-actual-accepted/RETURN-READY.json" ]];then
+            echo ready=0 >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          python3 "$s" --collect
+      - name: Fallback actual accepted archive only
+        if: ${{ always() && steps.collect.outputs.ready == '1' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        continue-on-error: true
+        with:
+          name: h3-native-llr-seven184-actual-accepted-${{ github.run_id }}
+          path: ${{ steps.collect.outputs.accepted_dir }}
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+      - name: Independent exact receipt check without token
+        id: precheck
+        if: ${{ always() && steps.collect.outputs.ready == '1' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          python3 "$RUNNER_TEMP/actual-native-llr-seven184-source/publish-only-actual-native-LLR-seven184-dec29.py" --check-only
+      - name: Append exact accepted native candidate only and immutable full readback
+        if: ${{ always() && steps.collect.outputs.ready == '1' && steps.precheck.outcome == 'success' }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 "$RUNNER_TEMP/actual-native-llr-seven184-source/publish-only-actual-native-LLR-seven184-dec29.py" --publish
