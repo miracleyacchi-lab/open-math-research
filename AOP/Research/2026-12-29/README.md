@@ -124,3 +124,5 @@ Verified arbitrary-a true floor band a≥4000,b≥a,16≤t,c<2b; controlled smal
 05:50 JST threshold reduced to a≥1000: independent mathematical true floor on all strict sorted balanced rectangles, all aspect. Together prior exact FIRST_1000 ceiling and already independently accepted square/diagonal/inclusive/unbalanced laws, all sorted three-factor rank classification for min≥1000. Not unrestricted AOP.
 
 05:54 JST arbitrary residual slopes now independent mathematical PASS under broad quantitative actual chart gates. In pure format choose any vector dimension c≥2; other projective dimensions sum L and maximum h. If L≥10^6c⁴ and h≤L/(100c²), all expected secant ranks hold, arbitrary factor count and individual dimensions. Outside this exact sufficient regime global AOP remains open.
+
+05:58 JST odd single-factor actual axial independent restricted audit (odd m≥7, only primal transfer), 5 local fractional-degree literal occupied/empty rectangle types GF1009 independent rank75/pivots identical, finite regression only. Required q1 odd-width disjoint metric reserve correction frozen; independent final audit incoming, do not infer unsupported parity regimes.
