@@ -171,3 +171,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0255 2bc1f592400032bfc940a1f3cc50528a6afe8cca 16/16 final square182. 0256 quotient queue literal regression, unequal external channels, exact partition budget candidate.
 
 - 0256 d04dce2a9521fd2111b03d002426ef4ce73cb166 22/22 variable quotient and interior candidate. 0257 variable pure packet root independent theorem, unconditional nearcritical upper independent, two unequal actual internal seeds/other candidate custody.
+
+- 0257 1d2c2ef00eede0e6f6904f2cdff34c5bb101cc4d (32/32) variable pure packet and near-critical upper. 0258 punctured symbolic all-ratio perfect family root proof and other candidates.
