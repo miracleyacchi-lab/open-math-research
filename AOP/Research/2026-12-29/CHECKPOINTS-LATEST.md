@@ -205,3 +205,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0272 8e96357c1f57fd9290a12aa6eb8c987e1eca257d independent deep balance/queue corroboration and a3 sufficiency. 0273 arbitrary H second-order graph root independent proof PASS.
 
 - 0273 a29974aa28a868d58c0f06e8af4ead30cfb19bc8 arbitrary H projected exact root PASS. 0274 heterogeneous balanced proof and arbitrary-section relative isotropic root PASS.
+
+- 0274 37ad68d7707cd01fd0b4602d30705223c9feddc5 heterogeneous perfect and relative isotropic root PASS. 0275 independently accepted half-balance all slopes/ternary union/practical c5/6 and a3/outside density root PASS.
