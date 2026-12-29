@@ -1,2 +1,2 @@
-# Checkpoint 0165
-2026-12-30 04:17 JST. Final independent all-d linear width synthesis PASS h≥5 fixed r=N−S−h expected rank for every d, h≥6 critical floor/adjacent upper all secants under physical A≥2h+2,B≥h+1,C≥2; exact e1 and K<e gates. Root exact final long-third union PASS all a≥100000,a≤b≤a³/65,L<c strict floor and narrow very-wide residual. Pooled arbitrary factor dimensions S≥3h+3 source draft pending audit. AOP global open, no Lean.
+# Checkpoint 0166
+2026-12-30 04:19 JST. Independent pooled m≥4 arbitrary base dimensions,S≥3h+3, h≥5 fixed rank all d and h≥6 critical all secants PASS. Independent final long-third lower union corroboration. Updated main ledger. Preserve eleven-factor all fixed-gap and odd-width square candidates pending audit. Not full balanced/global AOP. No Lean.

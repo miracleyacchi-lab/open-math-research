@@ -119,3 +119,7 @@ SevenRoom independent PASS: exact combined B_i rational right sections bound aux
 04:09 JST f1 exact AB grid-normal perturb full-spark and Gale both signs; fixed high-gap arbitrary min≥27 actual base/child/split all-rank; c5 j2 all rooms actual conditional jets/critical divisor/row-extension projection; universal K>e cross Gale exact rank induction repeated pair → Möbius actual H rows → principal/odd κ2 repair → physical moment normalization. K=e pending. All actual source/audit proofs, no verified Lean.
 
 04:10 JST min≥27 all fixed gaps synthesis independent PASS including actual odd low equal-capacity child A2 graph rank/capacity, real singleton split and induction, true long-third same δ0=w−1 base. No 6D or unsupported 3factor low floor dependency.
+
+04:18 JST final long-third floor exact union and bounded-normal per-f fixed-rank both signs. Universal K>e cross + K=e exact shared row + K<e/e1 prior source gates → actual all partial widths and full h independent alternative core opens → independent adjacent h−1 true critical all secants under linear physical widths. Root odd even-width actual polynomial minimal receiver floor independent. Pooled widths still candidate; no Lean execution.
+
+Pooled arbitrary widths S≥3h+3, m≥4 actual base factors, independent PASS. Actual Hall source-pool assignment and original Segre monomial/derivative preservation, concentrated fallback, genuine tail/omitted marks. Both h and h−1 independent, all d fixed rank under h≥5. No virtual tensor factors or unverified projection.
