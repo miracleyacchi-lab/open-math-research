@@ -223,3 +223,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0281 6adfe95669b2393c863a448d143acdac49c3a783 tiny161 independent code+log. 0282 a3 opposite Gale joint root PASS, c=A far window addendum.
 
 - 0282 d8031138bfc3f3bab66249acb4b2c74d67f53709 opposite Gale joint PASS and c=A. 0283 swapped affine all rank root PASS and threshold-free short candidate.
+
+- 0283 54815583dab9c5ede3e8aa0264a4bfe94eefa6ae opposite swapped affine PASS and short candidate. 0284 FINAL independent all three-factor min161 rank classification paper-level PASS.
