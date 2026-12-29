@@ -155,3 +155,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0247 d281795a98753eebc87ef7d516be4a6ae4131eb3 40/40 dense practical/bipartite independent and root early250, all3 local exact. 0248 full all3 diagonal mixed candidate source and root preliminary review.
 
 - 0248 2312b6ae216c43d497313b50cda92301d4aaf697 16/16 full all3 candidate. 0249 final concurrent all-t two-type independent, single-even-axis double-chain perfect ray candidate.
+
+- 0249 cf5a60bb2a8f1e9921c74b25a64a7faae1515bc9 16/16 concurrent all-t two-type PASS. 0250 FINAL independent all near-boundary fixed R_h 1..S−2 full no-width, exact critical coverage, single-axis ray root and other candidates.
