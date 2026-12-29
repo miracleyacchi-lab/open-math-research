@@ -122,3 +122,5 @@ Verified arbitrary-a true floor band a≥4000,b≥a,16≤t,c<2b; controlled smal
 05:45 JST all one-shared offsets c=bj+2, every b≥1,j≥3, both critical sides/all rooms independently audited under broad explicit actual-chart gates. New arbitrary multi-shared induction is only a candidate. Global AOP open.
 
 05:50 JST threshold reduced to a≥1000: independent mathematical true floor on all strict sorted balanced rectangles, all aspect. Together prior exact FIRST_1000 ceiling and already independently accepted square/diagonal/inclusive/unbalanced laws, all sorted three-factor rank classification for min≥1000. Not unrestricted AOP.
+
+05:54 JST arbitrary residual slopes now independent mathematical PASS under broad quantitative actual chart gates. In pure format choose any vector dimension c≥2; other projective dimensions sum L and maximum h. If L≥10^6c⁴ and h≤L/(100c²), all expected secant ranks hold, arbitrary factor count and individual dimensions. Outside this exact sufficient regime global AOP remains open.
