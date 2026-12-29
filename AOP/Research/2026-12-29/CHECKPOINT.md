@@ -1,2 +1,2 @@
-# Checkpoint 0191
-Independent direct δ=p true floors both widths, fixed odd p≥7/even p≥10 and actual near-half; full concentrated h-slot all t residues independent PASS. Ell4 even/odd synthesis and new signed long-third a≥30000 candidate manuscripts archived; final audits pending. No global AOP or Lean.
+# Checkpoint 0192
+Independent PASS all fixed W ell≥4 arbitrary dims≥2, uniform quadratic all gaps/all ranks; odd W ell≥3 same. Exact even-only nearhalf and full ell4 synthesis. Concentrated full independent PASS, partial separate. No full AOP/Lean.

@@ -88,3 +88,5 @@ Verified arbitrary-a true floor band a≥4000,b≥a,16≤t,c<2b; controlled smal
 04:57 JST grouped many-factor distinct-site offsets c=bj+1 arbitrary b≥2,j≥2, both critical signs including perfect, independently audited under explicit broad actual-chart conditions. Even fixed four-small-factor W low gaps now all ranks eventual; high separate. Full AOP open.
 
 04:59 JST for any m≥3 physical base factors, S≥h+2 and S≡2 mod h, fixed rank R_h=N−S−h expected for every last dimension d, no wide axis requirement, root independently checked actual mixed-type construction. General all residues/global open.
+
+05:02 JST any four or more fixed small factors each dimension≥2, all δ≥0 and a≥K_W(δ+1)^2, all expected ranks; independent mathematical PASS. Also every odd product of ≥3 small factors same result. General even three smaller factors and smaller counts still open, no global AOP.
