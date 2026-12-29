@@ -129,3 +129,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0234 5885f8f2786448d25c84d932b3727c529f016a72 28/28 final independent relaxed h theorem and other drafts. 0235 root rectangular algebra, proportional rational ray candidate and W33 unified manuscript.
 
 - 0235 a88e91febc80b37c7d2c969a991ef68fc3f64f82 18/18 root rectangular max, proportional rays and W33 manuscript. 0236 final W33 all-gap independent + ALL fixed grouped ell≥2 quadratic union, cubic and other candidates.
+
+- 0236 1bcaefa0456fc5f72b1c3c9bc09ef647a56a8f4a 24/24 complete fixed grouped ell≥2 quadratic union; cubic and other candidates. 0237 final cubic size gate independent, canonical400 root source review, proportional block feasibility candidate.
