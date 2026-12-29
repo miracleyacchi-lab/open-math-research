@@ -1,0 +1,34 @@
+# Independent audit: arbitrary-axis one-shared LOWER joint-fiber theorem
+
+Verdict PASS (characteristic-zero mathematical argument, conditional only on previously independently audited dependencies). No Lean verification or unrestricted AOP.
+
+Read and matched actual dependency notes:
+- AOP-AllFactors-ArbitraryAxis-OneShared-Upper-Induction-Proof.md §§1–5 (retains genuine grouped plus one shared point fill, not merely unrestricted generic rank);
+- AOP-AllFactors-MixedBinary-CommonDirection-Terminal-Proof.md (binary common direction upper);
+- AOP-AllFactors-OddUpper-Hessian-Uniform-Proof.md §§2–3 (stationary fixed-E lemma and actual osculating injection);
+- AOP-AllFactors-OddBroad-Collision-Nonrational-Fibers-Proof.md (earlier jet fiber/leading image approach).
+
+## Actual grouped and joint Grassmann dominance
+t≤M/(L+c)≤M/(L+2), g≥M/(L+1), so g−t≥ M/[(L+1)(L+2)]>(L+2)^2>e2 under M≥(L+2)^4. The actual stationary lemma therefore gives t+1 independent generic Y tangents and E2(u)∩S1=T_u. The pure-line addition and joint nonempty rank-open arguments are legitimate in the same parameter space. A_i has dimension M−q−1.
+
+Delete u from other groups' simple common inputs: c−1 chosen-axis state, γ'=γ+t−1, q'=q+1. Smaller-axis upper bound is exactly the hypothesis k(q+c−k)+k−1 on 2≤k≤c−1; for binary terminal L≥2q+3⇒ 2(q+1)<L. Thus actual upper grouped+shared fill at u gives combined first jets B_2,...,B_c surjective onto (C^{q+1})^{c−1}, not merely independent marginal conditions.
+
+In joint span map varying one U_ℓ, base A_i^0 has dim M−t−q−1, projected t marks independent. For each projected marked line p_j, derivative target Hom of that line into V/A_i for all c−1 target Grassmannians is the genuine joint projection of T_{p_j}. Deleting just p_j from the common lines gives again exact smaller-axis shared theorem. All t derivative components onto; hence joint Grassmann differential surj and map dominant for general fixed other tuples. Simultaneous rank opens justify generic fixed fibers. The prior osculating injection E2(u)/T_u into V/A_1^0 survives adding generic remaining lines; slack ≥t+q+1−e2+L+1≥0. For i≠1,ℓ, Tu∩A_i^0=Cu by independent t+1 tangents and remaining lines, slack t+q+1−L≥0. Restrictions of general annihilator planes to these injected spaces are dominant on their respective Grassmannians (lift by sections). The available mixed quadratic jet dimension Σ n_i n_j≥3L²/8 > q+1; linear jet dimension L≥q+1. Thus the jointly general Q and c−2 B_i planes are legitimate, without any additional genericity assumption on the omitted B_ℓ.
+
+## Restricted generic linear subspace and uniform collision
+Fix separately projective c−2 linear values. W_y is the linear preimage of their lines, dimension ℓ=L−(c−2)q, generic jointly with Q: a fixed projective vector condition in each independent basis-variable linear map imposes q freely variable linear equations; full restriction target Grassmann dominance gives general W_y. All relevant conditions basis invariant and transfer via finite joint opens to general fixed marks/target values. The remaining B_ℓ|W_y surj by combined B surj (take the other B values zero). n=ℓ−q−1≥1, ℓ≤2q from cq≥L and lower inequality.
+
+The off-block quadratic base consists exactly of one-block supports. h≤L/4≤(c−2)q ensures general projective W_y misses all these subspaces. Base-free generic q+1 equations imply projective zero fiber dim≤n−1; every affine fiber dim≤n since any positive-dimensional affine component's closure at infinity has dimension one less and lies in homogeneous projective zero fiber. At any nonzero x in W_y, support≥2. The derivative of all mixed monomials has kernel0 for ≥3 support blocks, and dim1 for exactly2 (pair equation gives per-active-block proportional coefficients, pairwise sums0; inactive velocity zero). Hence restricted rank e≥ℓ−1. Generic q+1 forms can have arbitrary linear functionals on this image. Rank≤n has determinantal codim (q+1−n)(e−n)≥(cq−L+2)q≥2q≥ℓ>dim P(W_y). Incidence projection gives uniform rank≥n+1 everywhere nonzero for generic joint (Q,W_y).
+
+Actual same-value collision: normalize Bℓ(w)=Bℓ(v), w=v+k, k∈kerBℓ|W_y dimn. If Q(w)=α Q(v), α≠1, completing square as in note gives at most n-dimensional v-solution fiber, total≤2n+1≤ℓ−1. If α=1,k≠0, dQ_k(v)=−Q(k), rank≥n+1, total≤ℓ−1. Thus genuinely generically one-to-one over fixed conditioned values even with correlated omitted B_ℓ. The full map separately projectivizing all c jets is hence generically one-to-one, birational onto L−1-dim leading image, not merely birational after losing ratios.
+
+## Nonrational fiber comparison and upper
+Fixing Q projective value in restricted W_y imposes q generic linear combinations of q+1 generic restricted forms. Base-free Bertini gives smooth complete intersection Z dimension n≥1, nonempty by positive-degree intersections; connected by standard Koszul/intermediate projective cohomology and thus irreducible. Remove full Q base dim<n and conditioned B-zero hyperplanes, retaining dense open on general fiber (Q projective map dominant). Adjunction K_Z=O_Z(2q−ℓ)=O_Z(cq−L), nonnegative, yields nonzero regular top form and nonrationality.
+
+Leading images of genuine evaluation map Ψ at u from U_1 and z from U_2 achieved by actual product paths, both birational onto irreducible leading image dimension L−1. If total image dim L−1 they coincide with total S. Project to the same c−1 coordinates omitting coordinate1: at u all linear, generic fiber linear P^n; at z restricted quadrics + c−2 linear, generic fiber the nonrational smooth CI above. Full birational maps to same S give birational over same product target, with dense opens restricting nonempty on general irreducible dominant fibers. Contradiction, so dim S=L. Characteristic0 actual Ψ differential rank L, and adding genuine shared full point gives c(M−q)+L=cγ+(ct+1)(L+c). Room cq−L≥0,<L+c under exact bound.
+
+For ct+2 split blocks d=1,c−1 each d t+1 actual full marks. Received common budget γ_i=γ+(c−d)t+1, effective M−γ_i=t(L+d)+q, q'=q−1. Note cq≥L≥(c−1)q+2c−3 forces q≥2c−3, so q'≥2; no unproved q'=0 boundary. The upper one-shared hypothesis holds for smaller block (weakened index bound); singleton independent t+1 tangents plus pure lines fills since q≤L+1. Shared block rank opens simultaneously valid. Hence all ranks, by deletion/extension modulo fixed common directions.
+
+Infinite nonbinary mixed family arithmetic verified: K=(3^(2p)−5)/4≡1 mod4p by Fermat/9^odd mod16, E=K−2, 3M≡1 mod D_c, remainder (D_c+1)/3, q=(L+1)/3, lower room1. Large-size assumptions clear from E≥8p. Pure first binary split obstruction d R'=x+L_j(xs−dk), total room1, R'∈{0,1}, would force L_j dividing x or d−x with 0<x<d≤L_j. Thus exact proof covers these stated formats beyond eligible first pure split, without general unrestricted remainder claims.
+
+No substantive gap found in new proof or its exact dependency use.
