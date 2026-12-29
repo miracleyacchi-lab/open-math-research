@@ -1,2 +1,2 @@
-# Checkpoint 0247
-Independent practical dense-terminal and small chosen axes all-ranks theorem, mixed bipartite all widths all-d under exact physical and residue constraints. Root all early250 actual source/arithmetic review, whole threshold250 upper half pending. All3 literal exact GF local diagnostics, proposed general geometry not accepted. No Lean/global AOP.
+# Checkpoint 0248
+Exact proposed all fixed near-unbalanced R_h proof manuscript, local literal and physical common velocity preliminary root checks; final independent audit pending. No new full-layer or global AOP claim. No Lean.

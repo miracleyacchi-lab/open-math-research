@@ -151,3 +151,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0245 e910506adbbced9e194b66765aaf74cf718ae603 16/16 general even actual far-perfect seed. 0246 independent corroboration appended and threshold250 8492 exact scalar checks.
 
 - 0246 f01b28d07bbe4af6df4a51e6727a7da513d394cc 24/24 far-perfect corroboration and scalar250. 0247 final dense practical / mixed bipartite all widths, root early250 all positive gap review, all3 literal cube candidate.
+
+- 0247 d281795a98753eebc87ef7d516be4a6ae4131eb3 40/40 dense practical/bipartite independent and root early250, all3 local exact. 0248 full all3 diagonal mixed candidate source and root preliminary review.
