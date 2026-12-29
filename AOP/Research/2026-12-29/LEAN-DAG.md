@@ -27,6 +27,13 @@ For nonempty finite index type of sorted dimensions (n_i)≥2, define (Jum = ∏
 | TERNARY12 / Fourier | finite syndrome partition, group action/characters, exact shared real (or mod prime) physical tangent, full orbit/residual equality, fixed modulo minor, characteristic zero lift; no unknown global filling without exact critical certificates |
 | LOWER/UPPER drafts, bidiagonal/multichain | verify exact stated witness hypotheses and keep partial vs unconditional separate. |
 
-## 4. Reproducibility 
+## 4. New proof dependencies (00:28 JST)
+- Low-k2 shared receiver: actual scalar graph normal basis, donor-to-receiver quotient, private disjoint blocks, same-donor alternate plane inequality, exact rank-3 shared plane span; finite determinant witnesses and label-permutation open intersection. All-rank via true slack3; gap4 uses balanced three-factor extra argument.
+- Noncyclic physical target capacity: integer Hall/maxflow theorem or directly supplied adjacency certificate, correctness of sign criterion and DP reachable sums (no need to trust search). Exact chart topology and genuine first-order perturbation.
+- Singular own pole: scalar zero-fiber monomial divisibility, regular chart tangent limits, field-rational coefficient residues, iterated Laurent determinant selection and exact parity/spare arithmetic.
+- Odd broad: characteristic-zero algebraic geometry of shared evaluation, actual Grassmannian span dominance, fiber dimension theorem, smooth complete intersection/Koszul and adjunction, nonrationality via global top form, birational comparison; isolate into explicit formal goals rather than assume. Proposed all-remainder blowup argument would need blowup/linear-system/Bertini dependencies as separate verified lemmas.
+- Ternary mixed format: finite block alphabet, H/L feature bijections/orthogonality, character projection exact over GF7, actual tangent generator equality, explicit literal minors both sides, generator proof separated from fixed cert check.
+
+## 5. Reproducibility 
 Initial research uses previous pinned Lean 4.33.1 and mathlib 0df444a360eaa60ab8c11cda51a86af692955474 as a possible compatible baseline, not a requirement to overwrite existing project. Preserve research Git branch immutable commit references and SHA256SUMS. No local-only proof counts. Use only standard Lean axioms propext/Classical.choice/Quot.sound if later formally verified, strict compiler + exact type + axiom and independent kernel audit. Finite field checkers that use inferred nonzero pivot can be formalized by a certificate consuming literal input, exact evaluation and determinant calculation; absence of a passing certificate is not a proof of failure. 
 `RESIDUALS.md` and the chronological audit records distinguish mathematical results and unreviewed drafts. This document is a plan for later Lean; no service actively executes Lean now. 

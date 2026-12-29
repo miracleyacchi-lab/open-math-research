@@ -1,4 +1,4 @@
-# AOP remaining mathematical obligations — 2026-12-30 00:01 JST
+# AOP remaining mathematical obligations — 2026-12-30 00:28 JST
 
 STATUS: full AOP Questions 6.3/6.6 not proved; no new Lean verification yet. Existing H3 remains paused and cannot be used as unconditional global source. All ranks = exact classification, not proof of identifiability. New-family priority not claimed. Each theorem is precise about source assumptions and explicit witnesses.
 
@@ -14,6 +14,16 @@ STATUS: full AOP Questions 6.3/6.6 not proved; no new Lean verification yet. Exi
 - (2,q…q) with q≥9, q≡1 mod4, q+1 copies of q: all ranks by grouped filling, exact excess2 and imported invariant lower bound.
 - Low-rank and small finite format checks are complete for their precise stated scopes only; no inference to unbounded rank. Exact original exceptional families and ranks audited by primary sources; source ledger LITERATURE-AUDIT.md.
 - H3 existing Lean 4/9 native core accepted, external exact992 report still unverified in this context. Source-dependent use of existing middle-divisible collision theorem and FOUR paper results is flagged separately.
+
+## Additional exact mathematical closures through 00:28 JST
+- All-rank three-factor (4,d,d+1), d≥4: independent proof of true floor (r=2d−1), slack3 floor-to-ceiling; root GF1009 core and (4,6,7) true tangent rank165 replay. Perfect (4,d,d+2) was already in user's pencil-seed-rank proof; prior source not relabelled new.
+- Three-factor (4,14,29) all ranks and (4,14,28) ceiling36 by noncyclic physical target graph, exact finite Hall/matching capacity theorem. Actual floor at (4,14,28) unresolved here.
+- Symbolic arbitrary-depth physical multichain (latest corrected proof), actual shared per-mark perturbation, sufficient floor width; sparse osculating generalization is pending independent audit.
+- All-order unweighted conormal general position at layers 5≤h≤2S−5 including h5/h6, true singular scalar pole exact independent audit. Does not prove unrestricted mixed weighted rank.
+- Heterotypic pair pole extends mixed eta2 packing from per-type congruence to aggregate residue, conditional on core theorem.
+- (9,3^8) all ranks: exact root replay using true physical anchors and 324×325 residual, floor/ceil ranks 59025/59049, minors mod7 nonzero 2/6. General m≥4 structural projection and invariant margin theorem are not full critical closure.
+- Binary-factor broad odd residue family: mathematical independent audit of actual shared-point stationarity/dominance, all relevant affine fibers, collision, nonrational general fiber. Exact all-rank criterion M≥D^4 and explicit remainder/size inequalities in PROOFS/ODD_BROAD_COLLISION_NONRATIONAL_FIBERS.md. Includes previous infinite room-one no-split family. Proposed all-remainder extension using a blowup is pending an independent audit; no count yet.
+- Root readback HEAD a025abbede65da72630905ad37fbd2e1b7666283, 19 files and 38 exact immutable/live readbacks. Prior HEAD 35e2a1e889951876b6b6d6cf13cd43fe4d961209 verified6/6; no Lean.
 
 ## Necessary new proof and research lanes
 1. Three-factor balanced interior c< R−floor(R/(L+1)), especially nonperfect floor r>b with arbitrary remainder and the corresponding upper critical. Existing matched normal constructions useful but do not cover intermediate q; robust extension to arbitrary k-matched normals under review.
