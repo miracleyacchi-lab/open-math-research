@@ -1,0 +1,21 @@
+# Relative isotropic mixed Gram compensation for EVERY fixed section E
+
+Status: proposed exact strengthening of MixedSectionSurjectivity-IsotropicDefect; independent audit requested. Unlike generic-section flag version, the section E here may be completely arbitrary/correlated (it is counted as part of fixed operator data). It gives no-h scalar cross codimension at small kernel dimension, but does not alone prove missing shared-gauge capacity or full AOP.
+
+Let V=direct sum V_i, dim L, max block h. Fix ANY E⊂V dimension r, and W⊂E dimension a. Let ell(W)=dim[(W⊙V) cap (direct sum Sym² V_i)], where symmetric product span W⊙V has dimension aL-binomial(a,2). Its actual mixed evaluation rank e(W)=aL-binomial(a,2)-ell(W). Claim if
+r >= 2a+2h,
+then each exact defect ell≥1 stratum in Gr(a,E) has codim>=ell, thus e(W)+relative codim>=aL-binomial(a,2). This is uniform every fixed E, not merely general E or those avoiding blocks.
+
+Proof by relative dual isotropic incidence. Put A=ann(E)⊂V* dimension L-r. A nonzero block-diagonal symmetric tensor T in W⊙V is a symmetric form of rank t on V* such that S=ann(W) (dim L-a) is isotropic and contains A. Necessarily t<=2a. For fixed T, if A not isotropic there are no such W. Otherwise let R_T=rad(T), quotient nondegenerate t-space, b0=rank of image of A there, isotropic so b0<=t/2<=a. Then A^perp dimension L-b0; since A isotropic, A^perp/A has dimension r-b0, induced radical dim r-t+b0 and nondegenerate quotient rank t'=t-2b0 (standard quotient of isotropic b0-plane's perpendicular by itself in nondegenerate t-space, directly verified). Actual S/A is an isotropic (r-a)-plane in this quotient. Correspondence W↔S/A identifies original Gr(a,E) with Gr(r-a,V*/A) of dimension a(r-a). First requiring S/A inside A^perp/A imposes exact codim (r-a)b0. Then within that Grassmannian the earlier fixed-form isotropic-extension count (see standalone lemma §2), with ambient L'=r-b0, missing dimension a'=a-b0, rank t'=t-2b0, gives additional codim >=(t'/2)(L'-2a')=(t/2-b0)(r-2a+b0). (If a'<0/no feasible planes, empty.) Sum
+(r-a)b0+(t/2-b0)(r-2a+b0)
+= (t/2)(r-2a)+a b0+b0(t/2-b0)
+>= (t/2)(r-2a).
+Thus uniform for every fixed T,A, no generic signature/subspace condition.
+
+As in standalone lemma, projective block-diagonal symmetric rank-t tensor family dim<=h t−1 (sum block rank variety dimensions). Vary T yields incidence of W and nonzero projective T in its block-diagonal kernel of dimension at most
+dim Gr(a,E)−1−t[(r−2a)/2−h] <=dim Gr(a,E)−1
+by r>=2a+2h. For fixed W with defect ell, fibre is entire projective space dimension ell−1. Hence relative codim exact defect stratum>=ell, as claimed. No flag incidence or E genericity needed, and block-diagonal within-block ranks all counted. This proof also works for arbitrary field algebraically closed char0.
+
+Application: fixed input r-plane Z and linear map A0|Z isomorphism onto any fixed r-plane E (no generic property), arbitrary fixed shifted matrix T0. Rank<=p<r of H A0|Z+T0 chooses a=r-p kernel plane W⊂E. Prescribing mixed H|_(W×V) costs e(W) independent equations for fixed W (possibly inconsistent). Vary W in Gr(a,E) by defect strata, total codim>=aL-binomial(a,2)-a(r-a)=a(L-r)+a(a+1)/2 when r>=2a+2h. Thus NO -a h loss in scalar cross spectrum for these small a even with arbitrary shared-correction image E and correlated operator parameters (uniform fixed-operator incidence). For larger a ordinary MixedSpan gate still available.
+
+For c5,j3 single gauge at h<=L/10, selected r columns of actual A_il define arbitrary E dim r≈.6L; scalar small corank a<=2D=8 with D4, condition r>=2a+2h trivially. Therefore the delicate lower intermediate endpoint in direct one-shared cross proof may use no-h bound without mutual-rank cases: ideal H-free margin .16 restored. On [D,2D] polynomial g with h=0, on [2D,r/2] old mixed h-loss margin at left much larger (g(2D)~2 times g(D)), upper low margin positive. This suggests a simpler replacement proof of FiveAxisJ3-HalfBalance-MutualCross, exact arithmetic to be checked separately, and may strengthen further balance regimes. This does NOT eliminate the need for actual source-excluded gauge (A_ll=0) to infer cross rank<=s/2; hence does NOT resolve fixed quadratic L all-j obstruction by itself.
