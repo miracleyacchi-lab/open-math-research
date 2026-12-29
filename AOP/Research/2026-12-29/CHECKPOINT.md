@@ -1,2 +1,2 @@
-# Checkpoint 0122
-2026-12-30 03:12 JST. Written independent PASS for ternary j1 odd-L endpoint, completes all ternary chosen-axis critical remainder cases under specified size gates. New t9 overflow proof source (a≥200,b≥a) pending independent audit. No whole AOP theorem or Lean.
+# Checkpoint 0123
+2026-12-30 03:14 JST. Signed t9 actual overflow independent PASS, all a≥200,b≥a true lower critical rank. Preserve arbitrary-axis one-extra, odd-W dual2 and scalar convolution sources as drafts. Scalar induction and coupled moment bridge conditional root audit verified, imported standalone seed audits outstanding. No global AOP or Lean.
