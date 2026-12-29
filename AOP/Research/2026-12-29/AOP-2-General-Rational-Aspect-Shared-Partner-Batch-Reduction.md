@@ -1,0 +1,25 @@
+# Shared partner reuse in larger paired-aspect donor transfer (true quotient batches)
+
+30 December 2026 JST. Strictly improves the genuine uniform donor/receiver reduction mechanism in AOP-2-General-Rational-Aspect-Ray-and-Uniform-Donor-Receiver-Reduction.md. No full O(a²) critical overshoot claim.
+
+Retain all rational-aspect notation and assumptions: per donor U=l(k+l),V=k(k+l),n0=kl, a owners each n0 marks and actual local rank full, cross rank square full. A receiver aggregate with r0L−K actual full seed is supplemented by K FICTITIOUS labels (x_ℓ,y_ℓ,z_ℓ) solely for cross coverage. We may choose their B span Y_fill and C span Z_fill with dimensions K_B,K_C smaller than K. Need augmented receiver/donor cross rank full with these particular filler restrictions. This is a true nonempty-open hypothesis, and can be witnessed by choosing these fillers among a coordinated full scaling geometry, fixing them, and varying the remaining receiver marks freely: cross rank remains a nonempty open in true receiver+donor variables and intersects the generic actual full receiver seed. Do not assume every arbitrary filler span works.
+
+As before select disjoint sets of B-tilted and C-tilted donor marks: per owner s_i,t_i, M_i=s_i+t_i≤n0. (May allow equality now, since no unpartnered neighbor needed.) Retain diagonal donor arms except A,C arms of B-tilted and A,B arms of C-tilted. Require the same explicit reduced-span gate
+    (l²+s_i)(k²+t_i) ≤ (a−1)n0−Σ_{j≠i} M_j
+for every i. It proves true diagonal donor full span by own row conormal dimensions and enough generic retained foreign pure A evaluations, exactly as previous theorem.
+
+## Batch allocation
+
+For a basis {w_β}_{β=1..K_B} of Y_fill, assign a disjoint batch of B-tilted donor marks to β. Require their C vectors' projections onto C_D/Z_i (dim k²) span for EVERY donor owner i, where Z_i span of its original n0 C marks. Since own marks project zero, sufficient purely combinatorial condition is at least k² batch marks from owners OTHER THAN i for each i. For balanced distribution a possible size T_B=ceil(a k²/(a−1)) (need check literal chosen owner counts obey it). These spanning statements are simultaneous nonempty rank opens: for a fixed i hold its Z_i fixed, any k² chosen other-owner C vectors free, projected pure vectors span, rank nonzero. Generically all old radial spans independent also.
+
+Similarly for each basis vector w'_γ of Z_fill assign disjoint C-tilt batches whose B vectors project to a spanning set in every B_D/Y_i, dim l². Sufficient each batch has ≥l² marks outside every owner i; balanced T_C=ceil(a l²/(a−1)). All B/C batches are disjoint and rank opens coexist with donor retained rank and receiver/donor cross ranks. No one mark counted twice.
+
+## Exact leakage from arbitrary A-arm, no relation partner or A perturb
+
+For B-tilted mark v in batch β, change its B vector y_v→y_v+η w_β (w_β in receiver B). Its actual A-arm direction for arbitrary x∈A is
+    x⊗(y_v+η w_β)⊗z_v.
+Subtract the diagonal vector x⊗y_v⊗z_v using the FULL retained donor diagonal span (unchanged by ANY tilts, since B-tilted retains only B-arm and C-tilted retains only C-arm). Divide by η≠0. Thus entire A⊗w_β⊗z_v lies in the true perturbed tangent span. No paired unperturbed u or separate A variation parameter is needed. Analog C batch gives entire A⊗y_v⊗w'_γ.
+
+In the donor-AC quotient (A⊗C_D)/S_AC,D = ⊕_i x_i⊗(C_D/Z_i), the A×batch-C directions span the ENTIRE quotient by the simultaneous spanning condition in every row. Hence the leakage of batch β spans w_β⊗((A⊗C_D)/S_AC,D). The donor B arms already occupy w_β⊗S_AC,D in the limit at η=0. The span of all β batches therefore recovers ALL fictitious receiver cross-arm directions x_ℓ⊗y_ℓ⊗C_D, even if many filler labels share the same Y_fill span. Reverse C-batch argument recovers x_ℓ⊗B_D⊗z_ℓ. Combine with original actual tangent columns at η→0, receiver seed own core full and augmented cross full, donor-donor and diagonal full. The true normalized leakage columns are present at every η≠0; a complete nonzero minor persists, giving full rank at r0m−K for every m≥L.
+
+Thus exact joint partner reuse has been justified, with one tilt direction shared across ALL filler labels through the radial quotient, rather than counting a separate unperturbed partner per filler. This potentially improves capacity from K(U+V) unpartnered pairs to roughly k² K_B+l² K_C tilted marks (with owner-self exclusions). For coordinate-balanced filler selection K_B at least K/(a k/(k+l)), K_C at least K/(a l/(k+l)); these can be much smaller than K. But for the full critical O(a²) correction the required tilted-mark count can approach (a−2)n0 (nearly all a n0 marks), and the conservative retained-diagonal gate generally then fails because too few donor arms remain. Hence the theorem improves legitimate capacity, but does NOT establish full critical reduction. Further work must exploit regular cross contributions of retained-but-tilted generators jointly, or different donor geometry; simple counting cannot discard their effects.

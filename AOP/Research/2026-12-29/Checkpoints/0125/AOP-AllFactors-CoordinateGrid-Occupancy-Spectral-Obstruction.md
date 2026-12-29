@@ -1,0 +1,17 @@
+# Coordinate-grid occupancy obstruction (method limitation)
+
+Use an arbitrary core Segre product Y0 with affine ambient M0 and tangent dimension D0, and a nonempty set of grid-only original factors (vector dimensions d_i≥2). Its cells are coordinate pure basis words v∈Π[d_i]; there are P=Πd_i cells and Hamming adjacency graph G, adjacency matrix A_grid, regular degree L_grid=Σ(d_i−1). The full product tangent dimension is D=D0+L_grid, ambient P M0.
+
+Specialize s_v full pure marks to each exact coordinate-grid word, with generic core components. Each local ambient cell receives the core tangent span at its s_v own marks (rank≤D0 s_v) plus one actual core pure simple line from each mark in each Hamming-neighbor cell. Thus local rank≤min(M0,D0 s_v+Σ_{w~v}s_w). Summed nominal contribution equals D s where s=Σs_v. For actual rank to be independent at lower expected rank, it is necessary that every cell be subabundant, i.e.
+(D0 I + A_grid) s_vec ≤ M0 1
+(componentwise). If τ_core(s_v) fails its nominal independent rank, equality cannot be rescued by other disjoint coordinate cells.
+
+At a pure perfect rank Ds=P M0, summing these inequalities gives equality in every cell. The linear system
+(D0 I + A_grid)s_vec=M0 1
+has constant rational solution (M0/D) 1. Each factor's complete graph K_{d_i} adjacency has eigenvalues d_i−1 (constant) and −1 (mean-zero). Tensor-product basis for the Cartesian/Hamming graph gives eigenvalues of D0 I+A_grid exactly
+D−Σ_{i∈S} d_i
+for subsets S of grid axes (multiplicity product of d_i−1 on selected mean-zero eigenspaces, positive). Thus if no subset S of grid axes has Σd_i=D, the matrix is invertible. The only occupancy is then the constant rational vector, impossible integral if D does not divide M0. No lower coordinate-word specialization with those core/grid axes can witness that perfect rank. This is not a defect statement for arbitrary pure marks.
+
+If the matrix *is* singular, nonconstant occupancy may be possible: any real solution is constant (M0/D)1 plus a vector in the direct sum of the zero-eigenspaces. Require nonnegative integers and local core independence to make this a valid terminal; singularity alone does not guarantee integer solutions. For near-perfect positive room R=P M0−Ds, introduce slack integer vector b_v=M0−[(D0 I+A)s]_v≥0 with Σ b=R. In the invertible case exact candidate occupancies are (M0/D)1−(D0I+A)^{-1}b; this finite slack test is a sound/arithmetic restriction, not universal. In the singular case b must satisfy the zero-eigenspace compatibility (orthogonality to the kernel, since symmetric), then integer nullspace freedom. These formulae capture all such local-grid occupancy decompositions.
+
+Allowed alternatives: use a different core or grid subset satisfying the spectrum condition/integer slack gate; choose nonconstant occupancies when nullspace permits and verify all local true core tangents + generic simple lines; or deform coordinate words into actual non-coordinate chosen-axis vectors so local cell subspaces genuinely couple, using the same-site radial/skew or separate-site circuit repairs. The last option leaves these restrictive local inequalities and requires a new actual tangent rank witness. Do not infer coupled rank from separate occupancy sums. For equal grid vector dimensions d, zero eigenvalue requires D divisible by d; for mixed dimensions the exact subset-sum criterion applies.
