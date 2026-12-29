@@ -105,3 +105,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0222 80fb0665dec49cec2564b6da0093dd5acb33ce5d 24/24 single-factor axial, fractional five literal regressions and q1 metric correction. 0223 W33 high g1 literal seeds and independent actual 32-bit exact minors.
 
 - 0223 967836843abd406e4c9fa55bea3ff4c6b67c1abc 30/30 W33 root exact both physical minors and raw provenance. 0224 q1 final independent audit, W33 strict high transfer source, mixed Gram and two-type candidate.
+
+- 0224 81553f03f06a31f7012e7ad381ca63edb2579d97 26/26 independent q1 odd-width, W33 transfer, mixed conditional sources. 0225 threshold400 components and arbitrary-order harmonic baseline (candidates; exact critical excluded).

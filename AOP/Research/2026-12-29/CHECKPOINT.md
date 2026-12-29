@@ -1,2 +1,2 @@
-# Checkpoint 0224
-Final independent q1 odd-width mathematics audit with required disjoint metric reserve patch. Both signs under exact stated parity and large width gates. W33 both parity actual fixed g1 seed transfer and strict all-high synthesis documented; equal-upper/low excluded. New mixed Gram generic section and mixed two-type h6 family conditional/candidate documented without full relaxed or global scope. No Lean.
+# Checkpoint 0225
+New explicit threshold400 partial proof components for independent review, not a full lower threshold. Fractional harmonic baseline extends to actual arbitrary-order pure core if a grouped axis dim≥3; exact critical correction remains open. No Lean/global AOP.
