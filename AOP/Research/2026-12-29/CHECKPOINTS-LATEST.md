@@ -207,3 +207,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0273 a29974aa28a868d58c0f06e8af4ead30cfb19bc8 arbitrary H projected exact root PASS. 0274 heterogeneous balanced proof and arbitrary-section relative isotropic root PASS.
 
 - 0274 37ad68d7707cd01fd0b4602d30705223c9feddc5 heterogeneous perfect and relative isotropic root PASS. 0275 independently accepted half-balance all slopes/ternary union/practical c5/6 and a3/outside density root PASS.
+
+- 0275 a89c3bd3d9a67e00db084df0a0d5864d19e6cf3e final independent half-balance and a3/outside density root PASS. 0276 partial-gauge root PASS and shortened FOLDED candidate.
