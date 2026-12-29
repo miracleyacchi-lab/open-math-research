@@ -1,0 +1,2 @@
+# Checkpoint 0151
+2026-12-30 03:54 JST. Root independent h2 mega-donor symbolic mixed and actual pure-core theorem PASS, all ranks eventual (2C+2,Ct,(C+2)t), C≥3, integer t; no wider/asymptotic lattice inference. Independent signed negative multicast/tiny PASS exact gates and even W upper remainder conditional PASS. All-aspect union and aspect-free high FOLDED sources pending audit. AOP global open, no Lean.
