@@ -1,2 +1,2 @@
-# Checkpoint 0208
-All ten finite actual original selected minors independently reconstructed and verified, exact input SHA. W23 g1 lower only; source transfers and full ell2 synthesis not promoted. No width/format sweep.
+# Checkpoint 0209
+New exact manuscripts: q1 a divisible4 odd-width ceiling and a12 motif, mixed K≤1/divisibility3 no-width candidate, long threshold2610 and early t≥10 threshold1000 candidates. Updated offdiv b≥3,j≥3 independently verbally PASS (written audit pending); b2,j≥4 candidate. No global proof.

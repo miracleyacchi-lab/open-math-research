@@ -30,7 +30,7 @@ If exactly two active slots and ≥2 zero slots, cross rank≤r yields codim≥(
 
 If just one active eigenvalue slot (zero others, t_deg=b−1), at scalar rank≤s<2r choose cross kernel dimension d=r−floor(s/2). As in §8 of prior note, the exact mixed evaluation count for H(W,Z)=0 gives codim ≥d[(b−2)r−h] (no forbidden loss). At intermediate s> s0 with s<2r−ℓ, ℓ=j+b−1, we have ℓ/2≤d≤r/2. For b≥4 use N_d=ceil(C r/d)+1, C=(b+1)/(b−2)≤2.5. Then constraints > (b+1−tiny)r², while conditional aux ≤b r²+b+N_d r has overhead ratio ≤C/d+tiny≤.715, strict. For b3,j=4 use C=2.8, δ per row≥.999 d r, A_cond/r²≤1.751 and N_d r/r²≤2.8/3+tiny≤.934, sum≪2.797. For b3,j≥5 use C=3.2; aux≤3−4/j+tiny plus ≤6.4/(j+2)+tiny. Margin
 3.2−[3−4/j+6.4/(j+2)] = (j²−10j+40)/(5j(j+2))≥.05
-(verify 3j²−42j+160>0), absorbs all tiny errors. Thus these λ strata have projective dim≤C r/d. At low threshold s0, d≈r/2, low span≤ceil(2C+tiny)≤ℓ (b3,j4 ceiling6=ℓ; b3,j≥5 ceiling7≤ℓ; b≥4 ceiling6≤ℓ). For intermediate d≥ℓ/2 the concave d(r−d+ℓ)≥rℓ/2≥C r, so scalar rank s≥2r−2d minus projective stratum dim≥r−ℓ. Above 2r−ℓ trivial dim≤r−1. Thus every own nonzero pattern again permits row loss ℓ≤j+t_deg, and fixed relation fibre codim≥r−ℓ. The exact same relation parameter degeneration charge excludes all nonzero own diagonal source relations as in prior theorem. 
+(verify 3j²−42j+160>0), absorbs all tiny errors. Thus these λ strata have projective dim≤C r/d. At low threshold s0, d≈r/2, low span≤ceil(2C+tiny)≤ℓ (b3,j4 ceiling6=ℓ; b3,j≥5 ceiling7≤ℓ; b≥4 ceiling6≤ℓ). For intermediate d≥ℓ/2 the concave d(r−2d+ℓ)≥rℓ/2≥C r, so scalar rank s≥2r−2d minus projective stratum dim≥r−ℓ. Above 2r−ℓ trivial dim≤r−1. Thus every own nonzero pattern again permits row loss ℓ≤j+t_deg, and fixed relation fibre codim≥r−ℓ. The exact same relation parameter degeneration charge excludes all nonzero own diagonal source relations as in prior theorem. 
 
 ## 4. All-own-zero off-diagonal cross count with N_d=ceil(2L/d)+1
 
@@ -40,3 +40,23 @@ Keep the gauge excluding active source l (shared corrections zero there, so A_ll
 ## 5. Result propagation
 
 Both own nonzero diagonal and all-own-zero offdiag exact relation exclusions now hold for every b≥3,j≥4 under L≥10^6 c⁴,h≤L/(100c²) and original many-factor size gates. All prior actual shared gauge, all-radial N-conormal argument and exact-square unequal shared row augmentation apply. In upper/reduced lower extension, the conditional row-count dominance in §1 above provides the required generic reduced/extended Q relative specified known base rows; actual shared gauge Hall row projection is simultaneous nonempty generic open. Thus all critical signs c=bj+2 with b≥3,j≥4 proved under audits. Together with §10 (b≥20,j≥3), these are genuine broad structural off-divisible regimes. b≤2 and remaining j=3 cases, and any c=bj+d+1 with d≥2, remain outside this refinement. No AOP-wide claim.
+
+## 6. Further refinement: j=3 also works for every b≥3
+
+Extends preceding regime b≥3,j≥4 to b≥3,j≥3 with same gates. Own-diagonal low and intermediate rank estimates stay valid at j=3 except the active-one b3 coefficient: in exceptional patterns low losses ≤4 at b3 (one zero slot case t_deg≥1, allowance j+t_deg≥4), ≤2 at b4, ≤3 at b≥5. Zero large uses j+z_g+1 as before. For active-one b3,j3, ℓ=j+b−1=5. Conditional aux (r−k)L/r²≤1.223 (k/r≈2/3). Use N_d=ceil(2.2 r/d)+1 for d≥ℓ/2: scalar codim per row≥(1−tiny)d r, total>2.19r²; aux+N_d r≤1.223r²+(2.2/2.5+tiny)r²<2.104r². Low s0 d≈r/2 yields N_d−1≤5, intermediate concavity d(r−2d+ℓ)≥rℓ/2=2.5r>2.2r suffices. For b≥4 coefficient C=(b+1)/(b−2)≤2.5 still works since ℓ/2≥3 and N_d overhead<.834r²<r² margin.
+
+### All-own-zero off-diagonal cross: sharper λ strata count at j=3
+
+Retain actual gauge, rank≥r A_il and choice of r independent coordinate columns (aux ≤L²+Lr). For rank threshold s<2r put d=r−floor(s/2). Exact mixed cross kernel count gives independent conditions per λ at least
+d(L−r−h)+d²/2+d/2.
+Retain the d²/2 gain instead of the simplified previous bound. Set ℓ=j(b+1)=3(b+1). At intermediate ranks s<2r−ℓ, d≥D=floor(ℓ/2)+1. For s≥s0 also d≤r/2. Use N_d=r−2d+ℓ+1≤r independent coefficient vectors. Their codim after varying λ vectors is at least
+g(d)=(r−2d+ℓ+1)[d(L−r−h)+d²/2−r]
+(the extra +d/2 harmlessly dropped). This is concave in d∈[D,r/2]: second derivative r+ℓ+1−4(L−r−h)−6d<0. Minimum therefore at endpoints. Show both exceed L²+Lr strictly.
+
+Let x=r/L, x0=3/c with c=3b+2, x differs from x0 by O(c/L). At lower endpoint N_D≥r−1. Dropping the nonnegative d²/2 term, normalized margin above 1+x (ignoring tiny h,1/L terms) is x0[D(1−x0)−x0]−(1+x0). For b3,c11,D7 this is 5/121>.041. For b≥4,c≥14, D≥(3b+4)/2=(c+2)/2, so margin at least .5−4.5/c−18/c²≥.086 at c14. The h/L≤1/(100c²), finite 1/L and O(c/L) perturbations much smaller (x0D=O(1), D=O(c)). Thus g(D)>L²+Lr. At upper endpoint d=r/2, N_d=ℓ+1=c+2, normalized margin is
+(c+2)(.5x0−.375x0²)−1−x0=.5−3.375/c−6.75/c²≥.137 at c11.
+Again tiny perturbations safe. Concavity proves strict gate for every intermediate d. Thus generic scalar rank≤s stratum span≤N_d−1, projective dim≤N_d−2. With s≥2r−2d, rank-minus-dim≥r−ℓ. 
+
+For low threshold s0=r+500c, d≈r/2, use N=ℓ+1 independent λ tests; same upper endpoint margin persists since d differs by O(c)≪r. So low λ span≤ℓ, discard a row complement as before. For s≥2r−ℓ trivial projective dim≤r−1 gives sufficient rank-minus-dim. Consequently the all-own-diagonal-zero cross affine fibre codim≥r−ℓ also at j3, and the bj missing own coefficient parameter charge excludes the actual relation. Prior j≥4 count unchanged.
+
+Thus all b≥3,j≥3 in c=bj+2 satisfy the structural leading relation exclusions. Actual conditional partial dominance, shared gauges, full N-conormal radial count, exact-square analytic upper/deeper-lower row projection remain as proved. Revised combined scope **c=bj+2,b≥3,j≥3**, all critical signs/rooms under L≥10^6c⁴,h≤L/(100c²), M≥(L+c)^6,t≥j e3, enough original factors, subject to independent audits. b=2 and other nondivisible remainders remain separate.
