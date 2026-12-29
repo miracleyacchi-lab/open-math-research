@@ -12,3 +12,10 @@ Authoritative research branch: research/aop-global-20261229, repo miracleyacchi-
 - Earlier proof directories and literature pins available from history and prior SHA indexes. Complete min4 and min5 remain immutable; no branch rollback. For every future proof: check exact statement, all applicable prior dependencies and whether it is proof, conditional or still a draft. Preserve exact code+raw+audit. No official submission.
 
 Known current gaps: min3 beyond exact bands; min7+ balanced full classification; binary finite-width portions for arbitrary kδ; arbitrary nonbinary/mixed geometry. Stronger room1 reflexive and arbitrary k incomplete-Gale source drafts not accepted in this index. 
+
+## Subsequent exact commits under general strategy
+- 0100 full min6 independent final audit a683a103386d53d3f7f6aace52e7658134bd211e.
+- 0101 odd gap5 raw 35bd13f981f1acd0d538d69a4f64bd969ecddce7, final full gap5 audit at 0103 11aaa1295caacf683f8ea127c26793a8d36b399a.
+- 0102 user general strategy and room1 reflexive audit 1b5fc1c65be93f072c86a5f1c49d2b04800c6dee; 0104 arbitrary-a lower band source/frozen a7 fac974dcd4b301537fa2a1807a3d8bc431df515b; 0105 independent arbitrary-a band + plateau reduction + ternary endpoint audit 9be49c3d8b67abdd13312263b151df1b52055cf6.
+- 0106 general-a commutator and mixed R0 audit b5beafafdf2e44b3eb43fc642972b7e7380cca73; 0108 dense-star radial and narrow partial Gale accepted, W initial caveat fecf5976ac280299989a810a9730e6194473d680; 0109 accepted arbitrary even W foundation + corrected base and BC/direct H addendum aa094ec7a74ff264e73f479b0c2744d41dd5021f.
+- 0110 arbitrary-a f1 and high-gap base audit, preserved validation/drafts f900edfecf65f8856e68f20bc108eec79af720c5. Next checkpoint archives independent f≥2 high-side audit, updated general ledger. Continue new uniform proof results; do not return to fixed-axis scan. 
