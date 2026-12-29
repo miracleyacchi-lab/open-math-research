@@ -1,2 +1,2 @@
-# Checkpoint 0248
-Exact proposed all fixed near-unbalanced R_h proof manuscript, local literal and physical common velocity preliminary root checks; final independent audit pending. No new full-layer or global AOP claim. No Lean.
+# Checkpoint 0249
+Final independent all t and all widths actual mixed two-type/common scalar theorem and exact Hall placement scope. Single even axis new packet proof proposal, no all3 or general h inference yet. No Lean or global AOP.

@@ -153,3 +153,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0246 f01b28d07bbe4af6df4a51e6727a7da513d394cc 24/24 far-perfect corroboration and scalar250. 0247 final dense practical / mixed bipartite all widths, root early250 all positive gap review, all3 literal cube candidate.
 
 - 0247 d281795a98753eebc87ef7d516be4a6ae4131eb3 40/40 dense practical/bipartite independent and root early250, all3 local exact. 0248 full all3 diagonal mixed candidate source and root preliminary review.
+
+- 0248 2312b6ae216c43d497313b50cda92301d4aaf697 16/16 full all3 candidate. 0249 final concurrent all-t two-type independent, single-even-axis double-chain perfect ray candidate.
