@@ -1,2 +1,2 @@
-# Checkpoint 0233
-All 12 W33 low literal selected actual minors independently reproduced with exact GF31 rank/det and hash. All 11 exact graph degree witnesses match. Failed raw preserved, no duplicate rank replay or math defect. Actual A-split sources and direct corner transfer documented, final combined W33 independent mathematical assembly pending. No Lean/global AOP.
+# Checkpoint 0234
+Complete independent all-residue all-ranks arbitrary order under L≥10^6 c^4 and h≤L/(20c), pure corollary, genuine all physical gates. Root threshold400 tiny t1–6 source review accepted only stated band. Wide250 and other candidate sources separate. No Lean/global AOP.
