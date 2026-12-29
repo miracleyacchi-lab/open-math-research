@@ -1,2 +1,2 @@
-# Checkpoint 0177
-Actual symbolic gradient certificate, h5/h6 same-tuple lift, exact finite seed citations received, independent audit pending. Root verifies even-core and six-factor arithmetic/split logic only; component dependency audit pending. No full AOP/Lean claim.
+# Checkpoint 0178
+Independent mathematical PASS threshold182 strict short floor plus prior ceiling, square bands both signs; dense j=c−1 actual all signs including perfect, exact broad gates. No Lean or whole AOP. Other candidates pending.
