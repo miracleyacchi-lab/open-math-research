@@ -1,2 +1,2 @@
-# Checkpoint 0134
-2026-12-30 03:29 JST. Written independent PASS odd W dual paired corner + certain even-width low-gap upper conditional on true three-factor floor and actual base. Preserve corrected t1–3 joint half packet source, general j rank-strata and grid orientation conditional-critical mechanism as drafts pending audit. Nine reported grid T finite ranks not promoted until raw/replay verified, no arbitrary receiver seed. Global AOP open, no Lean.
+# Checkpoint 0135
+2026-12-30 03:31 JST. Root independent PASS general j mixed Gram rank strata (not low-degree syzygy for j≥3); conditional mixed-grid orientation theorem and all 9 supplied exact GF1009 T ranks independently replayed, raw inputs and logs saved. No receiver seed or arbitrary shape inferred. Corrected t1–3 V3 source awaiting final independent audit, odd W parity synthesis conditional draft only.

@@ -1,0 +1,2 @@
+# Checkpoint 0135
+2026-12-30 03:31 JST. Root independent PASS general j mixed Gram rank strata (not low-degree syzygy for j≥3); conditional mixed-grid orientation theorem and all 9 supplied exact GF1009 T ranks independently replayed, raw inputs and logs saved. No receiver seed or arbitrary shape inferred. Corrected t1–3 V3 source awaiting final independent audit, odd W parity synthesis conditional draft only.
