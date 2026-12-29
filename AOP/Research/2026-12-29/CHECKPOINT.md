@@ -1,2 +1,2 @@
-# Checkpoint 0301
-Independent final f1 actual minimal-degree contact fixed-rank all further c; arbitrary-a integer left-degree expected rank root PASS. Active subset variant unaccepted. No universal AOP/Lean.
+# Checkpoint 0302
+Root actual active normal spanning and small-k theorem proof review PASS scoped, independent arbitrary-a coefficient theorem PASS. Other candidates explicit. No global AOP or Lean.

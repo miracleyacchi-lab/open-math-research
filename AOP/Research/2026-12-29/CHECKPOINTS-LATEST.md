@@ -259,3 +259,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0299 eaa696645ceced110209aa50ae287cc78c31c66e root actual disjoint stars/width2 and broader candidates. 0300 partition irreducibility fixed+scaled all ranks root PASS, f1/overlap candidates.
 
 - 0300 5e46a4eaf9a04f17e052ee03ff8104901fa67c4e fixed+scaled partition root PASS. 0301 independent f1 arbitrary core fixed rank and arbitrary-a integer degree root PASS.
+
+- 0301 bde550e767ba916a6f279614aa8c1a8218e1e0bb f1 independent and arbitrary-a root PASS. 0302 root active subset and small-k math, arbitrary-a independent audit.
