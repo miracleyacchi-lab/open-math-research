@@ -1,2 +1,2 @@
-# Checkpoint 0297
-Root independent mathematical PASS grouped no-width universal hyperplane theorem; true all ranks eventually every fixed positive aspect scaling in ≥4 factors, explicit numerical gate and known base far rank. Scope excludes arbitrary dimensions outside gates and whole AOP; no formal Lean or priority claim.
+# Checkpoint 0298
+Independent grouped no-width theorem PASS, actual a3 extraQ & mixed-sign flow independent PASS in precise gates, candidate width2/multiowner sources. No full global AOP/Lean.

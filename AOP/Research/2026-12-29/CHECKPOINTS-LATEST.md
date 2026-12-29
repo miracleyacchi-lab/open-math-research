@@ -251,3 +251,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0295 cef3dd8baa2876b60a101d3c3dd54c87e4befe26 arbitrary core short independent PASS. 0296 FINAL independent general sigma factorial coker-motion and actual unequal Y corroboration.
 
 - 0296 531363d7a9336dff4fa82161de8bb58a0106784a general sigma factorial independent and a3 Y audit. 0297 universal no-width grouped all-remainder theorem root PASS.
+
+- 0297 51e91cc56ea38a5e0f9db7f4db08914663f1bcf9 root universal grouped no-width proof PASS. 0298 independent cross-audit and a3 extraQ/cross-flow final.
