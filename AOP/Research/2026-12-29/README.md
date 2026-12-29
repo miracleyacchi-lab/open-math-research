@@ -62,3 +62,7 @@ Verified arbitrary-a true floor band a≥4000,b≥a,16≤t,c<2b; controlled smal
 03:55 JST gap-two aspect a=2C+2,C≥3,b=Ct,c=(C+2)t all ranks expected for all sufficiently large integer t, alongside adjacent and even-square prior. Broader signed negative true floor exact gates independent PASS. Even product multi-surplus real axial and conditional upper base. Global proof open.
 
 04:03 JST all a≥100000,24a≤b≤a³/65,L<c strict true lower; extreme wide b beyond also all above narrow seam, exact residual ledger. General rational G/D proof and symbolic ratio family b:c=(M−1):(M+1) eventual all ranks under C/R integer conditions. Odd W conditional all-parity transfer now includes audited n1 base. Global AOP open.
+
+04:09 JST fixed r=(a−1)(b−1) all a≥8,b≥a,c expected rank; arbitrary fixed smaller factor count with each dim≥27, fixed high gap δ≥w, eventual ALL ranks; c5 actual j2 all signs/rooms in specified many-factor package; actual K>e proper partial universal augmented rank both signs. Global AOP still open.
+
+04:10 JST arbitrary fixed small factor count ≥2 and dims≥27, EVERY fixed gap δ≥0 eventual two-large-axis ALL ranks both parities, mathematically independent PASS. Not variable gap or smaller min, no whole AOP.
