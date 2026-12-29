@@ -1,0 +1,93 @@
+name: H3 actual native complete-private661 both second leaves direct e30 root candidate
+on:
+  push:
+    branches:
+      - research/rect-h3-global-lean-plan-20261219
+    paths:
+      - Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Triggers/u2-native-complete-private661-final-e30-once-dec29.txt
+concurrency:
+  group: h3-native-complete-private661-direct-final-e30-once-dec29
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  native-complete-private661-final:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    env:
+      CAPSULE_ID: u2-native-complete-private661-final-e30
+      CAPSULE_COMMIT: '__CAPSULE_COMMIT_AFTER_EXACT_SOURCE_PIN__'
+      CAPSULE_PATH: 'Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/capsule-native-complete-private661-direct-final-e30-dec29.sh'
+      CAPSULE_SHA: '805298699eb504e85151a881d56dc1148c1e44bf2de5db5eca2a110b2f1c098b'
+    steps:
+      - name: Exact immutable activation and adequate distinct runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          unset GH_TOKEN GITHUB_TOKEN
+          test "$GITHUB_REPOSITORY" = miracleyacchi-lab/open-math-research
+          test "$GITHUB_REF_NAME" = research/rect-h3-global-lean-plan-20261219
+          test "$RUNNER_OS" = Linux
+          grep -E '^Mem(Total|Available):' /proc/meminfo
+          awk '/^MemAvailable:/{ok=($2>=14000000)} END{exit !ok}' /proc/meminfo
+          df -Pk "$RUNNER_TEMP"
+          raw=https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research
+          root=Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 2 --max-time 100 "$raw/$GITHUB_SHA/$root/Triggers/u2-native-complete-private661-final-e30-once-dec29.txt" -o "$RUNNER_TEMP/complete-private-final-activation.txt"
+          printf '%s  %s\n' 'c41d62ceec57bbdf9bf83b2f9008da2f6cfa04dd28f4df9983b2a2f33eb55a72' "$RUNNER_TEMP/complete-private-final-activation.txt" | sha256sum -c -
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 2 --max-time 100 "$raw/$CAPSULE_COMMIT/$CAPSULE_PATH" -o "$RUNNER_TEMP/complete-private-final-actual.sh"
+          printf '%s  %s\n' "$CAPSULE_SHA" "$RUNNER_TEMP/complete-private-final-actual.sh" | sha256sum -c -
+      - name: Actual e30 and exact free3 small4 load-only; new 3 checked root declarations and separate cold K
+        id: math
+        timeout-minutes: 105
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          bash "$RUNNER_TEMP/complete-private-final-actual.sh"
+      - name: Exact accepted-only new candidate root audit archive
+        id: collect
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          python3 - "$RUNNER_TEMP" "$GITHUB_OUTPUT" <<'PY'
+          import pathlib,tarfile,hashlib,json,shutil,sys
+          W=pathlib.Path(sys.argv[1]);O=pathlib.Path(sys.argv[2]);D=W/'complete-private-final-root-verified';D.mkdir()
+          H=lambda b:hashlib.sha256(b).hexdigest()
+          p=W/'H3-Actual-Native-Complete-Private661-Both-Second-Direct-New-Root-Dec29.tar.xz'
+          if not p.exists():
+           with O.open('a')as o:o.write('ready=0\n')
+           sys.exit(0)
+          raw=p.read_bytes()
+          with tarfile.open(p,'r:xz')as t:
+           n=t.getnames();assert len(n)==len(set(n));assert all(m.isfile() and pathlib.Path(m.name).name==m.name for m in t.getmembers())
+           x={n:t.extractfile(n).read() for n in n}
+          sums={n:h for h,n in (l.split('  ',1)for l in x['SHA256SUMS'].decode().splitlines())}
+          assert set(sums)|{'SHA256SUMS'}==set(x) and all(H(x[n])==h for n,h in sums.items())
+          r=json.loads(x['ACTUAL-RECEIPT.json']);assert r['actual_accepted'] and r['stock_kernel_generated_doCheck_true'] and r['three_checked_declarations'] and r['same_exact_H3Exact_type']
+          assert r['separate_cold_import_type_axioms_exit0'] and r['separate_cold_independent_leanchecker_exit0'] and r['independent_raw_literal_audit_exit0']
+          assert r['parent_sha256']=='e30a5a4f4f41d93d23b8ab875994fbd529eb9fe84f804b988e6629b4efa76898'
+          assert r['paths_changed']==['LLL','LLR'] and r['other_unchanged_literal_leaves']==['LR','RL','RRL','RRR'] and not r['old_proof_replay'] and not r['current_official_root_adoption_by_this_job'] and not r['whole_u2_closed']
+          assert set(r['axioms'])<={'propext','Classical.choice','Quot.sound'}
+          assert r['module']=='NativeAfterActualCompletePrivatePaper661BothSecondLeavesDirectDec29'
+          assert r['raw_sha256']==H(x[r['module']+'.olean']) and r['raw_bytes']==len(x[r['module']+'.olean'])
+          shutil.copyfile(p,D/p.name)
+          (D/'VERIFIED-NEW-CANDIDATE-ROOT-ARCHIVE.json').write_text(json.dumps({'archive':p.name,'bytes':len(raw),'sha256':H(raw),'members':len(x),'receipt':r},indent=2)+'\n')
+          with O.open('a')as o:o.write('ready=1\n')
+          print('ACTUAL_NEW_CANDIDATE_ROOT_VERIFIED',r,flush=True)
+          PY
+      - name: Temporary exact artifact custody (no official publisher)
+        if: ${{ always() && steps.collect.outputs.ready == '1' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        continue-on-error: true
+        with:
+          name: h3-native-complete-private661-direct-final-root-accepted-${{ github.run_id }}
+          path: ${{ runner.temp }}/complete-private-final-root-verified
+          if-no-files-found: error
+          retention-days: 2
+          compression-level: 0
