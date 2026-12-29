@@ -1,2 +1,2 @@
-# Checkpoint 0282
-Root independent math PASS actual joint mixed opposite integer-degree family incl perfect seeds, plus far-rank c=A addendum. No general a3, nonperfect propagation or Lean claim.
+# Checkpoint 0283
+Root PASS opposite swapped affine propagation, both families all large integer pairs, and threshold-free short true lower candidate preserved. No full AOP or Lean.
