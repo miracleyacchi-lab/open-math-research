@@ -27,3 +27,8 @@ Root coordinates proof review and immutable Git checkpoints. Update RESIDUALS.md
 - Jagiełła–Jelisiejew, arXiv:2604.24879v3, concise secants, not a solution of Q6.6. https://arxiv.org/abs/2604.24879
 
 Prior source branches pinned in SOURCES.json. Next: certify exact grouped last-coordinate terminal, proof of first-order coupling, exact infinite split obstruction, and identify minimal unresolved critical configurations. Initial document LAST-AXIS.md contains a reconstructed proof of known boundary and a sufficient upper-band terminal. Formal status: unformalized mathematical proofs; no Lean object claim.
+
+## Current audited progress (02:21 JST, 30 December)
+- Complete min-axis 4, 5, 6 three-factor all-rank classification, with exact known unbalanced defects. Min-axis 3 diagonal and gap2/3/4 plus even gap5 and many other rank-specific bands; full min-axis3 and min7+ remain open.
+- Many binary-factor fixed-gap eventual all-rank theorem, including k≥5 equal axes; exact small-gap families and fixed certificates. Multiaxis true lower mixed terminal/rotation, pure G1 and mixed21 examples, full high-grid adjacent family, scope explicitly recorded.
+- `RESIDUALS.md`, `LEAN-DAG.md` and `CHECKPOINTS-LATEST.md` are the current recovery entry points. Every frozen checkpoint includes source(s), original or reproducible inputs, exact checks, audit and SHA256 index; Git object IDs are immutable. Prior proof/certificate files are not overwritten. H3 Lean branch remains untouched. No AOP complete theorem or Lean verification yet.
