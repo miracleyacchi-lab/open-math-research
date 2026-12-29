@@ -1,2 +1,2 @@
-# Checkpoint 0171
-2026-12-30 04:28 JST. Independent signed short-third J≤0 reverse width lift plus exact stated even-axis/perfect seeds PASS, prior frozen short ceiling used only at exact perfect seeds. Not every J≤0 or J>0/all short-third. Quinary-core all-fixed-gaps source candidate preserved for audit. Global AOP incomplete, no Lean.
+# Checkpoint 0172
+2026-12-30 04:30 JST. Root independent mathematical PASS exact fixed a≥11,0≤δ≤a−8, every sufficiently large integer b,c=b+δ, both critical ranks and all secants, all b parities. Genuine paired donor row-cokernel and actual packing/global-zero pure core. Preserve bounded-aspect short-third floor source pending independent audit. No δ≤a−4 extension or global AOP yet; no Lean.
