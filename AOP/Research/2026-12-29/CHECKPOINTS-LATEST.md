@@ -193,3 +193,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0266 8f15a2b37f8fcd1b989c9f47ad80c416f6dbef68 min161 candidates. 0267 FINAL independent integrated all three-factor rank classification min≥182 mathematical audit, V2 correction and exact verification.
 
 - 0267 3d279a45f432cafbb6a4d64040124d9ee13bb28a final min182 independent integrated audit. 0268 half-balance practical candidate and named c5 j3 corrigendum.
+
+- 0268 3af8ee3457ff3180075fad4f88b8735c9a2d01de practical half candidates and c5j3 corrigendum. 0269 root independent mixed-radix variable-chain packets and deeply balanced perfect near-equal family, independent previous corroborations.
