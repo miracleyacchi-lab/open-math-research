@@ -273,3 +273,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0306 56c9066f13b6437fa0c00550de8cb5879bcd95b5 coordinated small-k and chosen large-axis root PASS. 0307 bundled low-k root PASS, independent coordinated and σ1 family, two-core active/fractional root review.
 
 - 0307 01061f63bf2bf39fd22c2de3784a28a2573a8ac5 18/18 bundled root and coordinated independent. 0308 bundled independent audit, chosen star corollary and new broad candidates.
+
+- 0308 ef7dac89ee00bcc0224bbd67fd2e79beda1e0b2c 24/24 verified. 0309 root secondary star family and many-receiver proof; two-core independent.
