@@ -1,0 +1,51 @@
+長方形 H3　旧版の三入力への接続と次の証明義務
+2026-12-29　UTF-8
+
+対象リポジトリ　miracleyacchi-lab/open-math-research
+保存ブランチ　research/h3-recovery-20261229
+対象資料　H3_Reduction993.zip
+同梱の README.ja.txt、ProofNotes.ja.md、records/Inspect993.log を参照。
+
+1　同じ定理型であることを確認する
+
+元の RectangularH3.Unified269.residual は U2、U4、FA、FB、FC の五入力。
+先行版の fourth949 と fullFC の型を変えずに組み込み、three979 に移る。
+Remainder269 と Root269 は宣言名が重なるので同じ環境に直接 import しない。
+Lean の検査対象の型と証明を区別する。公式と同値というだけで H3 本体を完了にしない。
+
+2　残る三入力
+
+RectangularH3.Reduction980.lastThree の正確な定義は logic/Scope990.lean にある。
+以下の三つに証明項を与える。略記 P は Charge101.unmet Unified93.second。
+U2　RootPortSecond198 (fun a b c => thin P a b c ∧ shortSecond a b c)
+FA　Box193 (beyond Unified109.finiteA)
+FB　Box193 (beyond (Charge101.unmetBox Unified93.fb))
+既存の別経路が元の三入力をそのまま証明していれば、reduce990.mp でこの型に変換できる。
+
+3　U2
+
+元の P から shortSecond_of_raw を適用できる。L=a+b−2、E=ab−R、d=E−L。
+a≥5、b≥25000 では d≥32 が必要。さらに (2a−3)²≤b なら d≥2a−3。
+d を固定すれば A=⌊(d+3)/2⌋ として b<max(25000,A(A−2+d)d)。
+Inputs993.lean の u2WideClosed と u2UniformClosed を再利用する。
+d 自体の一律上限を仮定しない。既存の U2 の配置が除いた領域と低い d の候補を照合し、
+該当する第三辺は smallRankHigh0225 の上端で扱う。既存の非該当条件を捨てない。
+
+4　FA と FB
+
+faClosedPart と fbClosedPart は元の箱と beyond の差を閉じる。
+Root988.lean の beyond は tailBox、¬FC.paid985、比率の上限超過条件を同時に持つ。
+率は Cert987.lean の rate を用い、浮動小数の丸めは不要。FB では 2L≤E を追加しない。
+有限箱は r から c=⌊rL/(ab−r)⌋ を求め、literalFiniteWindow0031、Q193、
+衝突条件と各 marked 条件を照合する。上端の数値集計と実際の非該当条件を混同しない。
+analysis/upper990.csv の最後の列は未証明件数の確定値ではない。
+
+5　検査と統合
+
+Lean 4.33.1 の固定環境で新規の各定理に strict と独立 leanchecker を実行する。
+新規公理、sorry、native_decide を入れず、最終宣言の公理も確認する。
+三入力をまとめた値 t : Reduction980.lastThree が得られた時点で
+Reduction980.reduce990.mpr t が Unified269.three979 を与える。
+旧版の exactRoot に接続できる環境では
+(Reduction980.exact990 Unified269.exactRoot).mpr t が H3Exact を与える。
+新しい版で命題が変わっていれば先に定理型の同一性を検査する。

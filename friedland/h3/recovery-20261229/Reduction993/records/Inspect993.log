@@ -1,0 +1,91 @@
+def RectangularH3.Backwards107.YearEnd.RootPortSecond198 : Scope → Prop :=
+fun P =>
+  ∀ {a b c : ℕ},
+    Strict a b c →
+      ScopeRankTopGuard0711 P a b c →
+        deficit a b c ≤ 3 * b →
+          L a b + 5 ≤ c →
+            ¬band91Hit0013 a b c →
+              ¬fiveGap5SevenHit1338 a b c →
+                ¬halfRemainderHit1520 a b c →
+                  ¬evenTwoRowSlackHit1520 a b c →
+                    ¬oddTwoRowSlackHit1550 a b c →
+                      ¬unitRemainderHit1550 a b c →
+                        ¬partialRemainderHit2101 a b c →
+                          ¬freePeriodRemainderHit2135 a b c →
+                            ¬twoSlotPeriodHit2135 a b c →
+                              ¬hybridRowPeriodHit2135 a b c →
+                                ¬arbitraryColourPlanHit2135 a b c →
+                                  ¬effectiveFloorRawPeriodHit560185 a b c →
+                                    CurrentP71.hard a b c (expected a b c) → GridSpan a b c (expected a b c)
+def RectangularH3.Backwards107.CurrentP71.pencil : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun a b c r =>
+  ShortPencil.Wide.Gate a b c r ∨ ShortPencil.Wide.OddGate2320 a b c r ∨ ShortPencil.Wide.MixedThreeGate2342 a b c r
+def RectangularH3.Backwards107.YearEnd.Q193 : Scope :=
+HardPhysicalRankKeyP71 W193 CurrentP71.hard
+def RectangularH3.Backwards107.YearEnd.W193 : Scope :=
+widthScoped0141 scopeAfterPureNatHigh0314
+def RectangularH3.Backwards107.DirectFiniteRankBox0711 : ℕ → ℕ → ℕ → Prop :=
+fun a b r =>
+  13 ≤ a ∧ a ≤ 24 ∧ b ≤ 64 ∧ r ≤ 1343 ∨
+    25 ≤ a ∧ a ≤ 47 ∧ b < 4 * a ∧ b ≤ 187 ∧ r ≤ 8227 ∨
+      25 ≤ a ∧ a ≤ 47 ∧ 4 * a ≤ b ∧ b < 400 * a ∧ b ≤ 18799 ∧ r ≤ 827155
+def RectangularH3.H3Exact : Prop :=
+∀ (a b c : ℕ),
+  4 ≤ a →
+    a ≤ b →
+      b < c →
+        c < (a - 1) * (b - 1) →
+          have r := a * b * c ⌈/⌉ (a + b + c - 2);
+          have D := 2 * (a * b * c) + 1;
+          ∃ x y z,
+            ∀ (T : Fin a → Fin b → Fin c → ℂ),
+              ∃ u v w,
+                ∀ (i : Fin a) (j : Fin b) (k : Fin c),
+                  T i j k =
+                    ∑ t,
+                      (u t i * (↑↑(y t j) * ↑↑(z t k)) + ↑↑(x t i) * (v t j * ↑↑(z t k)) +
+                        ↑↑(x t i) * (↑↑(y t j) * w t k))
+def RectangularH3.Upper.Ridge.Verified950.H3 : Prop :=
+∀ (a b c : ℕ),
+  4 ≤ a →
+    a ≤ b →
+      b < c →
+        c < (a - 1) * (b - 1) →
+          have r := a * b * c ⌈/⌉ (a + b + c - 2);
+          have D := 2 * (a * b * c) + 1;
+          ∃ x y z,
+            ∀ (T : Fin a → Fin b → Fin c → ℂ),
+              ∃ u v w,
+                ∀ (i : Fin a) (j : Fin b) (k : Fin c),
+                  T i j k =
+                    ∑ t,
+                      (u t i * (↑↑(y t j) * ↑↑(z t k)) + ↑↑(x t i) * (v t j * ↑↑(z t k)) +
+                        ↑↑(x t i) * (↑↑(y t j) * w t k))
+def RectangularH3.Unified269.three979 : Prop :=
+RootPortSecond198 (Charge101.unmet Unified93.second) ∧
+  Box193 Unified109.finiteA ∧ Box193 (Charge101.unmetBox Unified93.fb)
+def RectangularH3.Reduction980.lastThree : Prop :=
+(RootPortSecond198 fun a b c =>
+    Reduction980.thin (Charge101.unmet Unified93.second) a b c ∧ Reduction980.shortSecond a b c) ∧
+  Box193 (Reduction980.beyond Unified109.finiteA) ∧ Box193 (Reduction980.beyond (Charge101.unmetBox Unified93.fb))
+RectangularH3.Reduction980.shortSecond_of_raw {a b c : ℕ} (p : Charge101.unmet Unified93.second a b c) :
+  Reduction980.shortSecond a b c
+RectangularH3.Reduction980.exact990 (h : H3Exact ↔ Unified269.residual) : H3Exact ↔ Reduction980.lastThree
+RectangularH3.Reduction980.uniform {a b c j : ℕ} (s : Strict a b c) (hj : 5 ≤ j) (ha : j + 8 ≤ a)
+  (hb : 3 * j * j + 5 * j ≤ 2 * b) (g : L a b ≤ (j - 2) * (deficit a b c - L a b)) (upper : deficit a b c < 3 * b) :
+  GridSpan a b c (expected a b c)
+RectangularH3.Reduction980.sixth {a b c : ℕ} (s : Strict a b c) (ha : 13 ≤ a) (hb : 50 ≤ b)
+  (g : 4 * L a b ≤ 3 * deficit a b c) (upper : deficit a b c < 3 * b) : GridSpan a b c (expected a b c)
+RectangularH3.Reduction980.boundedFB {a b c : ℕ} (st : Strict a b c) (ha : 25 ≤ a) (aa : a ≤ 47) (width : b < 4 * a)
+  (edge : L a b + 5 ≤ c) (high : 3 * b < deficit a b c)
+  (bound : 1000 * deficit a b c ≤ a * b * Certificate987.rate a b) : GridSpan a b c (expected a b c)
+RectangularH3.Upper.Ridge.FC.halfGrid {a b c : ℕ} (st : Strict a b c) (ha : 25 ≤ a) (edge : L a b + 5 ≤ c)
+  (he : 3 * L a b ≤ 2 * deficit a b c) (eh : deficit a b c < 2 * L a b) : GridSpan a b c (expected a b c)
+RectangularH3.Reduction980.allIntervals {a b c : ℕ} (st : Strict a b c) (v : Certificate987.range a b)
+  (edge : L a b + 5 ≤ c) (high : 3 * b < deficit a b c) (big : 2 * L a b ≤ deficit a b c)
+  (bound : 1000 * deficit a b c ≤ a * b * Certificate987.rate a b) : GridSpan a b c (expected a b c)
+def RectangularH3.Unified269.residual : Prop :=
+RootPortSecond198 (Charge101.unmet Unified93.second) ∧
+  RootPortFourth198 Unified269.fourth ∧
+    Box193 Unified109.finiteA ∧ Box193 (Charge101.unmetBox Unified93.fb) ∧ Box193 (Charge101.unmetBox Unified93.fc)
