@@ -1,0 +1,2 @@
+# Checkpoint 0164
+2026-12-30 04:16 JST. Independent K=e all signs actual augmented rank PASS, exact mixed odd perfect repair; combined K>e, remaining K<e/e1/all-d synthesis pending final audit. Independent fixed r=ab−L−f all c expected rank a≥f²+5,f≥3 (f1,f2 prior). Root direct odd-square even-width floor PASS, ceiling still pending. Preserve final all-d synthesis, variable-gap cubic and ternary core low candidates. Global AOP open, no Lean.

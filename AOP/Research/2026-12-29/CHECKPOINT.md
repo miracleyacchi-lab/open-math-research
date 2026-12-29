@@ -1,2 +1,2 @@
-# Checkpoint 0163
-2026-12-30 04:13 JST. Signed short-core high f≥2 actual shared pencil independently PASS exact charge/aspect gates. Preserve universal K=e actual partial rank, bounded-normal fixed-rank all f union, and broader one-large-factor fixed-gap synthesis sources as independent-audit candidates. No arbitrary remaining range promotion; no global AOP/Lean.
+# Checkpoint 0164
+2026-12-30 04:16 JST. Independent K=e all signs actual augmented rank PASS, exact mixed odd perfect repair; combined K>e, remaining K<e/e1/all-d synthesis pending final audit. Independent fixed r=ab−L−f all c expected rank a≥f²+5,f≥3 (f1,f2 prior). Root direct odd-square even-width floor PASS, ceiling still pending. Preserve final all-d synthesis, variable-gap cubic and ternary core low candidates. Global AOP open, no Lean.
