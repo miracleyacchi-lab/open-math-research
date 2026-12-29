@@ -222,3 +222,5 @@ Verified arbitrary-a true floor band a≥4000,b≥a,16≤t,c<2b; controlled smal
 07:24 JST: root independent PASS arbitrary variable-chain mixed-radix packets H=B g, n≥g with exact physical quotient, Fourier row changes and cyclic path rank. Root independent PASS deeply balanced perfect near-equal family (n repeated m times,n+m) for m=4s+1≥5 and odd n divisible by (m+1)/2, n≥m+1, using primary AOP Thm5.2 far-side base ranks and relaxed triple pure quotient; all ranks within these formats, no unequal rounding. Independent literature corroborations PASS previous universal n≥H W≥3, rectangular Hermite and nonperfect pooled channels. Global AOP open, no Lean.
 
 07:25 JST: structural min161 wide b≥a², c≥2b candidate via 12-node actual integrated trace and signed-wide floor source saved; no independent acceptance yet; near/intermediate b<a² and full integrated validation remain. No threshold scan.
+
+07:26 JST: adaptive half balance constant1000 uniform all-residue draft, L≥1000(j+1)c² and h≤L/(2c), c3 union revised size, pending prior half dependencies and independent arithmetic/geometry audit. No all-j quadratic bound or acceptance claimed.

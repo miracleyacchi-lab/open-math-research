@@ -1,2 +1,2 @@
-# Checkpoint 0270
-Preserve new twelve-node wide source and min161 wide upper-half floor candidate. No whole min161 or AOP proof claimed.
+# Checkpoint 0271
+Candidate adaptive half-balance constant improvement, inherited assumptions and independent audit pending. Not a new accepted theorem or global AOP.
