@@ -235,3 +235,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0287 e6f4efeaed3348bf70c7bd2e2c5223a531fdda05 equal-overlap all-rank and partial own proof, quadratic candidate. 0288 width2 mixed and unequal a3 upper root PASS, affine corollary.
 
 - 0288 b583a9b851635ae723316cd750f7899597889b39 width2+unequal upper/affine root PASS. 0289 sigma2 genuine nonperfect all ranks root PASS plus prior independent confirmations.
+
+- 0289 2ad45a7adca434679e4090cdf371703e9490a553 true sigma2 root PASS, prior independent corroborations. 0290 central mixed thin residual exact conditional root reduction.
