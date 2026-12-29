@@ -1,2 +1,2 @@
-# Checkpoint 0304
-Independent active normal proof and root overlapping-star/negative-slack and conditional skew rank precise gates. No full AOP or Lean.
+# Checkpoint 0305
+Independent near-full one-extra, two-core f1, small-k audits and root exact projective deficit/ordinary Gale proofs in scoped gates. No entire AOP/Lean.
