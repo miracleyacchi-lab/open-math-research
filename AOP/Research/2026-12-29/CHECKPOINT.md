@@ -1,2 +1,2 @@
-# Checkpoint 0158
-2026-12-30 04:04 JST. Written independent PASS all a≥8,b≥a,c≥1 at fixed r=(a−1)(b−1), expected tangent rank min(abc,r(L+c)) including both signs (not every r). Preserve multi-surplus 6D and c5 R0 mixed-perfect conditional-jet candidates awaiting audit. Global AOP incomplete, no Lean.
+# Checkpoint 0159
+2026-12-30 04:06 JST. Root exact synthesis Part I PASS for arbitrary ℓ≥2 fixed smaller factors all dimensions ≥27, any fixed high gap δ≥sum(d_i−1), two large widths a,a+δ, eventual every rank both parities. Actual independent floors, uppers and same-gap child base gate; no low gap or variable gap/whole AOP. Dense Part II remains conditional pending corner/6D audit. No Lean.
