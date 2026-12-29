@@ -1,0 +1,331 @@
+name: H3 actual native U4 full original fourth949 on current e29798971221 candidate only
+'on':
+  push:
+    branches:
+    - research/rect-h3-global-lean-plan-20261219
+    paths:
+    - Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Triggers/u4-approved-exact-actual-complete36-final-native-fourth949-on-e29798971221-once-dec29.txt
+permissions:
+  contents: read
+jobs:
+  actual-native-u4-final-candidate-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 245
+    steps:
+    - name: Exact one-time marker, source pins and current adopted manifest
+      timeout-minutes: 10
+      run: 'set -euo pipefail
+
+        umask 077
+
+        unset GH_TOKEN GITHUB_TOKEN
+
+        test "$GITHUB_REPOSITORY" = miracleyacchi-lab/open-math-research
+
+        test "$GITHUB_REF_NAME" = research/rect-h3-global-lean-plan-20261219
+
+        s="$RUNNER_TEMP/h3-u4-final-bootstrap";mkdir "$s"
+
+        raw="https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research/$GITHUB_SHA/Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE"
+
+        get() { curl --proto ''=https'' --tlsv1.2 -fsSL --retry 3 --connect-timeout 30 --max-time 120 "$1" -o "$2"; }
+
+        get "$raw/ACTUAL-FINAL-U4-BOUND-SOURCE-PINS-e29798971221.json" "$s/source-spec.json"
+
+        get "$raw/FetchBoundActualFinalSourcePackagesAndExactCurrentManifest-e29798971221.py" "$s/fetch-source.py"
+
+        printf ''%s  %s
+
+        '' b5e7a30508cd818193e75e86ccea2d419b33caa3ff643642ede91b9e9d04c018 "$s/source-spec.json" bba6fbf0fed3cf7a3ee1538dfc806086efccfd5ca7b36522767813c969c9d1df "$s/fetch-source.py" | sha256sum -c -
+
+        python3 "$s/fetch-source.py" "$s/source-spec.json" b5e7a30508cd818193e75e86ccea2d419b33caa3ff643642ede91b9e9d04c018 "$GITHUB_SHA" "$RUNNER_TEMP/h3-u4-final-source-inputs"
+
+        '
+    - name: Historical exact e30 cold25 physical load-only; no old proof
+      timeout-minutes: 40
+      run: 'set -euo pipefail
+
+        umask 077
+
+        unset GH_TOKEN GITHUB_TOKEN
+
+        X="$RUNNER_TEMP/h3-u4-final-source-inputs"
+
+        export H3_FINAL_COMPLETE36_RESTORE_SPEC="$X/complete36-restore.json"
+
+        export H3_FINAL_COMPLETE36_RESTORE_SPEC_SHA="$(sha256sum "$H3_FINAL_COMPLETE36_RESTORE_SPEC"|cut -d'' '' -f1)"
+
+        export H3_FINAL_ROOT_BINDING_SPEC="$X/root-binding.json"
+
+        export H3_FINAL_ROOT_BINDING_SPEC_SHA="$(sha256sum "$H3_FINAL_ROOT_BINDING_SPEC"|cut -d'' '' -f1)"
+
+        export H3_FINAL_ACTUAL_APPROVED_MARKER_PATH="$X/actual-marker.txt"
+
+        export H3_FINAL_ACTUAL_APPROVED_MARKER_SHA="47566323e4627b2a7cffad35d71a8b52ba796e686cafcc187f0f78f9068290d4"
+
+        export H3_FINAL_EXPECTED_LATEST_NATIVE_RAW_SHA="e29798971221589365e3c78f650e90600c14c6245907aee36fc299a5bfb843c5"
+
+        export H3_U4_FINAL_RESTORE_SOURCE_DIR="$X/last_stock"
+
+        export H3_U4_FINAL_RESTORE_SOURCE_PACK="$X/last_stock.tar.xz"
+
+        export H3_U4_FINAL_RESTORE_SOURCE_SHA=2db5d16998b9bec47473c957713d565fe6caee207faf056524b67dd5d48a5db3
+
+        export H3_U4_FINAL_LAST_PUBLISHER_SOURCE="$X/publish-only-actual-u4-adjusted031-036-after-shared798-selective254-no-root-dec29.py"
+
+        export H3_U4_FINAL_LAST_PUBLISHER_SOURCE_SHA=c72d9b4cb41be0e8d4d81d50874c3b3dcfe0a1c1ae379a735ab283a8d6f6577b
+
+        export H3_U4_FINAL_OVERLAY_COMPILER_DIR="$X/compiler" H3_U4_FINAL_OVERLAY_COMPILER_PACK="$X/compiler.tar.xz"
+
+        export H3_U4_FINAL_EARLY_INNER_DIR="$X/early" H3_U4_FINAL_EARLY_INNER_PACK="$X/early.tar.xz"
+
+        manifest="$X/manifest-immutable.json";msha="$(sha256sum "$manifest"|cut -d'' '' -f1)"
+
+        live="$X/manifest-live-at-activation.json";lsha="$(sha256sum "$live"|cut -d'' '' -f1)"
+
+        bash "$X/outer/PREPARE_ONLY_ACTUAL_HISTORICAL_E30_COLD25_FOR_COMPLETE36_FINAL_UNBOUND_SOURCE_ONLYDec29.sh"
+
+        '
+    - name: Exact complete canonical36 raw chain all 16555 accepted load-only
+      timeout-minutes: 40
+      run: 'set -euo pipefail
+
+        umask 077
+
+        unset GH_TOKEN GITHUB_TOKEN
+
+        X="$RUNNER_TEMP/h3-u4-final-source-inputs"
+
+        export H3_FINAL_COMPLETE36_RESTORE_SPEC="$X/complete36-restore.json"
+
+        export H3_FINAL_COMPLETE36_RESTORE_SPEC_SHA="$(sha256sum "$H3_FINAL_COMPLETE36_RESTORE_SPEC"|cut -d'' '' -f1)"
+
+        export H3_FINAL_ROOT_BINDING_SPEC="$X/root-binding.json"
+
+        export H3_FINAL_ROOT_BINDING_SPEC_SHA="$(sha256sum "$H3_FINAL_ROOT_BINDING_SPEC"|cut -d'' '' -f1)"
+
+        export H3_FINAL_ACTUAL_APPROVED_MARKER_PATH="$X/actual-marker.txt"
+
+        export H3_FINAL_ACTUAL_APPROVED_MARKER_SHA="47566323e4627b2a7cffad35d71a8b52ba796e686cafcc187f0f78f9068290d4"
+
+        export H3_FINAL_EXPECTED_LATEST_NATIVE_RAW_SHA="e29798971221589365e3c78f650e90600c14c6245907aee36fc299a5bfb843c5"
+
+        export H3_U4_FINAL_RESTORE_SOURCE_DIR="$X/last_stock"
+
+        export H3_U4_FINAL_RESTORE_SOURCE_PACK="$X/last_stock.tar.xz"
+
+        export H3_U4_FINAL_RESTORE_SOURCE_SHA=2db5d16998b9bec47473c957713d565fe6caee207faf056524b67dd5d48a5db3
+
+        export H3_U4_FINAL_LAST_PUBLISHER_SOURCE="$X/publish-only-actual-u4-adjusted031-036-after-shared798-selective254-no-root-dec29.py"
+
+        export H3_U4_FINAL_LAST_PUBLISHER_SOURCE_SHA=c72d9b4cb41be0e8d4d81d50874c3b3dcfe0a1c1ae379a735ab283a8d6f6577b
+
+        export H3_U4_FINAL_OVERLAY_COMPILER_DIR="$X/compiler" H3_U4_FINAL_OVERLAY_COMPILER_PACK="$X/compiler.tar.xz"
+
+        export H3_U4_FINAL_EARLY_INNER_DIR="$X/early" H3_U4_FINAL_EARLY_INNER_PACK="$X/early.tar.xz"
+
+        manifest="$X/manifest-immutable.json";msha="$(sha256sum "$manifest"|cut -d'' '' -f1)"
+
+        live="$X/manifest-live-at-activation.json";lsha="$(sha256sum "$live"|cut -d'' '' -f1)"
+
+        bash "$X/outer/RESTORE_ONLY_ACTUAL_COMPLETE36_ACCEPTED_U4_CHAIN_UNBOUND_SOURCE_ONLYDec29.sh"
+
+        '
+    - name: Exact historical25 and latest adopted additive raw overlay metadata before new proof
+      timeout-minutes: 30
+      run: 'set -euo pipefail
+
+        umask 077
+
+        unset GH_TOKEN GITHUB_TOKEN
+
+        X="$RUNNER_TEMP/h3-u4-final-source-inputs"
+
+        export H3_FINAL_COMPLETE36_RESTORE_SPEC="$X/complete36-restore.json"
+
+        export H3_FINAL_COMPLETE36_RESTORE_SPEC_SHA="$(sha256sum "$H3_FINAL_COMPLETE36_RESTORE_SPEC"|cut -d'' '' -f1)"
+
+        export H3_FINAL_ROOT_BINDING_SPEC="$X/root-binding.json"
+
+        export H3_FINAL_ROOT_BINDING_SPEC_SHA="$(sha256sum "$H3_FINAL_ROOT_BINDING_SPEC"|cut -d'' '' -f1)"
+
+        export H3_FINAL_ACTUAL_APPROVED_MARKER_PATH="$X/actual-marker.txt"
+
+        export H3_FINAL_ACTUAL_APPROVED_MARKER_SHA="47566323e4627b2a7cffad35d71a8b52ba796e686cafcc187f0f78f9068290d4"
+
+        export H3_FINAL_EXPECTED_LATEST_NATIVE_RAW_SHA="e29798971221589365e3c78f650e90600c14c6245907aee36fc299a5bfb843c5"
+
+        export H3_U4_FINAL_RESTORE_SOURCE_DIR="$X/last_stock"
+
+        export H3_U4_FINAL_RESTORE_SOURCE_PACK="$X/last_stock.tar.xz"
+
+        export H3_U4_FINAL_RESTORE_SOURCE_SHA=2db5d16998b9bec47473c957713d565fe6caee207faf056524b67dd5d48a5db3
+
+        export H3_U4_FINAL_LAST_PUBLISHER_SOURCE="$X/publish-only-actual-u4-adjusted031-036-after-shared798-selective254-no-root-dec29.py"
+
+        export H3_U4_FINAL_LAST_PUBLISHER_SOURCE_SHA=c72d9b4cb41be0e8d4d81d50874c3b3dcfe0a1c1ae379a735ab283a8d6f6577b
+
+        export H3_U4_FINAL_OVERLAY_COMPILER_DIR="$X/compiler" H3_U4_FINAL_OVERLAY_COMPILER_PACK="$X/compiler.tar.xz"
+
+        export H3_U4_FINAL_EARLY_INNER_DIR="$X/early" H3_U4_FINAL_EARLY_INNER_PACK="$X/early.tar.xz"
+
+        manifest="$X/manifest-immutable.json";msha="$(sha256sum "$manifest"|cut -d'' '' -f1)"
+
+        live="$X/manifest-live-at-activation.json";lsha="$(sha256sum "$live"|cut -d'' '' -f1)"
+
+        source "$RUNNER_TEMP/h3-u4-final-historical-cold25-load-only-env.sh"
+
+        source "$RUNNER_TEMP/h3-u4-final-actual-complete36-load-only-env.sh"
+
+        m="$RUNNER_TEMP/h3-u4-final-metadata";mkdir "$m"
+
+        python3 "$X/historical/BindHistoricalE30Cold25ExactAdoptedRawReceiptsAndResearchFacetPins_SOURCE_ONLYDec29.py" "$H3_HISTORICAL_E30_WORK_DIR" "$H3_HISTORICAL_E30_BASE_DIR" "$H3_HISTORICAL_E30_VERIFIED_PROVIDERS" "$H3_FINAL_COMPLETE36_RESTORE_SPEC" "$H3_FINAL_COMPLETE36_RESTORE_SPEC_SHA" "$m/historical.json"
+
+        extra=()
+
+        if test "$H3_FINAL_EXPECTED_LATEST_NATIVE_RAW_SHA" = e29798971221589365e3c78f650e90600c14c6245907aee36fc299a5bfb843c5;then extra=("$X/actual-latest-cold-receipt.json" bc4d2c5fe37035612b26e68f015d1b8dadcb3eb520c997140640df7bd212f5d7);fi
+
+        python3 "$X/additive/RestoreOnlyRootApprovedLatestAdditiveDa0aOrOfficialE297RawOnExistingCold25_SOURCE_ONLYDec29.py" "$H3_FINAL_ROOT_BINDING_SPEC" "$H3_FINAL_ROOT_BINDING_SPEC_SHA" "$manifest" "$msha" "$live" "$lsha" "$H3_FINAL_COMPLETE36_RESTORE_SPEC" "$H3_FINAL_COMPLETE36_RESTORE_SPEC_SHA" "$H3_U4_COMPLETE_PREFIX_DIR" "$H3_HISTORICAL_E30_VERIFIED_PROVIDERS" "$H3_HISTORICAL_E30_RAW" "$m/current-additive" "${extra[@]}"
+
+        h(){ sha256sum "$1"|cut -d'' '' -f1; }
+
+        python3 "$X/assembler/AssembleActualFinalCompilerInputFromHistoricalExtra25AndLatestAdditiveRawCatalog_SOURCE_ONLYDec29.py" "$H3_FINAL_ROOT_BINDING_SPEC" "$H3_FINAL_ROOT_BINDING_SPEC_SHA" "$manifest" "$msha" "$live" "$lsha" "$H3_FINAL_COMPLETE36_RESTORE_SPEC" "$H3_FINAL_COMPLETE36_RESTORE_SPEC_SHA" "$H3_U4_COMPLETE_PREFIX_DIR" "$m/historical.json" "$(h "$m/historical.json")" "$m/current-additive/ACTUAL-LATEST-ADDITIVE-RAW-CATALOG-ON-EXISTING-E30.json" "$(h "$m/current-additive/ACTUAL-LATEST-ADDITIVE-RAW-CATALOG-ON-EXISTING-E30.json")" "$m/current-additive/DERIVED-PATH.txt" "$H3_HISTORICAL_E30_VERIFIED_PROVIDERS" "$H3_HISTORICAL_E30_STANDARD_TABLE" "$m/compiler-input"
+
+        '
+    - name: Actual final native original fourth949 on newest root exact doCheck, independent CI/type/std3/K and cold import
+      timeout-minutes: 90
+      run: 'set -euo pipefail
+
+        umask 077
+
+        unset GH_TOKEN GITHUB_TOKEN
+
+        X="$RUNNER_TEMP/h3-u4-final-source-inputs"
+
+        export H3_FINAL_COMPLETE36_RESTORE_SPEC="$X/complete36-restore.json"
+
+        export H3_FINAL_COMPLETE36_RESTORE_SPEC_SHA="$(sha256sum "$H3_FINAL_COMPLETE36_RESTORE_SPEC"|cut -d'' '' -f1)"
+
+        export H3_FINAL_ROOT_BINDING_SPEC="$X/root-binding.json"
+
+        export H3_FINAL_ROOT_BINDING_SPEC_SHA="$(sha256sum "$H3_FINAL_ROOT_BINDING_SPEC"|cut -d'' '' -f1)"
+
+        export H3_FINAL_ACTUAL_APPROVED_MARKER_PATH="$X/actual-marker.txt"
+
+        export H3_FINAL_ACTUAL_APPROVED_MARKER_SHA="47566323e4627b2a7cffad35d71a8b52ba796e686cafcc187f0f78f9068290d4"
+
+        export H3_FINAL_EXPECTED_LATEST_NATIVE_RAW_SHA="e29798971221589365e3c78f650e90600c14c6245907aee36fc299a5bfb843c5"
+
+        export H3_U4_FINAL_RESTORE_SOURCE_DIR="$X/last_stock"
+
+        export H3_U4_FINAL_RESTORE_SOURCE_PACK="$X/last_stock.tar.xz"
+
+        export H3_U4_FINAL_RESTORE_SOURCE_SHA=2db5d16998b9bec47473c957713d565fe6caee207faf056524b67dd5d48a5db3
+
+        export H3_U4_FINAL_LAST_PUBLISHER_SOURCE="$X/publish-only-actual-u4-adjusted031-036-after-shared798-selective254-no-root-dec29.py"
+
+        export H3_U4_FINAL_LAST_PUBLISHER_SOURCE_SHA=c72d9b4cb41be0e8d4d81d50874c3b3dcfe0a1c1ae379a735ab283a8d6f6577b
+
+        export H3_U4_FINAL_OVERLAY_COMPILER_DIR="$X/compiler" H3_U4_FINAL_OVERLAY_COMPILER_PACK="$X/compiler.tar.xz"
+
+        export H3_U4_FINAL_EARLY_INNER_DIR="$X/early" H3_U4_FINAL_EARLY_INNER_PACK="$X/early.tar.xz"
+
+        manifest="$X/manifest-immutable.json";msha="$(sha256sum "$manifest"|cut -d'' '' -f1)"
+
+        live="$X/manifest-live-at-activation.json";lsha="$(sha256sum "$live"|cut -d'' '' -f1)"
+
+        source "$RUNNER_TEMP/h3-u4-final-historical-cold25-load-only-env.sh"
+
+        source "$RUNNER_TEMP/h3-u4-final-actual-complete36-load-only-env.sh"
+
+        m="$RUNNER_TEMP/h3-u4-final-metadata"
+
+        export H3_ACTUAL_OVERLAY_COMPILER_SPEC="$m/compiler-input/ACTUAL-ROOT-APPROVED-RUNTIME-FINAL-OVERLAY-COMPILER-SPEC.json"
+
+        export H3_ACTUAL_OVERLAY_COMPILER_SPEC_SHA="$(sha256sum "$H3_ACTUAL_OVERLAY_COMPILER_SPEC"|cut -d'' '' -f1)"
+
+        export H3_VERIFIED_REAL_PROVIDERS="$(cat "$m/compiler-input/ACTUAL-FINAL-VERIFIED-PROVIDER-PATH.txt")"
+
+        # Fresh official root guard immediately before the new final proof route, no anonymous REST.
+
+        python3 - "$H3_FINAL_ROOT_BINDING_SPEC" <<''PYFRESH''
+
+        import sys,json,urllib.request
+
+        b=json.load(open(sys.argv[1]));url=''https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research/refs/heads/research/rect-h3-global-lean-plan-20261219/Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/H3-UNIFIED-RESTORE-MANIFEST-P60-2135.json''
+
+        with urllib.request.urlopen(urllib.request.Request(url,headers={''Cache-Control'':''no-cache'',''User-Agent'':''H3-final-fresh-parent-only''}),timeout=45)as f:m=json.load(f)
+
+        r=m[''current_work_root''];assert r[''sha256'']==b[''actual_approved_latest_root_sha256'']and r[''module'']==b[''actual_approved_latest_root_module'']and r[''archive_sha256'']==b[''actual_approved_latest_root_archive_sha256'']and ''U4''in m[''remaining_nine_inputs'']and m[''revision'']>=b[''actual_approved_manifest_revision'']
+
+        print(''ACTUAL_FRESH_CURRENT_PARENT_CONFIRMED_BEFORE_NEW_FINAL_GRAFT'',r[''sha256''],m[''revision''],flush=True)
+
+        PYFRESH
+
+        bash "$X/outer/RUN_ONLY_AFTER_ACTUAL_COMPLETE36_AND_REVIEWED_LATEST_OVERLAY_UNBOUND_SOURCE_ONLYDec29.sh"
+
+        '
+    - name: Collect actual native final candidate only, not official
+      timeout-minutes: 5
+      run: 'set -euo pipefail
+
+        umask 077
+
+        unset GH_TOKEN GITHUB_TOKEN
+
+        X="$RUNNER_TEMP/h3-u4-final-source-inputs"
+
+        export H3_FINAL_COMPLETE36_RESTORE_SPEC="$X/complete36-restore.json"
+
+        export H3_FINAL_COMPLETE36_RESTORE_SPEC_SHA="$(sha256sum "$H3_FINAL_COMPLETE36_RESTORE_SPEC"|cut -d'' '' -f1)"
+
+        export H3_FINAL_ROOT_BINDING_SPEC="$X/root-binding.json"
+
+        export H3_FINAL_ROOT_BINDING_SPEC_SHA="$(sha256sum "$H3_FINAL_ROOT_BINDING_SPEC"|cut -d'' '' -f1)"
+
+        export H3_FINAL_ACTUAL_APPROVED_MARKER_PATH="$X/actual-marker.txt"
+
+        export H3_FINAL_ACTUAL_APPROVED_MARKER_SHA="47566323e4627b2a7cffad35d71a8b52ba796e686cafcc187f0f78f9068290d4"
+
+        export H3_FINAL_EXPECTED_LATEST_NATIVE_RAW_SHA="e29798971221589365e3c78f650e90600c14c6245907aee36fc299a5bfb843c5"
+
+        export H3_U4_FINAL_RESTORE_SOURCE_DIR="$X/last_stock"
+
+        export H3_U4_FINAL_RESTORE_SOURCE_PACK="$X/last_stock.tar.xz"
+
+        export H3_U4_FINAL_RESTORE_SOURCE_SHA=2db5d16998b9bec47473c957713d565fe6caee207faf056524b67dd5d48a5db3
+
+        export H3_U4_FINAL_LAST_PUBLISHER_SOURCE="$X/publish-only-actual-u4-adjusted031-036-after-shared798-selective254-no-root-dec29.py"
+
+        export H3_U4_FINAL_LAST_PUBLISHER_SOURCE_SHA=c72d9b4cb41be0e8d4d81d50874c3b3dcfe0a1c1ae379a735ab283a8d6f6577b
+
+        export H3_U4_FINAL_OVERLAY_COMPILER_DIR="$X/compiler" H3_U4_FINAL_OVERLAY_COMPILER_PACK="$X/compiler.tar.xz"
+
+        export H3_U4_FINAL_EARLY_INNER_DIR="$X/early" H3_U4_FINAL_EARLY_INNER_PACK="$X/early.tar.xz"
+
+        manifest="$X/manifest-immutable.json";msha="$(sha256sum "$manifest"|cut -d'' '' -f1)"
+
+        live="$X/manifest-live-at-activation.json";lsha="$(sha256sum "$live"|cut -d'' '' -f1)"
+
+        python3 "$X/outer/CollectActualFinalNativeU4CandidateOrExplicitUnacceptedEarlyRawSOURCE_ONLYDec29.py" "$RUNNER_TEMP/h3-u4-final-dynamic-real-bound-inputs" "$X/early" "$X/compiler" "$X/outer" "$H3_FINAL_ROOT_BINDING_SPEC" "$H3_FINAL_ROOT_BINDING_SPEC_SHA" "$RUNNER_TEMP/h3-u4-final-candidate-return" candidate
+
+        '
+    - name: Immediate actual candidate archive for independent custody and fresh parent adoption review
+      uses: actions/upload-artifact@v4
+      with:
+        name: actual-native-u4-final-candidate-not-official-${{ github.run_id }}
+        path: '${{ runner.temp }}/h3-u4-final-candidate-return/*.tar.xz
+
+          ${{ runner.temp }}/h3-u4-final-candidate-return/SEPARATE_FINAL_RETURN_READY_NOT_OFFICIAL.json'
+        if-no-files-found: error
+    - name: Preserve actual failure and explicitly unaccepted early raw separately
+      if: failure()
+      timeout-minutes: 5
+      run: "set -euo pipefail\numask 077\nunset GH_TOKEN GITHUB_TOKEN\nX=\"$RUNNER_TEMP/h3-u4-final-source-inputs\";W=\"$RUNNER_TEMP/h3-u4-final-dynamic-real-bound-inputs\";D=\"$RUNNER_TEMP/h3-u4-final-failure-unaccepted\";mkdir -p \"$D\"\nif [[ -d \"$W/actual-native-final-output\" ]];then\n for f in \"$W/actual-native-final-output/\"*.olean \"$W/actual-native-final-output/\"*.json \"$W/actual-native-final-output/\"*.log \"$W/actual-native-final-output/\"*.tsv;do [[ ! -f \"$f\" ]]||cp \"$f\" \"$D/\";done\nfi\nif [[ -f \"$W/actual-native-final-output/ACTUAL-EARLY-NATIVE-FINAL-RAW-UNACCEPTED-FAILURE-RECEIPT.json\" ]];then\n python3 \"$X/outer/CollectActualFinalNativeU4CandidateOrExplicitUnacceptedEarlyRawSOURCE_ONLYDec29.py\" \"$W\" \"$X/early\" \"$X/compiler\" \"$X/outer\" \"$X/root-binding.json\" \"$(sha256sum \"$X/root-binding.json\"|cut -d' ' -f1)\" \"$D/unaccepted-return\" unaccepted\nfi\n# Preproof metadata diagnostics remain separate; no proof acceptance.\nif [[ -d \"$RUNNER_TEMP/h3-u4-final-metadata\" ]];then\n for f in \"$RUNNER_TEMP/h3-u4-final-metadata/\"*.json \"$RUNNER_TEMP/h3-u4-final-metadata/current-additive/\"*.log \"$RUNNER_TEMP/h3-u4-final-metadata/compiler-input/\"*.json;do [[ ! -f \"$f\" ]]||cp \"$f\" \"$D/\";done\nfi\nprintf 'ACTUAL FINAL FAILURE DIAGNOSTICS ONLY; NO ROOT OR ACCEPTANCE\n' > \"$D/STATUS.txt\"\n"
+    - name: Independent failure diagnostics only, no acceptance
+      if: failure()
+      uses: actions/upload-artifact@v4
+      with:
+        name: actual-u4-final-failure-unaccepted-no-root-${{ github.run_id }}
+        path: ${{ runner.temp }}/h3-u4-final-failure-unaccepted
+        if-no-files-found: warn
