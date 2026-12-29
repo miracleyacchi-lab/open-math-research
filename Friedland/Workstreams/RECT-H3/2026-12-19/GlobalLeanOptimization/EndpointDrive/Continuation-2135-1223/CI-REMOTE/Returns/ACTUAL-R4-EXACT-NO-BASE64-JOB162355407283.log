@@ -1,0 +1,142 @@
+﻿2026-12-29T08:23:24.3013896Z Current runner version: '2.338.2'
+2026-12-29T08:23:24.3051756Z ##[group]Runner Image Provisioner
+2026-12-29T08:23:24.3053172Z Hosted Compute Agent
+2026-12-29T08:23:24.3054289Z Version: 20261111.635
+2026-12-29T08:23:24.3055385Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-29T08:23:24.3056599Z Build Date: 2026-11-11T01:49:01Z
+2026-12-29T08:23:24.3058172Z Worker ID: {ee50bd3a-4adc-4ffe-b437-71fe3e91607b}
+2026-12-29T08:23:24.3059374Z Region: eastus
+2026-12-29T08:23:24.3060331Z Cloud: Azure
+2026-12-29T08:23:24.3061308Z ##[endgroup]
+2026-12-29T08:23:24.3063541Z ##[group]Operating System
+2026-12-29T08:23:24.3064789Z Ubuntu
+2026-12-29T08:23:24.3065681Z 24.04.5
+2026-12-29T08:23:24.3066589Z LTS
+2026-12-29T08:23:24.3067856Z ##[endgroup]
+2026-12-29T08:23:24.3068702Z ##[group]Runner Image
+2026-12-29T08:23:24.3069872Z Image: ubuntu-24.04
+2026-12-29T08:23:24.3070837Z Version: 20261129.29.1
+2026-12-29T08:23:24.3073088Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-29T08:23:24.3076412Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-29T08:23:24.3078418Z ##[endgroup]
+2026-12-29T08:23:24.3080329Z ##[group]GITHUB_TOKEN Permissions
+2026-12-29T08:23:24.3083418Z Contents: read
+2026-12-29T08:23:24.3084575Z Metadata: read
+2026-12-29T08:23:24.3085620Z ##[endgroup]
+2026-12-29T08:23:24.3089444Z Secret source: Actions
+2026-12-29T08:23:24.3091048Z Cache mode: write
+2026-12-29T08:23:24.3092519Z Prepare workflow directory
+2026-12-29T08:23:24.3567766Z Prepare all required actions
+2026-12-29T08:23:24.3684488Z Complete job name: fb-d0-original-volume-r4-one-only
+2026-12-29T08:23:24.4803469Z ##[group]Run set -euo pipefail
+2026-12-29T08:23:24.4804319Z [36;1mset -euo pipefail[0m
+2026-12-29T08:23:24.4805047Z [36;1mumask 077[0m
+2026-12-29T08:23:24.4805768Z [36;1mtest "$RUNNER_OS" = Linux[0m
+2026-12-29T08:23:24.4806567Z [36;1mW=$(mktemp -d "$RUNNER_TEMP/h3-exact.XXXXXXXX")[0m
+2026-12-29T08:23:24.4807883Z [36;1mcd "$W"[0m
+2026-12-29T08:23:24.4809392Z [36;1mcurl --proto '=https' --tlsv1.2 -fsSL --retry 2 --max-time 100 "https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research/$CAPSULE_COMMIT/$CAPSULE_PATH" -o capsule.sh[0m
+2026-12-29T08:23:24.4811121Z [36;1mprintf '%s  capsule.sh\n' "$CAPSULE_SHA" | sha256sum -c -[0m
+2026-12-29T08:23:24.4812281Z [36;1mprintf 'capsule=%s pinned_commit=%s runner=%s\n' "$CAPSULE_ID" "$CAPSULE_COMMIT" "$RUNNER_NAME"[0m
+2026-12-29T08:23:24.4813291Z [36;1mnproc[0m
+2026-12-29T08:23:24.4814009Z [36;1mgrep -E '^Mem(Total|Available):' /proc/meminfo[0m
+2026-12-29T08:23:24.4814773Z [36;1mdf -k "$W"[0m
+2026-12-29T08:23:24.4815511Z [36;1mbash ./capsule.sh[0m
+2026-12-29T08:23:24.5647449Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-29T08:23:24.5648776Z env:
+2026-12-29T08:23:24.5649476Z   CAPSULE_ID: fb-d0-original-volume-r4-one-only
+2026-12-29T08:23:24.5650576Z   CAPSULE_COMMIT: ee0f061d66673eeea1589b6acefc1ddc214da111
+2026-12-29T08:23:24.5652563Z   CAPSULE_PATH: Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/fb-d0-original-volume-r4-one-only.sh
+2026-12-29T08:23:24.5654736Z   CAPSULE_SHA: 591b765d6c1c00ab0f7b844566ae479d9f08594afa368265ea9ccc622e5de1e1
+2026-12-29T08:23:24.5655669Z ##[endgroup]
+2026-12-29T08:23:24.6880238Z capsule.sh: OK
+2026-12-29T08:23:24.6881618Z capsule=fb-d0-original-volume-r4-one-only pinned_commit=ee0f061d66673eeea1589b6acefc1ddc214da111 runner=GitHub Actions 1000011251
+2026-12-29T08:23:24.6882928Z 4
+2026-12-29T08:23:24.6889270Z MemTotal:       16367500 kB
+2026-12-29T08:23:24.6890001Z MemAvailable:   15513780 kB
+2026-12-29T08:23:24.7008810Z Filesystem     1K-blocks     Used Available Use% Mounted on
+2026-12-29T08:23:24.7010200Z /dev/root      151263856 62278576  88968896  42% /
+2026-12-29T08:23:24.7015319Z capsule=fb-d0-original-volume-r4-one-only commit=ee0f061d66673eeea1589b6acefc1ddc214da111 path=Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/fb-d0-original-volume-r4-one-only.sh script_sha=591b765d6c1c00ab0f7b844566ae479d9f08594afa368265ea9ccc622e5de1e1 exact_one_K_module_no_other_R3_replay
+2026-12-29T08:23:24.7954024Z source.b64: OK
+2026-12-29T08:23:24.8014711Z source.tar.xz: OK
+2026-12-29T08:23:24.8552402Z exact original R3 source one only and minimal standard metadata 8/8
+2026-12-29T08:23:24.8619357Z AuditOriginalFiniteTopActualVolumeForcesPositiveThirdDegreeExceptEvenFiveSixSevenSeamsDec28.lean: OK
+2026-12-29T08:23:24.8622083Z OriginalFiniteTopActualVolumeForcesPositiveThirdDegreeExceptEvenFiveSixSevenSeamsDec28.lean: OK
+2026-12-29T08:23:24.8624459Z R3-exact-observed-original-cast-failure-source-receipt.json: OK
+2026-12-29T08:23:24.8625543Z exact-minimal-volume-807-module-header-closure.json: OK
+2026-12-29T08:23:24.8626336Z exact-single-volume-stage-plan.json: OK
+2026-12-29T08:23:24.8627364Z exact-minimal-volume-807-modules-2421-proof-facets.tsv: OK
+2026-12-29T08:23:24.8628142Z olean_header.py: OK
+2026-12-29T08:23:24.8628752Z README-FB-TRUE-HALFWIDTH-D0-R3-ONE-ONLY.ja.txt: OK
+2026-12-29T08:23:24.9636048Z overlay.b64: OK
+2026-12-29T08:23:24.9682651Z overlay.tar.xz: OK
+2026-12-29T08:23:25.0010370Z R4 observed oddPay one-line cast repair only; exact R3 metadata/source original before overlay; no other proof
+2026-12-29T08:23:27.4582831Z lean.tar.zst: OK
+2026-12-29T08:23:32.7539258Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-29T08:23:32.7604584Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-29T08:23:35.3934113Z From https://github.com/leanprover-community/mathlib4
+2026-12-29T08:23:35.3935313Z  * branch            0df444a360eaa60ab8c11dca51a86af692955474 -> FETCH_HEAD
+2026-12-29T08:23:36.1366490Z lake-manifest.json: OK
+2026-12-29T08:23:36.1367428Z lean-toolchain: OK
+2026-12-29T08:23:37.1813409Z info: plausible: cloning https://github.com/leanprover-community/plausible
+2026-12-29T08:23:37.3474347Z info: plausible: checking out revision 'b7eb3304aeae834b12dda98993a37f6a41f6f0bb'
+2026-12-29T08:23:37.3600568Z info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+2026-12-29T08:23:37.4965177Z info: LeanSearchClient: checking out revision '5f4d51b81cbd3f6b32b156bfad9056621a040404'
+2026-12-29T08:23:37.5090709Z info: importGraph: cloning https://github.com/leanprover-community/import-graph
+2026-12-29T08:23:37.6870998Z info: importGraph: checking out revision '16f02aa7642864af59f1ff0e384a015994db9118'
+2026-12-29T08:23:37.7074683Z info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+2026-12-29T08:23:38.0270224Z info: proofwidgets: checking out revision '4be2e3d5087eeb272cf5a8853b8f9dd025ef5957'
+2026-12-29T08:23:38.6814524Z info: aesop: cloning https://github.com/leanprover-community/aesop
+2026-12-29T08:23:39.0337604Z info: aesop: checking out revision '3448c0bcc5ce01b2d1546e483ec3620e32df3d0e'
+2026-12-29T08:23:39.0540117Z info: Qq: cloning https://github.com/leanprover-community/quote4
+2026-12-29T08:23:39.2562443Z info: Qq: checking out revision '92c15be17b7caf78c2ad767ec40f89052d908d81'
+2026-12-29T08:23:39.2696144Z info: batteries: cloning https://github.com/leanprover-community/batteries
+2026-12-29T08:23:42.1981681Z info: batteries: checking out revision '4488d40d070b9700d4d5a6aa342f0d40c31b2a2d'
+2026-12-29T08:23:42.2385239Z info: Cli: cloning https://github.com/leanprover/lean4-cli
+2026-12-29T08:23:42.4275770Z info: Cli: checking out revision '6130a47896ce867c6a4a55373441e59e565bad0f'
+2026-12-29T08:23:42.7532523Z ✔ [1/5] Built Cache.Cli (296ms)
+2026-12-29T08:23:43.2434001Z ✔ [3/10] Built Cache.Lean (352ms)
+2026-12-29T08:23:44.0466600Z ✔ [5/11] Built Batteries.Tactic.OpenPrivate (806ms)
+2026-12-29T08:23:44.4464313Z ✔ [6/11] Built Cache.Infra (340ms)
+2026-12-29T08:23:45.7477538Z ✔ [7/12] Built Cache.IO (1.3s)
+2026-12-29T08:23:46.4485197Z ✔ [9/26] Built Cache.Hashing (735ms)
+2026-12-29T08:23:48.3503710Z ✔ [10/26] Built Cache.Requests (1.9s)
+2026-12-29T08:23:48.5505527Z ✔ [11/26] Built Cache.Cli:c.o (136ms)
+2026-12-29T08:23:48.6507787Z ✔ [12/26] Built Cache.Lean:c.o (162ms)
+2026-12-29T08:23:49.8552639Z ✔ [13/26] Built Batteries.Tactic.OpenPrivate:c.o (1.2s)
+2026-12-29T08:23:51.4571964Z ✔ [14/26] Built Cache.IO:c.o (1.6s)
+2026-12-29T08:23:51.9578767Z ✔ [15/26] Built Cache.Hashing:c.o (445ms)
+2026-12-29T08:23:52.1581637Z ✔ [16/26] Built Cache.Infra:c.o (218ms)
+2026-12-29T08:23:54.9654006Z ✔ [17/26] Built Cache.Requests:c.o (2.9s)
+2026-12-29T08:23:55.5659488Z ✔ [18/26] Built Cache.Marker (553ms)
+2026-12-29T08:23:55.6661505Z ✔ [19/26] Built Cache.Marker:c.o (126ms)
+2026-12-29T08:23:56.3668838Z ✔ [20/26] Built Cache.Query (670ms)
+2026-12-29T08:23:56.6678197Z ✔ [21/26] Built Cache.Query:c.o (316ms)
+2026-12-29T08:23:57.2683704Z ✔ [22/26] Built Cache.Warning (633ms)
+2026-12-29T08:23:57.5687732Z ✔ [23/26] Built Cache.Warning:c.o (275ms)
+2026-12-29T08:23:58.6698416Z ✔ [24/26] Built Cache.Main (1.1s)
+2026-12-29T08:23:59.6709504Z ✔ [25/26] Built Cache.Main:c.o (984ms)
+2026-12-29T08:24:00.4717313Z ✔ [26/26] Built cache:exe (751ms)
+2026-12-29T08:24:03.2345435Z Current branch: HEAD
+2026-12-29T08:24:03.2345974Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-12-29T08:24:03.2347767Z Attempting to download 807 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+2026-12-29T08:24:04.4115963Z 
+2026-12-29T08:24:04.5128417Z Downloaded: 1 file(s) [attempted 1/807 = 0%, 249 KB/s], Decompressed: 0
+2026-12-29T08:24:04.6166628Z Downloaded: 86 file(s) [attempted 86/807 = 10%, 1205 KB/s], Decompressed: 1
+2026-12-29T08:24:04.7144203Z Downloaded: 195 file(s) [attempted 195/807 = 24%, 3048 KB/s], Decompressed: 30
+2026-12-29T08:24:04.8165121Z Downloaded: 326 file(s) [attempted 326/807 = 40%, 1925 KB/s], Decompressed: 30
+2026-12-29T08:24:04.9189347Z Downloaded: 454 file(s) [attempted 454/807 = 56%, 3257 KB/s], Decompressed: 101
+2026-12-29T08:24:05.0256167Z Downloaded: 585 file(s) [attempted 585/807 = 72%, 370 KB/s], Decompressed: 101
+2026-12-29T08:24:05.1405383Z Downloaded: 727 file(s) [attempted 727/807 = 90%, 288 KB/s], Decompressed: 101
+2026-12-29T08:24:05.1468046Z Downloaded: 806 file(s) [attempted 806/807 = 99%, 6949 KB/s], Decompressed: 101
+2026-12-29T08:24:05.1469284Z Downloaded: 807 file(s) [attempted 807/807 = 100%, 6949 KB/s], Decompressed: 101
+2026-12-29T08:24:07.5025132Z Decompressed 807 file(s)
+2026-12-29T08:24:07.5037915Z Already decompressed 807 file(s)
+2026-12-29T08:24:09.2441777Z ACTUAL_EXACT_ORIGINAL_VOLUME_STANDARD 807 2421 534582176 runtime boundaries180 actual header match; no H3 research parents
+2026-12-29T08:24:13.2203887Z strict_s=3.93 peak_rss_kib=1779968 exit=0
+2026-12-29T08:24:14.3199712Z type-axioms_s=1.09 peak_rss_kib=1728132 exit=0
+2026-12-29T08:24:17.5243001Z kernel_s=3.20 peak_rss_kib=1514356 exit=0
+2026-12-29T08:24:17.5258703Z FB_D0_ACTUAL_STRICT_EXACT_TYPES_STD3_INDEPENDENT_KERNEL_ACCEPTED module=OriginalFiniteTopActualVolumeForcesPositiveThirdDegreeExceptEvenFiveSixSevenSeamsDec28 exact_types=4 raw_sha256=dcebb75e421045c98ef632b908da9f5846b863fc55a2f4e115f4cd813114fa9b no_whole_scope_claim; isolated_R4_first_only_observed_odd_cast_repair
+2026-12-29T08:24:17.9401479Z H3_ARTIFACT_BEGIN H3-FB-Actual-Original-HalfWidth-D0-Volume-One-Strict-Type-Independent-K-Dec29R4.tar.xz 343804 dd703c460deea4ccd6d264a66acacc27f28e077fbb9ed2dd8cd1654ff631ddaa
+2026-12-29T08:24:18.5448574Z H3_ARTIFACT_END dd703c460deea4ccd6d264a66acacc27f28e077fbb9ed2dd8cd1654ff631ddaa
+2026-12-29T08:24:18.5449156Z ACTUAL_NEW_FB_D0_ORIGINAL_VOLUME_R4_ONE_K_TOTAL 1 1; other20 unstarted; no whole FB or cut
+2026-12-29T08:24:21.2760690Z Cleaning up orphan processes
