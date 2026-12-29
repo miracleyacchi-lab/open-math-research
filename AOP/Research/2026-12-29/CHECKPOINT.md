@@ -1,2 +1,2 @@
-# Checkpoint 0305
-Independent near-full one-extra, two-core f1, small-k audits and root exact projective deficit/ordinary Gale proofs in scoped gates. No entire AOP/Lean.
+# Checkpoint 0306
+Root exact low-k coordinated and explicit no-min projective chosen large last all-rank scope, independent original small-k. Two-core active and one-residue candidates unaccepted. No complete AOP or Lean.
