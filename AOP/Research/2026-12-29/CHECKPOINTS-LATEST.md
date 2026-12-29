@@ -287,3 +287,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0313 dc2f8f54fa2020390426a307c892bbf7c11d673b 26/26 root grouped residue and true both-critical. 0314 FINAL independent structural proof and exact corrigendum; upper owner/three-scale candidates.
 
 - 0314 02e783ed540ce7349652b355033dd734dc0362de 20/20 final independent grouped normal both critical. 0315 root improved 3-scaled and near-upper owner proofs; new partial donor candidate.
+
+- 0315 c3fa8d65eeb1771ec11224e239bebed1717c4f97 20/20 verified. 0316 root overlapping scalar variable-high all-remainders proof; independent mixed noninteger allocation.
