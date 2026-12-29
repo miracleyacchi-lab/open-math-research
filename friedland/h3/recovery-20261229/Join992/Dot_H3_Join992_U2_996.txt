@@ -1,0 +1,42 @@
+長方形H3　旧Root269を含む同値の検査とU2境界の更新　UTF-8
+
+対象　miracleyacchi-lab/open-math-research
+保存先　research/h3-recovery-20261229
+資料　H3_Join992_U2_996.zip と H3_Reduction993.zip
+基底の取得と設定は README.ja.txt および dependencies.sha256 に従う。
+
+1　旧版の現在地
+
+RectangularH3.Unified269.exact992
+  RectangularH3.H3Exact ↔ RectangularH3.Reduction980.lastThree
+RectangularH3.Unified269.official992
+  RectangularH3.Upper.Ridge.Verified950.H3 ↔ RectangularH3.Reduction980.lastThree
+
+Join992.lean が旧版の exactRoot を実際に使った。親の同値を仮定として残す必要はない。
+U4 は fourth949、FC は fullFC を使用済み。公理は propext、Classical.choice、Quot.sound。
+この版で必要なのは lastThree の値。別の根で使う場合は型と範囲の一致を先に確認する。
+上記の同値だけで H3 本体を完了扱いにしない。
+
+2　U2
+
+u2/Direct996.lean の trim996 は Reduction980.lastThree ↔ Reduction980.left996。
+追加分は先行スコープの環境で独立に検査した。Joined992 と Remainder269 を同一の
+環境に直接 import しない。統合するなら既存宣言の型を揃え、必要な宣言だけを移す。
+同じ環境に移した後は exact992.trans trim996 を使える。
+
+原型の RootPortSecond198 で u2Through33 と u2Strip996 を使用できる。
+5≤a、25000≤b の場合は d=E−L≥34 と T=⌊(d+1)/2⌋、
+b<max(25000,T(T−2+d)d) が必要。10d≤b かつ d²≤E なら 2a≤d+2。
+d=2a−2 のとき 2E≤a(a−2+d)d。証明は u2/Proof.ja.md。
+d=34 の算術試験を通る (16,26045,390118;390627) と (17,28254,451472;452015)
+は調査用の入力である。これらが全ての非該当条件を満たすことは未確定。
+u2/check-boundary.py は d=32,33,34 のうち一部の条件だけを照合する。
+大きな d の全域には有限の上限を仮定しないこと。
+
+3　FA と FB
+
+両者の残余はそれぞれ Box193 (beyond Unified109.finiteA) と
+Box193 (beyond (Charge101.unmetBox Unified93.fb))。今回の U2 追加では変わらない。
+旧 Grid989 と Reduction993 の区間を再利用し、Q193、元の roster、衝突と既存の
+除外条件を保つ。上端の集計件数と実際の未解決件数を区別する。
+三入力すべてを同じ環境に集めて左辺まで適用し、公理を確認した時点で H3 完了とする。

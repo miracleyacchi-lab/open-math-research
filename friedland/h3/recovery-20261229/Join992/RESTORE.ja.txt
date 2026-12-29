@@ -1,0 +1,17 @@
+長方形H3の旧版と三入力の接続。GitHub の保存分は10分割。番号000から009までを順に結合する。
+同名の Library 版 ZIP は分割前のファイルである。
+
+cat H3_Join992_U2_996.zip.part00[0-9] > H3_Join992_U2_996.zip
+echo '754ad535f9ffa0ad159659f6e0ed7f7e89aaea6db64dc2268cf36bbef9a4bb10  H3_Join992_U2_996.zip' | sha256sum -c -
+unzip -q H3_Join992_U2_996.zip -d unpacked
+cd unpacked
+sha256sum -c --quiet SHA256SUMS
+python3 validate.py
+
+ZIP は44,664,921バイト、106ファイル。README.ja.txt に復元方法を記載した。
+同じブランチの Reduction993 と、旧版の U4・FC の検査済みの依存を併用する。
+このフォルダの展開済みテキストはレビュー用の抜粋である。復元には結合した ZIP を用いる。
+
+H3Exact と lastThree の同値を旧版において検査した。
+追加の U2 条件の証明は別モジュールで、論理的な接続は trim996 となる。
+U2、FA、FB の全域は未証明。
