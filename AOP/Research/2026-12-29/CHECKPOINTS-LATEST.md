@@ -245,3 +245,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0292 29895ecf3acafbaa7a9cd0f79aa0c26f0f90e9f5 actual unequal a3 two-scale root PASS. 0293 FINAL independent fixed quadratic all selected c and residue theorem PASS.
 
 - 0293 3ccc0bb0403367c2c6df8b945ba373f74685979d FINAL independent arbitrary selected c quadratic all residues PASS. 0294 full independent sigma2 and pure perfect corollaries, positive relay exact residual.
+
+- 0294 b6db4c7ac7ef0a8fa67444301e1962f7b59cd62a sigma2 independent + pure perfect. 0295 independent arbitrary core short gaps baseline final and candidate extra-Q/multiplication sources.

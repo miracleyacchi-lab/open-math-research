@@ -1,2 +1,2 @@
-# Checkpoint 0294
-Independent full σ2 mathematical audit PASS and precise explicit size; root pure perfect one-owner corollaries PASS. Positive short residual remains open. No whole AOP or Lean.
+# Checkpoint 0295
+FINAL independent actual short baseline nonpositive correction gate, arbitrary core and parities with exact exception. Additional candidates stored without acceptance. No full AOP or Lean.
