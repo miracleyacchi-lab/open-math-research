@@ -1,2 +1,2 @@
-# Checkpoint 0207
-Independent PASS all strict ordered balanced rectangles a≥4000 true lower, all aspect, actual circular interval flow and canonical30/charged/FOLDED/outer gates. Prior FIRST_1000 ceiling is distinct paper input. Global AOP and Lean not complete.
+# Checkpoint 0208
+All ten finite actual original selected minors independently reconstructed and verified, exact input SHA. W23 g1 lower only; source transfers and full ell2 synthesis not promoted. No width/format sweep.
