@@ -90,3 +90,5 @@ Verified arbitrary-a true floor band a≥4000,b≥a,16≤t,c<2b; controlled smal
 04:59 JST for any m≥3 physical base factors, S≥h+2 and S≡2 mod h, fixed rank R_h=N−S−h expected for every last dimension d, no wide axis requirement, root independently checked actual mixed-type construction. General all residues/global open.
 
 05:02 JST any four or more fixed small factors each dimension≥2, all δ≥0 and a≥K_W(δ+1)^2, all expected ranks; independent mathematical PASS. Also every odd product of ≥3 small factors same result. General even three smaller factors and smaller counts still open, no global AOP.
+
+05:04 JST concentrated physical gate Xpool≥h+t (t=(S−h−2 mod h)) gives all positive last dimensions at fixed R_h=N−S−h for arbitrary h under actual chart, independent full and all partial residue proofs. No individual wide-axis requirement, separate mixed t0 unrestricted axis sizes. AOP remains open.

@@ -65,3 +65,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0189 5ee8faebf9217fca13fd52744c39bc308571d8a9 independent divisible offsets all signs, even ell4 low root review, conditional offdiv source,20/20. 0190 mixed-type t0 actual core+tail extension independent root review, signed gaps1..6 threshold30000 candidate, ledger.
 
 - 0190 e77a50a6b0a7fbcfa8d62b936c55a6acecf5d147 mixed t0 no-width root review,20/20. 0191 2951a1073c346aeeb8c1060e33b8a75d07aa6103 regular nearhalf direct all widths and full concentrated independent PASS, ell4 and threshold30000 drafts,12/12. 0192 independent arbitrary ell≥4 and all odd ell≥3 final PASS, ledger.
+
+- 0192 5e5e00910c84196a6a0b3152ae21dade81b0f278 arbitrary ell≥4 and all odd ell≥3 quadratic independent PASS,14/14. 0193 concentrated ALL partial and all-d exact physical gate independent PASS, updated ledger.

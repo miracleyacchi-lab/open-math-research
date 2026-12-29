@@ -143,3 +143,5 @@ Pooled arbitrary widths S≥3h+3, m≥4 actual base factors, independent PASS. A
 04:59 JST mixed-type t0 actual physical full/partial core and h-tail residue extension root independent new-material review PASS; exact fixed-rank all d under S≥h+2,S≡2 mod h,m≥3; no arbitrary t>0. New signed gaps1..6 threshold candidate separately. No Lean.
 
 05:02 JST full arbitrary ell≥4 quadratic all gaps independent PASS, all odd ell≥3 same. Exact actual even-only p+1 selected seed and enlargement, H-word cap, binary child g>=2, W2888 finite witness. Independent full concentrated h-slot all residues PASS (coalesced/invariant scale and odd augmented star), partial e<h pending. No Lean.
+
+05:04 JST concentrated full + ALL partial independent PASS and fixed R_h all d under physical Xpool≥h+t, actual coupled cross moment normalization and inactive/active slot construction, exact K−1 γ physical pole, K−2 ordinary, full small bases and h-tail/grouping. No virtual axes or numerical-only rank. Mixed t0 separate no-width root PASS, mixed t>0 beyond gate open. No Lean.
