@@ -1,0 +1,510 @@
+#!/usr/bin/env bash
+# R3 new same-owner dominance, exact unified negative Bool and one new FA point; R2 actual5 and selected10/pure8 load-only.
+# All prior pure/Fin/Core and affine raw accepted, exact pinned; no old proof replay, no new geometry.
+set -euo pipefail
+umask 077
+: "${RUNNER_TEMP:?}" "${CAPSULE_ID:?}" "${CAPSULE_COMMIT:?}" "${CAPSULE_PATH:?}" "${CAPSULE_SHA:?}"
+test "${CAPSULE_ID}" = 'fbfc-w193-grouped-d3a-audit2'
+[[ "${CAPSULE_COMMIT}" =~ ^[0-9a-f]{40}$ ]]
+[[ "${CAPSULE_SHA}" =~ ^[0-9a-f]{64}$ ]]
+W=$(mktemp -d "$RUNNER_TEMP/h3-fbfc-w193-gate66-d2.XXXXXXXX")
+trap 'rm -rf -- "$W"' EXIT
+LVER=4.33.1
+ML=0df444a360eaa60ab8c11dca51a86af692955474
+LDIG=890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+cd "$W"
+printf 'capsule=%s commit=%s path=%s sha=%s mathlib_pin=%s mathlib_imported=Rotate_Floor_Div_List_Basic_Ring_Pi lean=%s runtime_sha=%s\n' "$CAPSULE_ID" "$CAPSULE_COMMIT" "$CAPSULE_PATH" "$CAPSULE_SHA" "$ML" "$LVER" "$LDIG" | tee fixed-pins.log
+nproc; grep -E '^Mem(Total|Available):' /proc/meminfo; df -k "$W"
+awk '/^MemAvailable:/{seen=1; if($2<4450000)bad=1} END{exit(!seen||bad)}' /proc/meminfo
+df -Pk "$W" | awk 'NR==2{exit ($4<6000000)}'
+timeout 240 curl --proto '=https' --tlsv1.2 -fsSL --retry 2 --max-time 220 "https://github.com/leanprover/lean4/releases/download/v$LVER/lean-$LVER-linux.tar.zst" -o lean.tar.zst
+printf '%s  lean.tar.zst\n' "$LDIG" | sha256sum -c - | tee runtime-check.log
+timeout 120 tar --zstd -xf lean.tar.zst
+rm -- lean.tar.zst
+export PATH="$W/lean-$LVER-linux/bin:$PATH"
+export LEAN_NUM_THREADS=1
+export LEAN_PATH="$W"
+export LEAN_KERNEL_PATH="$W"
+lean --version | tee lean.version
+grep -F "version $LVER," lean.version
+test "$(command -v lean)" = "$W/lean-$LVER-linux/bin/lean"
+test "$(command -v leanchecker)" = "$W/lean-$LVER-linux/bin/leanchecker"
+(
+  cd "$W/lean-$LVER-linux/lib/lean"
+  printf '%s  %s\n' 9ed3667be31b6ce04b831418a8bc9e99c44804b8ddaf52f6ebbdebfd26d8409e Init.olean c94f010d3e1d6d4e6dc45c23fd61b0ad1e6e16b9f3e122233831303fdf9e553b Init/Data/Nat/Div/Lemmas.olean | sha256sum -c -
+) | tee standard-check.log
+emit_verified_return() {
+  local a="$1" n="$2" bytes sha p ps pn pc
+  bytes=$(wc -c < "$a");sha=$(sha256sum "$a"|cut -d' ' -f1)
+  if (( bytes<=1048576 ));then
+    printf 'H3_ARTIFACT_BEGIN %s %s %s\n' "$n" "$bytes" "$sha"
+    base64 -w 3000 "$a" | sed 's/^/H3_ARTIFACT_CHUNK /'
+    printf '\nH3_ARTIFACT_END %s\n' "$sha"
+  else
+    # Numbered pieces (600,000 bytes or less), ordered and aggregate checked.
+    split -b 600000 -d -a 3 "$a" "$a.part"
+    local -a parts=("$a".part[0-9][0-9][0-9])
+    pc=${#parts[@]}
+    [[ "$pc" -ge 2 ]]
+    [[ "$(cat "${parts[@]}" | sha256sum | cut -d' ' -f1)" == "$sha" ]]
+    printf 'H3_ARTIFACT_AGGREGATE_BEGIN %s %s %s %s\n' "$n" "$bytes" "$sha" "$pc"
+    for p in "${parts[@]}"; do
+      ps=$(sha256sum "$p"|cut -d' ' -f1);pn=$(wc -c < "$p")
+      (( pn<=600000 && pn>0 ))
+      printf 'H3_ARTIFACT_BEGIN %s %s %s\n' "$(basename "$p")" "$pn" "$ps"
+      base64 -w 3000 "$p" | sed 's/^/H3_ARTIFACT_CHUNK /'
+      printf '\nH3_ARTIFACT_END %s\n' "$ps"
+    done
+    printf 'H3_ARTIFACT_AGGREGATE_END %s %s %s\n' "$n" "$sha" "$pc"
+  fi
+}
+
+cat > requested-source-pins.json <<'SOURCE_PINS'
+{
+  "selected10_actual_load_only": {
+    "path": "Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Returns/162243666744-H3-Exact-Only-Ten-Original-Four-Roster-Native-Data-ConstantInfo-Grafted-Kernel-Generated-Exact-Type-Independent-K-Dec29R1.tar.xz.b64.txt",
+    "archive_sha256": "b8148fe5d4c041c1d587cb23c5e1f04898ed831dc5c820f31ecc945547a8ce53",
+    "bytes": 20124,
+    "raw_sha256": "b90092ef8a469d0a72565f834eb335f2e090f5473045f13c7ff724eabf634430",
+    "raw_bytes": 48464,
+    "members": 22,
+    "git_blob": "53a638b31912aa697b557dda98a5fdf4145688d1"
+  },
+  "standard_table_exact_archive": {
+    "commit": "cf2fb3a8035c304a28f6356bd8039fe61acd27dd",
+    "file": "161622206302-H3-FBFC-Actual-Original-Canonical-All-Owner-Packet-Plans-Without-Extra-Width-Strict-Type-Independent-K-Dec28.tar.xz.b64.txt",
+    "sha": "35acc456514401e477c3900e0bc47375f14af28e59847bea9dfd74ad68faa6cb",
+    "members": 23,
+    "sums": "SHA256SUMS",
+    "accept": "acceptance.log",
+    "marker": "CI_FBFC_actual_width_free_original_canonical_same_all_owner_packets=accepted;",
+    "raw": {
+      "complete-2601-proof-facets-pins.tsv": "29b096ec17465e19336b2b5cc9bb68a3f4d09865fb1cb8ecd14b078931a3c47c",
+      "FBFCSelectedOriginalNativePacketProofsDec28.olean": "ccaa9f39e5a81515ba6a6bc44c6bc28475c03c5c937f537ff8e376a190d377e5",
+      "U5GeneralPositiveOriginalPacketPlansOnExactExistingCoreOnlyDec28.olean": "7eef653811262484f847ae5d26cd225f97f4f1cac0ab2e90d49f4abbf7fda2be"
+    },
+    "source": {}
+  },
+  "retpath": "Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Returns/",
+  "selected10_commit": "464b558150416845f947d5605e1d6da3fcb8cc33",
+  "grouped_descriptor": {
+    "commit": "65ebdb1cb2d543e03ee4625df01727e325b237e9",
+    "path": "Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Inputs/H3-W193-Next-Source-Only-Pins-Grouped-Exact-Archive-Restore-Descriptor-Dec29.json",
+    "sha256": "14e7581674d50a642922233477cb4901d1aaee890f6bed4b45a6c3183c784e83",
+    "git_blob": "9bf316ad673d7296258c0a4fd99580542f009662"
+  },
+  "new_stock_direct_pins": {
+    "source": {
+      "Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean": "1305c143ee5528281992dc083faa3c881c2e7c0f3d09b127de4f58987182d1f2",
+      "Mathlib/Algebra/Order/BigOperators/Group/Finset.lean": "6a8daafb9e3b8b6ac48a696661c99a2d10dce57f48907ae18280914bf0ac639f",
+      "Mathlib/Tactic/NormNum.lean": "dca9500572c6d887000f3de17c7145b53bf35233afc1ad8026cca908cec7a2fe",
+      "Mathlib/Tactic/Ring.lean": "d3ef5c49ebbd1108ce3f935e5ad95485e143abf02f28c027dba4bb6f3be8196e"
+    },
+    "facets": [
+      {
+        "module_facet": "Mathlib/Algebra/BigOperators/Group/Finset/Basic.ilean",
+        "sha256": "e22046cb8e85f479788d5df4f0dad80173dd099b796fc4fa773004b88e022910",
+        "bytes": 124813
+      },
+      {
+        "module_facet": "Mathlib/Algebra/BigOperators/Group/Finset/Basic.ir",
+        "sha256": "472afc291f24913d5ecdb3958bf7ae1591aed31a74035e912be742bf7f75d65b",
+        "bytes": 2024
+      },
+      {
+        "module_facet": "Mathlib/Algebra/BigOperators/Group/Finset/Basic.ir.sig",
+        "sha256": "5a0fabb0dcfc621a6a0711b30bd9985bf12bd2de1f2d42329864fb4b70b10d17",
+        "bytes": 176
+      },
+      {
+        "module_facet": "Mathlib/Algebra/BigOperators/Group/Finset/Basic.olean",
+        "sha256": "5b6daf8fb8a469491a156cf9cee931c7f13411a4b9193bf4dc2d40d23d79f615",
+        "bytes": 520368
+      },
+      {
+        "module_facet": "Mathlib/Algebra/BigOperators/Group/Finset/Basic.olean.private",
+        "sha256": "62523c7921b5f7d260902141d4618725adebe90dbd560eb22177b93948874357",
+        "bytes": 2146696
+      },
+      {
+        "module_facet": "Mathlib/Algebra/BigOperators/Group/Finset/Basic.olean.server",
+        "sha256": "59e74bba43ce1a31747f84db55ed158bf18203fbad73c3230fb423ad6d2c6fd0",
+        "bytes": 71288
+      },
+      {
+        "module_facet": "Mathlib/Algebra/Order/BigOperators/Group/Finset.ilean",
+        "sha256": "d96693c8bfa86ea556aac9293c3436ab29be7d06756e52a5013c0b5f316e495b",
+        "bytes": 88260
+      },
+      {
+        "module_facet": "Mathlib/Algebra/Order/BigOperators/Group/Finset.ir",
+        "sha256": "a02f0ae09d790dff153930c3204adf009eafc7652fd7a6999820362f2432fa72",
+        "bytes": 3112
+      },
+      {
+        "module_facet": "Mathlib/Algebra/Order/BigOperators/Group/Finset.ir.sig",
+        "sha256": "bb0b8a0861e88bb1d3a8f4f83cc8ba8433219ec39d75b6aba046e4dc40ac77eb",
+        "bytes": 176
+      },
+      {
+        "module_facet": "Mathlib/Algebra/Order/BigOperators/Group/Finset.olean",
+        "sha256": "deef5869524e749a7fdc811e9a0860b9174a143f204eea0b345adf2dab511987",
+        "bytes": 320696
+      },
+      {
+        "module_facet": "Mathlib/Algebra/Order/BigOperators/Group/Finset.olean.private",
+        "sha256": "e2b84d31ef49c2cc43f8ece0dd55c332fc2e3c944b49604395b689acbae2f65b",
+        "bytes": 850872
+      },
+      {
+        "module_facet": "Mathlib/Algebra/Order/BigOperators/Group/Finset.olean.server",
+        "sha256": "c7146815ef84e729d71e7e6f2ffeb197ef85a4bb7e3c49b2ec45f5755d2e4fb4",
+        "bytes": 39656
+      },
+      {
+        "module_facet": "Mathlib/Tactic/NormNum.ilean",
+        "sha256": "192caaa550d2dd1c0f71c441e4343ac02a7c13273dd6df9f485ed261c6ba9940",
+        "bytes": 688
+      },
+      {
+        "module_facet": "Mathlib/Tactic/NormNum.ir",
+        "sha256": "ba2d197a51ea005f3d859e5d35f41ac6e2257e689b53e63c09fdb26a76a6989e",
+        "bytes": 2616
+      },
+      {
+        "module_facet": "Mathlib/Tactic/NormNum.ir.sig",
+        "sha256": "5a7de2d0a0b378101fb9795625fa5b935d4c97f03484a6888bf6a0733034e397",
+        "bytes": 176
+      },
+      {
+        "module_facet": "Mathlib/Tactic/NormNum.olean",
+        "sha256": "f6be00ff19229f44a6a58dff006a3896f6da3dee197d730fb566889c0c532843",
+        "bytes": 2752
+      },
+      {
+        "module_facet": "Mathlib/Tactic/NormNum.olean.private",
+        "sha256": "908fb0befbb276aa69fcedcde2d67f0637fa6ae5da66f25ce6bd324969066170",
+        "bytes": 96
+      },
+      {
+        "module_facet": "Mathlib/Tactic/NormNum.olean.server",
+        "sha256": "fe5b9176fcdae5fcffbadb8f9d0e101a21897e79fde0dd4a0af104f2b7711a70",
+        "bytes": 96
+      },
+      {
+        "module_facet": "Mathlib/Tactic/Ring.ilean",
+        "sha256": "8a546e6bc89641f348f2d872ad598114ecb9f67a414b9b68334f8ddd6e8b447a",
+        "bytes": 371
+      },
+      {
+        "module_facet": "Mathlib/Tactic/Ring.ir",
+        "sha256": "473553b41a17f3804802255facd6886b6f51489b84ecc2005f018ff696fefeb5",
+        "bytes": 1768
+      },
+      {
+        "module_facet": "Mathlib/Tactic/Ring.ir.sig",
+        "sha256": "af1133bd890c198404b00bd0baef4be382035f2c483bbe6b70edfc7772c0a888",
+        "bytes": 176
+      },
+      {
+        "module_facet": "Mathlib/Tactic/Ring.olean",
+        "sha256": "0d6d9cfc5fb5f47b125e7a85bb0126257337c279edd7a735f4c5aaf810e38061",
+        "bytes": 1904
+      },
+      {
+        "module_facet": "Mathlib/Tactic/Ring.olean.private",
+        "sha256": "7e39e83ea7bd126e9f6dd9fbf87a77d58924ea51a23dff9884251c4669f3d6d8",
+        "bytes": 96
+      },
+      {
+        "module_facet": "Mathlib/Tactic/Ring.olean.server",
+        "sha256": "21fb3bb2a5de82b01b2839105770785b3e9906077cac4b4b178ef663056e8456",
+        "bytes": 96
+      }
+    ]
+  },
+  "grouped93_source": {
+    "archive": "H3-Original-W193-ActiveGrouped0411-Implies-ThirdExactGrouped0031-Same-Owner-Budget-Exact-Source-Only-Dec29.tar.xz",
+    "bytes": 109720,
+    "sha256": "fa0d61cfa967bf7cf5901034b67fcedeefe0aef258848dae12a11ccb4e3a415d",
+    "library_file_id": "libfile_fde3_f-19ac9b7910b48191a2ee38095febef1d_d793ecd50af08191a0a41d7e23b43661",
+    "file_id": "file_00000000601c9212b9ec0b62b3ab71fe",
+    "encoding": "ordered independently base64 encoded raw parts",
+    "parts": [
+      {
+        "name": "H3-Original-W193-ActiveGrouped0411-Implies-ThirdExactGrouped0031-Same-Owner-Budget-Exact-Source-Only-Dec29.tar.xz.part000.b64.txt",
+        "bytes": 32768,
+        "sha256": "72c615beb272a249c5493973c726148848754ed1ae6da8bb89c40a717c79c4ed",
+        "encoded_bytes": 43693,
+        "encoded_sha256": "b21fa61bbafa965ae3c294fdf9cf790c65d028b0e96e5bd04e6fcc000443232b",
+        "git_blob": "9862a91d8541465cb99e6e6d7f2d0bc901b7e331",
+        "path": "Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Inputs/H3-Original-W193-ActiveGrouped0411-Implies-ThirdExactGrouped0031-Same-Owner-Budget-Exact-Source-Only-Dec29.tar.xz.part000.b64.txt"
+      },
+      {
+        "name": "H3-Original-W193-ActiveGrouped0411-Implies-ThirdExactGrouped0031-Same-Owner-Budget-Exact-Source-Only-Dec29.tar.xz.part001.b64.txt",
+        "bytes": 32768,
+        "sha256": "3e8aee2541515a1eeb3d7f3bd5a6a98d2be82966ef41a78896219041c6e2b9de",
+        "encoded_bytes": 43693,
+        "encoded_sha256": "0749a89936f4c902c7039aa721e7fa346365e6cb11e93241ef3655ae93d8cf3c",
+        "git_blob": "af382f20a0af9d46c4a6f1d677c4fb64bfbc5390",
+        "path": "Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Inputs/H3-Original-W193-ActiveGrouped0411-Implies-ThirdExactGrouped0031-Same-Owner-Budget-Exact-Source-Only-Dec29.tar.xz.part001.b64.txt"
+      },
+      {
+        "name": "H3-Original-W193-ActiveGrouped0411-Implies-ThirdExactGrouped0031-Same-Owner-Budget-Exact-Source-Only-Dec29.tar.xz.part002.b64.txt",
+        "bytes": 32768,
+        "sha256": "fcbe22eb2847e2cc42281925baf486cd33440ca7f2ce4c9e641f8717994f4f10",
+        "encoded_bytes": 43693,
+        "encoded_sha256": "38e53171f84321c8ee7a059804dd5706c691caf40e0d54a24fa4c8f7ab0a4018",
+        "git_blob": "b0da43107fd454743753cd7fb12f543daa4c6831",
+        "path": "Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Inputs/H3-Original-W193-ActiveGrouped0411-Implies-ThirdExactGrouped0031-Same-Owner-Budget-Exact-Source-Only-Dec29.tar.xz.part002.b64.txt"
+      },
+      {
+        "name": "H3-Original-W193-ActiveGrouped0411-Implies-ThirdExactGrouped0031-Same-Owner-Budget-Exact-Source-Only-Dec29.tar.xz.part003.b64.txt",
+        "bytes": 11416,
+        "sha256": "26252951e32d193f08c932802f201c94e5ab74f38089a6911842007e679aca48",
+        "encoded_bytes": 15225,
+        "encoded_sha256": "81668e5ad7ef3c781308b6d27ef70182f614eb2db7c3ba11e37efccd2ab2f928",
+        "git_blob": "13f97e20f1ae819d983475e4e1a8c771de3b1e62",
+        "path": "Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Inputs/H3-Original-W193-ActiveGrouped0411-Implies-ThirdExactGrouped0031-Same-Owner-Budget-Exact-Source-Only-Dec29.tar.xz.part003.b64.txt"
+      }
+    ]
+  },
+  "grouped_slack_source": {
+    "archive": "H3-Original-W193-ThirdExactGrouped0031-Exact-Signed-Rounding-Slack-AllOwner-Cap-FA113-Same-Literal-Body-Source-Only-Dec29.tar.xz",
+    "bytes": 4964,
+    "sha256": "a8f848c94c685b219d0d752eee832da206ddc33ab387f79abf4eb5bef5012fe7",
+    "library_file_id": "libfile_fde3_f-9120991995708191a4feaec0ecae6d92_d793ecd50af08191a0a41d7e23b43661",
+    "file_id": "file_00000000df1c91f7bd1d87bc843c344b",
+    "encoding": "base64 text",
+    "path": "Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Inputs/H3-Original-W193-ThirdExactGrouped0031-Exact-Signed-Rounding-Slack-AllOwner-Cap-FA113-Same-Literal-Body-Source-Only-Dec29.tar.xz.b64.txt",
+    "blob": "e6d3002ec0a98c14921d5f6c7672a436c68b7a48"
+  },
+  "grouped93_raw_pins": {
+    "EarlyGroupedGate0411.olean": "c4ccc0ad4fd23dd0f13f33d9bbcb84b86a15da6a8f5e4dd7458646bc5396f19d",
+    "ThirdPhysicalGroupSourceValid0031.olean": "9ce9ad89ed64e9027fb8f1b7d4ebe40f500d6fe4d797750d383186ccfd9252e1"
+  },
+  "grouped93_proof_source_import_only": {
+    "old_sha256": "e1a05d890c9d77cb29c547425a9fb2bd033a31875b942114b974e3ae6f3b3e44",
+    "new_sha256": "21971cfadc418b75e435e7ad033484dd9787f68d4a1a2596e98f9b307db55a9b",
+    "added_import": "Mathlib.Algebra.Order.BigOperators.Group.Finset"
+  },
+  "audit_presentation_only_after_D1_observed": [
+    {
+      "name": "AuditActualOriginalActiveGrouped0411ImpliesThirdExactGrouped0031Dec29.lean",
+      "old_sha": "0a29bd06d56e8cab9c8047980c5e30ac2c9cf05eddc61a65732b0db3ad913082",
+      "new_sha": "c64b59829290aa2afc4137cb3d20d667a9dd9ff24b4f60ffe65b41e8ce7e486d"
+    },
+    {
+      "name": "AuditActualOriginalThirdExactGrouped0031SignedSlackAndOwnerCapDec29.lean",
+      "old_sha": "bc11536f231132acf7c9affb8cec95c05d4302030ac771adc8ad2a29eb373609",
+      "new_sha": "8dbfdc65c6f0e5e976ef622fbba47854fb3f06cbf176e4db7a46bb0c27c47e28"
+    }
+  ]
+}
+SOURCE_PINS
+python3 - <<'PIN_LOAD'|tee original-four-and-pure8-immutable-parent-check.log
+import os,pathlib,json,hashlib,urllib.request,base64,tarfile,io,re
+H=lambda b:hashlib.sha256(b).hexdigest()
+p=json.load(open('requested-source-pins.json'))
+def get(commit,path):
+ assert re.fullmatch(r'[0-9a-f]{40}',commit)
+ with urllib.request.urlopen('https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research/'+commit+'/'+path,timeout=100) as r:
+  assert r.status==200
+  s=r.read(2400000);assert len(s)<2400000
+  return s
+r=p['selected10_actual_load_only'];q=base64.b64decode(b''.join(get(p['selected10_commit'],r['path']).split()),validate=True)
+assert len(q)==r['bytes'] and H(q)==r['archive_sha256']
+with tarfile.open(fileobj=io.BytesIO(q),mode='r:xz') as z:
+ n='ExactSelectedOriginalFourRosterDataDec29';rows=z.extractfile(n+'.SHA256SUMS').read().decode().splitlines()
+ assert len(rows)==21 and all(H(z.extractfile(f).read())==h for h,f in [row.split('  ',1)for row in rows])
+ assert 'ten_only_no_old_geometry; strict_generator; doCheck=true; exact_types; std3; independent_K' in z.extractfile(n+'.acceptance.log').read().decode()
+ b=z.extractfile(n+'.olean').read();assert len(b)==r['raw_bytes'] and H(b)==r['raw_sha256'];pathlib.Path(n+'.olean').write_bytes(b)
+ members={f:z.extractfile(f).read() for h,f in [row.split('  ',1)for row in rows]}
+ pathlib.Path('selected-actual-parent-full-member-sha.json').write_text(json.dumps({f:H(data) for f,data in members.items()},indent=2)+'\n')
+ print('ACCEPTED_ORIGINAL_SELECTED_TEN_LOAD_ONLY',n,len(b),H(b))
+r=p['standard_table_exact_archive'];q=base64.b64decode(b''.join(get(r['commit'],p['retpath']+r['file']).split()),validate=True);assert H(q)==r['sha']
+with tarfile.open(fileobj=io.BytesIO(q),mode='r:xz') as z:
+ rows=z.extractfile(r['sums']).read().decode().splitlines();assert len(rows)==r['members']
+ assert all(H(z.extractfile(n).read())==h for h,n in [row.split('  ',1)for row in rows])
+ assert r['marker'] in z.extractfile(r['accept']).read().decode()
+ n='complete-2601-proof-facets-pins.tsv';b=z.extractfile(n).read();assert H(b)==r['raw'][n];pathlib.Path(n).write_bytes(b);print('ORIGINAL_STANDARD_ONLY_FIXED_TABLE',H(b))
+
+
+r=p['grouped_descriptor'];txt=get(r['commit'],r['path'])
+assert H(txt)==r['sha256'] and hashlib.sha1(b'blob '+str(len(txt)).encode()+b'\0'+txt).hexdigest()==r['git_blob']
+descriptor=json.loads(txt)
+e=p['grouped93_source'];assert e in descriptor['archives']
+pieces=[]
+for part in e['parts']:
+ b64=get(r['commit'],part['path'])
+ assert len(b64)==part['encoded_bytes'] and H(b64)==part['encoded_sha256']
+ assert hashlib.sha1(b'blob '+str(len(b64)).encode()+b'\0'+b64).hexdigest()==part['git_blob']
+ q=base64.b64decode(b''.join(b64.split()),validate=True)
+ assert len(q)==part['bytes'] and H(q)==part['sha256']
+ pieces.append(q)
+q=b''.join(pieces);assert len(q)==e['bytes'] and H(q)==e['sha256']
+pathlib.Path('exact-W193-source.tar.xz').write_bytes(q)
+with tarfile.open(fileobj=io.BytesIO(q),mode='r:xz') as z:
+ rows=z.extractfile('SHA256SUMS').read().decode().splitlines()
+ assert len(rows)==13 and all(H(z.extractfile(f).read())==h for h,f in [row.split('  ',1)for row in rows])
+ for n,h in p['grouped93_raw_pins'].items():assert H(z.extractfile('raw/'+n).read())==h
+ print('ORIGINAL_W193_GROUPED_93_132_RAW_SOURCE_EXACT',len(rows),H(q))
+
+
+e=p['grouped_slack_source'];assert e in descriptor['archives']
+txt=get(r['commit'],e['path']);assert hashlib.sha1(b'blob '+str(len(txt)).encode()+b'\0'+txt).hexdigest()==e['blob']
+q=base64.b64decode(b''.join(txt.split()),validate=True);assert len(q)==e['bytes'] and H(q)==e['sha256']
+pathlib.Path('exact-W193-slack-source.tar.xz').write_bytes(q)
+with tarfile.open(fileobj=io.BytesIO(q),mode='r:xz') as z:
+ rows=z.extractfile('SHA256SUMS').read().decode().splitlines()
+ assert len(rows)==3 and all(H(z.extractfile(f).read())==h for h,f in [row.split('  ',1)for row in rows])
+ print('ORIGINAL_W193_SIGNED_SLACK_SOURCE_EXACT',len(rows),H(q))
+
+PIN_LOAD
+
+mkdir source
+tar -xJf exact-W193-source.tar.xz -C source
+(cd source && sha256sum -c SHA256SUMS)
+mkdir slack-source
+tar -xJf exact-W193-slack-source.tar.xz -C slack-source
+(cd slack-source && sha256sum -c SHA256SUMS)
+git init -q mathlib
+git -C mathlib remote add origin https://github.com/leanprover-community/mathlib4.git
+timeout 150 git -C mathlib fetch --depth=1 origin "$ML"
+git -C mathlib checkout --quiet --detach FETCH_HEAD
+test "$(git -C mathlib rev-parse HEAD)" = "$ML"
+(
+ cd mathlib
+ printf '%s  %s\n' 1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03 lake-manifest.json 3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71 lean-toolchain|sha256sum -c -
+ timeout 300 lake exe cache get Mathlib.Logic.Equiv.Fin.Rotate Mathlib.Algebra.Order.Floor.Div Mathlib.Algebra.BigOperators.Group.List.Basic Mathlib.Tactic.Ring Mathlib.Algebra.BigOperators.Group.Finset.Basic Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Tactic.NormNum
+ git diff --exit-code -- lake-manifest.json lean-toolchain
+)
+LP=$(cd mathlib && lake env printenv LEAN_PATH);test -n "$LP"
+export H3_PINNED_FLEX_LITE_LEAN_PATH="$W:$LP:$W/lean-$LVER-linux/lib/lean"
+export LEAN_PATH="$H3_PINNED_FLEX_LITE_LEAN_PATH" LEAN_KERNEL_PATH="$H3_PINNED_FLEX_LITE_LEAN_PATH"
+python3 - <<'FCT'|tee mathlib-raw-facet-check.log
+import hashlib,pathlib,os
+rows=pathlib.Path('complete-2601-proof-facets-pins.tsv').read_text().splitlines();assert len(rows)==2601 and len({x.split('\t')[2]for x in rows})==2601
+paths=[pathlib.Path(x)for x in os.environ['H3_PINNED_FLEX_LITE_LEAN_PATH'].split(':')];total=0
+for row in rows:
+ h,size,n=row.split('\t');p=next((q/n for q in paths if (q/n).is_file()),None)
+ assert p and p.stat().st_size==int(size) and hashlib.file_digest(p.open('rb'),'sha256').hexdigest()==h,n
+ total+=int(size)
+assert total==569045864
+print('actual exact 2601 proof facets',total)
+FCT
+cat > audit-standard-named.py <<'AUDIT_STD'
+import re,sys,json,pathlib
+f=pathlib.Path(sys.argv[1]);s=f.read_text();expected=set(sys.argv[2:])
+rows=re.findall(r"^'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)$",s,re.M)
+assert len(rows)==len(expected) and set(n for n,_ in rows)==expected,rows
+assert all(not(set(a.replace(',',' ').split())-{'propext','Classical.choice','Quot.sound'})for _,a in rows)
+assert 'sorryAx' not in s and 'error:' not in s
+f.with_suffix('.json').write_text(json.dumps(dict(verified_named_std3=rows),indent=2)+'\n')
+AUDIT_STD
+
+
+
+
+python3 - <<'EXTRA_STOCK'
+import hashlib,json,os,pathlib
+p=json.load(open('requested-source-pins.json'))['new_stock_direct_pins']
+for n,h in p['source'].items():
+ assert hashlib.sha256((pathlib.Path('mathlib')/n).read_bytes()).hexdigest()==h,n
+paths=[pathlib.Path(x)for x in os.environ['H3_PINNED_FLEX_LITE_LEAN_PATH'].split(':')]
+for e in p['facets']:
+ n=e['module_facet'];q=next((p/n for p in paths if (p/n).is_file()),None)
+ assert q and q.stat().st_size==e['bytes'] and hashlib.file_digest(q.open('rb'),'sha256').hexdigest()==e['sha256'],n
+old={l.split('\t')[2] for l in pathlib.Path('complete-2601-proof-facets-pins.tsv').read_text().splitlines()};extra={}
+for q in paths:
+ if not q.is_dir() or q==pathlib.Path(os.getcwd()) or 'lean-4.33.1-linux/lib/lean' in str(q):continue
+ for f in q.rglob('*.olean*'):
+  if not f.is_file() or f.name.endswith('.hash'):continue
+  n=str(f.relative_to(q))
+  if n not in old and n not in extra:extra[n]=(hashlib.file_digest(f.open('rb'),'sha256').hexdigest(),f.stat().st_size)
+pathlib.Path('extra-grouped-stock-facets.tsv').write_text(''.join(h+'\t'+str(b)+'\t'+n+'\n' for n,(h,b) in sorted(extra.items())))
+print('exact original already verified direct stock facets',len(p['facets']),'all extra actual facet hashes',len(extra))
+EXTRA_STOCK
+
+cp source/*.lean slack-source/*.lean .
+python3 - <<'IMPORT_ONLY'
+from pathlib import Path
+import hashlib,json
+p=json.load(open('requested-source-pins.json'))['gate66_proof_source_import_only']
+name=Path('ActualOriginalActiveGrouped0411ImpliesThirdExactGrouped0031Dec29.lean');b=name.read_bytes()
+assert hashlib.sha256(b).hexdigest()==p['old_sha256']
+s=b.decode();new=s.replace('import Mathlib.Algebra.BigOperators.Group.Finset.Basic','import Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Algebra.Order.BigOperators.Group.Finset',1)
+assert new.replace('\nimport Mathlib.Algebra.Order.BigOperators.Group.Finset','',1)==s
+name.write_text(new);assert hashlib.sha256(name.read_bytes()).hexdigest()==p['new_sha256']
+IMPORT_ONLY
+
+python3 - <<'AUDIT_PRESENTATION_ONLY'
+from pathlib import Path
+import json,hashlib
+p=json.load(open('requested-source-pins.json'))['audit_presentation_only_after_D1_observed']
+for e in p:
+ f=Path(e['name']);old=f.read_bytes();assert hashlib.sha256(old).hexdigest()==e['old_sha']
+ new=old.replace(b'set_option pp.universes true',b'set_option pp.universes false')
+ assert old.count(b'set_option pp.universes true')==1 and new.replace(b'set_option pp.universes false',b'set_option pp.universes true')==old
+ f.write_bytes(new);assert hashlib.sha256(f.read_bytes()).hexdigest()==e['new_sha']
+Path('audit-presentation-only-preflight.json').write_text(json.dumps(p,indent=2)+'\n')
+AUDIT_PRESENTATION_ONLY
+
+cp source/requested-exact-original-grouped-93-132-names.txt source/base-original-selected-load-only.txt .
+printf '%s\n' "$PWD"/source/raw/*.olean > raw-exact-absolute-paths.txt
+S=SelectedExactOriginalGroupedBudgetAndThirdGroupedDec29
+G=ReplayOnlyExactOriginalGroupedBudgetAndThirdGroupedDec29
+/usr/bin/time -f 'generator_strict_and_doCheck_s=%e peak_rss_kib=%M exit=%x' -o "$S.selector.metrics" timeout 150 lean -j1 -M3350 -DwarningAsError=true -Ddebug.skipKernelTC=false --run "$G.lean" base-original-selected-load-only.txt raw-exact-absolute-paths.txt requested-exact-original-grouped-93-132-names.txt "$S.olean" > "$S.selector.log" 2>&1 || { tail -80 "$S.selector.log"; echo NEW_SELECTED_DATA_KERNEL_FAILED; exit 1; }
+python3 - <<'CI'
+import pathlib,re
+s=pathlib.Path('SelectedExactOriginalGroupedBudgetAndThirdGroupedDec29.selector.log').read_text()
+assert 'error:' not in s and 'warning:' not in s and 'sorryAx' not in s
+targets=set(pathlib.Path('requested-exact-original-grouped-93-132-names.txt').read_text().split())
+selected=set(re.findall(r'^ACTUAL_DO_CHECK_ORIGINAL (\S+) ',s,re.M));assert selected and all(n in targets or any(n.startswith(t+'.') for t in targets) for n in selected),selected
+actual=set(re.findall(r'^EXACT_FINAL_ORIGINAL_TARGET (\S+)$',s,re.M));assert actual==targets
+print('actual original reached strict/doCheck exact',len(selected),len(targets))
+CI
+
+python3 - <<'EXACT_TYPES'
+from pathlib import Path
+ns=Path('requested-exact-original-grouped-93-132-names.txt').read_text().split()
+text='import SelectedExactOriginalGroupedBudgetAndThirdGroupedDec29\n'
+text+=''.join('#check @'+n+'\n#print axioms '+n+'\n' for n in ns)
+Path('AuditSelectedExactOriginalGroupedBudgetAndThirdGroupedDec29.lean').write_text(text)
+EXACT_TYPES
+
+/usr/bin/time -f 'selected_type_s=%e peak_rss_kib=%M exit=%x' -o "$S.type.metrics" timeout 100 lean -j1 -M3350 -DwarningAsError=true -Ddebug.skipKernelTC=false "Audit$S.lean" > "$S.type-axioms.log" 2>&1 || { tail -80 "$S.type-axioms.log"; echo NEW_SELECTOR_TYPE_FAILED; exit 1; }
+mapfile -t targets < requested-exact-original-grouped-93-132-names.txt
+python3 audit-standard-named.py "$S.type-axioms.log" "${targets[@]}"
+/usr/bin/time -f 'selected_independent_K_s=%e peak_rss_kib=%M exit=%x' -o "$S.kernel.metrics" timeout 100 leanchecker -v "$S" > "$S.kernel.log" 2>&1 || { tail -80 "$S.kernel.log"; echo NEW_SELECTOR_K_FAILED; exit 1; }
+grep -Fx "replaying $S" "$S.kernel.log"
+if grep -nE '(^|[[:space:]])(error:|warning:|PANIC|sorryAx)' "$S.selector.log" "$S.type-axioms.log" "$S.kernel.log";then exit 1;fi
+cat "$S.selector.metrics" "$S.type.metrics" "$S.kernel.metrics"
+printf 'EXACT_ORIGINAL_W193_GROUPED93_132_NATIVE_DATA_SELECTED_KERNEL_GENERATED; exact_all_requested_CI; only_original_five_and_own_aux; strict_generator; doCheck=true; exact_types; std3; independent_K; no_cut\n'|tee "$S.acceptance.log"
+files=("$G.lean" "$S.olean" "Audit$S.lean" "$S.selector.log" "$S.type-axioms.log" "$S.type-axioms.json" "$S.kernel.log" "$S.selector.metrics" "$S.type.metrics" "$S.kernel.metrics" "$S.acceptance.log" requested-source-pins.json source/exact-original-93-132-four-definitions.log source/exact-original-GroupedBudget0411.log requested-exact-original-grouped-93-132-names.txt base-original-selected-load-only.txt fixed-pins.log lean.version runtime-check.log standard-check.log original-four-and-pure8-immutable-parent-check.log mathlib-raw-facet-check.log extra-grouped-stock-facets.tsv audit-presentation-only-preflight.json)
+sha256sum "${files[@]}" > "$S.SHA256SUMS";sha256sum -c "$S.SHA256SUMS"
+A=H3-W193-Exact-Original-Grouped93-132-Five-Data-Kernel-Generated-Type-IndK-Dec29D3A.tar.xz
+tar -cJf "$A" -- "${files[@]}" "$S.SHA256SUMS";emit_verified_return "$A" "$A";touch "$S.actual-K-accepted"
+run_stage () {
+ local T="$1" A="$2";shift 2
+ local AUD="Audit$T.lean"
+ if ! /usr/bin/time -f 'strict_s=%e peak_rss_kib=%M exit=%x' -o "$T.strict.metrics" timeout 120 lean -j1 -M3350 -DwarningAsError=true -Ddebug.skipKernelTC=false -o "$T.olean" "$T.lean" > "$T.strict.log" 2>&1;then tail -60 "$T.strict.log";echo "NEW_STAGE_STRICT_FAILED $T";return 1;fi
+ if ! /usr/bin/time -f 'exact_types_s=%e peak_rss_kib=%M exit=%x' -o "$T.type.metrics" timeout 120 lean -j1 -M3350 -DwarningAsError=true -Ddebug.skipKernelTC=false "$AUD" > "$T.type-axioms.log" 2>&1;then tail -60 "$T.type-axioms.log";echo "NEW_STAGE_TYPE_FAILED $T";return 1;fi
+ if ! python3 audit-standard-named.py "$T.type-axioms.log" "$@";then cat "$T.type-axioms.log";return 1;fi
+ if ! /usr/bin/time -f 'independent_K_s=%e peak_rss_kib=%M exit=%x' -o "$T.kernel.metrics" timeout 120 leanchecker -v "$T" > "$T.kernel.log" 2>&1;then tail -60 "$T.kernel.log";echo "NEW_STAGE_K_FAILED $T";return 1;fi
+ grep -Fx "replaying $T" "$T.kernel.log" || return 1
+ if grep -nE '(^|[[:space:]])(error:|warning:|PANIC|sorryAx)' "$T.strict.log" "$T.type-axioms.log" "$T.kernel.log";then return 1;fi
+ cat "$T.strict.metrics" "$T.type.metrics" "$T.kernel.metrics"
+ printf 'FBFC_CURRENT_EXACT_PHASE_AND_AFFINE_DEPENDENCIES_ACCEPTED; module=%s; exact_named_types=%s; std3; independent_K; no_cut\n' "$T" "$#"|tee "$T.acceptance.log"
+ local -a files=("$T.lean" "$T.olean" "$AUD" "$T.strict.log" "$T.type-axioms.log" "$T.type-axioms.json" "$T.kernel.log" "$T.strict.metrics" "$T.type.metrics" "$T.kernel.metrics" "$T.acceptance.log" fixed-pins.log lean.version runtime-check.log standard-check.log requested-source-pins.json original-four-and-pure8-immutable-parent-check.log source/exact-original-93-132-four-definitions.log source/exact-original-GroupedBudget0411.log "$S.SHA256SUMS" "$S.acceptance.log" mathlib-raw-facet-check.log extra-grouped-stock-facets.tsv audit-presentation-only-preflight.json)
+ sha256sum "${files[@]}" > "$T.SHA256SUMS" || return 1
+ sha256sum -c "$T.SHA256SUMS" || return 1
+ tar -cJf "$A" -- "${files[@]}" "$T.SHA256SUMS" || return 1
+ emit_verified_return "$A" "$A" || return 1
+ touch "$T.actual-K-accepted"
+ printf 'ACTUAL_NEW_STAGE_ACCEPTED %s %s\n' "$T" "$(sha256sum "$T.olean"|awk '{print $1}')"
+}
+
+run_stage ActualOriginalActiveGrouped0411ImpliesThirdExactGrouped0031Dec29 H3-W193-Actual-Original-ActiveGrouped93-Implies-ThirdGrouped132-Strict-Type-IndK-Dec29D3A.tar.xz RectangularH3.Backwards107.OriginalActiveToThirdExactGroupedDec29.actual_original_owner_charge_le_its_same_grouped_quota_dec29 RectangularH3.Backwards107.OriginalActiveToThirdExactGroupedDec29.original_active_min_chunk_pays_exact_third_integer_blocks_dec29 RectangularH3.Backwards107.OriginalActiveToThirdExactGroupedDec29.actual_original_active_grouped_Hit_implies_third_exact_grouped_Hit_dec29 RectangularH3.Backwards107.OriginalActiveToThirdExactGroupedDec29.actual_original_third_exact_grouped_nonhit_consumes_active_grouped_nonhit_dec29 || true
+run_stage ActualOriginalThirdExactGrouped0031SignedSlackAndOwnerCapDec29 H3-W193-Actual-Original-ThirdGrouped132-SignedSlack-OwnerCap-LiteralBody-Strict-Type-IndK-Dec29D3A.tar.xz RectangularH3.Backwards107.OriginalThirdExactGroupedSignedSlackDec29.actual_original_third_exact_grouped_Hit_defeq_all_literal_owner_data_dec29 RectangularH3.Backwards107.OriginalThirdExactGroupedSignedSlackDec29.actual_FA113_third_exact_grouped_Hit_iff_same_literal_body_and_M_cap_dec29 RectangularH3.Backwards107.OriginalThirdExactGroupedSignedSlackDec29.original_weighted_grouped_quota_total_is_same_original_weighted_owner_total_dec29 RectangularH3.Backwards107.OriginalThirdExactGroupedSignedSlackDec29.actual_original_third_grouped_signed_excess_total_is_exact_rank_rounding_slack_dec29 RectangularH3.Backwards107.OriginalThirdExactGroupedSignedSlackDec29.actual_original_every_third_grouped_receiver_lower_deficit_le_exact_slack_dec29 RectangularH3.Backwards107.OriginalThirdExactGroupedSignedSlackDec29.actual_original_third_grouped_owner_mark_count_obeys_signed_slack_cap_dec29 RectangularH3.Backwards107.OriginalThirdExactGroupedSignedSlackDec29.actual_FA113_original_third_grouped_whole_witness_forces_owner_M_at_most_10_dec29 || true
+printf 'EXACT_W193_D3A_NEW_ACTUAL_K_TOTAL ';find . -maxdepth 1 -name '*.actual-K-accepted'|wc -l
