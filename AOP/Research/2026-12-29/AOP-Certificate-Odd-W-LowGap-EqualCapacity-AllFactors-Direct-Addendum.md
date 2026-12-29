@@ -1,0 +1,18 @@
+# Direct all-small-factor odd-product low equal-capacity LOWER, no induction on factor count
+
+This sharpens AOP-Certificate-Odd-W-LowGap-EqualCapacity-TwoFactor-Child-And-AllFixedGaps.md section2, consuming only its exact actual A2 mixed graph lemma. Independent check requested; old note immutable. The proof applies to ANY odd product W with ell>=2 small dimensions odd>=3, at fixed low gap and equal-capacity parent LOWER (sufficiently large a), irrespective of a true lower theorem in the resulting child. No upper/strict-gap assertion.
+
+Select the smallest small dimension m, write W=C^m tensor H with product dimension M=mP, H consisting of ALL other small factors and w_H=sum_H(d_i-1). Since ell>=2 and m smallest, w_H>=m-1. Let w=m-1+w_H (even), 0<=delta<=w-2, b=a+delta, d=w-1-delta=m+w_H-2-delta>0. At equal-capacity lower (a even,d divisible4 OR a odd,d congruent2 mod4) the true lower for sufficiently large a is
+ R=M(2a-d)/4.
+This is a multiple of M and P; put t=R/P=m(2a-d)/4. Split ALL H factors into their singleton coordinate axes simultaneously (a direct tensor-coordinate decomposition by H words); assign t full points to EACH of the P words. Their C^m,A,B labels arbitrary actual threefactor points.
+
+Prove t independent in (m,a,b) by the exact A2 child method, without requiring its true floor. Let N=floor(a/2); deficit K=mN-t=m d/4 if a even, or m(d-2)/4 if a odd. In both cases a fixed nonnegative integer by equal-capacity congruences. For sufficiently large a split A into N size-two blocks; K own counts m-1 and others m, zero full points at optional singleton. Each size-two block has r_i own points, E=t-r_i outside actual A-fibers, satisfying E>=0 and b>=m. Its mixed capacity from the exact A2 graph conormal lemma is
+ m(b-m)-2E >= m(delta-m+2+d/2)-2
+ =m(delta-m+w_H+2)/2-2 >=m-2>0.
+Last inequality uses w_H>=m-1 and delta odd>=1 (d even, w even). Thus use m full tangents plus E actual graph A-fibers, then delete one full where necessary, preserving independence. Singleton receives t pure radials fitting m b, since t<=mN. All child A-block actual rank-opens nonempty and simultaneous, direct actual tangent decomposition gives t independent.
+
+At each H coordinate word v, actual original tangent columns comprise its OWN t threefactor full tangents, and one pure threefactor radial from each mark at a Hamming-adjacent word. There are EXACTLY w_H neighboring words: a derivative in one H factor changes only that coordinate, and no derivative changes two distinct factors. No other H word contributes. Hence w_H*t opposite radials total. Own full tangent dimension D0=m+a+b-2=2a+delta+m-2. The slice column count is
+ t(D0+w_H)=t(2a+delta+w-1)=R(2a+delta+w-1)/P<= M a b/P=m a b
+by original true lower subabundance. After choosing its independent t full tangents the w_H*t actual neighboring pure radials can be chosen independently since pure products span; neighboring point labels are free for that slice. This proves a nonempty rank-open in actual parent assigned points. All P slice rank-opens meet on the irreducible actual tuple, and exact direct sum gives independence at true lower R.
+
+Thus the equal-capacity low LOWER of arbitrary odd W at all sufficiently large widths is established without ANY smaller-product critical floor, including arbitrary min>=3. This does not settle strict-capacity low lower/upper bases for small dimensions. In the min>=27 all-fixed-gap synthesis section3, replace its low equal-capacity induction with this direct proof; the strict, upper, perfect and high theorem dependencies and scope unchanged. No Lean run or general AOP claim.

@@ -1,0 +1,2 @@
+# Checkpoint 0161
+2026-12-30 04:09 JST. Written independent actual c5 j2 all rooms and both signs PASS under stated size and mixed gates, no other offset. Root independent universal cross Loewner/repeated-pair and actual K>e≥2 optimal augmented combined pole+H proof PASS exact counts; K≤e separate, no full all-d theorem yet. Preserve short-core high f≥2 and odd equal-capacity direct addenda as draft pending audit. Global AOP open, no Lean.
