@@ -1,2 +1,2 @@
-# Checkpoint 0138
-2026-12-30 03:35 JST. Preserve signed canonical-positive central source and expanded balanced-pencil H addendum as independent-audit candidates, source version separated from earlier accepted §§1–3. No general central or arbitrary partial-width promotion; no global AOP or Lean.
+# Checkpoint 0139
+2026-12-30 03:37 JST. Written independent canonical-positive central true lower PASS exact source gates 2L≤c≤4L,s≥100,L≤s²/100, actual d all. Auxiliary probes incidence only, not tangent rank. All-residue linear-width adjacent divisible corollary source awaiting independent fallback/gate check. Stronger central V3 draft not promoted. No global AOP or Lean.
