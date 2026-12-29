@@ -143,3 +143,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0241 6d7353dad5239f6c203487a1192710f484d1c54d 26/26 root exact proportional-ray proof and candidates. 0242 final independent mixed gcd≥3/gcd2 m≥4 fixed-rank no-width, root binary perfect rays/packet, other candidates.
 
 - 0242 ad5b5eed6e932ed9691539cf4a2deebd45b4dff5 26/26 final mixed gcd no-width and root exact binary perfect rays. 0243 adaptive residue gate independent and literal odd cube root diagnostics.
+
+- 0243 33e663144046e91185e98b5b87334cf700d73fb3 24/24 adaptive offset gate independent and odd cube literal. 0244 proportional/packet independent corroboration and bipartite all-width Hall candidate.
