@@ -1,0 +1,51 @@
+{
+  "status": "source-only exact V24 obligation types, actual OOM diagnostic and original accepted source dependency pins. No new math or official cut.",
+  "archive": "H3-U2-V24-713-714-True-Same-P-All-B-Exact-Obligations-Fullspark-Source-And-OOM-Original-Provenance-Dec29.tar.xz",
+  "archive_bytes": 478876,
+  "archive_sha256": "dacae9a0b2cea4c84e5a023c89ccf6b0c03339688370de6f4406a01f77eafc7b",
+  "archive_members": 14,
+  "library_file_id": "libfile_fde3_f-ddc19c659a8081919fa17e2445f5bbe7_d793ecd50af08191a0a41d7e23b43661",
+  "file_id": "file_00000000d038921287983b5880455781",
+  "library_whole_byte_readback": true,
+  "parts": [
+    {
+      "name": "H3-U2-V24-713-714-True-Same-P-All-B-Exact-Obligations-Fullspark-Source-And-OOM-Original-Provenance-Dec29.tar.xz.part000",
+      "bytes": 239438,
+      "sha256": "d7ab929bbf381caffc8150e196937911fae985464b934f9ebb120767d6ca537a",
+      "blob": "25d48124ecb749ba3cf89209e113caf63b0c29b8"
+    },
+    {
+      "name": "H3-U2-V24-713-714-True-Same-P-All-B-Exact-Obligations-Fullspark-Source-And-OOM-Original-Provenance-Dec29.tar.xz.part001",
+      "bytes": 239438,
+      "sha256": "1dc053eb86cf59973032552beef14d7c1003dd029f01ccdb285b968512664db7",
+      "blob": "40042bc23670f7526bfa286d54f48480facf5cc3"
+    }
+  ],
+  "actual_new_strict_attempt": {
+    "accepted": false,
+    "actual_exit": -6,
+    "reason": "Lean interpreter memory_exception before math diagnostic",
+    "wall_s": 2.485,
+    "peak_rss_bytes": 2164469760,
+    "fixed_facets_verified": 9324,
+    "same_path_replay": false
+  },
+  "R2_dependency_minimal_unrun": {
+    "standard_modules": 1519,
+    "fixed_facets_verified": 9114,
+    "actual_new_math": false
+  },
+  "subsequent_exact_original_movement_reuse_metadata_only": {
+    "provider": "Actual683.olean",
+    "raw_sha256": "9b63ccd3510feefc7151cf2f102554bbf31bfeb43f23de439f74d2ddf237e70e",
+    "declarations": [
+      "RectangularH3.PaperPencil.paper_actual_original_move_budget2135",
+      "RectangularH3.PaperPencil.paper_contact_D1_movement1405",
+      "RectangularH3.PaperPencil.paper_normal_rows_surjective1520",
+      "RectangularH3.PaperPencil.paper_curved_label_lambda_jets0255"
+    ],
+    "exact_budget_math": "true P=(paperSupport1405 K f).range; paper_actual_original_move_budget gives 1+r*w ≤ finrank(range D0)+c*finrank(P), w=p-g and r=h+c yields exact max(0,1+hp-rg) ≤ finrank(range D0). paper_contact_D1_movement gives ν+h p≤rank(mv)+r g. Original proof reused; no enlarged P or K rerun.",
+    "lambda_chart_math": "paper_curved_label_lambda_jets accepts polynomial V and W with W0 normalized, V0 true labels=A0*C, range V(t)≤range W(t) on infinite U, normal derivatives target. Use W selected p columns of V times fixed inverse of actual pivot at t0; paper_actual_all_label_curve gives same rank p and coefficient1=X at same raw marks. paper_normal_rows_surjective supplies coordinate selection given injective label evaluation of quotient movement. True P only; chart and principal-open image still to prove.",
+    "principal_open_next": "Show algebraic independence of one joint actual rational chart (may use exact λ jets on generic marks); extend outputs by selected input coordinates or actual square minor; use Mathlib RingHom.isIntegralElem_localization_at_leadingCoeff, Algebra.IsIntegral.adjoin, Ideal.exists_maximal_ideal_liesOver_of_isIntegral. Zariski density alone not Euclidean transfer."
+  }
+}
