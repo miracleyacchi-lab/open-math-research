@@ -1,0 +1,66 @@
+{
+  "actual_run": 52464546497,
+  "actual_job": 162301310423,
+  "actual_trigger": "4f0d77b71d29f6f2b78ad5c13f97e2c2ecaf92f4",
+  "source_commit": "996c55733d320f96c1c3c897b4bb735bfac7d21c",
+  "source_launcher_sha256": "3ef52e6f85cf0cf4f379f84bafe630fb4e3b37f607c9343f8f17e1679c398897",
+  "job_log_sha256": "53ec39e03618c79255b368f52fa2e1fa3abb7af4cb70c756e6a8847c566d3e31",
+  "actual_total": 1,
+  "expected_total": 4,
+  "no_whole_closure_claim": true,
+  "receipts": [
+    {
+      "module": "U5ActualZeroBaselineOriginalFourFlowAndFreeFrameDataOnlyDec29",
+      "archive": "H3-FB-D0-OnlyFourR6-U5ActualZeroBaselineOriginalFourFlowAndFreeFrameDataOnlyDec29-Strict-Type-Independent-K-Dec29.tar.xz",
+      "archive_bytes": 113324,
+      "archive_sha256": "aa1d728900e6eb5f959a0d8127651229650fcd2efa2612269eefa80b92f11b4d",
+      "raw_sha256": "2541def62154ae7a7cac97ee0c3b199595bb159e74973ca524ccd409dbc68294",
+      "source_sha256": "a3660819935fb4ce47761033fde21f1e29aacf1c84c057fb15d2083e06a4e085",
+      "audit_sha256": "ecf00a76a58ec029a82b33cf3c0d1bac75395304fa649b632f2cae425b0eb174",
+      "inner_members": 32,
+      "named_types": 2,
+      "metrics": {
+        "strict": "strict_s=1.39 peak_rss_kib=1785036 exit=0",
+        "type": "exact_types_s=0.96 peak_rss_kib=1752128 exit=0",
+        "kernel": "independent_K_s=1.39 peak_rss_kib=1547816 exit=0"
+      },
+      "verification_route": "ordinary strict frontend / exact types / independent K",
+      "standard3": true,
+      "independent_K": true,
+      "whole_FBSD0_or_H3_closed": false,
+      "text_bytes": 151100,
+      "text_sha256": "8dfe05adb2389dcd8e51ac6b44fcecdcf204a5245235707e3d744423801b4be2",
+      "text_blob": "4f7e809ea2d69752d3cc266057ca32dc2b34ad87",
+      "git_path": "Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Returns/162301310423-H3-FB-D0-OnlyFourR6-U5ActualZeroBaselineOriginalFourFlowAndFreeFrameDataOnlyDec29-Strict-Type-Independent-K-Dec29.tar.xz.b64.txt"
+    }
+  ],
+  "git_immutable_readback_pending": true,
+  "library": {
+    "id": "libfile_fde3_f-9dfe26b07a388191893e265834efa6ce_d793ecd50af08191a0a41d7e23b43661",
+    "filename": "H3-FB-D0-R6-Actual1-Of4-Exact-First-Four-Frame-Data-Source-Object-Types-K-And-Job-Log-Dec29.tar.xz",
+    "bytes": 244376,
+    "sha256": "345bf6c1a069bcb2675ccc7952a9eb6a350331a8ae6a08dc97996cb8d1b76617",
+    "independent_readback": true,
+    "outer_sha_members": 7,
+    "inner_sha_members": 32
+  },
+  "terminal_second": {
+    "status": "linter_warningAsError_unused_simp_args_only",
+    "unused_args": [
+      [
+        "63:14",
+        "sg"
+      ],
+      [
+        "67:14",
+        "W"
+      ],
+      [
+        "67:16",
+        "C"
+      ]
+    ],
+    "other_math_error": false,
+    "dependent_stages_unstarted": 2
+  }
+}
