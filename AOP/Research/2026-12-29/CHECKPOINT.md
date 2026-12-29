@@ -1,2 +1,2 @@
-# Checkpoint 0121
-2026-12-30 03:11 JST. Odd W paired corner and high-gap lower/partial upper written independent math PASS at exact source gates (not integral odd a refinement). Rational aspect ray/conditional uniform donor reduction independently checked by root, partial upper rank only. Preserve ternary j1 odd endpoint and broader Loewner g≤F drafts, pending audit. No whole conjecture or Lean.
+# Checkpoint 0122
+2026-12-30 03:12 JST. Written independent PASS for ternary j1 odd-L endpoint, completes all ternary chosen-axis critical remainder cases under specified size gates. New t9 overflow proof source (a≥200,b≥a) pending independent audit. No whole AOP theorem or Lean.
