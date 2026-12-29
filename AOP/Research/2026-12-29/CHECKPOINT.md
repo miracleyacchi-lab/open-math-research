@@ -1,2 +1,2 @@
-# Checkpoint 0202
-Independent fixed h0..6 all d S≥5 outside known exceptions; critical adjacent h1..6 only. Raw exact finite tests previously stored and independently replayed. q1 odd-a even-b new lower and prior ceiling. No global AOP or Lean.
+# Checkpoint 0203
+New candidate manuscripts: c=bj+2 narrow largeBJ all signs/all rooms (row-projection Hall proof now supplied), t1–6 threshold4000 actual circular-interval flow, even two-small-factor selected-core all high and nonbinary low. Independent audits pending; no global proof.
