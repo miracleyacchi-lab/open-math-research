@@ -1,2 +1,2 @@
-# Checkpoint 0195
-Independent PASS true lower every strict ordered balanced rectangle a≥30000 all aspect ratios via actual owner/packet, canonical and physical signed gates. Prior upper distinct paper input. New q1 two-scale draft pending. No full AOP/Lean.
+# Checkpoint 0196
+All ordered strict balanced rectangles a≥15000 true lower independent PASS, early t1–6 threshold12000 separately. Prior true upper distinct paper input; 10k target remains candidate. No full AOP/Lean.

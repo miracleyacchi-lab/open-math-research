@@ -69,3 +69,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0192 5e5e00910c84196a6a0b3152ae21dade81b0f278 arbitrary ell≥4 and all odd ell≥3 quadratic independent PASS,14/14. 0193 concentrated ALL partial and all-d exact physical gate independent PASS, updated ledger.
 
 - 0193 ab78369e2b7d0b0ace3b9841dc636032af641dd6 concentrated all-d independent PASS,14/14. 0194 e4f936ed04c6cd084af6ea49b987c85ba76ed305 threshold12k/15k drafts,8/8. 0195 independent a≥30000 full long-third assembly + q1 odd-a even-b two-scale draft, ledgers.
+
+- 0195 d2d8c399cd43dd21462b3e5666ae4d1379dd7998 independent full a≥30000 lower and q1 probe draft,16/16 (sequential blob retry after precommit failure). 0196 independent all a≥15000 strict lower threshold and early12000, ledger.
