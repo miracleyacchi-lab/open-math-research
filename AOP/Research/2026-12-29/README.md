@@ -210,3 +210,5 @@ Verified arbitrary-a true floor band a≥4000,b≥a,16≤t,c<2b; controlled smal
 07:18 JST: root independent mathematical PASS for mixed-radix maximal q−1 quotient and five-control multipunctured perfect family, exact stated packet or width gates only; higher-degree code additive candidate recorded separately. Full 182 integration audit pending; scalar 14,106/14,106 pass.
 
 07:19 JST: threshold182 early BRAID immutable V2 fixes a false loose intermediate bound using sharper sqrt(100a/3+3)+2<a/2−5 at a≥182. No scope change, final integrated audit pending. Threshold161 early 3-group structural draft remains candidate.
+
+07:21 JST: source half-balance adaptive all residues (mixed gates, automatic pure c≥4) candidate, independent audit pending. One-axis mixed active-count extension root PASS under prior nonperfect physical gates; arbitrary p baseline and a≤p active tangents, not multiple mixed axes. Higher-degree frameproof code extension root combinatorial PASS preserving perfect scope.

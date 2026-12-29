@@ -185,3 +185,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0262 034eb87e2c37fecbfb1f457db23c2d2a397166d7 integrated 182 DAG and candidates. 0263 root mixed-radix and five-control mathematical PASS.
 
 - 0263 202a89c5eae7ea4c46c6855d19d46d3f74b5eacc independent mixed-radix and five-control. 0264 BRAID182 immutable V2 correction, 161 three-group draft.
+
+- 0264 b907c88f40396205f4645315dd54ce5495e429e0 immutable BRAID182 V2 and structural161. 0265 active-count mixed and adaptive half-balance candidate.
