@@ -1,2 +1,2 @@
-# Checkpoint 0212
-Even ell2 unified manuscript with exact finite seeds and prior source transfers, independent final audit pending. Primary W22 classical exact defect checked. General integer-degree aspect rays R>C≥5 candidate, not arbitrary shape. No global AOP/Lean.
+# Checkpoint 0213
+Independent threshold2610 all aspect true lower, exact V3 numeric correction and prior physical source. Other ordered1000/odd marker/one-shared endpoints drafts pending. Prior FIRST_1000 upper distinct paper result. Global AOP open.
