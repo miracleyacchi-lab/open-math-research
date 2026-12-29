@@ -1,0 +1,381 @@
+name: H3 actual U4 adjusted024–030 after shared798 selective239 no FC reuse
+on:
+  push:
+    branches:
+      - research/rect-h3-global-lean-plan-20261219
+    paths:
+      - Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Triggers/u4-approved-exact-adjusted024-030-after-shared798-selective239-no-FC-reuse-no-root-once-dec29.txt
+concurrency:
+  group: h3-u4-approved-exact-adjusted024-030-after-shared798-selective239-no-FC-reuse-no-root-once-dec29
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  math-native-one-cold-u4-949:
+    runs-on: ubuntu-latest
+    timeout-minutes: 320
+    permissions:
+      contents: read
+    outputs:
+      ready: ${{ steps.collect.outputs.ready }}
+    steps:
+      - name: Exact one-time activation and immutable outer source
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          unset GITHUB_TOKEN GH_TOKEN
+          date +%s > "$RUNNER_TEMP/h3-u4-adjusted-elapsed-start.txt"
+          test "$GITHUB_REPOSITORY" = miracleyacchi-lab/open-math-research
+          test "$GITHUB_REF_NAME" = research/rect-h3-global-lean-plan-20261219
+          raw=https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research
+          root=Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --max-time 120 "$raw/$GITHUB_SHA/$root/Triggers/u4-approved-exact-adjusted024-030-after-shared798-selective239-no-FC-reuse-no-root-once-dec29.txt" -o "$RUNNER_TEMP/u4-949-activation.txt"
+          printf '%s  %s\n' '1664730c4f5aa8c8083dbfa5aeadd5dad4303df99d7239c693120583a3628e20' "$RUNNER_TEMP/u4-949-activation.txt" | sha256sum -c -
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --max-time 120 "$raw/$GITHUB_SHA/$root/launch-u4-adjusted024-030-exact-shared798-selective239-historical-e30-dec29.sh" -o "$RUNNER_TEMP/u4-949-math.sh"
+          printf '%s  %s\n' 'd9e5969739d9ff274e99eecf4f3c37647a6b6b50f7504b3a5c987242d1bb57b9' "$RUNNER_TEMP/u4-949-math.sh" | sha256sum -c -
+      - name: Exact historical e30a actual11006 load-only, only new239 owner raw and fixed native standard boundaries
+        id: native-math
+        shell: bash
+        timeout-minutes: 35
+        run: |
+          set -euo pipefail
+          unset GITHUB_TOKEN GH_TOKEN
+          bash "$RUNNER_TEMP/u4-949-math.sh"
+      - name: Actual adjusted original U4 SCC 024 exact remaining stock type standard3 and independent K
+        shell: bash
+        timeout-minutes: 40
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          source "$RUNNER_TEMP/h3-u4-adjusted-after-shared798-actual-env.sh"
+          started="$(cat "$RUNNER_TEMP/h3-u4-adjusted-elapsed-start.txt")"
+          now="$(date +%s)"
+          if (( now-started > 280*60 )); then
+            printf "ACTUAL_ELAPSED_GATE_BEFORE_NEW_PROOF_RESERVED_40_MINUTES %s\n" "$now"
+            printf "ELAPSED_GATE_NO_NEW_PROOF_STARTED\n" > "$H3_WORK_NEW/logs/ACTUAL-ELAPSED-GATE-NO-NEW-PROOF.txt"
+            exit 124
+          fi
+          export LEAN_NUM_THREADS=1
+          test -x "$LEAN_FIXED_BIN/lean"
+          fixed_bin="$(realpath "$LEAN_FIXED_BIN")"
+          fixed_sysroot="$(realpath "$fixed_bin/..")"
+          test -d "$fixed_sysroot/lib/lean"
+          test "$(realpath "$(env -u LEAN_SYSROOT "$fixed_bin/lean" --print-prefix)")" = "$fixed_sysroot"
+          export PATH="$fixed_bin:$PATH" LEAN_SYSROOT="$fixed_sysroot"
+          test "$(realpath "$(command -v lean)")" = "$(realpath "$fixed_bin/lean")"
+          v="$(lean --version)"
+          case "$v" in *"version 4.33.1,"*"commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6"*) ;; *) exit 9;; esac
+          test "$(realpath "$(lean --print-prefix)")" = "$fixed_sysroot"
+          printf 'ACTUAL_FIXED_RUNTIME_PATH_GUARD %s\n' "$v"
+          printf 'ACTUAL_FIXED_RUNTIME_PREFIX_MATCH %s\n' "$fixed_sysroot"
+          bash "$H3_R3_NEXT_SOURCE_DIR/RUN_ONE_ACTUAL_ADJUSTED_U4_ORIGINAL_SCC_AFTER_SHARED798_NO_ROOT.sh" 24
+      - name: Immediate artifact for independently accepted adjusted SCC 024
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: actual-native-u4-adjusted-after-shared-SCC-024-${{ github.run_id }}
+          path: ${{ runner.temp }}/h3-u4-adjusted-after-shared-024-accepted/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - name: Actual adjusted original U4 SCC 025 exact remaining stock type standard3 and independent K
+        shell: bash
+        timeout-minutes: 40
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          source "$RUNNER_TEMP/h3-u4-adjusted-after-shared798-actual-env.sh"
+          started="$(cat "$RUNNER_TEMP/h3-u4-adjusted-elapsed-start.txt")"
+          now="$(date +%s)"
+          if (( now-started > 280*60 )); then
+            printf "ACTUAL_ELAPSED_GATE_BEFORE_NEW_PROOF_RESERVED_40_MINUTES %s\n" "$now"
+            printf "ELAPSED_GATE_NO_NEW_PROOF_STARTED\n" > "$H3_WORK_NEW/logs/ACTUAL-ELAPSED-GATE-NO-NEW-PROOF.txt"
+            exit 124
+          fi
+          export LEAN_NUM_THREADS=1
+          test -x "$LEAN_FIXED_BIN/lean"
+          fixed_bin="$(realpath "$LEAN_FIXED_BIN")"
+          fixed_sysroot="$(realpath "$fixed_bin/..")"
+          test -d "$fixed_sysroot/lib/lean"
+          test "$(realpath "$(env -u LEAN_SYSROOT "$fixed_bin/lean" --print-prefix)")" = "$fixed_sysroot"
+          export PATH="$fixed_bin:$PATH" LEAN_SYSROOT="$fixed_sysroot"
+          test "$(realpath "$(command -v lean)")" = "$(realpath "$fixed_bin/lean")"
+          v="$(lean --version)"
+          case "$v" in *"version 4.33.1,"*"commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6"*) ;; *) exit 9;; esac
+          test "$(realpath "$(lean --print-prefix)")" = "$fixed_sysroot"
+          printf 'ACTUAL_FIXED_RUNTIME_PATH_GUARD %s\n' "$v"
+          printf 'ACTUAL_FIXED_RUNTIME_PREFIX_MATCH %s\n' "$fixed_sysroot"
+          bash "$H3_R3_NEXT_SOURCE_DIR/RUN_ONE_ACTUAL_ADJUSTED_U4_ORIGINAL_SCC_AFTER_SHARED798_NO_ROOT.sh" 25
+      - name: Immediate artifact for independently accepted adjusted SCC 025
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: actual-native-u4-adjusted-after-shared-SCC-025-${{ github.run_id }}
+          path: ${{ runner.temp }}/h3-u4-adjusted-after-shared-025-accepted/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - name: Actual adjusted original U4 SCC 026 exact remaining stock type standard3 and independent K
+        shell: bash
+        timeout-minutes: 40
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          source "$RUNNER_TEMP/h3-u4-adjusted-after-shared798-actual-env.sh"
+          started="$(cat "$RUNNER_TEMP/h3-u4-adjusted-elapsed-start.txt")"
+          now="$(date +%s)"
+          if (( now-started > 280*60 )); then
+            printf "ACTUAL_ELAPSED_GATE_BEFORE_NEW_PROOF_RESERVED_40_MINUTES %s\n" "$now"
+            printf "ELAPSED_GATE_NO_NEW_PROOF_STARTED\n" > "$H3_WORK_NEW/logs/ACTUAL-ELAPSED-GATE-NO-NEW-PROOF.txt"
+            exit 124
+          fi
+          export LEAN_NUM_THREADS=1
+          test -x "$LEAN_FIXED_BIN/lean"
+          fixed_bin="$(realpath "$LEAN_FIXED_BIN")"
+          fixed_sysroot="$(realpath "$fixed_bin/..")"
+          test -d "$fixed_sysroot/lib/lean"
+          test "$(realpath "$(env -u LEAN_SYSROOT "$fixed_bin/lean" --print-prefix)")" = "$fixed_sysroot"
+          export PATH="$fixed_bin:$PATH" LEAN_SYSROOT="$fixed_sysroot"
+          test "$(realpath "$(command -v lean)")" = "$(realpath "$fixed_bin/lean")"
+          v="$(lean --version)"
+          case "$v" in *"version 4.33.1,"*"commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6"*) ;; *) exit 9;; esac
+          test "$(realpath "$(lean --print-prefix)")" = "$fixed_sysroot"
+          printf 'ACTUAL_FIXED_RUNTIME_PATH_GUARD %s\n' "$v"
+          printf 'ACTUAL_FIXED_RUNTIME_PREFIX_MATCH %s\n' "$fixed_sysroot"
+          bash "$H3_R3_NEXT_SOURCE_DIR/RUN_ONE_ACTUAL_ADJUSTED_U4_ORIGINAL_SCC_AFTER_SHARED798_NO_ROOT.sh" 26
+      - name: Immediate artifact for independently accepted adjusted SCC 026
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: actual-native-u4-adjusted-after-shared-SCC-026-${{ github.run_id }}
+          path: ${{ runner.temp }}/h3-u4-adjusted-after-shared-026-accepted/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - name: Actual adjusted original U4 SCC 027 exact remaining stock type standard3 and independent K
+        shell: bash
+        timeout-minutes: 40
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          source "$RUNNER_TEMP/h3-u4-adjusted-after-shared798-actual-env.sh"
+          started="$(cat "$RUNNER_TEMP/h3-u4-adjusted-elapsed-start.txt")"
+          now="$(date +%s)"
+          if (( now-started > 280*60 )); then
+            printf "ACTUAL_ELAPSED_GATE_BEFORE_NEW_PROOF_RESERVED_40_MINUTES %s\n" "$now"
+            printf "ELAPSED_GATE_NO_NEW_PROOF_STARTED\n" > "$H3_WORK_NEW/logs/ACTUAL-ELAPSED-GATE-NO-NEW-PROOF.txt"
+            exit 124
+          fi
+          export LEAN_NUM_THREADS=1
+          test -x "$LEAN_FIXED_BIN/lean"
+          fixed_bin="$(realpath "$LEAN_FIXED_BIN")"
+          fixed_sysroot="$(realpath "$fixed_bin/..")"
+          test -d "$fixed_sysroot/lib/lean"
+          test "$(realpath "$(env -u LEAN_SYSROOT "$fixed_bin/lean" --print-prefix)")" = "$fixed_sysroot"
+          export PATH="$fixed_bin:$PATH" LEAN_SYSROOT="$fixed_sysroot"
+          test "$(realpath "$(command -v lean)")" = "$(realpath "$fixed_bin/lean")"
+          v="$(lean --version)"
+          case "$v" in *"version 4.33.1,"*"commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6"*) ;; *) exit 9;; esac
+          test "$(realpath "$(lean --print-prefix)")" = "$fixed_sysroot"
+          printf 'ACTUAL_FIXED_RUNTIME_PATH_GUARD %s\n' "$v"
+          printf 'ACTUAL_FIXED_RUNTIME_PREFIX_MATCH %s\n' "$fixed_sysroot"
+          bash "$H3_R3_NEXT_SOURCE_DIR/RUN_ONE_ACTUAL_ADJUSTED_U4_ORIGINAL_SCC_AFTER_SHARED798_NO_ROOT.sh" 27
+      - name: Immediate artifact for independently accepted adjusted SCC 027
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: actual-native-u4-adjusted-after-shared-SCC-027-${{ github.run_id }}
+          path: ${{ runner.temp }}/h3-u4-adjusted-after-shared-027-accepted/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - name: Actual adjusted original U4 SCC 028 exact remaining stock type standard3 and independent K
+        shell: bash
+        timeout-minutes: 40
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          source "$RUNNER_TEMP/h3-u4-adjusted-after-shared798-actual-env.sh"
+          started="$(cat "$RUNNER_TEMP/h3-u4-adjusted-elapsed-start.txt")"
+          now="$(date +%s)"
+          if (( now-started > 280*60 )); then
+            printf "ACTUAL_ELAPSED_GATE_BEFORE_NEW_PROOF_RESERVED_40_MINUTES %s\n" "$now"
+            printf "ELAPSED_GATE_NO_NEW_PROOF_STARTED\n" > "$H3_WORK_NEW/logs/ACTUAL-ELAPSED-GATE-NO-NEW-PROOF.txt"
+            exit 124
+          fi
+          export LEAN_NUM_THREADS=1
+          test -x "$LEAN_FIXED_BIN/lean"
+          fixed_bin="$(realpath "$LEAN_FIXED_BIN")"
+          fixed_sysroot="$(realpath "$fixed_bin/..")"
+          test -d "$fixed_sysroot/lib/lean"
+          test "$(realpath "$(env -u LEAN_SYSROOT "$fixed_bin/lean" --print-prefix)")" = "$fixed_sysroot"
+          export PATH="$fixed_bin:$PATH" LEAN_SYSROOT="$fixed_sysroot"
+          test "$(realpath "$(command -v lean)")" = "$(realpath "$fixed_bin/lean")"
+          v="$(lean --version)"
+          case "$v" in *"version 4.33.1,"*"commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6"*) ;; *) exit 9;; esac
+          test "$(realpath "$(lean --print-prefix)")" = "$fixed_sysroot"
+          printf 'ACTUAL_FIXED_RUNTIME_PATH_GUARD %s\n' "$v"
+          printf 'ACTUAL_FIXED_RUNTIME_PREFIX_MATCH %s\n' "$fixed_sysroot"
+          bash "$H3_R3_NEXT_SOURCE_DIR/RUN_ONE_ACTUAL_ADJUSTED_U4_ORIGINAL_SCC_AFTER_SHARED798_NO_ROOT.sh" 28
+      - name: Immediate artifact for independently accepted adjusted SCC 028
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: actual-native-u4-adjusted-after-shared-SCC-028-${{ github.run_id }}
+          path: ${{ runner.temp }}/h3-u4-adjusted-after-shared-028-accepted/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - name: Actual adjusted original U4 SCC 029 exact remaining stock type standard3 and independent K
+        shell: bash
+        timeout-minutes: 40
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          source "$RUNNER_TEMP/h3-u4-adjusted-after-shared798-actual-env.sh"
+          started="$(cat "$RUNNER_TEMP/h3-u4-adjusted-elapsed-start.txt")"
+          now="$(date +%s)"
+          if (( now-started > 280*60 )); then
+            printf "ACTUAL_ELAPSED_GATE_BEFORE_NEW_PROOF_RESERVED_40_MINUTES %s\n" "$now"
+            printf "ELAPSED_GATE_NO_NEW_PROOF_STARTED\n" > "$H3_WORK_NEW/logs/ACTUAL-ELAPSED-GATE-NO-NEW-PROOF.txt"
+            exit 124
+          fi
+          export LEAN_NUM_THREADS=1
+          test -x "$LEAN_FIXED_BIN/lean"
+          fixed_bin="$(realpath "$LEAN_FIXED_BIN")"
+          fixed_sysroot="$(realpath "$fixed_bin/..")"
+          test -d "$fixed_sysroot/lib/lean"
+          test "$(realpath "$(env -u LEAN_SYSROOT "$fixed_bin/lean" --print-prefix)")" = "$fixed_sysroot"
+          export PATH="$fixed_bin:$PATH" LEAN_SYSROOT="$fixed_sysroot"
+          test "$(realpath "$(command -v lean)")" = "$(realpath "$fixed_bin/lean")"
+          v="$(lean --version)"
+          case "$v" in *"version 4.33.1,"*"commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6"*) ;; *) exit 9;; esac
+          test "$(realpath "$(lean --print-prefix)")" = "$fixed_sysroot"
+          printf 'ACTUAL_FIXED_RUNTIME_PATH_GUARD %s\n' "$v"
+          printf 'ACTUAL_FIXED_RUNTIME_PREFIX_MATCH %s\n' "$fixed_sysroot"
+          bash "$H3_R3_NEXT_SOURCE_DIR/RUN_ONE_ACTUAL_ADJUSTED_U4_ORIGINAL_SCC_AFTER_SHARED798_NO_ROOT.sh" 29
+      - name: Immediate artifact for independently accepted adjusted SCC 029
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: actual-native-u4-adjusted-after-shared-SCC-029-${{ github.run_id }}
+          path: ${{ runner.temp }}/h3-u4-adjusted-after-shared-029-accepted/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - name: Actual adjusted original U4 SCC 030 exact remaining stock type standard3 and independent K
+        shell: bash
+        timeout-minutes: 40
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          source "$RUNNER_TEMP/h3-u4-adjusted-after-shared798-actual-env.sh"
+          started="$(cat "$RUNNER_TEMP/h3-u4-adjusted-elapsed-start.txt")"
+          now="$(date +%s)"
+          if (( now-started > 280*60 )); then
+            printf "ACTUAL_ELAPSED_GATE_BEFORE_NEW_PROOF_RESERVED_40_MINUTES %s\n" "$now"
+            printf "ELAPSED_GATE_NO_NEW_PROOF_STARTED\n" > "$H3_WORK_NEW/logs/ACTUAL-ELAPSED-GATE-NO-NEW-PROOF.txt"
+            exit 124
+          fi
+          export LEAN_NUM_THREADS=1
+          test -x "$LEAN_FIXED_BIN/lean"
+          fixed_bin="$(realpath "$LEAN_FIXED_BIN")"
+          fixed_sysroot="$(realpath "$fixed_bin/..")"
+          test -d "$fixed_sysroot/lib/lean"
+          test "$(realpath "$(env -u LEAN_SYSROOT "$fixed_bin/lean" --print-prefix)")" = "$fixed_sysroot"
+          export PATH="$fixed_bin:$PATH" LEAN_SYSROOT="$fixed_sysroot"
+          test "$(realpath "$(command -v lean)")" = "$(realpath "$fixed_bin/lean")"
+          v="$(lean --version)"
+          case "$v" in *"version 4.33.1,"*"commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6"*) ;; *) exit 9;; esac
+          test "$(realpath "$(lean --print-prefix)")" = "$fixed_sysroot"
+          printf 'ACTUAL_FIXED_RUNTIME_PATH_GUARD %s\n' "$v"
+          printf 'ACTUAL_FIXED_RUNTIME_PREFIX_MATCH %s\n' "$fixed_sysroot"
+          bash "$H3_R3_NEXT_SOURCE_DIR/RUN_ONE_ACTUAL_ADJUSTED_U4_ORIGINAL_SCC_AFTER_SHARED798_NO_ROOT.sh" 30
+      - name: Immediate artifact for independently accepted adjusted SCC 030
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: actual-native-u4-adjusted-after-shared-SCC-030-${{ github.run_id }}
+          path: ${{ runner.temp }}/h3-u4-adjusted-after-shared-030-accepted/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - name: Collect actual contiguous accepted prefix only, even if next shard failed
+        id: collect
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          env="$RUNNER_TEMP/h3-u4-adjusted-after-shared798-actual-env.sh"
+          p="$RUNNER_TEMP/h3-u4-adjusted-after-shared024-030-exact-partial-early-return"
+          if [[ ! -f "$env" ]];then echo 'ready=0' >> "$GITHUB_OUTPUT";exit 0;fi
+          source "$env"
+          python3 "$H3_R3_NEXT_SOURCE_DIR/RecordAndPackageActualAdjustedOriginalRangeAfterShared798SOURCE_ONLYDec29.py" aggregate "$H3_WORK_NEW" "$H3_R3_NEXT_SOURCE_DIR" "$H3_ACTUAL_ADJUSTED_RANGE_SPEC" "$H3_R3_SOURCE_PACK" "$H3_R3_NEXT_SOURCE_PACK" "$RUNNER_TEMP" "$p"
+          if [[ ! -f "$p/SEPARATE_PUBLISHER_RETURN_READY.json" ]];then echo 'ready=0' >> "$GITHUB_OUTPUT";exit 0;fi
+          echo 'ready=1' >> "$GITHUB_OUTPUT"
+      - name: Preserve later failure logs and unaccepted raw if any without marking it accepted
+        if: ${{ always() && failure() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          env="$RUNNER_TEMP/h3-u4-adjusted-after-shared798-actual-env.sh"
+          d="$RUNNER_TEMP/h3-u4-adjusted-after-shared024-030-later-diagnostics"
+          mkdir -p "$d"
+          if [[ -f "$env" ]];then
+            source "$env"
+            cp -a "$H3_WORK_NEW/logs" "$H3_WORK_NEW/accepted" "$d/"
+            mkdir -p "$d/raw-not-accepted-unless-receipt"
+            for f in "$H3_WORK_NEW/shards/"*.olean;do
+              [[ ! -f "$f" ]] || cp -f "$f" "$d/raw-not-accepted-unless-receipt/"
+            done
+          fi
+      - name: Preserve comprehensive actual preaudit and failure diagnostics separately
+        if: ${{ always() && failure() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: actual-native-u4-adjusted024-030-prepare-and-partial-diagnostics-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/h3-u4-native949-adjusted-after-shared-actual-prepare-diagnostics/
+            ${{ runner.temp }}/h3-u4-adjusted-after-shared024-030-later-diagnostics/
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 1
+      - name: Independent artifact custody for contiguous actual accepted SCC partial range, no root
+        if: ${{ always() && steps.collect.outputs.ready == '1' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: actual-native-u4-adjusted024-030-after-shared798-partial-return-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/h3-u4-adjusted-after-shared024-030-exact-partial-early-return/*.tar.xz
+            ${{ runner.temp }}/h3-u4-adjusted-after-shared024-030-exact-partial-early-return/SEPARATE_PUBLISHER_RETURN_READY.json
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+  publish-actual-u4-949-candidate-only:
+    needs: math-native-one-cold-u4-949
+    if: ${{ always() && needs.math-native-one-cold-u4-949.outputs.ready == '1' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    permissions:
+      contents: write
+    steps:
+      - name: Get immutable separately returned verified native candidate
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          name: actual-native-u4-adjusted024-030-after-shared798-partial-return-${{ github.run_id }}
+          path: ${{ runner.temp }}/actual-u4-949-publisher-input
+      - name: Precheck exact raw, proof receipts and SHA without token
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          unset GH_TOKEN GITHUB_TOKEN
+          raw=https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research
+          root=Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --max-time 120 "$raw/$GITHUB_SHA/$root/publish-only-actual-u4-adjusted024-030-after-shared798-selective239-no-root-dec29.py" -o "$RUNNER_TEMP/u4-949-publisher.py"
+          printf '%s  %s\n' 'f20fb0e273117537d3e96a75c0e3cd5d68ed31d99de4f6f9af83176a06235511' "$RUNNER_TEMP/u4-949-publisher.py" | sha256sum -c -
+          python3 "$RUNNER_TEMP/u4-949-publisher.py" "$RUNNER_TEMP/actual-u4-949-publisher-input" --check-only
+      - name: Publish actual adjusted original U4 partial proof without force; no FC reuse or root and verify immutable archive
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 "$RUNNER_TEMP/u4-949-publisher.py" "$RUNNER_TEMP/actual-u4-949-publisher-input"
