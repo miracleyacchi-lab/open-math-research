@@ -1,0 +1,7 @@
+# Root acceptance: restricted gap3 family and full-grid pole
+
+The (2,2,2,a,a+3) ceil r=4a+2 follows from the previously verified (2,2,a,a+3) floor for a>=8 and grouped split, with actual rank opens. At a≡8 mod11, gcd(4a+1,a+3)=11; expected lower deficit 2a−5 is divisible by 11 and actual defect is divisible by the same primitive congruence. Since upper slack 10 bounds lower defect by strict-loss argument (in fact ≤4), it must be 0. All ranks in this progression only. The other lower widths and the genuine mixed fiber exchange remain open; failed full E2 genericity is not used.
+
+Independent literature audit of full-grid reverse-core full-support scalar pole and distance3 code at t=h+1 passed on 30 Dec 01:48–49 JST: local W0 quotient uses T+2 independent projections, same actual fiber codim1 from Laurent monomial independence, cross-cluster pole edge contraction, finite ζ/C/ε restoration. Generic full scalar distinctness includes the grid product, not merely C; cluster means avoid limiting core scalars. Distance3 code disjoint neighborhoods, H uncovered z0 coordinates, genuine actual fiber projection and independent b rows, exact deficit counts and Schur rank. Only stated code gates and full square; no general tail or arbitrary relation widths. Individual proof source preserved at commits b813205a… and 90f96d0f… . Full independent detailed audit requested for durable archival.
+
+Min6 signed preseam below 2b draft is archived pending independent review; no accepted closure yet.
