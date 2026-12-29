@@ -1,0 +1,120 @@
+name: H3 FB original R11 physical donor only
+on:
+  push:
+    branches:
+      - research/rect-h3-global-lean-plan-20261219
+    paths:
+      - Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Triggers/fb-r11-original-physical-independent-donor-only-once-dec29.txt
+concurrency:
+  group: h3-fb-original-physical-native-serial-donor-only
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  fb-original-r11-native-donor-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    steps:
+      - name: Exact one-time marker and immutable source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          unset GH_TOKEN GITHUB_TOKEN
+          test "$GITHUB_REPOSITORY" = miracleyacchi-lab/open-math-research
+          test "$GITHUB_REF_NAME" = research/rect-h3-global-lean-plan-20261219
+          raw=https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research
+          root=Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --max-time 120 "$raw/$GITHUB_SHA/$root/Triggers/fb-r11-original-physical-independent-donor-only-once-dec29.txt" -o "$RUNNER_TEMP/fb-r11-activation.txt"
+          printf '%s  %s\n' 'b4ff323af8e8a391f95c85622ab683bb8ef4a9cd8c16729abdbe3f7d90770238' "$RUNNER_TEMP/fb-r11-activation.txt"|sha256sum -c -
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --max-time 120 "$raw/$GITHUB_SHA/$root/H3-FB-R11-Independent-Native-7739-6153-Pointwise-Stock-SOURCE-ONLY-Dec29.tar.xz.b64.txt" -o "$RUNNER_TEMP/fb-r11-source.b64.txt"
+          printf '%s  %s\n' '6a977492cc42b65638303c97e76dbc17b6acb726650d2469f148edd1b57e65bb' "$RUNNER_TEMP/fb-r11-source.b64.txt"|sha256sum -c -
+          base64 -d "$RUNNER_TEMP/fb-r11-source.b64.txt" > "$RUNNER_TEMP/fb-r11-source.tar.xz"
+          printf '%s  %s\n' 'ffebf744d699d6fdccaeb42c09efb3ad036edd265803b35e4405437626417813' "$RUNNER_TEMP/fb-r11-source.tar.xz"|sha256sum -c -
+          test "$(wc -c < "$RUNNER_TEMP/fb-r11-source.tar.xz")" = 10256
+          python3 - "$RUNNER_TEMP/fb-r11-source.tar.xz" "$RUNNER_TEMP/fb-r11-source" <<'PY'
+          from pathlib import Path as P
+          import sys,tarfile,hashlib
+          p,d=map(P,sys.argv[1:]);d.mkdir()
+          with tarfile.open(p)as t:
+           rows={n:h for h,n in(l.split('  ',1)for l in t.extractfile('SHA256SUMS').read().decode().splitlines())}
+           m={x.name:x for x in t if x.isfile()}
+           assert len(rows)==6 and set(m)==set(rows)|{'SHA256SUMS'}
+           for n,v in m.items():
+            q=P(n);assert not q.is_absolute()and '..'not in q.parts and v.size<2000000
+            b=t.extractfile(v).read();assert n=='SHA256SUMS' or hashlib.sha256(b).hexdigest()==rows[n]
+            a=d/q;a.parent.mkdir(exist_ok=True,parents=True);a.write_bytes(b)
+          PY
+          (cd "$RUNNER_TEMP/fb-r11-source";sha256sum -c SHA256SUMS)
+      - name: Native donor-only actual original geometry no proof replay
+        id: native-math
+        shell: bash
+        timeout-minutes: 108
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          export H3_R11_SOURCE_DIR="$RUNNER_TEMP/fb-r11-source"
+          export H3_R11_RESULT_DIR="$RUNNER_TEMP/fb-r11-actual"
+          bash "${H3_R11_SOURCE_DIR}/launch-R11-original-three-geometry-stock-and-FB-single-paid-run-donor-only-dec29.sh"
+      - name: Preserve original actual accepted early returns and failure evidence
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          p="$RUNNER_TEMP/fb-r11-actual"
+          if [[ ! -d "$p" ]];then echo 'ACTUAL_DONOR_SETUP_STOP_BEFORE_ANY_RETURN';exit 0;fi
+          python3 - "$p" <<'PY'
+          from pathlib import Path as P
+          import sys,json,hashlib,tarfile
+          p=P(sys.argv[1]);H=lambda q:hashlib.file_digest(q.open('rb'),'sha256').hexdigest()
+          def archive(r,base,name):
+           q=base/name;assert q.is_file() and q.stat().st_size==r['archive_bytes'] and H(q)==r['archive_sha256']
+           with tarfile.open(q)as t:
+            s=t.extractfile('SHA256SUMS').read().decode().splitlines();rows={n:h for h,n in(l.split('  ',1)for l in s)}
+            assert len(rows)==len(s) and set(t.getnames())==set(rows)|{'SHA256SUMS'}
+            assert all(hashlib.file_digest(t.extractfile(n),'sha256').hexdigest()==h for n,h in rows.items())
+            assert hashlib.file_digest(t.extractfile('unit/'+r['module']+'.olean'),'sha256').hexdigest()==r['raw_sha256']
+          out=[]
+          # If math-level wrapper was interrupted, read the early stock at
+          # its original location; do not manufacture missing pointwise evidence.
+          base=p/'returns'
+          if not (base/'R11-NATIVE-ACTUAL-UNIT-RETURNS.json').is_file():base=p/'actual-R11/returns'
+          j=base/'R11-NATIVE-ACTUAL-UNIT-RETURNS.json'
+          if j.is_file():
+           rows=json.load(j.open())['receipts'];assert len(rows)==1
+           r=rows[0];assert r['stage']=='stock' and r['module']=='NativeActualR11ThreeGeometryCheckedLedgerGridDec29' and r['independent_K'] and r['no_whole_FB_closed']
+           archive(r,base,r['archive_name']);out.append(r['module'])
+           q=base/'R11-NATIVE-ACTUAL-POINTWISE-RETURN.json'
+           if q.is_file():
+            x=json.load(q.open());assert x['module']=='NativeActualR11OneOriginalPaidRunGivesExactRankPointGridDec29' and x['independent_K'] and x['actual_parent_stock_raw_sha256']==r['raw_sha256']
+            archive(x,base,x['archive_name']);out.append(x['module'])
+           # If outer wrapper was interrupted, copy only verified early archives
+           # and their manifests to the single artifact transport directory.
+           final=p/'returns';final.mkdir(exist_ok=True)
+           if base!=final:
+            import shutil
+            files=[j,base/r['archive_name']]
+            if q.is_file():files += [q,base/x['archive_name']]
+            for f in files:
+             target=final/f.name
+             if target.exists():assert H(target)==H(f),f.name
+             else:shutil.copyfile(f,target)
+          (p/'ACTUAL-DONOR-COLLECTED-MODULES.json').write_text(json.dumps({'verified_actual_archive_members_and_raw':out,'no_whole_FB_closure':True,'root_separate_Git_Library_custody_required':True},indent=2)+'\n')
+          print('ACTUAL_FB_DONOR_EXACT_COLLECTED_COUNT',len(out),out)
+          PY
+      - name: Independent custody upload always no publisher and no Git mutation
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: actual-fb-r11-original-native-donor-only-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/fb-r11-actual/returns/*
+            ${{ runner.temp }}/fb-r11-actual/*.log
+            ${{ runner.temp }}/fb-r11-actual/*.json
+            ${{ runner.temp }}/fb-r11-actual/*.txt
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 0

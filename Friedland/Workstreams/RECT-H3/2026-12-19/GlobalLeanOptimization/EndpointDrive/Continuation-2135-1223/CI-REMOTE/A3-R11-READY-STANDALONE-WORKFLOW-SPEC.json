@@ -1,0 +1,55 @@
+{
+  "status": "SOURCE ONLY; workflows not installed or activated. Root only authorizes each marker separately.",
+  "serial_same_lane_group": "h3-fb-original-physical-native-serial-donor-only",
+  "workflows": [
+    {
+      "lane": "a3",
+      "workflow_file": "rect-h3-fb-a3-original-physical-independent-donor-only-dec29.workflow-pinned.yml",
+      "workflow_Git_destination": ".github/workflows/rect-h3-fb-a3-original-physical-independent-donor-only-dec29.yml",
+      "workflow_sha256": "939f3d4217ec6caa12fc5399ffb2deeb7f6296e31c6339100a938c736fead98d",
+      "trigger_path": "Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Triggers/fb-a3-original-physical-independent-donor-only-once-dec29.txt",
+      "trigger_marker_file": "fb-a3-original-physical-independent-donor-only-once-dec29.txt",
+      "trigger_marker_sha256": "347741d09d79080452ecc0fcdfe0b1442ee571b26bb4f3adc4e81026508115c7",
+      "source_archive": "H3-FB-D0-A3-Original-Three-Grid-Donor-Only-Exact-Native-Physical-Prefix-120m-Source-Only-Dec29.tar.xz",
+      "source_commit": "fb27901ee68d66dbae8fda837bed6f787eac8527",
+      "source_archive_sha256": "7079fe6f866be73a20e8e94083fa0d158c7d183d65abebafebda39db6ddc0889",
+      "source_transport_text_sha256": "c34274ee11c3b069963f8825f6b5fc6e56be1109b2927aac54da54366ad1572a",
+      "source_archive_bytes": 12340,
+      "source_member_count": 5,
+      "actual_stage_roster": [
+        "stock15 fullCI/doCheck exact/std3/K",
+        "ordinary original oldSlice Grid",
+        "ordinary original oldFour Grid",
+        "ordinary original newFour Grid"
+      ],
+      "no_root_mutation": true,
+      "no_Git_publisher": true,
+      "new_actual_proofs": 0,
+      "shell_all_runs_no_warnings_and_python_two_blocks_compiled": true
+    },
+    {
+      "lane": "r11",
+      "workflow_file": "rect-h3-fb-r11-original-physical-independent-donor-only-dec29.workflow-pinned.yml",
+      "workflow_Git_destination": ".github/workflows/rect-h3-fb-r11-original-physical-independent-donor-only-dec29.yml",
+      "workflow_sha256": "1d8aead52d0aa0aed5a80b04bb724d8e1de23ed87b98099967a81eab92df49fb",
+      "trigger_path": "Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Triggers/fb-r11-original-physical-independent-donor-only-once-dec29.txt",
+      "trigger_marker_file": "fb-r11-original-physical-independent-donor-only-once-dec29.txt",
+      "trigger_marker_sha256": "b4ff323af8e8a391f95c85622ab683bb8ef4a9cd8c16729abdbe3f7d90770238",
+      "source_archive": "H3-FB-R11-Independent-Native-7739-6153-Pointwise-Stock-SOURCE-ONLY-Dec29.tar.xz",
+      "source_commit": "$GITHUB_SHA",
+      "source_archive_sha256": "ffebf744d699d6fdccaeb42c09efb3ad036edd265803b35e4405437626417813",
+      "source_transport_text_sha256": "6a977492cc42b65638303c97e76dbc17b6acb726650d2469f148edd1b57e65bb",
+      "source_archive_bytes": 10256,
+      "source_member_count": 6,
+      "actual_stage_roster": [
+        "stock8 fullCI/doCheck exact two original GridSpan/std3/K",
+        "ordinary one exact paid-run original rankpoint GridSpan/std3/K"
+      ],
+      "no_root_mutation": true,
+      "no_Git_publisher": true,
+      "new_actual_proofs": 0,
+      "shell_all_runs_no_warnings_and_python_two_blocks_compiled": true,
+      "interrupted_early_return_fallback_copies_exact_only_single_artifact_transport": true
+    }
+  ]
+}

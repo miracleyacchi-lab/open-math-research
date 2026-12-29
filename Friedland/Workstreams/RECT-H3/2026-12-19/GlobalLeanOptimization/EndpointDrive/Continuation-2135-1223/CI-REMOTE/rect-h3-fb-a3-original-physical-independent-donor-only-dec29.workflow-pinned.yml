@@ -1,0 +1,102 @@
+name: H3 FB original A3 physical donor only
+on:
+  push:
+    branches:
+      - research/rect-h3-global-lean-plan-20261219
+    paths:
+      - Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Triggers/fb-a3-original-physical-independent-donor-only-once-dec29.txt
+concurrency:
+  group: h3-fb-original-physical-native-serial-donor-only
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  fb-original-a3-native-donor-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    steps:
+      - name: Exact one-time marker and immutable source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          unset GH_TOKEN GITHUB_TOKEN
+          test "$GITHUB_REPOSITORY" = miracleyacchi-lab/open-math-research
+          test "$GITHUB_REF_NAME" = research/rect-h3-global-lean-plan-20261219
+          raw=https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research
+          root=Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --max-time 120 "$raw/$GITHUB_SHA/$root/Triggers/fb-a3-original-physical-independent-donor-only-once-dec29.txt" -o "$RUNNER_TEMP/fb-a3-activation.txt"
+          printf '%s  %s\n' '347741d09d79080452ecc0fcdfe0b1442ee571b26bb4f3adc4e81026508115c7' "$RUNNER_TEMP/fb-a3-activation.txt"|sha256sum -c -
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --max-time 120 "$raw/fb27901ee68d66dbae8fda837bed6f787eac8527/$root/H3-FB-D0-A3-Original-Three-Grid-Donor-Only-Exact-Native-Physical-Prefix-120m-Source-Only-Dec29.tar.xz.b64.txt" -o "$RUNNER_TEMP/fb-a3-source.b64.txt"
+          printf '%s  %s\n' 'c34274ee11c3b069963f8825f6b5fc6e56be1109b2927aac54da54366ad1572a' "$RUNNER_TEMP/fb-a3-source.b64.txt"|sha256sum -c -
+          base64 -d "$RUNNER_TEMP/fb-a3-source.b64.txt" > "$RUNNER_TEMP/fb-a3-source.tar.xz"
+          printf '%s  %s\n' '7079fe6f866be73a20e8e94083fa0d158c7d183d65abebafebda39db6ddc0889' "$RUNNER_TEMP/fb-a3-source.tar.xz"|sha256sum -c -
+          test "$(wc -c < "$RUNNER_TEMP/fb-a3-source.tar.xz")" = 12340
+          python3 - "$RUNNER_TEMP/fb-a3-source.tar.xz" "$RUNNER_TEMP/fb-a3-source" <<'PY'
+          from pathlib import Path as P
+          import sys,tarfile,hashlib
+          p,d=map(P,sys.argv[1:]);d.mkdir()
+          with tarfile.open(p)as t:
+           rows={n:h for h,n in(l.split('  ',1)for l in t.extractfile('SHA256SUMS').read().decode().splitlines())}
+           m={x.name:x for x in t if x.isfile()}
+           assert len(rows)==5 and set(m)==set(rows)|{'SHA256SUMS'}
+           for n,v in m.items():
+            q=P(n);assert not q.is_absolute()and '..'not in q.parts and v.size<2000000
+            b=t.extractfile(v).read();assert n=='SHA256SUMS' or hashlib.sha256(b).hexdigest()==rows[n]
+            a=d/q;a.parent.mkdir(exist_ok=True,parents=True);a.write_bytes(b)
+          PY
+          (cd "$RUNNER_TEMP/fb-a3-source";sha256sum -c SHA256SUMS)
+      - name: Native donor-only actual original geometry no proof replay
+        id: native-math
+        shell: bash
+        timeout-minutes: 108
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          export H3_A3_SOURCE_DIR="$RUNNER_TEMP/fb-a3-source"
+          export H3_A3_RESULT_DIR="$RUNNER_TEMP/fb-a3-actual"
+          bash "${H3_A3_SOURCE_DIR}/launch-A3-original-physical-three-grid-donor-only-dec29.sh"
+      - name: Preserve original actual accepted early returns and failure evidence
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          p="$RUNNER_TEMP/fb-a3-actual"
+          if [[ ! -d "$p" ]];then echo 'ACTUAL_DONOR_SETUP_STOP_BEFORE_ANY_RETURN';exit 0;fi
+          python3 - "$p" <<'PY'
+          from pathlib import Path as P
+          import sys,json,hashlib,tarfile
+          p=P(sys.argv[1]);H=lambda q:hashlib.file_digest(q.open('rb'),'sha256').hexdigest()
+          def archive(r,base,name):
+           q=base/name;assert q.is_file() and q.stat().st_size==r['archive_bytes'] and H(q)==r['archive_sha256']
+           with tarfile.open(q)as t:
+            s=t.extractfile('SHA256SUMS').read().decode().splitlines();rows={n:h for h,n in(l.split('  ',1)for l in s)}
+            assert len(rows)==len(s) and set(t.getnames())==set(rows)|{'SHA256SUMS'}
+            assert all(hashlib.file_digest(t.extractfile(n),'sha256').hexdigest()==h for n,h in rows.items())
+            assert hashlib.file_digest(t.extractfile('unit/'+r['module']+'.olean'),'sha256').hexdigest()==r['raw_sha256']
+          out=[]
+          base=p/'returns';j=base/'A3-EARLY-ACTUAL-RETURNS.json'
+          names={'U5D0ActualLegacyPhysicalScopeReceiptsInstalledDec29','U5D0OriginalOldSliceUniformGridDec29','U5D0OriginalOldFourUniformGridDec29','U5D0OriginalNewFourUniformGridDec29'}
+          if j.is_file():
+           rows=json.load(j.open())['receipts'];assert len({r['module']for r in rows})==len(rows) and all(r['module']in names and r['actual_accepted'] and r['standard3'] and r['independent_K'] and r['no_whole_FB_or_H3_claim']for r in rows)
+           for r in rows:archive(r,base,r['archive']);out.append(r['module'])
+          (p/'ACTUAL-DONOR-COLLECTED-MODULES.json').write_text(json.dumps({'verified_actual_archive_members_and_raw':out,'no_whole_FB_closure':True,'root_separate_Git_Library_custody_required':True},indent=2)+'\n')
+          print('ACTUAL_FB_DONOR_EXACT_COLLECTED_COUNT',len(out),out)
+          PY
+      - name: Independent custody upload always no publisher and no Git mutation
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: actual-fb-a3-original-native-donor-only-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/fb-a3-actual/returns/*
+            ${{ runner.temp }}/fb-a3-actual/*.log
+            ${{ runner.temp }}/fb-a3-actual/*.json
+            ${{ runner.temp }}/fb-a3-actual/*.txt
+            ${{ runner.temp }}/fb-a3-actual/actual-R11/returns/*
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 0
