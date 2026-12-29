@@ -1,2 +1,2 @@
-# Checkpoint 0164
-2026-12-30 04:16 JST. Independent K=e all signs actual augmented rank PASS, exact mixed odd perfect repair; combined K>e, remaining K<e/e1/all-d synthesis pending final audit. Independent fixed r=ab−L−f all c expected rank a≥f²+5,f≥3 (f1,f2 prior). Root direct odd-square even-width floor PASS, ceiling still pending. Preserve final all-d synthesis, variable-gap cubic and ternary core low candidates. Global AOP open, no Lean.
+# Checkpoint 0165
+2026-12-30 04:17 JST. Final independent all-d linear width synthesis PASS h≥5 fixed r=N−S−h expected rank for every d, h≥6 critical floor/adjacent upper all secants under physical A≥2h+2,B≥h+1,C≥2; exact e1 and K<e gates. Root exact final long-third union PASS all a≥100000,a≤b≤a³/65,L<c strict floor and narrow very-wide residual. Pooled arbitrary factor dimensions S≥3h+3 source draft pending audit. AOP global open, no Lean.
