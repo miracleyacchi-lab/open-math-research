@@ -1,2 +1,2 @@
-# Checkpoint 0187
-Independent PASS any fixed W ell≥5 arbitrary dims≥2 all gaps quadratic all ranks; root independent known elementary threefactor endpoint/unbalanced rank classification PASS. New next-seam and conditional odd extension drafts archived, no global claim.
+# Checkpoint 0188
+Independent signed outer-code true-floor PASS, root exact arithmetic strengthens strip to a≥450,b≥10^5a. All strict ordered rectangular balanced a≥100000 true lower, prior upper distinct paper dependency. Special W2888 exact independent physical rank22 minor and mathematical transfer PASS. No full AOP or Lean.

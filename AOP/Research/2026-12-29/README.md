@@ -82,3 +82,5 @@ Verified arbitrary-a true floor band a≥4000,b≥a,16≤t,c<2b; controlled smal
 04:47 JST even fixed dense smaller product q=M/2≥w²+3w+3, at least two small factors, uniform quadratic all gaps/all ranks now independent PASS without eligible-child condition. Global AOP open.
 
 04:52 JST arbitrary fixed W with FIVE or more small factors each dimension≥2, every δ≥0 and a≥K_W(δ+1)^2 expected ALL ranks, independent mathematical PASS (previous six-factor threshold superseded). Also elementary exact three-factor inclusive endpoint and entire unbalanced rank/defect law rederived, min2 all formats. Whole AOP remains open.
+
+04:55 JST all ordered strict rectangular balanced three-factor formats with a≥100000 now true lower critical rank, all aspect ratios, independent signed outer-code final residual closure. Signed very-wide strip itself broadened to a≥450,b≥10^5a,7b/4≤c≤3b (independent geometry + root exact arithmetic). Prior true upper remains a separately labelled paper dependency. Special four small factors W=(2,8,8,8) all ranks quadratic after exact independent physical rank22 witness. AOP global remains open.
