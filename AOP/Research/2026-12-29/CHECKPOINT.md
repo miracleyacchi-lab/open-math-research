@@ -1,2 +1,2 @@
-# Checkpoint 0232
-Final independent C3 actual axial theorem with mandatory sign clarification, W33 high equal child exact assembly root review, full threshold400 conditional three-factor classification source and upper-half V2. No low/global/full threshold acceptance yet, no Lean.
+# Checkpoint 0233
+All 12 W33 low literal selected actual minors independently reproduced with exact GF31 rank/det and hash. All 11 exact graph degree witnesses match. Failed raw preserved, no duplicate rank replay or math defect. Actual A-split sources and direct corner transfer documented, final combined W33 independent mathematical assembly pending. No Lean/global AOP.
