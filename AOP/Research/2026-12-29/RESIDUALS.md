@@ -1,4 +1,4 @@
-# AOP remaining mathematical obligations — 2026-12-30 03:14 JST
+# AOP remaining mathematical obligations — 2026-12-30 03:21 JST
 
 STATUS: full AOP Questions 6.3/6.6 not proved; no new Lean verification yet. Existing H3 remains paused and cannot be used as unconditional global source. All ranks = exact classification, not proof of identifiability. New-family priority not claimed. Each theorem is precise about source assumptions and explicit witnesses.
 
@@ -120,3 +120,8 @@ Read latest research/aop-global-20261229 branch commit, this ledger, SHA256SUMS-
 - Scalar Loewner rank induction/coupled moment bridge root conditional check: depends on standalone one-large F2 and earlier r0=1 actual seed audits. Full physical pole universal k≥3 candidate conditional, not accepted global. All partial widths and adjacent h−1 separate.
 
 At 03:15 JST arbitrary chosen-axis c≥2 one-extra all-room induction independently PASS within L≥4c²+4c, h≤L/(4c), M≥(L+c)^4,t≥e2, genuine common pure fibers γ. All one-extra ranks under package, neighboring multi-extra not implied. Source 0123, written audit 0124. Actual smaller-axis induction and projected generic Grassmann differential eliminate prior exceptional remainder without assuming independent jets.
+
+## 03:21 JST general full-pole and partial normalization
+- Universal actual full physical Loewner pole h≥3,3≤k≤h,t=h+k independently PASS (source 0125, scalar+moment audit 0127); k1 direct, k2 even h earlier, odd h specific model obstruction only. Noncircular scalar convolution all nonexceptional parity rank, prior independent one-large and (11,3) seeds, exact Gale equivalence and generic two-moment scaling. Full h-slot regularity is all residues in stated model except k2 odd. Not all optimal partial widths or simultaneous neighboring h−1.
+- Exact moment scaling invariance of joint actual H and partial rectangular rank independently PASS 0128, plus K≤e improvements within exact row/column ranges (K=e−2 row earlier, e−1 both, K=e even both, odd row direct or shared p≤s+2, odd column h≥(k+1)s+k−1). Arbitrary odd partial outside these gates and K>e general remain.
+- Root audited actual first-jet H_l subset rank via Lovász/Dilworth primary source, whole-row active grouping direct, arbitrary correlated tensor mixing not implied; coordinate-grid spectral incompatibility is method-only. Root conditional shared donor batch reuse and odd W integral odd-width paired lower step order both PASS. Odd W low-gap conditional dual drafts not accepted until actual dual2 and base gates checked. t7–9 source awaiting corrected e_g lower bound and independent confirmation.

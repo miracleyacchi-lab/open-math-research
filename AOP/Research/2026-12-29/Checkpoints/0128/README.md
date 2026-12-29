@@ -1,0 +1,50 @@
+# AOP secant defectivity research — 2026-12-29
+
+Goal: resolve Abo–Ottaviani–Peterson Questions 6.3 and 6.6 for Segre varieties over C, then formalize rigorously in Lean. This is a research checkpoint, not a claimed resolution. No paper submission, no PR, no modifications to H3's paused branch. Distinguish known/reference, reconstructed mathematical theorem, new lemma with full proof, conditional route, and genuinely open obligation. No numerical heuristic is a proof.
+
+## Normalization
+For sorted vector dimensions d_i≥2, k≥3, let N=∏d_i and D=1+∑(d_i−1). The expected affine-cone dimension of the r-secant is min(N,rD); projective dimension is one less for r≥1. Let J be the derivative of the polynomial map (x_{ij}) ↦ ∑_{i=1}^r⊗_j x_{ij}. Over C, generic Jacobian rank equals the dimension of its image closure. For nonexceptional formats it suffices to prove maximal rank at floor(N/D) (full rD) and ceil(N/D) (full N); subset and superset of a successful configuration extend respectively to all smaller/larger ranks. In a perfect format these coincide. An upper-rank proof does NOT alone settle the lower rank.
+
+The original AOP Question 6.6 asks if every defective Segre variety belongs to four classes: unbalanced; (projective) P²×Pⁿ×Pⁿ for even n; P²×P³×P³; P¹×P¹×Pⁿ×Pⁿ. Track exact rank-specific defects and known proofs rather than excluding every rank in those formats. One-dimensional vector factors are removed before k classification. k=2 is classical matrix rank.
+
+## Six actual active research lanes (GPT-6.2 Sol, reasoning ultra)
+1. Three-factor critical floor / extension of V24 collision and rank constructions.
+2. Three-factor boundaries, exceptions, existing proofs, rank-specific closure; general last-axis terminal.
+3. Four-factor balanced geometry, mixed-sign repair and existing exact known cases.
+4. Five and more factors: sound induction, infinite arithmetic obstructions, new coupling and full coverage.
+5. Shared-parameter Jacobians, certificate checker, split soundness / precise limits and eventual Lean architecture.
+6. All prior research and external primary literature, dependency registry; audit and avoid duplicate work.
+
+Root coordinates proof review and immutable Git checkpoints. Update RESIDUALS.md with true proof obligations only. Proof source, dependencies/provenance, original inputs and exact verification source must be preserved. Leanization will be a later phase; no existing H3 calculation is restarted or certified from paper alone.
+
+## Sources (initial; expanding)
+- Abo, Ottaviani, Peterson, *Induction for secant varieties of Segre varieties*, arXiv:math/0607191, §§3–6 (Q6.3/6.6, Prop4.7/4.10). https://arxiv.org/abs/math/0607191
+- Friedland, *On the generic and typical ranks of 3-tensors*, arXiv:0805.3777 §5. https://arxiv.org/abs/0805.3777
+- Catalisano, Geramita, Gimigliano, arXiv:math/0609054 Thm2.4/Rem2.5/Cor2.6. https://arxiv.org/abs/math/0609054
+- Gesmundo, arXiv:1209.1732 §§2–6. https://arxiv.org/abs/1209.1732
+- CGG, arXiv:0809.1701 (binary factors), https://arxiv.org/abs/0809.1701
+- Blomenhofer–Casarotti, arXiv:2312.12335 (check precise claimed ranges in theorem and errata), https://arxiv.org/abs/2312.12335
+- Jagiełła–Jelisiejew, arXiv:2604.24879v3, concise secants, not a solution of Q6.6. https://arxiv.org/abs/2604.24879
+
+Prior source branches pinned in SOURCES.json. Next: certify exact grouped last-coordinate terminal, proof of first-order coupling, exact infinite split obstruction, and identify minimal unresolved critical configurations. Initial document LAST-AXIS.md contains a reconstructed proof of known boundary and a sufficient upper-band terminal. Formal status: unformalized mathematical proofs; no Lean object claim.
+
+## Current audited progress (02:21 JST, 30 December)
+- Complete min-axis 4, 5, 6 three-factor all-rank classification, with exact known unbalanced defects. Min-axis 3 diagonal and gap2/3/4 plus even gap5 and many other rank-specific bands; full min-axis3 and min7+ remain open.
+- Many binary-factor fixed-gap eventual all-rank theorem, including k≥5 equal axes; exact small-gap families and fixed certificates. Multiaxis true lower mixed terminal/rotation, pure G1 and mixed21 examples, full high-grid adjacent family, scope explicitly recorded.
+- `RESIDUALS.md`, `LEAN-DAG.md` and `CHECKPOINTS-LATEST.md` are the current recovery entry points. Every frozen checkpoint includes source(s), original or reproducible inputs, exact checks, audit and SHA256 index; Git object IDs are immutable. Prior proof/certificate files are not overwritten. H3 Lean branch remains untouched. No AOP complete theorem or Lean verification yet.
+
+## General theorem strategy update (02:46 JST)
+User direction: prioritize arbitrary minimum dimension / arbitrary factor count, not fixed-axis sequence. Uniform lower critical proofs now hold in exact arbitrary-a long-third and high-end domains; independently audited general commutator rank theorem, general even-product marker/perfect/mixed transfer, and ternary lower sector close major shared geometric obligations. See RESIDUALS for exact conditions; global proof still open. Existing min7 drafts only preserved as proof ingredients, not continued exhaustive work.
+
+## General status 03:02 JST
+Verified arbitrary-a true floor band a≥4000,b≥a,16≤t,c<2b; controlled small-k all partial widths; and even W of ≥4 fixed factors each dim≥16, arbitrary fixed gap of two large axes, eventual all ranks. Ternary j2 upper and odd-W primal repair independent mathematical pass received, audit files being archived. No whole AOP theorem or Lean claim. Six lanes remain on general dimensions; isolated fixed cases only legitimate supporting witnesses.
+
+03:04 JST accepted refinement: arbitrary-a true floor cutoff t≥10 (a≥4000,b≥a,c<2b), audited high Q≤a/4 and both signs ternary j2 under size gates, genuine odd W primal two-surplus repair. Whole conjecture open.
+
+03:09 JST: tightened true lower floor to arbitrary a≥88,b≥a,10≤t≤sqrt(ab); with prior wide theorem full 10≤t,c<2b for b≥400a. Verified odd-b commutator exact under stated gates, general dense-star upper threshold. Six general proof lanes continue. No whole theorem.
+
+03:14 JST: true t9 lower all a≥200,b≥a via genuine overflow restoration; odd W paired high-gap partial all-rank progress; and ternary chosen-axis remainders closed in existing bounded many-factor package. General one-extra, odd W dual and scalar Loewner universal pole are research drafts pending independent audit.
+
+03:15 JST additional independently audited arbitrary c≥2 one-extra all-room theorem under precise many-factor size gates. No multiple-extra or unrestricted AOP claim.
+
+03:21 JST universal full physical Loewner h≥3,3≤k≤h mathematical PASS plus partial joint regular normalization and stated K≤e improvements. Not all partial widths or full AOP. Odd W high-gap integral odd-width lower order fix, exact first-jet projected row rank, and shared donor batch joint reduction independently root checked at stated gates.
