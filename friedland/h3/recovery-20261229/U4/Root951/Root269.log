@@ -1,0 +1,15 @@
+RectangularH3.Unified269.exactH3 :
+  (∀ (a b c : ℕ), 4 ≤ a → a ≤ b → b < c → c < (a - 1) * (b - 1) → GridSpan a b c (a * b * c ⌈/⌉ (a + b + c - 2))) ↔
+    residual
+def RectangularH3.Unified269.residual : Prop :=
+RootPortSecond198 (Charge101.unmet Unified93.second) ∧
+  RootPortFourth198 fourth ∧
+    Box193 Unified109.finiteA ∧ Box193 (Charge101.unmetBox Unified93.fb) ∧ Box193 (Charge101.unmetBox Unified93.fc)
+@[reducible] def RectangularH3.Unified269.fourth : Scope :=
+Outside.Batch.left (Packets134.Greedy.rest before)
+'RectangularH3.Unified269.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Unified269.exactRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Unified269.pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Unified269.exactH3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Unified269.paid190' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Root269

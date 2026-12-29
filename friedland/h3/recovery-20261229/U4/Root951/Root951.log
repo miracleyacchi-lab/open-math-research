@@ -1,0 +1,48 @@
+def RectangularH3.Backwards107.YearEnd.RootPortSecond198 : Scope → Prop :=
+fun P =>
+  ∀ {a b c : ℕ},
+    Strict a b c →
+      ScopeRankTopGuard0711 P a b c →
+        deficit a b c ≤ 3 * b →
+          L a b + 5 ≤ c →
+            ¬band91Hit0013 a b c →
+              ¬fiveGap5SevenHit1338 a b c →
+                ¬halfRemainderHit1520 a b c →
+                  ¬evenTwoRowSlackHit1520 a b c →
+                    ¬oddTwoRowSlackHit1550 a b c →
+                      ¬unitRemainderHit1550 a b c →
+                        ¬partialRemainderHit2101 a b c →
+                          ¬freePeriodRemainderHit2135 a b c →
+                            ¬twoSlotPeriodHit2135 a b c →
+                              ¬hybridRowPeriodHit2135 a b c →
+                                ¬arbitraryColourPlanHit2135 a b c →
+                                  ¬effectiveFloorRawPeriodHit560185 a b c →
+                                    CurrentP71.hard a b c (expected a b c) → GridSpan a b c (expected a b c)
+def RectangularH3.Backwards107.YearEnd.Box193 : (ℕ → ℕ → ℕ → Prop) → Prop :=
+fun B =>
+  ∀ (a b r : ℕ),
+    B a b r →
+      literalFiniteWindow0031 a b r →
+        Q193 a b r →
+          (a.gcd r ≤ 2 → ¬mixedCollisionShortHit1225 a b (smallRankHigh0225 a b r)) →
+            ¬rosterOneMarkedHit0031 a b (smallRankHigh0225 a b r) →
+              ¬rosterEitherMarkedHit1007 a b (smallRankHigh0225 a b r) →
+                ¬rosterAnyMarkLongHit1019 a b (smallRankHigh0225 a b r) → GridSpan a b (smallRankHigh0225 a b r) r
+def RectangularH3.Backwards107.YearEnd.W193 : Scope :=
+widthScoped0141 scopeAfterPureNatHigh0314
+def RectangularH3.Backwards107.YearEnd.Q193 : Scope :=
+HardPhysicalRankKeyP71 W193 CurrentP71.hard
+def RectangularH3.Unified269.residual : Prop :=
+RootPortSecond198 (Charge101.unmet Unified93.second) ∧
+  RootPortFourth198 fourth ∧
+    Box193 Unified109.finiteA ∧ Box193 (Charge101.unmetBox Unified93.fb) ∧ Box193 (Charge101.unmetBox Unified93.fc)
+def RectangularH3.Unified269.four951 : Prop :=
+RootPortSecond198 (Charge101.unmet Unified93.second) ∧
+  Box193 Unified109.finiteA ∧ Box193 (Charge101.unmetBox Unified93.fb) ∧ Box193 (Charge101.unmetBox Unified93.fc)
+RectangularH3.Unified269.fullFourth951 : RootPortFourth198 fourth
+RectangularH3.Unified269.residual951 : residual ↔ four951
+RectangularH3.Unified269.exact951 (previous : H3Exact ↔ residual) : H3Exact ↔ four951
+'RectangularH3.Unified269.fullFourth951' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Unified269.residual951' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Unified269.exact951' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Unified269.upstream951' depends on axioms: [propext, Classical.choice, Quot.sound]

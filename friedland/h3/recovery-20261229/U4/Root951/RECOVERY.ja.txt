@@ -1,0 +1,14 @@
+GitHub の Root951 は Root950 を親とする差分で、旧定義を復元した Remainder269 の検査済み
+オブジェクトを含む。GitHub 用の分割ファイルを番号順に連結し、whole.sha256 と照合する。
+再作成時の旧オブジェクト340件をまとめた inputs951.tar.zst は復旧用 ZIP の oldlink/ に保存。
+旧環境から再取得する場合は inputs.tsv のファイル名と SHA-256 を使う。
+Remainder269 のオブジェクトと元宣言の一致は Compare951.lean で再確認できる。
+Root269.lean と関連する過去の検査記録は比較用。新しい再検査のログとは別である。
+
+GitHub から分割取得する場合の手順
+    sha256sum -c parts.sha256
+    cat H3_U4_Root951.zip.part* > H3_U4_Root951.zip
+    sha256sum -c whole.sha256
+    sha256sum -c inputs.parts.sha256
+    cat inputs951.tar.zst.part* > inputs951.tar.zst
+    sha256sum -c inputs.sha256
