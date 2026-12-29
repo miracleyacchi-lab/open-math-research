@@ -92,3 +92,5 @@ Verified arbitrary-a true floor band a≥4000,b≥a,16≤t,c<2b; controlled smal
 05:02 JST any four or more fixed small factors each dimension≥2, all δ≥0 and a≥K_W(δ+1)^2, all expected ranks; independent mathematical PASS. Also every odd product of ≥3 small factors same result. General even three smaller factors and smaller counts still open, no global AOP.
 
 05:04 JST concentrated physical gate Xpool≥h+t (t=(S−h−2 mod h)) gives all positive last dimensions at fixed R_h=N−S−h for arbitrary h under actual chart, independent full and all partial residue proofs. No individual wide-axis requirement, separate mixed t0 unrestricted axis sizes. AOP remains open.
+
+05:06 JST threshold reduced: every ordered strict rectangular balanced three-factor format a≥30000 now true lower critical rank (independent exact arithmetic/physical-source audit). All aspect ratios covered. Prior upper is a separate labelled paper dependency. Full AOP still open.

@@ -145,3 +145,5 @@ Pooled arbitrary widths S≥3h+3, m≥4 actual base factors, independent PASS. A
 05:02 JST full arbitrary ell≥4 quadratic all gaps independent PASS, all odd ell≥3 same. Exact actual even-only p+1 selected seed and enlargement, H-word cap, binary child g>=2, W2888 finite witness. Independent full concentrated h-slot all residues PASS (coalesced/invariant scale and odd augmented star), partial e<h pending. No Lean.
 
 05:04 JST concentrated full + ALL partial independent PASS and fixed R_h all d under physical Xpool≥h+t, actual coupled cross moment normalization and inactive/active slot construction, exact K−1 γ physical pole, K−2 ordinary, full small bases and h-tail/grouping. No virtual axes or numerical-only rank. Mixed t0 separate no-width root PASS, mixed t>0 beyond gate open. No Lean.
+
+05:06 JST complete a≥30000 strict rectangular true lower assembly independent arithmetic PASS, unchanged actual owner/packet source ranks, canonical s≥60 and signed FOLDED gates, f≤112, accepted signed outer-code. Prior upper separate. q1 odd-a even-b two-scale actual deformation draft archived. No Lean.

@@ -1,2 +1,2 @@
-# Checkpoint 0194
-New exact arithmetic manuscripts for lower long-third thresholds; independent audit pending. Earlier t1–6 a≥30000 arithmetic PASS verbally, long upper-half review ongoing. No threshold promotion yet.
+# Checkpoint 0195
+Independent PASS true lower every strict ordered balanced rectangle a≥30000 all aspect ratios via actual owner/packet, canonical and physical signed gates. Prior upper distinct paper input. New q1 two-scale draft pending. No full AOP/Lean.
