@@ -1,2 +1,2 @@
-# Checkpoint 0317
-FINAL independent overlap-scalar variable-high theorem, curve boundary and arbitrary mixed-dimensional code. Updated source includes additive greedy proof; preceding 0316 immutable version retained. Root upper large-slack owner proof PASS. No global AOP/Lean; H3 paused.
+# Checkpoint 0318
+Root mathematical PASS actual arbitrary three-scaled fixed aspect with any fixed list containing d≥3, all ranks eventually. Other source manuscripts not accepted. No full AOP or Lean; H3 paused.
