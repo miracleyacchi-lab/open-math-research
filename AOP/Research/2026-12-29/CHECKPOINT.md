@@ -1,2 +1,2 @@
-# Checkpoint 0157
-2026-12-30 04:03 JST. Independent written corrected Folded wide-seam V2 PASS and updated main ledger. Entire long-third lower for a≥100000,24a≤b≤a³/65, very-wide shoulder/slab residual explicitly limited; not all c or upper. General G/D ratio families and exact prior results retained. Global AOP open, no Lean.
+# Checkpoint 0158
+2026-12-30 04:04 JST. Written independent PASS all a≥8,b≥a,c≥1 at fixed r=(a−1)(b−1), expected tangent rank min(abc,r(L+c)) including both signs (not every r). Preserve multi-surplus 6D and c5 R0 mixed-perfect conditional-jet candidates awaiting audit. Global AOP incomplete, no Lean.
