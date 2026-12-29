@@ -1,2 +1,2 @@
-# Checkpoint 0300
-Root mathematical PASS partition gate, arbitrary fixed factors plus at least four scaled axes, explicit shape inequality and equal four n≥24. f1 and overlapping W222 candidates unaccepted. No global AOP or Lean.
+# Checkpoint 0301
+Independent final f1 actual minimal-degree contact fixed-rank all further c; arbitrary-a integer left-degree expected rank root PASS. Active subset variant unaccepted. No universal AOP/Lean.

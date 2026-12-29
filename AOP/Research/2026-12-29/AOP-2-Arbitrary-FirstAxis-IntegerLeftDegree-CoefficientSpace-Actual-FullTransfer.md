@@ -1,0 +1,72 @@
+# Arbitrary first factor: integer left degree with large independent coefficient space, exact all-sign tangent rank
+
+30 December 2026 JST. New genuine three-factor expected-rank theorem for arbitrary first dimension a≥3 and any integer left degree n≤a−2 satisfying explicit width gates. Uses the exact rational-normal-curve polynomial module, its approved/pending actual ordered-pair derivative, and the generic polynomial-row dominance lemma from the a3 mixed Gale reduction. This proves the previously unresolved ordered-pair joint rank under its stated coefficient-space gate. Independent review pending. No numerical rank runs, no fixed-axis sweep.
+
+## 1. Theorem and actual module setup
+
+Let a≥3, b,c≤r positive, r=b n with integer 1≤n≤a−2. Put d=a−n−2≥0, K=(a−n)c−r, Dloc=K−n(d+1). If K≤0 or Dloc≤0 the earlier exact integer-left-degree baseline argument already gives full tangent span. For the remaining interesting gate Dloc>0 assume
+    b≥n,    c≥K(d+2).
+Then generic true tangent span at r pure points of C^a⊗C^b⊗C^c has dimension min(abc,r(a+b+c−2)). Factors b,c need not sorted within the actual proof. For a fixed perfect degree ray K is constant, so the width gate holds eventually (see §6). No claim for nonintegral r/b from this source.
+
+Use the exact polynomial module and ordered-pair derivative of
+`AOP-2-Arbitrary-FirstAxis-IntegerLeftDegree-Actual-OrderedPair-Diagonal-Derivative.md`.
+Thus physical w_i=(1,t_i,...,t_i^{a−1}) for pairwise distinct generic t_i, left X grouped into b groups I_i size n. Its degree n−1 basis U_i(z) persists under actual small free-row X perturbation and the true conormal is S(z)=Σ U_i(z)V_i(z) with deg V_i≤d, V_i(z)(zI-D)Y=0, literal diag zero. The space Vpoly has generic dim K; baseline source Vpoly_i (zero all its group coordinates) dim Dloc, baseline diag onto U_i(p,z)·Poly_d at each physical label, missing quotient n−1 evaluations per label. We now realize an actual special class of right pencils for which joint derivative is provably maximal, and then open rank gives a physical generic tuple.
+
+## 2. Actual generic vector-polynomial kernel and free coordinate maps
+
+Write the actual primal other factor as B∈Mat(c,r), columns b_i; here scalar b denotes left dimension, b_i nonzero vectors in C^c. The Gale Y has column space ker B. The condition V(z)(zI-D)Y=0 means W(z)=((z-t_i)V_i(z))_i lies in row space B coefficientwise. Since B has full row rank, write
+    W_i(z)=b_iᵀ G(z)
+for a unique vector polynomial G(z)∈C^c⊗Poly_{d+1}. The exact constraint that each W_i divisible by z-t_i is
+    b_iᵀ G(t_i)=0  (all r labels).
+Then V_i(z)=b_iᵀ G(z)/(z-t_i) genuinely polynomial deg≤d. This is an exact representation of Vpoly, not a new independent row-space hypothesis.
+
+The ambient dimension of G-polynomials is c(d+2); r constraints, difference K=c(d+2)-r. The hypothesis c≥K(d+2), d+2≥2, K>0 implies 0<K<c. By the generic rational-normal-curve row-span lemma (section 2 of `AOP-2-A3-Mixed-Gale-Degrees-Actual-Generic-Subspaces-BridgeRank-Reduction.md`, which was proved for arbitrary E dimension and degree, not a3-specific), for generic fixed distinct nodes t_i an arbitrary GENERIC K-plane U0⊂C^c⊗Poly_{d+1} is realizable as the exact kernel of these r rank-one constraints: for each i choose b_i in the annihilator of U0 evaluated at t_i, so the row b_i⊗evaluation(t_i) lies in U0⊥; the lemma proves the permitted rank-one rows span U0⊥ and one per generic distinct node can be independent on a nonempty common open. Recall saturation proof: generic polynomial basis matrix of size K×c full row rank on P¹ (bad incidence codim≥2), any other degree≤d+1 row in its rational span has local rational coefficients regular at every finite point and infinity, so constant; then greedy distinct curve nodes and open determinant coefficients. This supplies actual b_i choices, not abstract arbitrary K.
+
+Additionally choose U0 so its K(d+2) coefficient vectors of any basis G^1,...,G^K are linearly independent in C^c. This is a nonempty generic condition by the given ambient bound: assign independent basis vectors as these polynomial coefficients for one example; rank invariant under basis change. Hence it intersects the preceding generic U0 open. For these chosen nodes/U0, at each i the linear map from an allowed b_i to the coordinate polynomial map
+    E_i: U0 → Poly_d,   G ↦ b_iᵀ G(z)/(z-t_i)
+is SURJECTIVE onto all linear maps. Indeed arbitrary values of b_i on the K(d+2) independent coefficient vectors are arbitrary polynomial coefficients of b_iᵀ G^k(z). The only allowed constraints are values zero at t_i. Prescribing any K polynomials E_i(G^k) of degree≤d is equivalent to prescribing b_iᵀ G^k(z)=(z-t_i)E_i(G^k), which meets those constraints and is possible by independent coefficient vectors. The maps E_i may thus be freely prescribed jointly in the product of allowed b_i spaces.
+
+The exact-kernel rank condition (its rows independent) is a nonempty open in this same irreducible product of allowed b_i spaces, by the previous dominance lemma at chosen generic nodes/U0. Any nonempty open of desired E-tuples pulls back to a nonempty open by the just-proved linear surjectivity. Both opens therefore meet. This is the crucial reason we may prove an E-only polynomial nonzero condition using convenient special E-tuples below, then choose actual physical b_i realizing it together with exact polynomial V kernel. No claim each special E tuple itself gives independent rank-one constraints. True B has full row rank c whenever constraint kernel exactly U0: if a nonzero vector g were annihilated by all b_i, the constant polynomial G(z)=g would lie in kernel U0, impossible since independent coefficient vectors of U0 imply no nonzero constant G (d+1≥1). All b_i nonzero because all r rank-one constraints independent. Thus actual Y basis exists, the map G→V is injective and exact, and we have genuinely realized the desired type of Vpoly with coordinate maps E_i.
+
+## 3. Split the coefficient space into balanced per-label-position blocks
+
+Identify U0 as an abstract K-dimensional vector space. Number the n physical labels within EACH left group I_i as positions p=1,...,n, one of them the actual free label. The same numbering convention can be used across groups; actual t values remain all pairwise distinct. Choose a decomposition
+    U0=W_1⊕...⊕W_n, dim W_p=K_p,
+where K_p differ by at most1 and sum K. Since K=n(d+1)+Dloc with Dloc>0, every K_p≥d+1. Specialize each coordinate map E_{i,p}:U0→Poly_d for physical label p of I_i to be zero on other W_l and an arbitrary surjective linear map on W_p. These are legitimate special parameters in the free E-space established above. Within W_p write
+    K_{i,p}=ker(E_{i,p}|W_p), dim D_p=K_p-(d+1)≥0.
+Then the actual source group kernel Vpoly_i (coordinates all zero on I_i) corresponds exactly to ⊕_p K_{i,p}. The D_p differ by at most1 and sum Dloc. In particular all D_p≤n-1 if Dloc≤n(n-1), or all D_p≥n-1 if Dloc≥n(n-1); at equality all equal. The target diagonal quotient rows for group i are the ordered pairs (p,l), p≠l, i.e. n-1 rows for each fixed p.
+
+The exact first-order ordered-pair formula (earlier physical X perturb) in these coordinates from source j≠i, source block p, to target (i,p,l) is
+    (x_{j,l}-x_{j,p}) · [P_j(t_{i,l})/(t_{i,l}-t_{i,p})]
+         · ( E_{i,p}(G_{j,p}) )(t_{i,l}),
+where G_{j,p}∈K_{j,p}, and P_j(z)=∏_{h∈I_j}(z-t_h). The nonzero scalar bracket follows from distinct physical labels. The variables x_{j,l} here refer to this target i's free-X coefficients from source j, with target free position assigned x=0; different ordered source-target pairs have independent entries. For fixed p, the n-1 differences x_{j,l}-x_{j,p} over l≠p are an arbitrary (n-1)-vector: fixing free x=0 removes exactly the common additive constant. Explicit inverse uses the difference to the free position to recover x_p, then every other x_l. Thus one can choose arbitrary row-routing weights across l for any single fixed p. They are NOT independent across p, a point handled by the common-open proof below.
+
+Because of the specialization E_{i,p} on W_p, the whole derivative matrix decomposes by p into independent source/target coordinate subproblems, although their x parameters are shared. We now prove each p-subproblem reaches maximal possible rank on a nonempty parameter open.
+
+## 4. Exact row-routing for each p, simultaneous generic choices
+
+Fix p. If D_p=0, source block zero, rank already maximal. Otherwise choose an ordering of the n-1 remaining physical positions l≠p as steps s=1,...,n-1. At each target i assign its step-s row to the single source group j=i+s modulo b. These sources are distinct and nonself because b≥n, hence 1≤s≤n-1<b. Each source j receives exactly n-1 rows, one from each of n-1 different target groups. For a fixed p choose actual x differences to route exactly these single-source contributions (nonzero normalized coefficient in assigned row, zero for unassigned sources, possible by the difference inversion above). If D_p≤n-1 and we aim for injectivity, retain only the first D_p steps per target, route those and set all other row coefficients zero; each source then receives exactly D_p distinct-target rows. If D_p≥n-1, route all n-1 and aim for full row rank.
+
+For any given source j the assigned rows restricted to its K_{j,p} are independent on a nonempty generic open of the E_{i,p} choices. To prove it, fix E_{j,p} surjective and choose a basis of K_{j,p}; for each assigned distinct target i≠j the map E_{i,p} is an independently variable linear map W_p→Poly_d. Evaluation at its assigned t_{i,l} is a nonzero linear functional on Poly_d. Consequently prescribing this single evaluated row as any desired functional on W_p is possible; choose its restriction to K_{j,p} as one of the desired independent row forms. Complete each E_{i,p} to surjective (the prescribed evaluated functional is nonzero, choose d additional independent covectors; ambient K_p≥d+1). Since target i used at most once FOR THIS SOURCE, these choices are independent. Thus the determinant minor for this one source row rank is non-identically zero. This does not assume arbitrary E maps jointly for all sources simultaneously: intersect the finitely many nonempty rank opens over the sources, on the one irreducible E-space, yielding every assigned source block full row or col together. Unassigned source rows zero by actual x routing. The p-subproblem is block separated by source after rearranging rows, and attains
+    rank = b min(D_p,n-1).
+No requirement that each target simultaneously supplies arbitrary full n-1 evaluation map from one source; each source row is from a different target. This is why the proof covers n>a/2 as well as n≤a/2.
+
+The special routing x differs with p, but we do not use distinct x tuples in the final physical witness. For each p separately the maximal-rank condition is a nonempty Zariski-open condition in the product of the common x parameter space and all specialized E_{i,l} spaces (rank expressed in rational local kernel charts for the surjective E maps). The above construction for that p witnesses it with actual x. Every p condition therefore meets simultaneously on a nonempty common parameter open. More formally, surjectivity charts and kernel bases range over an irreducible product of full-rank map spaces; rank of the induced map on these kernels is an open condition, and finite intersections nonempty. At this E specialization the whole derivative indeed decomposes exactly by W_p, so total rank is
+    b Σ_p min(D_p,n-1) = min(b Dloc,b n(n-1)),
+because all D_p relative to n-1 have the same weak sign by balanced dimensions. This is precisely the maximum actual derivative rank required by the earlier ordered-pair reduction.
+
+## 5. From convenient E specialization to actual primal factors and full expected rank
+
+The preceding maximal derivative rank is therefore a nonempty open in the ENTIRE E tuple and x space (not just the block-specialized subspace): at the specialized full-row coordinate maps the relevant source/group rank is maximal, kernel subspaces vary on rational charts, and a nonzero derivative minor persists. Fix such a nonempty open. By §2 the actual allowed b_i map surjectively to all E tuples, so lift this open jointly with the independent x parameters; intersect with actual r-constraint full kernel-rank open. Thus there is a genuine B with nonzero columns and rank c, Vpoly exactly isomorphic to U0, actual source kernels as stated, and true physical derivative maximal. All t_i fixed generic distinct; real/complex rank is algebraic characteristic zero, no numerical approximation.
+
+By the earlier exact polynomial-basis persistence and diagonal projection proof, ordinary first-order Schur complement under the actual small X perturbation then yields diagonal map rank min(b K,r(a-2)) on the true Vpoly^b domain. Its conormal kernel dimension is exactly
+    max(0,b K-r(a-2))=max(0,abc-r(a+b+c-2)).
+Thus genuine tangent span expected. This is directly the rational-normal-curve first factors w_i, no higher conic perturb needed. Generic rank follows from this actual witness and the general upper dimension count. n=1 also covered by the baseline formula (no ordered-pair missing rows).
+
+## 6. True perfect seed families and limits
+
+For fixed a≥3 and integer 1≤n≤a-2, choose rank r=b n and the other width
+    c = n(b+a-2)/(a-n)
+whenever integer. Then r(b+c+a-2)=abc, true perfect. K=(a-n)c-r=n(a-2) is constant in b, Dloc=K-n(d+1)=n(n-1). For sufficiently large compatible b the required b,c≤r, b≥n, c≥K(d+2)=n(a-2)(a-n) hold if n≥1 (c/r=(b+a-2)/[(a-n)b]<1 eventually since a-n≥2). Compatibility requires a-n dividing n(b+a-2), and has infinitely many b (solve linear congruence, e.g. b≡-(a-2) modulo (a-n)/gcd(n,a-n)). Thus every sufficiently large such compatible b yields actual full AND independent perfect rank, all ranks at that shape. This is unconditional for the stated perfect ray once theorem audited. It supplies explicit local seeds for any downstream valid exact packet/affine bridge; no such bridge outside its own proved packet scope asserted here.
+
+For nonperfect integer r/b the same general theorem works whenever its coefficient-space gate c≥K(d+2) and other stated assumptions hold, on either sign. It does not establish arbitrary nonintegral r/b, arbitrary b,c intervals, or complete AOP. No use of prior V24/H3 or finite leaf rank scans, only actual polynomial and rank-open arguments.
