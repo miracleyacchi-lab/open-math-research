@@ -40,3 +40,5 @@ User direction: prioritize arbitrary minimum dimension / arbitrary factor count,
 Verified arbitrary-a true floor band a≥4000,b≥a,16≤t,c<2b; controlled small-k all partial widths; and even W of ≥4 fixed factors each dim≥16, arbitrary fixed gap of two large axes, eventual all ranks. Ternary j2 upper and odd-W primal repair independent mathematical pass received, audit files being archived. No whole AOP theorem or Lean claim. Six lanes remain on general dimensions; isolated fixed cases only legitimate supporting witnesses.
 
 03:04 JST accepted refinement: arbitrary-a true floor cutoff t≥10 (a≥4000,b≥a,c<2b), audited high Q≤a/4 and both signs ternary j2 under size gates, genuine odd W primal two-surplus repair. Whole conjecture open.
+
+03:09 JST: tightened true lower floor to arbitrary a≥88,b≥a,10≤t≤sqrt(ab); with prior wide theorem full 10≤t,c<2b for b≥400a. Verified odd-b commutator exact under stated gates, general dense-star upper threshold. Six general proof lanes continue. No whole theorem.

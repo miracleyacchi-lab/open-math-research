@@ -1,2 +1,2 @@
-# Checkpoint 0119
-2026-12-30 03:08 JST. Written independent PASS odd-b commutator upper/lower (under exact gates) and general dense-star negative radial threshold/projection (only R≤R0). Candidate odd W primal paired corner, Loewner one-large-color and sharpened HALL a≥88 latest sources, still pending independent audit. Not a global AOP theorem; no Lean.
+# Checkpoint 0120
+2026-12-30 03:09 JST. Written independent PASS sharper Hall a≥88,10≤t≤sqrt(ab), wide union b≥400a. Main ledgers updated with odd-b and arbitrary dense-star upper accepted results. AOP global open; H3 Lean paused.

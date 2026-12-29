@@ -1,4 +1,4 @@
-# AOP remaining mathematical obligations — 2026-12-30 03:04 JST
+# AOP remaining mathematical obligations — 2026-12-30 03:09 JST
 
 STATUS: full AOP Questions 6.3/6.6 not proved; no new Lean verification yet. Existing H3 remains paused and cannot be used as unconditional global source. All ranks = exact classification, not proof of identifiability. New-family priority not claimed. Each theorem is precise about source assumptions and explicit witnesses.
 
@@ -106,3 +106,8 @@ Read latest research/aop-global-20261229 branch commit, this ledger, SHA256SUMS-
 ## Independent audit closure of prior candidates at 03:04 JST
 - Hall t10–15 and coverage synthesis PASS (source 0116, audit 0118): every a≥4000,b≥a,10≤t=c−a−b+2,c<2b true critical floor, and bounded aspect a≤b≤400a up to t≤max(b,L−5√b) from exact BRAID/HALL domains. At t=9 the particular uniform Hall layout has negative demands on infinitely many a=b even; not a secant defect. For a≥26,b≥a² exact high Q≤a/4 coverage also audited including sufficient c≥4b−L+1. Remaining all-axis near-diagonal and middle geometry and all ceiling not implied.
 - Ternary j2 whole negative-room upper and odd W two-surplus primal simultaneous repair written independent audits in 0117. Actual ternary j2 both signs under precise size/mixed gates. Odd W primal repair modular, dual and arbitrary odd fixed-gap still open. New odd-W corner+high-gap even width remains candidate. Signed negative budget corrected formulation is draft, not an accepted expansion.
+
+## 03:09 JST broader general proof results
+- Sharpened early signed Hall arithmetic and actual slot proof independently PASS: a≥88,b≥a,10≤t≤sqrt(ab), true floor; with earlier MIX/REP, all a≥88,b≥400a,10≤t,c<2b. Exact original Hall construction uses explicit H=2,3,5 groups, nonnegative true receiver demands, sender and geometric conditions. Prior a≥4000 arbitrary b band remains; a<88, short gap ≤9, central and adjacent upper remain. No rank sweep.
+- Odd-b commutator true lower and ceiling under precise source gates independently PASS. With previous even-b theorem, even a≥10, fixed t=q≥2, both b parity sufficiently large under exact gates: both critical ranks, plus standard extension to all ranks. Odd a needs actual degree/edge/gcd and parity restrictions; no full central scope. Candidate multi-channel bound and aspect-ray overrank remain drafts.
+- Arbitrary dense-star upper negative room threshold R0=−binom(j+1,2)+δ, 0≤δ≤j with exact congruence, all R≤R0 under stated size and UpRad gates: independent PASS via actual radial repairs and auxiliary projection preserving correction modulo E. Primitive R0<R<0 unchanged. Positive large room simultaneous skew independently passed earlier. Ternary j1 odd endpoint new draft only.
