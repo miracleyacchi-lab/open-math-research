@@ -100,3 +100,5 @@ Verified arbitrary-a true floor band a≥4000,b≥a,16≤t,c<2b; controlled smal
 05:10 JST arbitrary a≥11, fixed 0≤δ=c−b≤a−2, all sufficiently large integers b, every expected rank (new δ=a−3 independent actual proof, prior diagonal all b). Six exact targeted three-small-factor seed matrices independently reconstructed and transferred in stated scopes, total even ell3 still separate. AOP global open.
 
 05:12 JST every ordered strict balanced three-factor rectangle a≥10000 now true lower critical rank, all aspect ratios independently checked; matches prior separately labelled V24 F10 upper threshold. General AOP remains open.
+
+05:13 JST every fixed product W of at least THREE small factors, each arbitrary dimension≥2, all integer δ≥0 and a≥K_W(δ+1)^2, all expected ranks independent mathematical PASS. This supersedes ell4 threshold. Whole AOP remains open outside this scope, especially smaller factor counts and other aspect/growing-gap regimes.
