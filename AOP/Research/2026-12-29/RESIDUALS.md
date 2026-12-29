@@ -1,4 +1,4 @@
-# AOP remaining mathematical obligations — 2026-12-30 03:44 JST
+# AOP remaining mathematical obligations — 2026-12-30 03:47 JST
 
 STATUS: full AOP Questions 6.3/6.6 not proved; no new Lean verification yet. Existing H3 remains paused and cannot be used as unconditional global source. All ranks = exact classification, not proof of identifiability. New-family priority not claimed. Each theorem is precise about source assumptions and explicit witnesses.
 
@@ -144,3 +144,10 @@ At 03:15 JST arbitrary chosen-axis c≥2 one-extra all-room induction independen
 - All-residue linear-width full h conormal and independent adjacent h−1 divisible critical corollary mathematical PASS under A≥2h+2,B≥h+1,C≥2 and h/fallback exact source; all d divisible/correct room/congruence, arbitrary partial width open. Balanced specialized pencil §§1–3 rank accepted; moment H addendum and explicit-chain mixing candidates still separate.
 - Entire actual lower ct+2 for arbitrary odd chosen c=2b+1 under R≥max(100,4b−3),br≤L and explicit many-factor gates, independent written PASS 0137. Improved one-velocity leading R≥max(0,2b−4) candidate, final-velocity exact linear arrangement bad codim root PASS not mixed quadratic. All j≥3 and small rooms separate.
 - Odd W actual odd-width half surplus/deficit paired axial+corner independent PASS exact base/gates (0140). Full odd product parity synthesis and smaller 2-factor dual extension are candidates dependent on actual child/base; no whole fixed-gap implication until audited. Even W multi-surplus Rado actual proof new candidate (not corner).
+
+## 03:47 JST exact bounded-aspect union and adjacent all ranks
+- Independent arithmetic union PASS a≥100000,a≤b≤400a,L<c≤14.5L TRUE FLOOR throughout. Earlier L<c≤12L source and audit V4 extension with s≥100,a≥3s+1, d<L−2s<W. Uses all positive short t, HALL/BRAID seam, full V4 positive. More general upper gate c≤abL/f(s_*)−L under stated lower endpoint s_*. True ceiling still separate; not all ratios or c≤L. t7–9 V3 clean prose correction archived.
+- Adjacent R=C+1,C≥3 and a=2C+1, b=Ct,c=Rt, every sufficiently large integer t: root actual matching receiver lower proof, true floor K=ceil D∞=Bcap, plus prior independently checked unconditional circuit ceiling K∞=Bcap−1 yields all secant expected ranks. General grid lower baseline r=RC(t−1)+n,1≤n≤C; actual full-column true relation leakage matches parameter slack. Eventual true floor also when h=R−C satisfies h(C−1)<2C (h2 all C≥2 and C2 h3), not known critical upper there. h2 new symbolic T/core candidate not accepted. No arbitrary nonsquare lattice residue extension.
+- Improved one-velocity projection leading rank independent PASS R≥max(0,2b−4); with prior actual high-order repairs full lower threshold max(100,2b−4). New seven-room high-order count source candidate R≥max(7,2b−4) pending audit. Even W multi-s and upper remainder sources pending independent audit; actual generalized mixed-pencil repair candidate pending.
+
+03:47 JST independent SevenRoom actual three-repair PASS with improved one-velocity leading, full true lower ct+2 arbitrary odd c=2b+1 under precise size/actual mixed gates R≥max(7,2b−4), reduces previous100 threshold. Small rooms R0..6 for c5,c7 remain; larger b gate includes2b−4; no arbitrary j or upper.

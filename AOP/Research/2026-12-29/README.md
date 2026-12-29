@@ -54,3 +54,7 @@ Verified arbitrary-a true floor band a≥4000,b≥a,16≤t,c<2b; controlled smal
 03:33 JST all a≥100000,b≥a,L<c<2b true lower critical ranks independently mathematically verified (all positive gaps, no per-axis enumeration). Central F conditional, general Kronecker pole formula and mixed Gram rank strata, odd W conditional low-gap upper and nine exact orientation transfers if seed. AOP global open; no Lean.
 
 03:44 JST arbitrary even a≥4 square b=c all sufficiently large integer widths now expected at every rank, new direct math not dependent on H2 seed. Canonical positive E≤sL true floor for c>L,a≥3s+1,s≥100 (V4 independent PASS), negative m1 sublayer exact. Arbitrary odd chosen-axis two-extra large room actual lower, all-residue linear-width divided conormal adjacency. AOP whole conjecture incomplete.
+
+03:47 JST a≥100000,a≤b≤400a,L<c≤14.5L entire lower critical rank independently mathematically PASS. Adjacent odd a=2C+1,C≥3,b=Ct,c=(C+1)t eventual all ranks with real matching lower and unconditional second-order upper. More distant ratios remain partial. AOP full open.
+
+03:47 JST true arbitrary odd-axis two-extra lower gate improved to R≥max(7,2b−4), independent math PASS; small room/upper open.
