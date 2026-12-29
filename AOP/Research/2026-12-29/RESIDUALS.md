@@ -1,4 +1,4 @@
-# AOP remaining mathematical obligations — 2026-12-30 03:02 JST
+# AOP remaining mathematical obligations — 2026-12-30 03:04 JST
 
 STATUS: full AOP Questions 6.3/6.6 not proved; no new Lean verification yet. Existing H3 remains paused and cannot be used as unconditional global source. All ranks = exact classification, not proof of identifiability. New-family priority not claimed. Each theorem is precise about source assumptions and explicit witnesses.
 
@@ -102,3 +102,7 @@ Read latest research/aop-global-20261229 branch commit, this ledger, SHA256SUMS-
 - Even product W of ≥4 fixed factors d_i≥16: for arbitrary fixed δ≥0, all ranks in W×C^a×C^(a+δ) for sufficiently large a, independently audited synthesis with explicit sufficient n0 and rounding bounds, checkpoint 0115. This is unbounded factor count and min dimension, not uniform in variable δ/a, odd W or small axes.
 - Narrow reverse-core controlled small k: all partial widths e at fixed R_h under h≥16(k+2)^3, full physical pole gate and other stated conditions. Independent PASS (0115). Adjacent h−1, k2 odd and large k remain open.
 - Ternary j=2 true upper across negative rooms under size hypotheses; independent audit PASS received, written audit coming. Together with room≥0 lower at q≥2L/3 and endpoints under exact gates, both signs for this j. No lower at neighboring j inferred. Odd W primal two-surplus axial repair independent PASS received, written audit coming; dual and global odd fixed-gap still open. General dense-star upper radial threshold source is draft pending audit. Simultaneous large positive room skew previously audited. General arbitrary j small negative/positive rooms remain.
+
+## Independent audit closure of prior candidates at 03:04 JST
+- Hall t10–15 and coverage synthesis PASS (source 0116, audit 0118): every a≥4000,b≥a,10≤t=c−a−b+2,c<2b true critical floor, and bounded aspect a≤b≤400a up to t≤max(b,L−5√b) from exact BRAID/HALL domains. At t=9 the particular uniform Hall layout has negative demands on infinitely many a=b even; not a secant defect. For a≥26,b≥a² exact high Q≤a/4 coverage also audited including sufficient c≥4b−L+1. Remaining all-axis near-diagonal and middle geometry and all ceiling not implied.
+- Ternary j2 whole negative-room upper and odd W two-surplus primal simultaneous repair written independent audits in 0117. Actual ternary j2 both signs under precise size/mixed gates. Odd W primal repair modular, dual and arbitrary odd fixed-gap still open. New odd-W corner+high-gap even width remains candidate. Signed negative budget corrected formulation is draft, not an accepted expansion.
