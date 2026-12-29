@@ -1,2 +1,2 @@
-# Checkpoint 0234
-Complete independent all-residue all-ranks arbitrary order under L≥10^6 c^4 and h≤L/(20c), pure corollary, genuine all physical gates. Root threshold400 tiny t1–6 source review accepted only stated band. Wide250 and other candidate sources separate. No Lean/global AOP.
+# Checkpoint 0235
+W33 all-gap synthesis manuscript saved, independent audit orally PASS written incoming. Root disjoint-label rectangular Cauchy-sum exact linear algebra accepted; constrained actual critical not inferred. Positive proportional rational ray candidate separate. No Lean/global AOP.
