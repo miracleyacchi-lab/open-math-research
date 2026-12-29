@@ -264,3 +264,5 @@ Verified arbitrary-a true floor band a≥4000,b≥a,16≤t,c<2b; controlled smal
 07:56 JST: root PASS gate-preserving central K1 perfect mixed reduction to bounded widths≤4C or finitely parametrized primitive thin affine families, exact opposite-strip ±C arithmetic; actual owner seed and joint second-order bridge remain open. Not a full rank closure.
 
 07:57 JST: current concise global theorem/obligations ledger reset-ready. Structural arbitrary-factor short paired-plane even/odd τ both parities manuscripts and six fixed moment motifs stored as candidates; no independent geometry acceptance yet, W22 τ1 exceptional correctly excluded. Positive excess residual and exact physical overlap still need proof.
+
+07:58 JST: root independent PASS actual unequal Fourier-chain Y second-scale repair at displayed component size and same-sign arithmetic gates, both true rank signs using actual original physical Y/X variations. Near-full balance one-extra h≤min(L/c,L/4) new candidate stored separately, independent audit pending.

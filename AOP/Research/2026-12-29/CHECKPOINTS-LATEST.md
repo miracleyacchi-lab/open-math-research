@@ -239,3 +239,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0289 2ad45a7adca434679e4090cdf371703e9490a553 true sigma2 root PASS, prior independent corroborations. 0290 central mixed thin residual exact conditional root reduction.
 
 - 0290 58f9911671f37540aa7958c965dbb16fa86d0308 central residual conditional. 0291 current global obligations and arbitrary-core short candidates/code.
+
+- 0291 b0ba9f47e04af4a645bcc27176d629d7ef78e227 global ledger and short candidates. 0292 unequal a3 actual two-scale rank root PASS under scoped gates.
