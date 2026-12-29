@@ -1,0 +1,3 @@
+# Exact odd gap5 provenance
+
+Root independently replayed all four frozen programs; exact literal object reconstruction for 12 floor motifs m12..23 (global rank21), three ceil motifs m6..8, four small actual floor ranks m8..11 and four small actual ceil ranks m9,10,11,17. All EXIT0. Independent mathematics reviewer reports true odd floor+ceil and prior even path geometry PASS; exact small fixed codim3 theorem coverage for two widths being separately checked, so full gap5 strict union not claimed in this checkpoint. These are already completed proof artifacts, not a new fixed-axis enumeration project. General arbitrary-a research is now priority (checkpoint-0102). No Lean or AOP global claim.
