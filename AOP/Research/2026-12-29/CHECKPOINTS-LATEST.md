@@ -295,3 +295,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0317 c24c4948cfa2011e4bf02c940635566bf3e65f81 22/22 final independent overlap all remainders and code. 0318 root all aspect three scaled any fixed nonbinary axis, new candidates.
 
 - 0318 07bbe579d63c685d34d50a3ce88706c107fc932f 20/20 root arbitrary three-scale with any fixed d≥3. 0319 root actual fractional mixing and independent fixed witness replay; right-pole candidate.
+
+- 0319 31ab8d9808fde2e11fe0020bf3e28a3118c701ed 28/28 fixed fractional mixing and actual witness replay. 0320 partial scalar rows/distance4 root, exact critical interval arithmetic.

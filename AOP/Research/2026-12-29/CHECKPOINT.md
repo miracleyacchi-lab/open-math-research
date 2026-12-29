@@ -1,2 +1,2 @@
-# Checkpoint 0319
-Root mathematical PASS genuine two-row fractional mixing at fixed r=2035, arbitrary final c. Independent direct finite-field witness replay exact det498. Secondary geometry audit pending. Right-pole source remains candidate. No global proof or Lean; H3 paused.
+# Checkpoint 0320
+Root mathematical PASS partial scalar output injection and exact distance4 base-locus gate; all-rank interval arithmetic linked to fixed-r proofs. No global AOP/Lean; H3 paused.
