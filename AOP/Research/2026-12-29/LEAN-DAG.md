@@ -161,3 +161,5 @@ Pooled arbitrary widths S≥3h+3, m≥4 actual base factors, independent PASS. A
 05:20 JST independent off-divisible c=bj+2 b≥20,j≥3 all critical signs actual sparse slot construction (full deep lower projection by real Hall row subplanes, upper exact analytic preservation), exact broad gates. Other mixed residues, q1 odd-b and ell2/4k new drafts pending. No Lean.
 
 05:25 JST mixed t1 physical full/all partial independent PASS, no width gate S≡3 mod h under S≥h+3,m≥3,h≥2. Root independent even selected ell2 high and nonbinary low source, and W55 shared A-fiber low lemma. New threshold4k/q1 even-b/offdiv broad draft pending, no Lean.
+
+05:29 JST all strict rectangular true lower a≥4000 independent complete arithmetic/actual flow-compatible source PASS; canonical30/rounded exact and charged high, FOLDED/wide. Prior F1000 upper paper separately. No Lean.

@@ -83,3 +83,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0202 15399d3ef63f4cb2ecd85544979224a30efa331b fixed h0..6 and critical adjacent h1..6 independent final no-width PASS,14/14. 0203 81fdcd3f7b8dab07b2bf8a0eefa6f341254c9bb6 offdiv all-room manuscript, early4k and even2 selected-core drafts,10/10. 0204 independent off-divisible b≥20,j≥3 all signs and exact remaining drafts, ledger.
 
 - 0204 54aa9b91f357497b03e6585e20392d7f43a39c53 independent off-divisible b≥20,j≥3 all signs/all rooms,28/28. 0205 mixed t1 no-width independent PASS; broad even ell2/root W55 review; full4k and broad offdiv refinement drafts, ledger.
+
+- 0205 8eca301467dff0e0b716e6b757764d99a13a5c97 independent mixed t1 all-d no-width, root selected even ell2 review,22/22. 0206 c9cff372ece9750239352c84c41d999e63152777 independent mixed divisible full and small-j candidate,8/8. 0207 independent full strict true lower a≥4000, updated ledgers.
