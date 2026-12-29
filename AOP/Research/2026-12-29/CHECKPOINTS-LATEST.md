@@ -119,3 +119,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0229 b10f96d313351f0c90ca20f936d1b41eaaefa934 20/20 independent q1 even-a and a12 lower; relaxed h draft. 0230 threshold400 t1–6 candidate and root 8496/8496 exact scalar packet audit.
 
 - 0230 a74719ee9c4c406d1e72af0cd9c5e4063165c955 20/20 exact 8496 scalar checks & t1–6 candidate. 0231 independent q1 all-width parity assembly, C3 sign patch and W33 high equal child candidate, mixed gcd≥3 candidate.
+
+- 0231 4e1ba938ef1ea0af30f130d79e25b65d953444c8 24/24 final q1 all-width parity, C3 patch and mixed gcd proposal. 0232 final C3 actual axial and W33 high equal child root review; threshold400 full conditional synthesis.
