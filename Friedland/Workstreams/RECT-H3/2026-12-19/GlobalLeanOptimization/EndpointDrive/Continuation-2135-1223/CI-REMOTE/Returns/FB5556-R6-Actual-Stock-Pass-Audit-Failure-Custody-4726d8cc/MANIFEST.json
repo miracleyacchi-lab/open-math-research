@@ -1,0 +1,54 @@
+{
+  "status": "exact R6 actual stock passed 5+3 but type audit namespace failed; raw not emitted, no independent K or full acceptance",
+  "name": "H3-FB5556-R6-Actual-Stock5Plus3-Passed-But-Type-Audit-Namespace-Failed-No-Raw-Emitted-Exact-Artifact-Log-Custody-Dec29.tar.xz",
+  "bytes": 556956,
+  "sha256": "4726d8cc3f3aa72c59f142dd3cd32fd1d9aff69d2aed1fb8339f619a2a8be761",
+  "library_file_id": "libfile_fde3_f-17de58c42b3c8191bd2d3967788b4068_d793ecd50af08191a0a41d7e23b43661",
+  "file_id": "file_000000008dc49212a53cab24bfcab4ca",
+  "library_independent_exact_whole_and_inner54_plus4": true,
+  "parts": [
+    {
+      "path": "part-01.bin",
+      "bytes": 80000,
+      "sha256": "41d628cff36898f3ffaacbd34a84627ee179ba7fe1e638832b0eccc8dc4082d8",
+      "blob": "cf27d3d9ff60c314a2ed61f4c8e1d477400cd203"
+    },
+    {
+      "path": "part-02.bin",
+      "bytes": 80000,
+      "sha256": "4fca0dc935d763832c628b8912f070c3db365179bb15ced489207a95e6aa1bc0",
+      "blob": "87cbb2c935a556b3c04b5f2b0e17d9cf25080e17"
+    },
+    {
+      "path": "part-03.bin",
+      "bytes": 80000,
+      "sha256": "1e00f69fefdb46636330a5aefb2bbcb84b125394a6f993ca39098c02e743e74e",
+      "blob": "f802b34198e4676d2ecfade6ab67919a36500f6a"
+    },
+    {
+      "path": "part-04.bin",
+      "bytes": 80000,
+      "sha256": "6bf6babe1f99055f770a68218eda6c470198d03227839b2b376bbdfeb9e0759b",
+      "blob": "160ab63841291bce110b9f6a5f08188cb50c4553"
+    },
+    {
+      "path": "part-05.bin",
+      "bytes": 80000,
+      "sha256": "231759522f7f4a5746538cbe6ef5c1a0b566b72633eb1bcf4258971a441a545c",
+      "blob": "9bbea02110d6bfe79668f1809df9c1df389f806e"
+    },
+    {
+      "path": "part-06.bin",
+      "bytes": 80000,
+      "sha256": "3d863aaa2516e4b63a0433a538942a4bda915bb0bacf55e52aae5acfad330623",
+      "blob": "27f14992247e7aed4b72cc145c21dd89621b3184"
+    },
+    {
+      "path": "part-07.bin",
+      "bytes": 76956,
+      "sha256": "fed9daeb63648c586dd16c262733bd3fe22d5d74ecf9243482ed87cd04616b18",
+      "blob": "4b84468bca5a07ccb4d54ed32e66bcbfa402436a"
+    }
+  ],
+  "restore": "Download ordered exact binary Git parts, verify bytes SHA256 and Git blob SHA1 each, concatenate part-NN to original archive, verify whole/internal original-artifact 54 member hashes."
+}

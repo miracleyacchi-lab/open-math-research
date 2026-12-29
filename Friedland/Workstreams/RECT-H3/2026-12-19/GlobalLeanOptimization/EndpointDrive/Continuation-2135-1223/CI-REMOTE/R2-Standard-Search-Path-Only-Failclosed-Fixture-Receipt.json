@@ -1,0 +1,34 @@
+[
+  {
+    "fixture": "allow_only_absent_std",
+    "exit": 0,
+    "stdout": "ACTUAL_EXACT_EXISTING_PROVIDER_ORDER_AND_ONLY_NONEXISTENT_FIXED_STANDARD_SEARCH_DIRS 3 1 [\"/workspace/scratch/2ad3bf610b58/H3-U2-O1-Current-M3-da0a-1437347-Other-Guard-Only-Native-Probe-SourceOnly-Dec29-R2-Verified-Standard-SearchPath-Only/fixture-std-path-only/missing-standard\"]\n",
+    "stderr": "",
+    "expected_success": true,
+    "no_Lean": true
+  },
+  {
+    "fixture": "reject_missing_project",
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/2ad3bf610b58/H3-U2-O1-Current-M3-da0a-1437347-Other-Guard-Only-Native-Probe-SourceOnly-Dec29-R2-Verified-Standard-SearchPath-Only/normalize-only-missing-fixed-standard-search-dirs-dec29.py\", line 18, in <module>\n    assert not q.exists() and not q.is_symlink() and q.resolve() in fixed, ('MISSING_OR_NONDIR_PROJECT_PROVIDER_REJECTED',p)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('MISSING_OR_NONDIR_PROJECT_PROVIDER_REJECTED', '/workspace/scratch/2ad3bf610b58/H3-U2-O1-Current-M3-da0a-1437347-Other-Guard-Only-Native-Probe-SourceOnly-Dec29-R2-Verified-Standard-SearchPath-Only/fixture-std-path-only/missing-project')\n",
+    "expected_success": false,
+    "no_Lean": true
+  },
+  {
+    "fixture": "reject_existing_non_directory_even_standard",
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/2ad3bf610b58/H3-U2-O1-Current-M3-da0a-1437347-Other-Guard-Only-Native-Probe-SourceOnly-Dec29-R2-Verified-Standard-SearchPath-Only/normalize-only-missing-fixed-standard-search-dirs-dec29.py\", line 18, in <module>\n    assert not q.exists() and not q.is_symlink() and q.resolve() in fixed, ('MISSING_OR_NONDIR_PROJECT_PROVIDER_REJECTED',p)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('MISSING_OR_NONDIR_PROJECT_PROVIDER_REJECTED', '/workspace/scratch/2ad3bf610b58/H3-U2-O1-Current-M3-da0a-1437347-Other-Guard-Only-Native-Probe-SourceOnly-Dec29-R2-Verified-Standard-SearchPath-Only/fixture-std-path-only/existing-not-dir')\n",
+    "expected_success": false,
+    "no_Lean": true
+  },
+  {
+    "fixture": "reject_broken_symlink_even_standard",
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/2ad3bf610b58/H3-U2-O1-Current-M3-da0a-1437347-Other-Guard-Only-Native-Probe-SourceOnly-Dec29-R2-Verified-Standard-SearchPath-Only/normalize-only-missing-fixed-standard-search-dirs-dec29.py\", line 18, in <module>\n    assert not q.exists() and not q.is_symlink() and q.resolve() in fixed, ('MISSING_OR_NONDIR_PROJECT_PROVIDER_REJECTED',p)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('MISSING_OR_NONDIR_PROJECT_PROVIDER_REJECTED', '/workspace/scratch/2ad3bf610b58/H3-U2-O1-Current-M3-da0a-1437347-Other-Guard-Only-Native-Probe-SourceOnly-Dec29-R2-Verified-Standard-SearchPath-Only/fixture-std-path-only/broken-standard-symlink')\n",
+    "expected_success": false,
+    "no_Lean": true
+  }
+]
