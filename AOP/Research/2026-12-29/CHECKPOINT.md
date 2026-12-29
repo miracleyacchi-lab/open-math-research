@@ -1,2 +1,2 @@
-# Checkpoint 0190
-Root independently reviewed genuine mixed-type t0 core all weighted signs and arbitrary h-tail residue extension, under prior audited grouping. Exact no-width fixed rank at S≥h+2 and S≡2 mod h, m≥3; t>0 open. Long gaps1..6 threshold30000 candidate archived. No full AOP/Lean.
+# Checkpoint 0191
+Independent direct δ=p true floors both widths, fixed odd p≥7/even p≥10 and actual near-half; full concentrated h-slot all t residues independent PASS. Ell4 even/odd synthesis and new signed long-third a≥30000 candidate manuscripts archived; final audits pending. No global AOP or Lean.
