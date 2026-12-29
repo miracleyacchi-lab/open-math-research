@@ -1,0 +1,29 @@
+# AOP secant defectivity research — 2026-12-29
+
+Goal: resolve Abo–Ottaviani–Peterson Questions 6.3 and 6.6 for Segre varieties over C, then formalize rigorously in Lean. This is a research checkpoint, not a claimed resolution. No paper submission, no PR, no modifications to H3's paused branch. Distinguish known/reference, reconstructed mathematical theorem, new lemma with full proof, conditional route, and genuinely open obligation. No numerical heuristic is a proof.
+
+## Normalization
+For sorted vector dimensions d_i≥2, k≥3, let N=∏d_i and D=1+∑(d_i−1). The expected affine-cone dimension of the r-secant is min(N,rD); projective dimension is one less for r≥1. Let J be the derivative of the polynomial map (x_{ij}) ↦ ∑_{i=1}^r⊗_j x_{ij}. Over C, generic Jacobian rank equals the dimension of its image closure. For nonexceptional formats it suffices to prove maximal rank at floor(N/D) (full rD) and ceil(N/D) (full N); subset and superset of a successful configuration extend respectively to all smaller/larger ranks. In a perfect format these coincide. An upper-rank proof does NOT alone settle the lower rank.
+
+The original AOP Question 6.6 asks if every defective Segre variety belongs to four classes: unbalanced; (projective) P²×Pⁿ×Pⁿ for even n; P²×P³×P³; P¹×P¹×Pⁿ×Pⁿ. Track exact rank-specific defects and known proofs rather than excluding every rank in those formats. One-dimensional vector factors are removed before k classification. k=2 is classical matrix rank.
+
+## Six actual active research lanes (GPT-6.2 Sol, reasoning ultra)
+1. Three-factor critical floor / extension of V24 collision and rank constructions.
+2. Three-factor boundaries, exceptions, existing proofs, rank-specific closure; general last-axis terminal.
+3. Four-factor balanced geometry, mixed-sign repair and existing exact known cases.
+4. Five and more factors: sound induction, infinite arithmetic obstructions, new coupling and full coverage.
+5. Shared-parameter Jacobians, certificate checker, split soundness / precise limits and eventual Lean architecture.
+6. All prior research and external primary literature, dependency registry; audit and avoid duplicate work.
+
+Root coordinates proof review and immutable Git checkpoints. Update RESIDUALS.md with true proof obligations only. Proof source, dependencies/provenance, original inputs and exact verification source must be preserved. Leanization will be a later phase; no existing H3 calculation is restarted or certified from paper alone.
+
+## Sources (initial; expanding)
+- Abo, Ottaviani, Peterson, *Induction for secant varieties of Segre varieties*, arXiv:math/0607191, §§3–6 (Q6.3/6.6, Prop4.7/4.10). https://arxiv.org/abs/math/0607191
+- Friedland, *On the generic and typical ranks of 3-tensors*, arXiv:0805.3777 §5. https://arxiv.org/abs/0805.3777
+- Catalisano, Geramita, Gimigliano, arXiv:math/0609054 Thm2.4/Rem2.5/Cor2.6. https://arxiv.org/abs/math/0609054
+- Gesmundo, arXiv:1209.1732 §§2–6. https://arxiv.org/abs/1209.1732
+- CGG, arXiv:0809.1701 (binary factors), https://arxiv.org/abs/0809.1701
+- Blomenhofer–Casarotti, arXiv:2312.12335 (check precise claimed ranges in theorem and errata), https://arxiv.org/abs/2312.12335
+- Jagiełła–Jelisiejew, arXiv:2604.24879v3, concise secants, not a solution of Q6.6. https://arxiv.org/abs/2604.24879
+
+Prior source branches pinned in SOURCES.json. Next: certify exact grouped last-coordinate terminal, proof of first-order coupling, exact infinite split obstruction, and identify minimal unresolved critical configurations. Initial document LAST-AXIS.md contains a reconstructed proof of known boundary and a sufficient upper-band terminal. Formal status: unformalized mathematical proofs; no Lean object claim.
