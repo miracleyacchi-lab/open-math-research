@@ -1,0 +1,90 @@
+name: H3 actual c587 high6 final one literal high-right root candidate only
+on:
+  push:
+    branches:
+      - research/rect-h3-global-lean-plan-20261219
+    paths:
+      - Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Triggers/u2-native-actual-high6-one-high-right-root-graft-r2-once-dec29.txt
+concurrency:
+  group: h3-native-actual-high6-one-high-right-root-graft-r2-once-dec29
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  native-actual-high6:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    env:
+      CAPSULE_ID: u2-native-actual-high6-one-high-right-root-graft-r2
+      CAPSULE_COMMIT: '__CAPSULE_COMMIT_AFTER_EXACT_SOURCE_PIN__'
+      CAPSULE_PATH: 'Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/capsule-native-actual-high6-one-high-right-root-graft-r2-auditor-parser-only-dec29.sh'
+      CAPSULE_SHA: '5161e3226c5084c8f4319f350e793ccb6a6005676d59fb507d7d784cab66487a'
+    steps:
+      - name: Exact immutable activation and adequate distinct runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          unset GH_TOKEN GITHUB_TOKEN
+          test "$GITHUB_REPOSITORY" = miracleyacchi-lab/open-math-research
+          test "$GITHUB_REF_NAME" = research/rect-h3-global-lean-plan-20261219
+          test "$RUNNER_OS" = Linux
+          grep -E '^Mem(Total|Available):' /proc/meminfo
+          awk '/^MemAvailable:/{ok=($2>=14000000)} END{exit !ok}' /proc/meminfo
+          df -Pk "$RUNNER_TEMP"
+          raw=https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research
+          root=Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 2 --max-time 100 "$raw/$GITHUB_SHA/$root/Triggers/u2-native-actual-high6-one-high-right-root-graft-r2-once-dec29.txt" -o "$RUNNER_TEMP/actual-c587-high6-activation.txt"
+          printf '%s  %s\n' 'a25f6b432616e8bcd1fc47d953330522a28119c4b979dca7e2b2ba8cb8409826' "$RUNNER_TEMP/actual-c587-high6-activation.txt" | sha256sum -c -
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 2 --max-time 100 "$raw/$CAPSULE_COMMIT/$CAPSULE_PATH" -o "$RUNNER_TEMP/actual-c587-high6-actual.sh"
+          printf '%s  %s\n' "$CAPSULE_SHA" "$RUNNER_TEMP/actual-c587-high6-actual.sh" | sha256sum -c -
+      - name: Actual c587 and all six high donors load-only; only new stock root and independent cold import K
+        id: math
+        timeout-minutes: 105
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          bash "$RUNNER_TEMP/actual-c587-high6-actual.sh"
+      - name: Exact accepted-only high6 proof stage artifact integrity
+        id: collect
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          python3 - "$RUNNER_TEMP" "$GITHUB_OUTPUT" <<'PY'
+          import pathlib,tarfile,hashlib,json,shutil,sys
+          W=pathlib.Path(sys.argv[1]);O=pathlib.Path(sys.argv[2]);D=W/'actual-c587-high6-accepted-exact';D.mkdir()
+          H=lambda b:hashlib.sha256(b).hexdigest()
+          p=W/'H3-Actual-Native-High6-Single-And-Mid-Only-Literal-High-Right-New-Root-Dec29.tar.xz'
+          if not p.exists():
+           with O.open('a')as o:o.write('ready=0\n')
+           raise SystemExit(0)
+          b=p.read_bytes()
+          with tarfile.open(p,'r:xz')as t:
+           n=t.getnames();assert len(n)==len(set(n))and all(m.isfile()and pathlib.Path(m.name).name==m.name for m in t.getmembers())
+           x={n:t.extractfile(n).read()for n in n}
+          sums={n:h for h,n in(l.split('  ',1)for l in x['SHA256SUMS'].decode().splitlines())}
+          assert set(sums)|{'SHA256SUMS'}==set(x) and all(H(x[n])==h for n,h in sums.items())
+          r=json.loads(x['ACTUAL-RECEIPT.json'])
+          assert r['actual_accepted'] and r['stock_kernel_generated_doCheck_true'] and r['same_exact_H3Exact_type'] and r['separate_cold_import_type_axioms_exit0'] and r['separate_cold_independent_leanchecker_exit0'] and not r['old_proof_replay']
+          assert r['parent_sha256']=='c587fd84a5c230bc2f985b49d3e4dafa661e49979ca9a0b16921997b5402c03d' and r['paths_changed']==['LLR'] and r['other_unchanged_literal_leaves']==['LLL','LR','RL','RRL','RRR'] and not r['current_official_root_adoption_by_this_job'] and not r['whole_u2_closed']
+          assert set(r['axioms'])<={'propext','Classical.choice','Quot.sound'} and H(x[r['module']+'.olean'])==r['raw_sha256'] and len(x[r['module']+'.olean'])==r['raw_bytes']
+          shutil.copyfile(p,D/p.name)
+          (D/'VERIFIED-ACTUAL-HIGH6-FINAL-ROOT-CANDIDATE.json').write_text(json.dumps({'archive':p.name,'bytes':len(b),'sha256':H(b),'receipt':r},indent=2)+'\n')
+          with O.open('a')as o:o.write('ready=1\n')
+          print('ACTUAL_HIGH6_FINAL_ACCEPTED_ROOT_CANDIDATE_ONLY',r['raw_sha256'],flush=True)
+          PY
+      - name: Temporary exact artifact custody (no official publisher)
+        if: ${{ always() && steps.collect.outputs.ready == '1' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        continue-on-error: true
+        with:
+          name: h3-native-c587-high6-one-root-candidate-${{ github.run_id }}
+          path: ${{ runner.temp }}/actual-c587-high6-accepted-exact
+          if-no-files-found: error
+          retention-days: 2
+          compression-level: 0
