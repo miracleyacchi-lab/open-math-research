@@ -1,2 +1,2 @@
-# Checkpoint 0240
-Complete independent truth of lower rank all strict sorted balanced three-factor min≥400, all aspects. Combined prior immutable FORTYEIGHT ceiling and previous exact square/diagonal/inclusive/unbalanced laws, all ranked dim law min≥400; earlier ceiling not freshly fully re-audited. No global AOP or Lean. Mixed candidate scopes unchanged.
+# Checkpoint 0241
+Root independent exact proportional ray proof using actual fixed-gap seed/axial inputs for all fixed grouped products ell≥2; explicit arithmetic rays delta proportional to a, not interval. New shared-helper conditional, maximal packet, canonical s9/f31 candidates separate. No global AOP/Lean.

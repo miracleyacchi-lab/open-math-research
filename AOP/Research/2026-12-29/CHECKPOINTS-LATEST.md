@@ -137,3 +137,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0238 0636c8fdc286232d21c631727cf604f8c9fa9ced 24/24 source correction, pairwise250 and mixed full draft. 0239 mandatory eta/heterogeneous boundary corrections, literal cube rank diagnostics and new conditional structural candidates.
 
 - 0239 6b5c99927dfb8fad87480c164cd852b3124560c0 28/28 exact boundary patches, local cube rank and conditional reductions. 0240 final threshold400 all strict true lower and entire three-factor classification with prior labeled upper; mixed candidate reviews.
+
+- 0240 de6cd7f360f3d9a954a55d3d7f1076847edffae1 22/22 complete threshold400 classification with prior paper upper. 0241 exact proportional ray root independent math and complementary structural candidates.
