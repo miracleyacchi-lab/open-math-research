@@ -181,3 +181,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0260 ef4132b3bfea62c0592de048c3bd9023c32adbdf 32/32 independently reread entire immutable/live after wait loss. 0261 root multi-slot Hermite and nonperfect pooled actual rank proofs, independent min182 component, half-balance/tiny candidates.
 
 - 0261 9182ec56390eae45d16fd62f218d8ec069f3faee root independent actual multi-slot and nonperfect pooling. 0262 minimum-axis182 DAG, tiny scalar check, new structural candidate sources.
+
+- 0262 034eb87e2c37fecbfb1f457db23c2d2a397166d7 integrated 182 DAG and candidates. 0263 root mixed-radix and five-control mathematical PASS.
