@@ -167,3 +167,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0253 dc35bc603e19dc89a075b55a364f3436cd1719e5 22/22 interior exact perfect family independent, universal rays/isotropic corroboration. 0254 square182 root proof, arbitrary packet root proof, literature crosscheck.
 
 - 0254 611b0404576965dd48622a159e38d18c065769ac 20/20 square182 root source, arbitrary packet root sign, literature. 0255 independent square182 corroboration and packet root note.
+
+- 0255 2bc1f592400032bfc940a1f3cc50528a6afe8cca 16/16 final square182. 0256 quotient queue literal regression, unequal external channels, exact partition budget candidate.
