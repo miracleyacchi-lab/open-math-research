@@ -52,3 +52,5 @@ Verified arbitrary-a true floor band a≥4000,b≥a,16≤t,c<2b; controlled smal
 03:25 JST signed true lower floors t=7,8,9 all a≥400 and t=4,5,6 all a≥100000, b≥a; combined all a≥100000,b≥a,4≤t,c<2b with earlier band. Odd W dual axial accepted at precise gates. Regular-grid donor conditional central upper reduction improves limiting shortage to O(a) but seed and asymmetric repair remain. AOP incomplete.
 
 03:33 JST all a≥100000,b≥a,L<c<2b true lower critical ranks independently mathematically verified (all positive gaps, no per-axis enumeration). Central F conditional, general Kronecker pole formula and mixed Gram rank strata, odd W conditional low-gap upper and nine exact orientation transfers if seed. AOP global open; no Lean.
+
+03:44 JST arbitrary even a≥4 square b=c all sufficiently large integer widths now expected at every rank, new direct math not dependent on H2 seed. Canonical positive E≤sL true floor for c>L,a≥3s+1,s≥100 (V4 independent PASS), negative m1 sublayer exact. Arbitrary odd chosen-axis two-extra large room actual lower, all-residue linear-width divided conormal adjacency. AOP whole conjecture incomplete.
