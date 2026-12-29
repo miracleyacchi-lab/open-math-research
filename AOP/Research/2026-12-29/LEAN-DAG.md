@@ -155,3 +155,5 @@ Pooled arbitrary widths S≥3h+3, m≥4 actual base factors, independent PASS. A
 05:12 JST entire a≥10000 ordered strict balanced rectangular true lower independent PASS, canonical s48 and local σ gate physical sources unchanged, prior upper paper dependency exact separate. Even ell3 final source independent review reported PASS, pending written audit. No Lean.
 
 05:13 JST arbitrary ell≥3 all dims≥2 quadratic window independently PASS; even-three source synthesis using six literal GF1009 root replay and exact high/low transfer. Finite h5/6 mixed core 1467 and small complement279 root independent actual reconstruction/pivots/ranks done, raw custody split ongoing; no Lean.
+
+05:18 JST independent h5/h6 finite physical type and low h0/1/2/3 no-width final addendum math PASS, prior h4 exact complete finite complement+physical gate. Fixed h0..6 all d S≥5 known exceptions; critical adjacent h1..6 only. Entire literal raw independently replayed and preserved. q1 odd-a even-b two-scale probe independent actual lower, prior ceiling. No Lean.

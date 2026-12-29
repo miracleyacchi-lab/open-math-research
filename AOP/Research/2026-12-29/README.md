@@ -102,3 +102,5 @@ Verified arbitrary-a true floor band a≥4000,b≥a,16≤t,c<2b; controlled smal
 05:12 JST every ordered strict balanced three-factor rectangle a≥10000 now true lower critical rank, all aspect ratios independently checked; matches prior separately labelled V24 F10 upper threshold. General AOP remains open.
 
 05:13 JST every fixed product W of at least THREE small factors, each arbitrary dimension≥2, all integer δ≥0 and a≥K_W(δ+1)^2, all expected ranks independent mathematical PASS. This supersedes ell4 threshold. Whole AOP remains open outside this scope, especially smaller factor counts and other aspect/growing-gap regimes.
+
+05:18 JST for arbitrary physical base dims and S≥5, fixed ranks h=0..6 all last widths outside known exceptions, independently audited; adjacent actual critical h=1..6 expected. Full finite data 165 projected types/1467 tests +33 small base types/279 tests exact independent root replay, all raw saved. Odd a≥7 even b eventual at gap δ=a−1 all ranks independent new lower and prior ceiling. Full AOP remains open.
