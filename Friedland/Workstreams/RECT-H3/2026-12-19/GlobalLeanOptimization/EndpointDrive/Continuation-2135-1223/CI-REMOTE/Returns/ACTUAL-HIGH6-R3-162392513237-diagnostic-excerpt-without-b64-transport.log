@@ -1,0 +1,772 @@
+﻿2026-12-29T09:33:22.5653234Z Current runner version: '2.338.2'
+2026-12-29T09:33:22.5670454Z ##[group]Runner Image Provisioner
+2026-12-29T09:33:22.5671101Z Hosted Compute Agent
+2026-12-29T09:33:22.5671537Z Version: 20261111.635
+2026-12-29T09:33:22.5672015Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-29T09:33:22.5672531Z Build Date: 2026-11-11T01:49:01Z
+2026-12-29T09:33:22.5673185Z Worker ID: {a6976669-a024-4ae9-a816-fd5c78c2d661}
+2026-12-29T09:33:22.5673692Z Region: us-west-2
+2026-12-29T09:33:22.5674080Z Cloud: AWS
+2026-12-29T09:33:22.5674475Z ##[endgroup]
+2026-12-29T09:33:22.5675365Z ##[group]Operating System
+2026-12-29T09:33:22.5675801Z Ubuntu
+2026-12-29T09:33:22.5676168Z 24.04.5
+2026-12-29T09:33:22.5676557Z LTS
+2026-12-29T09:33:22.5677182Z ##[endgroup]
+2026-12-29T09:33:22.5677571Z ##[group]Runner Image
+2026-12-29T09:33:22.5678103Z Image: ubuntu-24.04
+2026-12-29T09:33:22.5678524Z Version: 20261129.29.1
+2026-12-29T09:33:22.5679480Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-29T09:33:22.5680565Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-29T09:33:22.5681288Z ##[endgroup]
+2026-12-29T09:33:22.5682056Z ##[group]GITHUB_TOKEN Permissions
+2026-12-29T09:33:22.5683765Z Contents: read
+2026-12-29T09:33:22.5684167Z Metadata: read
+2026-12-29T09:33:22.5684544Z ##[endgroup]
+2026-12-29T09:33:22.5686025Z Secret source: Actions
+2026-12-29T09:33:22.5686921Z Cache mode: write
+2026-12-29T09:33:22.5687616Z Prepare workflow directory
+2026-12-29T09:33:22.5951970Z Prepare all required actions
+2026-12-29T09:33:22.6002262Z Getting action download info
+2026-12-29T09:33:23.1102603Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-29T09:33:24.5481695Z Complete job name: native-actual-high6
+2026-12-29T09:33:24.6029697Z ##[group]Run set -euo pipefail
+2026-12-29T09:33:24.6030345Z [36;1mset -euo pipefail[0m
+2026-12-29T09:33:24.6030945Z [36;1mumask 077[0m
+2026-12-29T09:33:24.6031419Z [36;1munset GH_TOKEN GITHUB_TOKEN[0m
+2026-12-29T09:33:24.6032105Z [36;1mtest "$GITHUB_REPOSITORY" = miracleyacchi-lab/open-math-research[0m
+2026-12-29T09:33:24.6032938Z [36;1mtest "$GITHUB_REF_NAME" = research/rect-h3-global-lean-plan-20261219[0m
+2026-12-29T09:33:24.6033611Z [36;1mtest "$RUNNER_OS" = Linux[0m
+2026-12-29T09:33:24.6034196Z [36;1mgrep -E '^Mem(Total|Available):' /proc/meminfo[0m
+2026-12-29T09:33:24.6034932Z [36;1mawk '/^MemAvailable:/{ok=($2>=14000000)} END{exit !ok}' /proc/meminfo[0m
+2026-12-29T09:33:24.6035610Z [36;1mdf -Pk "$RUNNER_TEMP"[0m
+2026-12-29T09:33:24.6036337Z [36;1mraw=https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research[0m
+2026-12-29T09:33:24.6037886Z [36;1mroot=Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE[0m
+2026-12-29T09:33:24.6039627Z [36;1mcurl --proto '=https' --tlsv1.2 -fsSL --retry 2 --max-time 100 "$raw/$GITHUB_SHA/$root/Triggers/u2-native-actual-c587-high6-mid-scope-r3-once-dec29.txt" -o "$RUNNER_TEMP/actual-c587-high6-activation.txt"[0m
+2026-12-29T09:33:24.6041689Z [36;1mprintf '%s  %s\n' '31d524b120c7dfb7d7ad2ecb9caf9546946ada827d74950a56acaa213b9ba7be' "$RUNNER_TEMP/actual-c587-high6-activation.txt" | sha256sum -c -[0m
+2026-12-29T09:33:24.6043351Z [36;1mcurl --proto '=https' --tlsv1.2 -fsSL --retry 2 --max-time 100 "$raw/$CAPSULE_COMMIT/$CAPSULE_PATH" -o "$RUNNER_TEMP/actual-c587-high6-actual.sh"[0m
+2026-12-29T09:33:24.6044631Z [36;1mprintf '%s  %s\n' "$CAPSULE_SHA" "$RUNNER_TEMP/actual-c587-high6-actual.sh" | sha256sum -c -[0m
+2026-12-29T09:33:25.1289407Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-29T09:33:25.1290683Z env:
+2026-12-29T09:33:25.1291590Z   CAPSULE_ID: u2-native-actual-c587-high6-mid-scope-r3
+2026-12-29T09:33:25.1292825Z   CAPSULE_COMMIT: fa1ce23aa7c8fdd67d11aea6c58d9f4231560f1e
+2026-12-29T09:33:25.1295705Z   CAPSULE_PATH: Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/capsule-native-actual-c587-high6-mid-scope-r3-id-bridge-only-dec29.sh
+2026-12-29T09:33:25.1299243Z   CAPSULE_SHA: d30ff06936ba05df0a2040a7aa3f306b6abfcd6d039c4a84e167ca2bd17955dd
+2026-12-29T09:33:25.1300587Z ##[endgroup]
+2026-12-29T09:33:25.1425164Z MemTotal:       16078388 kB
+2026-12-29T09:33:25.1426354Z MemAvailable:   15209968 kB
+2026-12-29T09:33:25.1441185Z Filesystem           1024-blocks     Used Available Capacity Mounted on
+2026-12-29T09:33:25.1443225Z /dev/mapper/cow-root   151263856 58929120  92318352      39% /
+2026-12-29T09:33:25.4501014Z /home/runner/work/_temp/actual-c587-high6-activation.txt: OK
+2026-12-29T09:33:25.8106023Z /home/runner/work/_temp/actual-c587-high6-actual.sh: OK
+2026-12-29T09:33:25.8198313Z ##[group]Run set -euo pipefail
+2026-12-29T09:33:25.8198723Z [36;1mset -euo pipefail[0m
+2026-12-29T09:33:25.8199025Z [36;1munset GH_TOKEN GITHUB_TOKEN[0m
+2026-12-29T09:33:25.8199424Z [36;1mbash "$RUNNER_TEMP/actual-c587-high6-actual.sh"[0m
+2026-12-29T09:33:25.8227219Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-29T09:33:25.8227671Z env:
+2026-12-29T09:33:25.8227998Z   CAPSULE_ID: u2-native-actual-c587-high6-mid-scope-r3
+2026-12-29T09:33:25.8228398Z   CAPSULE_COMMIT: fa1ce23aa7c8fdd67d11aea6c58d9f4231560f1e
+2026-12-29T09:33:25.8229230Z   CAPSULE_PATH: Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/capsule-native-actual-c587-high6-mid-scope-r3-id-bridge-only-dec29.sh
+2026-12-29T09:33:25.8230033Z   CAPSULE_SHA: d30ff06936ba05df0a2040a7aa3f306b6abfcd6d039c4a84e167ca2bd17955dd
+2026-12-29T09:33:25.8230441Z ##[endgroup]
+2026-12-29T09:33:25.8297594Z /home/runner/work/_temp/actual-c587-high6-actual.sh: OK
+2026-12-29T09:33:25.8341814Z /home/runner/work/_temp/reviewed-actual-c587-high6-new-source.tar.xz: OK
+2026-12-29T09:33:26.0544218Z /home/runner/work/_temp/prior-cold-recovered-root-source-load-only.tar.xz: OK
+2026-12-29T09:33:26.2608785Z /home/runner/work/_temp/prior-native-final-candidate-source-load-only.tar.xz: OK
+2026-12-29T09:33:26.4577052Z /home/runner/work/_temp/prior-actual-small-native-launcher-source-load-only.tar.xz: OK
+2026-12-29T09:33:26.4846961Z EXACT_SOURCE_LAUNCHER_MEMBER_READBACK /home/runner/work/_temp/reviewed-actual-c587-high6-new-source 22
+2026-12-29T09:33:26.4861953Z EXACT_SOURCE_LAUNCHER_MEMBER_READBACK /home/runner/work/_temp/prior-cold-recovered-root-source-load-only 7
+2026-12-29T09:33:26.4895948Z EXACT_SOURCE_LAUNCHER_MEMBER_READBACK /home/runner/work/_temp/prior-native-final-candidate-source-load-only 20
+2026-12-29T09:33:26.4924781Z EXACT_SOURCE_LAUNCHER_MEMBER_READBACK /home/runner/work/_temp/prior-actual-small-native-launcher-source-load-only 10
+2026-12-29T09:33:27.1178368Z EXACT_ADOPTED_V685_C587_ACTUAL_DONOR_BASE_NO_ROOT_GRAFT e877fec4d820dd261cb99d66091613af7790a0de c587fd84a5c230bc2f985b49d3e4dafa661e49979ca9a0b16921997b5402c03d 7b12644a5979f7de7afdfe326366ebc972306357c0350c750c9b53b90b017668
+2026-12-29T09:33:27.2904395Z /home/runner/work/_temp/actual-LLR-graft-old-exact-native.tar.xz: OK
+2026-12-29T09:33:27.5031901Z /home/runner/work/_temp/actual-LLR-graft-r4-donor-final-old.tar.xz: OK
+2026-12-29T09:33:27.7627880Z /home/runner/work/_temp/actual-LLR-graft-r4t-old-transport.tar.xz: OK
+2026-12-29T09:33:28.1907735Z /home/runner/work/_temp/actual-LLR-old-exact-low-d.tar.xz: OK
+2026-12-29T09:33:28.4112048Z /home/runner/work/_temp/actual-LLR-cold7-verified-original-source.tar.xz: OK
+2026-12-29T09:33:28.6325171Z /home/runner/work/_temp/actual-native-square-poly-on-LLR-source.tar.xz: OK
+2026-12-29T09:33:28.8499602Z /home/runner/work/_temp/actual-native-piecewise-low-on-e30-source.tar.xz: OK
+2026-12-29T09:33:29.0623816Z /home/runner/work/_temp/actual-small-native-donor-base-source.tar.xz: OK
+2026-12-29T09:33:29.2796982Z /home/runner/work/_temp/actual-small-native-donor-gate66-source.tar.xz: OK
+2026-12-29T09:33:29.4502982Z /home/runner/work/_temp/actual-both-width-arbitrary-donor-source.tar.xz: OK
+2026-12-29T09:33:29.7498217Z EXACT_ADOPTED_HISTORICAL_DONOR_BASE_NO_CURRENT_ROOT_GRAFT_V679 a295e08d570da5c1ff02f4c4962c613683d69871 e30a5a4f4f41d93d23b8ab875994fbd529eb9fe84f804b988e6629b4efa76898 85e7326412d8f05d4620753454fab45de63a2b83631d40c56fece10788e8b38f
+2026-12-29T09:33:29.7643475Z ACTUAL-OLD-ARBITRARY-P-15-ORIGINAL-PROVIDER-AND-LITERAL-CURRENT-LEFT-TAKEOFF.json: OK
+2026-12-29T09:33:29.7644244Z ACTUAL-THREE-NEW-CORE-ONLY-STRICT-RECEIPT.json: OK
+2026-12-29T09:33:29.7645062Z ActualAcceptedDonorAndOneNativeLLLCallerDec29.core-source-strict.log: OK
+2026-12-29T09:33:29.7645702Z ActualAcceptedDonorAndOneNativeLLLCallerDec29.core-source-strict.log.metrics.json: OK
+2026-12-29T09:33:29.7646478Z ActualAcceptedDonorAndOneNativeLLLCallerDec29.lean: OK
+2026-12-29T09:33:29.7647381Z ActualAcceptedDonorAndOneNativeLLLCallerDec29.lean.tail: OK
+2026-12-29T09:33:29.7648234Z ActualCurrentNativeLeftAfterTheOriginalSectorSixConsumesTheFourTrueOldThinPhysicalAndCheckedRootScopesAndTheFourLateOriginalChargesDec29.audit.lean: OK
+2026-12-29T09:33:29.7649304Z ActualCurrentNativeLeftAfterTheOriginalSectorSixConsumesTheFourTrueOldThinPhysicalAndCheckedRootScopesAndTheFourLateOriginalChargesDec29.lean: OK
+2026-12-29T09:33:29.7650096Z AuditActualCombinedU2LiteralOriginalLeftDonorDec29.core-source-strict.log: OK
+2026-12-29T09:33:29.7650713Z AuditActualCombinedU2LiteralOriginalLeftDonorDec29.core-source-strict.log.metrics.json: OK
+2026-12-29T09:33:29.7651241Z AuditActualCombinedU2LiteralOriginalLeftDonorDec29.lean: OK
+2026-12-29T09:33:29.7651668Z AuditSavedOnlyActualNativeLLLArbitraryScopePaymentsDec29.lean: OK
+2026-12-29T09:33:29.7652185Z EXTENDED-EIGHT-ORIGINAL-EXACT-RAW-TYPES-AND-PROVIDERS.json: OK
+2026-12-29T09:33:29.7652798Z GraftOnlyTheActualCurrentNativeLeftAfterAllVerifiedOriginalArbitraryScopePaymentsDec29R2.lean.part: OK
+2026-12-29T09:33:29.7653356Z ORIGINAL-EXACT-RAW-TYPES-AND-PROVIDERS.json: OK
+2026-12-29T09:33:29.7653698Z REMOTE-CAPSULE-SOURCE-ONLY-EXACT-LLL-STATUS.txt: OK
+2026-12-29T09:33:29.7654172Z SelectOnlyMissingOriginalLLLArbitraryScopeActualNativeDec29.core-source-strict.log: OK
+2026-12-29T09:33:29.7655044Z SelectOnlyMissingOriginalLLLArbitraryScopeActualNativeDec29.core-source-strict.log.metrics.json: OK
+2026-12-29T09:33:29.7655806Z SelectOnlyMissingOriginalLLLArbitraryScopeActualNativeDec29.lean: OK
+2026-12-29T09:33:29.7656881Z TheActualNativeLeftAfterTheOriginalFullTwelveAndSixOldSectorPaymentsCanConsumeTheExactOldReduce66Charge90Charge92AndCharge101AtTheSameArbitraryScopeDec29.audit.lean: OK
+2026-12-29T09:33:29.7658143Z TheActualNativeLeftAfterTheOriginalFullTwelveAndSixOldSectorPaymentsCanConsumeTheExactOldReduce66Charge90Charge92AndCharge101AtTheSameArbitraryScopeDec29.lean: OK
+2026-12-29T09:33:29.7659382Z TheLiteralCurrentBothSecondLeftRetainsAllOriginalHardAndTwelveGatesWhileTheOldArbitraryScopeSector40EdgeRimAndDualBorderProofsPayTheSameOriginalGridDec29.audit.lean: OK
+2026-12-29T09:33:29.7660606Z TheLiteralCurrentBothSecondLeftRetainsAllOriginalHardAndTwelveGatesWhileTheOldArbitraryScopeSector40EdgeRimAndDualBorderProofsPayTheSameOriginalGridDec29.lean: OK
+2026-12-29T09:33:29.7661537Z compose-exact-U2-left-source-with-only-current-native-selected-import-dec29.py: OK
+2026-12-29T09:33:29.7662103Z launch-exact-native-LLL-original-arbitrary-scope-one-hydration-dec29.template.sh: OK
+2026-12-29T09:33:29.7662582Z olean_header.py: OK
+2026-12-29T09:33:29.7662866Z original_decls.py: OK
+2026-12-29T09:33:29.7663240Z pack-actual-native-LLL-staged-receipts-dec29.py: OK
+2026-12-29T09:33:29.7663829Z prepare-exact-LLL-original-provider-delta-native-once-dec29.py: OK
+2026-12-29T09:33:29.7664458Z prepare-exact-latest-native-IW-FA-original-physical-once-no-old-rerun.sh: OK
+2026-12-29T09:33:29.7664947Z publish-only-actual-native-LLL-staged-original-scope-dec29.py: OK
+2026-12-29T09:33:29.7665449Z rect-h3-native-LLL-original-arbitrary-scope-one-hydration-dec29.workflow-template.yml: OK
+2026-12-29T09:33:29.7666060Z restore-actual-IW29-FA931-two-new-native-roots-public-commit-dec29.py: OK
+2026-12-29T09:33:29.7666797Z restore-actual-both-U2-second-leaves-one-extra-native-root-public-commit-dec29.py: OK
+2026-12-29T09:33:29.7667473Z restore-actual-u1-r6-final-and-carrier-public-commit-dec28.py: OK
+2026-12-29T09:33:29.7667916Z restore-actual-u2-r6-LLR-final-and-selected-public-commit-dec29.py: OK
+2026-12-29T09:33:29.7668384Z run-native-LLL-15-or11-original-proof-consumption-one-hydration-dec29.sh: OK
+2026-12-29T09:33:29.7668884Z unique-activation-LLL-original-arbitrary-scope-dec29.template.txt: OK
+2026-12-29T09:33:29.7680159Z Filesystem           1K-blocks     Used Available Use% Mounted on
+2026-12-29T09:33:29.7680964Z /dev/mapper/cow-root 151263856 58932548  92314924  39% /
+2026-12-29T09:33:29.7688579Z MemTotal:       16078388 kB
+2026-12-29T09:33:29.7688871Z MemAvailable:   15199928 kB
+2026-12-29T09:33:29.9254700Z data-parts/u4-native-six-eighth-external-data.tar.xz.part000: OK
+2026-12-29T09:33:30.0834731Z data-parts/u4-native-six-eighth-external-data.tar.xz.part001: OK
+2026-12-29T09:33:30.2773223Z data-parts/u4-native-six-eighth-external-data.tar.xz.part002: OK
+2026-12-29T09:33:30.4291148Z data-parts/u4-native-six-eighth-external-data.tar.xz.part003: OK
+2026-12-29T09:33:30.5854212Z data-parts/u4-native-six-eighth-external-data.tar.xz.part004: OK
+2026-12-29T09:33:30.7506264Z data-parts/u4-native-six-eighth-external-data.tar.xz.part005: OK
+2026-12-29T09:33:30.9038627Z data-parts/u4-native-six-eighth-external-data.tar.xz.part006: OK
+2026-12-29T09:33:31.0610564Z data-parts/u4-native-six-eighth-external-data.tar.xz.part007: OK
+2026-12-29T09:33:31.2334181Z data-parts/u4-native-six-eighth-external-data.tar.xz.part008: OK
+2026-12-29T09:33:31.3746053Z data-parts/u4-native-six-eighth-external-data.tar.xz.part009: OK
+2026-12-29T09:33:31.3777522Z native-data.tar.xz: OK
+2026-12-29T09:33:31.3902581Z AuditNativeSixAfterTheExactOriginalEighthGapOnCurrentFourthAndOtherFiveIdenticalDec28.lean: OK
+2026-12-29T09:33:31.3903359Z NativeSixAfterTheExactOriginalEighthGapOnCurrentFourthAndOtherFiveIdenticalDec28.lean: OK
+2026-12-29T09:33:31.3904958Z exact-native-provider-plan.json.gz: OK
+2026-12-29T09:33:31.3908061Z new-8688-standard-facet-delta.tsv.gz: OK
+2026-12-29T09:33:31.3908548Z restore-and-verify-actual-native-six-eighth.py: OK
+2026-12-29T09:33:31.5385832Z native-facets-r3.tar.xz: OK
+2026-12-29T09:33:31.5427834Z H3ConjHelperSlim2135.accepted: OK
+2026-12-29T09:33:31.5428268Z H3ConjHelperSlim2135.ir: OK
+2026-12-29T09:33:31.5428667Z H3ConjHelperSlim2135.ir.sig: OK
+2026-12-29T09:33:31.5428990Z H3ConjHelperSlim2135.kernel.log: OK
+2026-12-29T09:33:31.5429335Z H3ConjHelperSlim2135.lean: OK
+2026-12-29T09:33:31.5429639Z H3ConjHelperSlim2135.olean.private: OK
+2026-12-29T09:33:31.5429923Z H3ConjHelperSlim2135.olean.server: OK
+2026-12-29T09:33:31.5430234Z H3ConjHelperSlim2135.strict.log: OK
+2026-12-29T09:33:31.5430650Z native-four-facets-original-custody-and-actual-restore-diagnostic.json: OK
+2026-12-29T09:33:31.5431178Z restore-and-verify-actual-native-six-eighth-r3.py: OK
+2026-12-29T09:33:31.5439537Z transport-r3/restore-and-verify-actual-native-six-eighth-r3.py: OK
+2026-12-29T09:33:31.5462114Z transport-r3/restore-and-verify-actual-native-six-eighth-r3-bounded2.py: OK
+2026-12-29T09:33:31.7301108Z first-input.tar.xz: OK
+2026-12-29T09:33:31.7624150Z AuditOriginalFirstAndNativeExactFiveSlotsFromSavedRawDec28.lean: OK
+2026-12-29T09:33:31.7624869Z CompareOriginalJointDuplicateConstantInfoMetadataOnlyDec28.lean: OK
+2026-12-29T09:33:31.7625511Z CompareTwoActualOriginalHelperFacetPrivateConstantsDec28.lean: OK
+2026-12-29T09:33:31.7626369Z DirectOriginalFirstOnTemporaryPreEighthJointNativeBaselineExactLiteralReapplicationDec28.lean: OK
+2026-12-29T09:33:31.7627460Z NativeSixAfterTheExactOriginalEighthGapOnCurrentFourthAndOtherFiveIdenticalDec28.olean: OK
+2026-12-29T09:33:31.7628089Z OLD-EXTERNAL.tsv: OK
+2026-12-29T09:33:31.7628465Z ReadOneOriginalNativeMetadataOnlyDec28.lean: OK
+2026-12-29T09:33:31.7629206Z actual-48-original-immutable-blobs-manifest.json: OK
+2026-12-29T09:33:31.7629757Z actual-first-only-closure-summary.json: OK
+2026-12-29T09:33:31.7630261Z actual-first-parent-original-import-module-plan.json: OK
+2026-12-29T09:33:31.7631006Z actual-known-two-original-facet-sha.json: OK
+2026-12-29T09:33:31.7631464Z actual-metadata-receipt.json: OK
+2026-12-29T09:33:31.7631893Z eighth-selected-pins.json: OK
+2026-12-29T09:33:31.7632347Z exact-external-cap-related-donor-plan.json: OK
+2026-12-29T09:33:31.7632897Z helper-preflight-external65/H3ConjHelperSlim2135.ir: OK
+2026-12-29T09:33:31.7633477Z helper-preflight-external65/H3ConjHelperSlim2135.ir.sig: OK
+2026-12-29T09:33:31.7634086Z helper-preflight-external65/H3ConjHelperSlim2135.olean: OK
+2026-12-29T09:33:31.7634641Z helper-preflight-external65/H3ConjHelperSlim2135.olean.private: OK
+2026-12-29T09:33:31.7635213Z helper-preflight-external65/H3ConjHelperSlim2135.olean.server: OK
+2026-12-29T09:33:31.7635872Z helper-preflight-native-p61/H3ConjHelperSlim2135.ir: OK
+2026-12-29T09:33:31.7636331Z helper-preflight-native-p61/H3ConjHelperSlim2135.ir.sig: OK
+2026-12-29T09:33:31.7636900Z helper-preflight-native-p61/H3ConjHelperSlim2135.olean: OK
+2026-12-29T09:33:31.7637488Z helper-preflight-native-p61/H3ConjHelperSlim2135.olean.private: OK
+2026-12-29T09:33:31.7638105Z helper-preflight-native-p61/H3ConjHelperSlim2135.olean.server: OK
+2026-12-29T09:33:31.7638796Z inside65.sha256: OK
+2026-12-29T09:33:31.7639307Z legacy-old65-original-public-parts.json: OK
+2026-12-29T09:33:31.7640059Z olean_header.py: OK
+2026-12-29T09:33:31.7640553Z one-actual-remote-rss-bound.py: OK
+2026-12-29T09:33:31.7641114Z original-grid65-InsideG65.sha256: OK
+2026-12-29T09:33:31.7641594Z original-joined65-raw-receipt.json: OK
+2026-12-29T09:33:31.7642060Z original_decls.py: OK
+2026-12-29T09:33:31.7642616Z preflight-exact-distinct-original-helper-facets.py: OK
+2026-12-29T09:33:31.7643205Z prepare-pre-eighth-direct-joint-census.py: OK
+2026-12-29T09:33:31.7643833Z publish-only-actual-original-first-native-five-append-dec28.py: OK
+2026-12-29T09:33:31.7644527Z restore-original-first-anchor-exact-r4.py: OK
+2026-12-29T09:33:31.7645082Z route-index-exact-receipt.json: OK
+2026-12-29T09:33:31.7645680Z routes65.tsv: OK
+2026-12-29T09:33:31.7651514Z first-input/restore-original-first-anchor-exact-r4.py: OK
+2026-12-29T09:33:31.7673631Z first-input/restore-original-first-anchor-exact-r4-bounded2.py: OK
+2026-12-29T09:33:31.7682824Z R4 actual math source unchanged; patched only exact original physical transport max2 and bounded transient failures
+2026-12-29T09:33:32.3000215Z fixed-base.tar.xz: OK
+2026-12-29T09:33:32.3166473Z base-input/standard-pins.tsv.gz: OK
+2026-12-29T09:33:34.8071605Z lean-4.33.1-linux.tar.zst: OK
+2026-12-29T09:33:35.1725622Z ACTUAL_FIXED_RUNTIME_SHA256 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+2026-12-29T09:33:41.1921345Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-29T09:33:41.2130132Z ACTUAL_HELPER_PREFLIGHT_KNOWN_ORIGINAL_PAIR .olean 7b7e181a139f01a5d744ad23f621b3c7dbf6b9e926c82da7a6d3fc8853e8a3c6 7b7e181a139f01a5d744ad23f621b3c7dbf6b9e926c82da7a6d3fc8853e8a3c6 3872 3872
+2026-12-29T09:33:41.2137920Z ACTUAL_HELPER_PREFLIGHT_KNOWN_ORIGINAL_PAIR .olean.server ab93ea2d13ce11fc894f20be1d7023041b4204b79578119e91fe75f37852cc42 d3bd41c25eaa649fdfddbc342e3d3d80c349cabbba62e3f712aea2eb6f850abd 592 592
+2026-12-29T09:33:41.2139338Z ACTUAL_HELPER_PREFLIGHT_KNOWN_ORIGINAL_PAIR .olean.private af643717a1846493baeadcf4f4edee1bb23a999a1961d90a36d7c3d00cf5e4b3 af643717a1846493baeadcf4f4edee1bb23a999a1961d90a36d7c3d00cf5e4b3 1944 1944
+2026-12-29T09:33:41.2140322Z ACTUAL_HELPER_PREFLIGHT_KNOWN_ORIGINAL_PAIR .ir 020346b79ff2c04e054f7c4b0dceb72bfbdc3893ea1972f4e69a4acb3a0c4043 020346b79ff2c04e054f7c4b0dceb72bfbdc3893ea1972f4e69a4acb3a0c4043 1192 1192
+2026-12-29T09:33:41.2141327Z ACTUAL_HELPER_PREFLIGHT_KNOWN_ORIGINAL_PAIR .ir.sig 13c4606d43b5f6858104704f02f04da41e869a2a81a4e44a27d8dd46016da2c8 13c4606d43b5f6858104704f02f04da41e869a2a81a4e44a27d8dd46016da2c8 176 176
+2026-12-29T09:33:41.2142079Z ACTUAL_KNOWN_ONLY_ONE_SERVER_FACET_ORIGINAL_DISTINCTION_FULLY_SHA_PINNED_BEFORE_HUGE_NATIVE_RESTORE
+2026-12-29T09:33:41.2397285Z ACTUAL_KNOWN_ORIGINAL_PRIMARY_CATALOG_ALL_EXACT native7739 old65routes8215 7675
+2026-12-29T09:33:41.2398804Z ACTUAL_KNOWN_ORIGINAL_PRIMARY_CATALOG_ALL_EXACT native7739 first385 1
+2026-12-29T09:33:41.2399403Z ACTUAL_KNOWN_ORIGINAL_PRIMARY_CATALOG_ALL_EXACT native7739 proofs65Inner 1
+2026-12-29T09:33:41.2400103Z ACTUAL_KNOWN_ORIGINAL_PRIMARY_CATALOG_ALL_EXACT old65routes8215 proofs65Inner 1
+2026-12-29T09:33:41.2400755Z ACTUAL_KNOWN_ORIGINAL_PRIMARY_CATALOG_ALL_EXACT first385 proofs65Inner 2
+2026-12-29T09:33:41.2401467Z ACTUAL_ORIGINAL_KNOWN_PRIMARY_DUPLICATE_CATALOG_PREFLIGHT_ALL_EXACT_NO_MATH
+2026-12-29T09:33:49.7267831Z From https://github.com/leanprover-community/mathlib4
+2026-12-29T09:33:49.7268577Z  * branch            0df444a360eaa60ab8c11dca51a86af692955474 -> FETCH_HEAD
+2026-12-29T09:33:50.1992310Z lean-toolchain: OK
+2026-12-29T09:33:50.1992860Z lake-manifest.json: OK
+2026-12-29T09:33:50.9690414Z info: plausible: cloning https://github.com/leanprover-community/plausible
+2026-12-29T09:33:51.5396204Z info: plausible: checking out revision 'b7eb3304aeae834b12dda98993a37f6a41f6f0bb'
+2026-12-29T09:33:51.5501123Z info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+2026-12-29T09:33:52.8172329Z info: LeanSearchClient: checking out revision '5f4d51b81cbd3f6b32b156bfad9056621a040404'
+2026-12-29T09:33:52.8263204Z info: importGraph: cloning https://github.com/leanprover-community/import-graph
+2026-12-29T09:33:53.3357888Z info: importGraph: checking out revision '16f02aa7642864af59f1ff0e384a015994db9118'
+2026-12-29T09:33:53.3492412Z info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+2026-12-29T09:33:53.9201327Z info: proofwidgets: checking out revision '4be2e3d5087eeb272cf5a8853b8f9dd025ef5957'
+2026-12-29T09:33:54.3889551Z info: aesop: cloning https://github.com/leanprover-community/aesop
+2026-12-29T09:33:55.0217519Z info: aesop: checking out revision '3448c0bcc5ce01b2d1546e483ec3620e32df3d0e'
+2026-12-29T09:33:55.0352917Z info: Qq: cloning https://github.com/leanprover-community/quote4
+2026-12-29T09:33:55.5540724Z info: Qq: checking out revision '92c15be17b7caf78c2ad767ec40f89052d908d81'
+2026-12-29T09:33:55.5638611Z info: batteries: cloning https://github.com/leanprover-community/batteries
+2026-12-29T09:33:58.4013804Z info: batteries: checking out revision '4488d40d070b9700d4d5a6aa342f0d40c31b2a2d'
+2026-12-29T09:33:58.4259670Z info: Cli: cloning https://github.com/leanprover/lean4-cli
+2026-12-29T09:33:58.8006315Z info: Cli: checking out revision '6130a47896ce867c6a4a55373441e59e565bad0f'
+2026-12-29T09:33:59.0119795Z ✔ [1/5] Built Cache.Cli (190ms)
+2026-12-29T09:33:59.5116013Z ✔ [3/10] Built Cache.Lean (235ms)
+2026-12-29T09:34:00.1124490Z ✔ [5/11] Built Batteries.Tactic.OpenPrivate (535ms)
+2026-12-29T09:34:00.3124555Z ✔ [6/11] Built Cache.Infra (232ms)
+2026-12-29T09:34:01.2134367Z ✔ [7/12] Built Cache.IO (875ms)
+2026-12-29T09:34:01.7139840Z ✔ [9/26] Built Cache.Hashing (488ms)
+2026-12-29T09:34:02.9151746Z ✔ [10/26] Built Cache.Requests (1.3s)
+2026-12-29T09:34:03.0152370Z ✔ [11/26] Built Cache.Cli:c.o (84ms)
+2026-12-29T09:34:03.1153698Z ✔ [12/26] Built Cache.Lean:c.o (98ms)
+2026-12-29T09:34:03.9163422Z ✔ [13/26] Built Batteries.Tactic.OpenPrivate:c.o (819ms)
+2026-12-29T09:34:05.0174512Z ✔ [14/26] Built Cache.IO:c.o (1.1s)
+2026-12-29T09:34:05.3179971Z ✔ [15/26] Built Cache.Hashing:c.o (292ms)
+2026-12-29T09:34:05.4169650Z ✔ [16/26] Built Cache.Infra:c.o (142ms)
+2026-12-29T09:34:07.3179983Z ✔ [17/26] Built Cache.Requests:c.o (1.9s)
+2026-12-29T09:34:07.7186968Z ✔ [18/26] Built Cache.Marker (368ms)
+2026-12-29T09:34:07.8188009Z ✔ [19/26] Built Cache.Marker:c.o (75ms)
+2026-12-29T09:34:08.2192138Z ✔ [20/26] Built Cache.Query (449ms)
+2026-12-29T09:34:08.4193925Z ✔ [21/26] Built Cache.Query:c.o (200ms)
+2026-12-29T09:34:08.9200977Z ✔ [22/26] Built Cache.Warning (421ms)
+2026-12-29T09:34:09.0201546Z ✔ [23/26] Built Cache.Warning:c.o (173ms)
+2026-12-29T09:34:09.8212342Z ✔ [24/26] Built Cache.Main (757ms)
+2026-12-29T09:34:10.5218597Z ✔ [25/26] Built Cache.Main:c.o (684ms)
+2026-12-29T09:34:11.0234353Z ✔ [26/26] Built cache:exe (562ms)
+2026-12-29T09:34:12.3736875Z Current branch: HEAD
+2026-12-29T09:34:12.3737410Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-12-29T09:34:12.3738414Z Attempting to download 2947 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+2026-12-29T09:34:13.4368343Z 
+2026-12-29T09:34:13.5447711Z Downloaded: 1 file(s) [attempted 1/2947 = 0%, 37 KB/s], Decompressed: 0
+2026-12-29T09:34:13.6480934Z Downloaded: 32 file(s) [attempted 32/2947 = 1%, 44 KB/s], Decompressed: 30
+2026-12-29T09:34:13.7525646Z Downloaded: 81 file(s) [attempted 81/2947 = 2%, 1083 KB/s], Decompressed: 62
+2026-12-29T09:34:13.8552798Z Downloaded: 128 file(s) [attempted 128/2947 = 4%, 102 KB/s], Decompressed: 81
+2026-12-29T09:34:13.9589923Z Downloaded: 194 file(s) [attempted 194/2947 = 6%, 136 KB/s], Decompressed: 135
+2026-12-29T09:34:14.0617941Z Downloaded: 260 file(s) [attempted 260/2947 = 8%, 1591 KB/s], Decompressed: 135
+2026-12-29T09:34:14.1620654Z Downloaded: 326 file(s) [attempted 326/2947 = 11%, 995 KB/s], Decompressed: 187
+2026-12-29T09:34:14.3017737Z Downloaded: 391 file(s) [attempted 391/2947 = 13%, 964 KB/s], Decompressed: 187
+2026-12-29T09:34:14.4158327Z Downloaded: 442 file(s) [attempted 442/2947 = 14%, 216 KB/s], Decompressed: 272
+2026-12-29T09:34:14.5158716Z Downloaded: 529 file(s) [attempted 529/2947 = 17%, 93 KB/s], Decompressed: 272
+2026-12-29T09:34:14.6207549Z Downloaded: 599 file(s) [attempted 599/2947 = 20%, 541 KB/s], Decompressed: 396
+2026-12-29T09:34:14.7227872Z Downloaded: 674 file(s) [attempted 674/2947 = 22%, 821 KB/s], Decompressed: 396
+2026-12-29T09:34:14.8297831Z Downloaded: 723 file(s) [attempted 723/2947 = 24%, 2089 KB/s], Decompressed: 396
+2026-12-29T09:34:14.9278330Z Downloaded: 821 file(s) [attempted 821/2947 = 27%, 99 KB/s], Decompressed: 396
+2026-12-29T09:34:15.0329318Z Downloaded: 894 file(s) [attempted 894/2947 = 30%, 745 KB/s], Decompressed: 396
+2026-12-29T09:34:15.1427767Z Downloaded: 965 file(s) [attempted 965/2947 = 32%, 274 KB/s], Decompressed: 578
+2026-12-29T09:34:15.2468069Z Downloaded: 1028 file(s) [attempted 1028/2947 = 34%, 2298 KB/s], Decompressed: 578
+2026-12-29T09:34:15.3486540Z Downloaded: 1117 file(s) [attempted 1117/2947 = 37%, 958 KB/s], Decompressed: 578
+2026-12-29T09:34:15.4665683Z Downloaded: 1192 file(s) [attempted 1192/2947 = 40%, 2535 KB/s], Decompressed: 578
+2026-12-29T09:34:15.5708622Z Downloaded: 1257 file(s) [attempted 1257/2947 = 42%, 313 KB/s], Decompressed: 578
+2026-12-29T09:34:15.6758150Z Downloaded: 1348 file(s) [attempted 1348/2947 = 45%, 437 KB/s], Decompressed: 578
+2026-12-29T09:34:15.7864934Z Downloaded: 1427 file(s) [attempted 1427/2947 = 48%, 332 KB/s], Decompressed: 578
+2026-12-29T09:34:15.8857985Z Downloaded: 1504 file(s) [attempted 1504/2947 = 51%, 521 KB/s], Decompressed: 578
+2026-12-29T09:34:16.0113524Z Downloaded: 1581 file(s) [attempted 1581/2947 = 53%, 2511 KB/s], Decompressed: 578
+2026-12-29T09:34:16.1212246Z Downloaded: 1656 file(s) [attempted 1656/2947 = 56%, 2890 KB/s], Decompressed: 578
+2026-12-29T09:34:16.2228053Z Downloaded: 1745 file(s) [attempted 1745/2947 = 59%, 136 KB/s], Decompressed: 940
+2026-12-29T09:34:16.3208081Z Downloaded: 1826 file(s) [attempted 1826/2947 = 61%, 410 KB/s], Decompressed: 940
+2026-12-29T09:34:16.4320222Z Downloaded: 1896 file(s) [attempted 1896/2947 = 64%, 164 KB/s], Decompressed: 940
+2026-12-29T09:34:16.5353630Z Downloaded: 1957 file(s) [attempted 1957/2947 = 66%, 421 KB/s], Decompressed: 940
+2026-12-29T09:34:16.6638044Z Downloaded: 2052 file(s) [attempted 2052/2947 = 69%, 3343 KB/s], Decompressed: 940
+2026-12-29T09:34:16.7920579Z Downloaded: 2104 file(s) [attempted 2104/2947 = 71%, 720 KB/s], Decompressed: 940
+2026-12-29T09:34:16.8951643Z Downloaded: 2202 file(s) [attempted 2202/2947 = 74%, 107 KB/s], Decompressed: 940
+2026-12-29T09:34:17.0113348Z Downloaded: 2297 file(s) [attempted 2297/2947 = 77%, 266 KB/s], Decompressed: 940
+2026-12-29T09:34:17.1133501Z Downloaded: 2374 file(s) [attempted 2374/2947 = 80%, 339 KB/s], Decompressed: 940
+2026-12-29T09:34:17.2168453Z Downloaded: 2456 file(s) [attempted 2456/2947 = 83%, 2242 KB/s], Decompressed: 940
+2026-12-29T09:34:17.3378180Z Downloaded: 2526 file(s) [attempted 2526/2947 = 85%, 532 KB/s], Decompressed: 940
+2026-12-29T09:34:17.4364295Z Downloaded: 2596 file(s) [attempted 2596/2947 = 88%, 256 KB/s], Decompressed: 940
+2026-12-29T09:34:17.5378062Z Downloaded: 2689 file(s) [attempted 2689/2947 = 91%, 106 KB/s], Decompressed: 940
+2026-12-29T09:34:17.6377025Z Downloaded: 2759 file(s) [attempted 2759/2947 = 93%, 265 KB/s], Decompressed: 940
+2026-12-29T09:34:17.7450434Z Downloaded: 2827 file(s) [attempted 2827/2947 = 95%, 144 KB/s], Decompressed: 940
+2026-12-29T09:34:17.8351163Z Downloaded: 2913 file(s) [attempted 2913/2947 = 98%, 492 KB/s], Decompressed: 940
+2026-12-29T09:34:17.8366398Z Downloaded: 2947 file(s) [attempted 2947/2947 = 100%, 492 KB/s], Decompressed: 940
+2026-12-29T09:34:21.2294597Z Decompressed 2947 file(s)
+2026-12-29T09:34:21.2295267Z Already decompressed 2947 file(s)
+2026-12-29T09:34:22.7462954Z fixed standard facets 6000
+2026-12-29T09:34:23.9010530Z fixed standard facets 12000
+2026-12-29T09:34:24.9532457Z fixed standard facets 18000
+2026-12-29T09:34:26.0905871Z fixed standard facets 24000
+2026-12-29T09:34:27.0347103Z ACTUAL_STANDARD_ALL_SIX_FACETS 29238 4873 3995117380
+2026-12-29T09:34:27.6308191Z verified original parts H3_Release63.zip 2 / 3
+2026-12-29T09:34:27.8418209Z verified original parts H3_Release63.zip 3 / 3
+2026-12-29T09:34:27.9040985Z old exact physical object restored, no proof replay H3_Release63.zip 2 68248aa88c4ba8484d39d1464a7e122498786318c26860e602c752ef4a6d9265
+2026-12-29T09:34:28.3038651Z verified original parts H3_ProofPool63_2.tar.zst 2 / 47
+2026-12-29T09:34:29.2108371Z verified original parts H3_ProofPool63_2.tar.zst 4 / 47
+2026-12-29T09:34:29.5969836Z verified original parts H3_ProofPool63_2.tar.zst 6 / 47
+2026-12-29T09:34:30.1875013Z verified original parts H3_ProofPool63_2.tar.zst 8 / 47
+2026-12-29T09:34:31.2060684Z verified original parts H3_ProofPool63_2.tar.zst 10 / 47
+2026-12-29T09:34:33.2149071Z verified original parts H3_ProofPool63_2.tar.zst 12 / 47
+2026-12-29T09:34:34.1765319Z verified original parts H3_ProofPool63_2.tar.zst 14 / 47
+2026-12-29T09:34:34.5477730Z verified original parts H3_ProofPool63_2.tar.zst 16 / 47
+2026-12-29T09:34:35.1659774Z verified original parts H3_ProofPool63_2.tar.zst 18 / 47
+2026-12-29T09:34:35.5832161Z verified original parts H3_ProofPool63_2.tar.zst 20 / 47
+2026-12-29T09:34:35.9479707Z verified original parts H3_ProofPool63_2.tar.zst 22 / 47
+2026-12-29T09:34:36.3508250Z verified original parts H3_ProofPool63_2.tar.zst 24 / 47
+2026-12-29T09:34:36.8878413Z verified original parts H3_ProofPool63_2.tar.zst 26 / 47
+2026-12-29T09:34:37.6947773Z verified original parts H3_ProofPool63_2.tar.zst 28 / 47
+2026-12-29T09:34:38.0427357Z verified original parts H3_ProofPool63_2.tar.zst 30 / 47
+2026-12-29T09:34:38.4884270Z verified original parts H3_ProofPool63_2.tar.zst 32 / 47
+2026-12-29T09:34:39.1362320Z verified original parts H3_ProofPool63_2.tar.zst 34 / 47
+2026-12-29T09:34:39.7948241Z verified original parts H3_ProofPool63_2.tar.zst 36 / 47
+2026-12-29T09:34:40.3030094Z verified original parts H3_ProofPool63_2.tar.zst 38 / 47
+2026-12-29T09:34:40.7894572Z verified original parts H3_ProofPool63_2.tar.zst 40 / 47
+2026-12-29T09:34:41.2335366Z verified original parts H3_ProofPool63_2.tar.zst 42 / 47
+2026-12-29T09:34:41.8328793Z verified original parts H3_ProofPool63_2.tar.zst 44 / 47
+2026-12-29T09:34:42.3364987Z verified original parts H3_ProofPool63_2.tar.zst 46 / 47
+2026-12-29T09:34:42.5508762Z verified original parts H3_ProofPool63_2.tar.zst 47 / 47
+2026-12-29T09:34:43.9861551Z old exact physical object restored, no proof replay H3_ProofPool63_2.tar.zst 295 7e4cf07a77a91ef55b45098466bdcb3272947549942f1028e8cb0f1f3d5e80e4
+2026-12-29T09:34:44.6044739Z verified original parts H3_ProofPool63_1.tar.zst 2 / 53
+2026-12-29T09:34:45.2685254Z verified original parts H3_ProofPool63_1.tar.zst 4 / 53
+2026-12-29T09:34:45.8515544Z verified original parts H3_ProofPool63_1.tar.zst 6 / 53
+2026-12-29T09:34:46.3175554Z verified original parts H3_ProofPool63_1.tar.zst 8 / 53
+2026-12-29T09:34:47.1987885Z verified original parts H3_ProofPool63_1.tar.zst 10 / 53
+2026-12-29T09:34:48.0322874Z verified original parts H3_ProofPool63_1.tar.zst 12 / 53
+2026-12-29T09:34:48.9215196Z verified original parts H3_ProofPool63_1.tar.zst 14 / 53
+2026-12-29T09:34:49.5598897Z verified original parts H3_ProofPool63_1.tar.zst 16 / 53
+2026-12-29T09:34:50.0023474Z verified original parts H3_ProofPool63_1.tar.zst 18 / 53
+2026-12-29T09:34:50.4050567Z verified original parts H3_ProofPool63_1.tar.zst 20 / 53
+2026-12-29T09:34:50.8246558Z verified original parts H3_ProofPool63_1.tar.zst 22 / 53
+2026-12-29T09:34:51.5600986Z verified original parts H3_ProofPool63_1.tar.zst 24 / 53
+2026-12-29T09:34:52.6944657Z verified original parts H3_ProofPool63_1.tar.zst 26 / 53
+2026-12-29T09:34:53.1309087Z verified original parts H3_ProofPool63_1.tar.zst 28 / 53
+2026-12-29T09:34:53.5461029Z verified original parts H3_ProofPool63_1.tar.zst 30 / 53
+2026-12-29T09:34:54.3587131Z verified original parts H3_ProofPool63_1.tar.zst 32 / 53
+2026-12-29T09:34:54.9756786Z verified original parts H3_ProofPool63_1.tar.zst 34 / 53
+2026-12-29T09:34:55.7828147Z verified original parts H3_ProofPool63_1.tar.zst 36 / 53
+2026-12-29T09:34:56.6365860Z verified original parts H3_ProofPool63_1.tar.zst 38 / 53
+2026-12-29T09:34:57.2279756Z verified original parts H3_ProofPool63_1.tar.zst 40 / 53
+2026-12-29T09:34:57.7097850Z verified original parts H3_ProofPool63_1.tar.zst 42 / 53
+2026-12-29T09:34:58.4319187Z verified original parts H3_ProofPool63_1.tar.zst 44 / 53
+2026-12-29T09:34:58.9802723Z verified original parts H3_ProofPool63_1.tar.zst 46 / 53
+2026-12-29T09:34:59.8277234Z verified original parts H3_ProofPool63_1.tar.zst 48 / 53
+2026-12-29T09:35:00.4880035Z verified original parts H3_ProofPool63_1.tar.zst 50 / 53
+2026-12-29T09:35:01.1331680Z verified original parts H3_ProofPool63_1.tar.zst 52 / 53
+2026-12-29T09:35:02.0889469Z verified original parts H3_ProofPool63_1.tar.zst 53 / 53
+2026-12-29T09:35:04.5579177Z old exact physical object restored, no proof replay H3_ProofPool63_1.tar.zst 1311 d0c9145dac3eda690d335e787c6a2e4dc7be44b80d39b43ec4143b6ced4335df
+2026-12-29T09:35:05.1710734Z verified original parts H3_Common64_1.tar.zst 2 / 52
+2026-12-29T09:35:05.7082772Z verified original parts H3_Common64_1.tar.zst 4 / 52
+2026-12-29T09:35:06.4918989Z verified original parts H3_Common64_1.tar.zst 6 / 52
+2026-12-29T09:35:07.2370293Z verified original parts H3_Common64_1.tar.zst 8 / 52
+2026-12-29T09:35:08.0439974Z verified original parts H3_Common64_1.tar.zst 10 / 52
+2026-12-29T09:35:08.4002202Z verified original parts H3_Common64_1.tar.zst 12 / 52
+2026-12-29T09:35:08.9571401Z verified original parts H3_Common64_1.tar.zst 14 / 52
+2026-12-29T09:35:09.7527153Z verified original parts H3_Common64_1.tar.zst 16 / 52
+2026-12-29T09:35:10.6239733Z verified original parts H3_Common64_1.tar.zst 18 / 52
+2026-12-29T09:35:11.2615328Z verified original parts H3_Common64_1.tar.zst 20 / 52
+2026-12-29T09:35:11.8429208Z verified original parts H3_Common64_1.tar.zst 22 / 52
+2026-12-29T09:35:12.3945459Z verified original parts H3_Common64_1.tar.zst 24 / 52
+2026-12-29T09:35:13.1825353Z verified original parts H3_Common64_1.tar.zst 26 / 52
+2026-12-29T09:35:13.4812369Z verified original parts H3_Common64_1.tar.zst 28 / 52
+2026-12-29T09:35:13.8260846Z verified original parts H3_Common64_1.tar.zst 30 / 52
+2026-12-29T09:35:14.4294601Z verified original parts H3_Common64_1.tar.zst 32 / 52
+2026-12-29T09:35:15.1985208Z verified original parts H3_Common64_1.tar.zst 34 / 52
+2026-12-29T09:35:15.9521310Z verified original parts H3_Common64_1.tar.zst 36 / 52
+2026-12-29T09:35:16.7985029Z verified original parts H3_Common64_1.tar.zst 38 / 52
+2026-12-29T09:35:17.3720429Z verified original parts H3_Common64_1.tar.zst 40 / 52
+2026-12-29T09:35:17.9795503Z verified original parts H3_Common64_1.tar.zst 42 / 52
+2026-12-29T09:35:18.5712924Z verified original parts H3_Common64_1.tar.zst 44 / 52
+2026-12-29T09:35:19.3568570Z verified original parts H3_Common64_1.tar.zst 46 / 52
+2026-12-29T09:35:20.1424499Z verified original parts H3_Common64_1.tar.zst 48 / 52
+2026-12-29T09:35:20.7328212Z verified original parts H3_Common64_1.tar.zst 50 / 52
+2026-12-29T09:35:21.3604318Z verified original parts H3_Common64_1.tar.zst 52 / 52
+2026-12-29T09:35:23.8311767Z old exact physical object restored, no proof replay H3_Common64_1.tar.zst 3031 7cc95b891126decadffb2a944f3cb3e5fd9689f49103bd21790e9964da78f1e7
+2026-12-29T09:35:24.6992383Z verified original parts H3_Common64_2.tar.zst 2 / 50
+2026-12-29T09:35:25.2223391Z verified original parts H3_Common64_2.tar.zst 4 / 50
+2026-12-29T09:35:26.0279057Z verified original parts H3_Common64_2.tar.zst 6 / 50
+2026-12-29T09:35:27.1292418Z verified original parts H3_Common64_2.tar.zst 8 / 50
+2026-12-29T09:35:28.0264222Z verified original parts H3_Common64_2.tar.zst 10 / 50
+2026-12-29T09:35:28.8007720Z verified original parts H3_Common64_2.tar.zst 12 / 50
+2026-12-29T09:35:29.5308877Z verified original parts H3_Common64_2.tar.zst 14 / 50
+2026-12-29T09:35:29.8769527Z verified original parts H3_Common64_2.tar.zst 16 / 50
+2026-12-29T09:35:30.5073497Z verified original parts H3_Common64_2.tar.zst 18 / 50
+2026-12-29T09:35:31.2268085Z verified original parts H3_Common64_2.tar.zst 20 / 50
+2026-12-29T09:35:32.0928257Z verified original parts H3_Common64_2.tar.zst 22 / 50
+2026-12-29T09:35:32.8671571Z verified original parts H3_Common64_2.tar.zst 24 / 50
+2026-12-29T09:35:33.6668176Z verified original parts H3_Common64_2.tar.zst 26 / 50
+2026-12-29T09:35:34.3129729Z verified original parts H3_Common64_2.tar.zst 28 / 50
+2026-12-29T09:35:34.8844289Z verified original parts H3_Common64_2.tar.zst 30 / 50
+2026-12-29T09:35:35.6568957Z verified original parts H3_Common64_2.tar.zst 32 / 50
+2026-12-29T09:35:37.0318207Z verified original parts H3_Common64_2.tar.zst 34 / 50
+2026-12-29T09:35:37.8078306Z verified original parts H3_Common64_2.tar.zst 36 / 50
+2026-12-29T09:35:38.6037735Z verified original parts H3_Common64_2.tar.zst 38 / 50
+2026-12-29T09:35:39.1632252Z verified original parts H3_Common64_2.tar.zst 40 / 50
+2026-12-29T09:35:40.0028306Z verified original parts H3_Common64_2.tar.zst 42 / 50
+2026-12-29T09:35:40.7383852Z verified original parts H3_Common64_2.tar.zst 44 / 50
+2026-12-29T09:35:41.1560185Z verified original parts H3_Common64_2.tar.zst 46 / 50
+2026-12-29T09:35:41.9095975Z verified original parts H3_Common64_2.tar.zst 48 / 50
+2026-12-29T09:35:42.3292846Z verified original parts H3_Common64_2.tar.zst 50 / 50
+2026-12-29T09:35:44.7805972Z old exact physical object restored, no proof replay H3_Common64_2.tar.zst 3031 39834aaae3090f0075944076e459e0df50095634846e166fddbeb3439cb50f8c
+2026-12-29T09:35:45.0129568Z old exact physical object restored, no proof replay H3-Official-Native-Six-After-Paying-Only-Original-Third-On-The-Verified-Fifth-Only-Seven-And-The-Fa143-212-Predecessor-Dec28.tar.xz 7 e8e06f6e91013b2b6f575572f12c1e9d2672f9075c7527d879abaf50a03ca5e7
+2026-12-29T09:35:45.8320442Z verified original parts H3_Dot_Snapshot64.zip 2 / 12
+2026-12-29T09:35:46.1719794Z verified original parts H3_Dot_Snapshot64.zip 4 / 12
+2026-12-29T09:35:46.7343213Z verified original parts H3_Dot_Snapshot64.zip 6 / 12
+2026-12-29T09:35:47.2848123Z verified original parts H3_Dot_Snapshot64.zip 8 / 12
+2026-12-29T09:35:48.1997395Z verified original parts H3_Dot_Snapshot64.zip 10 / 12
+2026-12-29T09:35:48.9271060Z verified original parts H3_Dot_Snapshot64.zip 12 / 12
+2026-12-29T09:35:49.0224850Z old exact physical object restored, no proof replay H3_Dot_Snapshot64.zip 6 7fb51a349cfc60bde61a5e6616baf739c0fb1a36fe467dc6d0babe534ae788c9
+2026-12-29T09:35:49.3532540Z old exact physical object restored, no proof replay H3-U3-exact-current-arbitrary-P-third-iff-keeping-original-guards-except-the-two-authentic-upper-offset-families-on-73a-Dec26.tar.xz 1 44f056e114f64d18ee602af7e8997c9a906ed712d4fd985bfd3cfb25ee704c1c
+2026-12-29T09:35:50.2528684Z old exact physical object restored, no proof replay H3-U3-canonical-73a-two-actual-nine-upper-offset-four-and-five-grid-parents-only-242-missing-declarations-in-real-original-proof-bodies-Dec26.tar.xz 1 42982298bb0e1586da5681ed3cfb4e390d9554ffdd052d5b89355f80f00cddfa
+2026-12-29T09:35:50.4018321Z old exact physical object restored, no proof replay H3-Both-Genuine-Finite-A-Points-143-212-Portable-On-Every-Original-Native-Guard-Dec28.tar.xz 1 1007d84a8f60492ca4c6593e2fcedce05656adc00985d85428b4bdef8d089c93
+2026-12-29T09:35:50.9140525Z verified original parts H3-Original1171-SelectedReverse-True-Kernel-Stages-07-08-On-Genuine-External-Parents-Native-Body-And-Type-Receipt-Dec28.tar.xz 2 / 3
+2026-12-29T09:35:51.4700039Z verified original parts H3-Original1171-SelectedReverse-True-Kernel-Stages-07-08-On-Genuine-External-Parents-Native-Body-And-Type-Receipt-Dec28.tar.xz 3 / 3
+2026-12-29T09:35:51.6284829Z old exact physical object restored, no proof replay H3-Original1171-SelectedReverse-True-Kernel-Stages-07-08-On-Genuine-External-Parents-Native-Body-And-Type-Receipt-Dec28.tar.xz 2 db2042d34038de15779c7d9d0a09bfb4ecf75a47bde62badc0d42fd79320cd04
+2026-12-29T09:35:52.1602763Z verified original parts H3-Original1171-SelectedReverse-True-Kernel-Stages-05-06-On-Genuine-External-Parents-Native-Body-And-Type-Receipt-Dec28.tar.xz 2 / 3
+2026-12-29T09:35:52.3287834Z verified original parts H3-Original1171-SelectedReverse-True-Kernel-Stages-05-06-On-Genuine-External-Parents-Native-Body-And-Type-Receipt-Dec28.tar.xz 3 / 3
+2026-12-29T09:35:52.4758979Z old exact physical object restored, no proof replay H3-Original1171-SelectedReverse-True-Kernel-Stages-05-06-On-Genuine-External-Parents-Native-Body-And-Type-Receipt-Dec28.tar.xz 2 740168ccab2aa514ee43cf44ae70381a1e7e69e6f26b231a7c4dd978541633ed
+2026-12-29T09:35:52.8626529Z verified original parts H3-Original1171-SelectedReverse-True-Kernel-Stages-04-04-On-Genuine-External-Parents-Native-Body-And-Type-Receipt-Dec28.tar.xz 2 / 4
+2026-12-29T09:35:53.5071898Z verified original parts H3-Original1171-SelectedReverse-True-Kernel-Stages-04-04-On-Genuine-External-Parents-Native-Body-And-Type-Receipt-Dec28.tar.xz 4 / 4
+2026-12-29T09:35:53.7068519Z old exact physical object restored, no proof replay H3-Original1171-SelectedReverse-True-Kernel-Stages-04-04-On-Genuine-External-Parents-Native-Body-And-Type-Receipt-Dec28.tar.xz 1 f635b98c488bcb6d5b48dc947fae37cb9e30d5c2ec6b7096117618076158c14d
+2026-12-29T09:35:54.4283987Z verified original parts H3-Reverse-Original-1171-On-Real-U3-U5-Native-Kernel-Stages-01-03-Original-Types-And-Bodies-No-New-Root-Dec28.tar.xz 2 / 9
+2026-12-29T09:35:54.7814069Z verified original parts H3-Reverse-Original-1171-On-Real-U3-U5-Native-Kernel-Stages-01-03-Original-Types-And-Bodies-No-New-Root-Dec28.tar.xz 4 / 9
+2026-12-29T09:35:55.4045676Z verified original parts H3-Reverse-Original-1171-On-Real-U3-U5-Native-Kernel-Stages-01-03-Original-Types-And-Bodies-No-New-Root-Dec28.tar.xz 6 / 9
+2026-12-29T09:35:56.0344288Z verified original parts H3-Reverse-Original-1171-On-Real-U3-U5-Native-Kernel-Stages-01-03-Original-Types-And-Bodies-No-New-Root-Dec28.tar.xz 8 / 9
+2026-12-29T09:35:56.1890678Z verified original parts H3-Reverse-Original-1171-On-Real-U3-U5-Native-Kernel-Stages-01-03-Original-Types-And-Bodies-No-New-Root-Dec28.tar.xz 9 / 9
+2026-12-29T09:35:56.6545108Z old exact physical object restored, no proof replay H3-Reverse-Original-1171-On-Real-U3-U5-Native-Kernel-Stages-01-03-Original-Types-And-Bodies-No-New-Root-Dec28.tar.xz 4 fa6f68fe51f10881f07a6c40e8f6295cb4d4735a408ec7e6d4105cd46a704589
+2026-12-29T09:35:57.4152221Z old exact physical object restored, no proof replay H3-U2-U4-Slim-Pure-Quota-Frontend-Strict-Real-Object-Pending-Independent-K-And-U2-Positive-Remainder-Candidate-Dec27.tar.xz 1 d6779a82a1685ead85194c30c2782e3e4f78c6a44b79a90971f83a9abd980f15
+2026-12-29T09:35:57.5423498Z old exact physical object restored, no proof replay H3-Actual-U1-First-200-And-U2-All-Variable-Integer-Pivots-Official-Exact-Root-Dec27.tar.xz 1 5cc18e3647acd17953bba576f96a80a4480bea2e68c0bdb3bb0e6df643a22b05
+2026-12-29T09:35:57.8513252Z old exact physical object restored, no proof replay H3-U2-Original-High-K5-K6-pure-lower-five-six-Only-True-Integer-Pivots-And-Exact-Gate-Dec26.tar.xz 1 d2832b0a94be5ed233543e49f02f3acfac2f30778440f306464ffe4ac1448119
+2026-12-29T09:35:58.3102963Z old exact physical object restored, no proof replay H3-U2-Original-661-True-Physical-true-high-five-all-30-original-r2-Differential-Dec26.tar.xz 1 e55d641753e0c1d9132461f08802da859cca2aebd86e14c60012998b9e61480b
+2026-12-29T09:35:58.8395811Z old exact physical object restored, no proof replay H3-Actual-FA22-Validated-Exact-267-Point-TerminalPointAndAxiomAudit-Dec27.tar.xz 1 cf00047680daaa1a975ec28b7c7255cdf3f17af4d885f3d023a3b3754d7dbd0a
+2026-12-29T09:36:03.0589608Z old exact physical object restored, no proof replay H3-Actual-FA22-Validated-Exact-267-Point-Rows7084through8095-Dec27.tar.xz 2 57f39e870fe0f943e69736c05bb7bcab0230bb5ab632d6f4bf751c3c11ff5674
+2026-12-29T09:36:07.3499144Z old exact physical object restored, no proof replay H3-Actual-FA22-Validated-Exact-267-Point-Rows6072through7083-Dec27.tar.xz 2 25e6acb6f633f45731e87923e21ffc93dffb8188d4cf14794e8165ffed593701
+2026-12-29T09:36:11.1324843Z old exact physical object restored, no proof replay H3-Actual-FA22-Validated-Exact-267-Point-Rows5060through6071-Dec27.tar.xz 2 729f2e8f6cdc6d1e64e6d08a15d50d2ec90ee67f2892b315b5e240847f51ec22
+2026-12-29T09:36:13.7490071Z old exact physical object restored, no proof replay H3-Actual-FA22-Validated-Exact-267-Point-Rows4048through5059-Dec27.tar.xz 2 86a667c78fc58be236cde82959e995a4aa65d99f3a600a38cbc419b9d1354f77
+2026-12-29T09:36:15.7760581Z old exact physical object restored, no proof replay H3-Actual-FA22-Validated-Exact-267-Point-Rows3036through4047-Dec27.tar.xz 2 128d41994142fed87bb142baee1a4f04190dbf51663a4df755bdd9b76c21368f
+2026-12-29T09:36:17.7440293Z old exact physical object restored, no proof replay H3-Actual-FA22-Validated-Exact-267-Point-Rows2024through3035-Dec27.tar.xz 2 f340509d0e2fbc46b3391719708177075e93dbbfe554f87837738d3a5e124556
+2026-12-29T09:36:18.0947446Z old exact physical object restored, no proof replay H3-Actual-FA22-Validated-Exact-267-Point-Rows1012through2023-Dec27.tar.xz 2 20d31e7a86b63b72f4c10b210677c166c0f42bcb8cdc4e869c110c42e480476b
+2026-12-29T09:36:19.1929445Z old exact physical object restored, no proof replay H3-Actual-FA22-Validated-Exact-267-Point-Rows0000through1011-Dec27.tar.xz 2 9be6d77bebb6902c7ac3d5e0cd403782cd367d048b158b8986f01698929abd5b
+2026-12-29T09:36:19.5835150Z old exact physical object restored, no proof replay H3-Actual-FA22-Validated-Exact-267-Point-OriginalCheckedGenerators-Dec27.tar.xz 4 58ad8c07025764f81a0efe091ca02a503619256e43528be2c8042a7f02d7d5ab
+2026-12-29T09:36:20.2167602Z old exact physical object restored, no proof replay H3-Physical-Original-All-4500-FA122-From-Fourteen-Remotely-Read-Archives-And-Independent-True-Grid-Dec27.tar.xz 1 8f27deb571929d3d3bf87315f23ff55f7cbb55e8b528607b6dbf15f3533ffe0f
+2026-12-29T09:36:20.4757932Z old exact physical object restored, no proof replay H3-FA122-Source-Object-Generator-Audit-And-Independent-K-At-Genuine-Leg48r2700-Dec27.tar.xz 1 b715b2fbe107cdbeb2234dc1ca4a1590b8824443def753a2fa4eeccb888f5054
+2026-12-29T09:36:20.8673454Z old exact physical object restored, no proof replay H3-FA122-Source-Object-Generator-Audit-And-Independent-K-At-Genuine-Leg48r2250-Dec27.tar.xz 1 83649062743d301076c0d7776abeb903311c7530dbbe4fed030e255eae2a22d2
+2026-12-29T09:36:21.4736280Z old exact physical object restored, no proof replay H3-FA122-Source-Object-Generator-Audit-And-Independent-K-At-Genuine-Leg48r1800-Dec27.tar.xz 1 e8bb3c30bab769d9e77790b2a84398fb4810c9b4f68e9b8ccef9653ce53129a2
+2026-12-29T09:36:22.0376248Z old exact physical object restored, no proof replay H3-FA122-Source-Object-Generator-Audit-And-Independent-K-At-Genuine-Leg48r1350-Dec27.tar.xz 1 e4063d1ac775d65a80d12a814ffd1776b73eefb403d2bdbdf64e985940db7753
+2026-12-29T09:36:22.7547279Z old exact physical object restored, no proof replay H3-FA122-Source-Object-Generator-Audit-And-Independent-K-At-Genuine-Leg48r900-Dec27.tar.xz 1 1e7e3f838bbc4813708f7e980da6b8d69ec86d5565ff13bddb12931a9f1daa16
+2026-12-29T09:36:22.9195913Z old exact physical object restored, no proof replay H3-FA122-Source-Object-Generator-Audit-And-Independent-K-At-Genuine-Leg48r450-Dec27.tar.xz 1 a96ed3bc61b2e1b119e872ab98bc47dd96c305d9955110b439a8b3ca60543ac0
+2026-12-29T09:36:23.3295929Z old exact physical object restored, no proof replay H3-FA122-Source-Object-Generator-Audit-And-Independent-K-At-Genuine-Leg48r0-Dec27.tar.xz 1 2afb40a498ed811a57cd891be7ba6f50723879b2c96096cd3c100fd791c0bc5a
+2026-12-29T09:36:23.4297468Z old exact physical object restored, no proof replay H3-FA122-Source-Object-Generator-Audit-And-Independent-K-At-Genuine-Leg48-Dec27.tar.xz 1 2ba5815e9c1a812979b3acb0d0b9e2c97c04a636583bb31951ce39fc91e737c3
+2026-12-29T09:36:24.2145544Z old exact physical object restored, no proof replay H3-FA122-Source-Object-Generator-Audit-And-Independent-K-At-Genuine-Leg26r1350-Dec27.tar.xz 1 6411e0c7b67c7b3840c1f26272520b42bee6d7b5860622e57234a36b42a00310
+2026-12-29T09:36:24.6373342Z old exact physical object restored, no proof replay H3-FA122-Source-Object-Generator-Audit-And-Independent-K-At-Genuine-Leg26r900-Dec27.tar.xz 1 6fed156a41d86434777cefe2262a7fcefda92f0420af98c2db5eac2c3d932ac7
+2026-12-29T09:36:24.7756024Z old exact physical object restored, no proof replay H3-FA122-True-Original-Rows450through899-At-15-By-15-By-33-Without-Replaying-The-First-450-Dec27.tar.xz 1 227c3f1c2c5097c8198a09fd6cf38f1df4801c07798932757cc12e8508cb70a6
+2026-12-29T09:36:24.9116089Z old exact physical object restored, no proof replay H3-FA122-True-First-450-Of-4500-Original-15-By-15-By-33-Physical-Rows-Dec27.tar.xz 1 dd15bd5987846eaecc14d849b46d05f197e90f1ad74b8faf5b8c70b82274bf8f
+2026-12-29T09:36:25.0135931Z old exact physical object restored, no proof replay H3-FA122-Original-Unaltered-First-26-Owner-Generator-And-Its-True-1575-Row-Physical-Consumer-Dec27.tar.xz 1 54b83a4d8ed17506487ef9a22aaf5415010e7420ab86780b144a5b51c715dce7
+2026-12-29T09:36:25.3755789Z old exact physical object restored, no proof replay H3-Original-Both-Middle-Two-Degree-Rules-Exactly-One-Sharp-Floor-And-Final-Even44-Odd45-Dec27.tar.xz 1 6bd513708a8f37f6af7bec651bdfeba3967f7802678f8cb866ac8022a02db8c1
+2026-12-29T09:36:25.4754611Z old exact physical object restored, no proof replay H3-All-Original-Positive-Recipient-Degrees-Exactly-One-Parity-Corrected-Axis-Floor-Both-Directions-Dec27.tar.xz 1 60bbef2fe8aaf1f24a09be4e51a2104159da8a71235107b95d4b45ae4133be15
+2026-12-29T09:36:25.7895748Z old exact physical object restored, no proof replay H3-Verified-FA22-And-FC16-Physical-Any-Positive-Original-Rank-Degree-At-Every-Axis-and-Width-Exact-Unrounded-Lower-Offset-Dec27.tar.xz 1 8eb5664286dd5c59f2bc332617e6e62cf02e0558fb0e5297f265a83c02717002
+2026-12-29T09:36:26.2064399Z old exact physical object restored, no proof replay H3-U2-True-Unrounded-661-Canonical-Only-New-Stock-1-of-8-Dec26.tar.xz 1 a40ca6f3fed6f5b1a223eb060661aca2bff35cd46ab40d6fac83953594671845
+2026-12-29T09:36:26.4889637Z old exact physical object restored, no proof replay H3-Reverse-Native-Pair-Kernel-And-All-7099-Original-Retrieval-Locations-On-Latest-FA977963BA-Before-Full-Integration-Dec28.tar.xz 1 604efa4ad2aa21b5979265480ad79499291dbcaf7d250a43ac4f63a4241b1a76
+2026-12-29T09:36:26.5057521Z ACTUAL_NATIVE_ALL_SELECTED 7739 5369978560 root df4f0c7dce881ffdb30b71fd57e04a5069d4d8f067725dfddb4873e568019cac
+2026-12-29T09:36:26.5418973Z ORIGINAL NATIVE SIDE FACET EXACT H3ConjHelperSlim2135.olean.server 592 d3bd41c25eaa649fdfddbc342e3d3d80c349cabbba62e3f712aea2eb6f850abd
+2026-12-29T09:36:26.5420212Z ORIGINAL NATIVE SIDE FACET EXACT H3ConjHelperSlim2135.olean.private 1944 af643717a1846493baeadcf4f4edee1bb23a999a1961d90a36d7c3d00cf5e4b3
+2026-12-29T09:36:26.5421568Z ORIGINAL NATIVE SIDE FACET EXACT H3ConjHelperSlim2135.ir 1192 020346b79ff2c04e054f7c4b0dceb72bfbdc3893ea1972f4e69a4acb3a0c4043
+2026-12-29T09:36:26.5422619Z ORIGINAL NATIVE SIDE FACET EXACT H3ConjHelperSlim2135.ir.sig 176 13c4606d43b5f6858104704f02f04da41e869a2a81a4e44a27d8dd46016da2c8
+2026-12-29T09:36:26.5462220Z Filesystem           1K-blocks     Used Available Use% Mounted on
+2026-12-29T09:36:26.5462883Z /dev/mapper/cow-root 151263856 71717172  79530300  48% /
+2026-12-29T09:36:26.5471962Z MemTotal:       16078388 kB
+2026-12-29T09:36:26.5472359Z MemAvailable:   15097332 kB
+2026-12-29T09:36:28.6036902Z EXACT_OLD65_POOLED_ADDITIONS H3_ProofPool63_1.tar.zst 105
+2026-12-29T09:36:30.9824313Z EXACT_OLD65_POOLED_ADDITIONS H3_ProofPool63_2.tar.zst 426
+2026-12-29T09:36:34.9142901Z EXACT_ORIGINAL_ARCHIVE_RESTORED H3_Proofs65.zip 142985096 419fbb5d9fa48873b01f7c320192334d00e6019be51fe393c833c3d714fe5425
+2026-12-29T09:36:35.7817630Z EXACT_ORIGINAL_ARCHIVE_RESTORED H3_Joined65.zip 155063 8e1e5ecbb9fa0bb739d6c788b8cb0f56a918a4497ab26ac5202c1c3761af3a78
+2026-12-29T09:36:43.4365786Z EXACT_ORIGINAL_ARCHIVE_RESTORED H3_Grid10_65.zip 291652330 b3497cb7372f63b0c171bc3053c74c217a172ed77539550ae0c97ad8c4ac9f68
+2026-12-29T09:36:45.7194034Z ACTUAL_DISTINCT_ORIGINAL_HELPER_FACETS_PRESERVED .olean external65 7b7e181a139f01a5d744ad23f621b3c7dbf6b9e926c82da7a6d3fc8853e8a3c6 nativeP61 7b7e181a139f01a5d744ad23f621b3c7dbf6b9e926c82da7a6d3fc8853e8a3c6
+2026-12-29T09:36:45.7196981Z ACTUAL_DISTINCT_ORIGINAL_HELPER_FACETS_PRESERVED .olean.server external65 ab93ea2d13ce11fc894f20be1d7023041b4204b79578119e91fe75f37852cc42 nativeP61 d3bd41c25eaa649fdfddbc342e3d3d80c349cabbba62e3f712aea2eb6f850abd
+2026-12-29T09:36:45.7198909Z ACTUAL_DISTINCT_ORIGINAL_HELPER_FACETS_PRESERVED .olean.private external65 af643717a1846493baeadcf4f4edee1bb23a999a1961d90a36d7c3d00cf5e4b3 nativeP61 af643717a1846493baeadcf4f4edee1bb23a999a1961d90a36d7c3d00cf5e4b3
+2026-12-29T09:36:45.7200020Z ACTUAL_DISTINCT_ORIGINAL_HELPER_FACETS_PRESERVED .ir external65 020346b79ff2c04e054f7c4b0dceb72bfbdc3893ea1972f4e69a4acb3a0c4043 nativeP61 020346b79ff2c04e054f7c4b0dceb72bfbdc3893ea1972f4e69a4acb3a0c4043
+2026-12-29T09:36:45.7201145Z ACTUAL_DISTINCT_ORIGINAL_HELPER_FACETS_PRESERVED .ir.sig external65 13c4606d43b5f6858104704f02f04da41e869a2a81a4e44a27d8dd46016da2c8 nativeP61 13c4606d43b5f6858104704f02f04da41e869a2a81a4e44a27d8dd46016da2c8
+2026-12-29T09:36:48.1688116Z EXACT_ORIGINAL_ARCHIVE_RESTORED H3_U1_Closed133.zip 23311475 1c63db50dbbe735d695a221eb6927a25d5fda66d347bcae38cb2d0a6b181b8f7
+2026-12-29T09:37:01.7216412Z EXACT_ORIGINAL_ARCHIVE_RESTORED old-compiled.tar.xz 347370380 c8abe1bffc4dc380420189f47bd83f86a2b4d678484466be26ca516857fa6920
+2026-12-29T09:37:13.2544967Z KNOWN_U4_ONLY_OLD_EXTERNAL_RAW_NOT_USED_IN_FIRST_ANCHOR Mathlib.NumberTheory.SumFourSquares a0a746ffb875a0452bc5499dbf55349c0fd4d3779b00a637a9a28253bdf5d9a7
+2026-12-29T09:37:13.2565492Z ACTUAL_ORIGINAL_EXTERNAL_FIRST_DIRECT_OLD_BOUNDARIES_EXACT
+2026-12-29T09:37:15.8784477Z EXACT_ORIGINAL_ARCHIVE_RESTORED H3-R6-Exact-Selected-Eighth-Dependency-Actual-Byte-Identical-Custody-Dec28.tar.xz 7397824 eb4c768e774758fdce950c4831bc9e52324babb343e38f674ecd03c3be562faf
+2026-12-29T09:37:17.4830036Z ACTUAL_ORIGINAL_EXTERNAL_FIRST_ANCHOR_EXACT_RAW_BANK 8787 native donor candidates 8054
+2026-12-29T09:37:18.4472597Z ACTUAL_PUBLIC_IMMUTABLE_R6_PART_RESTORED H3-Actual-Original-First133-And-The-Exact-Verified-Native-Five-Remaining-Dec28.tar.xz.part000 8000000 9920abe26ac5e67310e6dcbfc9c3f7e08cf811e47aeb140ee1eea3c857ea8151
+2026-12-29T09:37:19.0224190Z ACTUAL_PUBLIC_IMMUTABLE_R6_PART_RESTORED H3-Actual-Original-First133-And-The-Exact-Verified-Native-Five-Remaining-Dec28.tar.xz.part001 5673728 5859d643d7c0f8cf2cbf8678095529ed3a7e6187b34ad915b8dde80a4e569683
+2026-12-29T09:37:19.9362768Z ACTUAL_R6_CURRENT_FIVE_FRESH_ISOLATED_DERIVED_RESTORE_83_MEMBERS_9_RAW_EXACT_NO_MATH_REPLAY 8b26a5c66cb298c4734d10bc22678633bfccaa47877e257e323fe95e955118e4 6b4e9474791c110e2362789f020bc80e2c95fe0bac6f0ece1399d012366cdbc2 /home/runner/work/_temp/h3-r6-exact-shared-u2-physical.Sakp8mtM/R6-fresh-cold/derived
+2026-12-29T09:37:21.1608115Z ACTUAL_CURRENT_NATIVE_U2_LLR_COLD_RESTORED_47_MEMBERS_2_NEW_9_PRIOR_EXACT_BYTES_NO_PROOF_RERUN 2867482eecbff288808a1368b71a7f5ebff79b510030de1e1ce70cb9e6ca6dd0 /home/runner/work/_temp/h3-r6-exact-shared-u2-physical.Sakp8mtM/U2-current-fresh-cold/derived
+2026-12-29T09:37:21.7786329Z ACTUAL_CURRENT_NATIVE_IW29_FA931_FRESH_RESTORE_NEW_2_PRIOR_11_RAW_EXACT_NO_OLD_PROOF_REPLAY aa2faa2b509c4897a34baee039a3db19ebedb1cf4fd7c8b9a58e78f92ec23f4b /home/runner/work/_temp/h3-r6-exact-shared-u2-physical.Sakp8mtM/IW-FA-current-fresh-cold/derived
+2026-12-29T09:37:22.2818954Z ACTUAL_CURRENT_NATIVE_BOTH_SECOND40_FRESH_RESTORE_NEW_1_PRIOR_13_RAW_EXACT_NO_OLD_PROOF_REPLAY a9a62031fa01d4f04b2a4d9281c1a49b779fc71fc338ee0d8fcb58e5de2a5491 /home/runner/work/_temp/h3-r6-exact-shared-u2-physical.Sakp8mtM/BOTH-current-fresh-cold/derived
+2026-12-29T09:37:23.4433907Z ACTUAL_R4T_EXACT_TWO_NEW_RAW_ABOVE_COLD14_RESTORED 53207f2e1baa21ff297499fdcdddef474de0a32fc0a913c925a521a683c5022c 87a12d245377e2acf9890a25e64bb7ecf8887a93cd108cb7be8e947c3ff8920d
+2026-12-29T09:37:24.8844828Z REUSED_EXACT_OLD_D2_AND_3499_AND_184_OBJECTS_NO_PREVIOUS_PROOF_REPLAY
+2026-12-29T09:37:24.8845770Z U2EverySecondExcessHasFullGridFromTheTwoTrueHistoricalEndpointsAndRecovery1225 528edfb43951b575d8194c07d0ae2b0c92a504622c4470e3faa905429ef99fc1
+2026-12-29T09:37:24.8847315Z OriginalSector40AndTheActualHighHalfAndPZeroWedgeGiveTheTrue3499BoundWithoutAnyAdditionalGeometryDec29 971caad8a7dbaecf07bda1e1b27ba3e4e5fe9f2c0d352105c6ef1ec878bf9e6d
+2026-12-29T09:37:24.8848531Z OriginalHighSecondSector40Width3499AndEveryIntegerPivotForceDefectAtMost184Dec29 9fbb77b208941f0dcd1d4aff0fbc7694c40747700e6ce69c42bd3926166f40e3
+2026-12-29T09:37:25.3719716Z ACTUAL_PREVIOUS_LLR_ABC_IMMUTABLE_ARCHIVE_RESTORED_NO_PROOF_REPLAY AtEveryOriginalHighAxisOfSizeFourteenAllPositiveDefectsThreeAndFourHaveTheActualLiteral679BillEvenBelowTheOldWidth24WithoutAnyFiniteRecheckDec28 1ce0a9150b9b80479de7990af3769cdc27f27b9019bf70bc33f946940a692488
+2026-12-29T09:37:25.5041018Z ACTUAL_PREVIOUS_LLR_ABC_IMMUTABLE_ARCHIVE_RESTORED_NO_PROOF_REPLAY ActualNativeW193FortiethGateAndOriginalSector40DirectNecessaryConditionConsumeTheExistingPure3499BoundDec29 9fc70c79d89a66b7c4e3a57f9fe652e5e4caaa110eb78e5a4d81c6a6258bb777
+2026-12-29T09:37:25.6545832Z ACTUAL_PREVIOUS_LLR_ABC_IMMUTABLE_ARCHIVE_RESTORED_NO_PROOF_REPLAY ActualNativeHighRightLowDefectPaidAndExactSector40AllPivotsSevenThrough184Dec29 47eac0d5d715aca81db166623c0a1a528ef64bb455f13255e8528f7e415d9b45
+2026-12-29T09:37:25.7301266Z ACTUAL_RESTORED_ACCEPTED_A_B_C_RAW_ONLY_SEVEN_EXACT_ORIGINAL_FULLCI_ROWS_NO_PROOF_REPLAY 75e8a6878a89364f317e423722405b2cd9a74c70285dcb245afc1108c16a47f8 c8a9ac3a9960f026cca32831ebac5bf9c6d92d5c16fb90f2e960e03cdec72e9f c7690d6d77bdb65fb086f4b6138d21c4750f75df4e468c32383bb888266ed2e8
+2026-12-29T09:37:25.7410412Z ACTUAL_LLR_EXACT_SEVEN_RAW_OVERLAY_RESTORED_NO_PREVIOUS_PROOF_REPLAY 0bbad5ed8740e003ba8520941d1b0a388ab7c823ba01bc27dae2697687e48a89
+2026-12-29T09:37:25.7566463Z /home/runner/work/_temp/actual-c587-high6-new-scope-output-52492089796/ACTUAL-LLR-PARENT-ACCEPTED-RECEIPT.json: OK
+2026-12-29T09:37:25.7578714Z /home/runner/work/_temp/h3-r6-exact-shared-u2-physical.Sakp8mtM/LLR-current-fresh-cold23/derived/NativeFiveAfterActualOriginalSecondHighRightSevenThrough184Width3499Dec29.olean: OK
+2026-12-29T09:37:26.4642443Z ACTUAL_SQUARE_POLY_EXACT_TWO_RAW_OVERLAY_NO_PREVIOUS_PROOF_REPLAY e30a5a4f4f41d93d23b8ab875994fbd529eb9fe84f804b988e6629b4efa76898
+2026-12-29T09:37:26.4766887Z /home/runner/work/_temp/h3-r6-exact-shared-u2-physical.Sakp8mtM/LLL-SQUARE-POLY-current-fresh-cold25/derived/NativeFiveAfterActualOriginalSquareAndDedicatedSecondLeftOnActualHighRight184Dec29.olean: OK
+2026-12-29T09:37:26.4768338Z /home/runner/work/_temp/h3-r6-exact-shared-u2-physical.Sakp8mtM/LLL-SQUARE-POLY-current-fresh-cold25/derived/ActualOriginalSecondAnyScopeSquareAndDedicatedExactGuardAfterCurrentNativeDec29.olean: OK
+2026-12-29T09:37:26.4769710Z /home/runner/work/_temp/h3-r6-exact-shared-u2-physical.Sakp8mtM/LLR-current-fresh-cold23/derived/ActualNativeW193FortiethGateAndOriginalSector40DirectNecessaryConditionConsumeTheExistingPure3499BoundDec29.olean: OK
+2026-12-29T09:37:26.5920599Z EXACT_ADOPTED_HISTORICAL_DONOR_BASE_NO_CURRENT_ROOT_GRAFT_V679 a295e08d570da5c1ff02f4c4962c613683d69871 e30a5a4f4f41d93d23b8ab875994fbd529eb9fe84f804b988e6629b4efa76898 85e7326412d8f05d4620753454fab45de63a2b83631d40c56fece10788e8b38f
+2026-12-29T09:37:28.8493831Z ACTUAL_FREE_NATIVE_THREE_DONOR_RAW_LOAD_ONLY_AND_EXACT_66_ORIGINAL_REUSE_EVIDENCE 3 66
+2026-12-29T09:37:30.8155133Z ACTUAL_SMALL_FOUR_ACCEPTED_DONORS_SHA_EXACT_LOAD_ONLY [{'phase': 'selected', 'module': 'SelectedActualOriginalSmallStrictGridOnExactFreeNativeAnchorDec29', 'raw_bytes': 5557632, 'raw_sha': '291b2155b8da9c314d9834c0dc2ab4a7a251445fd443f18bad2f8720922a8366', 'sha256': '63f64e4c7b2cc7746a92622a0261eba56284475ae29d549770cfbfda798f0c21', 'load_only': True, 'members': 28}, {'phase': 'pointwise', 'module': 'ActualSmallOnlyOriginalUnpaidSecondPointTruePrivatePaperBudgetOnTheSameSmallWidthDec29', 'raw_bytes': 336080, 'raw_sha': '1368f5b58b267965f8a964120d7c190b0960e99d800a99cc94be9f38a4ab59ab', 'sha256': '31d22221e27d3db6839c5cc680726c76060c5233d688d49e66f3599b322d2ad5', 'load_only': True, 'members': 11}, {'phase': 'scope', 'module': 'ActualBothNativeSecondLeavesCompletePrivate661AfterActualPositiveFreeOnlyDec29', 'raw_bytes': 91232, 'raw_sha': 'a7ef768bdd2d66562fb614435bebeac5616d7f00dc49334b0b6a9d34a72ed644', 'sha256': '367fa486aa112743827e97d753088c1407f5ff33ea5ac28a4d66ea5bb479ea21', 'load_only': True, 'members': 12}, {'phase': 'direct', 'module': 'ActualBothWidthsCompletePrivatePaper661DirectArbitraryScopeDonorDec29', 'raw_bytes': 53528, 'raw_sha': '87cd2cff7c63ccc8fb09baa4a0e7b5698f03f46663e98e1b8fadbcbba13f735a', 'sha256': '7358ee21e251c439bda71eaddef2569c7c0e9308387da1f024677eee36aefe12', 'load_only': True, 'members': 13}]
+2026-12-29T09:37:31.1126241Z RECOVERED_PRIOR_ACTUAL_ROOT_LOAD_ONLY_EXACT c587fd84a5c230bc2f985b49d3e4dafa661e49979ca9a0b16921997b5402c03d
+2026-12-29T09:37:31.1237822Z /home/runner/work/_temp/high6-actual-adopted-c587-load-only/NativeAfterActualCompletePrivatePaper661BothSecondLeavesDirectDec29.olean: OK
+2026-12-29T09:37:31.1239035Z /home/runner/work/_temp/high6-actual-small4-load-only/raw/ActualBothNativeSecondLeavesCompletePrivate661AfterActualPositiveFreeOnlyDec29.olean: OK
+2026-12-29T09:37:31.1448455Z ACTUAL_HIGH6_MEM 15090728
+2026-12-29T09:37:41.8979780Z ACTUAL_REMOTE_SINGLE_PROCESS {"actual_exit": 0, "wall_s": 10.734, "peak_rss_bytes": 9122824192, "reviewed_limit_bytes": 13500000000, "reason": null, "log": "s1-arithmetic-STRICT.log"}
+2026-12-29T09:37:41.9267910Z ACTUAL_HIGH6_EARLY_STRICT_ONLY_NOT_ACCEPTED s1-arithmetic ActualNativeHighRightSingleRemainderAlreadyPaidByOriginal679ExceptTwoAndThreeSmallWidthsDec29.olean 767512 dd2c1221b1fb5addd8ecc270b9921be7580929d9d01afbe673f9831774017a90
+2026-12-29T09:37:41.9271635Z H3_UNACCEPTED_RAW_EARLY_AGGREGATE_BEGIN ActualNativeHighRightSingleRemainderAlreadyPaidByOriginal679ExceptTwoAndThreeSmallWidthsDec29.olean 767512 dd2c1221b1fb5addd8ecc270b9921be7580929d9d01afbe673f9831774017a90 2
+2026-12-29T09:37:41.9275719Z H3_UNACCEPTED_RAW_EARLY_BEGIN ActualNativeHighRightSingleRemainderAlreadyPaidByOriginal679ExceptTwoAndThreeSmallWidthsDec29.olean.part000 393216 56c69fd93802c09f6f2b83f1c79eebdd96c5840c35c88f1717cf753cf64907fd
+2026-12-29T09:37:42.5857601Z H3_UNACCEPTED_RAW_EARLY_END 56c69fd93802c09f6f2b83f1c79eebdd96c5840c35c88f1717cf753cf64907fd
+2026-12-29T09:37:42.5858545Z H3_UNACCEPTED_RAW_EARLY_BEGIN ActualNativeHighRightSingleRemainderAlreadyPaidByOriginal679ExceptTwoAndThreeSmallWidthsDec29.olean.part001 374296 f958b2c3144c8ab436575d9d5c9154249fd86b1d001d64a030bad9778ff4b51e
+2026-12-29T09:37:43.2045222Z H3_UNACCEPTED_RAW_EARLY_END f958b2c3144c8ab436575d9d5c9154249fd86b1d001d64a030bad9778ff4b51e
+2026-12-29T09:37:43.2046483Z H3_UNACCEPTED_RAW_EARLY_AGGREGATE_END ActualNativeHighRightSingleRemainderAlreadyPaidByOriginal679ExceptTwoAndThreeSmallWidthsDec29.olean dd2c1221b1fb5addd8ecc270b9921be7580929d9d01afbe673f9831774017a90 2
+2026-12-29T09:37:43.2047714Z ACTUAL_HIGH6_MEM 15126168
+2026-12-29T09:37:46.0602535Z ACTUAL_REMOTE_SINGLE_PROCESS {"actual_exit": 0, "wall_s": 4.101, "peak_rss_bytes": 8968187904, "reviewed_limit_bytes": 13500000000, "reason": null, "log": "s1-arithmetic-TYPE.log"}
+2026-12-29T09:37:46.0604726Z 'RectangularH3.Backwards107.YearEnd.actual_original_high_single_remainder_is_already_literal679_paid_with_label_room_dec29' depends on axioms: [propext,
+2026-12-29T09:37:46.0605455Z  Classical.choice,
+2026-12-29T09:37:46.0606043Z  Quot.sound]
+2026-12-29T09:37:46.0606856Z 'RectangularH3.Backwards107.YearEnd.actual_original_high_unpaid_single_remainder_has_only_two_or_three_and_small_width_dec29' depends on axioms: [propext,
+2026-12-29T09:37:46.0607595Z  Classical.choice,
+2026-12-29T09:37:46.0607904Z  Quot.sound]
+2026-12-29T09:37:46.0680050Z ACTUAL_HIGH6_MEM 14980796
+2026-12-29T09:37:54.2498027Z ACTUAL_REMOTE_SINGLE_PROCESS {"actual_exit": 0, "wall_s": 8.161, "peak_rss_bytes": 8708337664, "reviewed_limit_bytes": 13500000000, "reason": null, "log": "s1-arithmetic-K.log"}
+2026-12-29T09:37:54.2499432Z replaying ActualNativeHighRightSingleRemainderAlreadyPaidByOriginal679ExceptTwoAndThreeSmallWidthsDec29
+2026-12-29T09:37:54.4923328Z ACTUAL_HIGH6_NEW_ACCEPTED_UNIT s1-arithmetic 206436 e6e9add120a6085714f3e5ecac571ec12d7d4f4a0c5d493e479a44669882f00a {"actual_accepted": true, "phase": "s1-arithmetic", "module": "ActualNativeHighRightSingleRemainderAlreadyPaidByOriginal679ExceptTwoAndThreeSmallWidthsDec29", "raw_sha": "dd2c1221b1fb5addd8ecc270b9921be7580929d9d01afbe673f9831774017a90", "raw_bytes": 767512, "strict_exit0": true, "exact_type_axiom_exit0": true, "independent_K_exit0": true, "per_exact_root_axioms": {"RectangularH3.Backwards107.YearEnd.actual_original_high_single_remainder_is_already_literal679_paid_with_label_room_dec29": ["Classical.choice", "Quot.sound", "propext"], "RectangularH3.Backwards107.YearEnd.actual_original_high_unpaid_single_remainder_has_only_two_or_three_and_small_width_dec29": ["Classical.choice", "Quot.sound", "propext"]}, "actual_parent_c587_sha": "c587fd84a5c230bc2f985b49d3e4dafa661e49979ca9a0b16921997b5402c03d", "actual_small4_scope_sha": "a7ef768bdd2d66562fb614435bebeac5616d7f00dc49334b0b6a9d34a72ed644", "old_proof_replay": false, "official_effect": "new scope donor only, no root update or whole U2 closure or strict cut"}
+2026-12-29T09:37:54.4928535Z H3_ARTIFACT_BEGIN H3-Actual-Current-C587-High6-s1-arithmetic-Dec29.tar.xz 206436 e6e9add120a6085714f3e5ecac571ec12d7d4f4a0c5d493e479a44669882f00a
+2026-12-29T09:37:54.6904365Z H3_ARTIFACT_END e6e9add120a6085714f3e5ecac571ec12d7d4f4a0c5d493e479a44669882f00a
+2026-12-29T09:37:54.6904775Z ACTUAL_HIGH6_MEM 14900588
+2026-12-29T09:37:58.1115039Z ACTUAL_REMOTE_SINGLE_PROCESS {"actual_exit": 1, "wall_s": 3.589, "peak_rss_bytes": 9025310720, "reviewed_limit_bytes": 13500000000, "reason": null, "log": "s1-scope-STRICT.log"}
+2026-12-29T09:37:58.1116389Z ActualCompletePrivateHighRightSingleLiteral679ShapeDonorDec29.lean:34:117: error: Application type mismatch: The argument
+2026-12-29T09:37:58.1117076Z   single
+2026-12-29T09:37:58.1117313Z has type
+2026-12-29T09:37:58.1117778Z   ℕ
+2026-12-29T09:37:58.1118040Z of sort `Type` but is expected to have type
+2026-12-29T09:37:58.1118314Z   deficit a b c % d = 1
+2026-12-29T09:37:58.1118594Z of sort `Prop` in the application
+2026-12-29T09:37:58.1119194Z   actual_original_high_unpaid_single_remainder_has_only_two_or_three_and_small_width_dec29 st ha seven ed cap single
+2026-12-29T09:37:58.2462217Z Traceback (most recent call last):
+2026-12-29T09:37:58.2463611Z   File "/home/runner/work/_temp/h3-r6-exact-shared-u2-physical.Sakp8mtM/first-input/one-actual-remote-rss-bound.py", line 23, in <module>
+2026-12-29T09:37:58.2464930Z     assert ret==0 and reason is None,receipt
+2026-12-29T09:37:58.2465496Z            ^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-29T09:37:58.2466943Z AssertionError: {'actual_exit': 1, 'wall_s': 3.589, 'peak_rss_bytes': 9025310720, 'reviewed_limit_bytes': 13500000000, 'reason': None, 'log': 's1-scope-STRICT.log'}
+2026-12-29T09:37:58.2591433Z ACTUAL_HIGH6_ONE_STAGE_FAILED s1-scope rc=81
+2026-12-29T09:37:58.2631722Z ACTUAL_HIGH6_MEM 14839232
+2026-12-29T09:38:07.4920520Z ACTUAL_REMOTE_SINGLE_PROCESS {"actual_exit": 0, "wall_s": 9.209, "peak_rss_bytes": 9399840768, "reviewed_limit_bytes": 13500000000, "reason": null, "log": "mids2-half-STRICT.log"}
+2026-12-29T09:38:07.5226373Z ACTUAL_HIGH6_EARLY_STRICT_ONLY_NOT_ACCEPTED mids2-half ActualOriginalHighM4Through10DoubleRemainderStockPaid679FromTrueFortiethHalfDec29.olean 2694224 eb91b7add19c5fb6aecdab9d23a7c7c64607a90631ea69e849202152662d314a
+2026-12-29T09:38:07.5243680Z H3_UNACCEPTED_RAW_EARLY_AGGREGATE_BEGIN ActualOriginalHighM4Through10DoubleRemainderStockPaid679FromTrueFortiethHalfDec29.olean 2694224 eb91b7add19c5fb6aecdab9d23a7c7c64607a90631ea69e849202152662d314a 7
+2026-12-29T09:38:07.5245458Z H3_UNACCEPTED_RAW_EARLY_BEGIN ActualOriginalHighM4Through10DoubleRemainderStockPaid679FromTrueFortiethHalfDec29.olean.part000 393216 e21689c98d2a9a6ebb0e065d43a60e52bbbe80bee487c7f2c0f76f36eee13106
+2026-12-29T09:38:07.8488291Z H3_UNACCEPTED_RAW_EARLY_END e21689c98d2a9a6ebb0e065d43a60e52bbbe80bee487c7f2c0f76f36eee13106
+2026-12-29T09:38:07.8489082Z H3_UNACCEPTED_RAW_EARLY_BEGIN ActualOriginalHighM4Through10DoubleRemainderStockPaid679FromTrueFortiethHalfDec29.olean.part001 393216 6e1de7e2e4f20fc9b4bef637637fec6054888503cea217098406e2d80e8ce541
+2026-12-29T09:38:08.1394862Z H3_UNACCEPTED_RAW_EARLY_END 6e1de7e2e4f20fc9b4bef637637fec6054888503cea217098406e2d80e8ce541
+2026-12-29T09:38:08.1395637Z H3_UNACCEPTED_RAW_EARLY_BEGIN ActualOriginalHighM4Through10DoubleRemainderStockPaid679FromTrueFortiethHalfDec29.olean.part002 393216 098cf2691c8a1648d2c6a958bfd9023736ecc806a70a45baaf08b26b0f2e7900
+2026-12-29T09:38:08.4281526Z H3_UNACCEPTED_RAW_EARLY_END 098cf2691c8a1648d2c6a958bfd9023736ecc806a70a45baaf08b26b0f2e7900
+2026-12-29T09:38:08.4282823Z H3_UNACCEPTED_RAW_EARLY_BEGIN ActualOriginalHighM4Through10DoubleRemainderStockPaid679FromTrueFortiethHalfDec29.olean.part003 393216 d6710015db754ef882e9102926a0d4d1a872bc1fdefabc621012239c82541484
+2026-12-29T09:38:08.7327549Z H3_UNACCEPTED_RAW_EARLY_END d6710015db754ef882e9102926a0d4d1a872bc1fdefabc621012239c82541484
+2026-12-29T09:38:08.7328363Z H3_UNACCEPTED_RAW_EARLY_BEGIN ActualOriginalHighM4Through10DoubleRemainderStockPaid679FromTrueFortiethHalfDec29.olean.part004 393216 b0ea65144aa7d1de14881848f335b3cf10981343285653841fad7f60aec0db04
+2026-12-29T09:38:09.0277676Z H3_UNACCEPTED_RAW_EARLY_END b0ea65144aa7d1de14881848f335b3cf10981343285653841fad7f60aec0db04
+2026-12-29T09:38:09.0278475Z H3_UNACCEPTED_RAW_EARLY_BEGIN ActualOriginalHighM4Through10DoubleRemainderStockPaid679FromTrueFortiethHalfDec29.olean.part005 393216 dc9bd6fee3fa65f19ad7244391e8d8f9db1ed00a915af97e693c0b69a72ff274
+2026-12-29T09:38:09.3208404Z H3_UNACCEPTED_RAW_EARLY_END dc9bd6fee3fa65f19ad7244391e8d8f9db1ed00a915af97e693c0b69a72ff274
+2026-12-29T09:38:09.3209223Z H3_UNACCEPTED_RAW_EARLY_BEGIN ActualOriginalHighM4Through10DoubleRemainderStockPaid679FromTrueFortiethHalfDec29.olean.part006 334928 c106848f0b854a82c706060a30bd821e8805622c3703b0dd94aec6d2522aec4f
+2026-12-29T09:38:09.5700887Z H3_UNACCEPTED_RAW_EARLY_END c106848f0b854a82c706060a30bd821e8805622c3703b0dd94aec6d2522aec4f
+2026-12-29T09:38:09.5701709Z H3_UNACCEPTED_RAW_EARLY_AGGREGATE_END ActualOriginalHighM4Through10DoubleRemainderStockPaid679FromTrueFortiethHalfDec29.olean eb91b7add19c5fb6aecdab9d23a7c7c64607a90631ea69e849202152662d314a 7
+2026-12-29T09:38:09.5702357Z ACTUAL_HIGH6_MEM 15038764
+2026-12-29T09:38:11.1494180Z ACTUAL_REMOTE_SINGLE_PROCESS {"actual_exit": 0, "wall_s": 3.583, "peak_rss_bytes": 8983560192, "reviewed_limit_bytes": 13500000000, "reason": null, "log": "mids2-half-TYPE.log"}
+2026-12-29T09:38:11.1495257Z 'RectangularH3.Backwards107.YearEnd.actual_original_high_m4_through10_double_remainder_is_literal679_paid_from_true_fortieth_half_dec29' depends on axioms: [propext,
+2026-12-29T09:38:11.1495770Z  Classical.choice,
+2026-12-29T09:38:11.1495932Z  Quot.sound]
+2026-12-29T09:38:11.1569645Z ACTUAL_HIGH6_MEM 14796936
+2026-12-29T09:38:20.3533882Z ACTUAL_REMOTE_SINGLE_PROCESS {"actual_exit": 0, "wall_s": 9.176, "peak_rss_bytes": 8735330304, "reviewed_limit_bytes": 13500000000, "reason": null, "log": "mids2-half-K.log"}
+2026-12-29T09:38:20.3534894Z replaying ActualOriginalHighM4Through10DoubleRemainderStockPaid679FromTrueFortiethHalfDec29
+2026-12-29T09:38:21.1570597Z ACTUAL_HIGH6_NEW_ACCEPTED_UNIT mids2-half 685928 62c6c8902afd0e4fdb9b0da51006fd85946b6962e4a43272e3be286774073778 {"actual_accepted": true, "phase": "mids2-half", "module": "ActualOriginalHighM4Through10DoubleRemainderStockPaid679FromTrueFortiethHalfDec29", "raw_sha": "eb91b7add19c5fb6aecdab9d23a7c7c64607a90631ea69e849202152662d314a", "raw_bytes": 2694224, "strict_exit0": true, "exact_type_axiom_exit0": true, "independent_K_exit0": true, "per_exact_root_axioms": {"RectangularH3.Backwards107.YearEnd.actual_original_high_m4_through10_double_remainder_is_literal679_paid_from_true_fortieth_half_dec29": ["Classical.choice", "Quot.sound", "propext"]}, "actual_parent_c587_sha": "c587fd84a5c230bc2f985b49d3e4dafa661e49979ca9a0b16921997b5402c03d", "actual_small4_scope_sha": "a7ef768bdd2d66562fb614435bebeac5616d7f00dc49334b0b6a9d34a72ed644", "old_proof_replay": false, "official_effect": "new scope donor only, no root update or whole U2 closure or strict cut"}
+2026-12-29T09:38:21.1573521Z H3_ARTIFACT_AGGREGATE_BEGIN H3-Actual-Current-C587-High6-mids2-half-Dec29.tar.xz 685928 62c6c8902afd0e4fdb9b0da51006fd85946b6962e4a43272e3be286774073778 2
+2026-12-29T09:38:21.1574341Z H3_ARTIFACT_BEGIN H3-Actual-Current-C587-High6-mids2-half-Dec29.tar.xz.part000 393216 19b27bafa7ef3e2710a9133592c8d96bcc486743a8b1add2b3910382fd875322
+2026-12-29T09:38:21.5028820Z H3_ARTIFACT_END 19b27bafa7ef3e2710a9133592c8d96bcc486743a8b1add2b3910382fd875322
+2026-12-29T09:38:21.5029457Z H3_ARTIFACT_BEGIN H3-Actual-Current-C587-High6-mids2-half-Dec29.tar.xz.part001 292712 4fe4fb1a9dcf2839c440034ef3b568eb44f777942e20fcd310c9e4efcd26dde5
+2026-12-29T09:38:21.7560769Z H3_ARTIFACT_END 4fe4fb1a9dcf2839c440034ef3b568eb44f777942e20fcd310c9e4efcd26dde5
+2026-12-29T09:38:21.7561446Z H3_ARTIFACT_AGGREGATE_END H3-Actual-Current-C587-High6-mids2-half-Dec29.tar.xz 62c6c8902afd0e4fdb9b0da51006fd85946b6962e4a43272e3be286774073778 2
+2026-12-29T09:38:21.7562193Z ACTUAL_HIGH6_MEM 14781504
+2026-12-29T09:38:28.8560430Z ACTUAL_REMOTE_SINGLE_PROCESS {"actual_exit": 1, "wall_s": 7.667, "peak_rss_bytes": 9299664896, "reviewed_limit_bytes": 13500000000, "reason": null, "log": "mids2-all-STRICT.log"}
+2026-12-29T09:38:28.8561692Z ActualOriginalHighM4Through10AllDoubleRemaindersExcludedBy679AndCompletePrivateDec29.lean:29:33: error: omega could not prove the goal:
+2026-12-29T09:38:28.8562478Z a possible counterexample may satisfy the constraints
+2026-12-29T09:38:28.8563033Z   l ≥ 0
+2026-12-29T09:38:28.8563235Z   k ≥ 0
+2026-12-29T09:38:28.8564397Z   k - l ≥ -1
+2026-12-29T09:38:28.8564631Z   k ≥ 0
+2026-12-29T09:38:28.8564826Z   j ≥ 0
+2026-12-29T09:38:28.8565035Z   j - k ≥ 0
+2026-12-29T09:38:28.8565243Z   i ≥ 1
+2026-12-29T09:38:28.8565458Z   g ≥ 0
+2026-12-29T09:38:28.8565652Z   f ≥ 0
+2026-12-29T09:38:28.8565873Z   f - k + l ≤ -6
+2026-12-29T09:38:28.8566113Z   f + g - h - k + l ≥ 2
+2026-12-29T09:38:28.8566356Z   f + g - i - k + l ≤ 1
+2026-12-29T09:38:28.8566606Z   f + g - k + l ≥ 4
+2026-12-29T09:38:28.8567037Z   e ≥ 14
+2026-12-29T09:38:28.8567316Z where
+2026-12-29T09:38:28.8567566Z  e := ↑a
+2026-12-29T09:38:28.8567755Z  f := ↑(L a b)
+2026-12-29T09:38:28.8567943Z  g := ↑b
+2026-12-29T09:38:28.8568160Z  h := ↑(deficit a b c) / ↑d
+2026-12-29T09:38:28.8568430Z  i := ↑E / ↑d
+2026-12-29T09:38:28.8568671Z  j := ↑(expected a b c)
+2026-12-29T09:38:28.8568997Z  k := ↑(deficit a b c + (2 * d).choose 2 - 1)
+2026-12-29T09:38:28.8569441Z  l := ↑((2 * d).choose 2)
+2026-12-29T09:38:28.8570120Z ActualOriginalHighM4Through10AllDoubleRemaindersExcludedBy679AndCompletePrivateDec29.lean:32:6: error: omega could not prove the goal:
+2026-12-29T09:38:28.8570832Z a possible counterexample may satisfy the constraints
+2026-12-29T09:38:28.8571180Z   o ≥ 0
+2026-12-29T09:38:28.8571394Z   n + o ≥ 1
+2026-12-29T09:38:28.8571607Z   l ≥ 0
+2026-12-29T09:38:28.8571828Z   l - n - o ≥ -1
+2026-12-29T09:38:28.8572014Z   k ≥ 1
+2026-12-29T09:38:28.8572189Z   h ≥ 0
+2026-12-29T09:38:28.8572396Z   h - j - k ≤ -1
+2026-12-29T09:38:28.8572614Z   g ≥ 0
+2026-12-29T09:38:28.8572809Z   f ≥ 0
+2026-12-29T09:38:28.8572991Z   f - g ≥ 7
+2026-12-29T09:38:28.8573215Z   f - g - h ≤ -3
+2026-12-29T09:38:28.8573436Z   f - g - h + i ≤ -1
+2026-12-29T09:38:28.8573668Z   0 ≤ f - g - 2*j ≤ 1
+2026-12-29T09:38:28.8573920Z   f - g - j ≥ 0
+2026-12-29T09:38:28.8574158Z   0 ≤ f - 2*n ≤ 1
+2026-12-29T09:38:28.8574382Z   e ≥ 14
+2026-12-29T09:38:28.8574566Z where
+2026-12-29T09:38:28.8574784Z  e := ↑a
+2026-12-29T09:38:28.8575127Z  f := ↑(deficit a b c)
+2026-12-29T09:38:28.8575381Z  g := ↑(L a b)
+2026-12-29T09:38:28.8575614Z  h := ↑b
+2026-12-29T09:38:28.8575853Z  i := ↑(deficit a b c) / ↑d
+2026-12-29T09:38:28.8576096Z  j := ↑d / 2
+2026-12-29T09:38:28.8576289Z  k := ↑E / ↑d
+2026-12-29T09:38:28.8576516Z  l := ↑(expected a b c)
+2026-12-29T09:38:28.8576958Z  n := ↑(deficit a b c) / 2
+2026-12-29T09:38:28.8577218Z  o := ↑(d.choose 2)
+2026-12-29T09:38:28.9036622Z Traceback (most recent call last):
+2026-12-29T09:38:28.9038131Z   File "/home/runner/work/_temp/h3-r6-exact-shared-u2-physical.Sakp8mtM/first-input/one-actual-remote-rss-bound.py", line 23, in <module>
+2026-12-29T09:38:28.9039245Z     assert ret==0 and reason is None,receipt
+2026-12-29T09:38:28.9039726Z            ^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-29T09:38:28.9040813Z AssertionError: {'actual_exit': 1, 'wall_s': 7.667, 'peak_rss_bytes': 9299664896, 'reviewed_limit_bytes': 13500000000, 'reason': None, 'log': 'mids2-all-STRICT.log'}
+2026-12-29T09:38:28.9169446Z ACTUAL_HIGH6_ONE_STAGE_FAILED mids2-all rc=81
+2026-12-29T09:38:28.9210881Z ACTUAL_HIGH6_MEM 14782668
+2026-12-29T09:38:34.0605447Z ACTUAL_REMOTE_SINGLE_PROCESS {"actual_exit": 0, "wall_s": 5.119, "peak_rss_bytes": 9160093696, "reviewed_limit_bytes": 13500000000, "reason": null, "log": "mids3-plus-STRICT.log"}
+2026-12-29T09:38:34.0890815Z ACTUAL_HIGH6_EARLY_STRICT_ONLY_NOT_ACCEPTED mids3-plus ActualNativeHighCompletePrivate661M4Through10ThreePlusRemainderNonhitDec29.olean 934320 a3024d01b216eef6f4435549095fff78158702e332256bd85acb272f59a5d16c
+2026-12-29T09:38:34.0895112Z H3_UNACCEPTED_RAW_EARLY_AGGREGATE_BEGIN ActualNativeHighCompletePrivate661M4Through10ThreePlusRemainderNonhitDec29.olean 934320 a3024d01b216eef6f4435549095fff78158702e332256bd85acb272f59a5d16c 3
+2026-12-29T09:38:34.0899287Z H3_UNACCEPTED_RAW_EARLY_BEGIN ActualNativeHighCompletePrivate661M4Through10ThreePlusRemainderNonhitDec29.olean.part000 393216 3a7d4d2d52bb382963fe37d838bc0b65dd3b7391c4a464902423f662818191ab
+2026-12-29T09:38:34.8814364Z H3_UNACCEPTED_RAW_EARLY_END 3a7d4d2d52bb382963fe37d838bc0b65dd3b7391c4a464902423f662818191ab
+2026-12-29T09:38:34.8815217Z H3_UNACCEPTED_RAW_EARLY_BEGIN ActualNativeHighCompletePrivate661M4Through10ThreePlusRemainderNonhitDec29.olean.part001 393216 a0c91a19bdfeb2169a4dc5a135ed59de246364ea9b0c4e1f1f57909d6474fd81
+2026-12-29T09:38:35.6260986Z H3_UNACCEPTED_RAW_EARLY_END a0c91a19bdfeb2169a4dc5a135ed59de246364ea9b0c4e1f1f57909d6474fd81
+2026-12-29T09:38:35.6262208Z H3_UNACCEPTED_RAW_EARLY_BEGIN ActualNativeHighCompletePrivate661M4Through10ThreePlusRemainderNonhitDec29.olean.part002 147888 6f3aac1ad238c061b653d1a9cd63fbb606da6bcef3ef08f7fc55c82cc072c907
+2026-12-29T09:38:35.9269500Z H3_UNACCEPTED_RAW_EARLY_END 6f3aac1ad238c061b653d1a9cd63fbb606da6bcef3ef08f7fc55c82cc072c907
+2026-12-29T09:38:35.9270222Z H3_UNACCEPTED_RAW_EARLY_AGGREGATE_END ActualNativeHighCompletePrivate661M4Through10ThreePlusRemainderNonhitDec29.olean a3024d01b216eef6f4435549095fff78158702e332256bd85acb272f59a5d16c 3
+2026-12-29T09:38:35.9270808Z ACTUAL_HIGH6_MEM 14897792
+2026-12-29T09:38:37.7069668Z ACTUAL_REMOTE_SINGLE_PROCESS {"actual_exit": 0, "wall_s": 3.586, "peak_rss_bytes": 9013075968, "reviewed_limit_bytes": 13500000000, "reason": null, "log": "mids3-plus-TYPE.log"}
+2026-12-29T09:38:37.7070727Z 'RectangularH3.Backwards107.YearEnd.actual_original_high_m4_through10_three_plus_remainder_full_private_nonhit_forces_strict_literal_remainder_dec29' depends on axioms: [propext,
+2026-12-29T09:38:37.7071257Z  Classical.choice,
+2026-12-29T09:38:37.7071417Z  Quot.sound]
+2026-12-29T09:38:37.7146314Z ACTUAL_HIGH6_MEM 14765572
+2026-12-29T09:38:45.9029078Z ACTUAL_REMOTE_SINGLE_PROCESS {"actual_exit": 0, "wall_s": 8.168, "peak_rss_bytes": 8763441152, "reviewed_limit_bytes": 13500000000, "reason": null, "log": "mids3-plus-K.log"}
+2026-12-29T09:38:45.9030866Z replaying ActualNativeHighCompletePrivate661M4Through10ThreePlusRemainderNonhitDec29
+2026-12-29T09:38:46.1907396Z ACTUAL_HIGH6_NEW_ACCEPTED_UNIT mids3-plus 250528 c5f75302be40d025b7402f41b4a1fc726e18790c5ff04ca810c65d988bbcd469 {"actual_accepted": true, "phase": "mids3-plus", "module": "ActualNativeHighCompletePrivate661M4Through10ThreePlusRemainderNonhitDec29", "raw_sha": "a3024d01b216eef6f4435549095fff78158702e332256bd85acb272f59a5d16c", "raw_bytes": 934320, "strict_exit0": true, "exact_type_axiom_exit0": true, "independent_K_exit0": true, "per_exact_root_axioms": {"RectangularH3.Backwards107.YearEnd.actual_original_high_m4_through10_three_plus_remainder_full_private_nonhit_forces_strict_literal_remainder_dec29": ["Classical.choice", "Quot.sound", "propext"]}, "actual_parent_c587_sha": "c587fd84a5c230bc2f985b49d3e4dafa661e49979ca9a0b16921997b5402c03d", "actual_small4_scope_sha": "a7ef768bdd2d66562fb614435bebeac5616d7f00dc49334b0b6a9d34a72ed644", "old_proof_replay": false, "official_effect": "new scope donor only, no root update or whole U2 closure or strict cut"}
+2026-12-29T09:38:46.1911445Z H3_ARTIFACT_BEGIN H3-Actual-Current-C587-High6-mids3-plus-Dec29.tar.xz 250528 c5f75302be40d025b7402f41b4a1fc726e18790c5ff04ca810c65d988bbcd469
+2026-12-29T09:38:46.4079299Z H3_ARTIFACT_END c5f75302be40d025b7402f41b4a1fc726e18790c5ff04ca810c65d988bbcd469
+2026-12-29T09:38:46.4079740Z ACTUAL_HIGH6_DEPENDENT_NOT_STARTED mid-scope requires s1-scope,mids2-all,mids3-plus
+2026-12-29T09:38:46.4080109Z ACTUAL_HIGH6_FINAL_PHASE_STATE s1-arithmetic actual
+2026-12-29T09:38:46.4080359Z ACTUAL_HIGH6_FINAL_PHASE_STATE s1-scope failed
+2026-12-29T09:38:46.4080607Z ACTUAL_HIGH6_FINAL_PHASE_STATE mids2-half actual
+2026-12-29T09:38:46.4080884Z ACTUAL_HIGH6_FINAL_PHASE_STATE mids2-all failed
+2026-12-29T09:38:46.4081141Z ACTUAL_HIGH6_FINAL_PHASE_STATE mids3-plus actual
+2026-12-29T09:38:46.4081388Z ACTUAL_HIGH6_FINAL_PHASE_STATE mid-scope blocked
+2026-12-29T09:38:46.4094059Z ##[error]Process completed with exit code 1.
+2026-12-29T09:38:46.4141304Z ##[group]Run set -euo pipefail
+2026-12-29T09:38:46.4141580Z [36;1mset -euo pipefail[0m
+2026-12-29T09:38:46.4141772Z [36;1munset GH_TOKEN GITHUB_TOKEN[0m
+2026-12-29T09:38:46.4142007Z [36;1mpython3 - "$RUNNER_TEMP" "$GITHUB_OUTPUT" <<'PY'[0m
+2026-12-29T09:38:46.4142309Z [36;1mimport pathlib,tarfile,hashlib,json,shutil,sys[0m
+2026-12-29T09:38:46.4142704Z [36;1mW=pathlib.Path(sys.argv[1]);O=pathlib.Path(sys.argv[2]);D=W/'actual-c587-high6-accepted-exact';D.mkdir()[0m
+2026-12-29T09:38:46.4143073Z [36;1mH=lambda b:hashlib.sha256(b).hexdigest()[0m
+2026-12-29T09:38:46.4143283Z [36;1mkept=[][0m
+2026-12-29T09:38:46.4143554Z [36;1mphases=['s1-arithmetic','s1-scope','mids2-half','mids2-all','mids3-plus','mid-scope'][0m
+2026-12-29T09:38:46.4143871Z [36;1mfor phase in phases:[0m
+2026-12-29T09:38:46.4144125Z [36;1m p=W/('H3-Actual-Current-C587-High6-'+phase+'-Dec29.tar.xz')[0m
+2026-12-29T09:38:46.4144393Z [36;1m if not p.exists():continue[0m
+2026-12-29T09:38:46.4144634Z [36;1m b=p.read_bytes()[0m
+2026-12-29T09:38:46.4144826Z [36;1m with tarfile.open(p,'r:xz')as t:[0m
+2026-12-29T09:38:46.4145220Z [36;1m  n=t.getnames();assert len(n)==len(set(n))and all(m.isfile()and pathlib.Path(m.name).name==m.name for m in t.getmembers())[0m
+2026-12-29T09:38:46.4145630Z [36;1m  x={n:t.extractfile(n).read()for n in n}[0m
+2026-12-29T09:38:46.4145935Z [36;1m sums={n:h for h,n in(l.split('  ',1)for l in x['SHA256SUMS'].decode().splitlines())}[0m
+2026-12-29T09:38:46.4146331Z [36;1m assert set(sums)|{'SHA256SUMS'}==set(x) and all(H(x[n])==h for n,h in sums.items())[0m
+2026-12-29T09:38:46.4146913Z [36;1m r=json.loads(x['ACTUAL-RECEIPT.json']);plan=json.loads(x['HIGH6-EXECUTION-PLAN.json'])[0m
+2026-12-29T09:38:46.4147293Z [36;1m step=next(s for s in plan['steps']if s['phase']==phase)[0m
+2026-12-29T09:38:46.4147700Z [36;1m assert step['module']==r['module'] and set(step['roots'])=={n.rsplit('.',1)[-1]for n in r['per_exact_root_axioms']}[0m
+2026-12-29T09:38:46.4148284Z [36;1m assert r['actual_accepted'] and r['strict_exit0'] and r['exact_type_axiom_exit0'] and r['independent_K_exit0'] and not r['old_proof_replay'][0m
+2026-12-29T09:38:46.4148855Z [36;1m assert r['actual_parent_c587_sha']=='c587fd84a5c230bc2f985b49d3e4dafa661e49979ca9a0b16921997b5402c03d'[0m
+2026-12-29T09:38:46.4149361Z [36;1m assert all(set(v)<={'propext','Classical.choice','Quot.sound'}for v in r['per_exact_root_axioms'].values())[0m
+2026-12-29T09:38:46.4149822Z [36;1m assert H(x[r['module']+'.olean'])==r['raw_sha'] and len(x[r['module']+'.olean'])==r['raw_bytes'][0m
+2026-12-29T09:38:46.4150145Z [36;1m shutil.copyfile(p,D/p.name)[0m
+2026-12-29T09:38:46.4150460Z [36;1m kept.append({'archive':p.name,'bytes':len(b),'sha256':H(b),'members':len(x),'receipt':r})[0m
+2026-12-29T09:38:46.4151097Z [36;1m(D/'VERIFIED-ACTUAL-HIGH6-NEW-STAGES-ONLY.json').write_text(json.dumps({'actual_accepted':kept,'official_root_mutation':False},indent=2)+'\n')[0m
+2026-12-29T09:38:46.4151624Z [36;1mwith O.open('a')as o:o.write('ready='+str(int(bool(kept)))+'\n')[0m
+2026-12-29T09:38:46.4151940Z [36;1mprint('ACTUAL_HIGH6_ACCEPTED_COUNT',len(kept),flush=True)[0m
+2026-12-29T09:38:46.4152176Z [36;1mPY[0m
+2026-12-29T09:38:46.4730551Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-29T09:38:46.4730873Z env:
+2026-12-29T09:38:46.4731080Z   CAPSULE_ID: u2-native-actual-c587-high6-mid-scope-r3
+2026-12-29T09:38:46.4731367Z   CAPSULE_COMMIT: fa1ce23aa7c8fdd67d11aea6c58d9f4231560f1e
+2026-12-29T09:38:46.4732002Z   CAPSULE_PATH: Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/capsule-native-actual-c587-high6-mid-scope-r3-id-bridge-only-dec29.sh
+2026-12-29T09:38:46.4732753Z   CAPSULE_SHA: d30ff06936ba05df0a2040a7aa3f306b6abfcd6d039c4a84e167ca2bd17955dd
+2026-12-29T09:38:46.4733046Z ##[endgroup]
+2026-12-29T09:38:46.6441541Z ACTUAL_HIGH6_ACCEPTED_COUNT 3
+2026-12-29T09:38:46.6613031Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-29T09:38:46.6613350Z with:
+2026-12-29T09:38:46.6613539Z   name: h3-native-c587-high6-accepted-52492089796
+2026-12-29T09:38:46.6613884Z   path: /home/runner/work/_temp/actual-c587-high6-accepted-exact
+2026-12-29T09:38:46.6614160Z   if-no-files-found: error
+2026-12-29T09:38:46.6614348Z   retention-days: 2
+2026-12-29T09:38:46.6614511Z   compression-level: 0
+2026-12-29T09:38:46.6614674Z   overwrite: false
+2026-12-29T09:38:46.6614836Z   include-hidden-files: false
+2026-12-29T09:38:46.6615014Z   archive: true
+2026-12-29T09:38:46.6615183Z env:
+2026-12-29T09:38:46.6615369Z   CAPSULE_ID: u2-native-actual-c587-high6-mid-scope-r3
+2026-12-29T09:38:46.6615646Z   CAPSULE_COMMIT: fa1ce23aa7c8fdd67d11aea6c58d9f4231560f1e
+2026-12-29T09:38:46.6616336Z   CAPSULE_PATH: Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/capsule-native-actual-c587-high6-mid-scope-r3-id-bridge-only-dec29.sh
+2026-12-29T09:38:46.6617252Z   CAPSULE_SHA: d30ff06936ba05df0a2040a7aa3f306b6abfcd6d039c4a84e167ca2bd17955dd
+2026-12-29T09:38:46.6617546Z ##[endgroup]
+2026-12-29T09:38:48.2178943Z With the provided path, there will be 4 files uploaded
+2026-12-29T09:38:48.2183269Z Artifact name is valid!
+2026-12-29T09:38:48.2183674Z Root directory input is valid!
+2026-12-29T09:38:48.6752603Z Uploading artifact: h3-native-c587-high6-accepted-52492089796.zip
+2026-12-29T09:38:48.6778392Z Beginning upload of artifact content to blob storage
+2026-12-29T09:38:49.6180105Z Uploaded bytes 1147770
+2026-12-29T09:38:49.7035916Z Finished uploading artifact content to blob storage!
+2026-12-29T09:38:49.7036820Z SHA256 digest of uploaded artifact is 468d5156b3f40b5363613b16cf80cc2c3154796a4a08484a77a1e3eca4ca315f
+2026-12-29T09:38:49.7037564Z Finalizing artifact upload
+2026-12-29T09:38:50.2599594Z Artifact h3-native-c587-high6-accepted-52492089796 successfully finalized. Artifact ID 18133505744
+2026-12-29T09:38:50.2600753Z Artifact h3-native-c587-high6-accepted-52492089796 has been successfully uploaded! Final size is 1147770 bytes. Artifact ID is 18133505744
+2026-12-29T09:38:50.2603713Z Artifact download URL: https://github.com/miracleyacchi-lab/open-math-research/actions/runs/52492089796/artifacts/18133505744
+2026-12-29T09:38:50.2744077Z Cleaning up orphan processes
