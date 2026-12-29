@@ -201,3 +201,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0270 1e48ca300bdf7f9cd2ba32b2685be90541322e21 structural161 wide draft. 0271 half adaptive constant1000 candidate.
 
 - 0271 639bd1d9eaa10841209dab379cc65f740540d1a6 adaptive1000 candidate. 0272 independent mixed-radix queue/deep balanced corroboration and exact a3 reduction.
+
+- 0272 8e96357c1f57fd9290a12aa6eb8c987e1eca257d independent deep balance/queue corroboration and a3 sufficiency. 0273 arbitrary H second-order graph root independent proof PASS.
