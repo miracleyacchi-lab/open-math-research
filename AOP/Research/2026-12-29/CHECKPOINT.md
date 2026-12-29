@@ -1,2 +1,2 @@
-# Checkpoint 0203
-New candidate manuscripts: c=bj+2 narrow largeBJ all signs/all rooms (row-projection Hall proof now supplied), t1–6 threshold4000 actual circular-interval flow, even two-small-factor selected-core all high and nonbinary low. Independent audits pending; no global proof.
+# Checkpoint 0204
+Independent off-divisible all signs narrow broad-size family c=bj+2,b≥20,j≥3 all rooms. Additional mixed, q1, ell2 and early-threshold drafts archived separately. No full AOP/Lean.
