@@ -80,3 +80,5 @@ Verified arbitrary-a true floor band a≥4000,b≥a,16≤t,c<2b; controlled smal
 04:45 JST any six or more fixed small factors of arbitrary vector dimensions ≥2, two further axes a and a+δ, all expected ranks when a≥K_W(δ+1)^2 for all integer δ≥0. Independent mathematical PASS. Full AOP remains open.
 
 04:47 JST even fixed dense smaller product q=M/2≥w²+3w+3, at least two small factors, uniform quadratic all gaps/all ranks now independent PASS without eligible-child condition. Global AOP open.
+
+04:52 JST arbitrary fixed W with FIVE or more small factors each dimension≥2, every δ≥0 and a≥K_W(δ+1)^2 expected ALL ranks, independent mathematical PASS (previous six-factor threshold superseded). Also elementary exact three-factor inclusive endpoint and entire unbalanced rank/defect law rederived, min2 all formats. Whole AOP remains open.

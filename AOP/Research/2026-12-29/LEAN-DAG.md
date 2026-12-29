@@ -133,3 +133,5 @@ Pooled arbitrary widths S≥3h+3, m≥4 actual base factors, independent PASS. A
 04:45 JST independent full quadratic synthesis ell≥6 arbitrary dims≥2 (even two-factor large/small core, odd pair nearhalf actual axial, exact child A split, dense endpoint and binary). No dense corner dependency. Six fixed odd-b next-seam projected/local/cross literal GF1009 replay 6/6; candidate theorem pending full chart audit. These are mathematical source/certificates, not formal Lean.
 
 04:47 JST dense even actual n2/corner no eligible child independent PASS; all integer high remainder q parity by 6D cap, true separate leakage outputs. Six next-seam fixed motifs independently reconstructed using different columnwise finite-field elimination all ranks match. Concentrated partial-width draft and five-factor candidate pending, no Lean.
+
+04:52 JST independent PASS arbitrary ell≥5 quadratic all gaps, exact min7 fixed nearhalf closes remaining all7 low. Root independent known 3factor endpoint/unbalanced quotient formula, no prior V24 dependency for endpoint. p2 next-seam ceiling source and general odd ell≥3 conditional extension archived, not accepted. No Lean.
