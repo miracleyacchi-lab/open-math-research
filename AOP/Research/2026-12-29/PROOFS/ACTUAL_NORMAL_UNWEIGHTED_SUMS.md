@@ -1,0 +1,48 @@
+# Exact unweighted sums of actual Segre normal spaces
+
+AOP three-factor research, 29 December 2026. This follows from ALL_K_MATCHED_NORMAL_BANDS.md, which is a paper proof pending independent validation, not a Lean theorem. Below, k is the number of selected normal spaces, NOT the tensor order. This is an actual common-pair theorem; it does not establish the general weighted Gale statement or the full AOP conjecture.
+
+## Statement and interpretation
+
+Let k>=3, a,b>=k, and k<=r<=(a-1)(b-1). Over C let (x_i,y_i) be r general actual pairs, W=span{x_i tensor y_i}, V=W^perp, N_i={F in V:F(x_i,-)=F(-,y_i)=0}, L=a+b-2, D=ab-r and q=D-L. Then for EVERY k-element subset I of marks,
+
+dim sum_{i in I} N_i = min(D,kq).
+
+In the range kq<=D this means that the selected spaces are independent, and in the range kq>=D it means that they span their full actual common V. The notation and generic-dimension proofs are as in THREE_NORMAL_FLOOR.md. We first produce one actual witness for a single designated subset; normal dimensions and independence/sum dimension are Zariski-open via rational Gaussian kernel charts, and labels can be permuted. Intersect finitely many nonempty opens on one true factor space to obtain every subset simultaneously. No claim is made that a single specially designed numerical configuration satisfies all subsets.
+
+## 1. Reduce to the two possible dimensions of q adjacent to the matched threshold
+
+Write L=(k-1)q0+s with 0<=s<k-1. If s=0, the matched theorem gives the result at q0 and we apply the monotonicity below. If s>0, it is enough to prove independent normals at q=q0 and spanning normals at q=q0+1. Indeed kq<=D iff (k-1)q<=L. For independent normals, add further generic scalar marks while keeping the distinguished subset: V and N_i shrink by intersection, which preserves linear independence of the k spaces. They have the intended smaller q by generic evaluations. For spanning normals, delete scalar marks outside that subset. If t marks were deleted, the V dimension and each N_i dimension increase by t generically. Each grown N_i meets the old V in the old N_i and thus surjects onto V_new/V_old by rank-nullity. The old sum was all old V, so the grown sum is all new V. These arguments take place over a common generic family; no earlier occurrence is replayed or counted as a new original full proof.
+
+For s>0 choose a0,b0>=k by subtracting s total dimensions in any proportions from a,b. This is possible since a-k+b-k = (q0-2)(k-1)+s >= s. The matched theorem supplies an old actual configuration on A0 tensor B0 with normalized first k pairs (e_i,f_i), scalar products independent, and normals of dimension q0 in direct sum equal to V0. We will add back the s dimensions, checking the new scalar rank and all designated normal dimensions exactly. At each rank in this argument r>=k is satisfied: ab-L-floor(L/(k-1)) and ab-L-ceil(L/(k-1)) are increasing in each argument on a,b>=k and at a=b=k equal k(k-2)>=k.
+
+## 2. A zero-increment lane for q (independence side)
+
+Suppose the next increase is a direct summand U of dimension m on the A axis. Keep all old marks in their old coordinates. Add every coordinate pair of U with all unmarked B columns (all coordinates outside span of the k f_i). For each basis u_l of U, add (u_l, f_i-f_1) for i=2,...,k. On the new lane U tensor B the only free form values are a common U^* across the k distinguished columns. Thus V gains m dimensions, and any distinguished N_i gains no new directions because killing column f_i kills the entire lane. The old normals remain independent. Number of added rank-one equations is m(b-k)+m(k-1)=m(b-1), equal to lane ambient dimension mb minus m, so scalar rank is still exactly the number of marks. This is a genuine q unchanged transformation since both L and D increase by m. On the B axis transpose. Add back both parts of s this way for q=q0. This proves independence.
+
+## 3. A one-increment lane for q on one axis (spanning side)
+
+If all s dimensions are added on a single axis, suppose it is A with a new summand U of dimension m=s. If split as two positive increments, use this lemma on one axis first. Keep old marks and anchor U tensor B_unmarked by coordinate pairs. Choose m+1 vectors v_j in U any m of which form a basis, for example a basis plus its sum. Assign each of the k distinct distinguished marked columns a class c(i) in a surjection to {1,...,m+1}; this is possible because m+1<=k. For each j, pick one column i0 among those with c(i)≠j; enforce that F(v_j,f_i) has a common value z_j across all columns i with c(i)≠j by adding actual pairs (v_j,f_i-f_i0) for all such i≠i0.
+
+Each marked column is now determined uniquely by the m values z_j with j≠c(i) and those values are unconstrained overall. The lane therefore has dimension m+1. All added equations are independent: there are m(b-k) anchors and km-(m+1) equalities, exactly mb-(m+1), so the new products are independent with the old products. The first k distinguished normals become old N_i direct sum the coordinate line z_{c(i)}; their sum spans the new V, and each normal gains one dimension. Along the B axis use the transpose. Since L increases by m and D by m+1, this realizes q=q0+1 in the one-axis case. No old and new parameters have been detached after this actual specialization.
+
+## 4. Spanning when the s added dimensions are split
+
+If both axes increase, let their positive parts be s_A,s_B (sum s). First grow B by s_B using the transpose of step 3. V now splits into V0 and a lane W_B living in the old marked A rows and the new B coordinates. For each i, the normal is old N_i direct sum a new line ell_{c(i)} in W_B. In a class with multiple i, the same nonzero line appears in all its normals. There are k-(s_B+1) independent difference relations coming from these copies. Choose a representative i_j in each class j; for each other i the relation has tuple +ell_j in component i, -ell_j in component i_j, zero elsewhere, taking one fixed nonzero vector per line. These are independent because each nonrepresentative has its own component. Since s_A+s_B=s<=k-2, there are at least s_A such relations.
+
+Choose f0 in the new B-axis summand so that every bilinear form ell_j has a nonzero restriction ell_j(-,f0); simultaneous existence follows by avoiding finitely many proper linear subspaces. Complete f0 and the marked f_i to a basis on the current B axis. Add U of dimension s_A to A, keep all old marks, and anchor by coordinate pairs on U tensor the complementary B space outside span of the marked columns and f0. For each U basis vector u_l and each i=1,...,k, add the actual single pair
+(u_l-v_li, f_i-f0), with v_li old A vectors to be chosen.
+
+For the new conormal, keep F on the old A rows and set H_l=F'(u_l,f0) freely. Its values on all the other non-anchored cells are fixed by the equations
+F'(u_l,f_i)-H_l = F(v_li,f_i-f0).
+Thus the ambient conormal is V⊕C^{s_A}, with independent added scalar equations as before: s_A(b_current-k-1) anchors plus s_A k equations, total s_A(b_current-1). Each old N_i lifts as a graph over itself: its old constraints remain, and forcing column f_i to vanish on U sets H_l=F_i(v_li,f0) using F_i(-,f_i)=0. Therefore no q increase occurs in this second growth, and the lifted normal dimensions are exactly q0+1.
+
+The projection of the sum of these lifted graphs onto old V is onto, since the old normals span it. Its intersection with the new H-axis contains the images of the difference relations from step 3. Their new images have l-th coordinate
+ell_j(v_li-v_l i_j, f0).
+Set the v_l i_j of every representative to zero. For every selected nonrepresentative i, the evaluation ell_j(-,f0) is not zero, so choose its v_li independently to map one of s_A selected difference relations to the desired coordinate basis vector in H. This specifies actual first factors, not free matrix entries. The old projection and the new H-axis are both filled; hence the total span is the full new V. This covers the split case at q=q0+1. Together with Section 1 it completes the theorem. QED.
+
+## 5. Implication for the exact weighted Gale map, and its limit
+
+At c<r with h=r-c, choosing G columns supported in coordinate bins gives a genuine actual tensor configuration if all bins are nonempty. Let g_+=ceil(D/q) and g_-=floor(D/q), and assume bin size under consideration is at most min(a,b). Our result guarantees an onto Phi_G if h*g_+<=r (choose g_+ labels per bin); it guarantees an injective Phi_G if r<=h*g_- (assign at most g_- to each bin). For g=1, generic normal dimension is already exact; g=2 requires the separate two-normal formula, since two actual normals have generic intersection dimension max(0,(a-2)(b-2)-(r-2)). The general unweighted theorem above only licenses the g>=3 application; if some bins have size 1 or 2 they may be treated as subfamilies of an independent k>=3 set when such a set exists. For onto with large bins one can add extra labels after a spanning set has been selected; they do not affect onto-ness. Cases where the bin count/capacity inequality fails are not proved by this result.
+
+In particular generality of unweighted sums alone cannot prove a mixed weighted map has maximal rank. Even abstract planes N_1,N_2,N_3 in a 3-dimensional space with a common line and pairwise distinct otherwise have all unweighted sums of expected dimensions, but for h=2 a common-line vector times a nonzero element of ker(G) gives a kernel in the weighted map. The genuine Segre mixed weights still require further geometric input. This establishes a useful exact old-normal result and isolates the rounding and large-bin gaps rather than silently discarding them.
