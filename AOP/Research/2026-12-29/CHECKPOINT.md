@@ -1,2 +1,2 @@
-# Checkpoint 0215
-New canonical14, signed exact-contact shoulder, full long-third threshold1000 source. Root checked numerical assembly, independent actual geometry audits pending. No promotion from candidate.
+# Checkpoint 0216
+Independent full c=bj+2,b≥1,j≥3 all signs/rooms under exact stated broad chart gates. Arbitrary multi-shared all-residue structural manuscript archived candidate only. No global AOP/Lean.
