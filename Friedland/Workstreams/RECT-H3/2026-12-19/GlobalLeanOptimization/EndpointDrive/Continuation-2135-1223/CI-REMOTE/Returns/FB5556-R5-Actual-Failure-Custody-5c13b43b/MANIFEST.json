@@ -1,0 +1,54 @@
+{
+  "status": "exact original R5 failure artifact and logs; no acceptance",
+  "name": "H3-FB5556-R5-Actual-Closed20-Native-Import-Collision-Exact-Original-Failure-Artifact-Log-Custody-Dec29.tar.xz",
+  "bytes": 553924,
+  "sha256": "5c13b43bc98c8a7d6a7ebc66e8df714546e63eb9952e3eb4d6ba463ff1d573cc",
+  "library_file_id": "libfile_fde3_f-b02a1dc8c8908191bfba347333eb6c7a_d793ecd50af08191a0a41d7e23b43661",
+  "file_id": "file_00000000e3bc921295e62d298ec83a7d",
+  "library_independent_exact_whole_and_inner45_plus4": true,
+  "parts": [
+    {
+      "path": "part-01.bin",
+      "bytes": 80000,
+      "sha256": "8480c313d5b1c269b76fdc42735b742d193ad90b8c6b711a307d493543ec4124",
+      "blob": "aa3255c5feafcaab7be9abd66110a236a5f8ae2c"
+    },
+    {
+      "path": "part-02.bin",
+      "bytes": 80000,
+      "sha256": "33d8eb1dc9401541184037a24aa713291bcae0545c73e8d7f37bf3bbf03048ce",
+      "blob": "ad3e25f5afb59fd2f535b37dd3b99f05fe0d6b7f"
+    },
+    {
+      "path": "part-03.bin",
+      "bytes": 80000,
+      "sha256": "c76a51034c6fb75c5f735c8a4f5171bc2b8314e2278fe82bbdd66d4e9c00f529",
+      "blob": "ee50de3bb6821b16c2a14bb4c3e556959592d5c9"
+    },
+    {
+      "path": "part-04.bin",
+      "bytes": 80000,
+      "sha256": "bc8a0fedf2642cff0982257fe91eaf021ead06594330613397599c11bd41f77d",
+      "blob": "91989aa558e655f5fd973ea2c0e53b859793a716"
+    },
+    {
+      "path": "part-05.bin",
+      "bytes": 80000,
+      "sha256": "0952994e466b3ec25d846bf52e63024d266a9c9d80184dafca88b6709062f645",
+      "blob": "10f1379a839b28bbc23f6e028bbbe2480041de0e"
+    },
+    {
+      "path": "part-06.bin",
+      "bytes": 80000,
+      "sha256": "2a965c39b1a3cef2d80d4294c87e61fd2174cc9c396326a015451bd81d8b3ad8",
+      "blob": "aaf1c8cb3deeda42d75cbae58538c08b5704b7fd"
+    },
+    {
+      "path": "part-07.bin",
+      "bytes": 73924,
+      "sha256": "1cf2e42a761ac1f214adbf93781af221394ca12d7db912f29c4a6065a1e66b9d",
+      "blob": "75cf158658a2ab8eac6dacaada8df55f852cfd4d"
+    }
+  ],
+  "restore": "Download ordered exact binary Git parts, verify bytes SHA256 and Git blob SHA1 each, concatenate lexicographic part-NN to original archive, verify whole SHA; internal SHA256SUMS and original-artifact 45 member hashes."
+}
