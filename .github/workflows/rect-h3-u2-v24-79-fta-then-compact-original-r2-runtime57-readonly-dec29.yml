@@ -1,0 +1,51 @@
+name: H3 U2 V24 exact FTA then compact four original incidence read-only R2 runtime57
+on:
+  push:
+    branches:
+      - research/rect-h3-global-lean-plan-20261219
+    paths:
+      - Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Triggers/u2-v24-79-fta-first-compact-four-exact-r2-runtime57-once-dec29.txt
+concurrency:
+  group: h3-u2-v24-79-fta-original-compact-readonly-r2-runtime57
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  fta-then-compact-original:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    steps:
+      - name: Exact authorized marker and reviewed launcher
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          unset GH_TOKEN GITHUB_TOKEN
+          test "$GITHUB_REPOSITORY" = miracleyacchi-lab/open-math-research
+          test "$GITHUB_REF_NAME" = research/rect-h3-global-lean-plan-20261219
+          raw=https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 2 --max-time 120 "$raw/$GITHUB_SHA/Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Triggers/u2-v24-79-fta-first-compact-four-exact-r2-runtime57-once-dec29.txt" -o "$RUNNER_TEMP/fta-activation.txt"
+          printf '%s  %s\n' '51bb49cc0f36684813cff9462715c4d7704f579b70889f28363d162028b7ed85' "$RUNNER_TEMP/fta-activation.txt" | sha256sum -c -
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 2 --max-time 120 "$raw/$GITHUB_SHA/Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/launch-exact-FTA-then-compact-R2-57-runtime-no-publisher-dec29.sh" -o "$RUNNER_TEMP/fta-launcher.sh"
+          printf '%s  %s\n' 'eb190c43b0dffcd80426ee75cb813c9419ed51d8299cd4c4a69486482a1283d5' "$RUNNER_TEMP/fta-launcher.sh" | sha256sum -c -
+      - name: Exact load-only old project38 and fixed FTA geometry first, compact four next
+        timeout-minutes: 110
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          bash "$RUNNER_TEMP/fta-launcher.sh"
+      - name: Persist actual accepted results, exact LTAR stock and diagnostics, no publisher
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: actual-u2-v24-79-fta-then-compact-original-r2-runtime57-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/u3-fta-compact-actual/*.tar.xz
+            ${{ runner.temp }}/u3-fta-compact-actual/*.json
+            ${{ runner.temp }}/u3-fta-compact-actual/*.log
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 0

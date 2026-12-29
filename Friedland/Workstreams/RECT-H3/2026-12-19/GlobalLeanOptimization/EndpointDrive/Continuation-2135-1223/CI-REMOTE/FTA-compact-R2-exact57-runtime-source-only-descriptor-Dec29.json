@@ -1,0 +1,72 @@
+{
+  "classification": "SOURCE ONLY observed R1 preproof exact pinned runtime57 correction; old proof source unchanged; no actual math or official mutation",
+  "original_archive_sha256": "0b82f1bc389aa4bb7cd425968861018662b6d989863746a6fc964b49b60358d5",
+  "original_source_immutable_commit": "2e433db35cdbad3a613b85e66e9fe5f283b584e3",
+  "patch": {
+    "name": "H3-U2-V24-79-Exact-FTA-Compact-R2-Only57-Pinned-Runtime-Headers-Observed-Preproof-Patch-SourceOnly-Dec29.tar.xz",
+    "path": "Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/H3-U2-V24-79-Exact-FTA-Compact-R2-Only57-Pinned-Runtime-Headers-Observed-Preproof-Patch-SourceOnly-Dec29.tar.xz",
+    "sha256": "4223798f991520dd4bb8c9e6adf5cc33143a1d631b53402a137f9370c23659cc",
+    "bytes": 25516,
+    "members": 6,
+    "blob": "45c19c6a16fe5b2457ed953a930b1aefb1ff0c23"
+  },
+  "launcher": {
+    "name": "launch-exact-FTA-then-compact-R2-57-runtime-no-publisher-dec29.sh",
+    "path": "Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/launch-exact-FTA-then-compact-R2-57-runtime-no-publisher-dec29.sh",
+    "sha256": "eb190c43b0dffcd80426ee75cb813c9419ed51d8299cd4c4a69486482a1283d5",
+    "bytes": 14281,
+    "blob": "31ff9c1bcbb07813f642d5d54457537347a87c97"
+  },
+  "workflow": {
+    "name": "rect-h3-u2-v24-79-fta-then-compact-original-r2-runtime57-readonly-dec29.yml",
+    "path": ".github/workflows/rect-h3-u2-v24-79-fta-then-compact-original-r2-runtime57-readonly-dec29.yml",
+    "sha256": "4ca5301c1691cfcb13e05340b02b4d55df82c4d13a585971d747401066c1c7d6",
+    "bytes": 2836,
+    "blob": "af9a520746e86c96c9af3723a8e143daa2087957"
+  },
+  "activation": {
+    "path": "Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Triggers/u2-v24-79-fta-first-compact-four-exact-r2-runtime57-once-dec29.txt",
+    "literal": "u2-v24-79-fta-first-compact-four-exact-r2-runtime57-dec29\npatch-sha256 4223798f991520dd4bb8c9e6adf5cc33143a1d631b53402a137f9370c23659cc\noriginal-sha256 0b82f1bc389aa4bb7cd425968861018662b6d989863746a6fc964b49b60358d5\nno-root-change\n",
+    "sha256": "51bb49cc0f36684813cff9462715c4d7704f579b70889f28363d162028b7ed85"
+  },
+  "diagnostic": {
+    "status": "SOURCE ONLY R2 preproof runtime allowlist correction exclusively; R1 no theorem begun",
+    "original_source_archive_sha256": "0b82f1bc389aa4bb7cd425968861018662b6d989863746a6fc964b49b60358d5",
+    "original_source_immutable_git": "2e433db35cdbad3a613b85e66e9fe5f283b584e3",
+    "old_verifier_sha256": "bbbf7f890a203b36542d78c77f1ecda3b31f7059b526bdb4fc1472a543389a35",
+    "new_verifier_sha256": "1bf4f1f2a3c08774fdbae9126d06941a5ab7f1444f1fc7bd7f55dd886cb9c5db",
+    "changed_only": [
+      "exact 57 verified original runtime header closure in allowed set",
+      "actual runtime six facet/header checks and explicit receipt",
+      "Mathlib869+1 unchanged, old project38 unchanged, all five proof source unchanged"
+    ],
+    "runtime_metadata_sha256": "0a8a4b88e92bbeaac1270ec8cb57c3d3e970163c8fc3cca95b35b3324d66a99f",
+    "R1_auth_log_sha256": "cf002c4711ebc90fa415eb9998da00036d4d9d9f4fdaad7b73bb12cabd882bcb",
+    "R1_artifact_id": 18147544149,
+    "R1_artifact_sha256": "7f389bbe9b07aef486d19519b66832cf4bc072ff91c7ae39634582e37a31db5b",
+    "R1_artifact_local_materialization": "scope_violation 403; not bypassed; auth job log and metadata preserved. No proof or raw stock acceptance."
+  },
+  "library": [
+    {
+      "file_id": "file_00000000145491f781d4c815930c7879",
+      "library_file_id": "libfile_fde3_f-6f175142f0688191a2cca10e943537f8_d793ecd50af08191a0a41d7e23b43661",
+      "name": "H3-U2-V24-79-Exact-FTA-Compact-R2-Only57-Pinned-Runtime-Headers-Observed-Preproof-Patch-SourceOnly-Dec29.tar.xz",
+      "bytes": 25516,
+      "exact_separate_cmp": true
+    },
+    {
+      "file_id": "file_000000001eec9212bc6fdbc3ea8b337f",
+      "library_file_id": "libfile_fde3_f-1ec267e021e08191abd19cc9475b9cfc_d793ecd50af08191a0a41d7e23b43661",
+      "name": "launch-exact-FTA-then-compact-R2-57-runtime-no-publisher-dec29.sh",
+      "bytes": 14281,
+      "exact_separate_cmp": true
+    },
+    {
+      "file_id": "file_0000000027b091f792963da840f645c2",
+      "library_file_id": "libfile_fde3_f-b65223f622b08191b4abc18f1e3d2151_d793ecd50af08191a0a41d7e23b43661",
+      "name": "rect-h3-u2-v24-79-fta-then-compact-original-r2-runtime57-readonly-dec29.yml",
+      "bytes": 2836,
+      "exact_separate_cmp": true
+    }
+  ]
+}
