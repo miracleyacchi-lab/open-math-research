@@ -96,3 +96,5 @@ Verified arbitrary-a true floor band a≥4000,b≥a,16≤t,c<2b; controlled smal
 05:06 JST threshold reduced: every ordered strict rectangular balanced three-factor format a≥30000 now true lower critical rank (independent exact arithmetic/physical-source audit). All aspect ratios covered. Prior upper is a separate labelled paper dependency. Full AOP still open.
 
 05:08 JST threshold further reduced to a≥15000 for every strict balanced ordered rectangular three-factor true lower, all aspect ratios, independent PASS. Early t1–6 threshold12000 separately. Whole AOP open.
+
+05:10 JST arbitrary a≥11, fixed 0≤δ=c−b≤a−2, all sufficiently large integers b, every expected rank (new δ=a−3 independent actual proof, prior diagonal all b). Six exact targeted three-small-factor seed matrices independently reconstructed and transferred in stated scopes, total even ell3 still separate. AOP global open.

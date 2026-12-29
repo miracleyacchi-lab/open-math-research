@@ -71,3 +71,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0193 ab78369e2b7d0b0ace3b9841dc636032af641dd6 concentrated all-d independent PASS,14/14. 0194 e4f936ed04c6cd084af6ea49b987c85ba76ed305 threshold12k/15k drafts,8/8. 0195 independent a≥30000 full long-third assembly + q1 odd-a even-b two-scale draft, ledgers.
 
 - 0195 d2d8c399cd43dd21462b3e5666ae4d1379dd7998 independent full a≥30000 lower and q1 probe draft,16/16 (sequential blob retry after precommit failure). 0196 independent all a≥15000 strict lower threshold and early12000, ledger.
+
+- 0196 c4330313f51aef023edae8fa5381e391d09f6d0a independent all a≥15000 strict lower and early12000;14/14 after two stale live rereads verified exact. 0197 next-seam δ=a−3 all parity independent PASS, six targeted ell3 literal certificates/root replay and exact transfer review, ledger.

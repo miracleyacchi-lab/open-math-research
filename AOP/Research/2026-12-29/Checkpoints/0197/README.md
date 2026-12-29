@@ -1,0 +1,100 @@
+# AOP secant defectivity research — 2026-12-29
+
+Goal: resolve Abo–Ottaviani–Peterson Questions 6.3 and 6.6 for Segre varieties over C, then formalize rigorously in Lean. This is a research checkpoint, not a claimed resolution. No paper submission, no PR, no modifications to H3's paused branch. Distinguish known/reference, reconstructed mathematical theorem, new lemma with full proof, conditional route, and genuinely open obligation. No numerical heuristic is a proof.
+
+## Normalization
+For sorted vector dimensions d_i≥2, k≥3, let N=∏d_i and D=1+∑(d_i−1). The expected affine-cone dimension of the r-secant is min(N,rD); projective dimension is one less for r≥1. Let J be the derivative of the polynomial map (x_{ij}) ↦ ∑_{i=1}^r⊗_j x_{ij}. Over C, generic Jacobian rank equals the dimension of its image closure. For nonexceptional formats it suffices to prove maximal rank at floor(N/D) (full rD) and ceil(N/D) (full N); subset and superset of a successful configuration extend respectively to all smaller/larger ranks. In a perfect format these coincide. An upper-rank proof does NOT alone settle the lower rank.
+
+The original AOP Question 6.6 asks if every defective Segre variety belongs to four classes: unbalanced; (projective) P²×Pⁿ×Pⁿ for even n; P²×P³×P³; P¹×P¹×Pⁿ×Pⁿ. Track exact rank-specific defects and known proofs rather than excluding every rank in those formats. One-dimensional vector factors are removed before k classification. k=2 is classical matrix rank.
+
+## Six actual active research lanes (GPT-6.2 Sol, reasoning ultra)
+1. Three-factor critical floor / extension of V24 collision and rank constructions.
+2. Three-factor boundaries, exceptions, existing proofs, rank-specific closure; general last-axis terminal.
+3. Four-factor balanced geometry, mixed-sign repair and existing exact known cases.
+4. Five and more factors: sound induction, infinite arithmetic obstructions, new coupling and full coverage.
+5. Shared-parameter Jacobians, certificate checker, split soundness / precise limits and eventual Lean architecture.
+6. All prior research and external primary literature, dependency registry; audit and avoid duplicate work.
+
+Root coordinates proof review and immutable Git checkpoints. Update RESIDUALS.md with true proof obligations only. Proof source, dependencies/provenance, original inputs and exact verification source must be preserved. Leanization will be a later phase; no existing H3 calculation is restarted or certified from paper alone.
+
+## Sources (initial; expanding)
+- Abo, Ottaviani, Peterson, *Induction for secant varieties of Segre varieties*, arXiv:math/0607191, §§3–6 (Q6.3/6.6, Prop4.7/4.10). https://arxiv.org/abs/math/0607191
+- Friedland, *On the generic and typical ranks of 3-tensors*, arXiv:0805.3777 §5. https://arxiv.org/abs/0805.3777
+- Catalisano, Geramita, Gimigliano, arXiv:math/0609054 Thm2.4/Rem2.5/Cor2.6. https://arxiv.org/abs/math/0609054
+- Gesmundo, arXiv:1209.1732 §§2–6. https://arxiv.org/abs/1209.1732
+- CGG, arXiv:0809.1701 (binary factors), https://arxiv.org/abs/0809.1701
+- Blomenhofer–Casarotti, arXiv:2312.12335 (check precise claimed ranges in theorem and errata), https://arxiv.org/abs/2312.12335
+- Jagiełła–Jelisiejew, arXiv:2604.24879v3, concise secants, not a solution of Q6.6. https://arxiv.org/abs/2604.24879
+
+Prior source branches pinned in SOURCES.json. Next: certify exact grouped last-coordinate terminal, proof of first-order coupling, exact infinite split obstruction, and identify minimal unresolved critical configurations. Initial document LAST-AXIS.md contains a reconstructed proof of known boundary and a sufficient upper-band terminal. Formal status: unformalized mathematical proofs; no Lean object claim.
+
+## Current audited progress (02:21 JST, 30 December)
+- Complete min-axis 4, 5, 6 three-factor all-rank classification, with exact known unbalanced defects. Min-axis 3 diagonal and gap2/3/4 plus even gap5 and many other rank-specific bands; full min-axis3 and min7+ remain open.
+- Many binary-factor fixed-gap eventual all-rank theorem, including k≥5 equal axes; exact small-gap families and fixed certificates. Multiaxis true lower mixed terminal/rotation, pure G1 and mixed21 examples, full high-grid adjacent family, scope explicitly recorded.
+- `RESIDUALS.md`, `LEAN-DAG.md` and `CHECKPOINTS-LATEST.md` are the current recovery entry points. Every frozen checkpoint includes source(s), original or reproducible inputs, exact checks, audit and SHA256 index; Git object IDs are immutable. Prior proof/certificate files are not overwritten. H3 Lean branch remains untouched. No AOP complete theorem or Lean verification yet.
+
+## General theorem strategy update (02:46 JST)
+User direction: prioritize arbitrary minimum dimension / arbitrary factor count, not fixed-axis sequence. Uniform lower critical proofs now hold in exact arbitrary-a long-third and high-end domains; independently audited general commutator rank theorem, general even-product marker/perfect/mixed transfer, and ternary lower sector close major shared geometric obligations. See RESIDUALS for exact conditions; global proof still open. Existing min7 drafts only preserved as proof ingredients, not continued exhaustive work.
+
+## General status 03:02 JST
+Verified arbitrary-a true floor band a≥4000,b≥a,16≤t,c<2b; controlled small-k all partial widths; and even W of ≥4 fixed factors each dim≥16, arbitrary fixed gap of two large axes, eventual all ranks. Ternary j2 upper and odd-W primal repair independent mathematical pass received, audit files being archived. No whole AOP theorem or Lean claim. Six lanes remain on general dimensions; isolated fixed cases only legitimate supporting witnesses.
+
+03:04 JST accepted refinement: arbitrary-a true floor cutoff t≥10 (a≥4000,b≥a,c<2b), audited high Q≤a/4 and both signs ternary j2 under size gates, genuine odd W primal two-surplus repair. Whole conjecture open.
+
+03:09 JST: tightened true lower floor to arbitrary a≥88,b≥a,10≤t≤sqrt(ab); with prior wide theorem full 10≤t,c<2b for b≥400a. Verified odd-b commutator exact under stated gates, general dense-star upper threshold. Six general proof lanes continue. No whole theorem.
+
+03:14 JST: true t9 lower all a≥200,b≥a via genuine overflow restoration; odd W paired high-gap partial all-rank progress; and ternary chosen-axis remainders closed in existing bounded many-factor package. General one-extra, odd W dual and scalar Loewner universal pole are research drafts pending independent audit.
+
+03:15 JST additional independently audited arbitrary c≥2 one-extra all-room theorem under precise many-factor size gates. No multiple-extra or unrestricted AOP claim.
+
+03:21 JST universal full physical Loewner h≥3,3≤k≤h mathematical PASS plus partial joint regular normalization and stated K≤e improvements. Not all partial widths or full AOP. Odd W high-gap integral odd-width lower order fix, exact first-jet projected row rank, and shared donor batch joint reduction independently root checked at stated gates.
+
+03:25 JST signed true lower floors t=7,8,9 all a≥400 and t=4,5,6 all a≥100000, b≥a; combined all a≥100000,b≥a,4≤t,c<2b with earlier band. Odd W dual axial accepted at precise gates. Regular-grid donor conditional central upper reduction improves limiting shortage to O(a) but seed and asymmetric repair remain. AOP incomplete.
+
+03:33 JST all a≥100000,b≥a,L<c<2b true lower critical ranks independently mathematically verified (all positive gaps, no per-axis enumeration). Central F conditional, general Kronecker pole formula and mixed Gram rank strata, odd W conditional low-gap upper and nine exact orientation transfers if seed. AOP global open; no Lean.
+
+03:44 JST arbitrary even a≥4 square b=c all sufficiently large integer widths now expected at every rank, new direct math not dependent on H2 seed. Canonical positive E≤sL true floor for c>L,a≥3s+1,s≥100 (V4 independent PASS), negative m1 sublayer exact. Arbitrary odd chosen-axis two-extra large room actual lower, all-residue linear-width divided conormal adjacency. AOP whole conjecture incomplete.
+
+03:47 JST a≥100000,a≤b≤400a,L<c≤14.5L entire lower critical rank independently mathematically PASS. Adjacent odd a=2C+1,C≥3,b=Ct,c=(C+1)t eventual all ranks with real matching lower and unconditional second-order upper. More distant ratios remain partial. AOP full open.
+
+03:47 JST true arbitrary odd-axis two-extra lower gate improved to R≥max(7,2b−4), independent math PASS; small room/upper open.
+
+03:55 JST gap-two aspect a=2C+2,C≥3,b=Ct,c=(C+2)t all ranks expected for all sufficiently large integer t, alongside adjacent and even-square prior. Broader signed negative true floor exact gates independent PASS. Even product multi-surplus real axial and conditional upper base. Global proof open.
+
+04:03 JST all a≥100000,24a≤b≤a³/65,L<c strict true lower; extreme wide b beyond also all above narrow seam, exact residual ledger. General rational G/D proof and symbolic ratio family b:c=(M−1):(M+1) eventual all ranks under C/R integer conditions. Odd W conditional all-parity transfer now includes audited n1 base. Global AOP open.
+
+04:09 JST fixed r=(a−1)(b−1) all a≥8,b≥a,c expected rank; arbitrary fixed smaller factor count with each dim≥27, fixed high gap δ≥w, eventual ALL ranks; c5 actual j2 all signs/rooms in specified many-factor package; actual K>e proper partial universal augmented rank both signs. Global AOP still open.
+
+04:10 JST arbitrary fixed small factor count ≥2 and dims≥27, EVERY fixed gap δ≥0 eventual two-large-axis ALL ranks both parities, mathematically independent PASS. Not variable gap or smaller min, no whole AOP.
+
+04:18 JST final all a≥100000,b≤a³/65,L<c strict true lower band verified plus exact very-wide residual. All-d fixed-rank and all critical secants under linear physical base widths h≥5/6 mathematically independent PASS. Odd square even-width floor independently root checked; ceiling separate. AOP remains open.
+
+04:18 JST physical individual width restrictions removed for total order≥5 under S≥3h+3, h≥5 fixed rank all d and h≥6 actual critical all ranks; independently audited pooled construction. AOP global incomplete.
+
+04:25 JST arbitrary fixed ℓ≥11 smaller factors any dims≥2 with any fixed gap δ≥0, all sufficiently large two axes every expected rank; one-large≥27 degree≥26 broader small factor condition independent audited. All odd a≥7 square b=c sufficiently large all integer widths actual all ranks (a7 odd-width exact one finite cross gate). Low h3 fixed all d and h4 critical all ranks in exact direct/pooled scopes. Whole AOP open.
+
+04:38 JST all a≥40000 short strict b<c<L true lower, combining a≥100000,b≤a³/65 lower whole strict balanced 3factor domain. Wider b only narrow prior shoulder residual. Fixed low gap δ≤a−4,a≥11 eventual all-rank. Any ℓ≥8 arbitrary fixed smaller dims≥2 and any fixed gap eventual all ranks, cubic growing window exact gates. No full AOP.
+
+04:43 JST strict short 182≤a≤b<c<a+b−2 now all ranks combining new independently checked true floor and prior actual ceiling. Largest-axis square c=b<a+b−2 both signs a≥182,b≤17a or any b≥a for a≥250. Dense offset j=c−1 arbitrary axis size under explicit broad actual-chart/size gates now BOTH signs independently audited, including perfect case. Whole AOP remains open. Six smaller factors arbitrary dims quadratic proof candidate remains under independent dependency review.
+
+04:45 JST any six or more fixed small factors of arbitrary vector dimensions ≥2, two further axes a and a+δ, all expected ranks when a≥K_W(δ+1)^2 for all integer δ≥0. Independent mathematical PASS. Full AOP remains open.
+
+04:47 JST even fixed dense smaller product q=M/2≥w²+3w+3, at least two small factors, uniform quadratic all gaps/all ranks now independent PASS without eligible-child condition. Global AOP open.
+
+04:52 JST arbitrary fixed W with FIVE or more small factors each dimension≥2, every δ≥0 and a≥K_W(δ+1)^2 expected ALL ranks, independent mathematical PASS (previous six-factor threshold superseded). Also elementary exact three-factor inclusive endpoint and entire unbalanced rank/defect law rederived, min2 all formats. Whole AOP remains open.
+
+04:55 JST all ordered strict rectangular balanced three-factor formats with a≥100000 now true lower critical rank, all aspect ratios, independent signed outer-code final residual closure. Signed very-wide strip itself broadened to a≥450,b≥10^5a,7b/4≤c≤3b (independent geometry + root exact arithmetic). Prior true upper remains a separately labelled paper dependency. Special four small factors W=(2,8,8,8) all ranks quadratic after exact independent physical rank22 witness. AOP global remains open.
+
+04:57 JST grouped many-factor distinct-site offsets c=bj+1 arbitrary b≥2,j≥2, both critical signs including perfect, independently audited under explicit broad actual-chart conditions. Even fixed four-small-factor W low gaps now all ranks eventual; high separate. Full AOP open.
+
+04:59 JST for any m≥3 physical base factors, S≥h+2 and S≡2 mod h, fixed rank R_h=N−S−h expected for every last dimension d, no wide axis requirement, root independently checked actual mixed-type construction. General all residues/global open.
+
+05:02 JST any four or more fixed small factors each dimension≥2, all δ≥0 and a≥K_W(δ+1)^2, all expected ranks; independent mathematical PASS. Also every odd product of ≥3 small factors same result. General even three smaller factors and smaller counts still open, no global AOP.
+
+05:04 JST concentrated physical gate Xpool≥h+t (t=(S−h−2 mod h)) gives all positive last dimensions at fixed R_h=N−S−h for arbitrary h under actual chart, independent full and all partial residue proofs. No individual wide-axis requirement, separate mixed t0 unrestricted axis sizes. AOP remains open.
+
+05:06 JST threshold reduced: every ordered strict rectangular balanced three-factor format a≥30000 now true lower critical rank (independent exact arithmetic/physical-source audit). All aspect ratios covered. Prior upper is a separate labelled paper dependency. Full AOP still open.
+
+05:08 JST threshold further reduced to a≥15000 for every strict balanced ordered rectangular three-factor true lower, all aspect ratios, independent PASS. Early t1–6 threshold12000 separately. Whole AOP open.
+
+05:10 JST arbitrary a≥11, fixed 0≤δ=c−b≤a−2, all sufficiently large integers b, every expected rank (new δ=a−3 independent actual proof, prior diagonal all b). Six exact targeted three-small-factor seed matrices independently reconstructed and transferred in stated scopes, total even ell3 still separate. AOP global open.
