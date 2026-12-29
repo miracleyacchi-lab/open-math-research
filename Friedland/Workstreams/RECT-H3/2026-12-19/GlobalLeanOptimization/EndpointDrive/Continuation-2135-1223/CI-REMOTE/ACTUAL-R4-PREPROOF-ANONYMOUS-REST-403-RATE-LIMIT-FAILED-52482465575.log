@@ -1,0 +1,28 @@
+2026-12-29T08:32:59.5748163Z /home/runner/work/_temp/u4-949-activation.txt: OK
+2026-12-29T08:32:59.7219648Z /home/runner/work/_temp/u4-949-math.sh: OK
+2026-12-29T08:32:59.7320501Z ##[group]Run set -euo pipefail
+2026-12-29T08:32:59.7321644Z [36;1mset -euo pipefail[0m
+2026-12-29T08:32:59.7322545Z [36;1munset GITHUB_TOKEN GH_TOKEN[0m
+2026-12-29T08:32:59.7323463Z [36;1mbash "$RUNNER_TEMP/u4-949-math.sh"[0m
+2026-12-29T08:32:59.7352592Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-29T08:32:59.7353769Z ##[endgroup]
+2026-12-29T08:33:00.1620624Z Traceback (most recent call last):
+2026-12-29T08:33:00.1624002Z   File "<stdin>", line 9, in <module>
+2026-12-29T08:33:00.1626309Z   File "<stdin>", line 5, in get
+2026-12-29T08:33:00.1628604Z   File "/usr/lib/python3.14/urllib/request.py", line 187, in urlopen
+2026-12-29T08:33:00.1631294Z     return opener.open(url, data, timeout)
+2026-12-29T08:33:00.1633382Z            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+2026-12-29T08:33:00.1635406Z   File "/usr/lib/python3.14/urllib/request.py", line 493, in open
+2026-12-29T08:33:00.1636963Z     response = meth(req, response)
+2026-12-29T08:33:00.1638867Z   File "/usr/lib/python3.14/urllib/request.py", line 602, in http_response
+2026-12-29T08:33:00.1640584Z     response = self.parent.error(
+2026-12-29T08:33:00.1642093Z         'http', request, response, code, msg, hdrs)
+2026-12-29T08:33:00.1643720Z   File "/usr/lib/python3.14/urllib/request.py", line 531, in error
+2026-12-29T08:33:00.1645470Z     return self._call_chain(*args)
+2026-12-29T08:33:00.1646728Z            ~~~~~~~~~~~~~~~~^^^^^^^
+2026-12-29T08:33:00.1648419Z   File "/usr/lib/python3.14/urllib/request.py", line 464, in _call_chain
+2026-12-29T08:33:00.1650129Z     result = func(*args)
+2026-12-29T08:33:00.1652116Z   File "/usr/lib/python3.14/urllib/request.py", line 611, in http_error_default
+2026-12-29T08:33:00.1654064Z     raise HTTPError(req.full_url, code, msg, hdrs, fp)
+2026-12-29T08:33:00.1655695Z urllib.error.HTTPError: HTTP Error 403: rate limit exceeded
+2026-12-29T08:33:00.1820492Z ##[error]Process completed with exit code 1.
