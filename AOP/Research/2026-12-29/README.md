@@ -116,3 +116,5 @@ Verified arbitrary-a true floor band a≥4000,b≥a,16≤t,c<2b; controlled smal
 05:35 JST no-width fixed-rank theorem expanded at arbitrary h: t=(S−h−2 mod h) with (t+2)|2h or (t+2)|3h (actual physical chart and S≥h+2,m≥3), independently audited all d. Other t and global AOP open.
 
 05:38 JST threshold reduced to a≥2610 for every strict ordered balanced three-factor true lower across all aspect ratios, independent exact mathematical PASS. Prior exact FIRST_1000 ceiling separately labelled; previous square and boundary/unbalanced law cover other sorted formats. Full AOP open.
+
+05:41 JST all fixed two-small-factor products with EVEN M=p d now uniform quadratic all-gap/all-rank theorem independent PASS (classical W22 equal large axes defect separately known). Odd two small factors and other general regions remain open.

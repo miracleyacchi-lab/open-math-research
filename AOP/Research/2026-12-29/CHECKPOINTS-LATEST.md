@@ -91,3 +91,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0210 816bfaa422ba3ff167c4fb80912bf1e66bb4cd63 independent offdiv b≥3,j≥3, W23/binary low drafts,20/20. 0211 independent mixed general small-j/divisibility2,3 and root W23/binary low mathematical review, factor8 source, ledger.
 
 - 0211 d40d25efd4cfc16c464051665c09f46396f028c4 independent mixed divisor2/3 no-width and root W23/binary low review,18/18. 0212 d464830c5729cabf8b5f18e17368062c70d157b9 even ell2 unified and integer-degree ray candidates, primary W22 known defect,10/10. 0213 independent complete strict lower threshold2610 with exact V3 correction; new early1000 and all endpoints drafts, ledger.
+
+- 0212 d464830c5729cabf8b5f18e17368062c70d157b9 even ell2 unified/ray candidate, primary W22 exact defect,10/10. 0213 fa07c5bc082d26dbb3f770fddb3b60a9eeaca263 independent full strict lower threshold2610 and V3 correction,22/22 after stale live checksum reread exact. 0214 independent full even ell2 + mixed capacity4 candidates, ledger.
