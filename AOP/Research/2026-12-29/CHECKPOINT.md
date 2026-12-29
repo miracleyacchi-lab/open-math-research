@@ -1,2 +1,2 @@
-# Checkpoint 0204
-Independent off-divisible all signs narrow broad-size family c=bj+2,b≥20,j≥3 all rooms. Additional mixed, q1, ell2 and early-threshold drafts archived separately. No full AOP/Lean.
+# Checkpoint 0205
+Independent mixed arbitrary physical t1 full/partial proof and exact all-d no-width residue. Root independent stated even selected ell2 high/nonbinary low and W55 low shared-fiber. Full4k, even q1 and broader offdiv drafts pending review. No full AOP/Lean.

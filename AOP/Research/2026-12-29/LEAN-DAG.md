@@ -159,3 +159,5 @@ Pooled arbitrary widths S≥3h+3, m≥4 actual base factors, independent PASS. A
 05:18 JST independent h5/h6 finite physical type and low h0/1/2/3 no-width final addendum math PASS, prior h4 exact complete finite complement+physical gate. Fixed h0..6 all d S≥5 known exceptions; critical adjacent h1..6 only. Entire literal raw independently replayed and preserved. q1 odd-a even-b two-scale probe independent actual lower, prior ceiling. No Lean.
 
 05:20 JST independent off-divisible c=bj+2 b≥20,j≥3 all critical signs actual sparse slot construction (full deep lower projection by real Hall row subplanes, upper exact analytic preservation), exact broad gates. Other mixed residues, q1 odd-b and ell2/4k new drafts pending. No Lean.
+
+05:25 JST mixed t1 physical full/all partial independent PASS, no width gate S≡3 mod h under S≥h+3,m≥3,h≥2. Root independent even selected ell2 high and nonbinary low source, and W55 shared A-fiber low lemma. New threshold4k/q1 even-b/offdiv broad draft pending, no Lean.

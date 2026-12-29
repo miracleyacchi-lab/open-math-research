@@ -106,3 +106,5 @@ Verified arbitrary-a true floor band a≥4000,b≥a,16≤t,c<2b; controlled smal
 05:18 JST for arbitrary physical base dims and S≥5, fixed ranks h=0..6 all last widths outside known exceptions, independently audited; adjacent actual critical h=1..6 expected. Full finite data 165 projected types/1467 tests +33 small base types/279 tests exact independent root replay, all raw saved. Odd a≥7 even b eventual at gap δ=a−1 all ranks independent new lower and prior ceiling. Full AOP remains open.
 
 05:20 JST new off-divisible family c=bj+2, b≥20,j≥3, all critical signs/all rooms independent mathematical PASS under explicit broad original actual-chart/size gates, including deeper lower via exact physical row reduction. Not arbitrary offset. Whole AOP remains open.
+
+05:25 JST mixed-type residue t=1 now independent proof all relation widths/full and partial, no individual/pooled wide-axis restriction for S≥h+3,S≡3 mod h,h≥2. Broad even two-small-factor selected p classes all high gaps and nonbinary low root verified. Global AOP remains open.
