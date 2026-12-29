@@ -1,2 +1,2 @@
-# Checkpoint 0299
-Root mathematical PASS one-unit mixed width2 and disjoint Hamming star assembly, conditional broader candidates preserved. No whole AOP or Lean.
+# Checkpoint 0300
+Root mathematical PASS partition gate, arbitrary fixed factors plus at least four scaled axes, explicit shape inequality and equal four n≥24. f1 and overlapping W222 candidates unaccepted. No global AOP or Lean.

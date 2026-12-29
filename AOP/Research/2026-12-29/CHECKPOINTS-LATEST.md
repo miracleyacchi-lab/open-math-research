@@ -255,3 +255,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0297 51e91cc56ea38a5e0f9db7f4db08914663f1bcf9 root universal grouped no-width proof PASS. 0298 independent cross-audit and a3 extraQ/cross-flow final.
 
 - 0298 ddda62b3c1f0e7d9088a99c65ef09d28cb5b06b7 grouped independent and extraQ/flow audits. 0299 root width-two mixed/disjoint stars PASS and arbitrary-a/f1 overlap candidates.
+
+- 0299 eaa696645ceced110209aa50ae287cc78c31c66e root actual disjoint stars/width2 and broader candidates. 0300 partition irreducibility fixed+scaled all ranks root PASS, f1/overlap candidates.
