@@ -199,3 +199,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0269 d98c935afd6b32a2f68b3236f4fe0be918b86782 root variable-chain and deeply balanced equal-perfect PASS, literature corroboration. 0270 min161 wide 12-node draft.
 
 - 0270 1e48ca300bdf7f9cd2ba32b2685be90541322e21 structural161 wide draft. 0271 half adaptive constant1000 candidate.
+
+- 0271 639bd1d9eaa10841209dab379cc65f740540d1a6 adaptive1000 candidate. 0272 independent mixed-radix queue/deep balanced corroboration and exact a3 reduction.

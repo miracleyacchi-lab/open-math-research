@@ -277,3 +277,5 @@ Pooled arbitrary widths S≥3h+3, m≥4 actual base factors, independent PASS. A
 07:25 JST: structural min161 wide b≥a², c≥2b candidate via 12-node actual integrated trace and signed-wide floor source saved; no independent acceptance yet; near/intermediate b<a² and full integrated validation remain. No threshold scan.
 
 07:26 JST: adaptive half balance constant1000 uniform all-residue draft, L≥1000(j+1)c² and h≤L/(2c), c3 union revised size, pending prior half dependencies and independent arithmetic/geometry audit. No all-j quadratic bound or acceptance claimed.
+
+07:27 JST: literature independent corroboration PASS mixed-radix maximal and variable-chain graph/queue, deep balanced equal-perfect, active-count one-axis mixed. A3 arbitrary-size physical conic/Gale exact reduction root PASS, required final combined diagonal-plus-coupled-divided-difference max rank still unsolved; no new global rank theorem or a3 closure.
