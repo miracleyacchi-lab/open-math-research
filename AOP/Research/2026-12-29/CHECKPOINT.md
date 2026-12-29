@@ -1,2 +1,2 @@
-# Checkpoint 0265
-One-axis mixed rank extension within previous physical gates. Half-balance all-slopes candidate with conditional mixed gates; no completed audit. H3 paused; no Lean.
+# Checkpoint 0266
+New min161 tiny and gap7–9 candidate sources and exact arithmetic checker; independent mathematical audit remains. Not full AOP.

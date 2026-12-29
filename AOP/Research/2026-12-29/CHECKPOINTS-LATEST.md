@@ -187,3 +187,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0263 202a89c5eae7ea4c46c6855d19d46d3f74b5eacc independent mixed-radix and five-control. 0264 BRAID182 immutable V2 correction, 161 three-group draft.
 
 - 0264 b907c88f40396205f4645315dd54ce5495e429e0 immutable BRAID182 V2 and structural161. 0265 active-count mixed and adaptive half-balance candidate.
+
+- 0265 98acc7a99c513ade63ab999cba8769c06665bbc3 active-count mixed root extension and adaptive half-balance draft. 0266 threshold161 tiny and t7–9 source candidates.

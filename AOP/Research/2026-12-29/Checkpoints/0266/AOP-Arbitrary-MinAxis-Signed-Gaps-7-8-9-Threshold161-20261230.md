@@ -1,0 +1,11 @@
+# Threshold 161 for the actual signed gaps 7–9
+
+30 December 2026 JST. Let 161≤a≤b, t=7,8,9, L=a+b−2 and c=L+t. Actual affine tangent independence holds at r=floor(abc/(L+c)). Independent audit requested. Use the exact prior t7–9 V3 true owner, dependency, and coefficient proof plus the actual repeated-color ordered star V2 SHA256 51c8764e58276ee9526c39a11ec28205072606b8da9a182deb2dba81b021132c, not abstract independent normals. The one improvement is the genuine complete packet menu's exact remainder count. No arithmetic sweep or tensor ranks.
+
+Regular cases retain exact λ bounds .864<λ<2.25 (minimum t7,a=b=161 from the true floor estimate), all actual parity thresholds and d_i from V3. The raw b/8−15 ordinary lower remains >3+2b/a+5/a: at a=b=161 its difference is >.0939, and it is increasing in b and improves in a. The delicate odd t8 high-high X≥6 still dominates <3+8/3+5/a. H8 and genuine slot bounds 3.5b>2b+a+t, M≥b/2>7(5+2), a≥4H+12 and 5(a+5)<(a−10)b/2 all persist.
+
+In the mixed even 1≤λ<1.5, low unshaven X≥b/8−3, O≤b/2+5 belongs exclusively to full-pivot predecessors d3, and e_g≥a+2. The unchanged low-subsequence charge <5+4b/a+10/a<.025b+5.063 leaves true positivity; its prefix correction leads to <3.525b+21<4b (H5 extra supply ≥4b). No change in actual residue owner choices or adjacency.
+ 
+Write O=21q+5u+v with 0≤v≤4 and 0≤5u+v≤20. Consume q true p7 packets, u true p5 all-distinct packets, v true p5 (2,2,1) exact-one packets. Literal total labels P=7q+5u+5v, so
+  P−O/3=(10u+14v)/3≤86/3<29.
+Indeed if u≤3 the maximum at u=3,v=4 gives 86/3; if u=4 then v=0. Thus M'=M_i−P≥b/2−(b/2+5)/3−86/3=b/3−(91/3)≥23 at b≥161. The exact actual split into length at most 12 via ordinary all-distinct directed-pair stars and at most 6/4/4/2 via the incomplete graph has greedy spare 3M'≥69>5·11, and plain D5 groups ≤6 with M'≥20. The literal maximum donor/recipient use is still at most seven labels per group and five visiting donor lists. The same physical inequality 5(b/2+2)+4b+6(a+5)≤(b/2−2)(a+2) holds since a,b≥161 (check a=b=161 then increasing). Actual whole source labels and ordinary base/overflow rows are kept exactly and span with the same source/pivot proof. True rank r(L+c) follows as in V3. No smaller-gap or other dimension claim.
