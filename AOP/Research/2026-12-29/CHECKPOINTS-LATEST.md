@@ -285,3 +285,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0312 f185b6c6b9ab1727d1bc78519b19a972b8282282 14/14 independent near-full final. 0313 grouped arbitrary residue and true both-critical root PASS; independent many-f1 receiver.
 
 - 0313 dc2f8f54fa2020390426a307c892bbf7c11d673b 26/26 root grouped residue and true both-critical. 0314 FINAL independent structural proof and exact corrigendum; upper owner/three-scale candidates.
+
+- 0314 02e783ed540ce7349652b355033dd734dc0362de 20/20 final independent grouped normal both critical. 0315 root improved 3-scaled and near-upper owner proofs; new partial donor candidate.

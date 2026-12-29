@@ -1,2 +1,2 @@
-# Checkpoint 0314
-FINAL independent mathematical PASS of grouped arbitrary residue normal directness and home-row BOTH true critical signs. Exact corrigendum plus nonbinary corollary. New candidate sources archived without acceptance. No full AOP or Lean; H3 paused.
+# Checkpoint 0315
+Root mathematical PASS improved 3-scaled uniform and precise congruence families; any-owner upper boundary and C1/C2 one owner near-upper all widths. Other candidate scope explicitly not accepted. No global proof or Lean; H3 paused.
