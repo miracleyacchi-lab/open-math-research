@@ -1,2 +1,2 @@
-# Checkpoint 0217
-Root independent new pure paired-corner low transfer math PASS conditional initial actual rank seeds. Fractional-degree cross double-tilt and latest multi-shared all-residual induction drafts archived; remaining diagonal/critical or full audit pending. No complete AOP/Lean.
+# Checkpoint 0218
+Independently reconstructed actual original W35 n3 alpha3 full row minor plus new physical paired +2 full transfer math PASS. Odd n perfect-gap mixed base all n≥3; final low/higher odd ell2 synthesis remains separate. No global AOP/Lean.
