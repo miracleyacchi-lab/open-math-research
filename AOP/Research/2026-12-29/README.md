@@ -58,3 +58,5 @@ Verified arbitrary-a true floor band a≥4000,b≥a,16≤t,c<2b; controlled smal
 03:47 JST a≥100000,a≤b≤400a,L<c≤14.5L entire lower critical rank independently mathematically PASS. Adjacent odd a=2C+1,C≥3,b=Ct,c=(C+1)t eventual all ranks with real matching lower and unconditional second-order upper. More distant ratios remain partial. AOP full open.
 
 03:47 JST true arbitrary odd-axis two-extra lower gate improved to R≥max(7,2b−4), independent math PASS; small room/upper open.
+
+03:55 JST gap-two aspect a=2C+2,C≥3,b=Ct,c=(C+2)t all ranks expected for all sufficiently large integer t, alongside adjacent and even-square prior. Broader signed negative true floor exact gates independent PASS. Even product multi-surplus real axial and conditional upper base. Global proof open.

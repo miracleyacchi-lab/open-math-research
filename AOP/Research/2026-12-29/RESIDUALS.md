@@ -1,4 +1,4 @@
-# AOP remaining mathematical obligations — 2026-12-30 03:47 JST
+# AOP remaining mathematical obligations — 2026-12-30 03:55 JST
 
 STATUS: full AOP Questions 6.3/6.6 not proved; no new Lean verification yet. Existing H3 remains paused and cannot be used as unconditional global source. All ranks = exact classification, not proof of identifiability. New-family priority not claimed. Each theorem is precise about source assumptions and explicit witnesses.
 
@@ -151,3 +151,8 @@ At 03:15 JST arbitrary chosen-axis c≥2 one-extra all-room induction independen
 - Improved one-velocity projection leading rank independent PASS R≥max(0,2b−4); with prior actual high-order repairs full lower threshold max(100,2b−4). New seven-room high-order count source candidate R≥max(7,2b−4) pending audit. Even W multi-s and upper remainder sources pending independent audit; actual generalized mixed-pencil repair candidate pending.
 
 03:47 JST independent SevenRoom actual three-repair PASS with improved one-velocity leading, full true lower ct+2 arbitrary odd c=2b+1 under precise size/actual mixed gates R≥max(7,2b−4), reduces previous100 threshold. Small rooms R0..6 for c5,c7 remain; larger b gate includes2b−4; no arbitrary j or upper.
+
+## 03:55 JST broader true negative floor and gap-two all-rank
+- True signed negative Beyond PEELING V2 independently PASS s≥60,c>L,G≤(q+1)W, exact actual u low + c−u repeated private, normalized empty/tiny demand balancing and actual probes only incidence. Multicast/tiny second independent PASS s≥60,Y<W all or Y≥W with Y²+2WY≤(s−21)LW; in particular entire negative if L≤(s−23)W. True exception count v and active host c′, Δ slack singleton and all ordinary cW; no old ceiling exception count or synthetic tangent directions. Source 0148/0149, audits 0150/0151. Broad aspect union pending audit; cases outside inequalities, low s, a gate, c≤L/ceilings remain.
+- Gap-two rational degree aspect R=C+2,C≥3,a=2C+2,b=Ct,c=(C+2)t, all sufficiently large integer t all secant ranks expected. Root independent PASS true mixed mega-donor 2/3-tile cycle and special pure second-order core, precise shared A-circuit and d_u=d_v perturb, accessible row-space Rado with two distinct spaces, independent actual unrestricted w_B rank open. No receiver seed; actual floor from previous matching grid. Source 0150, root audit 0151. No all lattice residues for gcd>1, larger gaps only candidates. Adjacent and even square previously accepted.
+- General even product W multi-surplus Rado B+1 axial independent PASS under s≤floor(M/4) and exact conditions; upper remainder integer h conditional true base (3factor lower) + q/g partition gates also independent PASS. Dense multi-s corner/ n2 and stronger child supply sources pending, odd product parity and 2 small factors pending. No all general gaps.
