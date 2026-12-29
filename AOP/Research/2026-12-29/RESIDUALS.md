@@ -1,4 +1,4 @@
-# AOP remaining mathematical obligations — 2026-12-30 00:34 JST
+# AOP remaining mathematical obligations — 2026-12-30 00:44 JST
 
 STATUS: full AOP Questions 6.3/6.6 not proved; no new Lean verification yet. Existing H3 remains paused and cannot be used as unconditional global source. All ranks = exact classification, not proof of identifiability. New-family priority not claimed. Each theorem is precise about source assumptions and explicit witnesses.
 
@@ -27,6 +27,14 @@ STATUS: full AOP Questions 6.3/6.6 not proved; no new Lean verification yet. Exi
 - All (4,d,d+4), d≥4 and fixed t≥4 with d≥t²−3 expected all ranks; independent actual multi-scalar + prior FOUR ceiling audit, six root raw literal rank replays. Git ee3b9c2b8ab683c60be8ea263772129c2fbbaf63, 14/14 readbacks. Broad even-floor extension pending audit.
 - Deep fractional Gale both orientations and arbitrary osculating physical block transfer (including P|p b sparse fixed rank) audited. Git fb2097ae497054682f442025b6a26b7489bdc9ff then dec78dc403ff6bc39f34112f91d623a57b3d6e3b, 10/10 and 18/18. Raw perfect (6,10,14) rank840. Further rank-drop relaxed gate pending audit.
 - Exact source/certificate readbacks remain recorded in chronological audit and SHA files. No Lean.
+
+## Major closures and precise extensions since 00:34 JST
+- Entire three-factor smallest vector axis 4: all 4<=b<=c exact AOP rank/dimension classification, including unbalanced exceptions (not blanket nondefectivity). Both even and odd true floors audited using pinned actual V24 FOUR marker and repeated-root source, plus prior ceilings. Square true slack4, boundary exact third-basis formula. Git cc7c1dcf7465f20d50f6fc8f201cde1713d44bdc (18/18) and 5e76a55cc5dee780cd5fd180d4adc70b01466b27 (8/8). Paper proof, not Lean.
+- Mixed eta2 global packing correction RESOLVED by separate sequential synchronized h-tail singular-block proof (6c374a74d5a038bd3410c1ad5b3b8748f7c21026, 8/8); discarded simultaneous pair-incidence inference remains withdrawn. General rectangular (n,c,2) singular core and sign-specific partial relation packing audited, wider scope but not all e.
+- Arbitrary-axis one-shared upper recursive joint jets (747c0b64081b1b523b69c12342cf1f7067e22b4e,20/20), no binary factor needed. Includes explicit infinite mixed 3/9 no-split family. Pair/singleton common-direction terminal and larger j-block upper use audited; lower near-room and actual multiple shared marks within a block still open.
+- Generic primitive SL-center divisibility (50be4699f52cd32d329035843198672aafbffac7,12/12) exact unrestricted actual pure generic codimension divisibility; ceiling→floor sufficient arithmetic if true upper full known, never assumes global H3. Deep stratified e<=l and jointly dominant batch f0h<=D independent audit, exact GF251 replays three literal x,y,G,Z.
+- Exact quinary (5,5,5,5,5) all ranks and equal q≡1 mod3 q≥4 via BC + explicit q4 parent rank50; broader Novák-type equal q≡−2 modl, k sum odd powers, l=3^a, all ranks. These are source-backed corollaries and exact examples, no novelty claim. General prime q harmonic critical rounding unsolved; ternary39 nested orbit second level root replay but true critical not closed.
+- Three-factor a=5 signed underabundant FIVE/G49B mixed/repeated extension draft in active independent audit; bounded gate scan is not full proof or percentage. a=3 rectangular not known from consulted primary sources (square cases only; don't rely on secondary benchmark). a>=5 broad central regions remain.
 
 ## Necessary new proof and research lanes
 1. Three-factor balanced interior c< R−floor(R/(L+1)), especially nonperfect floor r>b with arbitrary remainder and the corresponding upper critical. Existing matched normal constructions useful but do not cover intermediate q; robust extension to arbitrary k-matched normals under review.
