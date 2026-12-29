@@ -217,3 +217,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0278 e8da0773b1c2d0cb32c8a3df0edb415d14417b7c far rank recursion and integrated161 candidate. 0279 odd far lower root PASS, finite grid peeling conditional and mixed Gale cross draft.
 
 - 0279 21587790906c9a22d37847aeaf679077939c8a07 odd far lower and conditional mixed peeling. 0280 a3 mixed exact upper gate/pure diagonal pair root PASS.
+
+- 0280 be89f39b1eeee90f253b21c0bc8dfdd0d4ccdd12 mixed a3 exact upper and pure diagonal PASS. 0281 independent scalar min161 tiny17,038 exact code and log.

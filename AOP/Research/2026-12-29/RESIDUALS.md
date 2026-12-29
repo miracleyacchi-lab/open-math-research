@@ -359,3 +359,5 @@ At 03:15 JST arbitrary chosen-axis c≥2 one-extra all-room induction independen
 07:38 JST: root independent PASS odd triple exact elementary lower (no parity round-down) and c=A m3 perfect family via integer t0; no full critical rank. Perfect mixed constant-K zero-owner peeling conditional finite arithmetic reduction with provably obstructed specific seed W33(n1,m3,P7,Q3); no all seeds true. Mixed Gale noninteger cross-transfer/tied diagonals candidate, no joint rank.
 
 07:40 JST: root independent PASS exact a3 mixed integer-degree upper gate Δ≤2k+1 within stated k/h/v scope; actual critical upper when r=ceiling, no lower inference. True remaining mixed source/cokernel counts and each actual pure diagonal pair channel max rank verified; joint multi-edge remains open.
+
+07:42 JST: independent root actual scalar replay min161 tiny gap capacities 17,038/17,038 PASS, direct branch inequalities (not original inverse search), bounded p≤36 dynamic programming and explicit sorted stars; max plain length≤6, all slack positive, code and output exact. Mathematical integrated min161 audit still pending final document; no global AOP or Lean.
