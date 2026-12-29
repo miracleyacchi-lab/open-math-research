@@ -1,0 +1,52 @@
+長方形 H3　U2 から順に閉じるための引継ぎ
+
+固定した親は H3_Join992_U2_996.zip。
+今回の差分は H3_U2_Senders1011.zip。README.ja.txt と order.txt で再現順を確認する。
+同じ作業を再構築する場合は先行版のハッシュと今回の SHA256SUMS を照合すること。
+現時点の検査済みの最終接続は Joined1011。旧版と軽量側の同名宣言を二重に import しない。
+
+RectangularH3.Unified269.exact1011
+  RectangularH3.H3Exact ↔ RectangularH3.Reduction980.left1011
+RectangularH3.Unified269.official1011
+  RectangularH3.Upper.Ridge.Verified950.H3 ↔ RectangularH3.Reduction980.left1011
+RectangularH3.Reduction980.second1011
+  originalSecond ↔ leftSecond （型名 secondEquivalence）
+
+現段階で U4 と FC は再入力不要。未閉鎖は U2、FA、FB。扱う順番は U2、FA、FB。
+U2 は logic/Port1010.lean の leftSecond の値を直接構築する。
+元は RootPortSecond198 (Charge101.unmet Unified93.second)。
+thin、shortSecond、tighter996、sharp1002、sharp1010、broad1010 を同時に満たす
+範囲に限定済みである。Strict、ScopeRankTopGuard0711、E≤3b、L+5≤c、
+12個の非該当条件、CurrentP71.hard は元のまま。reference/Types993.log も参照。
+
+L=a+b−2、R=⌈abc/(L+c)⌉、E=ab−R、d=E−L、m=⌊E/d⌋、s=E mod d。
+a≥5、b≥25000 の元の U2 の d≤57 は u2Through57 が検査済み。
+a≥5、b≥3500、d≤24 かつ 4a≤b 又は d≥16 の範囲は medium1011。
+d=34 の2例と d=54 の3例は個別の GridSpan も検査済み。
+本体は movingGrid1001、movingGrid1005、privateGrid1008。Pay の3つの引数は
+Join1011.lean が実証明で埋めた。検証時は records/join1011.log と
+records/Joined1011.kernel を照合すること。
+
+次の作業
+1　Incidence.ja.md の第3節と第4節を形式化する。先行の第24版の第6.112～6.119節と
+    reference/Many48.lean、Cut49.lean、Root49.lean を参照。
+    d=(p+1)s+w、s=kw+r、n=w+r−1。k組の専用送り手と各送り手にp組の専用受け手を置く。
+    k+n≤m、N=(k+1)((p+1)m+1)+m≤b、w=1 なら k=0。
+    全ての非零 v について dim(W+X_v+R_J)≥min(E,jd+kw+n) を bankCuts48 で証明。
+    ここで W は専用送り手の指定成分の和、X_v は共有送り手の n 個の成分の張る空間。
+    Incidence1012、Blocks1013 は整数部分を検査済み。次元論には射影化による二つの
+    −1 が必要。Cut49.noLoss49 は単射から張る方向。逆向きは境界形式の次数が必要で、
+    無条件に使える Lean 補題として取り扱わない。
+2　局所の繰返し列を precut47 で実配置に移し、各専用行を含む核から probeRank49 を使う。
+    actualBank48 の下界は専用行を課した後に w 次元以上となる。
+    Cost1014 の U2Bounds.alternative1014 が個数を検査済み。
+    ratio42 又は mixInjective43 から completeGale43 に接続する。
+    数値の検査は Numbers1015。d=58 の2件、161、200 は数値部分の検査に留まる。
+3　紙面の範囲 a≥5、b≥100、4a≤b、7d≤b、2≤d、s<m を処理しても全 U2 ではない。
+    特に s≥m、7d>b、また小さい b などを落とさないこと。
+    Marks.ja.md の4例は法10007での個別証明。実配置の再実行は bash test-marks.sh。
+4　U2 の値を得た後、FA は Box193 (beyond Unified109.finiteA)、
+    FB は Box193 (beyond (Charge101.unmetBox Unified93.fb))。
+    3証明を official1011.mpr に渡し、仮定を残さない H3 と exact1011.mpr による
+    H3Exact を書き出す。各段階で使用公理、別プロセスの leanchecker、復旧用の
+    ソース、依存、ログを残す。範囲の縮約や有限検査を全域の閉鎖と数えない。
