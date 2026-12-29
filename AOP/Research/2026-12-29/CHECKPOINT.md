@@ -1,2 +1,2 @@
-# Checkpoint 0139
-2026-12-30 03:37 JST. Written independent canonical-positive central true lower PASS exact source gates 2L≤c≤4L,s≥100,L≤s²/100, actual d all. Auxiliary probes incidence only, not tangent rank. All-residue linear-width adjacent divisible corollary source awaiting independent fallback/gate check. Stronger central V3 draft not promoted. No global AOP or Lean.
+# Checkpoint 0140
+2026-12-30 03:38 JST. Odd W actual odd-n half-surplus and half-deficit one-relation paired axial/corner independent PASS under exact gates; not whole fixed gaps. Preserve stronger canonical-positive V3 and narrower leading gate one-velocity projection as drafts pending audit. No global AOP or Lean.
