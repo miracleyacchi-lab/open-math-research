@@ -163,3 +163,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0251 8dbe7c2891cac6dd599ff28817ece58aec7db377 24/24 universal fixed-core far rays root. 0252 final min250 all-aspect independent and isotropic standalone root review, min182 candidates.
 
 - 0252 cbafdd81287325cb2706fe3644cdc4629c04ae6f 22/22 full min250 independent plus isotropic standalone. 0253 final universal ray corroboration, isotropic, interior actual one-edge and perfect matching independent theorem; arbitrary packet extension candidate.
+
+- 0253 dc35bc603e19dc89a075b55a364f3436cd1719e5 22/22 interior exact perfect family independent, universal rays/isotropic corroboration. 0254 square182 root proof, arbitrary packet root proof, literature crosscheck.
