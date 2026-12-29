@@ -115,3 +115,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0227 ddc55125124055e7d8d403df8e55e5124a3eeb82 28/28 final independent odd ell2 p≥5 and C3 exact local regression candidate. 0228 harmonic integer-grid/strict-loss and mixed heterogeneous gcd gate candidates.
 
 - 0228 365d8716a646cac6597679714cddee9189c347a5 16/16 harmonic strict-loss and mixed heterogeneous gcd candidates. 0229 independent q1 even-a shared-axis and a12 patch, full relaxed-h all-residual draft.
+
+- 0229 b10f96d313351f0c90ca20f936d1b41eaaefa934 20/20 independent q1 even-a and a12 lower; relaxed h draft. 0230 threshold400 t1–6 candidate and root 8496/8496 exact scalar packet audit.

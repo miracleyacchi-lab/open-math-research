@@ -193,3 +193,5 @@ Pooled arbitrary widths S≥3h+3, m≥4 actual base factors, independent PASS. A
 06:07 JST new arbitrary-order harmonic integer-grid + strict-loss lower bound candidate, exact critical still excluded; mixed heterogeneous physical pairs gcd-sensitive width gate candidate via designated smaller concentrated active subcore, Hall Xpool≥u+k and S−s_C≥h+k+1, remaining two-type cross. Pending independent proof audits; no unrestricted AOP.
 
 06:08 JST independent q1 even-a even-b two-scale actual shared-axis lower PASS for all even a≥14 large even b, c=b+a−1; prior matching ceiling accepted. a12 e2 exact four-axis filler lower both b parities PASS, odd-b upper separate. New full relaxed h≤L/(20c), L≥10^6 c⁴ arbitrary-shared all-residue complete proof draft, old stronger bound remains accepted, independent audit pending §3 joint conditional dominance/unequal slots etc.
+
+06:09 JST threshold400 t1–6 ordered stars candidate complete source, six-type finite pure scalar packet min b checker root 8496/8496 independently PASS (exact integer only; no tangent rank scans); source/geometry/coverage independent audit pending. Full threshold400 not yet accepted.

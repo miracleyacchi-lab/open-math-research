@@ -1,2 +1,2 @@
-# Checkpoint 0229
-Independent q1 even a≥14 even width lower and actual a12 four-axis filler both parity lower. Prior ceiling scope separate. Full relaxed balance h≤L/(20c) proof proposal saved, independent proof not yet accepted. No global AOP/Lean.
+# Checkpoint 0230
+Threshold400 t1–6 physical proof candidate, exact six-type finite integer arithmetic independently checked 8496/8496, no actual rank computation and no global threshold claimed pending source audit. No Lean.
