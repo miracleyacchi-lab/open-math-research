@@ -35,3 +35,6 @@ Prior source branches pinned in SOURCES.json. Next: certify exact grouped last-c
 
 ## General theorem strategy update (02:46 JST)
 User direction: prioritize arbitrary minimum dimension / arbitrary factor count, not fixed-axis sequence. Uniform lower critical proofs now hold in exact arbitrary-a long-third and high-end domains; independently audited general commutator rank theorem, general even-product marker/perfect/mixed transfer, and ternary lower sector close major shared geometric obligations. See RESIDUALS for exact conditions; global proof still open. Existing min7 drafts only preserved as proof ingredients, not continued exhaustive work.
+
+## General status 03:02 JST
+Verified arbitrary-a true floor band a≥4000,b≥a,16≤t,c<2b; controlled small-k all partial widths; and even W of ≥4 fixed factors each dim≥16, arbitrary fixed gap of two large axes, eventual all ranks. Ternary j2 upper and odd-W primal repair independent mathematical pass received, audit files being archived. No whole AOP theorem or Lean claim. Six lanes remain on general dimensions; isolated fixed cases only legitimate supporting witnesses.

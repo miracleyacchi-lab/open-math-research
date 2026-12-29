@@ -1,4 +1,4 @@
-# AOP remaining mathematical obligations — 2026-12-30 02:46 JST
+# AOP remaining mathematical obligations — 2026-12-30 03:02 JST
 
 STATUS: full AOP Questions 6.3/6.6 not proved; no new Lean verification yet. Existing H3 remains paused and cannot be used as unconditional global source. All ranks = exact classification, not proof of identifiability. New-family priority not claimed. Each theorem is precise about source assumptions and explicit witnesses.
 
@@ -95,3 +95,10 @@ General arbitrary minimum axis / arbitrary factor and all true critical ranks ar
 
 ## Recovery
 Read latest research/aop-global-20261229 branch commit, this ledger, SHA256SUMS-* and proof/certificate directories. Use exact current snapshots; never overwrite earlier accepted proof. H3 paused branch and its v703 manifest untouched. AOP six lanes continue when available, reawaken only missing workers without duplicating calculations. No official submission/PR.
+
+## Independent uniform progress through 03:02 JST
+- True three-factor lower floor for every a≥4000, b≥a, 16≤t=c−a−b+2, c<2b: union of signed BRAID V2 bounded-aspect and early Hall with prior long third. Audit archived at checkpoint 0115. Candidate earlier t=10–15 is pending audit and not counted here. Complement ledger `AOP-Arbitrary-Three-Factor-Floor-Coverage-and-Residuals-20261230.md` distinguishes conditional statements and sharp same-layout Hall obstruction at t=9. No ceiling implied.
+- For a≥26,b≥a², combined high-side gates cover Q=E/L≤a/4, including sufficient c≥4b−L+1; precise arithmetic and prior f1/f≥2/folded dependencies in complement ledger (coverage synthesis pending audit). Main central and near-diagonal floor and upper sectors open; no axis-by-axis enumeration.
+- Even product W of ≥4 fixed factors d_i≥16: for arbitrary fixed δ≥0, all ranks in W×C^a×C^(a+δ) for sufficiently large a, independently audited synthesis with explicit sufficient n0 and rounding bounds, checkpoint 0115. This is unbounded factor count and min dimension, not uniform in variable δ/a, odd W or small axes.
+- Narrow reverse-core controlled small k: all partial widths e at fixed R_h under h≥16(k+2)^3, full physical pole gate and other stated conditions. Independent PASS (0115). Adjacent h−1, k2 odd and large k remain open.
+- Ternary j=2 true upper across negative rooms under size hypotheses; independent audit PASS received, written audit coming. Together with room≥0 lower at q≥2L/3 and endpoints under exact gates, both signs for this j. No lower at neighboring j inferred. Odd W primal two-surplus axial repair independent PASS received, written audit coming; dual and global odd fixed-gap still open. General dense-star upper radial threshold source is draft pending audit. Simultaneous large positive room skew previously audited. General arbitrary j small negative/positive rooms remain.

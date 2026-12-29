@@ -1,0 +1,2 @@
+# Checkpoint 0116: general strategy ledger and source candidates
+2026-12-30 03:02 JST. Ternary full j2 upper and odd W primal two-surplus independent PASS received; written logs pending archival. New t10–15 Hall proof and arbitrary dense-star upper radial-threshold proof pending audit; preserve source without promotion. Update recovery ledger with independently accepted 0115 results. H3 Lean paused; not a complete AOP proof.
