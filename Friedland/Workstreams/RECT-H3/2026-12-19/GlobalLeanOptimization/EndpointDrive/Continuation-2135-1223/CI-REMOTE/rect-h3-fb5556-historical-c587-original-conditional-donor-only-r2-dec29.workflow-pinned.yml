@@ -1,0 +1,112 @@
+name: H3 FB5556 historical c587 original conditional donor only R2
+on:
+  push:
+    branches:
+      - research/rect-h3-global-lean-plan-20261219
+    paths:
+      - Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Triggers/fb-original-5556-historical-c587-conditional-only-r2-once-dec29.txt
+concurrency:
+  group: h3-fb-original-physical-native-serial-donor-only
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  fb5556-historical-current-native-conditional-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    steps:
+      - name: Exact authorized historical c587 conditional donor marker and source
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          unset GH_TOKEN GITHUB_TOKEN
+          test "$GITHUB_REPOSITORY" = miracleyacchi-lab/open-math-research
+          test "$GITHUB_REF_NAME" = research/rect-h3-global-lean-plan-20261219
+          raw=https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research
+          root=Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --max-time 120 "$raw/$GITHUB_SHA/$root/Triggers/fb-original-5556-historical-c587-conditional-only-r2-once-dec29.txt" -o "$RUNNER_TEMP/fb5556-activation.txt"
+          printf '%s  %s\n' '132bc32856efef00e8bf8e24ee16abe534eed15ecdc0df8c9b90ca88020f0ac1' "$RUNNER_TEMP/fb5556-activation.txt"|sha256sum -c -
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --max-time 120 "$raw/$GITHUB_SHA/$root/H3-FB5556-Historical-Actual-C587-R2-Observed-Lake-Producer-Empty-Only-Conditional-Donor-SOURCE-ONLY-Dec29.tar.xz.b64.txt" -o "$RUNNER_TEMP/fb5556-wrapper.b64.txt"
+          printf '%s  %s\n' '1474e1d9e685693c9e82d62dc690ab7a218520e8f407764900e88ede1dc46622' "$RUNNER_TEMP/fb5556-wrapper.b64.txt"|sha256sum -c -
+          base64 -d "$RUNNER_TEMP/fb5556-wrapper.b64.txt" > "$RUNNER_TEMP/fb5556-wrapper.tar.xz"
+          printf '%s  %s\n' '2eb49223601f3a256e7d68439a4a675ddac20ce1dc2c80edaa896ba2a016c125' "$RUNNER_TEMP/fb5556-wrapper.tar.xz"|sha256sum -c -
+          test "$(wc -c < "$RUNNER_TEMP/fb5556-wrapper.tar.xz")" = 12440
+          python3 - "$RUNNER_TEMP/fb5556-wrapper.tar.xz" "$RUNNER_TEMP/fb5556-wrapper" <<'PY'
+          from pathlib import Path as P
+          import sys,tarfile,hashlib
+          p,d=map(P,sys.argv[1:]);d.mkdir()
+          with tarfile.open(p)as t:
+           rows={n:h for h,n in(l.split('  ',1)for l in t.extractfile('SHA256SUMS').read().decode().splitlines())}
+           m={x.name:x for x in t if x.isfile()}
+           assert len(rows)==6 and set(m)==set(rows)|{'SHA256SUMS'}
+           for n,v in m.items():
+            q=P(n);assert not q.is_absolute()and '..'not in q.parts and v.size<2000000
+            b=t.extractfile(v).read();assert n=='SHA256SUMS' or hashlib.sha256(b).hexdigest()==rows[n]
+            a=d/q;a.parent.mkdir(exist_ok=True,parents=True);a.write_bytes(b)
+          PY
+          (cd "$RUNNER_TEMP/fb5556-wrapper";sha256sum -c SHA256SUMS)
+      - name: Historical exact c587 native restore then only FB5556 conditional donor
+        timeout-minutes: 108
+        id: native-math
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          export H3_FB5556_WRAPPER_SOURCE_DIR="$RUNNER_TEMP/fb5556-wrapper"
+          export H3_FB5556_RESULT_DIR="$RUNNER_TEMP/fb5556-actual"
+          bash "$H3_FB5556_WRAPPER_SOURCE_DIR/launch-FB5556-historical-actual-c587-original-native-conditional-donor-only-dec29.sh"
+      - name: Exact accepted conditional only early receipt and failure preservation
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          p="$RUNNER_TEMP/fb5556-actual"
+          test -d "$p" || { echo ACTUAL_FB5556_SETUP_STOP_NO_RETURN;exit 0; }
+          python3 - "$p" <<'PY'
+          from pathlib import Path as P
+          import sys,json,hashlib,tarfile,shutil
+          p=P(sys.argv[1]);H=lambda q:hashlib.file_digest(q.open('rb'),'sha256').hexdigest()
+          base=p/'returns';base.mkdir(exist_ok=True);n='ACTUAL-FB5556-CONDITIONAL-DONOR-RETURN.json'
+          if not (base/n).is_file():base=p/'conditional/returns'
+          if not (base/n).is_file():
+           print('ACTUAL_FB5556_CONDITIONAL_NO_ACCEPTANCE_RECEIPT');raise SystemExit(0)
+          r=json.load((base/n).open())
+          assert r['module']=='NativeActualFB5556ConditionalExactCurrentRRLDec29' and r['exact_types']==3 and r['generator_doCheck_true'] and r['standard3_only'] and r['independent_K']
+          assert r['parent']['authorized_parent_module']=='NativeAfterActualCompletePrivatePaper661BothSecondLeavesDirectDec29' and r['parent']['authorized_parent_raw_sha256']=='c587fd84a5c230bc2f985b49d3e4dafa661e49979ca9a0b16921997b5402c03d'
+          a=base/r['archive'];assert a.is_file() and a.stat().st_size==r['archive_bytes'] and H(a)==r['archive_sha256']
+          with tarfile.open(a)as t:
+           items=t.extractfile('SHA256SUMS').read().decode().splitlines();rows={n:h for h,n in(l.split('  ',1)for l in items)}
+           assert len(rows)==len(items) and set(t.getnames())==set(rows)|{'SHA256SUMS'}
+           assert all(hashlib.file_digest(t.extractfile(n),'sha256').hexdigest()==h for n,h in rows.items())
+           assert hashlib.file_digest(t.extractfile('actual/'+r['module']+'.olean'),'sha256').hexdigest()==r['raw_sha256']
+          final=p/'returns'
+          if base!=final:
+           for f in [base/n,a]:
+            q=final/f.name
+            if q.exists():assert H(q)==H(f)
+            else:shutil.copyfile(f,q)
+          (p/'ACTUAL-FB5556-COLLECTED-ONLY-CONDITIONAL.json').write_text(json.dumps({'actual_return_sha256':r['archive_sha256'],'raw_sha256':r['raw_sha256'],'exact_three_conditional_types':True,'no_official_root_or_whole_FB':True},indent=2)+'\n')
+          print('ACTUAL_FB5556_CONDITIONAL_ONLY_COLLECTED',r['raw_sha256'],r['archive_sha256'])
+          PY
+      - name: Independent artifact custody always no publisher
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: actual-fb5556-c587-conditional-donor-only-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/fb5556-actual/returns/*
+            ${{ runner.temp }}/fb5556-actual/*.json
+            ${{ runner.temp }}/fb5556-actual/*.log
+            ${{ runner.temp }}/fb5556-actual/*.txt
+            ${{ runner.temp }}/fb5556-actual/conditional/*.log
+            ${{ runner.temp }}/fb5556-actual/conditional/actual/*.log
+            ${{ runner.temp }}/fb5556-actual/conditional/preflight/*.json
+            ${{ runner.temp }}/fb5556-actual/native-cold-restoration-logs/*.log
+            ${{ runner.temp }}/fb5556-actual/native-cold-restoration-logs/*.json
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 0
