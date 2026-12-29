@@ -1,2 +1,2 @@
-# Checkpoint 0183
-Exact min7 actual symbolic gradient + frozen b76/31 literal seeds and G59 stable lift independently audited, yields fixed near-half at c=b+29, not arbitrary min7. Off-divisible smaller-axis and BR reduction candidate, not unconditional. No full AOP/Lean claim.
+# Checkpoint 0184
+Candidate true floor a≥10000,b≥10^6a,7b/4≤c≤3b. Root verified sign, counts and numerical margins, independent actual geometry dependency audit pending. Would cover all previously remaining lower long-third slabs at a≥100000 if accepted. No full AOP claim.
