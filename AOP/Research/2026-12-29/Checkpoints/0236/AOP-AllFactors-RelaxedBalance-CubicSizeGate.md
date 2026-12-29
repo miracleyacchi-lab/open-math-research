@@ -1,0 +1,36 @@
+# Cubic L-gate reduction for relaxed-linear-balance all-slopes theorem
+
+Status: proposed quantitative addendum; conditional on independent audit of AllSlopes-RelaxedH-LinearBalance (and its named new Gram/section lemmas). The original independently passed theorem L>=10^6 c^4,h<=L/(100c²) unchanged. This note lowers L to 10^6 c³ with h<=L/(20c), not O(c²). It checks the changed bounds explicitly; all qualitative actual Grassmann, shared subset/gauge induction, analytic projection, BR, and common-fibre deletion arguments remain as in the relaxed proof. No new rate claim outside these gates.
+
+## 1. Near-critical normalization and capacity
+
+For direct lower use only q*=ceil(jL/c), R*=c q*-jL∈[0,c-1], justified by actual common-fiber addition/deletion for every larger lower q. For target upper r0=floor(jL/c)+j; in both r>=jL/c, |r-jL/c|<=j+1<=c (or safely 2c). Therefore r>=10^6 j c² at L>=10^6 c³. In sparse c=bj+d+1 with d<=j-2,
+k=L-br>=((d+1)/c)L-2bc>0,
+r-k>=((j-d-1)/c)L-2(b+1)c>0,
+(j-1)k-d r>=((j-d-1)/c)L-2[(j-1)b+d]c>=L/c-2c²>=999998 c².
+So complete and all-but-one shared gauge capacities are genuine even at d=j-2 and target extra delta<c. For b1,d1,j>=5 double excluded capacity
+(j-2)k-r≈(j-4)L/c, exact error <=2(j-1)c, positive huge. d0 unequal dedicated row k_i differs <=b from L-br, still k_i>=L/c-2bc-b>0 and k_i<r. All genuine upper row extension Hall/capacity checks unchanged. Kappa=r-cj-R or exact-square r-cj; for d>=1, kappa/(j-1)>=L/c-O(c²) (sharper O(c) by R<c) and for d0 individual K_l dimension>=L/c-O(c²). With L/c>=10^6 c², these exceed L/(2c)+4j+3 by a huge margin. No O(c²) capacity assumption made.
+
+## 2. Dense b1,d0 shifted PairSpanGate: remove old coarse L*c^4 loss
+
+The relaxed proof retains dense fixed-moving induction with image-plane dimension r_B (upper) or r (lower), scalar deficiency d0=r_Q-rho>=k>=L/(2c) and r_B-h-rho=d0-delta-h>=L/(3c), as previously checked (k=L/c-O(c), delta<c, h<=L/(20c)). Uniform PairSpanGate requires
+d0[a(r_B-h-rho)-binom(a,2)]>2L²+2aL, a=32c².
+Instead of the old coarse subtraction d0 binom(a,2)<=512 L c^4, keep the factor d0:
+r_B-h-rho-(a-1)/2 >= L/(3c)-16c² >= L/(4c)
+because L>=10^6 c³. Hence left >=(L/(2c))*32c²*(L/(4c))=4L²; right=2L²+64c² L<3L². a+p-2<L holds. This is the exact prior PairSpan inequality, not a different actual quotient or relaxed lambda criterion. Dense uniform polar determinant support checks in relaxed theorem use k≫c², here k>=L/c-O(c)>=10^6 c²-O(c), so unchanged. Dense homogeneous zero fibre bounds h<=k-delta unchanged. ThreeConormal actual radial margin 7/(40c)L³ dominates j²L²+6jL since j²/L<=1/(10^6 c). DirectMixedHessianCorank lemma only needed L>=1000c², satisfied.
+
+## 3. Relaxed spectral tests: all finite tolerances at cubic gate
+
+For all b>=1 and r>=jL/c, h/r<=1/(20j), L/r<=b+1, and
+F_mix/r² <= hL/(2r²)+L/(2r²) <=(b+1)/(40j)+ c²/(2j² L) <(b+1)/(40j)+10^-6
+since L>=10^6 c³, j>=2. This is exactly the bound used in relaxed §§4-5. Source rank threshold s0=r+2000c satisfies s0/r<=1+2000/(10^6 j c)<=1.001 for c>=2. In low cross tests scalar corank a=r-floor(s0/2)>=r/2-1000c, so a/r>=.499. Thus all explicit low codim constants .997,.747,.499 etc in relaxed §4 remain valid, and s0-r exceeds intermediate span cutoff 1000b. Known graph aux bound (r-k_l)(b-1)(r+1)+b <=(b-1+.001)r² since (b-1)/r<=c/r<=1/(10^6 j c). For b2,j2,d0, k_l/r>=1/2-O(c²/L)>.499, so sharper graph aux .501r² remains (explicit k_l=L-2r-d_i and r=2L/5+epsilon, |epsilon|<=2, d_i<=2 imply k_l/r=1/2-O(1/r)). Sequential cut costs and small-active MixedSpan direction parameter a(r+1) negligible compared a r², with same strict margins.
+
+For all c,j, lambda test counts N used at low thresholds or moderate own intermediate are <=1000b+O(c) and r≥10^6 j c², so N r/r²<=.001/(j c)+tiny, well below strict graph-aux margins (worst b3 special intermediate codim>.005*N≥5b vs aux b−1). Intermediate generic projective test-subspace lemma algebra unchanged. Its polynomial g(a) endpoint checks have exact N=r or r-1 at small endpoint D=ceil(ell/2)+1, test dimension 0 or1; versus ideal r leading, error <=O(c/L) because D<=2c and normalized per-test main term O(D/L) or O(D/r). Here and below simple global bounds: |x-x0|<=2c/L; D<=2c implies D|x-x0|<=4c²/L<=4/(10^6 c). For a=r/2 endpoint N=ell+2<=2c+2, all x perturbations ≤(2c+2)*2c/L*2 <=12c²/L <.00001; subtract lambda cost normalized <=N r/L²<=3c/L. Low threshold a shift <=1000c and N<=2c+2 incur total normalized finite cost <=(2c+2)*2*(1000c+2c)/L <=7000c²/L<=.007/c (derivative of y(1-x-h/L)+y²/2 in y is <2 when y<=r/(2L)+tiny). For c>=3 this is <.00234. Remaining x and λ costs <.001. Hence the relaxed §6 cited total finite low error <.005 still holds. At small b1,d1,j>=5 endpoint with very small margin2/c and no h loss, actual finite error O(c²/L) is now <=20c²/L<=.00002/c, not necessarily <1/(100c²) for arbitrarily huge c; this bound is sufficient directly against 2/c. Exact leading endpoint 2/c unchanged. At j3,4 margin4/c² has c fixed 5,6, finite error also harmless. At split a=2D and larger endpoints margins constant >.1; h loss separately as in relaxed note (<.1), finite errors tiny. Generic-section small-a Gram condition L>=5 a h+a at a<=2c true since h<=L/(20c): RHS<=L/2+2c<L. All g derivative signs use r≫c (here >=10^6 j c²), concavity properties unaffected. Thus no spectrum gate needs fourth power.
+
+## 4. Actual jet, radial, pure consequence
+
+Actual distinct-site osculation injection: M>=(L+c)^6, t>=j e3 and enough factors unchanged. Stationary tangent gap depends on M/(L+1)-M/(L+c)> (L+c)^4 (since t bound), not L exponent; and simple-line slack (c-1)t+r>=j(e3-L-1) unchanged. Relative partial Grassmann and unequal dedicated row extension uses true subset ranks and exact counts, no fourth power needed. One-extra terminal L>=4c²+4c,h<=L/(4c),M>=(L+c)^4,t>=e2 automatically satisfied under smaller axis sizes. Scalar corank direct lemma and K projection gap checked Section 1. In general N=4j+3 actual radial count, H3>= (1-3/(20c))L³/6 gives margin >.1j L³ over leading (j/2)L³ as in relaxed proof. The auxiliary overhead terms from that proof (c-1)j r L <=c²L², extra H2 correction due to R+cj<=2c² at most c² L², N(j-1)L and N a r(L+1) <=5c² L +5c²(L²+L), plus <=c² weights; total <10c² L², negligible since c²/L<=1/(10^6 c). Thus full actual radial independence still exact.
+
+In pure all-rank corollary take K=20c,H=L/K. Concavity log(1+n)>=n/H log(1+H) yields M>=(1+L/K)^K>=(L+c)^(K/2)>=(L+c)^6 because L/K² >=2500 c and L>=c. Number nontrivial factors >=K satisfies separated-site condition, critical t>=M/(L+c)-2≥(L+c)^5-2>j e3, and q>=0 for both critical ranks except j0 upper direct grouping as before. Thus if relaxed-h theorem and this arithmetic addendum independently pass, sufficient pure all-rank gate becomes L>=10^6 c³,h<=L/(20c). The fourth-power gate no longer necessary in these proofs.
+
+For L=K c² with fixed K independent of c, the sparse all-but-one gauge capacity can fail at d=j-2 (see Section 1 exact formula with epsilon≈j and c proportional j): first term L/c≈Kc while subtract O(cj)≈c². This is a genuine method limitation, not secant defect. A new shared-slot architecture or stationary repair is required to reduce the entire theorem to quadratic L gate; mutual dense-edge codim note alone not sufficient.
