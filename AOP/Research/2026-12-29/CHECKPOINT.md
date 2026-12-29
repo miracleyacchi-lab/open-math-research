@@ -1,2 +1,2 @@
-# Checkpoint 0131
-2026-12-30 03:25 JST. Independent t4–6 owner macro true signed floor PASS all a≥100000,b≥a. Combined earlier results cover 4≤t,c<2b for all such a,b, not t≤3, central, or both critical ranks. Updated main ledgers with prior t7–9 and regular grid conditional reduction, odd W dual paired axial. No global AOP or Lean.
+# Checkpoint 0132
+2026-12-30 03:27 JST. Signed negative concentration corrected independent PASS conditional on exact F gates; no universal central arithmetic. Root balanced Kronecker pencil §§1–3 PASS specialized pole rank, no generic mixed optimal or H closure. Preserve nonscalar BR/Bott leading and odd-W half-width marker candidate sources pending audit. Global AOP incomplete, no Lean.
