@@ -1,4 +1,4 @@
-# AOP remaining mathematical obligations — 2026-12-30 00:28 JST
+# AOP remaining mathematical obligations — 2026-12-30 00:34 JST
 
 STATUS: full AOP Questions 6.3/6.6 not proved; no new Lean verification yet. Existing H3 remains paused and cannot be used as unconditional global source. All ranks = exact classification, not proof of identifiability. New-family priority not claimed. Each theorem is precise about source assumptions and explicit witnesses.
 
@@ -20,10 +20,13 @@ STATUS: full AOP Questions 6.3/6.6 not proved; no new Lean verification yet. Exi
 - Three-factor (4,14,29) all ranks and (4,14,28) ceiling36 by noncyclic physical target graph, exact finite Hall/matching capacity theorem. Actual floor at (4,14,28) unresolved here.
 - Symbolic arbitrary-depth physical multichain (latest corrected proof), actual shared per-mark perturbation, sufficient floor width; sparse osculating generalization is pending independent audit.
 - All-order unweighted conormal general position at layers 5≤h≤2S−5 including h5/h6, true singular scalar pole exact independent audit. Does not prove unrestricted mixed weighted rank.
-- Heterotypic pair pole extends mixed eta2 packing from per-type congruence to aggregate residue, conditional on core theorem.
+- Heterotypic pair pole accepted as an independent single-pair local lemma. **Correction:** simultaneous h-pair packing on the same 2h arbitrary-type tails and cross-block leading-pole separation are not established. Do not remove componentwise congruence from the global mixed theorem yet. The isolated arbitrary-type h-tail singular block passed; combinations using homogeneous 2h blocks and at most one singular block are separately valid.
 - (9,3^8) all ranks: exact root replay using true physical anchors and 324×325 residual, floor/ceil ranks 59025/59049, minors mod7 nonzero 2/6. General m≥4 structural projection and invariant margin theorem are not full critical closure.
 - Binary-factor broad odd residue family: mathematical independent audit of actual shared-point stationarity/dominance, all relevant affine fibers, collision, nonrational general fiber. Exact all-rank criterion M≥D^4 and explicit remainder/size inequalities in PROOFS/ODD_BROAD_COLLISION_NONRATIONAL_FIBERS.md. Includes previous infinite room-one no-split family. Proposed all-remainder extension using a blowup is pending an independent audit; no count yet.
-- Root readback HEAD a025abbede65da72630905ad37fbd2e1b7666283, 19 files and 38 exact immutable/live readbacks. Prior HEAD 35e2a1e889951876b6b6d6cf13cd43fe4d961209 verified6/6; no Lean.
+- Binary factor large balanced all remainders theorem independently audited (M≥D⁴, h≤L/4), all ranks expected. Git immutable 314ccbeeac91fc49a7dc5f83dbce928f997a6fad, 10/10 exact readbacks. Mixed terminal with common outside directions pending audit.
+- All (4,d,d+4), d≥4 and fixed t≥4 with d≥t²−3 expected all ranks; independent actual multi-scalar + prior FOUR ceiling audit, six root raw literal rank replays. Git ee3b9c2b8ab683c60be8ea263772129c2fbbaf63, 14/14 readbacks. Broad even-floor extension pending audit.
+- Deep fractional Gale both orientations and arbitrary osculating physical block transfer (including P|p b sparse fixed rank) audited. Git fb2097ae497054682f442025b6a26b7489bdc9ff then dec78dc403ff6bc39f34112f91d623a57b3d6e3b, 10/10 and 18/18. Raw perfect (6,10,14) rank840. Further rank-drop relaxed gate pending audit.
+- Exact source/certificate readbacks remain recorded in chronological audit and SHA files. No Lean.
 
 ## Necessary new proof and research lanes
 1. Three-factor balanced interior c< R−floor(R/(L+1)), especially nonperfect floor r>b with arbitrary remainder and the corresponding upper critical. Existing matched normal constructions useful but do not cover intermediate q; robust extension to arbitrary k-matched normals under review.
