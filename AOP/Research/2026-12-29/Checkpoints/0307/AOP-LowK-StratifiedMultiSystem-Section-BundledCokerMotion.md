@@ -1,0 +1,74 @@
+# Low k: stratified multi-system section, true bundled cokernel motion and star packing
+
+30 December 2026 JST. Mathematical proof candidate. Strengthens AOP-Unequal-LowK-CoordinatedLowBlocks-ProjectiveSection-Separation.md: a much weaker base-locus gate for multiple systems, and uniform joint projective-f incidence leading to bundled maximum-rank cokernel motion. Uses projective normality/Koszul proof in AOP-ProjectiveSigmaSection-DeficitProduct-NoMinimum-Gate.md. No full AOP or Lean assertion.
+
+## 1. Exact stratified section witness conditions
+
+Genuine base dimensions a_i≥2, m≥3, N=∏a_i, S=Σ(a_i−1), a_max=max a_i, Π(c) the distributed codimension-deficit product. Mixed p radial marks, A active true owners, d last axis, grouping A=kd+H, 0<H<d, L=d−H, q=N−p=kS+σ, 1≤σ<S, κ=S−σ, k≥1. For any selected high (k+1 owners) and b selected lows (k owners each) let T=(b+1)k+1 and D=N−T−kS. Suppose
+* b≤L, bσ≤S−2;
+* true generic base k+1 AND 2k affine tangents independent;
+* max(k+1,2k) S≤N−T;
+* T≤N/a_max;
+* Π(σ+1)>N−D.
+
+The new product condition depends on σ alone, not bσ. Actual high/low pair and multi-system section geometry of the preceding joint-separation source remains valid under these gates, as proved next. The older stronger Π(bσ+1)>N−D and only k+1 base independence is an alternative, not required here.
+
+## 2. Why intersections of different base loci are finite
+
+Choose generic T actual owner marks for the indicated high and b lows. Let R be their pure radial span (dim T), W0=V/R. High reduced A_i direct and each low sum C_l dim kS, each C_l+A_i and C_l plus one other low owner's reduced tangent direct, by actual k+1 base independence and generic pure completion with room, exactly as in preceding source. Additionally for any distinct lows l,j, C_l+C_j is direct in W0, by actual base 2k tangent independence and adding all T−2k remaining generic pure radials independently modulo these low tangents, possible from 2k S≤N−T. All finitely many rank opens intersect.
+
+For F_l=C_l^ann in W0^* (dim D), viewed as multilinear forms on V, write Z_l for its projective base locus in X. Then Z_l consists of actual pure points lying in the inverse image of C_l in V. The distributed span lemma and Π(σ+1)>N−D imply codim_X Z_l≥σ+2, as before. But if l≠j, Z_l∩Z_j⊂X∩P(R) because their reduced spaces have zero intersection.
+
+For generic actual T pure marks with T≤N/a_max, X∩P(R) is zero-dimensional. Explicit witness: index each factor's coordinate basis by integers 0,…,a_i−1. Take the code of all index tuples with sum zero mod a_max, cardinality N/a_max (one largest factor index uniquely determined by all others). Distinct tuples in this code cannot differ in precisely one factor since the nonzero difference has magnitude<a_max and cannot be zero mod a_max. Choose any T such coordinate pure vectors, independent. A pure vector's coordinate support is the Cartesian product of its factor supports. If contained in this chosen code, each factor support must be singleton (otherwise two support tuples differ in only that factor), so X∩P(R) consists set-theoretically only of these T coordinate points at this witness. On the rank-T radial chart the incidence of pure points with the projective span of the T marks is closed and proper over the tuple parameter. Upper semicontinuity of fiber dimension gives dimension zero on a nonempty open of unrestricted actual tuples. Intersect with previous finite true tangent opens; no need the coordinate witness to satisfy them jointly. Thus for any subset J of at least two different low systems, their common projective base locus has dimension zero.
+
+## 3. Stratified generic multiple-linear-system section
+
+Choose σ forms in each F_l. As in preceding joint-separation source, finite common rank opens require combined F_all restriction onto C^{bσ} on each high A_i, and on each low C_l the other (b−1)σ forms have rank (b−1)σ. Possible since every F_l restricts onto high A_i dual and onto any individual owner's reduced tangent of another low, and bσ≤S. Forms jointly independent.
+
+Stratify X by the exact set J of its base loci Z_l containing a point. Empty J stratum is smooth open (union of proper Z_l), and generic outside-base incidence of point plus all forms is a vector bundle, dominant as follows. For each nonempty stratum J, the imposed evaluation conditions on the parameter product are (b−|J|)σ independent linear scalar conditions, since forms from systems not in J each evaluate onto the line bundle fiber; systems in J evaluate identically zero. Thus the incidence over this locally closed stratum has dimension
+   dim parameter product + dim stratum − (b−|J|)σ.
+If |J|=1, dim stratum≤S−σ−2, hence generic fiber there has dimension ≤S−bσ−2. If |J|≥2, dim stratum≤0, and bσ≤S−2 again gives generic fiber dimension ≤S−bσ−2 (if bound from dimension negative, generic fiber empty). This uses generic fiber dimension of constructible incidence even for nondominant strata; finitely many J. Therefore for generic chosen forms the intersection over all base strata has dimension ≤S−bσ−2. Any bσ projective hyperplanes meet X in dimension ≥S−bσ, so outside-base empty-stratum incidence projection is dominant; generic smoothness characteristic zero gives outside-base intersection smooth of dimension S−bσ, as before. Intersect these nonempty opens with the actual restriction rank opens.
+
+The full projective common section Y is proper complete intersection of bσ equations on smooth X, CM and regular codim1 (singular part potentially in base strata dimension at most S−bσ−2), hence normal. Koszul/product projective cohomology proof from the accepted deficit-product source applies since bσ<S: H^0(O_Y)=C, therefore connected normal irreducible, and H^0(I_Y(1,…,1)) exactly constant span of bσ defining forms. Thus actual pure Y products span ker F_all. This is where treating base strata individually rather than requiring the whole union codim≥bσ+2 matters. No factoriality or affine boundary claims.
+
+Preserve high direct and all low injections while quotienting p−κ−T actual pure Y points to W_pen=(⊕ high A_i), as in preceding source. In W_pen ker F_all has dim (k+1)S−bσ=kS+κ−(b−1)σ. Each C_l∩ker F_all has dimension kS−(b−1)σ, by the chosen ranks. Component map
+  Ψ:ker F_all→Mat_{bσ×k}, v↦(F_all(v_0),…,F_all(v_(k−1)))
+is onto since each Ai independently maps onto C^{bσ}; last complement by negative sum. True Y images span ker F_all at every quotient.
+
+This supplies the earlier joint-separation witness whenever κ≤bσk: choose κ actual pure Y marks with independent Ψ images, avoid C_l∩ker F_all plus previous relation span (dim below domain), K disjoint each C_l and Ai. Result actual high relation K and dual low coker dimensions σ; generic joint block common kernel zero. Thus σ1 and small-k conclusions of earlier source hold under these weaker stratified-section gates too.
+
+## 4. New uniform incidence for a bundle of low dual f components
+
+Assume instead
+  κ≤bk.                                                 (B)
+No restriction κ≤k. With the fixed common section witness just constructed, choose the last κ true pure Y marks generically in Y^κ, retaining K independent and disjoint each low C_l and each high Ai. These avoidances hold on nonempty opens by spanning and irreducibility: for Ai use (Ai∩ker F_all)+previous span dimension≤S−bσ+j<kS+κ−(b−1)σ for j<κ, k≥1, κ<S. For low C_l use §3 dimension, and previous span itself proper.
+
+For a tuple of b projective nonzero low-dual functionals ([f_1],…,[f_b]), with f_l in the actual chosen σ-dimensional dual cokernel basis space for low l, define stacked scalar component map
+  ψ_{mathbf f}:ker F_all in W_pen→C^{bk}, v↦(f_l(v_i))_{l=1..b, i=0..k−1}.
+Here f_l is a chosen linear combination of the defining forms in that low's own system, and ψ maps onto C^{bk}: Ψ onto Mat_{bσ×k}, and one nonzero row functional per disjoint block produces onto stacked row coordinates. True Y images span the domain. For fixed tuple of these projective functionals, any nonincrease event in selecting successive κ actual Y vectors' ψ-images is a proper closed event of codim≥1 in irreducible Y, because κ≤bk and prior rank<κ, exactly universal hyperplane argument. Defect≥a after κ choices forces at least a nonincreases, and last-tuple locus dim≤κ dimY−a. Vary product of projective f choices, dimension b(σ−1). For generic tuple of actual last κ marks on Y (also maintaining independent K and C_l/A_i injections), the actual bundle-defect stratum has
+  dim { ([f_1],…,[f_b]): dim ker(ψ_{mathbf f}|K)≥a } ≤ b(σ−1)−a,   a≥1.       (★)
+Empty if right negative. This uses finite rank-history fiber bounds and generic fiber dimension, not assumed arbitrary Ψ values.
+
+Final true Q=W_pen/K: the chosen σ forms of each low now give exactly its actual dual cokernel, as C_l injective and codimσ. Stacked evaluation map ψ_{mathbf f}|K is precisely the collection of scalar evaluations of genuine independent last-coordinate block motions against those f_l. Thus (★) is an actual property of the unrestricted final mark rank chart: the product projective low-dual bundles have proper projection, their rank-defect incidence is closed, and fiber dimension upper semicontinuity gives a nonempty generic open from the section witness. Permute labels, intersect all finite high-plus-b-low subset opens. For affine tuples with each nonzero f_l, the corresponding defect≥a stratum has dimension at most bσ−a (add b independent scales).
+
+This does NOT require p>B or every arbitrary f-section irreducible: the incidence is over the product low dual spaces of dimension σ after one actual chosen combined section witness, and it is transported to generic physical marks via the projective rank-incidence open. No assertion about arbitrary simultaneous sections chosen from the final generic low cokernel spaces.
+
+## 5. Bundled cokernel-motion theorem
+
+Under §§1–4 (including κ≤bk), assume L≥b H. Then actual mixed rank min(Nd,pd+AS). Proof: partition L low slices into J=floor(L/b) disjoint bundles of exactly b and leave L−bJ leftovers. H highs as usual. Physical transfer space independent true blocks from high K_h dimκ to low C_l dimσ, U dimension Hκ,C dim Lσ. If generically maximum deficient, kernel u>0,coker v>0 with u−v=Hκ−Lσ. Low-group permutations on joint irreducible mark×motion rank-max open ensure nonzero projected dual coker to every low generically (at least one, and all low labels same occupancy). Fix actual generic marks meeting (★) all bundles/pairs and this projection open. Rank-max bundle in affine physical motion space smooth irreducible, with same maximum rank. All following arguments in fixed-base bundle.
+
+For any max A0, any physical B and kernel x,coker f, fBx=0 via Schur derivative. Independent physical blocks give f_l B_lh x_h=0 for all pairs. Choose generic dual-cokernel bundle point (A0,f) with each f_l nonzero and every stacked ψ_{mathbf f_B}|K_h rank maximal on the irreducible bundle, finite opens. For each low bundle B put a_B=max_h dim ker stacked evaluation, a=min_B a_B. Since some kernel x has a nonzero high component, the obstruction places that same high component in each bundle's stacked kernel, so all a_B≥1 and a≥1. For each bundle choose high achieving a_B; nearby evaluation rank cannot exceed the selected generic maximum, so its defect remains≥a_B. By (★) the actual local image of the cokernel-bundle evaluation into all low duals has dimension ≤Σ_B(bσ−a_B)+(L−bJ)σ≤Lσ−Ja. This bounds image dimension, not tangent space of singular strata.
+
+Differentiate f A0=0, arbitrary physical motion variation gives δf A0=−f B and vertical directions all v coker. Select one bundle B0 attaining a and vary all its low blocks independently into all high source groups. For a fixed high, fB values span exactly the row span of stacked ψ_{mathbf f_B0}, of rank κ−its defect≥κ−a. (Although output from different lows in the same high summand need not be independent, their combined rank is exactly this true stacked rank.) Across distinct highs the outputs lie in direct summands of U^*, thus dimension≥H(κ−a). Evaluation differential rank≥v+H(κ−a). Comparing to image dimension and substituting u−v=Hκ−Lσ gives
+  u≤a(H−J)≤0
+because L≥bH. Contradiction. Thus true physical transfer maximal both signs and Schur leading minor gives full expected mixed rank, actual marks and fixed radial fibers.
+
+Take b=ceil(κ/k) when this satisfies bσ≤S−2 and L≥bH. Even if k≪κ, this is often applicable when σ≤k: critical L/H≈κ/σ, whereas b≈κ/k. This is a precise literal arithmetic gate, no approximate assertion for arbitrary critical ranks. No p>B condition is required. This proof and §6 are separate improvements; it is not necessary to assume the previous unavoidable-defect primal-motion aspect bound.
+
+## 6. True star packing (alternative when κ divisible by σ, or enough room)
+
+Under stratified-section gates for a high plus b lows, no κ≤bk assumption, the transfer into all b lows can attain rank min(κ,bσ) for that high alone. Indeed fix genuine owner-motion coefficients using only the first high owner moving toward all b lows (coefficient 1, others 0). The first column of Ψ is onto C^{bσ} on ker F_all. If κ≤bσ, choose last κ actual Y points with independent first-column images and preserve previous low/high injections; if κ>bσ, choose first bσ independent images then the rest merely ensuring independent relation span and avoiding low/high intersections plus previous as in §4. Thus this fixed actual star block map K→⊕ C_l has maximal rank. Ordinary physical rank-open, nonempty on unrestricted mark tuple, finite all needed stars meet. For smaller b′≤b exactly the same gates are weakened or inherited (T,D, Π, base rank etc.), and b′σ≤S−2.
+
+Pack disjoint stars in the actual high/low slice bipartition and set all other motion coefficients zero. In the column-full case, if L≥H ceil(κ/σ) and stratified witness gates hold for b=ceil(κ/σ), allocate that many distinct lows to each high; each high map injective, independent disjoint target sets. In row-full case, if L≤H floor(κ/σ) and witness gates hold for b=floor(κ/σ)≥1, assign all low slices among highs with at most b each; each star onto its distinct targets (highs with no assignment harmless). Thus physical transfer maximal on either stated sign. In particular if σ divides κ, σ≥2, b=κ/σ integer, bσ=κ≤S−2, the expected sign condition alone implies the respective packing inequality Hκ≤Lσ or Hκ≥Lσ. Under the explicit stratified gates, arbitrary k≥1 is then covered for both signs, regardless H or k versus κ. σ1 separate joint-separation theorem stronger.
+
+These are genuine small-k extensions, not claims that every nondivisible or every highly unbalanced intermediate format meets their conditions. The ambient rank and actual motion inputs remain explicit throughout.
