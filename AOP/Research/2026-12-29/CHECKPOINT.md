@@ -1,2 +1,2 @@
-# Checkpoint 0290
-Root-reviewed exact conditional peeling reduction preserves true owner H and central density gates. Thin opposite-strip and bounded seeds remain unproved; no general AOP/Lean.
+# Checkpoint 0291
+Reset-ready summary of strongest scoped results and principal remaining proof obligations; structural arbitrary-core short even/odd candidate sources and exact six scalar motif files. No newly accepted theorem, no whole AOP/Lean.
