@@ -1,0 +1,97 @@
+name: H3 exact native free755 donor-only R2 Stage9 root path only
+on:
+  push:
+    branches:
+      - research/rect-h3-global-lean-plan-20261219
+    paths:
+      - Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/Triggers/u2-native-free755-donor-only-e30-R2-once-dec29.txt
+concurrency:
+  group: h3-native-free755-donor-only-e30-R2-once-dec29
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  native-free755-donor-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    env:
+      CAPSULE_ID: u2-native-free755-donor-only-e30-r2
+      CAPSULE_COMMIT: 'ec57df7ffa9b2b84070ecf444f112ea5af7ae2ab'
+      CAPSULE_PATH: 'Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE/capsule-native-free755-donor-only-R2-observed-stage9-path-dec29.sh'
+      CAPSULE_SHA: '5d1f57e20c5f3be8906722f833fca62fb2f7f6d9529975f7a26ee0b5b3b85d94'
+    steps:
+      - name: Exact immutable activation and adequate distinct runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          unset GH_TOKEN GITHUB_TOKEN
+          test "$GITHUB_REPOSITORY" = miracleyacchi-lab/open-math-research
+          test "$GITHUB_REF_NAME" = research/rect-h3-global-lean-plan-20261219
+          test "$RUNNER_OS" = Linux
+          grep -E '^Mem(Total|Available):' /proc/meminfo
+          awk '/^MemAvailable:/{ok=($2>=14000000)} END{exit !ok}' /proc/meminfo
+          df -Pk "$RUNNER_TEMP"
+          raw=https://raw.githubusercontent.com/miracleyacchi-lab/open-math-research
+          root=Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-2135-1223/CI-REMOTE
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 2 --max-time 100 "$raw/$GITHUB_SHA/$root/Triggers/u2-native-free755-donor-only-e30-R2-once-dec29.txt" -o "$RUNNER_TEMP/free755-donor-activation.txt"
+          printf '%s  %s\n' '0575d93f766281cb2a631a98d24d9cb59bdd0143807654f39b0c3c72ffbbb0c0' "$RUNNER_TEMP/free755-donor-activation.txt" | sha256sum -c -
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 2 --max-time 100 "$raw/$CAPSULE_COMMIT/$CAPSULE_PATH" -o "$RUNNER_TEMP/free755-only-actual.sh"
+          printf '%s  %s\n' "$CAPSULE_SHA" "$RUNNER_TEMP/free755-only-actual.sh" | sha256sum -c -
+      - name: Actual historical e30 load-only; exact new selected canonical scope donor
+        id: math
+        timeout-minutes: 105
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          bash "$RUNNER_TEMP/free755-only-actual.sh"
+      - name: Verify exact accepted-only stage artifacts from earlier checkpoints
+        id: collect
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          python3 - "$RUNNER_TEMP" "$GITHUB_OUTPUT" <<'PY'
+          import pathlib,tarfile,hashlib,json,shutil,sys
+          W=pathlib.Path(sys.argv[1]);O=pathlib.Path(sys.argv[2]);D=W/'free755-donor-checkpoint-verified';D.mkdir()
+          H=lambda b:hashlib.sha256(b).hexdigest()
+          expected={'selected':'SelectedActualOriginalPositiveFreeStrictGridOnExactCurrentNativeDec29','canonical':'NativeTrueAllPrivatePaper661RegionOriginalDefinitionDec29','donor':'ActualBothCurrentNativeSecondLeavesAfterOnlyTheTrueCompletePositiveFreePaper661Dec29'}
+          assert not (W/'H3-Actual-Free-Native-Both-Second-final-actual-Dec29.tar.xz').exists()
+          kept=[]
+          for phase,mod in expected.items():
+           p=W/('H3-Actual-Free-Native-Both-Second-'+phase+'-actual-Dec29.tar.xz')
+           if not p.exists():continue
+           raw=p.read_bytes()
+           with tarfile.open(p,'r:xz')as t:
+            n=t.getnames();assert len(n)==len(set(n));assert all(m.isfile() and pathlib.Path(m.name).name==m.name for m in t.getmembers())
+            x={n:t.extractfile(n).read() for n in n}
+           sums={n:h for h,n in (l.split('  ',1)for l in x['SHA256SUMS'].decode().splitlines())}
+           assert set(sums)|{'SHA256SUMS'}==set(x) and all(H(x[n])==h for n,h in sums.items())
+           r=json.loads(x['ACTUAL-RECEIPT.json']);assert r['actual_accepted'] and r['phase']==phase and r['module']==mod and r['old_proof_replay'] is False
+           assert r['exact_type_axiom_exit0'] and r['independent_K_exit0']
+           assert all(set(a)<={'propext','Classical.choice','Quot.sound'}for a in r['standard_axioms_by_exact_root'].values())
+           assert r['raw_sha']==H(x[mod+'.olean']) and r['raw_bytes']==len(x[mod+'.olean'])
+           if phase=='selected':assert r['kernel_generated_doCheck_true'] and r['selected_declarations']<=755 and r['original_CI_selected_type_body_or_actual_same_prop_existing_compare']
+           else:assert r['ordinary_strict_exit0']
+           shutil.copyfile(p,D/p.name)
+           kept.append({'archive':p.name,'bytes':len(raw),'sha256':H(raw),'members':len(x),'phase':phase,'raw_sha':r['raw_sha']})
+          (D/'VERIFIED-DONOR-STAGE-ARCHIVES.json').write_text(json.dumps({'actual_stages':kept,'official_root_mutation':False,'old_proof_replay':False},indent=2)+'\n')
+          with O.open('a')as o:
+           o.write('ready='+str(int(bool(kept)))+'\n')
+           o.write('actual_count='+str(len(kept))+'\n')
+          print(json.dumps(kept),flush=True)
+          PY
+      - name: Temporary exact artifact custody (no repository publisher)
+        if: ${{ always() && steps.collect.outputs.ready == '1' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        continue-on-error: true
+        with:
+          name: h3-native-free755-R2-donor-only-accepted-${{ github.run_id }}
+          path: ${{ runner.temp }}/free755-donor-checkpoint-verified
+          if-no-files-found: error
+          retention-days: 2
+          compression-level: 0
