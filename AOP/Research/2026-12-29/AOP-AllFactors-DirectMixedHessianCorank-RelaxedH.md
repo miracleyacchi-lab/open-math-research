@@ -1,0 +1,11 @@
+# Direct mixed Hessian uniform corank gate without high-order Gram rank strata
+
+Standalone exact lemma, independent audit requested. Let V=direct sum original blocks, dim L, max block dim h; let H be space of symmetric forms with zero entries on every within-original-block symmetric block (mixed quadrics), over C. A general r-dimensional ordered row tuple Q of these forms, r<=L, has the following property: for any integer a>=1 with
+a(a+1)/2-a h > r-1,
+every nonzero scalar linear combination of Q rows has corank <a. No Gram rank strata or skew quotient needed.
+
+Proof. For fixed a-plane W subset V, choose any independent basis w_1,...,w_a. The actual MixedSpan lemma previously audited gives dim span of mixed(w_i⊙V) >= a(L-h)-binom(a,2). This is the rank of the linear map H→Hom(W,V^*) prescribing H|_{W×V}. Thus the condition H W=0 costs at least a(L-h)-binom(a,2) independent coefficient equations for every W, uniformly. Vary W in Gr(a,V), dimension a(L-a); the corank>=a locus in H has codim >=
+a(L-h)-binom(a,2)-a(L-a)=a(a+1)/2-a h.
+For fixed nonzero projective lambda on r row coefficients, H_lambda is an arbitrary mixed form (surjective linear projection from row tuple space), so the same codim. Vary lambda of dimension r-1; strict displayed inequality implies generic row tuple avoids all such combinations, including all actual correlations in other auxiliary data. Conditional genuine generic Q row tuples preserve this result.
+
+For the previously used N-conormal radial proof choose a=ceil(L/(2c)), h<=L/(20c), L>=1000c² (c>=2). Then a>=L/(2c), (a+1)/2-h>=L/(4c)-L/(20c)=L/(5c), hence codim >=L²/(10c²)>L>=r. So every scalar combination corank <ceil(L/(2c)), stronger than previously used L/(2c)+c. In the sparse-sharing radial proof actual K projections have dimension >=kappa/(j-1) >= L/c-O(c²), so the required difference >N=4j+3 still follows at old L>=10^6 c⁴ gate under the relaxed h<=L/(20c). The H3 mixed cubic monomial count H3>= (1-3h/L)L³/6 remains sufficient for N-conormal incidence (h/L<=1/(20c)). Thus the all-radial repair itself no longer needs the previous h<=L/(100c²) restriction or j=2c mixed Gram rank-stratification gate. This does NOT yet relax the ENTIRE all-slope theorem: its separate scalar cross/eigen-spectrum and base one-extra/divisible proofs must be rechecked under relaxed h.
