@@ -1,0 +1,134 @@
+{
+  "scope": "a=5,41<=b<2600,c>b+3,E=5b-floor(5bc/(b+c+3))>2b; exact scalar audit only",
+  "counts": {
+    "divisible_G49B": 331253,
+    "mixed": 1349371,
+    "repeated": 5071,
+    "uncovered": 5164
+  },
+  "files": [
+    {
+      "kind": "Uncovered",
+      "total": 5164,
+      "parts": [
+        {
+          "path": "AOP-Five-Signed-Gates-Uncovered-part1-20261230.tsv",
+          "rows": 1722,
+          "first": [
+            5,
+            41,
+            45,
+            103,
+            102
+          ],
+          "last": [
+            5,
+            878,
+            883,
+            2197,
+            2193
+          ]
+        },
+        {
+          "path": "AOP-Five-Signed-Gates-Uncovered-part2-20261230.tsv",
+          "rows": 1722,
+          "first": [
+            5,
+            879,
+            883,
+            2198,
+            2197
+          ],
+          "last": [
+            5,
+            1739,
+            1744,
+            4349,
+            4346
+          ]
+        },
+        {
+          "path": "AOP-Five-Signed-Gates-Uncovered-part3-20261230.tsv",
+          "rows": 1720,
+          "first": [
+            5,
+            1740,
+            1744,
+            4351,
+            4349
+          ],
+          "last": [
+            5,
+            2599,
+            2604,
+            6499,
+            6496
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "Minimal-c-by-b-r",
+      "total": 5157,
+      "parts": [
+        {
+          "path": "AOP-Five-Signed-Gates-Minimal-c-by-b-r-part1-20261230.tsv",
+          "rows": 1722,
+          "first": [
+            5,
+            41,
+            45,
+            103,
+            102
+          ],
+          "last": [
+            5,
+            882,
+            886,
+            2206,
+            2204
+          ]
+        },
+        {
+          "path": "AOP-Five-Signed-Gates-Minimal-c-by-b-r-part2-20261230.tsv",
+          "rows": 1722,
+          "first": [
+            5,
+            882,
+            887,
+            2207,
+            2203
+          ],
+          "last": [
+            5,
+            1743,
+            1747,
+            4358,
+            4357
+          ]
+        },
+        {
+          "path": "AOP-Five-Signed-Gates-Minimal-c-by-b-r-part3-20261230.tsv",
+          "rows": 1713,
+          "first": [
+            5,
+            1743,
+            1748,
+            4359,
+            4356
+          ],
+          "last": [
+            5,
+            2599,
+            2604,
+            6499,
+            6496
+          ]
+        }
+      ]
+    }
+  ],
+  "proof": "AOP-Five-Axis-Underabundant-Signed-Mixed-Repeated-Gates-20261230.md",
+  "checker": "AOP-Check-Five-Axis-Signed-Floor-Gates-20261230.cjs",
+  "closure": "Uncovered is no applicable checked gate, not defective or unresolved by all methods. Minimal c gives the correct floor transport direction."
+}
