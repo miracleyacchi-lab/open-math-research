@@ -1,2 +1,2 @@
-# Checkpoint 0261
-Root independent genuine multi-slot Hermite packet and nonperfect pooled actual rank theorem, exact stated shapes/widths; independent min182 upper-half component only, full min182 pending. No global AOP/Lean.
+# Checkpoint 0262
+Full integrated 182 candidate and 14,106 independent scalar checks, not full audit; structural threshold161 and arbitrary mixed-radix physical links candidates. H3 paused. No Lean claim.

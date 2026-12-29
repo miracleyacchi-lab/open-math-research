@@ -1,0 +1,77 @@
+{
+  "cases": 14106,
+  "subs": {
+    "early-d1/0": 1124,
+    "even-t3-d3/0": 2371,
+    "even-t3-d3/1": 2371,
+    "even-t3-d3/2": 1247,
+    "odd-t3-d3/0": 1000,
+    "even-t456-d3/0": 1996,
+    "even-t456-d3/1": 1996,
+    "odd-t456-d1/0": 503,
+    "odd-t456-d3/0": 1498
+  },
+  "out": [
+    {
+      "name": "early-d1",
+      "maxO": 1124,
+      "minLeft": 55,
+      "maxFill": 24,
+      "maxPlain": 3,
+      "minSlack": 1,
+      "alt": 4,
+      "dpUsed": 0
+    },
+    {
+      "name": "even-t3-d3",
+      "maxO": 2371,
+      "minLeft": 45,
+      "maxFill": 36,
+      "maxPlain": 6,
+      "minSlack": 111,
+      "alt": 189,
+      "dpUsed": 11
+    },
+    {
+      "name": "odd-t3-d3",
+      "maxO": 1000,
+      "minLeft": 121,
+      "maxFill": 24,
+      "maxPlain": 5,
+      "minSlack": 350,
+      "alt": 0,
+      "dpUsed": 0
+    },
+    {
+      "name": "even-t456-d3",
+      "maxO": 1996,
+      "minLeft": 45,
+      "maxFill": 33,
+      "maxPlain": 6,
+      "minSlack": 119,
+      "alt": 78,
+      "dpUsed": 0
+    },
+    {
+      "name": "odd-t456-d1",
+      "maxO": 503,
+      "minLeft": 63,
+      "maxFill": 16,
+      "maxPlain": 3,
+      "minSlack": 1,
+      "alt": 11,
+      "dpUsed": 0
+    },
+    {
+      "name": "odd-t456-d3",
+      "maxO": 1498,
+      "minLeft": 50,
+      "maxFill": 29,
+      "maxPlain": 6,
+      "minSlack": 128,
+      "alt": 64,
+      "dpUsed": 0
+    }
+  ]
+}
+Independent alternate explicit star arrays and DP; arithmetic only, not a whole theorem.

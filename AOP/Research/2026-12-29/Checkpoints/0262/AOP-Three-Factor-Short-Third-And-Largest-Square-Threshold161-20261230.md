@@ -1,0 +1,32 @@
+# All actual short-third and largest-axis-square ranks at a≥161
+
+30 December 2026 JST. Independent review requested. In the ordered domain 161≤a≤b≤c≤L=a+b−2 the expected rank is attained at every integer rank. At strict b<c<L the new true lower uses the exact prior signed bounded stars and reciprocal wide source; upper consumes prior FORTYEIGHT, not a formalization. At c=b both signs are obtained directly, without strict ceiling. At c=L use the already independently checked exact diagonal result. This note stops at c=L and does not claim the small-a long-third residual.
+
+## 1. True bounded signed stars for a≥161, a≤b≤17a, b≤c<L
+
+Use the actual local signed G23/G17 theorem and its both-sign arrangement in AOP-Arbitrary-MinAxis-Short-Third-Threshold182-And-LargestSquare-V2-20261230.md SHA256 61675c6adc792118003b4aafb3c76be2b535294bc1556b02efbffcd0119e8b53. All real marks/graphs, its restoring extra parity test, waste bin for genuine upper surplus, and auxiliary probes solely for incidence on lower shaves are unchanged. Only numerical hypotheses are reduced. Write t for the canonical layer, F(t)=t(L−t+1), d=E−F(t), w=L−4t, z=L/t, E=ab−r at either true critical rank and Δ=abc−r(L+c). The same exact comparisons give:
+- L≥320, t≥floor(7a/24)≥46, t<a/2, and z>14/3. For the upper t test at maximal E there is margin a(a−2)²/[4(a+2b−2)]>1, and for t<3L/14 use L²/588−39L/112−1>0 already at L320.
+- L/(t+1)<648/17 implies L≤39t when t≥46. Hence L<t(t+1), d≤L−2t−1, w>L/7, r≥L+1. Actual A,B≥2ell in each physical local receiver, and d≤ell(ell−1)+(ell+1)z_local−2 follows from d≤w+2t and ell w≥t²/3 with z_local≥w. The singleton preload capacity (t−1)w>2L+1 also follows. There is one later true intermediate owner, not an inserted rank direction.
+- The exact prior owner inequalities u≤ct/L+2/(t−1), v−3u>L/14−1−8/(t−1) apply without a=182. For t≥53 the old u>5 improvement holds. This is sufficient for the at most (u+6)/2 preloads of at most two forbidden singleton recipients: 3(u−2)≥(u+6)/2 when u≥4. Lower t is handled next.
+
+For 46≤t≤52, E≥floor(ab/2) and E<F(t+1) give the extra true aspect bound
+  b < [(t+1)(a−2−t)+1]/[a/2−t−1] .
+Denominator is positive. The right side decreases in a since the derivative numerator is −t(t+1)/2−1/2, and increases in t in the stated range since its numerator increases and denominator decreases. Evaluating a=161,t=52 gives b<5672/27.5<207, hence L≤410. Thus high reserve h≤(L−2t−1)/2<159 lies strictly below the original 3t²/8−3t/4 capacity. Also G=t(t−1)−d≥t²+t−409. From n=(cG+Δ)/L>G/2−2 and u=floor(n/(t−1)), we obtain u>[t²+t−413]/[2(t−1)]−1>18 at t≥46 (derivative positive), so all preloads/units are surely allowed. At t≥53 use the prior h≤18.5t<3t²/8−3t/4 directly.
+
+For t≥53 both intermediate and whole-donor comparisons of the a182 note remain exact: every inequality uses t≥53 and z>14/3 rather than any larger a. At 46≤t≤52, the same K blocks and exact coefficient bounds give low d<t
+  p≤(9/8)L/t+1
+because t/[(t−1)(1−4/t−8/t²)]<9/8 at t46 and decreases; 9/8 follows by direct rational cross multiplication. The low-direct slot margin w/4−p−5/2−4/(t−1) is positive: minimize L at 320 (coefficient 1/4−9/(8t)>0) and bound it below by 80−52−360/46−7/2−4/45>16. In the low case M−2u≥c/4−p−4>2 by z>14/3, t≥46. For d≥t,z<8 retain K lower used before and take p≤(66/25)L/t+1 because t/[(t−1)(1−28/t−8/t²)]<66/25 at t46 and decreases. Thus M−2u>z(t/8−66/25)−5>2. For d≥t,z≥8 the old p≤4L/(t−6)+1 yields M−2u>L(1/8−4/40)−5≥3>2. The spare-unit inequality (v−3u)/2−3>0 holds separately before complete intermediate allocations, and these consume no units. All short-third physical gates, including c=b, have thus been checked in the original domains and both signs. No assumption of a smaller measured full Jacobian was made.
+
+## 2. Strict wide short-third floor at a≥161
+
+For b≥17a,b<c<L and 161≤a≤1017, import prior SHORT_63_PLUS §§1–3 (exact blob 4cd0cb8f6311c8b7ff271593826ffe66f0d6ec94, code c0c89e509a74e0893c63c27c56f30b11dbf61354, executed log c910952ed16c96adf8b0a9e901f021771b4b72ff). Its own arithmetic certificate proves no exception above 160; exact original scan verifies largest unsaturated positive J in its residue class by real ceiling-deletion. Therefore the same smaller-J/negative G59 signed witness and positive physical tier transfer as in the a182 proof apply without any modification. For a≥1018 use the exact already archived reciprocal seed argument. This uses previously consumed arithmetic evidence, not a new shortest-axis enumeration or new tensor ranks. Prior FORTYEIGHT supplies the strict upper, and §1 covers any overlap at b=17a.
+
+## 3. Square b=c≥17a at a≥161, true floor and true ceiling
+
+Same physical actual proof as AOP-Three-Factor-Largest-Square-Threshold182-Finite-Difference-Deletion-20261230.md SHA256 44fa4d2ddf25d32e6452fbf33f47544a1d8098c19962e994e19547b62f5f537f, with new small-slack bound ε≤2.2. Use 15 same-parity square seeds b_i=b_*+2i, b_*∈{3a,3a+1}, and S_i=2b_i+a−2≤7a+56, P=a(a−2)². The exact reciprocal step ξ_i=P/S_i has positive second difference 32P/(S_i S_(i+1)S_(i+2)) strictly between .078 and .1 (at a161 the lower bound using 7a+56 is >.07867, increasing). If all actual ceiling overshoots ε_i>2.2 then |Δ²ε|<3.6, which forces the integral residue second difference of J_i^+ to vanish since 4−.1>3.6. Hence ε₇>(ε₀+ε₁₄)/2+.078·49/2>4, impossible. This uses actual bounded square ceiling and preserves target residue parity.
+ 
+The exact deletion comparison becomes
+  P/(7a+56)−P/(35a−2)−4 > 2.2(7a+55).
+At a161 the left divided by (7a+55) is >2.296; division of both sides by a again gives strictly increasing left and decreasing right. Therefore deletion depth from the actual selected ceiling exceeds its actual surplus, giving true independence at the target-track rank by the same submodularity argument. On its J≤0 track use the verified s0 underabundant G59 width lift. On J>0 use the same tier2 G63 at starting x=b+c≥6a: the earliest flattening margin a²/64−.75a+2 and slice margin remain positive at a161, and J<P/(35a−2)+4<a²/35+4<.028836a² at a≥161. All remaining literal chart conditions (g+1<t, shared r_i>b+c−2, joint actual source and c≥3a) stay as in the earlier square argument. The exact-rate transfer reaches the floor or full upper as required. Combine §1 to cover every square width.
+ 
+At c=L use actual diagonal blob 1df182b241e6b225f60bbc4e8393be38467420d6. Monotonicity down/up gives every rank from the two critical ranks. No implication is claimed at c>L, a<161, or for four or more factors.
