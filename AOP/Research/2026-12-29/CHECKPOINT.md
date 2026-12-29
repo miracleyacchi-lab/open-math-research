@@ -1,2 +1,2 @@
-# Checkpoint 0225
-New explicit threshold400 partial proof components for independent review, not a full lower threshold. Fractional harmonic baseline extends to actual arbitrary-order pure core if a grouped axis dim≥3; exact critical correction remains open. No Lean/global AOP.
+# Checkpoint 0226
+Threshold400 upper-half conditional synthesis, required revised private slot independence and old physical domain review. All-binary rank-one lifts remove grouped purity obstacle for harmonic baseline only; expected critical remains open. No global AOP or Lean.

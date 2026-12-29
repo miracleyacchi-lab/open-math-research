@@ -107,3 +107,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0223 967836843abd406e4c9fa55bea3ff4c6b67c1abc 30/30 W33 root exact both physical minors and raw provenance. 0224 q1 final independent audit, W33 strict high transfer source, mixed Gram and two-type candidate.
 
 - 0224 81553f03f06a31f7012e7ad381ca63edb2579d97 26/26 independent q1 odd-width, W33 transfer, mixed conditional sources. 0225 threshold400 components and arbitrary-order harmonic baseline (candidates; exact critical excluded).
+
+- 0225 8054f159c0bdecf407e80c85df3d941385c4604d 22/22 threshold400 component drafts and arbitrary-order harmonic. 0226 upper-half400 conditional synthesis, partial-folded V2 root physical review, all-binary harmonic lift.
