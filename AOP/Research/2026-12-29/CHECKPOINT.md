@@ -1,2 +1,2 @@
-# Checkpoint 0228
-New candidate exact conditional physical heterogeneous-pair mixed gcd-sensitive gate and arbitrary-order harmonic integer-degree plus strict-loss lower bound. All conditions preserved; no global, critical, or Lean claims.
+# Checkpoint 0229
+Independent q1 even a≥14 even width lower and actual a12 four-axis filler both parity lower. Prior ceiling scope separate. Full relaxed balance h≤L/(20c) proof proposal saved, independent proof not yet accepted. No global AOP/Lean.
