@@ -1,0 +1,32 @@
+# AOP prospective Lean dependency graph (2026-12-30, mathematical research phase)
+
+No Lean commands were run on H3 or AOP in this workstream; no `sorry`, extra axiom, official submission or claim of a compiled proof is authorized. This is a proof-to-formalization map; every theorem used from the literature must ultimately be proved, imported from matching verified mathlib result, or explicitly isolated as a pending obligation, never declared as an unchecked axiom.
+
+## 1. Stable target and coordinate interface
+For nonempty finite index type of sorted dimensions (n_i)≥2, define (Jum = ∏_i Fin(n_i)), (N=∏ n_i), (D=1+∑(n_i−1)). `Pure x` at multi-index α is ∏ x_i(α_i). `tangentCol x i j` is the vector whose coordinate at α is (1_{alpha_i=j}∏_{l≠i}x_l(α_l)). `TangentSum` is the span over all owner i and (mode,coordinate) pairs. `expectedAffineRank` is min(N,rD). Prove exact individual tangent span dimension D for nonzero pure factor vectors (coordinate GL reduction); raw derivative has gauge redundancy, so full-column rank of **all raw columns** is not the target. Use reduced tangent bases only if proven same span. Rank existence may be phrased field-polynomial minor nonzero; give `certify_rank` for explicit ℤ/finite-field matrices with determinant not zero mod p, char-zero lift. 
+`AOPNondefective` should state affine cone/Jacobian max rank = expected, then an actual characteristic-zero dimension-of-image bridge (Terracini/generic differential rank) to the original secant-dimension statement. Distinguish defectivity vs generic identifiability; no hidden premise of uniqueness. The ultimate goal is AOP Question 6.6 classification of defective formats, exact rank-specific exceptional branches where available.
+
+## 2. Shared core, no geometry oracle 
+- Pure coordinate spanning; finite generic conditions via nonzero polynomial products on same integral domain; coordinate permutation/transport. Generic existence over C and rational evaluation where rational coefficients.
+- Rank-nullity, quotient weighted sum, dual annihilator, dimension of rows vs columns. `GaleNormalRank`: for an actual common independent list of r first-factor pure tensors, V=S^⊥ and normal N_i, third-factor relation basis G gives dimension `abc-r*q+rank(weightedMap)`. Preserve both directions and ensure G full row rank and third-factor marks nonzero. For all-order quotient (Q), dual forms (L_i), relation matrix B leads rank (rS - ℓq + ρ); `ρ=rank(span(L_i⊗β_i))`.
+- Single-circuit groups: quotient kernel equals common intersection of actual U_i; dual independence and full span exactly control the two signs. Full-rank abstract relation specialization may have singleton/zero physical mark; move G to common nonempty open with every mark nonzero before interpreting as physical Jacobian.
+- Generic rank concavity and critical floor/ceil transfer: subspace dimension/submodularity, independent tangents delete and spanning tangents retain. Small residual floor→ceil≤3 via nondegenerate projected cone + linear factor fibers; invariant stationarity/loss (Blomenhofer–Casarotti) is a separate theorem dependencies axis.
+- Actual grouped basis-mark formula from `LAST-AXIS.md`, `CRITICAL-TRANSFER-AND-GROUPED-MARKS.md`; not generic all-mark equality.
+
+## 3. Proof graph
+| Proof source family | Required mathematical submodules |
+| --- | --- |
+| LAST-AXIS | tensor basis, actual tangent dimension, quotient span, flattening rank bound, min arithmetic |
+| EXACT-SPLIT-AND-ODD-COUPLING | actual mixed state fibers, split identity/sign, exact scope, common-parameter rank open, finite same-sign split obstruction |
+| THREE_NORMAL_FLOOR / ALL_K_MATCHED / ACTUAL_NORMAL_UNWEIGHTED | literal bilinear evaluation, normal chart dimensions, pairwise overlap relation/cokernel, Vandermonde witness, geometric growth free-coordinate equivalence, one-parameter derivative, generic deletion/addition |
+| ROUNDED_WEIGHTED_GALE_COMPONENT_PACKING / V2 / split & multi-aux | shared physical growth, fixed moving χ basis, residue-control actual equations, exact LCM integer capacity, rank-repair Schur; audit each addendum separately |
+| Near-boundary layers (three, four, all factors) | true retained coordinate chart and quotient identification, conormal pivot charts, base residue certificates, scalar fiber, elimination/cancellation-free block slope hierarchy, generic open, one/single mixed relation blocks and critical arithmetic |
+| SYMBOLIC_ARBITRARY_H | generic opposite-core tangent independence, fibers and conormal restriction injectivity, selected spare tails, exact residue count, Laurent leading term or row rescaling, exact group sign rank; no general mixed remainder from unweighted maximum |
+| ALL_FACTORS rank14/16 | exact fixed-rank finite reduction, binary result of CGG, dimension transport, proof-backed anchors with strict state type, exact selected integer minors, exhaustive finite checker and proof of coverage correctness |
+| ODD_TWO_PENCIL / ODD_JET | invariant bound, common actual fiber, reduced rational functions / multidegree, projective jet derivative, exact row-basis lift, normal chart to affine secant rank |
+| TERNARY12 / Fourier | finite syndrome partition, group action/characters, exact shared real (or mod prime) physical tangent, full orbit/residual equality, fixed modulo minor, characteristic zero lift; no unknown global filling without exact critical certificates |
+| LOWER/UPPER drafts, bidiagonal/multichain | verify exact stated witness hypotheses and keep partial vs unconditional separate. |
+
+## 4. Reproducibility 
+Initial research uses previous pinned Lean 4.33.1 and mathlib 0df444a360eaa60ab8c11cda51a86af692955474 as a possible compatible baseline, not a requirement to overwrite existing project. Preserve research Git branch immutable commit references and SHA256SUMS. No local-only proof counts. Use only standard Lean axioms propext/Classical.choice/Quot.sound if later formally verified, strict compiler + exact type + axiom and independent kernel audit. Finite field checkers that use inferred nonzero pivot can be formalized by a certificate consuming literal input, exact evaluation and determinant calculation; absence of a passing certificate is not a proof of failure. 
+`RESIDUALS.md` and the chronological audit records distinguish mathematical results and unreviewed drafts. This document is a plan for later Lean; no service actively executes Lean now. 
