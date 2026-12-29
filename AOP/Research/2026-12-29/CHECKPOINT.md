@@ -1,2 +1,2 @@
-# Checkpoint 0246
-Independent general even far-perfect ray corroboration, threshold250 t1–6 physical proof candidate and independent 8492 exact scalar packet conditions (no tensor rank enumeration), nearcritical self-audit candidate. Whole 250 not accepted yet. No global AOP/Lean.
+# Checkpoint 0247
+Independent practical dense-terminal and small chosen axes all-ranks theorem, mixed bipartite all widths all-d under exact physical and residue constraints. Root all early250 actual source/arithmetic review, whole threshold250 upper half pending. All3 literal exact GF local diagnostics, proposed general geometry not accepted. No Lean/global AOP.
