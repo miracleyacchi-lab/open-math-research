@@ -1,2 +1,2 @@
-# Checkpoint 0169
-2026-12-30 04:25 JST. Independent h4 ordinary-floor and small h3/h4 all-d synthesis PASS (fixed h≥3, critical h≥4 under exact direct/pooled width gates). Main ledger refreshed with ℓ≥11 arbitrary small dims fixed gaps, one-large factor fixed gap, all odd square parity eventual, and root/independent audits. Global AOP open; no Lean.
+# Checkpoint 0170
+2026-12-30 04:27 JST. Independent six-dimensional actual multi-surplus axial rank PASS cap ceil(q/2), exact rational residue and duplicated-block Hall, no corner/base claim. Preserve new general j distinct-site leading/radial, short-third reciprocal, single-factor axial quadratic and low-gap paired-donor all-rank candidate sources pending actual audit. Global AOP incomplete, no Lean.
