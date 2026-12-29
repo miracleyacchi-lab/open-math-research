@@ -1,2 +1,2 @@
-# Checkpoint 0168
-2026-12-30 04:24 JST. Independent even-width odd square paired Hall ceiling PASS; root independent odd-width polynomial floor/ceiling and a7 exact rational finite gate replay PASS; combined all odd a≥7 every sufficiently large integer b=c all ranks, no width scan. Independent ℓ≥11 arbitrary fixed smaller dimensions≥2, all fixed δ eventual all ranks PASS; ternary low core and dense quadratic exact scope. Preserve ℓ≥8/direct even polynomial candidates, a7 exact raw/replay/corollary; no global AOP/Lean.
+# Checkpoint 0169
+2026-12-30 04:25 JST. Independent h4 ordinary-floor and small h3/h4 all-d synthesis PASS (fixed h≥3, critical h≥4 under exact direct/pooled width gates). Main ledger refreshed with ℓ≥11 arbitrary small dims fixed gaps, one-large factor fixed gap, all odd square parity eventual, and root/independent audits. Global AOP open; no Lean.

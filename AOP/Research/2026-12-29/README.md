@@ -70,3 +70,5 @@ Verified arbitrary-a true floor band a≥4000,b≥a,16≤t,c<2b; controlled smal
 04:18 JST final all a≥100000,b≤a³/65,L<c strict true lower band verified plus exact very-wide residual. All-d fixed-rank and all critical secants under linear physical base widths h≥5/6 mathematically independent PASS. Odd square even-width floor independently root checked; ceiling separate. AOP remains open.
 
 04:18 JST physical individual width restrictions removed for total order≥5 under S≥3h+3, h≥5 fixed rank all d and h≥6 actual critical all ranks; independently audited pooled construction. AOP global incomplete.
+
+04:25 JST arbitrary fixed ℓ≥11 smaller factors any dims≥2 with any fixed gap δ≥0, all sufficiently large two axes every expected rank; one-large≥27 degree≥26 broader small factor condition independent audited. All odd a≥7 square b=c sufficiently large all integer widths actual all ranks (a7 odd-width exact one finite cross gate). Low h3 fixed all d and h4 critical all ranks in exact direct/pooled scopes. Whole AOP open.
