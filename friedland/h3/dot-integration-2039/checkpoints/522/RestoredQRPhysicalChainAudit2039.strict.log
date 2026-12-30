@@ -1,0 +1,27 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -o RestoredQRPhysicalChainAudit2039.olean RestoredQRPhysicalChainAudit2039.lean
+RestoredQRPhysicalChainAudit2039.lean:1:0: error: unknown module prefix 'ModularLift'
+
+No directory 'ModularLift' or file 'ModularLift.olean' in the search path entries:
+/workspace/scratch/2ad3bf610b58/h3-dot-2039/separate-qr-five-restore-0503
+/workspace/scratch/2ad3bf610b58/h3-dot-2039/separate-qr-five-restore-0503/part0
+/workspace/scratch/2ad3bf610b58/h3-dot-2039/separate-qr-five-restore-0503/part1
+/workspace/scratch/2ad3bf610b58/h3-dot-2039/separate-qr-five-restore-0503/part2
+/workspace/scratch/2ad3bf610b58/h3-dot-2039/separate-qr-five-restore-0503/part3
+/workspace/scratch/2ad3bf610b58/h3-dot-2039/separate-qr-five-restore-0503/part4
+/workspace/scratch/2ad3bf610b58/h3-dot-fa-window/qr-local-template-2039-v3
+/workspace/scratch/2ad3bf610b58/h3-dot-fa-window/qr-local-template-2039-v2
+/workspace/scratch/2ad3bf610b58/h3-dot-fa-window/qr-shared-reindex-2039-v1
+/workspace/scratch/2ad3bf610b58/h3-dot-fa-window/qr-group-generic-2039-v5
+/workspace/scratch/2ad3bf610b58/h3-dot-fa-window/qr-group-generic-2039-v7
+/workspace/scratch/2ad3bf610b58/h3-dot-fb-lead
+/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/math-full
+/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/math/.lake/build/lib/lean
+/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/math/.lake/packages/LeanSearchClient/.lake/build/lib/lean
+/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/math/.lake/packages/Qq/.lake/build/lib/lean
+/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/math/.lake/packages/aesop/.lake/build/lib/lean
+/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/math/.lake/packages/batteries/.lake/build/lib/lean
+/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/math/.lake/packages/importGraph/.lake/build/lib/lean
+/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/math/.lake/packages/plausible/.lake/build/lib/lean
+/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/math/.lake/packages/proofwidgets/.lake/build/lib/lean
+/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/lib/lean
+monitored_exit=1 elapsed_s=1.612 peak_rss_kib=684844 proc_sample_kib=655868 rusage_peak_kib=684844 user_s=0.516 system_s=0.998
