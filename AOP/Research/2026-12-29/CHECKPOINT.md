@@ -1,3 +1,3 @@
-# Checkpoint 0486
+# Checkpoint 0487
 
-### 0486 — FINAL actual lone-binary no-spare dual tiny-high κ=o(d) (including bounded), fixed comparable ρ≥1; interior e,κ=Θ(b), b=o(d³); exact-div e|Tκ small linear T interior/tiny-low e≫d; moderate tiny-high κ≫max(b/d,√b), b=o(d³), mandatory sublinear-slot addendum; root independent math audits. FINAL actual opposite low-degree dense C-cycle exact square and graph conflict repair, strict S=C E_extra≤(1−η)L; congruent h,l≡0 mod C block-Fourier with A≤(1−η)L, **selected true critical rank only when nonperfect**, literature independent PASS and root arithmetic verification. Negative half triple parent secondary audit preserved; 0484 remains broader corrected scope. No universal AOP or Lean proof.
+### 0487 — FINAL two additional C8 D<C cases via actual odd LL singleton allocations and prior bidirectional relay: M54 P11 Q43 t≥280, M108 P16 Q92 t≥436, all ranks. Literal checker independently replayed identical. Of 35 normalized C7/8 D<C pairs, 28 now certified; 7 outside single migrated deficit architecture (exact smaller capacity inequality independently checked), not defectivity. No universal D<C, no Lean proof.
