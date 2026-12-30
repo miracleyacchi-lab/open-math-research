@@ -1,0 +1,5 @@
+# Mandatory threshold-scope clarification for normalized primitive synthesis
+
+The accepted mathematical theorem of AOP-TwoMacro-AllNormalizedPrimitiveRatios-Cge4-Pge2-Synthesis is eventual for every stated P,Q,C and primitive divisor g. Its displayed simplified conservative T=max((Q+3)μ,floor(Cλ/D)+1) is PROVISIONAL pending literal threshold readback across every earlier construction, including any finite auxiliary gates. Do not use or advertise that explicit simplified numerical bound as audited.
+
+Instead take T as the maximum of the EXACT finite eventual integer-scale thresholds in the appropriate already independently accepted upper/lower source proofs, including strict g(t)>λ threshold, any prior local size gate and needed component/append block count. All such thresholds finite and actual (no unresolved geometric condition). The primitive amplification arithmetic n≥g(T+g−1) is EXACT conditional on that chosen T, because n=gk+r,0≤r<g gives k−r≥T. This correction does not affect the eventual mathematical result, source proofs, domain or either sign. No additional worldwide coverage claim.

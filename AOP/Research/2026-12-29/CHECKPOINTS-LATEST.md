@@ -95,3 +95,8 @@ P2 C≥4 normalized limiting λ=2C−1 both direct signs, with 0250/0567/0569 al
 ### 0575 — all S0 interior quotient feasibility and additional endpoints
 Exact Hall cut arithmetic makes 0573 unconditional at all u,v≥1 under stated fixed high-degree S0 assumptions, plus u0 v≥2 2H≥Q−1 and mirror, and two C2 cases. Small endpoint H remains, no global AOP or Lean.
 
+
+- 0575 f42796685239c6544d3f33149f8d106d132cfc60 16/16 exact; 0576 
+### 0576 — all normalized primitive fixed-core ratios C≥4 and small-axis projective contact
+Complete eventual normalized primitive family P≥2,p+q divides M,C≥4, both true criticals/all ranks; mandatory threshold clarification, simplified T provisional. Separate actual fixed small axis a≥3, W0=o(b), compact x/a∈(1,2), H≤2L contact transfer, a=3 all residues. No arbitrary affine/nondivisible or binary a2 gap, universal AOP or Lean.
+
