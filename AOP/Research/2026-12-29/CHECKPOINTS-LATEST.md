@@ -327,3 +327,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0333 4e6b2afbb5751bfc2f4e03887d57d115e3962246 16/16 final binary exponential. 0334 final arbitrary-min high-k/A2, root mixed arbitrary dimension exponential, pure adjacent candidates.
 
 - 0334 88402387d2df9bbd92c38465faf8d2cad7ec16a4 34/34 final high-k/A2 and root mixed exponential. 0335 FINAL independent arbitrary correction and PURE adjacent; effective-axis COMPLETE width/rank classification root PASS.
+
+- 0335 d7702dcb93e374edf7fa6e5b496a4a3dcd0cc649 34/34 effective-axis complete all widths, pure adjacent independent. 0336 final weighted owner and root graph routing; new candidate sources.
