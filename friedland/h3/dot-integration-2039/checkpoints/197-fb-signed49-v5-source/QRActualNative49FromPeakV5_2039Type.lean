@@ -1,0 +1,3 @@
+import QRActualNative49FromPeakV5_2039
+#check @RectangularH3.DotFiniteNarrow2039.qrActualNative49FromPeak2039
+#print axioms RectangularH3.DotFiniteNarrow2039.qrActualNative49FromPeak2039
