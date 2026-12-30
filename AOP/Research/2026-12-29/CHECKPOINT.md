@@ -1,3 +1,4 @@
-# Checkpoint 0565
+# Checkpoint 0566
 
-### 0565 — MANDATORY compressed reserve rounding order agent addendum (same correction as 0564). FINAL substantial strict scalar-overlap arbitrary affine UPPER high P,Q with u≥s_R,v≥s_C,D≥max(s_R,s_C) (s=1/2), actual lowhub reservation, one-hole added baseline projection and separate mixed LL/HH onto. Independent math audit PASS, low baseline/insufficient D remain.
+### 0566 — normalized low-short-degree complete and primitive extension, conditional actual exterior-free binary collision
+Both true adjacent ranks (and all ranks by monotonicity) eventual for normalized fixed primitive rays C≥4,3≤P≤C, Q≥C+2 and previously accepted symmetric high P. Full mixed-block structural separation, joint observable top-up, mandatory binary Taylor quotient correction. Binary collision conditional on local gates only. P1/P2, arbitrary affine/nondivisible M and universal AOP remain open; no Lean certification.
