@@ -1,0 +1,12 @@
+@incKernelMatrix_cancel : ∀ {a b c r : ℕ} (P : IncPlan a b r) (Y : Fin r → Fin b → ℂ) (Z : Fin r → Fin c → ℂ),
+  incBase P Y Z * incKernelMatrix P Y Z = 0
+'RectangularH3.FA2039S.incKernelMatrix_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incPureLift : ∀ {a b c r : ℕ} (P : IncPlan a b r) (Y : Fin r → Fin b → ℂ) (Z : Fin r → Fin c → ℂ) (i : Fin a)
+  (j : Fin (P.M i)) (q : IncRows P i),
+  (incLocalA P Y i j).det ≠ 0 → ∃ v, (incBase P Y Z).mulVec v = fun t => incLocalF P Z i j t q
+'RectangularH3.FA2039S.incPureLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incAugSurj : ∀ {a b c r : ℕ} (P : IncPlan a b r) (Y : Fin r → Fin b → ℂ) (Z : Fin r → Fin c → ℂ),
+  (∀ (i : Fin a) (j : Fin (P.M i)), (incLocalA P Y i j).det ≠ 0) →
+    Function.Surjective (incIdeal P Y Z).mulVec →
+      Function.Surjective ((incBase P Y Z).fromCols (incSpecialCols P Y Z)).mulVec
+'RectangularH3.FA2039S.incAugSurj' depends on axioms: [propext, Classical.choice, Quot.sound]
