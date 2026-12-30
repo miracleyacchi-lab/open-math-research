@@ -1,0 +1,8 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M3350 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o FBV4DistinctPair1SemanticAmbientV5_2039Type.olean FBV4DistinctPair1SemanticAmbientV5_2039Type.lean
+RectangularH3.FBOriginalV24.dp1SemanticAmbient2039 :
+  ∃ point,
+    Function.Surjective
+      (RectangularH3.FBOriginalV24.augmentMatrix (RectangularH3.FBOriginalV24.dp1FullFreeActual2039 point)
+          RectangularH3.FBOriginalV24.dp1RadMatrix2039 (RectangularH3.FBOriginalV24.dp1ActualC2039 point)).mulVec
+'RectangularH3.FBOriginalV24.dp1SemanticAmbient2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=0 elapsed_s=2.204 peak_rss_kib=2378076 proc_sample_kib=2357440 rusage_peak_kib=2378076 user_s=1.288 system_s=0.747

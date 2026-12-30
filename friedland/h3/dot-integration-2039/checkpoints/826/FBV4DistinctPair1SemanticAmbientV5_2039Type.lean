@@ -1,0 +1,3 @@
+import FBV4DistinctPair1SemanticAmbientV5_2039
+#check RectangularH3.FBOriginalV24.dp1SemanticAmbient2039
+#print axioms RectangularH3.FBOriginalV24.dp1SemanticAmbient2039
