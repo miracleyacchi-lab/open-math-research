@@ -375,3 +375,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0357 6fdd3e8cae8a7a5a5030a16e25a4373dc6f1ceb8 22/22 readback. 0358 independent paired-polynomial actual parameters, strict mid-low, physical universal 1-row.
 
 - 0358 7263a5bd96ce747b309481d786f61cb3673de5d2 24/24 readback. 0359 independently audited dense inverse-residue fixed all-width and exact gcd-removal adjacent family; min3 provenance.
+
+- 0359 3a89b5c31d0418a17ced3fb049e09cc73e03df49 28/28 exact including retry3 live ledgers. 0360 independent odd-core unbounded adjacent proof and actual global width3 interval candidate.
