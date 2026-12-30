@@ -1,0 +1,17 @@
+from pathlib import Path
+import hashlib,json,runpy
+R=Path(__file__).resolve().parents[2];G=R/'h3-dot-fa-graft2039';D=R/'h3-dot-fa-lead';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+p=G/'color-delta-V28-actual-source-header-intake-recipe2039-v1.json';assert sha(p)=='eab56efb34be00d05be690c959a44bfcc186657a413f62c0dc2d6f1fe4335506';J=json.loads(p.read_text())
+W=R/'h3-dot-integration-verified/fa-color-delta-selected-stage001-2039-v1';m=W/'UNIFORM-STAGE-ACCEPTED.sha256';mh='9af9e9a37992f9d9b7592a4072fb509de8efb996828ebbef59a67d55696c0a16';assert sha(m)==mh
+entries={}
+for l in m.read_text().splitlines():
+ h,n=l.split('  ',1);f=(W/n).resolve();assert f.is_relative_to(W.resolve()) and n not in entries and sha(f)==h;entries[n]=h
+assert set((W/'stage.status.txt').read_text().splitlines())=={'strict_exit=0','K_exit=0','exact_type_exit=0','exact_type_K_exit=0','raw_identity_exit=0'}
+obj='SelectedActualFAColorDeltaStage0012039.olean';assert entries[obj]=='cfa824392f4fbfd3657e93441580b07ee0d158c7b1fdd580bd5b069e7782ce30'
+names=(W/'expected-new.txt').read_text().splitlines()+(W/'generated-extras.txt').read_text().splitlines();assert len(set(names))==117
+J['accepted_terminal_stages'].append({'label':'ColorDelta001','stage_dir':str(W.relative_to(R)),'manifest':m.name,'manifest_sha256':mh,'object':obj,'expected':'expected-new.txt','generated':'generated-extras.txt','actual_own_names':117,'actual_object_sha256':entries[obj]})
+receipt=runpy.run_path(str(G/'final-scalar-v16-intake-source2039-v1/prepare_actual_scalar_v16_recipe2039.py'))['original_receipt']
+mod='FAV24ScalarDirectFastCheckV22039'; fqn='RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.fastCheck_sound'; typ='∀ (T : Array Donor) (F : ScalarPacketTable2039.Row) (V : InverseSeats), Row.fastCheck T F V = true → Row.valid T F';x=receipt(D,mod,fqn,typ);assert x['root_object_sha256']=='8426f7cf173f88350a9ddd5ba43f72ce1bab668c045c17e2f8d0d01d7ae8f301' and x['root_source_sha256']=='8a3146a2c3ff8ff75d9e09312bc8e040335fc9a73efb6814a2818263d9bbc68a';x['root_object']=str((D/(mod+'.olean')).relative_to(R));x['root_source']=str((D/(mod+'.lean')).relative_to(R));x['root_evidence']={str((D/k).relative_to(R)):v for k,v in x.pop('local_evidence').items()};assert fqn in (D/('Check'+mod+'.log')).read_text() and 'Row.fastCheck T F V = true → Row.valid T F' in (D/('Check'+mod+'.log')).read_text()
+F=D/'FA-DirectInverseFastActualV2-2039.json';fh='049da3bfc4ec10711f772184a04b99364d2115d22a227a3e3c433dc1f414657e';assert sha(F)==fh; j=json.loads(F.read_text());assert j['FQN']==fqn and j['objectSHA']==x['root_object_sha256'] and j['sourceSHA']==x['root_source_sha256'];assert sha(D/'FAV24ScalarDirectTableV22039.olean')==j['priorDirectTableSHA'] and sha(D/'FAV24ScalarDirectTableBridgeV182039.olean')==j['priorDirectBridgeSHA'];assert sha(D/j['pilotSourceOnly']['name'])==j['pilotSourceOnly']['sha']
+J['roots']=[x];J['actual_direct_fast_root_receipt']=dict(path=str(F.relative_to(R)),sha256=fh);J['accepted_original_terminal_names_excluding_F']=4128;J['status']='ACTUAL original DirectFastV2 original same-old-valid sound root; source/header inventory only, prior original direct geometry and Color exact terminals, no prior proof or literal row evaluation.';J['max_provider_bytes']=100_000_000
+out=G/'direct-fast-delta-V2-actual-source-header-intake-recipe2039-v1.json';assert not out.exists();out.write_text(json.dumps(J,indent=2,ensure_ascii=False)+'\n');print('recipe',sha(out))
