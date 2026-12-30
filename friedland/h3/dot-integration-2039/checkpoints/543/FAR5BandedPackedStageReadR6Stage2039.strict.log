@@ -1,0 +1,23 @@
+FAR5BandedPackedStageReadR6Stage2039.lean:61:13: error: Type mismatch
+  hraw u j
+has type
+  raw u j = A (S.original t u) ((S.window t) j)
+but is expected to have type
+  Sum.elim (fun u => raw u j) (fun v => S.pivotRead (S.prior t v) ((S.window t) j)) (Sum.inl u) =
+    submatrix
+      (fun row j =>
+        Sum.elim (fun i => A (S.original t i) ((S.window t) j)) (fun i => S.U (S.prior t i) ((S.window t) j)) row)
+      (⇑(S.inputEquiv t).symm) id i j
+FAR5BandedPackedStageReadR6Stage2039.lean:62:13: error: Type mismatch
+  pivotRead_eq S (S.prior t v) ((S.window t) j)
+has type
+  S.pivotRead (S.prior t v) ((S.window t) j) = S.U (S.prior t v) ((S.window t) j)
+but is expected to have type
+  Sum.elim (fun u => raw u j) (fun v => S.pivotRead (S.prior t v) ((S.window t) j)) (Sum.inr v) =
+    submatrix
+      (fun row j =>
+        Sum.elim (fun i => A (S.original t i) ((S.window t) j)) (fun i => S.U (S.prior t i) ((S.window t) j)) row)
+      (⇑(S.inputEquiv t).symm) id i j
+'FACombo.R5.BandedStageData.pivotRead_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FACombo.R5.BandedStageData.packedInput_eq' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FACombo.R5.BandedStageData.product_of_packed' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
