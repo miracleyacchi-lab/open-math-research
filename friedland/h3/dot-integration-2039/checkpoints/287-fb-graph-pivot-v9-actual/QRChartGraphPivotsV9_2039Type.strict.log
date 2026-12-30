@@ -1,0 +1,22 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o QRChartGraphPivotsV9_2039Type.olean QRChartGraphPivotsV9_2039Type.lean
+FAHall2039.qrGraphFrameRing_eq_fromRows2039 {E H Z : Type} [DecidableEq H] (e : H ⊕ Z ≃ E) (B : Matrix Z H ℂ) :
+  FAHall2039.qrGraphFrameRing2039 e B = (Matrix.fromRows 1 B).submatrix (⇑e.symm) id
+'FAHall2039.qrGraphFrameRing_eq_fromRows2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+FAHall2039.qrGraphFrameRing_eq_original2039 {E H Z : Type} [DecidableEq H] (e : H ⊕ Z ≃ E) (B : Matrix Z H ℂ) :
+  FAHall2039.qrGraphFrameRing2039 e B = RectangularH3.PaperPencil.paperGraphFrame1442 e fun z h => B z h
+'FAHall2039.qrGraphFrameRing_eq_original2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+FAHall2039.qrSubmoduleGraph2039 {E H Z : Type} [Fintype E] [Fintype H] [Fintype Z] [DecidableEq E] [DecidableEq H]
+  (S : Submodule ℂ (E → ℂ)) (dim : Module.finrank ℂ ↥S = Fintype.card H)
+  (card : Fintype.card E = Fintype.card H + Fintype.card Z) :
+  ∃ e B, (FAHall2039.qrGraphFrameRing2039 e B).mulVecLin.range = S
+'FAHall2039.qrSubmoduleGraph2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+FAHall2039.qrConstraintPivot2039 {E I J : Type} [Fintype E] [Fintype I] [Fintype J] [DecidableEq E] [DecidableEq I]
+  (C : Matrix I E ℂ) (li : Function.Injective C.transpose.mulVec)
+  (card : Fintype.card E = Fintype.card I + Fintype.card J) : ∃ e, (FAHall2039.splitPivot2039 e C).det ≠ 0
+'FAHall2039.qrConstraintPivot2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+FAHall2039.qrActualRowChart2039 {E I J : Type} [Fintype E] [Fintype I] [Fintype J] [DecidableEq E] [DecidableEq I]
+  (C : Matrix I E ℂ) (v : E → ℂ) (li : Function.Injective C.transpose.mulVec)
+  (card : Fintype.card E = Fintype.card I + Fintype.card J) (ann : C.mulVec v = 0) :
+  ∃ e y, ∀ (x : E), v x = FAHall2039.splitRowChart2039 e C y x ()
+'FAHall2039.qrActualRowChart2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=0 elapsed_s=3.007 peak_rss_kib=3506908 proc_sample_kib=3495336 rusage_peak_kib=3506908 user_s=1.781 system_s=1.091
