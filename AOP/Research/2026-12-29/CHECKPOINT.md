@@ -1,3 +1,3 @@
-# Checkpoint 0742
+# Checkpoint 0743
 
-### 0742 — Sharper actual extreme reserve width via required kernel equations and physical rectangular boxes; growing retained m→∞ with growing sublinear x=q/S=o(a) true all widths via active A2 and ordinary physical donor packing. No remaining compact varying m or full AOP.
+### 0743 — LANDMARK BOTH nonintegral-base reserve extremes without P-dependent common C width via genuine two-reserve private ζ relays, u≥2,c≥p0+2 under exact lower mixed seed. No u1/c=p0+1 extreme or universal AOP.

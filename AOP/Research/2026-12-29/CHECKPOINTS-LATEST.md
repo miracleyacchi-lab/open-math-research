@@ -684,3 +684,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0741 66969d621723e1d4f72f0c2dfd5fd6119e4f4e4c 16/16 exact; 0742
 ### 0742 — Sharper actual extreme reserve width via required kernel equations and physical rectangular boxes; growing retained m→∞ with growing sublinear x=q/S=o(a) true all widths via active A2 and ordinary physical donor packing. No remaining compact varying m or full AOP.
+
+- 0742 137a1a5803f44849433f8d6b137348bf4fde8680 18/18 exact; 0743
+### 0743 — LANDMARK BOTH nonintegral-base reserve extremes without P-dependent common C width via genuine two-reserve private ζ relays, u≥2,c≥p0+2 under exact lower mixed seed. No u1/c=p0+1 extreme or universal AOP.
