@@ -1,4 +1,4 @@
-# Checkpoint 0410
+# Checkpoint 0411
 
-### 0410 MULTIPLE LANDMARKS
-FINAL independent all comparable two-large shapes with growing actual binary small supply, bounded small dims D=o(b), no ratio-limit restriction (non-dyadic and both dyadic mirror, compactness). FINAL actual even small seed inflation by binary blocks and UFD foreign partial rank, growing even supply all comparable. FINAL HH fixed core bounded deficit no virtual orientation comparison, only literal graph/holes; new arbitrary repeated g seed route pending. FINAL min3 general N≥2 dual-role exact lower-shift and joint rank; all β<.5 compact open and further strict β>.5, N1/seams remain. Root independent exact fixed rational lone-binary comparable rays (2,U t,V t,A t) all phases meet already audited nested strict denominator gate, all ranks eventually, no tiny endpoint dependence. Arbitrary varying comparable shapes still await tiny endpoints. H3 paused, no global AOP.
+### 0411
+All repeated small dimension g modular seed and integrated two comparable large with unbounded small product except lone-binary/unbounded-seed candidate sources frozen, independent audits pending. Four growing tiny-low multiform actual joint rank source candidate (varying aspect compactness conditional tiny endpoints). Separate specialist independent fixed rational true forest denominator audit and superseding arithmetic archived, confirms 0410 with no tiny dependence. H3 paused; universal AOP not closed.

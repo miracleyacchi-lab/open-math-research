@@ -479,3 +479,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0408 ae8683a39908b5a489deffced74971d0507510b6 16/16 exact; 0409 FINAL N2 joint literal source audit, relaxed virtual seed source and even candidate.
 
 - 0409 8d8487743dfa9e99c6d6962ec9b09d8e46aa0a0d 20/20 exact; 0410 FINAL multiple seed/mirror/inflation, min3 joint rank, all fixed rational four rays.
+
+- 0410 0df7ea821adc70b4bbbec40d2c18e67043d336d4 26/26 exact; 0411 modular any g and integrated growth candidate, growing tiny-low candidate, corroboration fixed rational.
