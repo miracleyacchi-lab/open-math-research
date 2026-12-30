@@ -1,0 +1,84 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4800 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o QRActualNative49FromPeakV6_2039Type.olean QRActualNative49FromPeakV6_2039Type.lean
+@RectangularH3.DotFiniteNarrow2039.qrActualNative49FromPeak2039 : ∀ {a b c r t mu p0 w p : ℕ},
+  7 ≤ a →
+    a ≤ b →
+      0 < r →
+        r ≤ a * b →
+          c ≤ r →
+            a ≤ r →
+              b ≤ r →
+                2 ≤ t →
+                  t ≤ a →
+                    t ≤ b →
+                      t ≤ r →
+                        2 * (t - 1) ≤ a - 1 →
+                          a + b - 2 ≤ a * b - r →
+                            a * b - r ≤ t * (a + b - 2 - t + 1) →
+                              (∀ (j : ℕ), 0 < j → j < t → j * (a + b - 2 - j + 1) < a * b - r) →
+                                t + 2 ≤ a + b →
+                                  a * b - r + (t + 1) ≤ r →
+                                    a * b - r ≤ r →
+                                      c * (a * b - r) ≤ r * (a + b - 2) →
+                                        0 < a * b - r →
+                                          r = RectangularH3.expected a b c →
+                                            a + b - 2 + 5 ≤ c →
+                                              ¬RectangularH3.GridSpan a b c r →
+                                                ∀ (mx : Fin (r + 1) → ℕ),
+                                                  p0 ≤ c →
+                                                    w ≤ p →
+                                                      p ≤ a * b - r →
+                                                        p = a * b - r + r * w + r - mx 0 →
+                                                          (∀
+                                                              (u :
+                                                                RectangularH3.PaperPencil.PaperRawPairVars1716 a b r
+                                                                    (Fin (r - c)) →
+                                                                  ℂ),
+                                                              ((RectangularH3.PaperPencil.paperRawKernelPoly1716 a b r
+                                                                        (Fin (r - c))).map
+                                                                    ⇑(MvPolynomial.eval u)).rank ≤
+                                                                mu) →
+                                                            RectangularH3.PaperPencil.HighTruePWPeak2227 (Fin (r - c))
+                                                                mu p0 w →
+                                                              (∀
+                                                                  (u :
+                                                                    RectangularH3.PaperPencil.PaperRawPairVars1716 a b r
+                                                                        (Fin (r - c)) →
+                                                                      ℂ)
+                                                                  (F :
+                                                                    RectangularH3.PaperPencil.PaperRawFVars1716 a b r →
+                                                                      ℂ),
+                                                                  RectangularH3.PaperPencil.paperRawPairLayer1716 mu u
+                                                                      F →
+                                                                    ∀ (j : Fin (r + 1)) (s : Fin ↑j ↪ Fin r),
+                                                                      ((RectangularH3.PaperPencil.paperRawSubsetPolyP60
+                                                                                a b r (↑j) (Fin (r - c)) ⇑s).map
+                                                                            ⇑(MvPolynomial.eval (Sum.elim u F))).rank ≤
+                                                                        mx j) →
+                                                                (∃ u F,
+                                                                    RectangularH3.PaperPencil.paperRawPairLayer1716 mu u
+                                                                        F ∧
+                                                                      ∀ (j : Fin (r + 1)) (s : Fin ↑j ↪ Fin r),
+                                                                        ((RectangularH3.PaperPencil.paperRawSubsetPolyP60
+                                                                                  a b r (↑j) (Fin (r - c)) ⇑s).map
+                                                                              ⇑(MvPolynomial.eval
+                                                                                  (Sum.elim u F))).rank =
+                                                                          mx j) →
+                                                                  have l := a + b - 2;
+                                                                  have E := a * b - r;
+                                                                  have g := p - w;
+                                                                  have D := 1 + r * w - c * p;
+                                                                  0 < w ∧
+                                                                    w < l ∧
+                                                                      0 < g ∧
+                                                                        w + g ≤ E ∧
+                                                                          1 + r * w ≤ D + c * (w + g) ∧
+                                                                            g ≤ E - l ∧
+                                                                              ↑D +
+                                                                                  ↑g *
+                                                                                    (↑l - ↑w -
+                                                                                      ↑(t - 2 - (b - 1 - (l - w)))) ≤
+                                                                                ↑w * (↑E - (↑w + ↑g))
+'RectangularH3.DotFiniteNarrow2039.qrActualNative49FromPeak2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+monitored_exit=0 elapsed_s=3.014 peak_rss_kib=3508116 proc_sample_kib=3498228 rusage_peak_kib=3508116 user_s=1.908 system_s=1.079
