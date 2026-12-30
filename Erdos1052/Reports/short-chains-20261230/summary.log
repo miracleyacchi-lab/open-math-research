@@ -1,0 +1,22 @@
+split_only_leaves_by_length 3 265 price 10000
+split_only_leaves_by_length 4 781 price 25000
+split_only_leaves_by_length 5 1321 price 40000
+split_only_leaves_by_length 6 1592 price 50000
+split_only_leaves_by_length 7 1748 price 60000
+split_only_leaves_by_length 8 1837 price 60000
+split_only_leaves_by_length 9 1890 price 60000
+split_only_leaves_by_length 10 1902 price 60000
+split_only_leaves_by_length 11 1911 price 60000
+split_only_leaves_by_length 12 1912 price 60000
+split_only_leaves_by_length 13 1914 price 60000
+split_only_leaves_by_length 14 1915 price 60000
+split_only_leaves_by_length 15 1916 price 60000
+split_only_leaves_by_length 16 1917 price 60000
+split_only_leaves_by_length 17 1918 price 60000
+split_only_leaves_by_length 39 (1920, 60000)
+split_only_leaves_all (1920, 60000)
+example 6 split [] odd suppliers [] chains {3: (3, 1)}
+example 60 split [] odd suppliers [] chains {3: (5, 2)}
+example 90 split [3] odd suppliers [5] chains {5: (9, 2)}
+example 87360 split [] odd suppliers [] chains {3: (5, 2), 7: (13, 2)}
+example 146361946186458562560000 split [5] odd suppliers [19, 79, 109] chains {3: (3, 1), 7: (13, 2), 11: (11, 1), 19: (37, 2), 79: (625, 4), 109: (109, 1)}
