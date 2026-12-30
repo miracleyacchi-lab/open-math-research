@@ -1,4 +1,4 @@
-# Checkpoint 0585
+# Checkpoint 0586
 
-### 0585 — all fixed rational two-growing-factor aspect rays over any fixed genuine core
-Eventual full dimension classification for every fixed rational exact macro ratio, known unbalanced/C1 defects retained; additional all sequences with genuinely noninteger limiting degrees. Integer limiting affine/changing ratios and varying core remain. Separate P2 affine m=2C−1 upper under actual finite capacity. No universal AOP or Lean.
+### 0586 — eventual all three-factor fixed min≥7; true odd binary x(2,4); high-degree strict upper D≥2
+All strict/square comparable aspect limits fixed min≥7 actual floor and inherited paper ceiling ⇒ finite B_a existence, prior min4..6/min≥161 separate complete, finite 7..160 residual not enumerated. Actual one binary retained≥2 factors,W0→∞,D=o(b), compact x(2,4) both adjacent/all widths, all gcd, via true BC Hessian. High-degree strict upper D≥2,C≥3 all scalar Hall flow, C2 one exception, D1 residual. No universal AOP or Lean.
