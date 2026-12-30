@@ -174,3 +174,5 @@ FINAL independent arbitrary-a three-moment actual spare literal global cyclic pa
 ### 0522 — PARTIAL accepted low+moment maximum row rank all bounded negative half offsets (small-n orientation, ρ>2) with true weighted physical triple module and robust missing coefficient incidence. High literal hF residual still unproved, including tight negative room. Not true tangent rank or full floor; independent scope audit PASS.
 
 ### 0523 — FINAL primitive p=1 any q≥1 nonintegral density fixed ratio, including equal axes C odd, actual cyclic r=2/3 complement packet with large-g literal both-sign gates (all residues by repetition). Independent math PASS. Integral density/nonaligned offsets remain; not Lean.
+
+### 0524 — PARTIAL actual graph-bank plus projected ordinary reserve pure-span and exact differential decomposition (remove c=a physical tie); requires genuine residual mixed projected rank and opposite-sign adaptive reserve coupling. Independent math scope PASS; not full rank closure.

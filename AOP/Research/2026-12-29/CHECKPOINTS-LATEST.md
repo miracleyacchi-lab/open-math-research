@@ -178,3 +178,7 @@ e44cb0a183ae433784459f02fd4cc131934e124c
 - 0522 7b2e24fc26ab253c8cc6f0d727669a41b10a8385 16/16 exact; 0523 
 ### 0523 — FINAL primitive p=1 any q≥1 nonintegral density fixed ratio, including equal axes C odd, actual cyclic r=2/3 complement packet with large-g literal both-sign gates (all residues by repetition). Independent math PASS. Integral density/nonaligned offsets remain; not Lean.
 
+
+- 0523 4b5e14f040685576476069ab86ea5e0c1602b8c2 16/16 exact; 0524 
+### 0524 — PARTIAL actual graph-bank plus projected ordinary reserve pure-span and exact differential decomposition (remove c=a physical tie); requires genuine residual mixed projected rank and opposite-sign adaptive reserve coupling. Independent math scope PASS; not full rank closure.
+

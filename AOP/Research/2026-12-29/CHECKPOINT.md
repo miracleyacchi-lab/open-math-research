@@ -1,3 +1,3 @@
-# Checkpoint 0523
+# Checkpoint 0524
 
-### 0523 — FINAL primitive p=1 any q≥1 nonintegral density fixed ratio, including equal axes C odd, actual cyclic r=2/3 complement packet with large-g literal both-sign gates (all residues by repetition). Independent math PASS. Integral density/nonaligned offsets remain; not Lean.
+### 0524 — PARTIAL actual graph-bank plus projected ordinary reserve pure-span and exact differential decomposition (remove c=a physical tie); requires genuine residual mixed projected rank and opposite-sign adaptive reserve coupling. Independent math scope PASS; not full rank closure.
