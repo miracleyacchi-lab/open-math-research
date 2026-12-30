@@ -1,0 +1,19 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o FBV4Pair02LocalBridgeV9_2039.olean FBV4Pair02LocalBridgeV9_2039.lean
+FBV4Pair02LocalBridgeV9_2039.lean:96:4: error: 'change' tactic failed, pattern
+  (if l = ⟨rowIndex i, h⟩ then ↑↑(X l j) else 0) =
+    if l = ⟨rowIndex i, h⟩ then factors.X ⟨rowIndex i, h⟩ (v4localRecvA 2 j) * if v4localRecvB 2 j = b0 then 1 else 0
+    else 0
+is not definitionally equal to target
+  ↑(if l = ⟨rowIndex i, h⟩ then ↑(X l j) else 0) = v4localCorr 2 factors (Sum.inl (⟨rowIndex i, h⟩, b0)) l j
+FBV4Pair02LocalBridgeV9_2039.lean:111:4: error: 'change' tactic failed, pattern
+  (if j = owner (extraIndex i) then ↑↑(X l (cellI (extraIndex i))) * ↑(Y l (cellJ (extraIndex i))) else 0) =
+    factors.X l (v4localPrivateA 2 (priv (extraIndex i))) * factors.Y l (v4localPrivateB 2 (priv (extraIndex i))) *
+      if v4localRecvA 2 j = v4localPrivateOwner 2 (priv (extraIndex i)) ∧ v4localRecvB 2 j = b0 then 1 else 0
+is not definitionally equal to target
+  ↑(if j = owner (extraIndex i) then ↑(X l (cellI (extraIndex i))) * ↑(Y l (cellJ (extraIndex i))) else 0) =
+    v4localCorr 2 factors (Sum.inr (Sum.inr (Sum.inl (priv (extraIndex i), b0)))) l j
+'RectangularH3.FBOriginalV24.V4Pair02LocalBridge.actual_pair02_local' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+monitored_exit=1 elapsed_s=3.206 peak_rss_kib=2340860 proc_sample_kib=2340860 rusage_peak_kib=2340860 user_s=2.192 system_s=0.983

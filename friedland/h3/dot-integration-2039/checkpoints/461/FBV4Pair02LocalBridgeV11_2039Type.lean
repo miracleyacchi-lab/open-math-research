@@ -1,0 +1,4 @@
+import FBV4Pair02LocalBridgeV11_2039
+open RectangularH3.FBOriginalV24.V4Pair02LocalBridge
+#check @actual_pair02_local
+#print axioms actual_pair02_local

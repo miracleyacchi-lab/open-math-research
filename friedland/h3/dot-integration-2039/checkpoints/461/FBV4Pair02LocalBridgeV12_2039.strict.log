@@ -1,0 +1,72 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o FBV4Pair02LocalBridgeV12_2039.olean FBV4Pair02LocalBridgeV12_2039.lean
+FBV4Pair02LocalBridgeV12_2039.lean:122:6: error: Tactic `rfl` failed: The left-hand side
+  ↑(X l (cellI (extraIndex i))) * ↑(Y l (cellJ (extraIndex i)))
+is not definitionally equal to the right-hand side
+  factors.X l (cellI (extraIndex i)) * factors.Y l (cellJ (extraIndex i)) * if j = owner (extraIndex i) then 1 else 0
+
+case pos
+i : Fin 70
+l : Fin 71
+j : Fin 25
+h : ¬rowIndex i < 71
+labRead : labels i = Sum.inr (Sum.inr (Sum.inl (priv (extraIndex i), b0)))
+hc :
+  FBPair02Lift.Cint i = fun l u =>
+    if u = owner (extraIndex i) then ↑(X l (cellI (extraIndex i))) * ↑(Y l (cellJ (extraIndex i))) else 0
+hc0 :
+  ↑(FBPair02Lift.Cint i l j) =
+    ↑(if j = owner (extraIndex i) then ↑(X l (cellI (extraIndex i))) * ↑(Y l (cellJ (extraIndex i))) else 0)
+hr :
+  v4localCorr 2 factors (Sum.inr (Sum.inr (Sum.inl (priv (extraIndex i), b0)))) l j =
+    factors.X l (v4localPrivateA 2 (priv (extraIndex i))) * factors.Y l (v4localPrivateB 2 (priv (extraIndex i))) *
+      if v4localRecvA 2 j = v4localPrivateOwner 2 (priv (extraIndex i)) ∧ v4localRecvB 2 j = b0 then 1 else 0
+z :
+  v4localPrivateA 2 (priv (extraIndex i)) = cellI (extraIndex i) ∧
+    v4localPrivateB 2 (priv (extraIndex i)) = cellJ (extraIndex i) ∧
+      v4localPrivateOwner 2 (priv (extraIndex i)) = owner (extraIndex i)
+e : j = owner (extraIndex i)
+⊢ ↑(X l (cellI (extraIndex i))) * ↑(Y l (cellJ (extraIndex i))) =
+    factors.X l (cellI (extraIndex i)) * factors.Y l (cellJ (extraIndex i)) * if j = owner (extraIndex i) then 1 else 0
+FBV4Pair02LocalBridgeV12_2039.lean:123:4: error: unsolved goals
+case neg
+i : Fin 70
+l : Fin 71
+j : Fin 25
+h : ¬rowIndex i < 71
+labRead : labels i = Sum.inr (Sum.inr (Sum.inl (priv (extraIndex i), b0)))
+hc :
+  FBPair02Lift.Cint i = fun l u =>
+    if u = owner (extraIndex i) then ↑(X l (cellI (extraIndex i))) * ↑(Y l (cellJ (extraIndex i))) else 0
+hc0 :
+  ↑(FBPair02Lift.Cint i l j) =
+    ↑(if j = owner (extraIndex i) then ↑(X l (cellI (extraIndex i))) * ↑(Y l (cellJ (extraIndex i))) else 0)
+hr :
+  v4localCorr 2 factors (Sum.inr (Sum.inr (Sum.inl (priv (extraIndex i), b0)))) l j =
+    factors.X l (v4localPrivateA 2 (priv (extraIndex i))) * factors.Y l (v4localPrivateB 2 (priv (extraIndex i))) *
+      if v4localRecvA 2 j = v4localPrivateOwner 2 (priv (extraIndex i)) ∧ v4localRecvB 2 j = b0 then 1 else 0
+z :
+  v4localPrivateA 2 (priv (extraIndex i)) = cellI (extraIndex i) ∧
+    v4localPrivateB 2 (priv (extraIndex i)) = cellJ (extraIndex i) ∧
+      v4localPrivateOwner 2 (priv (extraIndex i)) = owner (extraIndex i)
+e : ¬j = owner (extraIndex i)
+⊢ 0 =
+    factors.X l (cellI (extraIndex i)) * factors.Y l (cellJ (extraIndex i)) * if j = owner (extraIndex i) then 1 else 0
+FBV4Pair02LocalBridgeV12_2039.lean:121:35: error: This simp argument is unused:
+  mul_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [and_true, if_pos e, Int.cast_mul, Int.cast_natCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FBV4Pair02LocalBridgeV12_2039.lean:123:35: error: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [and_true, if_neg e, Int.cast_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.FBOriginalV24.V4Pair02LocalBridge.actual_pair02_local' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+monitored_exit=1 elapsed_s=5.014 peak_rss_kib=2342580 proc_sample_kib=2342580 rusage_peak_kib=2342580 user_s=3.532 system_s=1.517
