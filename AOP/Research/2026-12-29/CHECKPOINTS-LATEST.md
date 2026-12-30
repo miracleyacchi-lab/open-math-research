@@ -666,3 +666,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0735 49113d8aabd8ff82871b2bc4a9afbdab8610dbad 20/20 exact; 0736
 ### 0736 — Simultaneous physical A/C reserve true arbitrary-order mixed all-q for large TOTAL increase and any aspect under exact lower seed/gates, actual uv corner labels; positive half multibridge two-color reserve reuse and odd singleton low-only grouping under exact all-high gates. No global theorem.
+
+- 0736 df6ec7c176198547fe8ab490e85a769cee8c0727 20/20 exact; 0737
+### 0737 — Exact single retained nonbinary q=2S−1 endpoint, both local signs with actual active A2 and two reserved whole fibers; positive-half even moment pairs exact common prefix removes prior C-dependent minimum. No all compact yet/global AOP.

@@ -1,0 +1,17 @@
+# Positive half multi-bridge: even moment-pair counts remove C-dependent common pivot minimum
+
+30 December 2026. Exact arithmetic/actual group strengthening of independently accepted variable-even bridge, greedy-run and two-color reserve reuse sources. Uses H even for a literal group; no new physical row model. Often useful with optional singleton taking correct total parity. No numeric B.
+
+Let group have m>=1 pairs (2m extras), H EVEN actual high targets for their moment allocation. Balance H/2 integers D_i across m pairs (floor/ceil), assign each pair H_i=2D_i distinct moment targets, split equally D_i between its two donors. Thus both donors in each pair have IDENTICAL active G prefix sets, common count exactly E-C D_i = (2E-C H_i)/2. All D_i>=2 if H>=4m. From H(C+F)<=2m E, D_i<=E/(C+F)+1; EF>=C(C+F) ensures each D_i<=floor(E/C). Reserve common across all donors lower EF/(C+F)-C unchanged; all earlier actual moment and low rank witnesses valid.
+
+The same physical pair/bridge proof needs common count >=(n-1)L_i+R t_i, where L_i literal labels assigned pair, t_i number split labels and R=A-n. If pair total budget 2E-C H_i>=P L_i+R t_i+B0, B0=3(R-1), then its IDENTICAL prefix count already satisfies:
+      (P L_i+R t_i+B0)/2 >= (n-1)L_i+R t_i
+because R(L_i-t_i)+B0>=0. Thus NO C-dependent inequality R(L_i-t_i)>=C is needed (previous imbalance cost C/2 removed). It suffices L_i>=tmax+2(n+1), tmax=(n+1) for m=2, 2(n+1) for m>=3 (safe), so every ordinary whole-target label set admits required distinct-target doubled matching. For m1 no bridges and H>=4 already enough; all pairs balanced with H even, direct pair proof requires only 2E>=H(C+F)+B0; no extra Lmin or bridge common palette gate.
+
+For m>=2 choose Lmin=tmax+2(n+1), Hmin=max(4m,ceil[m Lmin/(n+1)]), automatically 4m is enough here. Because H_i<=H/m+2<=2E/(C+F)+2, sufficient individual minimum capacity in greedy run proof is
+      2EF >= (2C+B0+R tmax+P Lmin)(C+F).
+This replaces prior C+B0+R tmax+P ((tmax)+max(2(n+1),ceil(C/R))) bound. All bridge aggregate budgets from accepted greedy proof remain
+      B_m=mB0+(m−1)(R(n+1)+P+R−1),
+and H(C+F)<=2m E-B_m. All true distinct bridge coordinate reserve sets via two-color palettes, selected-data/all-high gates retained. Thus actual row rank for this even moment group, with potentially MUCH smaller Lmin, same shared physical X/N proof.
+
+Optional global parity allocation with odd e0 (one singleton H_s>=2): require each even group capacity rounded DOWN to even and minimum rounded UP to even, singleton H_s parity equal h (min2 if even,3 if odd; cap floor(E/(C+F)) rounded down to same parity). If all capacities individually above those minima, and h between sum minima and capacities, every remaining increase is 2, so exact group assignment exists. Uniform conservative allow sum minima +3 for singleton, each cap at least such min; total rounding losses <2(C+F) per capacity group including singleton, so Delta>=2*(#groups+1)(C+F)+sum B_m suffices. Can instead test exact integer floors. With e0 even and h even same all-even groups no singleton; h odd retain prior general grouping or one old unrestricted pair separate. This is an additional sufficient OR branch with potentially smaller moment/literal E gates, not necessarily better whole arithmetic. No numeric global cutoff.
