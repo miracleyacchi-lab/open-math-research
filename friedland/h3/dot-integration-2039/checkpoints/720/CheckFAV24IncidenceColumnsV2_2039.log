@@ -1,0 +1,18 @@
+@RectangularH3.FA2039S.incLocalA : {a b r : ℕ} →
+  (P : RectangularH3.FA2039S.IncPlan a b r) →
+    (Fin r → Fin b → ℂ) →
+      (i : Fin a) → Fin (P.M i) → Matrix (RectangularH3.FA2039S.IncRows P i) (RectangularH3.FA2039S.IncRows P i) ℂ
+@RectangularH3.FA2039S.incLocalC : {a b c r : ℕ} →
+  (P : RectangularH3.FA2039S.IncPlan a b r) →
+    (Fin r → Fin c → ℂ) →
+      (i : Fin a) →
+        Fin (P.M i) →
+          Matrix (RectangularH3.ArmIndex a b c r ⊕ RectangularH3.FA2039S.IncQ P) (RectangularH3.FA2039S.IncRows P i) ℂ
+@RectangularH3.FA2039S.incTailK : {a b c r : ℕ} →
+  (P : RectangularH3.FA2039S.IncPlan a b r) →
+    (Fin r → Fin b → ℂ) →
+      (Fin r → Fin c → ℂ) →
+        (i : Fin a) → Fin (P.M i) → Fin (P.d i) → RectangularH3.ArmIndex a b c r ⊕ RectangularH3.FA2039S.IncQ P → ℂ
+'RectangularH3.FA2039S.incLocalA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.incLocalC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.incTailK' depends on axioms: [propext, Classical.choice, Quot.sound]

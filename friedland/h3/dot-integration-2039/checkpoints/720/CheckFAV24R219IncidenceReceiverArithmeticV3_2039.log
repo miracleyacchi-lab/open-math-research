@@ -1,0 +1,28 @@
+RectangularH3.FA2039S.R219Incidence2039.receiverGate (g : Fin 13) :
+  (RectangularH3.FA2039S.R219Incidence2039.sp g).card ≤ 1 ∧
+    RectangularH3.FA2039S.R219Incidence2039.T g ≤ 107 ∧
+      RectangularH3.FA2039S.R219Incidence2039.specialM g ≤ RectangularH3.FA2039S.R219Incidence2039.ell g ∧
+        (∀ i ∈ RectangularH3.FA2039S.R219Incidence2039.ordinary g,
+            RectangularH3.FA2039S.R219Incidence2039.K g ≤ RectangularH3.FA2039S.R219Incidence2039.m i) ∧
+          (∀ i ∈ RectangularH3.FA2039S.R219Incidence2039.sp g,
+              RectangularH3.FA2039S.R219Incidence2039.d i + 1 ≤ RectangularH3.FA2039S.R219Incidence2039.K g ∧
+                RectangularH3.FA2039S.R219Incidence2039.K g - RectangularH3.FA2039S.R219Incidence2039.d i - 1 ≤
+                    RectangularH3.FA2039S.R219Incidence2039.f i ∧
+                  RectangularH3.FA2039S.R219Incidence2039.K g - RectangularH3.FA2039S.R219Incidence2039.d i ≤
+                    RectangularH3.FA2039S.R219Incidence2039.K i) ∧
+            RectangularH3.FA2039S.R219Incidence2039.need g ≤ RectangularH3.FA2039S.R219Incidence2039.avail g ∧
+              ((RectangularH3.FA2039S.R219Incidence2039.ordinary g).card ≤
+                  RectangularH3.FA2039S.R219Incidence2039.ell g - RectangularH3.FA2039S.R219Incidence2039.specialM g ∨
+                0 < RectangularH3.FA2039S.R219Incidence2039.specialM g ∧
+                  RectangularH3.FA2039S.R219Incidence2039.ell g - RectangularH3.FA2039S.R219Incidence2039.specialM g +
+                        1 =
+                      (RectangularH3.FA2039S.R219Incidence2039.ordinary g).card ∧
+                    RectangularH3.FA2039S.R219Incidence2039.need g + RectangularH3.FA2039S.R219Incidence2039.d0 g + 1 ≤
+                      RectangularH3.FA2039S.R219Incidence2039.avail g)
+RectangularH3.FA2039S.R219Incidence2039.incomingBudget (i : Fin 13) :
+  ∑ g ∈ RectangularH3.FA2039S.R219Incidence2039.full i, (RectangularH3.FA2039S.R219Incidence2039.K g - 1) +
+      RectangularH3.FA2039S.R219Incidence2039.d i =
+    RectangularH3.FA2039S.R219Incidence2039.m i - 1
+'RectangularH3.FA2039S.R219Incidence2039.receiverGate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.R219Incidence2039.incomingBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.R219Incidence2039.sourceDims' does not depend on any axioms
