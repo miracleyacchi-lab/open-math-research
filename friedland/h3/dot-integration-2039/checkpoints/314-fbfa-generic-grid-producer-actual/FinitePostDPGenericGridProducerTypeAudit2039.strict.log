@@ -1,0 +1,62 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4800 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o FinitePostDPGenericGridProducerTypeAudit2039.olean FinitePostDPGenericGridProducerTypeAudit2039.lean
+RectangularH3.DotFiniteNarrow2039.GridProducerKey2039 : Type u_1 → Type u_1
+@RectangularH3.DotFiniteNarrow2039.gridProducerKeyCheck2039 : {T : Type u_1} →
+  RectangularH3.DotFiniteNarrow2039.GridProducerKey2039 T → RectangularH3.DotFiniteCoverage2039.RankRow2039 → T → Bool
+@RectangularH3.DotFiniteNarrow2039.gridProducerRow_exactGrid2039 : ∀ {T : Type u_1}
+  {B : RectangularH3.Backwards107.Scope} {x : RectangularH3.DotFiniteCoverage2039.RankRow2039}
+  (key : RectangularH3.DotFiniteNarrow2039.GridProducerKey2039 T) (valid : T → Prop),
+  (∀ (F : T), valid F → RectangularH3.GridSpan (key.a F) (key.b F) (key.c F) (key.r F)) →
+    ∀ (F : T),
+      RectangularH3.DotFiniteNarrow2039.gridProducerKeyCheck2039 key x F = true →
+        valid F → RectangularH3.DotFiniteNarrow2039.ExactGridRowCover2039 B x
+@RectangularH3.DotFiniteNarrow2039.gridProducerLookup_sound2039 : ∀ {T : Type u_1}
+  {B : RectangularH3.Backwards107.Scope} (key : RectangularH3.DotFiniteNarrow2039.GridProducerKey2039 T)
+  (valid : T → Prop),
+  (∀ (F : T), valid F → RectangularH3.GridSpan (key.a F) (key.b F) (key.c F) (key.r F)) →
+    ∀ (lookup : RectangularH3.DotFiniteCoverage2039.RankRow2039 → Option T) (check : T → Bool),
+      (∀ (F : T), check F = true → valid F) →
+        ∀ (x : RectangularH3.DotFiniteCoverage2039.RankRow2039),
+          RectangularH3.DotFiniteNarrow2039.gridProducerLookupCheck2039 key lookup check x = true →
+            RectangularH3.DotFiniteNarrow2039.ExactGridRowCover2039 B x
+@RectangularH3.DotFiniteNarrow2039.gridProducerRoster_sound2039 : ∀ {T : Type u_1}
+  {B : RectangularH3.Backwards107.Scope} {n : ℕ} (key : RectangularH3.DotFiniteNarrow2039.GridProducerKey2039 T)
+  (valid : T → Prop),
+  (∀ (F : T), valid F → RectangularH3.GridSpan (key.a F) (key.b F) (key.c F) (key.r F)) →
+    ∀ (rows : Fin n → T) (lookup : RectangularH3.DotFiniteCoverage2039.RankRow2039 → Option (Fin n)),
+      (∀ (i : Fin n), valid (rows i)) →
+        ∀ (x : RectangularH3.DotFiniteCoverage2039.RankRow2039),
+          RectangularH3.DotFiniteNarrow2039.gridProducerRosterCheck2039 key rows lookup x = true →
+            RectangularH3.DotFiniteNarrow2039.ExactGridRowCover2039 B x
+@RectangularH3.DotFiniteNarrow2039.gridProducerLookupPaidRecord2039 : {T : Type u_1} →
+  {B : RectangularH3.Backwards107.Scope} →
+    (key : RectangularH3.DotFiniteNarrow2039.GridProducerKey2039 T) →
+      (valid : T → Prop) →
+        (∀ (F : T), valid F → RectangularH3.GridSpan (key.a F) (key.b F) (key.c F) (key.r F)) →
+          (RectangularH3.DotFiniteCoverage2039.RankRow2039 → Option T) →
+            (check : T → Bool) →
+              (∀ (F : T), check F = true → valid F) → RectangularH3.DotFiniteNarrow2039.GridPaidSoundChecker2039 B
+@RectangularH3.DotFiniteNarrow2039.gridProducerRosterPaidRecord2039 : {T : Type u_1} →
+  {B : RectangularH3.Backwards107.Scope} →
+    {n : ℕ} →
+      (key : RectangularH3.DotFiniteNarrow2039.GridProducerKey2039 T) →
+        (valid : T → Prop) →
+          (∀ (F : T), valid F → RectangularH3.GridSpan (key.a F) (key.b F) (key.c F) (key.r F)) →
+            (rows : Fin n → T) →
+              (RectangularH3.DotFiniteCoverage2039.RankRow2039 → Option (Fin n)) →
+                (∀ (i : Fin n), valid (rows i)) → RectangularH3.DotFiniteNarrow2039.GridPaidSoundChecker2039 B
+'RectangularH3.DotFiniteNarrow2039.gridProducerRow_exactGrid2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.gridProducerLookup_sound2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.gridProducerRoster_sound2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.gridProducerLookupPaidRecord2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.gridProducerRosterPaidRecord2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+monitored_exit=0 elapsed_s=3.013 peak_rss_kib=3483416 proc_sample_kib=3475524 rusage_peak_kib=3483416 user_s=1.951 system_s=1.001

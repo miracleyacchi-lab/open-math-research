@@ -1,0 +1,17 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4800 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o FinitePostDPGenericGridProducer2039.olean FinitePostDPGenericGridProducer2039.lean
+'RectangularH3.DotFiniteNarrow2039.gridProducerRow_exactGrid2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.gridProducerLookup_sound2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.gridProducerRoster_sound2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.gridProducerLookupPaidRecord2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.gridProducerRosterPaidRecord2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+monitored_exit=0 elapsed_s=4.007 peak_rss_kib=3511488 proc_sample_kib=3490512 rusage_peak_kib=3511488 user_s=2.122 system_s=1.624
