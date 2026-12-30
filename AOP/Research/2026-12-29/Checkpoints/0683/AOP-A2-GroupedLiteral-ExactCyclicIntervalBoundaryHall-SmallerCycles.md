@@ -1,0 +1,21 @@
+# A=2 grouped literal: sharp cyclic interval Hall bound on boundary colors
+
+30 December 2026. Exact strengthening of independently accepted AOP-A2-GroupedLiteral-ActualBoundaryColorHall-SmallerFiniteCycles.md. All prior actual moment, low and residual geometry, base G sizing and residual support conditions unchanged. Improves sole complete-cycle bound via exact interval exclusion pattern. No numeric B_a or new rank model.
+
+Let s=n+1 and t>P ordinary full donors, one optional active donor. Same prior actual rotating ordinary-only groups of P consecutive ordinary donors on cyclic t labels, active groups select active plus P-1 ordinary consecutive. Each actual group has s high labels. Fixed donor j needs boundary coordinate requests from disjoint residual supports of other colors, at most sG coordinates per color. For ordinary j, consider one FULL cycle of t ordinary group starts. Exactly P groups contain j; index them by p=0,...,P-1 giving position of j inside its interval (after translating j=0, selected ordinary coordinate indices represented by [-p,P-1-p] mod t). For another ordinary color at forward cyclic distance d=1,...,t-1, eligible groups contain j and exclude color d precisely when
+         p>=P-d and p<=t-d-1.
+Indeed color d is included if and only if d<=P-1-p or t-d<=p, the two possible representations within a proper interval shorter than t. Thus its nonempty eligible index set is the ordinary interval
+         I_d=[max(0,P-d), min(P-1,t-d-1)].
+The active color (if present) is excluded from all ordinary-only groups, so its eligible set is entire [0,P-1].
+
+For any subset X of boundary colors let U be union of these eligible index sets in one such cycle. If U is entire [0,P-1], then |X|<=t (t-1 other ordinary plus optional active), so |X|/|U|<=t/P. Otherwise active cannot belong to X; decompose U into disjoint maximal consecutive ordinary intervals [a,b]. Each nonempty I_d contained in U lies in one component. For any PROPER component [a,b]⊊[0,P-1] count ordinary d whose I_d is contained in it:
+- If a=0 and b<P-1, require d>=t-b-1, at most b+1=|[a,b]| possible.
+- If a>0 and b=P-1, require d<=P-a, at most P-a=|[a,b]|.
+- If both boundaries interior, require t-b-1<=d<=P-a, giving at most max(0,P-t+b-a+2)<=b-a+1 (since t>P).
+Thus total |X|<=|U| in this proper case. Uniformly |U|>=P|X|/t in every case; this is stronger than prior coarse |X|/(t-P+1).
+
+Use M=ceil(G t/P) full ordinary-only cycles. For any subset of boundary coordinate requests with color set X, request number <=sG |X|, and eligible actual labeled rows across these cycles >=s M|U|>=sG |X|. True Hall matches every boundary coordinate request to distinct actual row. As prior this is a local nonempty rank witness for one genuine donor's common X row product; every local open intersects, no separately arbitrary donor rows. Remaining rows fill unrestricted bulk. 
+
+For active donor, the eligible groups in one active-containing cycle for each ordinary color are all starts EXCLUDING that color from the P-1 selected consecutive ordinary labels; these form cyclic intervals of length t-P+1, one per ordinary color, with DISTINCT first cyclic index (all proper/ nonempty as P>=2,t>P). Therefore union U for any color subset X contains those |X| distinct first indices, |U|>=|X|. Even G cycles suffice for its Hall. Use same M>=G, or when active group count a0<tM choose active complement outside all residual supports under identical prior E cap. 
+
+The exact finite sufficient gates become Creq=t ceil(G t/P), E>=GsP+s Creq, h_used-G>=Creq, (t-P)E/(sP)-G>=Creq. These preserve all old residual total and active/ordinary cycle arithmetic: ordinary-only groups >=Creq regardless active; if enough active cycles use this Hall, otherwise small-active bulk outside S_j. All source G conditions, actual high X annihilation, true ordinary and active low groups, and spare scalar lift unchanged. For row sign h_used=h. Improvement Creq<=tG(t-P+1) since ceil(G t/P)<=G(t-P+1) (t/P<=t-P+1). No numeric B_a claim or unverified physical extension.

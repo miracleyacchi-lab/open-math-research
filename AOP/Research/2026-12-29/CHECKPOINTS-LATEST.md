@@ -504,3 +504,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0681 96209ae9c234859c7bb0b808e8689e38aed22a06 16/16 exact; 0682
 ### 0682 — LANDMARK full moving central mixed all-q family for variable even complete-advance t in exact gates; zero-leading starting defect refined via true concavity and shifted strict line. Nonperfect exterior/odd t and whole AOP remain.
+
+- 0682 05f864393b255eb90a6439470fc6a048963d3482 18/18 exact; 0683
+### 0683 — Exact A2 cyclic interval boundary Hall reduces required full cycles; V15 local exact rounded stack normalization and integer tail enclosure candidate compiler. No global numeric cutoff/Lean.

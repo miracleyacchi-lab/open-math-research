@@ -1,3 +1,3 @@
-# Checkpoint 0682
+# Checkpoint 0683
 
-### 0682 — LANDMARK full moving central mixed all-q family for variable even complete-advance t in exact gates; zero-leading starting defect refined via true concavity and shifted strict line. Nonperfect exterior/odd t and whole AOP remain.
+### 0683 — Exact A2 cyclic interval boundary Hall reduces required full cycles; V15 local exact rounded stack normalization and integer tail enclosure candidate compiler. No global numeric cutoff/Lean.
