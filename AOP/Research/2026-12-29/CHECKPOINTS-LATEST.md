@@ -26,3 +26,7 @@ e44cb0a183ae433784459f02fd4cc131934e124c
 - 0484 81df36c03b709827064850e7bdc97857a464f361 22/22 exact; 0485 
 ### 0485 — Three-factor min7..160 exact dispatch planning ledger and constructive threshold scheme, no universal computed cutoff, both-negative integer/half affine strips explicit; core arithmetic independently verified, actual source predicates required, post-0484 negative f scope noted. FINAL constructive balanced-even literal normalized D<C C7/C8 arithmetic applications: 35 eligible pairs, 26 certified (20/24 and 6/11), 25 new infinite families; independent exact checker replay identical, actual bidirectional and lower theorem consumed. Nine uncovered, no universal D<C or Lean proof.
 
+
+- 0485 84e58fe1a591183810b753875f9da54c2d5a89f3 26/26 exact; 0486 
+### 0486 — FINAL actual lone-binary no-spare dual tiny-high κ=o(d) (including bounded), fixed comparable ρ≥1; interior e,κ=Θ(b), b=o(d³); exact-div e|Tκ small linear T interior/tiny-low e≫d; moderate tiny-high κ≫max(b/d,√b), b=o(d³), mandatory sublinear-slot addendum; root independent math audits. FINAL actual opposite low-degree dense C-cycle exact square and graph conflict repair, strict S=C E_extra≤(1−η)L; congruent h,l≡0 mod C block-Fourier with A≤(1−η)L, **selected true critical rank only when nonperfect**, literature independent PASS and root arithmetic verification. Negative half triple parent secondary audit preserved; 0484 remains broader corrected scope. No universal AOP or Lean proof.
+
