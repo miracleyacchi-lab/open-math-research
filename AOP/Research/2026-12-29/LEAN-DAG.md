@@ -578,3 +578,6 @@ FINAL independent actual dyadic density all strict interior phases for (2,A n,n,
 
 ### 0405 LANDMARK
 FINAL independent true physical HH-only and ineffective LH/HL strip bounded-deficit rank under exact no-LL graph gates, true lower rank loss ≤C(p+1)+pqC² independent of two large dimensions for fixed actual W; root block deletion gives real independent seed lower loss O_W(1). No full fixed W claim. Non-dyadic fixed binary seed admission + growing small core normalized recovery exact candidate under audit. Generic bounded support-union injection/matching source candidate. H3 paused.
+
+### 0406 LANDMARK
+FINAL independent fixed binary seed exact non-dyadic aspect admission, real O_W(1) deficit, owner deletion and normalized recovery. Two comparable large axes with fixed finite limiting aspect ρ and x=1/(1+ρ) non-dyadic, growing bounded small core containing enough actual binary factors for fixed seed plus final grid or nonbinary, full rank classification under exact gates. Dyadic one-sided/transpose source candidate, degree3 sparse density large dyadic gap sources candidate awaiting audit. Not all fixed W or arbitrary dyadic. H3 paused.
