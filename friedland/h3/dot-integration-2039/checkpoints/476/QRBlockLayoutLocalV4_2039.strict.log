@@ -1,0 +1,72 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o QRBlockLayoutLocalV4_2039.olean QRBlockLayoutLocalV4_2039.lean
+QRBlockLayoutLocalV4_2039.lean:16:26: error: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+QRBlockLayoutLocalV4_2039.lean:43:6: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  o ≥ 0
+  n ≥ 0
+  n - o ≥ 0
+  m ≥ 0
+  l ≥ 0
+  l - m ≥ 0
+  j ≥ 0
+  h ≥ 0
+  h - j ≥ 0
+  g ≥ 0
+  f ≥ 1
+  f - g ≤ -1
+  e ≥ 1
+  e - f ≥ 1
+  e - g ≤ -1
+  d ≥ 0
+  d - h + j ≤ -1
+  d - l + m ≤ -1
+  c ≥ 0
+  c - n + o ≤ -1
+where
+ c := ↑↑((qrBFreeE2039 L).symm ⟨Sum.inl i, ⟨↑y - 1, ⋯⟩⟩)
+ d := ↑↑⟨Sum.inl i, ⟨↑y - 1, ⋯⟩⟩.snd
+ e := ↑↑y
+ f := ↑↑x
+ g := ↑(L.width (Sum.inl i))
+ h := ↑(L.width ⟨Sum.inl i, ⟨↑y - 1, ⋯⟩⟩.fst)
+ j := ↑(qrMarked2039 ⟨Sum.inl i, ⟨↑y - 1, ⋯⟩⟩.fst)
+ l := ↑(L.width ⟨Sum.inl i, ⟨↑x - 1, ⋯⟩⟩.fst)
+ m := ↑(qrMarked2039 ⟨Sum.inl i, ⟨↑x - 1, ⋯⟩⟩.fst)
+ n := ↑b
+ o := ↑k
+QRBlockLayoutLocalV4_2039.lean:45:29: error: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+QRBlockLayoutLocalV4_2039.lean:47:29: error: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+QRBlockLayoutLocalV4_2039.lean:77:10: error: No goals to be solved
+QRBlockLayoutLocalV4_2039.lean:99:31: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    a * L.width (↑o).fst - L.height (↑o).fst - qrMarked2039 (↑o).fst = a * L.width _a - L.height _a - qrMarked2039 _a
+Error: Application type mismatch: The argument
+  o
+has type
+  { o // qrBlockO2039 L o = i }
+but is expected to have type
+  { o // qrBlockO2039 L o = _a }
+in the application
+  ↑o
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+a b r k u : ℕ
+L : QRLayout2039 a b r k u
+i : QRBlock k u
+o : { o // qrBlockO2039 L o = i }
+⊢ a * L.width (↑o).fst - L.height (↑o).fst - qrMarked2039 (↑o).fst = a * L.width i - L.height i - qrMarked2039 i
+'RectangularH3.FAOriginalQR2039.qrLocalCol_block2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FAOriginalQR2039.qrLocalCol_inj2039' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.FAOriginalQR2039.qrLocalCol_surj2039' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.FAOriginalQR2039.qrLocalColE2039' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.FAOriginalQR2039.qrLocalOrdE2039' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+monitored_exit=1 elapsed_s=2.203 peak_rss_kib=1658744 proc_sample_kib=1657996 rusage_peak_kib=1658744 user_s=1.509 system_s=0.549
