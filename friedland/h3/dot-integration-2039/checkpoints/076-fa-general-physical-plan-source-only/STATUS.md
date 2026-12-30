@@ -1,0 +1,1 @@
+SOURCE ONLY: generic chart/transfer/receiver assembler for actual V24 combinatorial plans, no supplied geometric rank; strict/K not attempted. Corrected reduced rate finite chunk sources and duplicate selBound name source correction. No unconditional GridSpan or whole FA leaf acceptance. Prior concrete/source archives retained.
