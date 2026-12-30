@@ -1,0 +1,3 @@
+monitored_command=bash -c ulimit -v 2097152;export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1;exec python "$1/generate_r192_one_dedicated_owner_common_right2039.py" --workspace "$2" --source-manifest-sha256 e1de090eb9d3b8912a47651acc1493121d0917d18a31658d59617d2ba0f05300 --owner 1 --authorization parent-approved-r192-one-dedicated-owner-source-only r192-owner001-source-only /workspace/scratch/2ad3bf610b58/h3-dot-fa-graft2039/r192-dedicated-owner-common-right-source2039-v1 /workspace/scratch/2ad3bf610b58
+SOURCE ONLY Owner001 files 11 bytes 173498 manifest 892d67cf17813cf23bb58dad4d0ca84471f0329d9b094ebe9753d09eef395cef
+monitored_exit=0 elapsed_s=0.602 peak_rss_kib=70232 proc_sample_kib=69340 rusage_peak_kib=70232 user_s=0.363 system_s=0.171
