@@ -1,0 +1,43 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o FBSameMarkedPolynomials2039.olean FBSameMarkedPolynomials2039.lean
+FBSameMarkedPolynomials2039.lean:93:6: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    ((if _a then 1 else 0) * if smOrdB v.2 = L.color (L.group (L.freeLabel u)) then 1 else 0) = if u = v then 1 else 0
+Error: Application type mismatch: The argument
+  instDecidableEqNat (6 + ↑v.1) (6 + ↑u.1)
+has type
+  Decidable (6 + ↑v.1 = 6 + ↑u.1)
+but is expected to have type
+  Decidable _a
+in the application
+  @ite ℂ _a (instDecidableEqNat (6 + ↑v.1) (6 + ↑u.1))
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+a n d : ℕ
+L : SameMarkedLayout a n d
+u v : SMFree a
+hb : smOrdB v.2 ≠ 0
+ea : 6 + ↑v.1 = 6 + ↑u.1 ↔ v.1 = u.1
+eb : smOrdB v.2 = L.color (L.group (L.freeLabel u)) ↔ v.2 = u.2
+⊢ ((if 6 + ↑v.1 = 6 + ↑u.1 then 1 else 0) * if smOrdB v.2 = L.color (L.group (L.freeLabel u)) then 1 else 0) =
+    if u = v then 1 else 0
+FBSameMarkedPolynomials2039.lean:138:61: error: Application type mismatch: The argument
+  0 = if L.slot target (L.base g) = some i then 1 else 0
+has type
+  Prop
+but is expected to have type
+  ℂ
+in the application
+  if L.group (L.freeLabel u) = g then smXval L (smAuxEval L target) (L.freeLabel u) i
+  else 0 = if L.slot target (L.base g) = some i then 1 else 0
+FBSameMarkedPolynomials2039.lean:141:6: error: Failed to rewrite using equation theorems for `smXval`
+'RectangularH3.FBOriginalV24.smX_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.smX_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.smFreeSample_read' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.smFreeSample_onto' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.smAuxX_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.smAuxX_group_sum' does not depend on any axioms
+'RectangularH3.FBOriginalV24.smAuxY_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=1 elapsed_s=3.607 peak_rss_kib=2075116 proc_sample_kib=2075116 rusage_peak_kib=2075116 user_s=2.415 system_s=1.009
