@@ -1,0 +1,6 @@
+import FAV24RetainedSparkSelectionV22039
+open RectangularH3.FA2039S
+#check @retainedSparkSelection2039
+#print axioms retainedSparkSelection2039
+#check @selectedSparkCover2039
+#print axioms selectedSparkCover2039

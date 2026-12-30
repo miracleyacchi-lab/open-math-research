@@ -1,0 +1,6 @@
+import FAV24RetainedBaselineWitnessV22039
+open RectangularH3.FA2039S
+#check @extendTwoMarked2039
+#print axioms extendTwoMarked2039
+#check @retainedBaselineReceiverWitness2039
+#print axioms retainedBaselineReceiverWitness2039

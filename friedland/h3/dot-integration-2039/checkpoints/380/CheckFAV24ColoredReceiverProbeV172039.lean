@@ -1,0 +1,8 @@
+import FAV24ColoredReceiverProbeV172039
+open RectangularH3 RectangularH3.FA2039S RectangularH3.FA2039S
+#check @ColoredRouting2039.grid_of_probe_packings
+#print axioms ColoredRouting2039.grid_of_probe_packings
+#check @RawOwnerPlan2039.probePlan_system
+#print axioms RawOwnerPlan2039.probePlan_system
+#check @RawOwnerPlan2039.grid_of_raw_probe_receivers
+#print axioms RawOwnerPlan2039.grid_of_raw_probe_receivers

@@ -1,0 +1,5 @@
+import FAScalarBool1321DirectFiveV22039
+#check @FAScalarBool1321DirectFive2039.all_checked
+#print axioms FAScalarBool1321DirectFive2039.all_checked
+#check @FAScalarBool1321DirectFive2039.all_valid
+#print axioms FAScalarBool1321DirectFive2039.all_valid

@@ -1,0 +1,4 @@
+import FAV24ColorBitsV22039
+open RectangularH3 RectangularH3.FA2039S RectangularH3.FA2039S
+#check @colorIndicatorBits_read2039
+#print axioms colorIndicatorBits_read2039

@@ -1,0 +1,73 @@
+{
+  "status": "ColorBitsV2 actual strict still solely unused simp arguments after explicit bool cases, theorem body std3 but no K/acceptance. V3 removes exactly diagnosed unused arguments; no linter disable, immutable affected imports. No actual color theorem, no arithmetic sweep.",
+  "modules": [
+    {
+      "old": "FAV24ColorBitsV22039.lean",
+      "oldSHA": "fa06913e91c42991032f9b7e7a13500a75da2755408572114855a0bbf0583a89",
+      "new": "FAV24ColorBitsV32039.lean",
+      "newSHA": "09acda0c168f09ac36d290afc0b8c4f2a3ba0347cd3b1cd5da7f57462acfa356",
+      "imports": [
+        "import Packet34Arms2039"
+      ]
+    },
+    {
+      "old": "FAV24ScalarColorTableV32039.lean",
+      "oldSHA": "8c3e8ce75d4b7bf564bb30e5c642963044849bcb2839327f3656fd01b13240db",
+      "new": "FAV24ScalarColorTableV42039.lean",
+      "newSHA": "d87af93ffb969053cde7a9f8ac7719f34da664c2d1ec7898c578ec27a5b21a09",
+      "imports": [
+        "import FAV24ScalarPacketTableV22039",
+        "import FAV24ColorBitsV32039"
+      ]
+    },
+    {
+      "old": "FAV24ScalarColorCheckV32039.lean",
+      "oldSHA": "9aebdf8690772e710da1dff701d112af90a6f5483a2142f32a222d6e2a350273",
+      "new": "FAV24ScalarColorCheckV42039.lean",
+      "newSHA": "81eb886ba22e7d4e6c5d841c17f7714472a8e39e2c2bbc1d6a26f68a5f523d6c",
+      "imports": [
+        "import FAV24ScalarColorTableV42039"
+      ]
+    },
+    {
+      "old": "FAV24ColoredProbeV32039.lean",
+      "oldSHA": "2efd461d7cdd060b88d4f52f530adf2d585015e1c230eb96827deef5c5dd1745",
+      "new": "FAV24ColoredProbeV42039.lean",
+      "newSHA": "e364111b9146e2a1f491690535e902dcb71ea83d69696c66c589989e247e6a27",
+      "imports": [
+        "import FAV24SymbolicChart2039",
+        "import FAV24ColorBitsV32039"
+      ]
+    },
+    {
+      "old": "FAV24ColoredReceiverProbeV172039.lean",
+      "oldSHA": "5e1e8bd4514adb927c75557395760b94a9fd5194f64dce1e44f1e51d8abadef0",
+      "new": "FAV24ColoredReceiverProbeV182039.lean",
+      "newSHA": "7992804cb9bb5fd98ee3e64185df7749494ac7c0e99cfe373675438c8189a1e2",
+      "imports": [
+        "import FAV24ColoredProbeV42039",
+        "import FAV24OwnerRawPlanV152039"
+      ]
+    },
+    {
+      "old": "FAV24ScalarColorTableBridgeV182039.lean",
+      "oldSHA": "bcfc9a8e51ec542f87cc3cc29ef340e5fa930113a177cd189eaf39546922d84d",
+      "new": "FAV24ScalarColorTableBridgeV192039.lean",
+      "newSHA": "441cc7ea49bf1bc0fd7b9e961ecb571f986f3ac2697735a575d9cdb889cf122e",
+      "imports": [
+        "import FAV24ScalarColorTableV42039",
+        "import FAV24ScalarPacketTableBridgeV162039",
+        "import FAV24ColoredReceiverProbeV182039"
+      ]
+    },
+    {
+      "old": "FAScalarBool6Rows0000N001V32039.lean",
+      "oldSHA": "a3a9aec4c065b007ae523f1a04b6668183cd79837dee3d5f6a693c394e41efb0",
+      "new": "FAScalarBool6Rows0000N001V42039.lean",
+      "newSHA": "2b97a58fec1650c4f10f40db3866a030b19c7584919745084f39c4f676911760",
+      "imports": [
+        "import FAV24ScalarColorCheckV42039"
+      ]
+    }
+  ]
+}

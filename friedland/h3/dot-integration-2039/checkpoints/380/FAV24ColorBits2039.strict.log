@@ -1,0 +1,36 @@
+FAV24ColorBits2039.lean:17:29: error: This simp argument is unused:
+  hv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Nat.testBit_two_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FAV24ColorBits2039.lean:17:32: error: This simp argument is unused:
+  Nat.testBit_two_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FAV24ColorBits2039.lean:19:29: error: This simp argument is unused:
+  hv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Nat.testBit_two_pow, h, Ne.symm h, lt]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FAV24ColorBits2039.lean:19:32: error: This simp argument is unused:
+  Nat.testBit_two_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hv, h, Ne.symm h, lt]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FAV24ColorBits2039.lean:19:52: error: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hv, Nat.testBit_two_pow, Ne.symm h, lt]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.FA2039S.colorIndicatorBits_read2039' depends on axioms: [propext, Classical.choice, Quot.sound]
