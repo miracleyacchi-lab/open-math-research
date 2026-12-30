@@ -1,0 +1,9 @@
+@exists_balanced : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [Fintype J] (w : I → J → ℕ) (d : ℕ),
+  (∀ (i : I) (x : J), w i x ≤ d) → ∃ p, ∀ (x y : J), ∑ i, w i ((p i) x) ≤ ∑ i, w i ((p i) y) + d
+@exists_floor : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] (w : I → J → ℕ) (d T : ℕ),
+  1 ≤ d →
+    1 ≤ Fintype.card J →
+      (∀ (i : I) (x : J), w i x ≤ d) →
+        Fintype.card J * T + (Fintype.card J - 1) * (d - 1) ≤ ∑ i, ∑ x, w i x → ∃ p, ∀ (x : J), T ≤ ∑ i, w i ((p i) x)
+'RectangularH3.DotFBWeighted.exists_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.DotFBWeighted.exists_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
