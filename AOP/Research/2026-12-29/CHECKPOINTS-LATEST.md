@@ -70,3 +70,8 @@ Actual ≤Q/2 local column projection at even Q; sufficient adaptive g=2 fractio
 ### 0570 — forced private scalar zero at S=0, actual low conormal flattening rank gate
 Abstract one-hole injection with hyperplane coefficients on both hole neighborhoods; conditional physical use, S0 global still open. Actual uniform rank-r exclusion (R) for low conormal with near-boundary base; in extreme reorientation ranks diverge and no common coefficient divisor, but binary transfer remains. No universal AOP or Lean.
 
+
+- 0570 8376c6eff5711f632838f5f3395c0a38bebb75b5 18/18 exact; 0571 
+### 0571 — actual four-factor binary skew theorem and extreme coefficient-zero obstruction
+All ranks of (2,a,b,c) when 162≤a≤b≤c≤ab/2, true reduced-core osculating quotient removes stationary gap (uses audited min161 balanced theorem). Separate extreme W0=o(b) actual conormal coefficient-zero codim≥3; not binary odd transfer. No general nonbinary axis, universal AOP or Lean.
+
