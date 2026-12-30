@@ -1,0 +1,3 @@
+# Root independent mathematical audit 0709
+
+PASS scoped one-step A=2 protected defect descent (t≥4). Every dual component in direct sum can exclude its at most two occupied indices while including any other l, since Npool≥D+2; the Npool−2 independently generic J_l span W. Consequently one selected physical D-subset and a block detects the old T on its actual row intersection, and existing protected ordinary C-relation cancellation applies. Physical corner D remains subject to prior valid gates; only the alternative union pool uses max(D+2,2+ceil(a/(t−2))). No multi-defect, extreme or numerical global cutoff acceptance; no Lean.
