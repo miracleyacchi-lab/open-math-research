@@ -1,0 +1,9 @@
+{
+  "status": "SOURCE ONLY modular checkpoint split, no actual run; exact original theorem bodies unchanged",
+  "old_bridge_sha256": "46161836738e9c4f4292f848ff192d89fd1de1121cd48ee1d772bdbab6df9107",
+  "new_equality_sha256": "b61b26bef0954871f0137a61c43641437c8c0cfa2f39ef659117509fd00e165d",
+  "new_hall_bridge_sha256": "8b41c78a17aba6685c02bb2d5fb984f059a7f15c39006db81525f849e91932bf",
+  "reason": "FormerBank needs only exact ScanV equality, not Hall gate. Save five exact helper equality + rowDeficit plus type/K independently, then Hall gate proof later. If local transport fails, retain equality actual accepted object and no same replay. Keep canonical FQN same, no new proof or numeric semantics.",
+  "source_manifest_sha256": "fc4c8022d6764bdad2f343ffbc49254086a14987c898ec8e4680a2740921caeb",
+  "runner": "replay_finite_scanv_hall_split2039.sh eq (pure+equality+type), gate (actual Hall gate transport+type), hall (actual accepted literature checker and done1161 consumer). Original source bodies unchanged; actual Eq checkpoint independent for FormerBank. No actual phase started."
+}

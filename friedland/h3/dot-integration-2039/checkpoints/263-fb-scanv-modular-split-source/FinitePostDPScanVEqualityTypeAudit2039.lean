@@ -1,0 +1,13 @@
+import FinitePostDPScanVEquality2039
+#check @RectangularH3.DotFiniteNarrow2039.wideVertexNumeric_eq2039
+#print axioms RectangularH3.DotFiniteNarrow2039.wideVertexNumeric_eq2039
+#check @RectangularH3.DotFiniteNarrow2039.wideChargeNumeric_eq2039
+#print axioms RectangularH3.DotFiniteNarrow2039.wideChargeNumeric_eq2039
+#check @RectangularH3.DotFiniteNarrow2039.wideCutNumeric_eq2039
+#print axioms RectangularH3.DotFiniteNarrow2039.wideCutNumeric_eq2039
+#check @RectangularH3.DotFiniteNarrow2039.wideBranchNumeric_eq2039
+#print axioms RectangularH3.DotFiniteNarrow2039.wideBranchNumeric_eq2039
+#check @RectangularH3.DotFiniteNarrow2039.wideScanNumeric_eq2039
+#print axioms RectangularH3.DotFiniteNarrow2039.wideScanNumeric_eq2039
+#check @RectangularH3.DotFiniteNarrow2039.rowDeficit_eq2039
+#print axioms RectangularH3.DotFiniteNarrow2039.rowDeficit_eq2039
