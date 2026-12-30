@@ -211,3 +211,5 @@ FINAL independent arbitrary-a three-moment actual spare literal global cyclic pa
 ### 0542 — LANDMARK FINAL exact extreme both adjacent widths for d0=S/gcd(q,S)→∞,d0²=o(b), fixed projected lower M under stated strict x and dimension gates, including actual W≪period. Actual graph shear pure span + uniform full-jet marker kernel establishes true joint transfer, handles large signed tail via nested analytical subkernel. Independent scope audit PASS, small gcd/universal remain.
 
 ### 0543 — FINAL conditional low-P mixed/LL observable-capacity actual rank; FINAL external κ≤L/2 pair lower under irreducible low conormal, no min factor block gate (mixed γ included, distinct lows); FINAL actual small-e upper Schubert linear A gate and reduced third-factor slice no stationary-gap under exact reduced pure/simple capacity gates. Independent scope audits PASS. No same-target or universal/Lean.
+
+### 0544 — FINAL low-P proper tested HH scalar trees and ordinary complete/one-hole HH group rank under observable budget, automatic ordinary λ budget for literal normalized adjacent sign. Actual conditional mixed/LL integer allocation remains open. Independent math audit PASS.
