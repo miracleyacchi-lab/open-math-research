@@ -1,0 +1,13 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4800 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 --run /workspace/scratch/2ad3bf610b58/h3-dot-fa-graft2039/uniform-selected-stage-type-audit-source2039-v1/BuildUniformSelectedExactTypeAudit2039.lean SelectedActualFAColorDeltaStage0012039 SelectedActualFAColorDeltaStage0012039ExactTypeAudit /workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa-color-delta-selected-stage001-2039-v1/SelectedActualFAColorDeltaStage0012039.olean /workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa-color-delta-selected-stage001-2039-v1/roots.txt /workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa-color-delta-selected-stage001-2039-v1/roots.original.tsv /workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa-color-delta-selected-stage001-2039-v1/expected-new.txt /workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa-color-delta-selected-stage001-2039-v1/generated-extras.txt
+EXACT SERIALIZED OWN NAME SET PASS 117
+ROOT EXACT RAW LEVEL/TYPE/VALUE PASS RectangularH3.FA2039S.ScalarPacketTable2039.ColorTable.grid_of_color_row
+AXIOMS RectangularH3.FA2039S.ScalarPacketTable2039.ColorTable.grid_of_color_row #[propext, Classical.choice, Quot.sound]
+CHECKED EXACT CONST ALIAS SelectedActualFAColorDeltaStage0012039ExactTypeAudit.exactRoot0 for RectangularH3.FA2039S.ScalarPacketTable2039.ColorTable.grid_of_color_row
+AXIOMS SelectedActualFAColorDeltaStage0012039ExactTypeAudit.exactRoot0 #[propext, Classical.choice, Quot.sound]
+ROOT EXACT RAW LEVEL/TYPE/VALUE PASS RectangularH3.FA2039S.ScalarPacketTable2039.ColorTable.Row.check_sound
+AXIOMS RectangularH3.FA2039S.ScalarPacketTable2039.ColorTable.Row.check_sound #[propext, Classical.choice, Quot.sound]
+CHECKED EXACT CONST ALIAS SelectedActualFAColorDeltaStage0012039ExactTypeAudit.exactRoot1 for RectangularH3.FA2039S.ScalarPacketTable2039.ColorTable.Row.check_sound
+AXIOMS SelectedActualFAColorDeltaStage0012039ExactTypeAudit.exactRoot1 #[propext, Classical.choice, Quot.sound]
+EXACT TYPE AUDIT ROOTS 2 aliases=2
+EXACT TYPE AUDIT MODULE SAVED SelectedActualFAColorDeltaStage0012039ExactTypeAudit; independent K required
+monitored_exit=0 elapsed_s=8.415 peak_rss_kib=3712092 proc_sample_kib=3712092 rusage_peak_kib=3712092 user_s=5.324 system_s=2.920
