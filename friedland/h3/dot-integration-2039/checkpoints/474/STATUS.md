@@ -1,0 +1,1 @@
+Actual strict, independent K, separate exact type object and type K, allowed standard3 axiom exact counts PASS for kernelChart_cover and kernelChart_selected_cover. No R5 literal data, rank or whole Part claim.
