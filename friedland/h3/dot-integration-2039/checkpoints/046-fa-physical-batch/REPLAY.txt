@@ -1,0 +1,14 @@
+Lean 4.33.1, Mathlib commit 0df444a360eaa60ab8c11dca51a86af692955474; exact original archive manifests in dependencies/. Restore prior accepted objects by SHA, and original canonical deps with old/parent:old/math-full plus env65.sh. Do not use old/math alone. Place src/*.lean and object/*.olean in independent workspace and verify every internal SHA. Actual historical replay made under shared flock, MemAvailable>=4450000kB, -j1, warningAsError=true, debug.skipKernelTC=false, exact runtime n.so. Each module is ordinary frontend strict, not native_decide or kernel-generated. For full reproducibility, replay strict before independent K in the following topological order (the archived objects themselves may be validated independently without rebuilding). Exact command: lean --load-dynlib="$ROOT65/runtime/n.so" -j1 -DwarningAsError=true -Ddebug.skipKernelTC=false -o MODULE.olean MODULE.lean; leanchecker -v MODULE. Invoke from restored workspace with LEAN_PATH including workspace and old/parent:old/math-full.
+FAV24SlotRecipes2039
+FAV24ActualCofactorGrid2039
+FAV24LeadingModes2039
+FAV24CofactorMap2039
+FAV24ReverseOwners2039
+FAV24PacketLeadingDiag2039
+FAV24PhysicalPolynomial2039
+FAV24ReceiverRank2039
+FAV24InitialReceiver2039
+FAV24ActualCofactorGridDiag2039
+FAV24CofactorKernelMatch2039
+FAV24RawSeatChain2039
+Then verify separate CheckFAV24PhysicalBatch2039.lean, which checks all consumed theorem exact types and #print axioms. All accepted axioms only propext/Classical.choice/Quot.sound (some fewer). The input is generic V24 physical math, no per-point raw numerical witness required. The 12 modules do not close FA or change any official cut. Remaining: literal packet plan instantiate, true original residual guard, final whole receiver geometry consumption. Prior archive dependencies are referenced, not duplicated.
