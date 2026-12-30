@@ -205,3 +205,6 @@ Physical GF7 Jacobian ambient5280, rank5280, determinant4, independent dense C++
 
 ### 0606 — Actual second-order high-only packet and low-P observable lower
 Restricted high-only hidden repair c'<=P−1 genuine higher-order projected Schur; extends first-order method without claiming full affine base. Actual low-P finite hub lower if min(u,P−1)+min(v,Q−1)>=C; partial upper only available channels. No Lean.
+
+### 0607 — Lone binary min3 all third aspects complete mathematical classification
+All (2,3,b,c), 3<=b<=c, including true defective lower-dimensional square high bases and unbalanced formula beyond c>5b−2. New actual beta-anchor incidence, 45 finite formats, five GF1009 ranks independently verified. Combines 0592; alongside 0600/0599 min4/5/6. No universal AOP or Lean.
