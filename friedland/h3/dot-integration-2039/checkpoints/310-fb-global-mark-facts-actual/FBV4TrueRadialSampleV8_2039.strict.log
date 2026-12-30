@@ -1,0 +1,117 @@
+FBV4TrueRadialSampleV8_2039.lean:30:25: error: unsolved goals
+c : Fin 3
+z : V4BlockIndex c
+⊢ Fintype.card (Fin (v4a c * (v4block c z).width)) = v4a c * (v4block c z).width
+FBV4TrueRadialSampleV8_2039.lean:34:46: error: unsolved goals
+c : Fin 3
+z : V4BlockIndex c
+hm : (v4block c z).marked = 1
+⊢ 0 <
+    (if ↑z < 6 then { width := 4, height := if c = 2 then 29 else 28, marked := 1 }
+      else
+        { width := 1, height := if c = 0 then 5 else if c = 1 then 6 else if ↑z = 8 then 4 else 3, marked := 0 }).width
+FBV4TrueRadialSampleV8_2039.lean:69:2: error: Tactic `subst` failed: did not find equation for eliminating 'z''
+
+c : Fin 3
+z : V4BlockIndex c
+o : Fin (v4ordinary c z)
+z' : V4BlockIndex c
+o' : Fin (v4ordinary c z')
+h : v4OrdRadialCell c ⟨z, o⟩ = v4OrdRadialCell c ⟨z', o'⟩
+hb : ⟨z, ((v4BlockOrdCell c z) o).2⟩ = ⟨z', ((v4BlockOrdCell c z') o').2⟩
+hz : ⟨z, ((v4BlockOrdCell c z) o).2⟩.fst = ⟨z', ((v4BlockOrdCell c z') o').2⟩.fst
+⊢ ⟨z, o⟩ = ⟨z', o'⟩
+FBV4TrueRadialSampleV8_2039.lean:89:4: error: Type mismatch: After simplification, term
+  ha
+ has type
+  @Eq (V4A c) (v4OrdRadialCell c ⟨(v4markBlock c) k, o⟩).1 ((v4axisA c) (Sum.inl k))
+but is expected to have type
+  @Eq (V4A c) ((v4BlockOrdCell c ((v4markBlock c) k)) o).1 ((v4axisA c) (Sum.inl k))
+FBV4TrueRadialSampleV8_2039.lean:89:11: error: declaration uses `sorry`
+FBV4TrueRadialSampleV8_2039.lean:126:4: error: unsolved goals
+case pos
+c : Fin 3
+l : V4Rad c
+t : V4A c × V4B c
+o : V4Ordinary c
+h : (v4labelEquiv c).symm l = Sum.inr o
+supp : v4blockB c (v4OrdRadialCell c o).2 = v4blockO c o
+ha : t.1 = (v4OrdRadialCell c o).1
+hb : t.2 = (v4OrdRadialCell c o).2
+hs : v4blockB c t.2 = v4blockO c o
+⊢ 1 =
+    (eval
+        (Sum.elim (fun oa => if oa.2 = (v4OrdRadialCell c oa.1).1 then 1 else 0) fun ob =>
+          if ob.2 = (v4OrdRadialCell c ob.1).2 then 1 else 0))
+      (if v4blockB c (v4OrdRadialCell c o).2 = v4blockO c o then
+        X (Sum.inl (o, (v4OrdRadialCell c o).1)) * X (Sum.inr (o, (v4OrdRadialCell c o).2))
+      else 0)
+FBV4TrueRadialSampleV8_2039.lean:129:4: error: unsolved goals
+case neg
+c : Fin 3
+l : V4Rad c
+t : V4A c × V4B c
+o : V4Ordinary c
+h : (v4labelEquiv c).symm l = Sum.inr o
+supp : v4blockB c (v4OrdRadialCell c o).2 = v4blockO c o
+ha : t.1 = (v4OrdRadialCell c o).1
+hb : ¬t.2 = (v4OrdRadialCell c o).2
+⊢ 0 =
+    (eval
+        (Sum.elim (fun oa => if oa.2 = (v4OrdRadialCell c oa.1).1 then 1 else 0) fun ob =>
+          if ob.2 = (v4OrdRadialCell c ob.1).2 then 1 else 0))
+      (if v4blockB c t.2 = v4blockO c o then X (Sum.inl (o, (v4OrdRadialCell c o).1)) * X (Sum.inr (o, t.2)) else 0)
+FBV4TrueRadialSampleV8_2039.lean:131:4: error: unsolved goals
+case pos
+c : Fin 3
+l : V4Rad c
+t : V4A c × V4B c
+o : V4Ordinary c
+h : (v4labelEquiv c).symm l = Sum.inr o
+supp : v4blockB c (v4OrdRadialCell c o).2 = v4blockO c o
+ha : ¬t.1 = (v4OrdRadialCell c o).1
+hb : t.2 = (v4OrdRadialCell c o).2
+⊢ 0 =
+    (eval
+        (Sum.elim (fun oa => if oa.2 = (v4OrdRadialCell c oa.1).1 then 1 else 0) fun ob =>
+          if ob.2 = (v4OrdRadialCell c ob.1).2 then 1 else 0))
+      (if v4blockB c (v4OrdRadialCell c o).2 = v4blockO c o then
+        X (Sum.inl (o, t.1)) * X (Sum.inr (o, (v4OrdRadialCell c o).2))
+      else 0)
+FBV4TrueRadialSampleV8_2039.lean:133:4: error: unsolved goals
+case neg
+c : Fin 3
+l : V4Rad c
+t : V4A c × V4B c
+o : V4Ordinary c
+h : (v4labelEquiv c).symm l = Sum.inr o
+supp : v4blockB c (v4OrdRadialCell c o).2 = v4blockO c o
+ha : ¬t.1 = (v4OrdRadialCell c o).1
+hb : ¬t.2 = (v4OrdRadialCell c o).2
+⊢ 0 =
+    (eval
+        (Sum.elim (fun oa => if oa.2 = (v4OrdRadialCell c oa.1).1 then 1 else 0) fun ob =>
+          if ob.2 = (v4OrdRadialCell c ob.1).2 then 1 else 0))
+      (if v4blockB c t.2 = v4blockO c o then X (Sum.inl (o, t.1)) * X (Sum.inr (o, t.2)) else 0)
+FBV4TrueRadialSampleV8_2039.lean:128:48: error: This simp argument is unused:
+  hs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [v4TrueRadialMatrix, ambientRadial, v4Xr, v4Yr, h, v4X, v4Y, blockXPoly, blockYPoly, v4RadialSample,
+    v4RadialSampleCell, ha, hb, Prod.ext_iff, eq_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.FBOriginalV24.v4BlockOrd_avoids_mark' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4OrdRadialCell_injective' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FBOriginalV24.v4OrdRadialCell_avoids_mark' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FBOriginalV24.v4RadialSample_read' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4_true_radial_sample_onto' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

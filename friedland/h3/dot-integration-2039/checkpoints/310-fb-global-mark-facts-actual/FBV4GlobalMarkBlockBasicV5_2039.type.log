@@ -1,0 +1,16 @@
+v4BlockMark : (c : Fin 3) → V4BlockIndex c → Option (Fin 6)
+'RectangularH3.FBOriginalV24.v4BlockMark' depends on axioms: [propext]
+v4mark_block_read : ∀ (c : Fin 3) (i : Fin 6), v4BlockMark c ((v4markBlock c) i) = some i
+'RectangularH3.FBOriginalV24.v4mark_block_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+v4mark_of_block : ∀ (c : Fin 3) (i : V4BlockIndex c), (v4block c i).marked = 1 ↔ ∃ s, (v4markBlock c) s = i
+'RectangularH3.FBOriginalV24.v4mark_of_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+v4BCell_mark_read : ∀ (c : Fin 3) (s : Fin 6), (v4BEquiv c) ((v4markB c) s) = (v4axisB c) (Sum.inl s)
+'RectangularH3.FBOriginalV24.v4BCell_mark_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+v4MarkOfBlock : (c : Fin 3) → (z : V4BlockIndex c) → (v4block c z).marked = 1 → Fin 6
+'RectangularH3.FBOriginalV24.v4MarkOfBlock' depends on axioms: [propext]
+v4markOfBlock_eq : ∀ (c : Fin 3) (z : V4BlockIndex c) (h : (v4block c z).marked = 1),
+  (v4markBlock c) (v4MarkOfBlock c z h) = z
+'RectangularH3.FBOriginalV24.v4markOfBlock_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+v4markOfBlock_read : ∀ (c : Fin 3) (z : V4BlockIndex c) (h : (v4block c z).marked = 1),
+  v4BlockMark c z = some (v4MarkOfBlock c z h)
+'RectangularH3.FBOriginalV24.v4markOfBlock_read' depends on axioms: [propext]
