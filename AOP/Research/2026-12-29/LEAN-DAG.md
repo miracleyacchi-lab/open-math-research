@@ -265,3 +265,6 @@ Actual row-only theorem arbitrary t,Q,P_j, true core M,C, a=tQ,b=sum P_j,r=Qb an
 
 ### 0625 — LANDMARK arbitrary selected dimension cyclic cross-cube all ranks
 All actual four-factor (d,a,b,c),3<=d<=a<=b<=c<=ab/4,a>=162. Arbitrary d, all adjacent critical remainders via cyclic physical cube routes and ordinary actual elimination of reduced cubic kernel, exact inequality gates; no serial dimension classification. Scope not arbitrary long aspect or lower a; no universal AOP or Lean.
+
+### 0626 — Unit numerator fractional mixed local, unbounded denominator
+p=mk+1,m<=a−3, literal Cauchy normals and exact Gale rank, no a−m>k needed. All q under E>=0,p<=C,D<=N,q_f^-≥2h, arbitrary k even fixed a,m; global uniform r/b=m+1/k rank if divisible. Other rho and mixed signs remain. No Lean.
