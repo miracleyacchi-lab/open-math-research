@@ -1,0 +1,13 @@
+digit_head_div : ∀ (B x tail : ℕ), 0 < B → x < B → (x + B * tail) / B = tail
+digit_decode : ∀ (B n : ℕ) (f : ℕ → ℕ), 0 < B → (∀ i < n, f i < B) → ∀ i < n, digitEncode B n f / B ^ i % B = f i
+decode_bytes : ∀ (n : ℕ) (f : Fin n → ℕ),
+  (∀ (i : Fin n), f i < 256) → ∀ (i : Fin n), encodeBytes n f / 2 ^ (8 * ↑i) % 256 = f i
+flat_index : ∀ (b m : ℕ),
+  0 < m → ∀ (i : Fin b) (t : Fin m), m * ↑i + ↑t < b * m ∧ (m * ↑i + ↑t) / m = ↑i ∧ (m * ↑i + ↑t) % m = ↑t
+decode_bits : ∀ (b m : ℕ) (U : Fin b → Finset (Fin m)),
+  0 < m → ∀ (i : Fin b) (t : Fin m), encodeBits b m U / 2 ^ (m * ↑i + ↑t) % 2 = if t ∈ U i then 1 else 0
+'RectangularH3.DotFBWeighted.digit_head_div' depends on axioms: [propext, Quot.sound]
+'RectangularH3.DotFBWeighted.digit_decode' depends on axioms: [propext, Quot.sound]
+'RectangularH3.DotFBWeighted.decode_bytes' depends on axioms: [propext, Quot.sound]
+'RectangularH3.DotFBWeighted.flat_index' depends on axioms: [propext, Quot.sound]
+'RectangularH3.DotFBWeighted.decode_bits' depends on axioms: [propext, Classical.choice, Quot.sound]

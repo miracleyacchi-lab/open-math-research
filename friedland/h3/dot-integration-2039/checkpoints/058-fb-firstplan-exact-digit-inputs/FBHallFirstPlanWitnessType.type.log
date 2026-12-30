@@ -1,0 +1,3 @@
+@exists_firstPlan_of_hall_rows : ∀ {a b j E : ℕ} {o : Fin b} {q p u v : Fin b → ℕ},
+  HallRows a j E o q p u v → ∃ U V, RectangularH3.Upper.Move.V24Integer.firstPlan a b j o q p U V
+'RectangularH3.DotFBWeighted.exists_firstPlan_of_hall_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
