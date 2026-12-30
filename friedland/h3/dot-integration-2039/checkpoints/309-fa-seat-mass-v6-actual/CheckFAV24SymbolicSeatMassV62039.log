@@ -1,0 +1,13 @@
+@OwnerSystem2039.PlacedReceiver.seatTokenMass : ∀ {a b r : ℕ} {D : OwnerSystem2039 a b r} {g : Fin a} {ell : ℕ}
+  {I : Type u_1} (U : D.PlacedReceiver g ell I) [inst : Fintype I] (s : Fin ell),
+  Fintype.card (U.SeatTokens s) = ∑ x, U.weight ↑x
+'RectangularH3.FA2039S.OwnerSystem2039.PlacedReceiver.seatTokenMass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OwnerSystem2039.PlacedReceiver.ownerRowsMass : ∀ {a b r : ℕ} {D : OwnerSystem2039 a b r} {g : Fin a} {ell : ℕ}
+  {I : Type u_1} (U : D.PlacedReceiver g ell I) [inst : Fintype I] {t : ℕ} (seq : Fin (t + 1) ≃ { i // i ≠ g }),
+  (∀ (x : I), D.owner (U.placed x) ≠ g ∧ D.owner (U.placed x) ≠ ↑(seq 0)) →
+    ∀ (s : Fin ell), ∑ i, Fintype.card (U.Rows (↑(seq i.succ)) s) = ∑ x, U.weight ↑x
+'RectangularH3.FA2039S.OwnerSystem2039.PlacedReceiver.ownerRowsMass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

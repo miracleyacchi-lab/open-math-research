@@ -1,0 +1,6 @@
+import FAV24ZeroPairLeading2039
+open RectangularH3.FA2039S
+#check @packetLeadingZeroPair2039
+#print axioms packetLeadingZeroPair2039
+#check @grid_of_actual_zeroPair_kernel2039
+#print axioms grid_of_actual_zeroPair_kernel2039

@@ -1,0 +1,8 @@
+import FAV24DeletedPairAdjugate2039
+open RectangularH3.FA2039S
+#check @deletedMinorMass2039
+#print axioms deletedMinorMass2039
+#check @deletedPairKernel_cancel2039
+#print axioms deletedPairKernel_cancel2039
+#check @deletedPairKernel_private2039
+#print axioms deletedPairKernel_private2039

@@ -1,0 +1,4 @@
+import FAV24ScalarGroupTableBridgeV72039
+open RectangularH3 RectangularH3.FA2039S RectangularH3.FA2039S.ScalarPacketTable2039.GroupTable
+#check @grid_of_group_row
+#print axioms grid_of_group_row
