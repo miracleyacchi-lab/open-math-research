@@ -501,3 +501,6 @@ FINAL independent true min3 all-G nonperiodic mixed rank removes gcd gates witho
 
 ### 0397
 FINAL independent two comparable large axes with actual seed a0≥ceil2048(C+1)^2, distinct actual nonbinary small last, total small projective degree o(b), arbitrary remaining small factors: true whole all-rank classification via lower recursion and exact partition P. Seed may be fixed; no need W/b growing. Two-binary extra corollary audit pending. Nodal HH-only bounded residual actual detector source candidate (fixed W constant gap exact gates) saved. H3 paused, no universal AOP.
+
+### 0398
+New min3 actual three-pole tall left pencil / row-specific convolution / all literal bins source candidate (k0≥1,H0>0, actual prior budgets) reduces previous many-pole demand to k0+2 channels, pending audit. Global fractional mixed capacity density e≥5 independently reported PASS, written audit pending. New broader source progress not full AOP. H3 paused.

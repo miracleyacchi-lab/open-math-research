@@ -453,3 +453,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0395 ce45ccb5f1cc4e54f0911755810adc527f3dce58 18/18 exact; 0396 FINAL min3 general gcd same poles independent actual rank.
 
 - 0396 b34204e1cd6905004443374e76ac5fb3ebfefc6b 16/16 exact; 0397 FINAL large seed small nonbinary chosen last proof and bounded transverse residual candidate.
+
+- 0397 0ebf65f00d46a959d643aa6b072a17cfa64598a8 16/16 exact; 0398 new min3 genuine three-pole candidate.
