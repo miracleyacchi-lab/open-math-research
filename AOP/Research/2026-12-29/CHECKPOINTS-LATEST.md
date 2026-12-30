@@ -14,3 +14,7 @@ e44cb0a183ae433784459f02fd4cc131934e124c
 - 0481 7aa3f186f57c31f0ec4b1e1fc6aa7c2476aa16d4 24/24 exact; 0482 
 ### 0482 — Actual punctured scalar maximal rank, long migrated chain and bidirectional relay with mandatory endpoint order independently checked as conditional rank theorem (literal endpoint/relay/LL feasibility still necessary). Growing positive residues s³=o(D), fixed k≥2 physical core and D=o(b), all appended widths, independently checked quantitative scope extension. No universal AOP or Lean proof.
 
+
+- 0482 3c6cc4ff9759d7b6cfbb12755b8ee369494615fe 24/24 exact; 0483 
+### 0483 — No-spare actual source-owner repair independently checked: lone binary (2,d,b,c), d→∞, d=o(b), c/b→finite ρ≥1, adjacent rank with 0<e=o(b), e=o(d³). Includes genuine near-square case h=d. First actual symbolic C7 D1 normalized family (M64,P29,Q35,t≥888) all ranks, exact arithmetic checker independently replayed and output identical, long bidirectional theorem hypotheses verified. No universal D1 or Lean proof.
+
