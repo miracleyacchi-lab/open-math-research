@@ -405,3 +405,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0372 da3cd2d0d7f7d3db0b33f666f848307b49591494 exact readback pending already verified before next if cell absent. 0373 independent HHLL local/companion proof, new major candidate sources.
 
 - 0373 ed20a6dd06174c6bdb7c63df44cdd546310c7fc1 24/24 readback (0372 da3cd2d0d7f7d3db0b33f666f848307b49591494 14/14 exact). 0374 final no-half-axis integer aspect proof.
+
+- 0374 0215715ae168b9b45864a6039396424f48b841b1 16/16 readback. 0375 independent complete min3 square and rectangular product-Cauchy algebra.

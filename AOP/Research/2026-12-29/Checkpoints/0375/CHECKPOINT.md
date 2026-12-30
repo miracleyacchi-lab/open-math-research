@@ -1,0 +1,3 @@
+# Checkpoint 0375
+
+11:32 JST 0375: FINAL independent actual min3 even-square lower all b≥6 via three-mark donor first-order cross induction, literal base3×6×6;r8 exact root independent 108×120 rank104 selected minor det140 GF1009. Integrated previous matched odd-square and primary Strassen/AOP: every min3 square all ranks incl known b4 and odd defects, no rectangular inference. FINAL product-Cauchy Fourier torus all rectangular compatible EMPTY union subgrid rank proof, physical shared owner W-label global unresolved. Arbitrary fixed true-width high phase candidate (depends arbitrary local width audit), four actual joint star oral candidate, floor two macro + actual third≫S^(2/3) candidate. User last11:31, H3 paused, no global AOP/Lean.
