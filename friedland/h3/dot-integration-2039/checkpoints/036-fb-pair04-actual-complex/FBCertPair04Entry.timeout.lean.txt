@@ -1,0 +1,23 @@
+import FBCertPair04InvM
+open Matrix
+open scoped BigOperators
+namespace RectangularH3.FBOriginalV24.FBCertPair04
+set_option maxHeartbeats 300000
+set_option maxRecDepth 100000
+set_option exponentiation.threshold 32000000
+local instance : Fact (Nat.Prime 1009) := ⟨by decide +kernel⟩
+theorem entryNat : ∀ (i : Fin 5) (j : Fin 5), IMA i j = (JV (flatEquiv.symm j).1 i * FW (flatEquiv.symm j).2 i)%1009 := by decide +kernel
+theorem JVactual (i : Fin 5) (j : Fin 1) : (JV j i : K)=JJ.mulVec (v i) j := by
+  have h := congrArg (fun t : Nat => (t : K)) (PVprod j i)
+  simpa [JJ,v,natRectMatrix,Matrix.mulVec,dotProduct] using h.symm
+theorem FWactual (i : Fin 5) (j : Fin 5) : (FW j i : K)=FF.mulVec (w i) j := by
+  have h := congrArg (fun t : Nat => (t : K)) (PWprod j i)
+  simpa [FF,w,natRectMatrix,Matrix.mulVec,dotProduct] using h.symm
+theorem entries (i j : Fin 5) : natZMatrix 1009 IMA i j = JJ.mulVec (v i) (flatEquiv.symm j).1 * FF.mulVec (w i) (flatEquiv.symm j).2 := by
+  have h := congrArg (fun t : Nat => (t : K)) (entryNat i j)
+  simpa [natZMatrix,JVactual,FWactual] using h
+#check entryNat
+#check JVactual
+#check FWactual
+#check entries
+end RectangularH3.FBOriginalV24.FBCertPair04

@@ -1,0 +1,22 @@
+RectangularH3.FBOriginalV24.FBCertPair04.actual_ownership (i : Fin 5) :
+  ↑(kind i) = 0 ∨
+    ↑(kind i) = 1 ∧ true = true ∨
+      (↑(ci i) < 6 ∧ 0 ≤ ↑(cj i) ∧ own i = ci i ∨ 0 = 1 ∧ 6 ≤ ↑(ci i) ∧ ↑(cj i) = 0 ∧ ↑(own i) = 0) ∧
+        (↑(kind i) = 2 ∧ ra i = own i ∨ ↑(kind i) = 3 ∧ 0 = 1 ∧ ↑(own i) = 0 ∧ ra i ≠ own i ∧ ↑(rb i) = 0)
+RectangularH3.FBOriginalV24.FBCertPair04.senderRadialComplex :
+  Function.Surjective (Sint.map ⇑(Int.castRingHom ℂ)).mulVec
+RectangularH3.FBOriginalV24.FBCertPair04.receiverRadialComplex :
+  Function.Surjective (Bint.map ⇑(Int.castRingHom ℂ)).mulVec
+RectangularH3.FBOriginalV24.FBCertPair04.ComplexAugmented (R : Matrix (Fin 20) (Fin 25) ℂ) :
+  ∃ Xfree Yrad l,
+    Aint.map ⇑(Int.castRingHom ℂ) * Xfree + Yrad * Bint.map ⇑(Int.castRingHom ℂ) +
+        ∑ i, l i • (Cint i).map ⇑(Int.castRingHom ℂ) =
+      R
+'RectangularH3.FBOriginalV24.FBCertPair04.actual_ownership' does not depend on any axioms
+'RectangularH3.FBOriginalV24.FBCertPair04.senderRadialComplex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FBOriginalV24.FBCertPair04.receiverRadialComplex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FBOriginalV24.FBCertPair04.ComplexAugmented' depends on axioms: [propext, Classical.choice, Quot.sound]
