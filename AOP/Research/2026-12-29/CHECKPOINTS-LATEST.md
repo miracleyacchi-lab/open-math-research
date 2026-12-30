@@ -624,3 +624,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0721 16b8cf1a9ea08c593dd2d33ddeaf23a93bd1eb27 20/20 exact; 0722
 ### 0722 — LANDMARK all eventual aspects for two genuine fixed binary factors and three growing axes, hence ALL fixed ≥2 extra factor lists; exact paired donors and moving compact integer endpoints, inherited PAPER upper and true unbalanced law. v=0 finite wider upper under prior gates via standalone LL external repair; genuine arbitrary-order mixed all-q physical B transfer under exact congruence/saturation. Single extra/varying extras, full AOP/Lean remain.
+
+- 0722 de72b2fdd900898e8ce77e9453196b2fc88c422a 20/20 exact; 0723
+### 0723 — Exact per-deletion moment witness support: all disjoint zero third rows and expanding rectId/shift zeros from pinned primary external constructive proof, exact shape/interval gates. No numerical B or independent external K replay.
