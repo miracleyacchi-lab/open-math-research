@@ -399,3 +399,5 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 ### 0678 — LANDMARK actual first intrinsic global paired line-basis transfer rank bound and exact favorable parity adjacent ranks, resolving multi-target for whole pairs; true selected-label full interpolation capacity enlarges possible positive-f clusters. Odd/split cases, numerical global B and whole AOP remain.
 
 ### 0679 — Genuine macro plus multiple actual binaries: any fixed finite positive linear deficit ratio given sufficiently many actual binary axes and retained growth; exact general non-diagonal coupled exterior lift formula (partial, no rank). No whole AOP.
+
+### 0680 — V13/V14 exact arithmetic cutoff compiler CANDIDATES, incorporating audited strict multi-descent, protected grid, bridge cluster gates and conservative success-only cover refinement. No global numeric B validated.

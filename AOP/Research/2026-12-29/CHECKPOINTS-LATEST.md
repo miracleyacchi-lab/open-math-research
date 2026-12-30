@@ -495,3 +495,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0678 7bab5fa22f09f5b1f360a8c01e72482776d9a266 18/18 exact; 0679
 ### 0679 — Genuine macro plus multiple actual binaries: any fixed finite positive linear deficit ratio given sufficiently many actual binary axes and retained growth; exact general non-diagonal coupled exterior lift formula (partial, no rank). No whole AOP.
+
+- 0679 ef1fd75634a68113ea2004ac766de5edebfc536e 18/18 exact; 0680
+### 0680 — V13/V14 exact arithmetic cutoff compiler CANDIDATES, incorporating audited strict multi-descent, protected grid, bridge cluster gates and conservative success-only cover refinement. No global numeric B validated.

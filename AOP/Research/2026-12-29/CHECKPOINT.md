@@ -1,3 +1,3 @@
-# Checkpoint 0679
+# Checkpoint 0680
 
-### 0679 — Genuine macro plus multiple actual binaries: any fixed finite positive linear deficit ratio given sufficiently many actual binary axes and retained growth; exact general non-diagonal coupled exterior lift formula (partial, no rank). No whole AOP.
+### 0680 — V13/V14 exact arithmetic cutoff compiler CANDIDATES, incorporating audited strict multi-descent, protected grid, bridge cluster gates and conservative success-only cover refinement. No global numeric B validated.
