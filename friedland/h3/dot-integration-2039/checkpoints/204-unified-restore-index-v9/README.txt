@@ -1,0 +1,7 @@
+Unified restore index v9: verified immutable checkpoints 001–203.
+
+Standalone unconditional FA GridSpan at (13,13,35;101) accepted. Current exact selected original graft union205 declarations plus one generated recursor (support, selected literal rate siblings, generic Packet64 and geometry A67). Uniform FA seat/lead/tail/rates verified; remaining partition/physical chart and coverage. FB actual native weak profile V10, strong50 full/low-cycle, HighOff, signed casts, pivot, physical ambient/cell and block factors verified. Actual all-q orbit producer source DAG preserved, not yet accepted. Both whole FA/FB F1275 NOT CLOSED; U2 Claude assigned.
+
+V9 immutable snapshot through 203. New Library remote readbacks all 147–203 archived records (older147–153 separately recovered; logs 0043 onward, 0105-OLD, 0111). No full offline rebuild. Do not claim arithmetic-only plans or source-only all-q orbit as proofs. Actual profile transport after snapshot to be added separately. Candidate statuses explicit in each checkpoint; old manifests maintained. Only original user authorized branch saved, no PR/submission.
+
+Use base recovery pinned at SHA 8fccd8dbf809e229803356871aaefe781f19d3f8 and exact prior manifests. Verify outer archive SHA, member CRC and internal SHA, extract separate dir, use actual strict Lean 4.33.1 fixed Mathlib and independent K for per-checkpoint rebuild. No full offline total reconstruction. Do not replay accepted proofs.
