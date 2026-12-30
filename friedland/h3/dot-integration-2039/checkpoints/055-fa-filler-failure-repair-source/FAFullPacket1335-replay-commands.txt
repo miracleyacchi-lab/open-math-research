@@ -1,0 +1,22 @@
+Exact actual five accepted stages recorded under FAFullPacket1335-accepted-partial.
+Toolchain from the restored base/v/runtime/bin; Mathlib from
+base/v/math/.lake/build/lib/lean plus .lake/packages/*/.lake/build/lib/lean;
+prepend the FA window root containing the accepted Packet34Arms2039 object.
+The shared h3-dot-lean.lock was held per stage.
+Actual per-stage commands (recorded also in monitored logs):
+  lean -j1 -M2500 -o <Module>.olean <Module>.lean
+  leanchecker -v <Module>
+Each was run by run_monitored.py 120. Source order:
+  FAFullPacket1335Data
+  FAFullPacket1335Labels
+  FAFullPacket1335Groups
+  FAFullPacket1335Reserve
+  FAFullPacket1335Seats
+Each exited strict0 and verbose independent kernel0; exact child elapsed/RSS
+are in package logs. Accepted source .lean/.olean and log checksums are
+included. The next final FAFullPacket1335 source failed global pair
+injection reduction, NOT accepted and excluded from accepted ZIP.
+The replacement single-site inverse-label proof has not been executed.
+Separate import exact type audit for these 5 stages pending; no GridSpan
+claim. Use original provider hashes and actual matching runtime only,
+never rerun accepted proof just for measuring a resource statistic.

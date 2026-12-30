@@ -1,0 +1,18 @@
+monitored_command=lean -j1 -M2500 -o FAFullPacket1335.olean FAFullPacket1335.lean
+FAFullPacket1335.lean:13:76: error: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) excessive memory consumption detected
+'FAHall2039.FAFullPacket1335.ownerLabel_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FAHall2039.FAFullPacket1335.ownerLabel_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FAHall2039.FAFullPacket1335.groupEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FAHall2039.FAFullPacket1335.armsMaskExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FAHall2039.FAFullPacket1335.reservedOwnerAway' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FAHall2039.FAFullPacket1335.reserveEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FAHall2039.FAFullPacket1335.seatEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FAHall2039.FAFullPacket1335.actualLoad_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FAHall2039.FAFullPacket1335.actualSent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FAHall2039.FAFullPacket1335.fillEmbedding' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FAHall2039.FAFullPacket1335.fillAwayCurrent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FAHall2039.FAFullPacket1335.fillAwayPrev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FAHall2039.FAFullPacket1335.fillDisjointReserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=1 elapsed_s=65.817 peak_rss_kib=2721672 proc_sample_kib=2721672 rusage_peak_kib=2721672 user_s=61.770 system_s=3.729

@@ -1,0 +1,36 @@
+import FAFullPacket1335Seats
+open scoped BigOperators
+namespace FAHall2039.FAFullPacket1335
+set_option Elab.async false
+set_option maxHeartbeats 30000000
+set_option maxRecDepth 100000
+abbrev FillerSite (g:Owner) := Σ s:Fin (ell g),Fin (K g-loadLiteral g s)
+def fillRaw (g:Owner)(x:FillerSite g):Nat := fillData[g.val]![x.1.val]![x.2.val]!
+theorem fillBound : ∀(g:Owner)(x:FillerSite g),fillRaw g x<101 := by decide +kernel
+def fillLabel (g:Owner)(x:FillerSite g):Label := ⟨fillRaw g x,fillBound g x⟩
+
+theorem fill_inj (g:Owner) : Function.Injective (fillLabel g) := by
+  have h:∀(g:Owner)(x y:FillerSite g),fillLabel g x=fillLabel g y→x=y := by decide +kernel
+  exact fun _ _ hxy=>h g _ _ hxy
+def fillEmbedding (g:Owner) : FillerSite g↪Label := ⟨fillLabel g,fill_inj g⟩
+theorem fillAwayCurrent : ∀(g:Owner)(x:FillerSite g)(v:Fin (M g)),
+    fillLabel g x≠ownerLabel ⟨g,v⟩ := by decide +kernel
+theorem fillAwayPrev : ∀(g:Owner)(x:FillerSite g)(v:Fin (M (prev g))),
+    fillLabel g x≠ownerLabel ⟨prev g,v⟩ := by decide +kernel
+theorem fillDisjointReserve : ∀(g:Owner)(x:FillerSite g)(y:ReservedSite g),
+    fillLabel g x≠reserveLabel g y := by decide +kernel
+
+#print axioms ownerLabel_inj
+#print axioms ownerLabel_surj
+#print axioms groupEmbedding
+#print axioms armsMaskExact
+#print axioms reservedOwnerAway
+#print axioms reserveEmbedding
+#print axioms seatEmbedding
+#print axioms actualLoad_eq
+#print axioms actualSent
+#print axioms fillEmbedding
+#print axioms fillAwayCurrent
+#print axioms fillAwayPrev
+#print axioms fillDisjointReserve
+end FAHall2039.FAFullPacket1335

@@ -1,0 +1,44 @@
+[
+  {
+    "module": "FAFullPacket1335Data",
+    "sha256": "a7afce6d0d524cb2087357aed7584164c18c2db0d9c5872911f37d641de4cc4a",
+    "bytes": 4373,
+    "depends": null
+  },
+  {
+    "module": "FAFullPacket1335Labels",
+    "sha256": "53f15866ed4e9b569786fecf472b0509627779af5b600f99fbb3c0e0ee8f7b8b",
+    "bytes": 812,
+    "depends": "FAFullPacket1335Data"
+  },
+  {
+    "module": "FAFullPacket1335Groups",
+    "sha256": "dfac4efd86d61b0f9c705c104ea10feef1a4f08f34a0ad3d86c19eb5129e607f",
+    "bytes": 1750,
+    "depends": "FAFullPacket1335Labels"
+  },
+  {
+    "module": "FAFullPacket1335Reserve",
+    "sha256": "d3724f6ba2ca07ffbf893d116f8dc08bf4ffef6361e02036477ba087dff34a45",
+    "bytes": 1194,
+    "depends": "FAFullPacket1335Groups"
+  },
+  {
+    "module": "FAFullPacket1335Seats",
+    "sha256": "dc1c45ed02c9ef4675d9b929209d98a5be596da63d723e1f94e705bb9b07d329",
+    "bytes": 11680,
+    "depends": "FAFullPacket1335Reserve"
+  },
+  {
+    "module": "FAFullPacket1335FillData",
+    "sha256": "3d882d516171d144c7dcf58966bb578270d5ab4d298b0619c25a091bb401ab1a",
+    "bytes": 14014,
+    "depends": "FAFullPacket1335Seats"
+  },
+  {
+    "module": "FAFullPacket1335",
+    "sha256": "205635cd8b0b6b963dd6bc1a07302c3ab06956a15bcb2b462931e296fe3c59bc",
+    "bytes": 1981,
+    "depends": "FAFullPacket1335FillData"
+  }
+]
