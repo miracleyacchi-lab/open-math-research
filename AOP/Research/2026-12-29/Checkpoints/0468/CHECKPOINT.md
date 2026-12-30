@@ -1,0 +1,3 @@
+# Checkpoint 0468
+
+### 0468 — FINAL independent mathematical PASS favorable low-q complete HH + all critical rank assembly q<C≤2q−2,p≥C+1, strict E/m≥1+η,k−E≥ηa,p−3−ρ≥η, all degree counts linear, actual oriented compact graph; not expanded scope yet. FINAL independent root PASS true A2,n≥5 FLOOR all compact λ>3/2 via actual d0 grouped disjoint residual, generic high strict one-short and moment-only base. Upper only under own finite t>P or prior strict PAPER ceiling, not new all signs. FINAL exact rounded typed-base arithmetic for moving integer h≥H0(a,n), n≥3,A≥2; bounded affine offset residual only in this approach. No full AOP.
