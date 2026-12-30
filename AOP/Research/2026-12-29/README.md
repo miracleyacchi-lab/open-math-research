@@ -450,3 +450,6 @@ FINAL independent written PASS two actual macro dimensions ≥εS and any distin
 
 ### 0380 landmark
 FINAL independent actual shared physical nodal curve + full dual Hermite occupied conormal transfer, no source or target omissions for CURVE-ONLY tangent. Connected degree graph, p+q=M−1, all actual restricted rank min(Mab,r(a+b)), true original A/B and v′ directions; remaining rC physical W transverse directions not closed. Lone-binary low residue dominant companion and min3 weighted cycle resolvent source candidates pending audit. No global AOP proof; H3 Lean paused.
+
+### 0381
+FINAL independent true owner-density degree2 repaired normal blocks e fixed≥4, g=eG, b,c≥G(ceil(e/2)+1), arbitrary empty rows/cols. Actual occupied-neighbor duplicates repaired by true spare-coordinate motions, basis label and commutator local rank, all literal mixed cap. This exceeds one owner per axis coordinate, but arbitrary g remainder and whole lone-binary format remain. Earlier nodal global-empty independent audit exact source now also preserved, superseded for curve-only by 0380. H3 paused, global AOP not complete.
