@@ -1,3 +1,3 @@
-# Checkpoint 0469
+# Checkpoint 0470
 
-### 0469 — FINAL independent mathematical PASS expanded actual low-q color-cycle full both criticals, strict compact q<C≤2q−2,p≥C+1,p+q=M−1,k−E≥ηa (orientation ρ<p/q), all four degree counts linear. Removes prior E/m>1 and whole-palette gate; actual single-target exact HL paths, graph connectivity, finite ε,t=0 selectors and complete row quotas. No reverse orientation/seam/D=q−1. Fixed product-Cauchy local robustness, σ1 k2 paired marker, balanced-B intermediate scale improvement frozen candidates pending audit.
+### 0470 — FINAL independent root PASS σ=1 k2 actual paired marker coupled physical coker and one true mixed radial, with generic physical core sections/growing reserve; all fixed k≥2 exact q=kS+1, Y≥2,W→∞,D=o(b), fixed p all appended widths. FINAL intermediate weighted balanced-B scale e=o(d²),e≥ε0d,liminf b/d²>0 removes ed=o(b). Combined independently accepted endpoints, ALL material tiny-low e=o(b) if d³/b→∞, exact adjacent signs. No larger positive residue or ultraslow arbitrary aspect.
