@@ -1,0 +1,3 @@
+import FiniteStrong49FromPeak2039V3
+#check @RectangularH3.PaperPencil.fb_strong49_samePeak_withoutOffer2039
+#print axioms RectangularH3.PaperPencil.fb_strong49_samePeak_withoutOffer2039
