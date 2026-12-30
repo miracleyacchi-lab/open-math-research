@@ -295,3 +295,7 @@ p may exceed a, physical owner cycle and surjective complementary pencil, actual
 - 0621 0797ae54e08496559cedff56c444448fc71ec92d 16/16 exact; 0622
 ### 0622 — a7 even square all ranks b>=28
 One actual local 56×59 GF1009 cross minor det640, independently reconstructed rational rank2 correlated constraints and three pure core directions. Actual 12 donor Hall packing covers receiver quotient, both criticals on plateau. Improves 0617 even b>=72 to b>=28 (finite smaller widths remain). No Lean.
+
+- 0622 1784b5834bdc32c466a36a59c5f535b58b1d6283 22/22 exact; 0623
+### 0623 — Two actual selected axes, rectangle/halo/corner transfer
+M=uv, actual dimensions u+1,v+1, compact M<x<2M plus moving inner endpoints, real corner budget and globally distinct labels. E.g. two actual dim3 axes cover (4,8) and seams with retained gates. No global AOP or Lean.
