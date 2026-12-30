@@ -633,3 +633,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0724 07589d904a4ef2ea9fc0aaebd887a9f29c93c61d 16/16 exact; 0725
 ### 0725 — Positive-half singleton unbalanced actual moment chain removes older C-dependent singleton minimum (H≥2 with exact capacity); genuine ONE two-target triangular partial split joint rank with exact filler/C quotient gates. No arbitrary multiple splits or numerical cutoff.
+
+- 0725 39813babb7ee4a43693b3370763d28c12bd2fc87 18/18 exact; 0726
+### 0726 — LANDMARK actual nondivisible arbitrary-order mixed all-q first-axis reserve repair under lower-a0 local and exact C-width/base congruence gates; higher intrinsic s≤d/8 now j=1..d−2 both signs, one true split; smaller positive-half multibridge exact aggregate budget. No l1/full AOP or Lean.

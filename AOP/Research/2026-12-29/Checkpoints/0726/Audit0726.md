@@ -1,0 +1,7 @@
+# Root independent mathematical audit 0726
+
+PASS exact j=1 higher intrinsic both signs, d≥40,a≥162,s≤d/8. Single actual low split if residue t>0, distinct upper omission; low modulo q and exact full block Hall with h−w≥ls; all selected high q units to lows, m grouping and omissions exact. Two root-peel replacements genuine reserve. Active item and partial-bin packing, common ordinary filler group and split dedicated capacity checks valid, true one-split common monomial from 0725. Thus j=1 joins 2..d−2; l1 not yet.
+
+PASS LANDMARK physical first-axis reserve actual all-q arbitrary-order repair of nondivisible remainder: lower a0 local all q exact, p0>k fractional, A_base≥0,k|A_base,c≥u ceil(p0/k). Actual A′ span and reserve directions direct; same shared B labels and disjoint physical C windows realize coordinate e-planes; f mixed reserve A rows leave t plane actual injective evaluation; independent GL(B) per word in reserve witness only, common A′ fill open. Genuine external pure D eval full rank on fixed subsets, balanced word coordinates gives min(kq′,Pt). All q, no target-a local theorem assumed, no arbitrary dimensions beyond gates.
+
+PASS smaller multibridge arithmetic: actual costs P L_i+R t_i, maximally feasible run without monotonicity, each slack≤P+R−1 unless minima binding, total split charge≤s0(m−1), sufficient new aggregate allowance with original individual/common gates. No numerical cutoff.
