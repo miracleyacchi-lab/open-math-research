@@ -1,3 +1,3 @@
-# Checkpoint 0522
+# Checkpoint 0523
 
-### 0522 — PARTIAL accepted low+moment maximum row rank all bounded negative half offsets (small-n orientation, ρ>2) with true weighted physical triple module and robust missing coefficient incidence. High literal hF residual still unproved, including tight negative room. Not true tangent rank or full floor; independent scope audit PASS.
+### 0523 — FINAL primitive p=1 any q≥1 nonintegral density fixed ratio, including equal axes C odd, actual cyclic r=2/3 complement packet with large-g literal both-sign gates (all residues by repetition). Independent math PASS. Integral density/nonaligned offsets remain; not Lean.

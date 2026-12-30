@@ -174,3 +174,7 @@ e44cb0a183ae433784459f02fd4cc131934e124c
 - 0521 0d3fc3dcea56ab6870591ba03f6b87c61c4082db 20/20 exact; 0522 
 ### 0522 — PARTIAL accepted low+moment maximum row rank all bounded negative half offsets (small-n orientation, ρ>2) with true weighted physical triple module and robust missing coefficient incidence. High literal hF residual still unproved, including tight negative room. Not true tangent rank or full floor; independent scope audit PASS.
 
+
+- 0522 7b2e24fc26ab253c8cc6f0d727669a41b10a8385 16/16 exact; 0523 
+### 0523 — FINAL primitive p=1 any q≥1 nonintegral density fixed ratio, including equal axes C odd, actual cyclic r=2/3 complement packet with large-g literal both-sign gates (all residues by repetition). Independent math PASS. Integral density/nonaligned offsets remain; not Lean.
+

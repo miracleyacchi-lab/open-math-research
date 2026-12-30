@@ -172,3 +172,5 @@ FINAL independent arbitrary-a three-moment actual spare literal global cyclic pa
 ### 0521 — LANDMARK FINAL full fixed-core degree-sum M−1 eventual classification (all positive p,q expected; q0/p0 exact unbalanced determinantal rank). FINAL min3 swapped singleton true BOTH signs via actual common literal reserve if signed d integer interval fits (compact aspect 8/7..5/4, room/overshoot≥m sufficient eventual). Master delta1600. Independent scope audits PASS, no Lean, general M−2/other cases remain.
 
 ### 0522 — PARTIAL accepted low+moment maximum row rank all bounded negative half offsets (small-n orientation, ρ>2) with true weighted physical triple module and robust missing coefficient incidence. High literal hF residual still unproved, including tight negative room. Not true tangent rank or full floor; independent scope audit PASS.
+
+### 0523 — FINAL primitive p=1 any q≥1 nonintegral density fixed ratio, including equal axes C odd, actual cyclic r=2/3 complement packet with large-g literal both-sign gates (all residues by repetition). Independent math PASS. Integral density/nonaligned offsets remain; not Lean.
