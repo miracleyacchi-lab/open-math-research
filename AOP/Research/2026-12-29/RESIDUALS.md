@@ -211,3 +211,6 @@ All (2,3,b,c), 3<=b<=c, including true defective lower-dimensional square high b
 
 ### 0608 — Actual arbitrary physical axis compact 2<x<4 all gcd/all appended widths
 Actual a>=3, retained Y0>=2 factors W0→∞, D=o(b), arbitrary growing a and p=N−q. Variable quotient donor/receiver rows 0..4, real mate transfer with physical coordinate matching, exact parity/gcd tails; crosses x=3. Moving endpoints x→2/4 or other regimes not claimed. No Lean.
+
+### 0609 — LANDMARK all arbitrary middle widths mixed local theorem
+All symbolic own-core motifs k<=m<=2k−1 via true grouped rank and complement flow, with 0601 exact final packets and 0603 symbolic cross. Therefore every k>=2, k<=p<=min(a,C), arbitrary q, true local mixed expected rank. No finite library, no global parent/other p regime or Lean claim. Independent exact symbolic audit; 6124 arithmetic sanity cases no errors.
