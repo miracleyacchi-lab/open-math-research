@@ -1,3 +1,3 @@
-# Checkpoint 0664
+# Checkpoint 0665
 
-### 0664 — Mandatory clarification for earlier switched scalar-spare HH upper proofs: specialize foreign-private repair variables only; designated FREE variables remain generic. Exact proof scope unchanged, direct C−2 rank unaffected.
+### 0665 — LANDMARK full mixed local all-q moving-central fractional family with genuinely unequal advances, exact perfect exterior and K≡1 mod4. Supports global identical middle block density m+1/2+1/k at stated gates; arbitrary central density remains.

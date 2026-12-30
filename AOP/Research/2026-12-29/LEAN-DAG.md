@@ -369,3 +369,5 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 ### 0663 — Positive half f actual pair pooling for general n≥3,A≥n+1 with exact R-dimensional common/exclusive bundles and at most 3(R−1) additional rounding per pair. Original physical gates and no global cutoff remain.
 
 ### 0664 — Mandatory clarification for earlier switched scalar-spare HH upper proofs: specialize foreign-private repair variables only; designated FREE variables remain generic. Exact proof scope unchanged, direct C−2 rank unaffected.
+
+### 0665 — LANDMARK full mixed local all-q moving-central fractional family with genuinely unequal advances, exact perfect exterior and K≡1 mod4. Supports global identical middle block density m+1/2+1/k at stated gates; arbitrary central density remains.
