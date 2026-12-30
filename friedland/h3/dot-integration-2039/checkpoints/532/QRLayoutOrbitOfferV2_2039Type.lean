@@ -1,0 +1,4 @@
+import QRLayoutOrbitOfferV2_2039
+open RectangularH3.FAOriginalQR2039
+#check @qrLayoutOrbitOffer2039
+#print axioms qrLayoutOrbitOffer2039
