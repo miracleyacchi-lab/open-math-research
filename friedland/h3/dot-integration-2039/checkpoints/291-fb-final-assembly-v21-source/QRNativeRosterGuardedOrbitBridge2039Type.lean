@@ -1,0 +1,6 @@
+import QRNativeRosterGuardedOrbitBridge2039
+#check @RectangularH3.DotFiniteNarrow2039.QRNativeGuardedOrbitOffer2039
+#check @RectangularH3.DotFiniteNarrow2039.qrNativeGuardedGeometry_of_orbit2039
+#print axioms RectangularH3.DotFiniteNarrow2039.qrNativeGuardedGeometry_of_orbit2039
+#check @RectangularH3.DotFiniteNarrow2039.qrNativeRosterPaid_of_orbits2039
+#print axioms RectangularH3.DotFiniteNarrow2039.qrNativeRosterPaid_of_orbits2039
