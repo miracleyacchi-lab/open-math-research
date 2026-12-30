@@ -1,0 +1,71 @@
+{
+  "status": "ACTUAL accepted selected original stage004 exact strict/K/type/typeK/raw identity. BOTH original pure first scalar/group all_valid literal proof values reused and accepted. No final selected scalar/group physical producer yet (Stage5 remaining), no paid row or width closure.",
+  "accepted_manifest_sha256": "42d751aa95741588f627e5fc68d2c21ae96f57f050181874bdef5e19d1c85cdf",
+  "strict_K_partial_sha256": "e062e6596032bfd01876d7f5766f3372fedaa633093e25d0507466fef1d191f0",
+  "preflight_manifest_sha256": "b71c8040995c0ffa3c747c09abe1394369f2e26a2752ea5f5af0088c92fc64b6",
+  "previous_stage003_accepted_manifest_sha256": "e8f7874ee94209192e1fe8f743aa043f0b693b7dae770cdfac3ca6184a219606",
+  "objects": {
+    "SelectedActualFAUniformStage0042039.olean": {
+      "sha256": "ff414ead8115ef37507ebf36053e1fce86ab8f3f311c9dd8052a747f117d8d3c",
+      "bytes": 1145808
+    },
+    "SelectedActualFAUniformStage0042039ExactTypeAudit.olean": {
+      "sha256": "ca9b0b0768d9b29da4018783bc2975dff954a771836ff2e7c036e3461a754eca",
+      "bytes": 112552
+    }
+  },
+  "measurements": {
+    "actual-import-preflight.log": {
+      "s": 5.214,
+      "peak_kib": 3639208
+    },
+    "selected.strict.log": {
+      "s": 16.282,
+      "peak_kib": 3834668
+    },
+    "selected.independent.kernel": {
+      "s": 8.48,
+      "peak_kib": 3246312
+    },
+    "selected.type.log": {
+      "s": 13.668,
+      "peak_kib": 3702720
+    },
+    "selected.type.kernel": {
+      "s": 4.848,
+      "peak_kib": 3100572
+    },
+    "selected.raw-identity.log": {
+      "s": 0.816,
+      "peak_kib": 556672
+    }
+  },
+  "stage_plan_sha256": "c1404b3628ce6b9fbd39328062a7dcc68301b7a793808f6521f3dee2382b6c8a",
+  "raw_graph_sha256": "bd388576474b703f4ac415dd7faf4ce59b14ad978b1cdef50638f081de5d4082",
+  "source_tool_pins": {
+    "h3-dot-fa-graft2039/BuildSelectedFA1335Diagnostic2039.lean": "8c49a54388fcd9f9791e5c2b3ae18b29521bf97634e245ecce116ddae7e38ead",
+    "h3-dot-fa-graft2039/uniform-selected-stage-type-audit-source2039-v1/BuildUniformSelectedExactTypeAudit2039.lean": "e911d88a12dcd2d316af4e90d7fe1b298cb9d8f24bda7c76df37dfd53df4a369",
+    "h3-dot-fa-graft2039/uniform-selected-stage-type-audit-source2039-v1/PreflightUniformSelectedStage2039.lean": "36e28cfa02d8d51ae2511063208ef87d2723f70c908bc78e0670b019b04a163d",
+    "h3-dot-fa-graft2039/RawFA1335DPTerminalsIdentity2039-v2.lean": "2b3e2a5c6332739ebd9122a21ac7be05c1317a5d82eef2d2c33944415f797a15",
+    "h3-dot-integration-candidates/run_monitored.py": "30aad2a20a07c50fd460ac54a813f2ef009b88c08e1e6b0d9a74c8a65de47a66"
+  },
+  "original_selected": 195,
+  "generated": 5,
+  "own_names_exact": 200,
+  "type_audit_roots": 30,
+  "aliases": 25,
+  "literal_nonrec_raw_identity": 195,
+  "mismatches": 0,
+  "actual_original_pure_roots": [
+    "FAScalarBool1451Rows0000N0012039.all_valid",
+    "FAScalarBool329Rows0000N0012039.all_valid",
+    "RectangularH3.FA2039S.ScalarPacketTable2039.Row.check_sound",
+    "RectangularH3.FA2039S.ScalarPacketTable2039.GroupTable.Row.check_sound"
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "scope": "Stage4 of five exact six-root dependency graft, all original actual source proof terms copied and checked, no re-decide arithmetic. External751 present, new absent200, base664 present. Restore Stage1\u20134 with exact F/DP/support/Packet/A/B/C and std; no replay for custody. Final scalar/group physical root Stage5 pending."
+}
