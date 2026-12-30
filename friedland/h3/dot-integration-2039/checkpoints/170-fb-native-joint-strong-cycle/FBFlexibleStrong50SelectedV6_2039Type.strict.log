@@ -1,0 +1,163 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o FBFlexibleStrong50SelectedV6_2039Type.olean FBFlexibleStrong50SelectedV6_2039Type.lean
+@RectangularH3.PaperPencil.fbFlexibleSamePeakStrong502039 : ∀ {h a b c r mu p0 w P : ℕ} {K B R : Type}
+  [inst : Fintype K] [inst_1 : Fintype B] [inst_2 : Fintype R] [inst_3 : DecidableEq K] [DecidableEq B] [DecidableEq R],
+  r ≤ a * b →
+    c ≤ r →
+      0 < r →
+        ¬RectangularH3.GridSpan a b c r →
+          ∀ (mx : Fin (r + 1) → ℕ),
+            p0 ≤ c →
+              P ≤ a * b - r →
+                P = a * b - r + r * w + r - mx 0 →
+                  ∀ (mark : K ↪ Fin r) (peer : K → Fin h ↪ K) (other : ∀ (i : K) (j : Fin h), (peer i) j ≠ i)
+                    (idx : K → (B ⊕ R) ⊕ Fin h ⊕ Fin h ↪ RectangularH3.PaperPencil.HighRealRows2227 K R B),
+                    (∀ (i : K) (b : B), (idx i) (Sum.inl (Sum.inl b)) = Sum.inl (i, b)) →
+                      (∀ (i : K) (r : R), (idx i) (Sum.inl (Sum.inr r)) = Sum.inr (Sum.inl (r, i))) →
+                        (∀ (i : K) (j : Fin h),
+                            (idx i) (Sum.inr (Sum.inl j)) = Sum.inr (Sum.inr ⟨((peer i) j, i), ⋯⟩)) →
+                          (∀ (i : K) (j : Fin h),
+                              (idx i) (Sum.inr (Sum.inr j)) = Sum.inr (Sum.inr ⟨(i, (peer i) j), ⋯⟩)) →
+                            (∀ (u : RectangularH3.PaperPencil.PaperRawPairVars1716 a b r (Fin (r - c)) → ℂ),
+                                ((RectangularH3.PaperPencil.paperRawKernelPoly1716 a b r (Fin (r - c))).map
+                                      ⇑(MvPolynomial.eval u)).rank ≤
+                                  mu) →
+                              RectangularH3.PaperPencil.HighTruePWPeak2227 (Fin (r - c)) mu p0 w →
+                                (∀ (u : RectangularH3.PaperPencil.PaperRawPairVars1716 a b r (Fin (r - c)) → ℂ)
+                                    (F : RectangularH3.PaperPencil.PaperRawFVars1716 a b r → ℂ),
+                                    RectangularH3.PaperPencil.paperRawPairLayer1716 mu u F →
+                                      ∀ (t : Fin (r + 1)) (s : Fin ↑t ↪ Fin r),
+                                        ((RectangularH3.PaperPencil.paperRawSubsetPolyP60 a b r (↑t) (Fin (r - c))
+                                                  ⇑s).map
+                                              ⇑(MvPolynomial.eval (Sum.elim u F))).rank ≤
+                                          mx t) →
+                                  (∃ u F,
+                                      RectangularH3.PaperPencil.paperRawPairLayer1716 mu u F ∧
+                                        ∀ (t : Fin (r + 1)) (s : Fin ↑t ↪ Fin r),
+                                          ((RectangularH3.PaperPencil.paperRawSubsetPolyP60 a b r (↑t) (Fin (r - c))
+                                                    ⇑s).map
+                                                ⇑(MvPolynomial.eval (Sum.elim u F))).rank =
+                                            mx t) →
+                                    r = RectangularH3.expected a b c →
+                                      7 ≤ a →
+                                        a ≤ b →
+                                          a + b - 2 + 5 ≤ c →
+                                            b ≤ r →
+                                              2 * h ≤ w →
+                                                RectangularH3.PaperPencil.QROriginalOrbitSeed2039 mark →
+                                                  ∀ (m n qcount : ℕ),
+                                                    Fintype.card ((B ⊕ R) ⊕ Fin h ⊕ Fin h) = m + w →
+                                                      Fintype.card (RectangularH3.PaperPencil.HighRealRows2227 K R B) =
+                                                          Fintype.card K * m + n →
+                                                        Fintype.card (Fin P → Fin (a * b - r)) = 1 + qcount →
+                                                          1 + r * w - c * P + Fintype.card K * m * P ≤
+                                                            P * (a * b - r - P) + Fintype.card K * w * m
+@RectangularH3.PaperPencil.fbFlexibleRestricted703_2039 : ∀ {h a b c r mu p0 w P : ℕ} {K B R X : Type}
+  [inst : Fintype X] [DecidableEq X] [inst_2 : Fintype K] [inst_3 : Fintype B] [inst_4 : Fintype R]
+  [inst_5 : DecidableEq K] [DecidableEq B] [DecidableEq R],
+  r ≤ a * b →
+    c ≤ r →
+      0 < r →
+        ¬RectangularH3.GridSpan a b c r →
+          ∀ (mx : Fin (r + 1) → ℕ),
+            p0 ≤ c →
+              P ≤ a * b - r →
+                P = a * b - r + r * w + r - mx 0 →
+                  ∀ (mark : K ↪ Fin r) (peall : K → Fin h ⊕ X ↪ K) (ne : ∀ (i : K) (j : Fin h ⊕ X), (peall i) j ≠ i),
+                    (∀ (i : K) (t : X) (s : Fin h), (peall ((peall i) (Sum.inr t))) (Sum.inl s) ≠ i) →
+                      ∀
+                        (allRows :
+                          K → (B ⊕ R) ⊕ (Fin h ⊕ X) ⊕ Fin h ⊕ X ↪ RectangularH3.PaperPencil.HighRealRows2227 K R B),
+                        (∀ (i : K) (b : B), (allRows i) (Sum.inl (Sum.inl b)) = Sum.inl (i, b)) →
+                          (∀ (i : K) (r : R), (allRows i) (Sum.inl (Sum.inr r)) = Sum.inr (Sum.inl (r, i))) →
+                            (∀ (i : K) (j : Fin h ⊕ X),
+                                (allRows i) (Sum.inr (Sum.inl j)) = Sum.inr (Sum.inr ⟨((peall i) j, i), ⋯⟩)) →
+                              (∀ (i : K) (j : Fin h ⊕ X),
+                                  (allRows i) (Sum.inr (Sum.inr j)) = Sum.inr (Sum.inr ⟨(i, (peall i) j), ⋯⟩)) →
+                                (∀ (u : RectangularH3.PaperPencil.PaperRawPairVars1716 a b r (Fin (r - c)) → ℂ),
+                                    ((RectangularH3.PaperPencil.paperRawKernelPoly1716 a b r (Fin (r - c))).map
+                                          ⇑(MvPolynomial.eval u)).rank ≤
+                                      mu) →
+                                  RectangularH3.PaperPencil.HighTruePWPeak2227 (Fin (r - c)) mu p0 w →
+                                    (∀ (u : RectangularH3.PaperPencil.PaperRawPairVars1716 a b r (Fin (r - c)) → ℂ)
+                                        (F : RectangularH3.PaperPencil.PaperRawFVars1716 a b r → ℂ),
+                                        RectangularH3.PaperPencil.paperRawPairLayer1716 mu u F →
+                                          ∀ (t : Fin (r + 1)) (s : Fin ↑t ↪ Fin r),
+                                            ((RectangularH3.PaperPencil.paperRawSubsetPolyP60 a b r (↑t) (Fin (r - c))
+                                                      ⇑s).map
+                                                  ⇑(MvPolynomial.eval (Sum.elim u F))).rank ≤
+                                              mx t) →
+                                      (∃ u F,
+                                          RectangularH3.PaperPencil.paperRawPairLayer1716 mu u F ∧
+                                            ∀ (t : Fin (r + 1)) (s : Fin ↑t ↪ Fin r),
+                                              ((RectangularH3.PaperPencil.paperRawSubsetPolyP60 a b r (↑t) (Fin (r - c))
+                                                        ⇑s).map
+                                                    ⇑(MvPolynomial.eval (Sum.elim u F))).rank =
+                                                mx t) →
+                                        r = RectangularH3.expected a b c →
+                                          7 ≤ a →
+                                            a ≤ b →
+                                              a + b - 2 + 5 ≤ c →
+                                                b ≤ r →
+                                                  2 * h ≤ w →
+                                                    RectangularH3.PaperPencil.QROriginalOrbitSeed2039 mark →
+                                                      ∀ (m n qcount : ℕ),
+                                                        Fintype.card (((B ⊕ R) ⊕ Fin h ⊕ Fin h) ⊕ X) = m + w →
+                                                          Fintype.card
+                                                                (RectangularH3.PaperPencil.HighRealRows2227 K R B) =
+                                                              Fintype.card K * m + n →
+                                                            Fintype.card (Fin P → Fin (a * b - r)) = 1 + qcount →
+                                                              1 + r * w - c * P + Fintype.card K * m * P ≤
+                                                                P * (a * b - r - P) + Fintype.card K * w * m
+@RectangularH3.PaperPencil.fbFlexibleCycle704_2039 : ∀ {a b c r h mu p0 w p : ℕ},
+  0 < r →
+    r ≤ a * b →
+      c ≤ r →
+        b ≤ r →
+          h + 1 ≤ a →
+            h + 1 ≤ b →
+              ¬RectangularH3.GridSpan a b c r →
+                ∀ (mx : Fin (r + 1) → ℕ),
+                  p0 ≤ c →
+                    w ≤ p →
+                      p ≤ a * b - r →
+                        p = a * b - r + r * w + r - mx 0 →
+                          (∀ (u : RectangularH3.PaperPencil.PaperRawPairVars1716 a b r (Fin (r - c)) → ℂ),
+                              ((RectangularH3.PaperPencil.paperRawKernelPoly1716 a b r (Fin (r - c))).map
+                                    ⇑(MvPolynomial.eval u)).rank ≤
+                                mu) →
+                            RectangularH3.PaperPencil.HighTruePWPeak2227 (Fin (r - c)) mu p0 w →
+                              (∀ (u : RectangularH3.PaperPencil.PaperRawPairVars1716 a b r (Fin (r - c)) → ℂ)
+                                  (F : RectangularH3.PaperPencil.PaperRawFVars1716 a b r → ℂ),
+                                  RectangularH3.PaperPencil.paperRawPairLayer1716 mu u F →
+                                    ∀ (t : Fin (r + 1)) (s : Fin ↑t ↪ Fin r),
+                                      ((RectangularH3.PaperPencil.paperRawSubsetPolyP60 a b r (↑t) (Fin (r - c)) ⇑s).map
+                                            ⇑(MvPolynomial.eval (Sum.elim u F))).rank ≤
+                                        mx t) →
+                                (∃ u F,
+                                    RectangularH3.PaperPencil.paperRawPairLayer1716 mu u F ∧
+                                      ∀ (t : Fin (r + 1)) (s : Fin ↑t ↪ Fin r),
+                                        ((RectangularH3.PaperPencil.paperRawSubsetPolyP60 a b r (↑t) (Fin (r - c))
+                                                  ⇑s).map
+                                              ⇑(MvPolynomial.eval (Sum.elim u F))).rank =
+                                          mx t) →
+                                  0 < a * b - r →
+                                    r = RectangularH3.expected a b c →
+                                      7 ≤ a →
+                                        a ≤ b →
+                                          a + b - 2 + 5 ≤ c →
+                                            w < 2 * h →
+                                              2 * (h + 1) - 3 + h ≤ a + b - 2 →
+                                                ∀ (mark : Fin (h + 1) ↪ Fin r),
+                                                  RectangularH3.PaperPencil.QROriginalOrbitSeed2039 mark →
+                                                    have E := a * b - r;
+                                                    have L := a + b - 2;
+                                                    have D := 1 + r * w - c * p;
+                                                    D +
+                                                        (h + 1) *
+                                                            (L - w - (h - RectangularH3.Bank29.count30 h (w / 2))) *
+                                                          (p - w) ≤
+                                                      p * (E - p)
+'RectangularH3.PaperPencil.fbFlexibleSamePeakStrong502039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.PaperPencil.fbFlexibleRestricted703_2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.PaperPencil.fbFlexibleCycle704_2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=0 elapsed_s=2.813 peak_rss_kib=3517592 proc_sample_kib=3501572 rusage_peak_kib=3517592 user_s=1.914 system_s=0.809

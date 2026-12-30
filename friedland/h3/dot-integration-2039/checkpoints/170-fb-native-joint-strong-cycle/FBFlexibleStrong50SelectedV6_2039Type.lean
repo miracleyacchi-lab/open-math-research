@@ -1,0 +1,7 @@
+import FBFlexibleStrong50SelectedV6_2039
+#check @RectangularH3.PaperPencil.fbFlexibleSamePeakStrong502039
+#check @RectangularH3.PaperPencil.fbFlexibleRestricted703_2039
+#check @RectangularH3.PaperPencil.fbFlexibleCycle704_2039
+#print axioms RectangularH3.PaperPencil.fbFlexibleSamePeakStrong502039
+#print axioms RectangularH3.PaperPencil.fbFlexibleRestricted703_2039
+#print axioms RectangularH3.PaperPencil.fbFlexibleCycle704_2039

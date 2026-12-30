@@ -1,0 +1,5 @@
+import FBFlexibleJointSelectedV6_2039
+#check @RectangularH3.PaperPencil.fbFlexibleTwoSidedJoint2039
+#check @RectangularH3.PaperPencil.fbFlexibleLowArmJoint2039
+#print axioms RectangularH3.PaperPencil.fbFlexibleTwoSidedJoint2039
+#print axioms RectangularH3.PaperPencil.fbFlexibleLowArmJoint2039

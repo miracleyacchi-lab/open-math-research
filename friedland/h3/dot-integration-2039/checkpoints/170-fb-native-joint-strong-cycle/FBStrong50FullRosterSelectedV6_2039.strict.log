@@ -1,0 +1,11 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o FBStrong50FullRosterSelectedV6_2039.olean FBStrong50FullRosterSelectedV6_2039.lean
+FBStrong50FullRosterSelectedV6_2039.lean:20:40: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (Fin r × SharedSpine.MarkPairArm a b r ⊕ Fin ↑t × SharedSpine.MarkPairArm a b r ⊕ Fin r)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FBStrong50FullRosterSelectedV6_2039.lean:22:40: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (Fin r × SharedSpine.MarkPairArm a b r ⊕ Fin ↑t × SharedSpine.MarkPairArm a b r ⊕ Fin r)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+'RectangularH3.PaperPencil.fbStrong50FullRoster2039' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+monitored_exit=1 elapsed_s=3.607 peak_rss_kib=3529212 proc_sample_kib=3528848 rusage_peak_kib=3529212 user_s=2.525 system_s=0.952
