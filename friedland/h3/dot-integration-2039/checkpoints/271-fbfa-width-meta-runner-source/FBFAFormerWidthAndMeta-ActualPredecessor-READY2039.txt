@@ -1,0 +1,36 @@
+SOURCE-only runner ready after Four actual one-width predecessors PASS.
+No new proof run by this lane; no .all or metadata check execution.
+Actual predecessor dir:
+ h3-dot-integration-verified/fa-13x21-one-width-predecessors-2039-v1
+ overall ONE-WIDTH-PREDECESSORS-ACCEPTED.sha256
+ SHA7cd4ad8260904c49e1c714995eaa95b0ed7b31f0bcc8a58d170e2d5735b5315e
+ FinitePostDPOneWidthChunk2039.olean c96b8d8159098f8895ece3374175ce9b7ed01aebce5b8f8ac29c14e5c69dc074
+ FAWidth13x21DPData2039.olean f5c66cd1814159de8426822d50b315f0832ca4014672f571b3a94489f298735f
+ FAWidth13x21Certificate2039.olean 09a55a29407223a20317647d1d6c0cb61a93a05834039168f7277f4b8a3211ca
+ typeAudit object 7bde12893aa139aa18285ea78b328003140411a5b6c79a2ba2532ebcd016573d
+ All actual strict/K/type PASS reported by owner Four. No reverify.
+
+Actual prefix, Checked scalar bridge accepted via
+ H3_Dot_FBFA_FormerPrefixCheckedPositive_ACTUAL2039.zip
+ SHA f00b18e87a19f78df9d3d7b81e49c683798aae5e29bb9195849784454f756fac.
+ Actual Prefix object826a8864d19505f4bbc8eaa8ed4fe54abe5cb53b8529f0ec2189879a72dee189.
+ Small Checked actual oldSound bridgea68968c73aefca6699f1e787b8324ba15f0038fe1cb8e8ff45f864705364cab8.
+ Actual record extension [CheckedSmall] available, not evaluated.
+
+Source width consumer and proof-level metadata:
+ H3_Dot_FBFA_FormerOldPrefixWidthPlan_SOURCE2039.zip
+ SHA6200de842da7d9e13bdd974eb27e256b3e8adc7d4dbd6f00f03176373f0c9d8b.
+ H3_Dot_FBFA_HeterogeneousWidthProofMetadata_SOURCE2039.zip
+ SHA3cb982391d3aac30689de8266fc7108dd7669e60f271f49d59516ce347d19f3e.
+ Ready bounded source runner replay_FBFAFormerWidthAndMeta2039.sh
+ SHAb24c0137a50e00ec31ac22fec8c30cc5380733b57ea433da7f90d7f1fdb75c5c.
+ Only parent explicit slot; examples (do not run now):
+ PRE=../h3-dot-integration-verified/fa-13x21-one-width-predecessors-2039-v1
+ bash replay_FBFAFormerWidthAndMeta2039.sh ../h3-dot-integration-verified/former-width-consumer-2039-v1 consumer "$PRE" c96b8d8159098f8895ece3374175ce9b7ed01aebce5b8f8ac29c14e5c69dc074 f5c66cd1814159de8426822d50b315f0832ca4014672f571b3a94489f298735f 09a55a29407223a20317647d1d6c0cb61a93a05834039168f7277f4b8a3211ca
+ bash replay_FBFAFormerWidthAndMeta2039.sh ../h3-dot-integration-verified/former-width-metadata-2039-v1 metadata "$PRE" c96b8d8159098f8895ece3374175ce9b7ed01aebce5b8f8ac29c14e5c69dc074
+ Per phase exact source pins, actual accepted narrow F+DP+prefix dependencies,
+ shared lock, max55s, strict+explicit type+independent K/std3.
+ Consumer remains conditional on paidSound and actual .all equality.
+ Metadata aggregator remains conditional on complete actual local width
+ Box193 proof record lists and metadata=true. Neither evaluation in runner.
+ No scope closure claim. Stop first failure, don't replay accepted parents.
