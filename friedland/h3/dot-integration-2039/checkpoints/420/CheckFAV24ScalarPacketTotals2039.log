@@ -1,0 +1,15 @@
+packetSendB_cap : ∀ (k q d mask : ℕ), q ≤ d → ∀ (u : Fin (k + q)), packetSendB k q d mask u ≤ d
+'RectangularH3.FA2039S.ScalarPacketTable2039.packetSendB_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+packetSendB_total : ∀ (k q d mask : ℕ),
+  d ≤ k →
+    q ≤ d →
+      ∑ u, packetSendB k q d mask u =
+        FAHall2039.selectedWeight34 d d k 0 mask + FAHall2039.selectedWeight34 d q q d mask
+'RectangularH3.FA2039S.ScalarPacketTable2039.packetSendB_total' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+packetSendAB_total : ∀ (k q d mask : ℕ),
+  q ≤ d → ∑ u, (d - packetSendB k q d mask u) + ∑ u, packetSendB k q d mask u = d * (k + q)
+'RectangularH3.FA2039S.ScalarPacketTable2039.packetSendAB_total' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

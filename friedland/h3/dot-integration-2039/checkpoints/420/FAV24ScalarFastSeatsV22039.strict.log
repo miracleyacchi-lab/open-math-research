@@ -1,0 +1,28 @@
+FAV24ScalarFastSeatsV22039.lean:141:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ x, ?f ↑x
+in the target expression
+  ∑ u, (D.groupSize ↑u + D.sentMass g ↑u) = ∑ u, (D.reserveMass g u + D.sentMass g u)
+
+a b r : ℕ
+D : OwnerData a b r
+ok : D.ownerOK
+c : ℕ
+maxArm : Fin a → ℕ
+h : D.fastSeatsOK c maxArm
+g : Fin a
+fixed : D.M g + D.M (prev g) ≤ c
+sizes : ∀ (i : Fin a), D.K g ≤ D.M i
+fit : ∀ (h : D.Group), 0 < D.sentMass g h → D.groupSize h ≤ D.ell c g ∧ D.d h.fst ≤ maxArm g
+paid : ∑ h, (D.reserveMass g h + D.sentMass g h) + (D.ell c g - 1) * maxArm g ≤ D.K g * D.ell c g
+enough : D.K g * D.ell c g ≤ r - D.M g - D.M (prev g) + ∑ h, D.sentMass g h
+activeFit : ∀ (u : D.Active g), D.groupSize ↑u ≤ D.ell c g ∧ D.d (↑u).fst ≤ maxArm g
+hSent : ∑ u, ∑ v, D.arms g (↑u) v = ∑ u, D.sentMass g u
+⊢ ∑ u, (D.groupSize ↑u + D.sentMass g ↑u) = ∑ u, (D.reserveMass g u + D.sentMass g u)
+'RectangularH3.FA2039S.ScalarPacketTable2039.OwnerData.fastSeats_sound' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FA2039S.ScalarPacketTable2039.Row.fastValid_sound' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
