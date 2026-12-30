@@ -1,0 +1,49 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o FBV4SameMarkedStructural0V3_2039.olean FBV4SameMarkedStructural0V3_2039.lean
+FBV4SameMarkedStructural0V3_2039.lean:25:29: error(lean.unknownIdentifier): Unknown identifier `«L».base`
+FBV4SameMarkedStructural0V3_2039.lean:92:8: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => (if _a then 1 else 0) = if ↑ab.1 * 4 + ↑ab.2 = 0 then 1 else 0
+Error: Application type mismatch: The argument
+  instDecidableAnd
+has type
+  Decidable (ab.1 = smMarkA L ∧ ab.2 = 0)
+but is expected to have type
+  Decidable _a
+in the application
+  @ite ℂ _a instDecidableAnd
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+case inr.unit
+z : SMVar 25 71 14 → ℂ
+ab : Fin 25 × Fin 4
+h : ¬↑(radE (Sum.inr ())) < v4lNr 0
+e : ab.1 = smMarkA L ∧ ab.2 = 0 ↔ ↑ab.1 * 4 + ↑ab.2 = 0
+⊢ (if ab.1 = smMarkA L ∧ ab.2 = 0 then 1 else 0) = if ↑ab.1 * 4 + ↑ab.2 = 0 then 1 else 0
+FBV4SameMarkedStructural0V3_2039.lean:71:18: error: Local variable 'unit' resembles constructor 'PUnit.unit' - write '.unit' (with a dot) or 'PUnit.unit' to use the constructor.
+
+Note: This linter can be disabled with `set_option linter.constructorNameAsVariable false`
+FBV4SameMarkedStructural0V3_2039.lean:112:6: error: 'change' tactic failed, pattern
+  (eval z) (smX L l ab.1 * C (if ab.2 = b then 1 else 0)) =
+    if rowE r = l then (factors z).X l (v4localRecvA 0 (dstE ab)) * if v4localRecvB 0 (dstE ab) = b then 1 else 0 else 0
+is not definitionally equal to target
+  smActualVel L z (Sum.inl (l, b)) ab = v4localCorr 0 (factors z) (corrE (Sum.inl (l, b))) (rowE r) (dstE ab)
+FBV4SameMarkedStructural0V3_2039.lean:119:6: error: 'change' tactic failed, pattern
+  0 =
+    if rowE r = l then (factors z).X l (v4localRecvA 0 (dstE ab)) * if v4localRecvB 0 (dstE ab) = b then 1 else 0 else 0
+is not definitionally equal to target
+  0 = v4localCorr 0 (factors z) (corrE (Sum.inl (l, b))) (rowE r) (dstE ab)
+FBV4SameMarkedStructural0V3_2039.lean:123:45: error(lean.unknownIdentifier): Unknown identifier `«L».base`
+FBV4SameMarkedStructural0V3_2039.lean:124:58: error(lean.unknownIdentifier): Unknown identifier `«L».base`
+FBV4SameMarkedStructural0V3_2039.lean:133:24: error(lean.unknownIdentifier): Unknown identifier `«L».base`
+FBV4SameMarkedStructural0V3_2039.lean:136:18: error(lean.unknownIdentifier): Unknown identifier `«L».base`
+FBV4SameMarkedStructural0V3_2039.lean:138:27: error(lean.unknownIdentifier): Unknown identifier `«L».base`
+FBV4SameMarkedStructural0V3_2039.lean:140:24: error(lean.unknownIdentifier): Unknown identifier `«L».base`
+FBV4SameMarkedStructural0V3_2039.lean:142:29: error(lean.unknownIdentifier): Unknown identifier `«L».base`
+FBV4SameMarkedStructural0V3_2039.lean:144:25: error(lean.unknownIdentifier): Unknown identifier `«L».base`
+'RectangularH3.FBOriginalV24.SM25Local.actual_same_pair' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+monitored_exit=1 elapsed_s=4.410 peak_rss_kib=2330836 proc_sample_kib=2330836 rusage_peak_kib=2330836 user_s=3.153 system_s=1.166
