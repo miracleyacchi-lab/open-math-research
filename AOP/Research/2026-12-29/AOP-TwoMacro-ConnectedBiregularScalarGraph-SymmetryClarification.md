@@ -1,0 +1,3 @@
+# Required transitivity clarification
+
+In AOP-TwoMacro-ConnectedBiregularScalarGraph-MaxRank-Conditional, the actual parameter relabeling must act transitively on the FULL target position pairs (r,j) within row-type and (i,s) within col-type, respectively, or one must directly prove every generic coker coordinate projection in each active type is nonzero. Separate transitivity only on vertices and only on groups under a correlated action is not sufficient. Independent extra-group permutations and vertex permutations are one sufficient combined action. For H=L=1 the source−target count argument uses a simple graph with P,Q≥3, as in the physical owner setting, giving a≥Q,b≥P and edge count≥PQ. All other rank proof unchanged. No physical fractional format theorem inferred.

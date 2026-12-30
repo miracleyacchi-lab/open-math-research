@@ -1,3 +1,3 @@
-# Checkpoint 0513
+# Checkpoint 0514
 
-### 0513 — FINAL standalone exact generic Cauchy marker equal-subspace rank min(mn,MLd) both signs, Wronski incidence Mx(1−x)>1; independently audited, actual core/reserve coupling remains. PASS CONDITIONAL connected simple biregular scalar graph rank with genuine hyperplanes and full target-coordinate coker activity (whole target-position transitivity required), no actual fractional/unnormalized baseline geometry yet. No new full AOP family, no Lean.
+### 0514 — FINAL all bounded positive half offsets f>0 in small-n oriented n≥3, ρ>2, true floor, actual two-pole raw dominance plus robust own-baseline dual/missing-row incidence, independently audited without joint independent X/M assumption. n2 separate. PASS PARTIAL actual graph bank includes real core derivative into standalone marker matrix, true pure kernel span; residual bank coupling unresolved. Mandatory conditional connected scalar target-position symmetry clarification preserved. No universal AOP/Lean.
