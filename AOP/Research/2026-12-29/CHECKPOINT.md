@@ -1,3 +1,3 @@
-# Checkpoint 0555
+# Checkpoint 0556
 
-### 0555 — LANDMARK FINAL min3 BOTH true adjacent criticals eventually EVERY compact sorted aspect subinterval (1,2), all internal seams. Structured actual arbitrary transposed base projection maps and constrained polynomial determinant placement (not arbitrary full evaluations), unrestricted long reserve and literal E Schur. Independent math audit PASS; moving limits near square or2 and finite sizes remain, no universal.
+### 0556 — LANDMARK FINAL arbitrary-core actual external multi-high same-low partial/full weighted transfer under stated reduced base codim and uniform owner derivative gates, local factorial complete-intersection theorem (SGA2 primary verified), unequal batches, E=e onto and δ0 one-high upper. No stationary jet gap or min-block gate as before; real exterior remains required. Independent scope audit PASS, no universal/Lean.

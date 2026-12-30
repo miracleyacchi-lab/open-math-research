@@ -5,3 +5,7 @@ Full checkpoint index through 0553 preserved byte-for-byte at immutable commit e
 - 0554 97cf0a13a836e359fb4e64670d341532bfbab431 14/14 custody compaction; 0555 
 ### 0555 — LANDMARK FINAL min3 BOTH true adjacent criticals eventually EVERY compact sorted aspect subinterval (1,2), all internal seams. Structured actual arbitrary transposed base projection maps and constrained polynomial determinant placement (not arbitrary full evaluations), unrestricted long reserve and literal E Schur. Independent math audit PASS; moving limits near square or2 and finite sizes remain, no universal.
 
+
+- 0555 0dc04305ed73f06b0cff4f8fda53ce7c188d2264 16/16 exact; 0556 
+### 0556 — LANDMARK FINAL arbitrary-core actual external multi-high same-low partial/full weighted transfer under stated reduced base codim and uniform owner derivative gates, local factorial complete-intersection theorem (SGA2 primary verified), unequal batches, E=e onto and δ0 one-high upper. No stationary jet gap or min-block gate as before; real exterior remains required. Independent scope audit PASS, no universal/Lean.
+
