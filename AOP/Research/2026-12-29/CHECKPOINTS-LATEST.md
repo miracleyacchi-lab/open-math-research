@@ -465,3 +465,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0668 7e7dcfac611bec57213c6e61d5384e79600974f8 16/16 exact; 0669
 ### 0669 — Growing selected physical macro axis D=O(b), x=o(b) actual extension; strict-leading integer offsets simultaneous μ defect descent under exact spare-target gates; independent 160-case local V12 Taylor sign replay. No zero-leading/general cutoff or full AOP.
+
+- 0669 d3ad54dd3171061690e6763c77636f5449d46161 22/22 exact; 0670
+### 0670 — LANDMARK all viable specified low-P higher-hidden c=C−1 upper scalar overlap via actual asymmetric all-edge spares and global second-order; first intrinsic layer κ=0 actual exclusive cycle lower; growing selected macro axis linear deficit band with strict θ<2λ/(1+λ) corollary. No C−2 higher-hidden, u≥P−1 or whole AOP.

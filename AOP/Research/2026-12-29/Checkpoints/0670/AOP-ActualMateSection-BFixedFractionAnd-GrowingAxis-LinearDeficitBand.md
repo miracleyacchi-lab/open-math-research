@@ -1,0 +1,24 @@
+# Actual mate kernel sections up to fixed fraction of B and growing selected-axis linear-deficit band
+
+30 December 2026 JST. New fixed-margin extension of audited spread lemma AOP-ActualMateSpan-SpreadCoordinate-UniformGrowingQuotient-PureKernelSection.md SHA256 2f6e61c3736a56fa6a14e754e3d8a8efee770d9cbd7199bc5a2e859130b183 and audited growing-axis residue proof AOP-Extreme-GrowingActualAxis-HalfX-ManyMain-GrowingNormalSections.md SHA256 b1b7f816d02a11cec43f43e58147e0d93a006fc24caaea9a9d1477ef78777702. Uses actual physical factors only. No q≥b section or arbitrary x~b theorem. No H3 Lean.
+
+## 1. Literal fixed-fraction section corollary
+Under EXACT spread lemma hypotheses (O_FIXED(b) prescribed actual same-single-factor mates/fillers, retained physical W0→∞, true B dim b→∞), its coordinate support witness gives base locus codim_X≥b−2ceil(Cb/L)=b−o(b), L→∞, and actual projective incidence semicontinuity gives same bound on nonempty generic open (not arbitrary E). Fix ε0>0. For integers q≤(1−ε0)b, q≥0, eventually codim base locus−q≥ε0 b−o b>3 and q≤b−1. Thus entire same true geometric proof works literally:
+generic q independent ambient hyperplanes through E, smooth outside base by Bertini; all components expected codim q and none contained small base locus; lci CM, singular codim≥2, normal R1/S2. True B factor O_P^{b−1}(−j) acyclic for every 1≤j≤q<b, so full Koszul and twisted Koszul exact cohomology unchanged even q linear b. H^0(O_section)=C ⇒connected, normal ⇒irreducible; H^0(I_section(1)) exactly q chosen forms ⇒pure span equals full kernel. All selected actual mates extend to true pure basis. Actual prescribed distinct nonredundant groups ≤q independent mod E generically since N0=W0 b≫O(b)+q. Generic q forms preserve each such group, finite common opens. Receiver E=0 same. No assertion q approaching b without margin, or q beyond b.
+
+## 2. Scope growing axis linear deficit, total D=O(b)
+Physical Y=A×Y0, actual a, retained ≥2 true factors,W0→∞; true B b→∞, D=D0+a−1≤C b. N=aW0 b,S=S0+a−1,S0=D0+b−1, W=aW0. x=q/S→∞, p=N−q. Fix constants α∈(1,2), η>0, ε>0, such that along sequence
+     a/x ≥1/α+η,
+     x/S0 ≤2−α−η,
+     x/b ≤1−ε.
+(Require nonempty margins; α may fixed depending limiting aspect.) Claim true fixed-p all appended widths eventually. This includes x linear b in indicated strict band. 
+Select m=ceil(x/α) true active A rows, E=a−m≥δ m so choose fixed L with L E≥m. d_min fixed large depending α,η, ratios C (e.g. make 2/d_min<min(α−1,η)/4), local d_min≤d≤2S, n=floor/ceil(xd), adjacent |Δ|<S. Balanced n_i/d differs from x/m by ≤2/d, so n_i≥d and n>m d. Extra ranks r−L..r+1 with r=floor(n/d)→∞. Kmax≥L E d≥md, K_j<(L+1)d=O_C,L(b); q_j≤r+1≤x+1≤(1−ε/2)b eventually. 
+Same exact residue sign choice from approved proof: r_i=(-n_i(S0−1)−n) mod d, R<md<n, K*=Δ+R in net grid residue. Choose K* if feasible, else k0 smallest nonnegative net and balanced positive (K*<0) or negative (K*>Kmax) multiples, all main same sign, selected main demands ≤R or k0. Uniform |σ_i|=O(d+S/m), so
+ q_i/S0=n_i/d+n/(dS0)+o(1)
+       = α+x/S0+O(1/d)+o(1),
+where only S/S0=O_C(1) and m→∞ needed. Lower >1 from α>1, upper ≤2−η+2/d+o(1)<2−η/2. Thus true main near-boundary uniformly [S0+1,2S0−2], unlike blindly using q_i/S0≈α when x linear. 
+Main source Hall globally distinct actual other-row colors, total<md<n, receiver greedy donor+receiver degrees≤(L+1)d<n. Genuine one-factor main mate pair greedy with n_i≥d, actual any2 projected tangents span Q_i. Extra receiver q_j=r+1 grouping true actual selected pair with r−1 generic singleton labels, remaining groups r+1 as before. Donor prescribed mates/fillers K_j=O(b), q_j≤(1−ε/2)b use §1 instead of q=o b lemma; projected nonredundant groups q_j true distinct labels, multiple groups finite common actual opens, no need global independence of all n labels. Genuine physical one-factor inactive moves and exact signed Schur as prior. All p_i valid since N0=W0 b≫b, selected ∼m rows sums actual p. 
+W/x=aW0/x≥(1/α+η)W0→∞, b/S bounded below, p/q→∞. Grouped full periods d≥d_min (even bounded reduced gcd period), tail adjacent-active monotonic, d≤2S, same true p radial common opens and disjoint final blocks. Both adjacent widths then all widths. Thus exact linear deficit band under stated actual physical and strict inequalities.
+
+## 3. Concrete concentrated-macro corollary
+If a/b→λ∈(0,1] (one small actual macro), D0=o b, W0→∞ retained≥2, and x/b→θ with 0<θ<2λ/(1+λ), then choose fixed α strictly between max(1,θ/λ) and 2−θ. Such exists by θ/λ<2−θ and θ<1 (λ≤1). Hence actual margins above with η,ε>0 since a/x→λ/θ, x/S0→θ. Full actual fixed-p ranks. θ=0 growing x=o b handled separate prior relaxation. θ=1, θ≥2λ/(1+λ), finite W0, or any x≥b not supplied. This is genuine new region linear b under fixed positive gaps, not all concentrated macro. Independent audit requested of literal §1 margin and uniform main q_i formula.
