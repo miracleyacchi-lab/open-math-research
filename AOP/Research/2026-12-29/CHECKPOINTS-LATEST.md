@@ -140,3 +140,8 @@ Expanded exact cubic reserve/direct normal gates (arithmetic 94 inventory candid
 ### 0584 — complete literal high-degree S0 lower; strict upper flow; tighter half and binary endpoint
 All literal S0 lower (C2 impossible omitted widths by congruence). Strict upper conditional bidirectional LL flow exact freed capacity. Near-square exact no chain interval rounding loss and general conditional dual-arrow capacity. Two-binary square x∈[4,8−ε] all residues including approaching4 above. No universal AOP or Lean.
 
+
+- 0584 30a0b39cebcb65b2133916337a1e4c6c020f82d2 22/22 exact; 0585 
+### 0585 — all fixed rational two-growing-factor aspect rays over any fixed genuine core
+Eventual full dimension classification for every fixed rational exact macro ratio, known unbalanced/C1 defects retained; additional all sequences with genuinely noninteger limiting degrees. Integer limiting affine/changing ratios and varying core remain. Separate P2 affine m=2C−1 upper under actual finite capacity. No universal AOP or Lean.
+
