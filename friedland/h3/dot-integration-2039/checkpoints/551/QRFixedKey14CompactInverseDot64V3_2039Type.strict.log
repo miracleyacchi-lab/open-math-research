@@ -1,0 +1,18 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o QRFixedKey14CompactInverseDot64V3_2039Type.olean QRFixedKey14CompactInverseDot64V3_2039Type.lean
+IMdotPart64 : ∀ (i : Fin 8),
+  RectangularH3.FBOriginalV24.packedRowDot 1024 112 MnatData[↑⟨↑i + 64, ⋯⟩]! IMPC =
+    1009 * IMPQ ⟨↑i + 64, ⋯⟩ + 1073741824 ^ ↑⟨↑i + 64, ⋯⟩
+'RectangularH3.FAOriginalQR2039.FixedKey14Packed.IMdotPart64' depends on axioms: [propext, Quot.sound]
+IMdotPart72 : ∀ (i : Fin 8),
+  RectangularH3.FBOriginalV24.packedRowDot 1024 112 MnatData[↑⟨↑i + 72, ⋯⟩]! IMPC =
+    1009 * IMPQ ⟨↑i + 72, ⋯⟩ + 1073741824 ^ ↑⟨↑i + 72, ⋯⟩
+'RectangularH3.FAOriginalQR2039.FixedKey14Packed.IMdotPart72' depends on axioms: [propext, Quot.sound]
+IMdotPart80 : ∀ (i : Fin 8),
+  RectangularH3.FBOriginalV24.packedRowDot 1024 112 MnatData[↑⟨↑i + 80, ⋯⟩]! IMPC =
+    1009 * IMPQ ⟨↑i + 80, ⋯⟩ + 1073741824 ^ ↑⟨↑i + 80, ⋯⟩
+'RectangularH3.FAOriginalQR2039.FixedKey14Packed.IMdotPart80' depends on axioms: [propext, Quot.sound]
+IMdotPart88 : ∀ (i : Fin 8),
+  RectangularH3.FBOriginalV24.packedRowDot 1024 112 MnatData[↑⟨↑i + 88, ⋯⟩]! IMPC =
+    1009 * IMPQ ⟨↑i + 88, ⋯⟩ + 1073741824 ^ ↑⟨↑i + 88, ⋯⟩
+'RectangularH3.FAOriginalQR2039.FixedKey14Packed.IMdotPart88' depends on axioms: [propext, Quot.sound]
+monitored_exit=0 elapsed_s=2.204 peak_rss_kib=2286348 proc_sample_kib=2273648 rusage_peak_kib=2286348 user_s=1.349 system_s=0.854
