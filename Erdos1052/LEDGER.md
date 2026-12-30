@@ -6422,3 +6422,5 @@ The MIT-pinned constantterm/gln challenge and comparator matched the two publish
 - [数体の GRH を仮定した評価](Reports/chain-heights-20261230/growth.md)　Artin 定数 $\mathfrak A$、$\rho_0=\sqrt{4+3\log2/\mathfrak A}=3.09203\ldots$、任意の $\eta>0$ に対し $K\ll_\eta(\rho_0+\eta)^b$、$\ell_{(i)}\ll_\eta(\rho_0+\eta)^{i-1}$。GRH はこの報告で証明していない。
 
 **未解決。** $b$ が増える場合の $K$ の絶対上界、または無限解族が必要。今回の証明は Lean 形式化と第三者査読を経ていない。
+
+**同日追補。** [停止位置の再検査と第 3 鎖](Reports/chain-heights-20261230/restart.md)　残る末尾の底がすべて指定されていた 5 地点で計 239 件を除外。$b=13,\ v_3(n)\ne1$ なら最初の三鎖は $(5),(7,13),(11)$、$v_3(n)\ge3$ と分かった。13 本全体の分類には至っていない。
