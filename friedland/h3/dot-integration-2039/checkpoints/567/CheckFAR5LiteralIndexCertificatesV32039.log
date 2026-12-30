@@ -1,0 +1,12 @@
+FACombo.R5.IndexEmbeddingData2039.embedding : (D : FACombo.R5.IndexEmbeddingData2039) →
+  (m n : ℕ) → D.valid m n → Fin m ↪ Fin n
+'FACombo.R5.IndexEmbeddingData2039.embedding' does not depend on any axioms
+FACombo.R5.IndexEmbeddingData2039.equiv : (D : FACombo.R5.IndexEmbeddingData2039) →
+  (m n : ℕ) → D.equivValid m n → Fin m ≃ Fin n
+'FACombo.R5.IndexEmbeddingData2039.equiv' does not depend on any axioms
+FACombo.R5.IndexEmbeddingData2039.cellEquiv : (D : FACombo.R5.IndexEmbeddingData2039) →
+  {W out a b : ℕ} → 0 < a → D.equivValid (W + out) (b * a) → Fin W ⊕ Fin out ≃ FACombo.R5.Cell a b
+'FACombo.R5.IndexEmbeddingData2039.cellEquiv' depends on axioms: [propext, Quot.sound]
+FACombo.R5.StagePivotIndexData2039.equiv : (D : FACombo.R5.StagePivotIndexData2039) →
+  (T n : ℕ) → (count : Fin T → ℕ) → D.valid T n count → (t : Fin T) × Fin (count t) ≃ Fin n
+'FACombo.R5.StagePivotIndexData2039.equiv' does not depend on any axioms
