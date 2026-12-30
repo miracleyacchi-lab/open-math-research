@@ -167,3 +167,7 @@ Raw records and/or generator/agent summary preserved, 28 files. All reported 116
 - 0589 572a44d1bba931fa6daa79b6340fe307ce38f4e3 68/68 exact; 0590
 ### 0590 — min3 finite actual normal/Gale GF1009 RAW custody part 3 of 3
 28 individual raw cases89–116 preserved. First attempt blob creation transient failed before branch commit, retry exact data only. All reported116 pass; independent rank replay and complete dispatch audit ongoing, no finite closure claim yet.
+
+- 0590 67ee93c4e278eb46280fe98f2e5ff1333da908a8 68/68 exact raw; 0591
+### 0591 — growing physical binary bounded-ratio all-width synthesis and exact min3 dispatch replay
+Both binary odd moving endpoints unbounded offsets and finite true binary-pair recursion cover all bounded deficit ratios q/S≥1 with sufficient actual binaries and W→∞,D=o b. Separately min3 finite dispatcher exact independent BigInt replay list116; raw0588–0590, independent determinant replay in progress, NOT yet complete finite proof. No universal AOP or Lean.
