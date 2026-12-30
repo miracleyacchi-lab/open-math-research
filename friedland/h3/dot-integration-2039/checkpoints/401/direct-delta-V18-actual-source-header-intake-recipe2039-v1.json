@@ -1,0 +1,320 @@
+{
+  "status": "ACTUAL original direct V18 row GridSpan and pure check_sound; all five earlier scalar/group selected stages exact strict/K/type/raw accepted as terminals. Source/header intake recipe only; no direct selected raw or new proof yet.",
+  "roots": [
+    {
+      "root_module": "FAV24ScalarDirectTableBridgeV182039",
+      "root_fqn": "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.grid_of_direct_row",
+      "root_object_sha256": "3539bc245077dbcd425150ed1dd83123b7718e977bc63640040ab3763aa8af85",
+      "root_source_sha256": "9465db476465f18163e4623ef5f37a81fdb802c781fd839d890919235c5d49dd",
+      "actual_root_status": "strict0_K0_exact_type0_no_declarations_in_type_audit",
+      "root_type_exact": "\u2200 (T : Array Donor) (F : ScalarPacketTable2039.Row), Row.valid T F \u2192 GridSpan F.a F.b F.c F.r",
+      "root_object": "h3-dot-fa-lead/FAV24ScalarDirectTableBridgeV182039.olean",
+      "root_source": "h3-dot-fa-lead/FAV24ScalarDirectTableBridgeV182039.lean",
+      "root_evidence": {
+        "h3-dot-fa-lead/FAV24ScalarDirectTableBridgeV182039.PASS": "fa215ad2bc830f200ade2e66e541cfbb2f11898eb066974205b9f8fbae24d856",
+        "h3-dot-fa-lead/FAV24ScalarDirectTableBridgeV182039.lean": "9465db476465f18163e4623ef5f37a81fdb802c781fd839d890919235c5d49dd",
+        "h3-dot-fa-lead/FAV24ScalarDirectTableBridgeV182039.olean": "3539bc245077dbcd425150ed1dd83123b7718e977bc63640040ab3763aa8af85",
+        "h3-dot-fa-lead/FAV24ScalarDirectTableBridgeV182039.strict.log": "934642f6cde9f909ae5bc57aa32d92f2e1ad9f03ffd1241bcbc5fa020f065927",
+        "h3-dot-fa-lead/FAV24ScalarDirectTableBridgeV182039.strict.stats": "b54ea702a0437fc76149d83f85a366c419cbf18eef7d617da02a728efc868db2",
+        "h3-dot-fa-lead/FAV24ScalarDirectTableBridgeV182039.K.log": "441cfc693d4f6d3193d3f9298aa7ff8d9c1df2812204fed56956f7f644b95161",
+        "h3-dot-fa-lead/FAV24ScalarDirectTableBridgeV182039.K.stats": "472a875216172aa57fc8ceae20408054b1f026c0e9a6b10e8b40b357a509d022",
+        "h3-dot-fa-lead/CheckFAV24ScalarDirectTableBridgeV182039.PASS": "4b395b21f87ceed93ba15e6efbe30f5a649d0f610c8c1acf9b0b68eb37a1bda4",
+        "h3-dot-fa-lead/CheckFAV24ScalarDirectTableBridgeV182039.lean": "37b0e7bdbed2be07b019d30fe9f84b686bea00a4ae72437e494fffd5e334e0f5",
+        "h3-dot-fa-lead/CheckFAV24ScalarDirectTableBridgeV182039.stats": "2e763007deef7d4bbf47eda392e98843303eee67266f014cb828c7e8dae82e4d",
+        "h3-dot-fa-lead/CheckFAV24ScalarDirectTableBridgeV182039.log": "54ac0a3ffb0274f4f5549dad0f96bcc5018da63a7b2a80bc80084d4a99fb2678"
+      }
+    },
+    {
+      "root_module": "FAV24ScalarDirectTableV22039",
+      "root_fqn": "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.check_sound",
+      "root_object_sha256": "c799230c748033dd4c6df4d5869f2aa1d1071c45d0c6a0bbbc3e9fd08d075319",
+      "root_source_sha256": "67d186bb0b5f07e8ae9236dbac99e7933f3e300f133fae27bff26765a73c49ad",
+      "actual_root_status": "strict0_K0_exact_type0_no_declarations_in_type_audit",
+      "root_type_exact": "\u2200 (T : Array Donor) (F : ScalarPacketTable2039.Row), Row.check T F = true \u2192 Row.valid T F",
+      "root_object": "h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean",
+      "root_source": "h3-dot-fa-lead/FAV24ScalarDirectTableV22039.lean",
+      "root_evidence": {
+        "h3-dot-fa-lead/FAV24ScalarDirectTableV22039.PASS": "ae22de715aaa97414ae20e0a8a9b68c832bc21da2f22ae4fea7f9eee025beb29",
+        "h3-dot-fa-lead/FAV24ScalarDirectTableV22039.lean": "67d186bb0b5f07e8ae9236dbac99e7933f3e300f133fae27bff26765a73c49ad",
+        "h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean": "c799230c748033dd4c6df4d5869f2aa1d1071c45d0c6a0bbbc3e9fd08d075319",
+        "h3-dot-fa-lead/FAV24ScalarDirectTableV22039.strict.log": "3615581227c4775483ef539c122d9e8c50ef24b20b9ca25be0c6423c39c34227",
+        "h3-dot-fa-lead/FAV24ScalarDirectTableV22039.strict.stats": "744879b4d2307c1e73cc7b9c1089cff2e94feb3c5a4c661d8b5a29af55998514",
+        "h3-dot-fa-lead/FAV24ScalarDirectTableV22039.K.log": "19df994e512d9b23d9ec838f62615f89fe4d515e6317151e5965b9b1f154fc2b",
+        "h3-dot-fa-lead/FAV24ScalarDirectTableV22039.K.stats": "5fde98c372b2cdda686ae003e2634d5efc1d340380ca731536ae7f0388e4247b",
+        "h3-dot-fa-lead/CheckFAV24ScalarDirectTableV22039.PASS": "5c6817ee3effb512466d439884bc3593aeb9594cbcf921c16e16fa39c2aa3e93",
+        "h3-dot-fa-lead/CheckFAV24ScalarDirectTableV22039.lean": "d94f7f3020613612bbbb0d26702df44ac55e7703870ba276984d0cbbd88687c8",
+        "h3-dot-fa-lead/CheckFAV24ScalarDirectTableV22039.stats": "1b1768e28723413e4ed5d670e48151387bf3a5b76ef964464fe0b6527aed5963",
+        "h3-dot-fa-lead/CheckFAV24ScalarDirectTableV22039.log": "acef3b2e62b9cf2c07a17d7935c2a180cbf7b54f153bb3c9ff861ab8a97551f1"
+      }
+    }
+  ],
+  "F_object": "h3-dot-integration-verified/selected-finite-core-2039-v1/SelectedActualFiniteCore2039.olean",
+  "F_object_sha256": "3b491adc368b20f6ec6eb5bfbfc85b4bb49083de6dd2fea32236776effde060f",
+  "accepted_terminal_stages": [
+    {
+      "label": "DP-A",
+      "stage_dir": "h3-dot-integration-verified/selected-DP29-stage-A2039-v1",
+      "manifest": "DP-STAGE-A-ACCEPTED.sha256",
+      "manifest_sha256": "cfaa75ee8c8bb998f1a3e81ef06d5b544524b26d68ea1f7f9875b02d73ffeb34",
+      "object": "SelectedActualDP29StageA2039.olean",
+      "expected": "DP-stage-A-expected-new.txt",
+      "generated": "DP-stage-A-generated-extras.txt",
+      "actual_own_names": 2621,
+      "actual_object_sha256": "b434b29282d73706adbbb983e18db2eb8a3ae19ac678f7ed50c582dad674ca0b"
+    },
+    {
+      "label": "DP-B",
+      "stage_dir": "h3-dot-integration-verified/selected-DP29-stage-B2039-v1",
+      "manifest": "DP-STAGE-B-ACCEPTED.sha256",
+      "manifest_sha256": "dd3ea3689c1fea9cb97690b9574eb75fea42174e45e800ad1c37c62cf723c9ed",
+      "object": "SelectedActualDP29StageB2039.olean",
+      "expected": "DP-stage-B-expected-new.txt",
+      "generated": "DP-stage-B-generated-extras.txt",
+      "actual_own_names": 7,
+      "actual_object_sha256": "0edf9a9be2ba8f87943a7e47d635966c203c9f606f9e2d422da936bb09b1dcdd"
+    },
+    {
+      "label": "DP-C",
+      "stage_dir": "h3-dot-integration-verified/selected-DP29-stage-C2039-v1",
+      "manifest": "DP-STAGE-C-ACCEPTED.sha256",
+      "manifest_sha256": "5ab66a30d0908310ba01bfd8f1c546926fa0c0f9fd32c3b08986aa07dbb1b7d3",
+      "object": "SelectedActualDP29Core2039.olean",
+      "expected": "DP-stage-C-expected-new.txt",
+      "generated": "DP-stage-C-generated-extras.txt",
+      "actual_own_names": 12,
+      "actual_object_sha256": "53de8eeef17da2993747bae5716b97457a435b53321735fef4f0aeb8fe2bd0c1"
+    },
+    {
+      "label": "support57",
+      "stage_dir": "h3-dot-integration-verified/fa1335-rate-support57-2039-v1",
+      "manifest": "FA1335-SUPPORT57-ACCEPTED.sha256",
+      "manifest_sha256": "1d2b632d9d579a1c5b3fc4e86efb6c03542442161132f11957d2bd68966c3501",
+      "object": "SelectedActualFA1335RateSupport2039.olean",
+      "expected": "FA1335-diagnostic-support-expected-new.txt",
+      "generated": "FA1335-diagnostic-support-generated-extras.txt",
+      "source_manifest": "FA1335-SUPPORT57-SOURCE.sha256",
+      "source_expected": "h3-dot-fa-graft2039/FA1335-diagnostic-support-expected-new.txt",
+      "source_expected_sha256": "24d2084969cb4cb240d68080da2424c99c58a5118f5881aa2f319bee4b4b6c70",
+      "source_generated": "h3-dot-fa-graft2039/FA1335-diagnostic-support-generated-extras.txt",
+      "source_generated_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual_own_names": 57,
+      "actual_object_sha256": "f5fd04f502def27eca6b4fd1d11a729861931c613fea0fe967f31f3ad25caddd"
+    },
+    {
+      "label": "Packet64",
+      "stage_dir": "h3-dot-integration-verified/fa1335-generic-packet-core-2039-v1",
+      "manifest": "FA1335-GENERIC-PACKET-ACCEPTED-v2.sha256",
+      "manifest_sha256": "497b1dff7dec3c55bd4aeec676fd4aeb813ad8fe202a38fe307ea8b976fb800c",
+      "object": "SelectedActualFA1335GenericPacketCore2039.olean",
+      "expected": "expected-new.txt",
+      "generated": "generated-extras.txt",
+      "actual_own_names": 65,
+      "actual_object_sha256": "5f596f251fefab8908216795964a7a8576238a0456200a0f80a87d9f3cca13af"
+    },
+    {
+      "label": "GenericA",
+      "stage_dir": "h3-dot-integration-verified/fa1335-generic-geometry-A-2039-v1",
+      "manifest": "FA1335-GENERIC-GEOMETRY-ACCEPTED.sha256",
+      "manifest_sha256": "a48722802d3e83c9ee5dd610e73ef9f0e92a398b513a4e92af742f2c250ae230",
+      "object": "SelectedActualFA1335GenericGeometryA2039.olean",
+      "expected": "expected-new.txt",
+      "generated": "generated-extras.txt",
+      "actual_own_names": 67,
+      "actual_object_sha256": "510639e9d060e78b6784afc1166b64cd98ec24d39b5dda9290fdb8635ef2919e"
+    },
+    {
+      "label": "GenericB",
+      "stage_dir": "h3-dot-integration-verified/fa1335-generic-geometry-B-2039-v1",
+      "manifest": "FA1335-GENERIC-GEOMETRY-ACCEPTED.sha256",
+      "manifest_sha256": "5ce1da271091abb6be7fd3d77fb593a53af65bb8b921bfa2c73f647af94a6978",
+      "object": "SelectedActualFA1335GenericGeometryB2039.olean",
+      "expected": "expected-new.txt",
+      "generated": "generated-extras.txt",
+      "actual_own_names": 63,
+      "actual_object_sha256": "8b1876c215d13d52ff3b19c656b28c16a53c60fddfab8fa4be305ddd2efc606f"
+    },
+    {
+      "label": "GenericC",
+      "stage_dir": "h3-dot-integration-verified/fa1335-generic-geometry-C-2039-v1",
+      "manifest": "FA1335-GENERIC-GEOMETRY-ACCEPTED.sha256",
+      "manifest_sha256": "dc25353ef4719c42a9ff1754fbb1852a1dbca7ee8202a59d5d83a9a3a9dfd4a5",
+      "object": "SelectedActualFA1335GenericGeometryC2039.olean",
+      "expected": "expected-new.txt",
+      "generated": "generated-extras.txt",
+      "actual_own_names": 41,
+      "actual_object_sha256": "fea8ef5cd6a911c3d33e12212c5a05853a0cfa2a767d6b131ba7a056d60351b4"
+    },
+    {
+      "label": "Uniform001",
+      "stage_dir": "h3-dot-integration-verified/fa-uniform-selected-stage001-2039-v1",
+      "manifest": "UNIFORM-STAGE-ACCEPTED.sha256",
+      "manifest_sha256": "77aad2b4b991e0b502ea67c08aaed6a6dd40d6e779158765d28547f872472954",
+      "object": "SelectedActualFAUniformStage0012039.olean",
+      "expected": "expected-new.txt",
+      "generated": "generated-extras.txt",
+      "actual_own_names": 200,
+      "actual_object_sha256": "c1b506f7ba84dc3c4510d0b55226e5410b57d9f707aa70607d7a26cf6bf48567"
+    },
+    {
+      "label": "Uniform002",
+      "stage_dir": "h3-dot-integration-verified/fa-uniform-selected-stage002-2039-v1",
+      "manifest": "UNIFORM-STAGE-ACCEPTED.sha256",
+      "manifest_sha256": "03d418b6fb350d642a3a38aaae7e855d3b2a52cd20cc3ebd7c0bc0a323680205",
+      "object": "SelectedActualFAUniformStage0022039.olean",
+      "expected": "expected-new.txt",
+      "generated": "generated-extras.txt",
+      "actual_own_names": 200,
+      "actual_object_sha256": "1918a451c6e33b290a1a746c98c10298f3fe7e6fee59bc709b516807197c719b"
+    },
+    {
+      "label": "Uniform003",
+      "stage_dir": "h3-dot-integration-verified/fa-uniform-selected-stage003-2039-v1",
+      "manifest": "UNIFORM-STAGE-ACCEPTED.sha256",
+      "manifest_sha256": "e8f7874ee94209192e1fe8f743aa043f0b693b7dae770cdfac3ca6184a219606",
+      "object": "SelectedActualFAUniformStage0032039.olean",
+      "expected": "expected-new.txt",
+      "generated": "generated-extras.txt",
+      "actual_own_names": 200,
+      "actual_object_sha256": "4f3dff370566a513c1d80bc3575f528203863b851f1d50282f6228b1a5d59108"
+    },
+    {
+      "label": "Uniform004",
+      "stage_dir": "h3-dot-integration-verified/fa-uniform-selected-stage004-2039-v1",
+      "manifest": "UNIFORM-STAGE-ACCEPTED.sha256",
+      "manifest_sha256": "42d751aa95741588f627e5fc68d2c21ae96f57f050181874bdef5e19d1c85cdf",
+      "object": "SelectedActualFAUniformStage0042039.olean",
+      "expected": "expected-new.txt",
+      "generated": "generated-extras.txt",
+      "actual_own_names": 200,
+      "actual_object_sha256": "ff414ead8115ef37507ebf36053e1fce86ab8f3f311c9dd8052a747f117d8d3c"
+    },
+    {
+      "label": "Uniform005",
+      "stage_dir": "h3-dot-integration-verified/fa-uniform-selected-stage005-2039-v1",
+      "manifest": "UNIFORM-STAGE-ACCEPTED.sha256",
+      "manifest_sha256": "96bd75017b150aad31f7288b7c509b70de777b2568e89733ddc163eb5bb2223b",
+      "object": "SelectedActualFAUniformStage0052039.olean",
+      "expected": "expected-new.txt",
+      "generated": "generated-extras.txt",
+      "actual_own_names": 166,
+      "actual_object_sha256": "245d0c4155277cf6b4890b508e87e2d1ad5c997d82adf870246bea3213cbe6d4"
+    }
+  ],
+  "actual_terminal_name_union_excluding_F": 2933,
+  "max_provider_bytes": 100000000,
+  "uniform_raw_tool": "prepare_uniform_selected_graft2039-v2.py; add exact root records only after actual proof acceptance, then separate permission for raw census/actual imports. No need include rate sibling objects because uniform selected generic C does not import them. Support57 incidental original concrete defs already imported and therefore exact terminals if ever reached.",
+  "immutable_module_maps": [
+    {
+      "path": "h3-dot-fa-lead/FA-UniformV3-immutable-source-DAG.json",
+      "sha256": "42ca6070a37b6c711116e6fd9f038e165731f1d9f28391c362cc3a859634ce51"
+    },
+    {
+      "path": "h3-dot-fa-lead/FA-UniformV4-immutable-source-DAG.json",
+      "sha256": "308b6aaf0d68eae662668eaafc51287ad203f1f7e916af6e97bc7665dab1dd9a"
+    },
+    {
+      "path": "h3-dot-fa-lead/FA-UniformV5-immutable-source-DAG.json",
+      "sha256": "79a1aa4c2d16b9d95ccbc27f0e5f696c80ec95f2839b982ad746857cb4efbd3b"
+    },
+    {
+      "path": "h3-dot-fa-lead/FA-UniformV6-immutable-source-DAG.json",
+      "sha256": "9e5805f33877d1aa1124503889d28a70c39b82b37339502bda5831070f64a61f"
+    },
+    {
+      "path": "h3-dot-fa-lead/FA-UniformV7-immutable-source-DAG.json",
+      "sha256": "9a6b13fd73330740ea97d6e02cd42108f97bbe723e12899dfb5c6cf47e13103f"
+    },
+    {
+      "path": "h3-dot-fa-lead/FA-UniformV8-immutable-source-DAG.json",
+      "sha256": "55830ba94c3ec064e860d2894890baaaaba9c705fcaa368d257159453b6724c2"
+    },
+    {
+      "path": "h3-dot-fa-lead/FA-UniformV9-immutable-source-DAG.json",
+      "sha256": "f3fa67a0beae716fe7ccb48b80c3897ef830c835274a11ce7859573b143cfd9a"
+    },
+    {
+      "path": "h3-dot-fa-lead/FA-UniformV10-and-ScalarV2-immutable-source-DAG.json",
+      "sha256": "48659000a29ff1ec032c14cf5394e8c349251ebd58484dbb8d8d3c9602eec420"
+    },
+    {
+      "path": "h3-dot-fa-lead/FA-UniformV11-immutable-source-DAG.json",
+      "sha256": "cde1f78626e9e1ecf43ea4e24778064d9b286a3c5d2a41aee3c824b257d634e5"
+    },
+    {
+      "path": "h3-dot-fa-lead/FA-UniformV12-immutable-source-DAG.json",
+      "sha256": "4b3ed8ac649f161477233c96e48be90a0e348ab1d3641f1b19fc599bb9f10d68"
+    },
+    {
+      "path": "h3-dot-fa-lead/FA-UniformV13-immutable-source-DAG.json",
+      "sha256": "67b68360e049c74d1b168bf40bf9de89a7c0cdaf76035a5d9e20f5b0ec05fc6d"
+    },
+    {
+      "path": "h3-dot-fa-lead/FA-UniformV14-immutable-source-DAG.json",
+      "sha256": "0fe3a8017cdaabb5a77d6fee10aa5f7b2c96d23c8421ecdac02dd9bc10879c59"
+    },
+    {
+      "path": "h3-dot-fa-lead/FA-UniformV15-immutable-source-DAG.json",
+      "sha256": "49a5ee2737d5e701cf91697008a4eec93ec13adf185a478284c1961118097172"
+    },
+    {
+      "path": "h3-dot-fa-lead/FA-UniformV16-ScalarGateTerm-immutable-source-DAG.json",
+      "sha256": "f82981bab40e603c84bd42e51d7bf35782ba66a1109f46dd70cb17e2bf370c06"
+    },
+    {
+      "path": "h3-dot-fa-lead/FA-DirectPlanV16-BridgeV18-immutable-source-DAG.json",
+      "sha256": "3811d2126970de562c9a28758eb9e58ff707fe72b62f3f8b03fb758c45eace4d"
+    }
+  ],
+  "prior_landmark_recipe_sha256": "832c36be247f919d902994efa525cd84122b3b198eed594999487f220898884f",
+  "downstream_actual_landmark_NOT_GRIDSPAN": {
+    "module": "FAV24ReceiverPackingDataV102039",
+    "object_sha256": "d2a74aa0a5a9d45e30bb935139fd6175acb4f6f57a5b15e45056c30e5fa7fbcc",
+    "source_sha256": "2bbaf723d5803f81c4401cf594723deade228c8630d87d1cfabb0eeba7deb766",
+    "pass_sha256": "334c25f5dadc55686c96239c79d44c01ab482ff1cb030967cb1443ae5c25b342",
+    "type_pass_sha256": "c2e9bca9dac3961943ec1bddd5b21a0b2a8a7b034d6f6b76670b57487a9855ad",
+    "status": "actual original geometry data fields only; not added as selected root"
+  },
+  "prior_paid_landmark_recipe_sha256": "fac067b82e36d8eb2b35354a056d323c2be6ac35b7c080355b3fafed8b834430",
+  "actual_first_pure_row_intake_manifest": {
+    "path": "h3-dot-dp-coverage2039/fa-selected-roster-intake-source2039-v1/actual-one-row-v2-intake-source/FAScalarBool1451Rows0000N001V22039.manifest.json",
+    "sha256": "063b905deb98ddec46663133325e07d35078c3823438cf0434d8ece7baf6a6ca",
+    "original_proof_namespace": "FAScalarBool1451Rows0000N0012039",
+    "actual_original_row_not_true_guard_claim": [
+      13,
+      13,
+      35,
+      101
+    ]
+  },
+  "latest_actual_raw_data_predecessor_NOT_ADDITIONAL_DEMANDED_ROOT": {
+    "root_module": "FAV24RawOwnerDataV152039",
+    "root_fqn": "RectangularH3.FA2039S.RawOwnerData2039.grid_of_raw_data",
+    "root_object_sha256": "e06f434eb873b62023bdf17f82abbde8f523baf4c32b2559fbbada44e8f20bd0",
+    "root_source_sha256": "4c6afcde46c11ed5d4b8d391584739f9843ad1802e8b7082b6cfa0445c90a605",
+    "actual_root_status": "strict0_K0_exact_type0_no_declarations_in_type_audit",
+    "root_type_exact": "\u2200 {a b r : \u2115} (D : RawOwnerData2039 a b r) (c : \u2115) (maxArm : Fin a \u2192 \u2115) (owner : D.ownerOK), (D.toPlan owner).numericOK c maxArm \u2192 GridSpan a b c r",
+    "local_evidence": {
+      "FAV24RawOwnerDataV152039.PASS": "0a2dfd8335dd7a01602e702f758d58aa5b8619204fddfe8f0f8878e4b57de5c9",
+      "FAV24RawOwnerDataV152039.lean": "4c6afcde46c11ed5d4b8d391584739f9843ad1802e8b7082b6cfa0445c90a605",
+      "FAV24RawOwnerDataV152039.olean": "e06f434eb873b62023bdf17f82abbde8f523baf4c32b2559fbbada44e8f20bd0",
+      "FAV24RawOwnerDataV152039.strict.log": "6d81c9bb754132fca6ad409efeaab745fe39358abfb96e16dba673e601890dbb",
+      "FAV24RawOwnerDataV152039.strict.stats": "c8ae460e8ee2ad17f286f3bd643dd0662a0dad5450bae768a606d9339561c404",
+      "FAV24RawOwnerDataV152039.K.log": "385fd1cf7f506d1da540bacb6cb243402d425259c9d84e541d1aecff765f6926",
+      "FAV24RawOwnerDataV152039.K.stats": "f22ec56c862d2203c89c366786bfca08d18f6c97e97a1f1e6a72b6161cbf2ed0",
+      "CheckFAV24RawOwnerDataV152039.PASS": "5850b9128bdfd5db02bb63c5e5faa3344ee8edeac140ed62e58aef1df239bea8",
+      "CheckFAV24RawOwnerDataV152039.lean": "50d5256c806aff1b9f9e90ec4a630e10e35d7a5b186af12f99eaff669835979d",
+      "CheckFAV24RawOwnerDataV152039.stats": "1e6b49e9b6ba60d5603c9d9d113c39f76821e01b85ba506b3b1e252b10600c97",
+      "CheckFAV24RawOwnerDataV152039.log": "b5781805fbce404edbed442ebade10cb3fd6a5b95a0ae1506ccbf9addc5c6ed5"
+    }
+  },
+  "prior_packing_pure_V11_recipe_sha256": "b06af3ce68012bba67de81ce5894e8f461a7d4a5c7ba19b6d11f66efc0d2a4d0",
+  "prior_scalar_only_recipe_sha256": "fcee47290e0266fb64f693e7da88ae6fb26cfec391592e6873bbe15c8c8b2bb5",
+  "actual_pure_group_row_included": {
+    "relative_manifest": "h3-dot-dp-coverage2039/fa-selected-roster-intake-source2039-v1/actual-one-group-row-v2-intake-source/FAScalarBool329Rows0000N001V22039.manifest.json",
+    "sha256": "89962d5794eec965069a5c8cc47c14b40473de60a533510d62799ff7452d8cdf",
+    "same_original_array_proof_reuse_no_reevaluation": true
+  },
+  "accepted_original_uniform_terminal_names_excluding_F": 3899,
+  "prior_uniform_stage_plan_sha256": "eb50d9b6e1b7850c605a64cd85148a8dbbc973ad23d6a39d078416f6866c7fa6",
+  "prior_uniform_stage_list_sha256": "d271f5749fb6fc439bb11f2edaa2984c92adadc5541a03c970a410545a54d29f"
+}

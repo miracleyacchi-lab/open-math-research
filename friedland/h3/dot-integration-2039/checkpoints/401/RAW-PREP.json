@@ -1,0 +1,322 @@
+{
+  "baseF": {
+    "RectangularH3.GridSpan": {
+      "actual": "/workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/selected-finite-core-2039-v1/SelectedActualFiniteCore2039.olean",
+      "kind": "def",
+      "original": "/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/Target.olean",
+      "tag": "EXACT_LITERAL"
+    }
+  },
+  "headers_verified": 135,
+  "historical_index_identity": [
+    {
+      "path": "h3-dot-base-recovery/restore-custody/FB-helper-actual-project-declaration-index.txt",
+      "sha256": "f87e98ac52eb790b497115f66ac70800502c08c955fb05365bc9781b3b1c09ed"
+    },
+    {
+      "path": "h3-dot-base-recovery/restore-custody/FB-helper-additional-project-declaration-index.txt",
+      "sha256": "41de577ac26114290657472f45a1e55e422fd489e37528ae0d2d819325128e31"
+    },
+    {
+      "path": "h3-dot-base-recovery/restore-custody/finite-direct-supplemental-declaration-index.txt",
+      "sha256": "d3282b2c3dff570c4827c6b7ec6def0ff72579479bc0e6327975bd476171fc69"
+    }
+  ],
+  "inventory_sha256": "bf2f66be7c6c1543f5b0ac35ff3cbbe27ffc484ae6223950f65cd7c7501f1cc7",
+  "known_project_name_hits": {},
+  "missing_count": 144,
+  "pending_terminal_count": 63,
+  "raw_census_sha256": "5ffc259260aa27c57ecf2c1b5ab86b15fab95635e213d5b4ffae2e81ea03e7cb",
+  "root_names": [
+    "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.check_sound",
+    "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.grid_of_direct_row"
+  ],
+  "root_types_raw": {
+    "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.check_sound": {
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean",
+      "raw_type_first_line": "forall (T : Array.{0} RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Donor) (F : RectangularH3.FA2039S.ScalarPacketTable2039.Row), (Eq.{1} Bool (RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.check T F) Bool.true) -> (RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.valid T F)"
+    },
+    "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.grid_of_direct_row": {
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableBridgeV182039.olean",
+      "raw_type_first_line": "forall (T : Array.{0} RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Donor) (F : RectangularH3.FA2039S.ScalarPacketTable2039.Row), (RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.valid T F) -> (RectangularH3.GridSpan (RectangularH3.FA2039S.ScalarPacketTable2039.Row.a F) (RectangularH3.FA2039S.ScalarPacketTable2039.Row.b F) (RectangularH3.FA2039S.ScalarPacketTable2039.Row.c F) (RectangularH3.FA2039S.ScalarPacketTable2039.Row.r F))"
+    }
+  },
+  "selected": {
+    "RectangularH3.FA2039S.RawOwnerPlan2039.RawDirectReceiverGate": {
+      "kind": "inductive",
+      "norm": "RectangularH3.FA2039S.RawOwnerPlan2039.RawDirectReceiverGate",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24DirectSeatPlanV162039.olean"
+    },
+    "RectangularH3.FA2039S.RawOwnerPlan2039.RawDirectReceiverGate.assign": {
+      "kind": "def",
+      "norm": "RectangularH3.FA2039S.RawOwnerPlan2039.RawDirectReceiverGate.assign",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24DirectSeatPlanV162039.olean"
+    },
+    "RectangularH3.FA2039S.RawOwnerPlan2039.RawDirectReceiverGate.cap": {
+      "kind": "theorem",
+      "norm": "RectangularH3.FA2039S.RawOwnerPlan2039.RawDirectReceiverGate.cap",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24DirectSeatPlanV162039.olean"
+    },
+    "RectangularH3.FA2039S.RawOwnerPlan2039.RawDirectReceiverGate.enough": {
+      "kind": "theorem",
+      "norm": "RectangularH3.FA2039S.RawOwnerPlan2039.RawDirectReceiverGate.enough",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24DirectSeatPlanV162039.olean"
+    },
+    "RectangularH3.FA2039S.RawOwnerPlan2039.RawDirectReceiverGate.fit": {
+      "kind": "theorem",
+      "norm": "RectangularH3.FA2039S.RawOwnerPlan2039.RawDirectReceiverGate.fit",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24DirectSeatPlanV162039.olean"
+    },
+    "RectangularH3.FA2039S.RawOwnerPlan2039.RawDirectReceiverGate.fixedBound": {
+      "kind": "theorem",
+      "norm": "RectangularH3.FA2039S.RawOwnerPlan2039.RawDirectReceiverGate.fixedBound",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24DirectSeatPlanV162039.olean"
+    },
+    "RectangularH3.FA2039S.RawOwnerPlan2039.RawDirectReceiverGate.maxArm": {
+      "kind": "def",
+      "norm": "RectangularH3.FA2039S.RawOwnerPlan2039.RawDirectReceiverGate.maxArm",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24DirectSeatPlanV162039.olean"
+    },
+    "RectangularH3.FA2039S.RawOwnerPlan2039.RawDirectReceiverGate.mk": {
+      "kind": "ctor",
+      "norm": "RectangularH3.FA2039S.RawOwnerPlan2039.RawDirectReceiverGate.mk",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24DirectSeatPlanV162039.olean"
+    },
+    "RectangularH3.FA2039S.RawOwnerPlan2039.RawDirectReceiverGate.sizes": {
+      "kind": "theorem",
+      "norm": "RectangularH3.FA2039S.RawOwnerPlan2039.RawDirectReceiverGate.sizes",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24DirectSeatPlanV162039.olean"
+    },
+    "RectangularH3.FA2039S.RawOwnerPlan2039.RawDirectReceiverGate.weightCap": {
+      "kind": "theorem",
+      "norm": "RectangularH3.FA2039S.RawOwnerPlan2039.RawDirectReceiverGate.weightCap",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24DirectSeatPlanV162039.olean"
+    },
+    "RectangularH3.FA2039S.RawOwnerPlan2039.grid_of_direct_owner_plan": {
+      "kind": "theorem",
+      "norm": "RectangularH3.FA2039S.RawOwnerPlan2039.grid_of_direct_owner_plan",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24DirectSeatPlanV162039.olean"
+    },
+    "RectangularH3.FA2039S.RawOwnerPlan2039.packingDirect": {
+      "kind": "def",
+      "norm": "RectangularH3.FA2039S.RawOwnerPlan2039.packingDirect",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24DirectSeatPlanV162039.olean"
+    },
+    "RectangularH3.FA2039S.RawOwnerPlan2039.packingDirect._proof_1": {
+      "kind": "theorem",
+      "norm": "RectangularH3.FA2039S.RawOwnerPlan2039.packingDirect._proof_1",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24DirectSeatPlanV162039.olean"
+    },
+    "RectangularH3.FA2039S.RawOwnerPlan2039.packingDirect._proof_2": {
+      "kind": "theorem",
+      "norm": "RectangularH3.FA2039S.RawOwnerPlan2039.packingDirect._proof_2",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24DirectSeatPlanV162039.olean"
+    },
+    "RectangularH3.FA2039S.RawOwnerPlan2039.packingDirect._proof_3": {
+      "kind": "theorem",
+      "norm": "RectangularH3.FA2039S.RawOwnerPlan2039.packingDirect._proof_3",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24DirectSeatPlanV162039.olean"
+    },
+    "RectangularH3.FA2039S.RawOwnerPlan2039.packingDirect._proof_4": {
+      "kind": "theorem",
+      "norm": "RectangularH3.FA2039S.RawOwnerPlan2039.packingDirect._proof_4",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24DirectSeatPlanV162039.olean"
+    },
+    "RectangularH3.FA2039S.RawOwnerPlan2039.packingDirect._proof_5": {
+      "kind": "theorem",
+      "norm": "RectangularH3.FA2039S.RawOwnerPlan2039.packingDirect._proof_5",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24DirectSeatPlanV162039.olean"
+    },
+    "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Donor": {
+      "kind": "inductive",
+      "norm": "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Donor",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean"
+    },
+    "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Donor.M": {
+      "kind": "def",
+      "norm": "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Donor.M",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean"
+    },
+    "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Donor.d": {
+      "kind": "def",
+      "norm": "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Donor.d",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean"
+    },
+    "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Donor.groups": {
+      "kind": "def",
+      "norm": "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Donor.groups",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean"
+    },
+    "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Donor.mk": {
+      "kind": "ctor",
+      "norm": "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Donor.mk",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean"
+    },
+    "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Packet": {
+      "kind": "inductive",
+      "norm": "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Packet",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean"
+    },
+    "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Packet.k": {
+      "kind": "def",
+      "norm": "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Packet.k",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean"
+    },
+    "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Packet.mask": {
+      "kind": "def",
+      "norm": "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Packet.mask",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean"
+    },
+    "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Packet.mk": {
+      "kind": "ctor",
+      "norm": "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Packet.mk",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean"
+    },
+    "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Packet.n": {
+      "kind": "def",
+      "norm": "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Packet.n",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean"
+    },
+    "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Packet.q": {
+      "kind": "def",
+      "norm": "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Packet.q",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean"
+    },
+    "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Packet.seatA": {
+      "kind": "def",
+      "norm": "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Packet.seatA",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean"
+    },
+    "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Packet.seatB": {
+      "kind": "def",
+      "norm": "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Packet.seatB",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean"
+    },
+    "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.check": {
+      "kind": "def",
+      "norm": "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.check",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean"
+    },
+    "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.check_sound": {
+      "kind": "theorem",
+      "norm": "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.check_sound",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean"
+    },
+    "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.directSeatsOK": {
+      "kind": "def",
+      "norm": "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.directSeatsOK",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean"
+    },
+    "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.donor": {
+      "kind": "def",
+      "norm": "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.donor",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean"
+    },
+    "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.packet": {
+      "kind": "def",
+      "norm": "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.packet",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean"
+    },
+    "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.raw": {
+      "kind": "def",
+      "norm": "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.raw",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean"
+    },
+    "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.seatNat": {
+      "kind": "def",
+      "norm": "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.seatNat",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean"
+    },
+    "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.valid": {
+      "kind": "def",
+      "norm": "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.valid",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean"
+    },
+    "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.grid_of_direct_row": {
+      "kind": "theorem",
+      "norm": "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.grid_of_direct_row",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableBridgeV182039.olean"
+    },
+    "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.instDecidableDirectSeatsOK": {
+      "kind": "def",
+      "norm": "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.instDecidableDirectSeatsOK",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean"
+    },
+    "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.instDecidableValid": {
+      "kind": "def",
+      "norm": "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.instDecidableValid",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean"
+    },
+    "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.instInhabitedDonor": {
+      "kind": "def",
+      "norm": "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.instInhabitedDonor",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean"
+    },
+    "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.instInhabitedDonor.default": {
+      "kind": "def",
+      "norm": "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.instInhabitedDonor.default",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean"
+    },
+    "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.instInhabitedPacket": {
+      "kind": "def",
+      "norm": "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.instInhabitedPacket",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean"
+    },
+    "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.instInhabitedPacket.default": {
+      "kind": "def",
+      "norm": "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.instInhabitedPacket.default",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean"
+    },
+    "RectangularH3.FA2039S.paddedWeight_actualAssignment2039": {
+      "kind": "theorem",
+      "norm": "RectangularH3.FA2039S.paddedWeight_actualAssignment2039",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24DirectSeatPlanV162039.olean"
+    },
+    "RectangularH3.FA2039S.seatEmbeddingPermutation2039": {
+      "kind": "theorem",
+      "norm": "RectangularH3.FA2039S.seatEmbeddingPermutation2039",
+      "provider": "/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24SeatEmbeddingPermutation2039.olean"
+    }
+  },
+  "selected_count": 47,
+  "status": "SOURCE ONLY exact raw census metadata; actual terminal comparisons and generated raw graph not yet sealed; actual imported ext preflight mandatory",
+  "suspicious_project_prefix_unresolved": [],
+  "terminal_groups": [
+    {
+      "actual_object_relative": "h3-dot-integration-verified/fa-uniform-selected-stage001-2039-v1/SelectedActualFAUniformStage0012039.olean",
+      "actual_object_sha256": "c1b506f7ba84dc3c4510d0b55226e5410b57d9f707aa70607d7a26cf6bf48567",
+      "map": "terminal-01.compare.tsv",
+      "map_sha256": "9f7295dce28194eff6ef558e4f9ff61cfbcae14580a7dcfa0c4f38d23fd913b9",
+      "names": 2
+    },
+    {
+      "actual_object_relative": "h3-dot-integration-verified/fa-uniform-selected-stage002-2039-v1/SelectedActualFAUniformStage0022039.olean",
+      "actual_object_sha256": "1918a451c6e33b290a1a746c98c10298f3fe7e6fee59bc709b516807197c719b",
+      "map": "terminal-02.compare.tsv",
+      "map_sha256": "9d6c95db6eda2f0145ff530e8e121eb6d4674da2fc9e49a236582d52cf3a1e2e",
+      "names": 5
+    },
+    {
+      "actual_object_relative": "h3-dot-integration-verified/fa-uniform-selected-stage003-2039-v1/SelectedActualFAUniformStage0032039.olean",
+      "actual_object_sha256": "4f3dff370566a513c1d80bc3575f528203863b851f1d50282f6228b1a5d59108",
+      "map": "terminal-03.compare.tsv",
+      "map_sha256": "becb7b1cd1b6bd56ede58fac622b6fac27af7603db64947550c1279fb461bc09",
+      "names": 23
+    },
+    {
+      "actual_object_relative": "h3-dot-integration-verified/fa-uniform-selected-stage004-2039-v1/SelectedActualFAUniformStage0042039.olean",
+      "actual_object_sha256": "ff414ead8115ef37507ebf36053e1fce86ab8f3f311c9dd8052a747f117d8d3c",
+      "map": "terminal-04.compare.tsv",
+      "map_sha256": "75439d0e847fa6dda4b8f753e008aa33d8bbabb1436b8c83477a96ae1f50881b",
+      "names": 26
+    },
+    {
+      "actual_object_relative": "h3-dot-integration-verified/fa-uniform-selected-stage005-2039-v1/SelectedActualFAUniformStage0052039.olean",
+      "actual_object_sha256": "245d0c4155277cf6b4890b508e87e2d1ad5c997d82adf870246bea3213cbe6d4",
+      "map": "terminal-05.compare.tsv",
+      "map_sha256": "cfc8efa32c5ada93cfb7cbd45a07084d74e38a274d01511ae74246940c9f94a7",
+      "names": 7
+    }
+  ],
+  "unreached_provider_conflicts": 0
+}
