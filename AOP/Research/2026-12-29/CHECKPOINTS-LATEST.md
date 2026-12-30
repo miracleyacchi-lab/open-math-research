@@ -521,3 +521,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0429 9897099105b6c59d9b694588059c0440c4adb7e1 18/18 exact; 0430 fixed W reserve seam and symbolic local packet source candidates.
 
 - 0430 0aeb7508f3c2fa3d6eba6282a15a5d331150ea5b 16/16 exact; 0431 immutable N1 no-slack finite pole clarification.
+
+- 0431 58f1931b9f4edd101d51f377d3834d8228b37321 14/14 exact; 0432 FINAL min3 N1 no-slack actual joint rank, exact fixed W seam candidate.
