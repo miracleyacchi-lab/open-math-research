@@ -278,3 +278,7 @@ e44cb0a183ae433784459f02fd4cc131934e124c
 - 0547 ee12aa70ce990d522d345c1f0fd9837c41ed6ba3 18/18 exact; 0548 
 ### 0548 — LANDMARK FINAL all normalized LOWER criticals low short 3≤P≤C,C≥4,Q≥C+2 by actual observable adaptation; upper separate. Exact GF1009 universal quartic-tail coefficient base determinant463 independently replayed, algebra seed only. Math audit PASS, no universal/Lean.
 
+
+- 0548 911e16dae571da8ea713683b10543ab5c570ae85 20/20 exact; 0549 
+### 0549 — LANDMARK FINAL min3 true BOTH adjacent critical ranks eventually every compact sorted aspect (11/10,8/7), includes exact former 8/7 and moving seam. Actual transposed base+3 residual poles, four-eval low-degree relation + exact coefficient seed, long7 literal reserve and real E Schur. Combined compact (11/10,2) all ranks. Independent scope PASS; 11/10/2 endpoints/near square remain.
+

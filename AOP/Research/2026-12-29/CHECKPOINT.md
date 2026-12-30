@@ -1,3 +1,3 @@
-# Checkpoint 0548
+# Checkpoint 0549
 
-### 0548 — LANDMARK FINAL all normalized LOWER criticals low short 3≤P≤C,C≥4,Q≥C+2 by actual observable adaptation; upper separate. Exact GF1009 universal quartic-tail coefficient base determinant463 independently replayed, algebra seed only. Math audit PASS, no universal/Lean.
+### 0549 — LANDMARK FINAL min3 true BOTH adjacent critical ranks eventually every compact sorted aspect (11/10,8/7), includes exact former 8/7 and moving seam. Actual transposed base+3 residual poles, four-eval low-degree relation + exact coefficient seed, long7 literal reserve and real E Schur. Combined compact (11/10,2) all ranks. Independent scope PASS; 11/10/2 endpoints/near square remain.
