@@ -1,3 +1,3 @@
-# Checkpoint 0464
+# Checkpoint 0465
 
-### 0464 — FINAL independent root PASS n2,A≥4 all compact λ∈(3/2,∞), generic pair-support quotient elementary lemma for arbitrary L, actual degree-one double collision, moment-only and small literal t. FINAL actual partial mixed group structural theorem under private-baseline LL slot gate, all eight sign allocations independently replay/Hall check; C5 M48 P12Q36 t≥45, M64 P16Q48 t≥60; C6 M30 P7Q23 t≥33,P12Q18 t≥44, all ranks. No general primitive feasibility. Dense n2 λ>1, intermediate divisibility removal, σ=1 and A2 floor candidates not accepted yet.
+### 0465 — FINAL independent root PASS scalar low σ=1 exact q=kS+1 fixed k≥3, actual growing U core factor, Y≥2,W→∞,D=o(b), all appended widths fixed p. Actual nonpure relation sums of private pure pairs, genuine bank sections and growing physical B reserve R=o(b),R W≫b removes W/b assumption. No bounded actual U or k2 yet. New n2 dense relations λ>1, A2 grouped floor, nested multiple partial groups frozen candidates pending audit. No universal theorem.
