@@ -365,3 +365,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0352 6910d475d7ac4f1399315e8578fb807004ae7963 32/32 readback. 0353 independent actual nonperfect cross-B and many-owner relative proofs, correlated target correction.
 
 - 0353 cc8ea4a9211c68d93a8322447754e0fd0b0e3394 18/18 readback. 0354 independently audited growing-k comparable three-base all remainder interval, new physical transfer candidates.
+
+- 0354 a93edc0a6ebb14cbf94e183364197171d7c82bbd 20/20 readback. 0355 exact actual square Schur transfer independent, low/mid and density candidates.
