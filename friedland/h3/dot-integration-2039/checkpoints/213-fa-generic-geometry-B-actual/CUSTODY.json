@@ -1,0 +1,72 @@
+{
+  "status": "ACCEPTED exact original generic geometry stage B; no overall grid or uniform FA closure",
+  "object_sha256": "8b1876c215d13d52ff3b19c656b28c16a53c60fddfab8fa4be305ddd2efc606f",
+  "accepted_manifest_sha256": "5ce1da271091abb6be7fd3d77fb593a53af65bb8b921bfa2c73f647af94a6978",
+  "new_selected_count": 62,
+  "generated_extra_count": 1,
+  "actual_raw_nonrec_exact_count": 61,
+  "selected_recursor_kernel_postcheck": [
+    "RectangularH3.FA2039S.SlotRecipe2039.rec"
+  ],
+  "literal_original_roots": [
+    "RectangularH3.FA2039S.actual_seat_quotient2039",
+    "RectangularH3.FA2039S.baseline_kernels2039",
+    "RectangularH3.FA2039S.cyclicCancelOfOwner2039",
+    "RectangularH3.FA2039S.grid_of_cyclicLimit2039",
+    "RectangularH3.FA2039S.normLead_equal2039",
+    "RectangularH3.FA2039S.normLead_strict2039",
+    "RectangularH3.FA2039S.normalizedKernel_scale_unique2039",
+    "RectangularH3.FA2039S.packetComplementUnit2039",
+    "RectangularH3.FA2039S.packetLeading2039",
+    "RectangularH3.FA2039S.packetSlopePair2039",
+    "RectangularH3.FA2039S.rawSeatChain2039",
+    "RectangularH3.FA2039S.rawSeat_path_property2039",
+    "RectangularH3.FA2039S.receiver_of_true_seats2039",
+    "RectangularH3.FA2039S.receiver_start2039"
+  ],
+  "measurements": {
+    "strict": {
+      "s": 13.236,
+      "peak_kib": 3710396
+    },
+    "K": {
+      "s": 5.473,
+      "peak_kib": 3100040
+    },
+    "type": {
+      "s": 3.631,
+      "peak_kib": 3497128
+    },
+    "type_K": {
+      "s": 4.029,
+      "peak_kib": 3100484
+    },
+    "raw": {
+      "s": 0.802,
+      "peak_kib": 558020
+    }
+  },
+  "parents": {
+    "H3_Dot_FA1335GenericGeometry170Source2039.zip": {
+      "sha256": "c185626e99343b006af88e4367594063c62e95d03f35d4bdec6545aebe33095b",
+      "bytes": 27187
+    },
+    "H3_Dot_FA1335GenericGeometry170RunnerV2CustodySource2039.zip": {
+      "sha256": "8f7447b27d95be9431bff6f225bc5faa5c70210b60f3f440834d8542134e29e2",
+      "bytes": 4724
+    },
+    "H3_Dot_FA1335GenericPacketCoreAccepted2039.zip": {
+      "sha256": "9e9337df7507d9e216d97e1f8a6854c5c1a957f1cb2fa520a8144d932152b218",
+      "bytes": 502283
+    },
+    "H3_Dot_FA1335RateSupport57Accepted2039.zip": {
+      "sha256": "07f5e8a051797cd87b04ad000c8a339024871d6749c04ba779ab8b604e376827",
+      "bytes": 102257
+    },
+    "H3_Dot_FA1335GenericGeometryAAccepted2039.zip": {
+      "sha256": "bf07b0606ffaa8ba54a6d0a8f1e7f9b4b2690a6bef345040b34724d5f7d4859d",
+      "bytes": 569806
+    }
+  },
+  "restore": "Verify archive MANIFEST and accepted stage manifest; restore accepted/ into this stage workdir, parents exact accepted objects and prior source manifests separately. No proof replay merely for custody. Future uniform selected transfer must verify actual same old original terminal levels/type/value or generated recursor exact/defeq, preserve all literal guards."
+}

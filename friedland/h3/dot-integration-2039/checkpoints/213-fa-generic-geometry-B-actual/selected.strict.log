@@ -1,0 +1,157 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M6000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 --run BuildSelectedFA1335Diagnostic2039.lean SelectedActualFA1335GenericGeometryB2039 /workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa1335-generic-geometry-B-2039-v1/roots.txt /workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa1335-generic-geometry-B-2039-v1/providers.absolute.txt /workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa1335-generic-geometry-B-2039-v1/imports.txt /workspace/scratch/2ad3bf610b58/h3-dot-fa-graft2039/FA1335-graft-external-candidates.txt /workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa1335-generic-geometry-B-2039-v1/expected-new.txt /workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa1335-generic-geometry-B-2039-v1/generated-extras.txt
+STANDARD/APPROVED SELECTED IMPORTS 1
+EXTERNAL NAME PREFLIGHT total=1050 present=1050 missing=0
+RAW CANDIDATES 152, roots 14
+PREFLIGHT selected=62 actual_imported=616 missing=0
+STAGE EXACT PREFLIGHT expected=62 generated_extras=1 normalized_unique=63
+CHOSEN RAW RectangularH3.FA2039S.RawSeatState2039.far : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24RawSeatChain2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.normLead2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24LeadingModes2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.packetComplementUnit2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24CofactorKernelMatch2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.packetSlope2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24PacketLeading2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.RawSeatState2039.raw : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24RawSeatChain2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.normLead_strict2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24LeadingModes2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.SlotRecipe2039.pivot_entry : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24SlotRecipes2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.actual_seat_lifts2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24SeatLifts2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.ownerActiveRecipes2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24SlotRecipes2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.actual_seat_quotient2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24SeatLifts2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.baseTangentFA2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24CyclicKernel2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.baseline_kernels2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24BaselineKernel2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.packetVel2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24PacketLeading2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.SlotRecipe2039.rec : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24SlotRecipes2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.SlotRecipe2039.row : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24SlotRecipes2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.RawSeatState2039.slots : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24RawSeatChain2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.receiver_start2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24InitialReceiver2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.RawSeatState2039.mark : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24RawSeatChain2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.normalizedKernel2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24SlotRecipes2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.slotMatrix_surj2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24SlotRecipes2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.packetLead2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24PacketLeading2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.SlotRecipe2039.casesOn : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24SlotRecipes2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.grid_of_cyclicLimit2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24LimitKernel2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.normalizedKernel2039._proof_1 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24SlotRecipes2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.SlotRecipe2039.single : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24SlotRecipes2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.cancelCoeff2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24Cancel2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.SlotRecipe2039.pivot : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24SlotRecipes2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.rawSeat_path_property2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24RawSeatChain2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.packetLeadRow2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24PacketLeading2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.cancelCoeff2039._sparseCasesOn_1 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24Cancel2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.box_vecMul_right2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24BaselineKernel2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.standardRows2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24InitialReceiver2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.rawSeatChain2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24RawSeatChain2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.box_add_left2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24BaselineKernel2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.RawSeatState2039.Y : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24RawSeatChain2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.SlotRecipe2039.pivot.match_1 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24SlotRecipes2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.slotMatrix2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24SlotRecipes2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.normLead_strict2039._proof_1_1 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24LeadingModes2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.RawSeatState2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24RawSeatChain2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.standardRows_surj2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24InitialReceiver2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.rawSeatStep2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24RawSeatChain2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.normLead_equal2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24LeadingModes2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.SlotRecipe2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24SlotRecipes2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.normalizedKernel2039_valid : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24SlotRecipes2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.SlotRecipe2039.kernel : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24SlotRecipes2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.cyclicCancelOfOwner2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24Cancel2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.packetLeading2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24PacketLeading2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.receiver_block_of_boxes2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ReceiverRank2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.baseTangentFA2039.eq_1 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24CyclicKernel2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.box_vecMul_left2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24BaselineKernel2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.cross_group_slopes_separate2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24PacketRates2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.affine41FA2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24CyclicKernel2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.receiver_of_true_seats2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ReceiverRank2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.RawSeatState2039.mk : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24RawSeatChain2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.grid_of_cyclicKernel2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24CyclicKernel2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.spark_far2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24InitialReceiver2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.normalizedKernel_scale_unique2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24CofactorKernelMatch2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.adjacent_owner_cover2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24InitialReceiver2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.RawSeatState2039.rawRank : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24RawSeatChain2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.cancelCoeff2039.match_1 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24Cancel2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.SlotRecipe2039.compatible : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24SlotRecipes2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.packetSlopePair2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24PacketLeading2039.olean)
+ROOT RectangularH3.FA2039S.actual_seat_quotient2039
+verified RectangularH3.FA2039S.actual_seat_lifts2039
+verified RectangularH3.FA2039S.standardRows2039
+verified RectangularH3.FA2039S.standardRows_surj2039
+verified RectangularH3.FA2039S.actual_seat_quotient2039
+ROOT RectangularH3.FA2039S.baseline_kernels2039
+verified RectangularH3.FA2039S.box_vecMul_right2039
+verified RectangularH3.FA2039S.box_add_left2039
+verified RectangularH3.FA2039S.box_vecMul_left2039
+verified RectangularH3.FA2039S.adjacent_owner_cover2039
+verified RectangularH3.FA2039S.baseline_kernels2039
+ROOT RectangularH3.FA2039S.cyclicCancelOfOwner2039
+verified RectangularH3.FA2039S.baseTangentFA2039
+verified RectangularH3.FA2039S.cancelCoeff2039._sparseCasesOn_1
+verified RectangularH3.FA2039S.cancelCoeff2039.match_1
+verified RectangularH3.FA2039S.cancelCoeff2039
+verified RectangularH3.FA2039S.cyclicCancelOfOwner2039
+ROOT RectangularH3.FA2039S.grid_of_cyclicLimit2039
+verified RectangularH3.FA2039S.baseTangentFA2039.eq_1
+verified RectangularH3.FA2039S.affine41FA2039
+verified RectangularH3.FA2039S.grid_of_cyclicKernel2039
+verified RectangularH3.FA2039S.grid_of_cyclicLimit2039
+ROOT RectangularH3.FA2039S.normLead_equal2039
+verified RectangularH3.FA2039S.normLead2039
+verified RectangularH3.FA2039S.normLead_equal2039
+ROOT RectangularH3.FA2039S.normLead_strict2039
+verified RectangularH3.FA2039S.normLead_strict2039._proof_1_1
+verified RectangularH3.FA2039S.normLead_strict2039
+ROOT RectangularH3.FA2039S.normalizedKernel_scale_unique2039
+verified RectangularH3.FA2039S.normalizedKernel2039._proof_1
+verified RectangularH3.FA2039S.normalizedKernel2039
+verified RectangularH3.FA2039S.normalizedKernel2039_valid
+verified RectangularH3.FA2039S.normalizedKernel_scale_unique2039
+ROOT RectangularH3.FA2039S.packetComplementUnit2039
+verified RectangularH3.FA2039S.packetComplementUnit2039
+ROOT RectangularH3.FA2039S.packetLeading2039
+verified RectangularH3.FA2039S.packetSlope2039
+verified RectangularH3.FA2039S.packetVel2039
+verified RectangularH3.FA2039S.packetLeadRow2039
+verified RectangularH3.FA2039S.packetLead2039
+verified RectangularH3.FA2039S.packetLeading2039
+ROOT RectangularH3.FA2039S.packetSlopePair2039
+verified RectangularH3.FA2039S.cross_group_slopes_separate2039
+verified RectangularH3.FA2039S.packetSlopePair2039
+ROOT RectangularH3.FA2039S.rawSeatChain2039
+verified RectangularH3.FA2039S.RawSeatState2039
+verified RectangularH3.FA2039S.RawSeatState2039.Y
+verified RectangularH3.FA2039S.RawSeatState2039.far
+verified RectangularH3.FA2039S.RawSeatState2039.raw
+verified RectangularH3.FA2039S.RawSeatState2039.slots
+verified RectangularH3.FA2039S.RawSeatState2039.mark
+verified RectangularH3.FA2039S.SlotRecipe2039
+verified RectangularH3.FA2039S.SlotRecipe2039.casesOn
+verified RectangularH3.FA2039S.SlotRecipe2039.pivot.match_1
+verified RectangularH3.FA2039S.SlotRecipe2039.pivot
+verified RectangularH3.FA2039S.SlotRecipe2039.row
+verified RectangularH3.FA2039S.slotMatrix2039
+verified RectangularH3.FA2039S.SlotRecipe2039.compatible
+verified RectangularH3.FA2039S.SlotRecipe2039.pivot_entry
+verified RectangularH3.FA2039S.slotMatrix_surj2039
+verified RectangularH3.FA2039S.ownerActiveRecipes2039
+verified RectangularH3.FA2039S.RawSeatState2039.rawRank
+verified RectangularH3.FA2039S.rawSeatStep2039
+verified RectangularH3.FA2039S.rawSeatChain2039
+ROOT RectangularH3.FA2039S.rawSeat_path_property2039
+verified RectangularH3.FA2039S.rawSeat_path_property2039
+ROOT RectangularH3.FA2039S.receiver_of_true_seats2039
+verified RectangularH3.FA2039S.receiver_block_of_boxes2039
+verified RectangularH3.FA2039S.receiver_of_true_seats2039
+ROOT RectangularH3.FA2039S.receiver_start2039
+verified RectangularH3.FA2039S.spark_far2039
+verified RectangularH3.FA2039S.receiver_start2039
+STAGE EXACT POSTCHECK expected=62 generated_extras=1
+AXIOMS RectangularH3.FA2039S.actual_seat_quotient2039 #[propext, Classical.choice, Quot.sound]
+AXIOMS RectangularH3.FA2039S.baseline_kernels2039 #[propext, Classical.choice, Quot.sound]
+AXIOMS RectangularH3.FA2039S.cyclicCancelOfOwner2039 #[propext, Classical.choice, Quot.sound]
+AXIOMS RectangularH3.FA2039S.grid_of_cyclicLimit2039 #[propext, Classical.choice, Quot.sound]
+AXIOMS RectangularH3.FA2039S.normLead_equal2039 #[propext, Classical.choice, Quot.sound]
+AXIOMS RectangularH3.FA2039S.normLead_strict2039 #[propext, Classical.choice, Quot.sound]
+AXIOMS RectangularH3.FA2039S.normalizedKernel_scale_unique2039 #[propext, Classical.choice, Quot.sound]
+AXIOMS RectangularH3.FA2039S.packetComplementUnit2039 #[propext, Classical.choice, Quot.sound]
+AXIOMS RectangularH3.FA2039S.packetLeading2039 #[propext, Classical.choice, Quot.sound]
+AXIOMS RectangularH3.FA2039S.packetSlopePair2039 #[propext, Classical.choice, Quot.sound]
+AXIOMS RectangularH3.FA2039S.rawSeatChain2039 #[propext, Classical.choice, Quot.sound]
+AXIOMS RectangularH3.FA2039S.rawSeat_path_property2039 #[propext, Classical.choice, Quot.sound]
+AXIOMS RectangularH3.FA2039S.receiver_of_true_seats2039 #[propext, Classical.choice, Quot.sound]
+AXIOMS RectangularH3.FA2039S.receiver_start2039 #[propext, Classical.choice, Quot.sound]
+MODULE SAVED SelectedActualFA1335GenericGeometryB2039; independent K required, no new mathematical closure.
+monitored_exit=0 elapsed_s=13.236 peak_rss_kib=3710396 proc_sample_kib=3710396 rusage_peak_kib=3710396 user_s=9.409 system_s=3.650
