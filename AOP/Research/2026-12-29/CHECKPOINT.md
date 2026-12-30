@@ -1,3 +1,3 @@
-# Checkpoint 0450
+# Checkpoint 0451
 
-### 0450 — FINAL independent mathematical PASS actual no-dummy high-high tree surjection, root LL slot packing and exact signed-window synthesis. At normalized density (fixed core, Qt, Pt), P+Q=M, P,Q≥C+1, all integer t≥L, both critical signs under D≥C and signed windows; all equal P=Q with C≥2, every eligible C=2,3, and all C=4 profiles except M18/P7/Q11 (D=2), exact arithmetic witnesses table. Not arbitrary fixed-core shapes or D<C. New full nearhalf λ>1 remains candidate.
+### 0451 — FINAL independent root PASS tiny-low transposed bank linear-fraction addendum: α=2/(1+ρ), limsup σ/d<min(α/4,2(1−α)/3), true adjacent mixed signs separately. Strict room, no equality or larger σ. Stronger full nearhalf λ>1 structured relation determinant-slot-scalar source preserved candidate, independent audit underway.
