@@ -1,0 +1,9 @@
+import FiniteV4GeometryFromOrbit2039V4
+#check @RectangularH3.DotFiniteNarrow2039.v4_geometry_of_orbit2039
+#print axioms RectangularH3.DotFiniteNarrow2039.v4_geometry_of_orbit2039
+#check @RectangularH3.DotFiniteNarrow2039.v4_grid_25_125_of_orbit2039
+#print axioms RectangularH3.DotFiniteNarrow2039.v4_grid_25_125_of_orbit2039
+#check @RectangularH3.DotFiniteNarrow2039.v4_grid_25_124_of_orbit2039
+#print axioms RectangularH3.DotFiniteNarrow2039.v4_grid_25_124_of_orbit2039
+#check @RectangularH3.DotFiniteNarrow2039.v4_grid_27_154_of_orbit2039
+#print axioms RectangularH3.DotFiniteNarrow2039.v4_grid_27_154_of_orbit2039
