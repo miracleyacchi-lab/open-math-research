@@ -195,3 +195,7 @@ Small C2/3 106 reported finite actual ranks and C≥4 refined arithmetic + four 
 - 0596 97fe4aa821c85be3e4cf87b9f4a8f1d9fd8055da 26/26 exact; 0597
 ### 0597 — all-second lone-binary high strip final and actual A3 all integer tails
 All (2,a,b,c) a≥4,b≥a,c≥M′ exact high classification with refined Hessian bad-locus dimension, two perfect proofs and two small independent ranks. Actual A3 extreme compact(2,3), W0→∞,D=o b all fixed-p widths/all gcd, including bounded/near-period tail via exact finite mixed transfer. No universal AOP or Lean.
+
+- 0597 cddeabf9cc1302765bff743b1c570e78b675865d 26/26 exact recovered SHA11/11; 0598
+### 0598 — high-degree strict upper D1 actual donor repair; coordinate low-degree method obstruction
+Actual same-color donor swap with mandatory image precision, gains exact kernel projection dimension and all strict upper C≥3 (literal high P,Q), combines prior D≥2. C2 W222 two architecture exceptions not declared defects. Separate true hidden-capacity limitation of coordinate first-order method for low P, motivates higher order. No universal AOP or Lean.
