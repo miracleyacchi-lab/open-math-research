@@ -1,0 +1,16 @@
+FAR5RestrictedArmAndStageProductsVR6MinBCMStageBlock2039.lean:85:18: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?n + (?m + ?k)
+in the target expression
+  lo * d + ↑v.1 * d + ↑v.2 = lo * d + ↑z
+
+q d lo hi : ℕ
+h : hi ≤ q
+hd : 0 < d
+z : Fin ((hi - lo) * d)
+v : Fin (hi - lo) × Fin d := (blockEquiv (hi - lo) d hd).symm z
+he : ↑v.1 * d + ↑v.2 = ↑z
+⊢ lo * d + ↑v.1 * d + ↑v.2 = lo * d + ↑z
+'FACombo.R5.RestrictedRadialChart.armProjectedRestrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FACombo.R5.RestrictedRadialChart.selectedArmProjected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FACombo.R5.stageProduct_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FACombo.R5.bandColumnOffset' depends on axioms: [propext, sorryAx, Quot.sound]
