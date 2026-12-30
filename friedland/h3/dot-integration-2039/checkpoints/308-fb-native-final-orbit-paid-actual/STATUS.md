@@ -1,0 +1,7 @@
+# Actual final QR native conditional chain (2039)
+Actual B2 V27 object SHA ec0238d743e2fc4363b2807654e09c44fc195bc58af90dc8c1bcc466383c4f39, accepted manifest SHA205b05246264ca4950935ca447cbbcf1721ad9dcce61db0c24ce46669499b93c. Exact source/header unchanged except cert local proof corrections; final assembly imports exact accepted V27. Source and independent type audit changes solely import lines, exact before/after SHA in actual/exact-import-convergence.txt.
+All three actual modules strict/type/K/typeK exit0, five theorem bodies standard3:
+- `qrNativeSummedSamePeakOfOffer2039`: original same physical profile, true native arm+cycle and summed B2 produce necessary scalar record; still conditional on genuine original orbit offer.
+- `qrNativeSummedRecordOfOrbit2039`, `grid_of_qr_native_orbit2039`: exact original orbit offer plus literal scalar/size gates imply exact original expected-rank GridSpan, same profile.
+- `qrNativeGuardedGeometry_of_orbit2039`, `qrNativeRosterPaid_of_orbits2039`: original seven guards and actual literal window/high-rank identity, checked scalar row gate and real original per-key all-q offer imply exact direct paid row coverage. Geometry cannot be supplied by a numerical roster.
+Strict times4.819/4.431/3.810s, peaks3535792/3536452/3539464KiB. No literal596 data, no shard evaluation, no true physical offer supplied, no claim of actual FA/FB/F1275/H3 closure. All scalar & chart consumer proof structure now accepted; remaining actual broad physical offer producer and literal scalar gate checks/coverage separate. No U2 work.
