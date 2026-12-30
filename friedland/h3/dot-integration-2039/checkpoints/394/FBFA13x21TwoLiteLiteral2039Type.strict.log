@@ -1,0 +1,12 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4800 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o FBFA13x21TwoLiteLiteral2039Type.olean FBFA13x21TwoLiteLiteral2039Type.lean
+twoLite13x21_152_actual2039 : TwoLite40.accept 13 21 8
+twoLite13x21_154_actual2039 : TwoLite40.accept 13 21 9
+twoLite13x21OldSound2039 : ∀ (x : RankRow2039), twoLite13x21OldHit2039 x = true → ¬ExactRowGuard2039 PostDPFA2039 x
+'RectangularH3.DotFiniteNarrow2039.twoLite13x21_152_actual2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.twoLite13x21_154_actual2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.twoLite13x21OldSound2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=0 elapsed_s=3.216 peak_rss_kib=3485620 proc_sample_kib=3471388 rusage_peak_kib=3485620 user_s=2.120 system_s=0.950
