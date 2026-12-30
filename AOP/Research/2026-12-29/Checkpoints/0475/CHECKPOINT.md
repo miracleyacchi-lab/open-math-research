@@ -1,0 +1,3 @@
+# Checkpoint 0475
+
+### 0475 — FINAL independent root PASS larger tiny-low two-pencil weighted multiscale classes, NO divisibility, liminf σ/d²>0, σ=o(d³),σ=o(b), exact class marginals+Shearer. Together prior small and medium/whole gates gives all material comparable unequal macros when d⁴/b→∞ (conditional synthesis dependencies now all accepted; true signs individually). FINAL independent mathematical PASS low-q strict opposite physical orientation h−E≥ηa, q<C≤2q−1,p≥C+1,p+q=M−1 includes D=q−1, all positive linear counts; and small-linear opposite concentration near seam exact gates of prior q<C≤2q−2. New fixed-positive switch buffers and stronger linear-Krylov candidates preserved pending audit. No universal result.
