@@ -1,0 +1,31 @@
+{
+  "scope": "Exact unrun original r192 pure radial chunks only (never recheck chunk000/data/cells/prime).\nFour explicit 3/3/3/4-chunk slots, independent, <=90s each. A separate final\nsymbolic valid aggregator is permitted only with all four actual manifest SHA pins.\nNo product/rank generation, chart, owner or grid proof. Stop-first per slot.\n",
+  "phase": "b3",
+  "source_bundle_manifest_sha256": "789bafa0f3e460f00ddf48ec454e96ed3db4eb9371846cf822d7faae2f1787ba",
+  "packed_actual_manifest_sha256": "f42d6fc6c6cf4ce9ededbd7a449f2c34ce2b90b6f025bd8e3f4938aeded6514a",
+  "runner_source_manifest_sha256": "12be0bb0cbc9f9e707b76ce359136fc6f45e2c7059009e37c0ff6850eda7a916",
+  "primecell_actual_manifest": "886aef72f675f6f9ef66edb8c9189a7142e9d7245785b26d5a8503bc2f98697d",
+  "first_six_actual_manifest": "0c6fc31de3706f0963af945db23bbbb70b63a508c6637f2f046570b0d3eb6adb",
+  "prior_batch_manifest_pins": {},
+  "modules": [
+    "R5ActualR192PureRadialChunk042",
+    "R5ActualR192PureRadialChunk048",
+    "R5ActualR192PureRadialChunk054"
+  ],
+  "source_files": {
+    "R5ActualR192PureRadialChunk042.lean": "bca75cc0a63fad556f0e807be7434e68a9a9af5c382754cc5204865a6fda0d65",
+    "CheckR5ActualR192PureRadialChunk042.lean": "3ef0675cb6818d684f40fd262f89e430ab4c113df4e7d25779132afedaf3134f",
+    "R5ActualR192PureRadialChunk048.lean": "3f4c5f9f04c2231f77cb556e62224480f29c41475c01d46834461d3f3d8a62b2",
+    "CheckR5ActualR192PureRadialChunk048.lean": "6e4784c5c062405fde909f25584331fe0ecf49ca831fbf8e42c2cc5ec57292eb",
+    "R5ActualR192PureRadialChunk054.lean": "8406bbfd3af4a4cf959cec33475aa448a4bf16cd9f531444e1df9683e3175b25",
+    "CheckR5ActualR192PureRadialChunk054.lean": "669771c3572d5b598ae3536279f5161b18dd1a5a79a3361581dfc6f48d2de724"
+  },
+  "standard_math_pins": {
+    "Mathlib/Data/Fin/Tuple/Basic.olean": "ab089904241177a41e2df606ff155f67619bd177ec076552491b6ec5e939df4d"
+  },
+  "omega_pin": "280aa742e537120eb8e2f436fdc8417e2482b173262df6f88bddfbaea87c770c",
+  "cap_mib": 3350,
+  "total_timeout_s": 90,
+  "mem_available_kib": 9241000,
+  "free_disk_bytes": 1763188736
+}
