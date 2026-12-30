@@ -1,0 +1,17 @@
+FACombo.R5.R5ActualR2072039.Owner001Selection : Fin 32 ↪ FACombo.R5.Arm 13 21
+'FACombo.R5.R5ActualR2072039.Owner001Selection' depends on axioms: [propext, Quot.sound]
+FACombo.R5.R5ActualR2072039.Owner001Nat_eq :
+  Owner001Physical = RectangularH3.FBOriginalV24.natRectMatrix 1000003 Owner001Nat
+'FACombo.R5.R5ActualR2072039.Owner001Nat_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+FACombo.R5.R5ActualR2072039.Owner001PhysicalRead :
+  Owner001Physical = FACombo.R5.R5Packedr207_owner001Projected2039.data.L 32 132 1000003
+'FACombo.R5.R5ActualR2072039.Owner001PhysicalRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+FACombo.R5.R5ActualR2072039.Owner001Projected :
+  Owner001Physical * radialW = FACombo.R5.R5Packedr207_owner001Projected2039.data.result 32 66 1000003
+'FACombo.R5.R5ActualR2072039.Owner001Projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+FACombo.R5.R5ActualR2072039.Owner001Mix : Matrix (Fin 32) (Fin 32) (ZMod 1000003)
+'FACombo.R5.R5ActualR2072039.Owner001Mix' depends on axioms: [propext, Quot.sound]
+FACombo.R5.R5ActualR2072039.Owner001PaperA : Matrix (Fin 32) (Fin 66) (ZMod 1000003)
+'FACombo.R5.R5ActualR2072039.Owner001PaperA' depends on axioms: [propext, Quot.sound]
+FACombo.R5.R5ActualR2072039.Owner001Mixed : Owner001Mix * (Owner001Physical * radialW) = Owner001PaperA
+'FACombo.R5.R5ActualR2072039.Owner001Mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
