@@ -1,0 +1,40 @@
+monitored_command=lean -j1 -M1024 --run RawFA1335FailedRateAndKernelException2039.lean /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FA1335PhysicalRateChunk22039.olean /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/lib/lean/Lean/Environment.olean
+FAILED_REACHED_ORIGINAL	RectangularH3.FAActual13352039.rateChunk240._proof_1_1
+LEVELS	[]
+TYPE	forall (i : Fin (OfNat.ofNat.{0} Nat 16 (instOfNatNat 16))), RectangularH3.FAActual13352039.allReducedRateChecks (RectangularH3.FAActual13352039.rateLift240 i)
+VALUE	of_decide_eq_true (forall (i : Fin (OfNat.ofNat.{0} Nat 16 (instOfNatNat 16))), RectangularH3.FAActual13352039.allReducedRateChecks (RectangularH3.FAActual13352039.rateLift240 i)) (Nat.decidableForallFin (OfNat.ofNat.{0} Nat 16 (instOfNatNat 16)) (fun (i : Fin (OfNat.ofNat.{0} Nat 16 (instOfNatNat 16))) => RectangularH3.FAActual13352039.allReducedRateChecks (RectangularH3.FAActual13352039.rateLift240 i)) (fun (a : Fin (OfNat.ofNat.{0} Nat 16 (instOfNatNat 16))) => RectangularH3.FAActual13352039.allReducedRateDecidable (RectangularH3.FAActual13352039.rateLift240 a))) (id.{0} (Eq.{1} Bool (Decidable.decide (forall (i : Fin (OfNat.ofNat.{0} Nat 16 (instOfNatNat 16))), RectangularH3.FAActual13352039.allReducedRateChecks (RectangularH3.FAActual13352039.rateLift240 i)) (Nat.decidableForallFin (OfNat.ofNat.{0} Nat 16 (instOfNatNat 16)) (fun (i : Fin (OfNat.ofNat.{0} Nat 16 (instOfNatNat 16))) => RectangularH3.FAActual13352039.allReducedRateChecks (RectangularH3.FAActual13352039.rateLift240 i)) (fun (a : Fin (OfNat.ofNat.{0} Nat 16 (instOfNatNat 16))) => RectangularH3.FAActual13352039.allReducedRateDecidable (RectangularH3.FAActual13352039.rateLift240 a)))) Bool.true) (Eq.refl.{1} Bool Bool.true))
+VALUE_DEP	of_decide_eq_true
+VALUE_DEP	Fin
+VALUE_DEP	OfNat.ofNat
+VALUE_DEP	Nat
+VALUE_DEP	instOfNatNat
+VALUE_DEP	RectangularH3.FAActual13352039.allReducedRateChecks
+VALUE_DEP	RectangularH3.FAActual13352039.rateLift240
+VALUE_DEP	Nat.decidableForallFin
+VALUE_DEP	RectangularH3.FAActual13352039.allReducedRateDecidable
+VALUE_DEP	id
+VALUE_DEP	Eq
+VALUE_DEP	Bool
+VALUE_DEP	Decidable.decide
+VALUE_DEP	Bool.true
+VALUE_DEP	Eq.refl
+KERNEL_EXCEPTION_CTOR	Lean.Kernel.Exception.other	String -> Lean.Kernel.Exception
+KERNEL_EXCEPTION_INDUCTIVE	Lean.Kernel.Exception	[Lean.Kernel.Exception.unknownConstant, Lean.Kernel.Exception.alreadyDeclared, Lean.Kernel.Exception.declTypeMismatch, Lean.Kernel.Exception.declHasMVars, Lean.Kernel.Exception.declHasFVars, Lean.Kernel.Exception.funExpected, Lean.Kernel.Exception.typeExpected, Lean.Kernel.Exception.letTypeMismatch, Lean.Kernel.Exception.exprTypeMismatch, Lean.Kernel.Exception.appTypeMismatch, Lean.Kernel.Exception.invalidProj, Lean.Kernel.Exception.thmTypeIsNotProp, Lean.Kernel.Exception.other, Lean.Kernel.Exception.deterministicTimeout, Lean.Kernel.Exception.excessiveMemory, Lean.Kernel.Exception.deepRecursion, Lean.Kernel.Exception.interrupted]
+KERNEL_EXCEPTION_CTOR	Lean.Kernel.Exception.declTypeMismatch	Lean.Kernel.Environment -> Lean.Declaration -> Lean.Expr -> Lean.Kernel.Exception
+KERNEL_EXCEPTION_CTOR	Lean.Kernel.Exception.declHasFVars	Lean.Kernel.Environment -> Lean.Name -> Lean.Expr -> Lean.Kernel.Exception
+KERNEL_EXCEPTION_CTOR	Lean.Kernel.Exception.appTypeMismatch	Lean.Kernel.Environment -> Lean.LocalContext -> Lean.Expr -> Lean.Expr -> Lean.Expr -> Lean.Kernel.Exception
+KERNEL_EXCEPTION_CTOR	Lean.Kernel.Exception.funExpected	Lean.Kernel.Environment -> Lean.LocalContext -> Lean.Expr -> Lean.Kernel.Exception
+KERNEL_EXCEPTION_CTOR	Lean.Kernel.Exception.letTypeMismatch	Lean.Kernel.Environment -> Lean.LocalContext -> Lean.Name -> Lean.Expr -> Lean.Expr -> Lean.Kernel.Exception
+KERNEL_EXCEPTION_CTOR	Lean.Kernel.Exception.interrupted	Lean.Kernel.Exception
+KERNEL_EXCEPTION_CTOR	Lean.Kernel.Exception.unknownConstant	Lean.Kernel.Environment -> Lean.Name -> Lean.Kernel.Exception
+KERNEL_EXCEPTION_CTOR	Lean.Kernel.Exception.deepRecursion	Lean.Kernel.Exception
+KERNEL_EXCEPTION_CTOR	Lean.Kernel.Exception.typeExpected	Lean.Kernel.Environment -> Lean.LocalContext -> Lean.Expr -> Lean.Kernel.Exception
+KERNEL_EXCEPTION_API	Lean.Kernel.Exception.ctorIdx	Lean.Kernel.Exception -> Nat
+KERNEL_EXCEPTION_CTOR	Lean.Kernel.Exception.thmTypeIsNotProp	Lean.Kernel.Environment -> Lean.Name -> Lean.Expr -> Lean.Kernel.Exception
+KERNEL_EXCEPTION_CTOR	Lean.Kernel.Exception.declHasMVars	Lean.Kernel.Environment -> Lean.Name -> Lean.Expr -> Lean.Kernel.Exception
+KERNEL_EXCEPTION_CTOR	Lean.Kernel.Exception.deterministicTimeout	Lean.Kernel.Exception
+KERNEL_EXCEPTION_CTOR	Lean.Kernel.Exception.invalidProj	Lean.Kernel.Environment -> Lean.LocalContext -> Lean.Expr -> Lean.Kernel.Exception
+KERNEL_EXCEPTION_CTOR	Lean.Kernel.Exception.exprTypeMismatch	Lean.Kernel.Environment -> Lean.LocalContext -> Lean.Expr -> Lean.Expr -> Lean.Kernel.Exception
+KERNEL_EXCEPTION_CTOR	Lean.Kernel.Exception.excessiveMemory	Lean.Kernel.Exception
+KERNEL_EXCEPTION_CTOR	Lean.Kernel.Exception.alreadyDeclared	Lean.Kernel.Environment -> Lean.Name -> Lean.Kernel.Exception
+monitored_exit=0 elapsed_s=0.604 peak_rss_kib=542360 proc_sample_kib=529104 rusage_peak_kib=542360 user_s=0.359 system_s=0.210

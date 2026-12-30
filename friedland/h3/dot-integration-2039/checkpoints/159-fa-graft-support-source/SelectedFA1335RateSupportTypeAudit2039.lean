@@ -1,0 +1,5 @@
+import SelectedActualFA1335RateSupport2039
+#check @RectangularH3.FAActual13352039.allReducedRateDecidable
+#check @RectangularH3.FAActual13352039.rateLift240
+#print axioms RectangularH3.FAActual13352039.allReducedRateDecidable
+#print axioms RectangularH3.FAActual13352039.rateLift240
