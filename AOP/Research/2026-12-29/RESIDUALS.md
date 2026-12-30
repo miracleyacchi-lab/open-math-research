@@ -283,3 +283,6 @@ Both dual normal and primal output exact exterior-power rank transfer for small 
 
 ### 0632 — Partial physical endpoint axis, M−3 packet lower, hidden mixed local second-order
 Physical bounded dims/growing nonbinary number all compact x>2 under retained gates via product tuning and true aggregate halo copies. Actual M−3 R/C mixed packet lower and perfect xy0; extra mark upper unresolved. Local hidden second-order actual high+LL rank, global coupling unresolved. No Lean.
+
+### 0633 — LANDMARK arbitrary minimal selected axis full half aspect
+All actual sorted four-factor (d,a,b,c),3<=d<=a<=b<=c<=ab/2,a>=162, all ranks. Shared endpoint pairs reduce physical high labels, exact external5/6 and own4 cube incidence, true cyclic low roles and private motions. No sequential dimensions, no larger aspect or universal AOP/Lean.
