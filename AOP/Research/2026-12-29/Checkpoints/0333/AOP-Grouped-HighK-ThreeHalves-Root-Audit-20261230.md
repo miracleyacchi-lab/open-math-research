@@ -1,0 +1,4 @@
+# Root audit — sharper 3S/2 grouped high-k gate
+30 Dec 2026 JST. Root PASS. Re-read actual original one-hyperplane coker-motion §5: H≤L used only after bound u≤a(H−L), a∈[1,κ]. If H>L and κ≥σ, true dimension equation u−v=Hκ−Lσ≥κ(H−L)≥a(H−L)≥u, contradict v>0. Thus single occupancy when σ≤S/2 or H≤L. For σ>S/2 other cases use actual double occupancy; X≥1.5S implies k≥κ and integer k+1≥ceil(1.5S−1/d)≥1.5S (strict semi-integer), hence ≥2S−σ. All other true geometric gates unchanged.
+
+d≤4, unchanged G≥S+3+1/d gives X≥2S (d4 leads S²−1.75S+3.25>0), previous partition/room proof applies. For d≥5,X≥7.5, α small proof unchanged. α>X/2−1 ⇒β<2X(S+d)/(X−2)≤30/11(S+d)<11/4(S+d), α≤(X+S+d)/2, sum<X/2+13/4(S+d)≤dX−1 by (1.5d−4)S−13d/4≥1.25 at S5,d5. Room X(d−2)≥4.5S>2S+2+(S+2)/d. Thus automatic partition, actual base k+2 independent, exact both signs and all ranks for arbitrary min dimensions under weaker X≥3S/2 and same G. No blanket low k/d2 or Lean.

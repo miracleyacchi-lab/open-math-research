@@ -321,3 +321,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0330 b344c81930f45f9f74655d578e94d56787214d1e 32/32 root Farey/A2/outside. 0331 FINAL independent higher normal multiplicity and root adjacent CRT, new concise global obligations.
 
 - 0331 6238d085de3f9ab844741e38faf2cb0ccdf1858f 30/30 final higher multiplicity and global ledger. 0332 actual higher append independent, root consecutive exponential/polynomial, auto partition.
+
+- 0332 6660bdd33ce49c79d1d3228552c50696f3461c8c 32/32 final independent higher append, root exponential/polynomial/partition. 0333 FINAL independent consecutive exponential binary ladder, root 3S/2 arbitrary min gate.
