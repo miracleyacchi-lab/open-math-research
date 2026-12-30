@@ -222,3 +222,7 @@ e44cb0a183ae433784459f02fd4cc131934e124c
 - 0533 ab1dee83240c75529a567c9f1aae6a1f0bd6d5e8 20/20 exact; 0534 
 ### 0534 — LANDMARK FINAL all exact primitive fixed ratios for fixed core C≥4, P+Q=M,P,Q≥C+1, any factor multiplier g, both adjacent ranks eventual ALL scales. Adaptive true whole-group top-up, nested actual Schur, scalar local/global flow; no literal baseline gate. Includes 0533 integral, all nonintegral gate failures removed. Arbitrary affine offsets/low P,Q/variable core remain. Independent math audit PASS.
 
+
+- 0534 e9560f0a98db397ca31a5259ad24e8d9eb8cface 16/16 exact; 0535 
+### 0535 — FINAL normalized primitive ray master synthesis + LANDMARK FINAL both criticals nonnormalized affine split α,β≥2, α+β=C (C≥4), true borrowed mixed kernel actual two switches, missing LL lines independent. General direct/borrow gate also sufficient. Extremes 1 and arbitrary offsets remain; no universal/Lean. Independent audit PASS.
+
