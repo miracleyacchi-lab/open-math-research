@@ -1,0 +1,11 @@
+import FBPhysicalPair02
+#check RectangularH3.FBOriginalV24.FBPhysicalPair02.exclusive_actual
+#check RectangularH3.FBOriginalV24.FBPhysicalPair02.FP_actual
+#check RectangularH3.FBOriginalV24.FBPhysicalPair02.JA_actual
+#check RectangularH3.FBOriginalV24.FBPhysicalPair02.actual_entries
+#check RectangularH3.FBOriginalV24.FBPhysicalPair02.actual_selected_inverse
+#print axioms RectangularH3.FBOriginalV24.FBPhysicalPair02.exclusive_actual
+#print axioms RectangularH3.FBOriginalV24.FBPhysicalPair02.FP_actual
+#print axioms RectangularH3.FBOriginalV24.FBPhysicalPair02.JA_actual
+#print axioms RectangularH3.FBOriginalV24.FBPhysicalPair02.actual_entries
+#print axioms RectangularH3.FBOriginalV24.FBPhysicalPair02.actual_selected_inverse

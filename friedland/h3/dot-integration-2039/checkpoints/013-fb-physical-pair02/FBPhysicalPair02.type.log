@@ -1,0 +1,32 @@
+RectangularH3.FBOriginalV24.FBPhysicalPair02.exclusive_actual (t : Fin 37) :
+  ↑(RectangularH3.FBOriginalV24.FBPhysicalPair02.cellI t) < 6 ∧
+      1 ≤ ↑(RectangularH3.FBOriginalV24.FBPhysicalPair02.cellJ t) ∧
+        RectangularH3.FBOriginalV24.FBPhysicalPair02.owner t = RectangularH3.FBOriginalV24.FBPhysicalPair02.cellI t ∨
+    6 ≤ ↑(RectangularH3.FBOriginalV24.FBPhysicalPair02.cellI t) ∧
+      ↑(RectangularH3.FBOriginalV24.FBPhysicalPair02.cellJ t) = 0 ∧
+        ↑(RectangularH3.FBOriginalV24.FBPhysicalPair02.owner t) = 0
+RectangularH3.FBOriginalV24.FBPhysicalPair02.FP_actual (l : Fin 71) (g : Fin 5) :
+  RectangularH3.FBOriginalV24.FBPhysicalPair02.FP l g =
+    (∑ i, RectangularH3.FBOriginalV24.FBPhysicalPair02.F g i * RectangularH3.FBOriginalV24.FBPhysicalPair02.X l i) %
+      1009
+RectangularH3.FBOriginalV24.FBPhysicalPair02.JA_actual (d : Fin 14) (t : Fin 37) :
+  RectangularH3.FBOriginalV24.FBPhysicalPair02.JA d t =
+    (∑ l,
+        RectangularH3.FBOriginalV24.FBPhysicalPair02.J d l *
+            RectangularH3.FBOriginalV24.FBPhysicalPair02.X l (RectangularH3.FBOriginalV24.FBPhysicalPair02.cellI t) *
+          RectangularH3.FBOriginalV24.FBPhysicalPair02.Y l (RectangularH3.FBOriginalV24.FBPhysicalPair02.cellJ t)) %
+      1009
+RectangularH3.FBOriginalV24.FBPhysicalPair02.actual_entries (i j : Fin 70) :
+  RectangularH3.FBOriginalV24.FBRadixWitness02.A i j = RectangularH3.FBOriginalV24.FBPhysicalPair02.actualEntry i j
+RectangularH3.FBOriginalV24.FBPhysicalPair02.actual_selected_inverse :
+  (RectangularH3.FBOriginalV24.natZMatrix 1009 RectangularH3.FBOriginalV24.FBPhysicalPair02.actualEntry *
+      RectangularH3.FBOriginalV24.natZMatrix 1009 fun i j =>
+        RectangularH3.FBOriginalV24.radixDigit 1073741824 (RectangularH3.FBOriginalV24.FBRadixWitness02.PC i) j) =
+    1
+'RectangularH3.FBOriginalV24.FBPhysicalPair02.exclusive_actual' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FBOriginalV24.FBPhysicalPair02.FP_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.FBPhysicalPair02.JA_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.FBPhysicalPair02.actual_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.FBPhysicalPair02.actual_selected_inverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
