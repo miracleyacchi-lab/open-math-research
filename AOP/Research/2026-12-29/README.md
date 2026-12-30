@@ -187,3 +187,5 @@ FINAL independent arbitrary-a three-moment actual spare literal global cyclic pa
 ### 0530 — PARTIAL genuine extreme all-period near-critical LOWER bound p−r0J with explicit O_M(W) owner loss; graph bank projected ordinary deletion and actual disjoint last chunks. Fixed W bounded loss, no exact floor or adaptive reserve coupling claim. Independent scope audit PASS.
 
 ### 0531 — PARTIAL actual all-period quantitative upper p+r0J under W=o(b), verified projected ordinary upper hypothesis; fixed W bounded rank bracket with 0530 in common scope. Honest addition creates same-sign marker/projected slack. No exact critical closure. Independent scope audit PASS.
+
+### 0532 — FINAL actual nonnormalized colored-graph affine lower family a=Qt−α,b=Pt−β, α,β≥1,α+β=C, P,Q≥C+1 fixed, literal Δ=αβM. C=2 BOTH criticals (nonproportional included). General color-feasible lower/upper sufficient criterion with genuine LL channel separation and own-active local rank; arbitrary offsets and C>2 upper remain. Independent scope audit PASS.

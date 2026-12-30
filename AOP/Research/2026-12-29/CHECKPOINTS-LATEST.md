@@ -210,3 +210,7 @@ e44cb0a183ae433784459f02fd4cc131934e124c
 - 0530 e4a945a8f309aa4e215e0d6ad5b380cc455d3555 16/16 exact; 0531 
 ### 0531 — PARTIAL actual all-period quantitative upper p+r0J under W=o(b), verified projected ordinary upper hypothesis; fixed W bounded rank bracket with 0530 in common scope. Honest addition creates same-sign marker/projected slack. No exact critical closure. Independent scope audit PASS.
 
+
+- 0531 34c0435bf5ceb78e88a7ef2ec0c2d5213b293773 16/16 exact; 0532 
+### 0532 — FINAL actual nonnormalized colored-graph affine lower family a=Qt−α,b=Pt−β, α,β≥1,α+β=C, P,Q≥C+1 fixed, literal Δ=αβM. C=2 BOTH criticals (nonproportional included). General color-feasible lower/upper sufficient criterion with genuine LL channel separation and own-active local rank; arbitrary offsets and C>2 upper remain. Independent scope audit PASS.
+
