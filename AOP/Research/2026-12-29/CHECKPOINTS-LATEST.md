@@ -561,3 +561,7 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0447 8871831bf436c61f400b8603e8efadebae4280ba 18/18 exact; 0448 
 ### 0448 — FINAL independent mathematical PASS actual arbitrary-a 3-pole raw-relation dominance and stack relaxation. Compact λ∈(1+1/A,β3), n,A≥4, both actual adjacent ranks for all sufficiently large integer widths; strict Af>K, earlier Af≥2K retained, no equality or near-half endpoint beyond actual gate. Single long-column derivative produces joint low-node and raw short evaluation dominance, physical reserve quotient and exact finite ε release. No independent-stack assumption.
 
+
+- 0448 b4182e0b547b0402115db59ce9ce50e4fe7a7031 16/16 exact; 0449 
+### 0449 — independent root PASS genuine LL allocated-slot lemma and signed arithmetic, including C=2 singleton-only. One-hole high-high no-dummy actual tree scalar surjection is stronger candidate pending separate audit; whole signed-window exact infinite family conditional until actual HH result accepted. No D<C claim.
+
