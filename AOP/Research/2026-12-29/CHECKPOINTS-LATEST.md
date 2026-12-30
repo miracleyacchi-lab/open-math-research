@@ -557,3 +557,7 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0446 e6dd855eb588a75c87f3c5d8847a6925c3d1df05 36/36 exact; 0447 
 ### 0447 — FINAL independent root PASS actual material skew tiny LOW σ=o(d)>0, d→∞ and d=o(b), c/b→ρ>1 fixed; transposed actual column-bank rank-cone test with tree mixers and FLEX correction. Both critical signs separately; d/log b not needed. σ comparable to d or larger not covered. Stronger 3-pole nearhalf λ>1+1/A raw-relation joint dominance frozen as candidate pending independent audit.
 
+
+- 0447 8871831bf436c61f400b8603e8efadebae4280ba 18/18 exact; 0448 
+### 0448 — FINAL independent mathematical PASS actual arbitrary-a 3-pole raw-relation dominance and stack relaxation. Compact λ∈(1+1/A,β3), n,A≥4, both actual adjacent ranks for all sufficiently large integer widths; strict Af>K, earlier Af≥2K retained, no equality or near-half endpoint beyond actual gate. Single long-column derivative produces joint low-node and raw short evaluation dominance, physical reserve quotient and exact finite ε release. No independent-stack assumption.
+
