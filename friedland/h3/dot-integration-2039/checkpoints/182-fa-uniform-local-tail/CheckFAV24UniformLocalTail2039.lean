@@ -1,0 +1,6 @@
+import FAV24UniformLocalTail2039
+open RectangularH3.FA2039S
+#check @uniform_earlier_tail_local_lead2039
+#print axioms uniform_earlier_tail_local_lead2039
+#check @uniform_terminal_main_local_lead2039
+#print axioms uniform_terminal_main_local_lead2039

@@ -1,0 +1,36 @@
+@uniform_earlier_tail_local_lead2039 : ∀ {k q d : ℕ} (fit : d + 1 ≤ k) (qfit : q ≤ d) (N P : ℕ),
+  0 < N →
+    0 < P →
+      ∀ (h : Fin q) (w : Fin d),
+        ↑w < ↑h →
+          ∀ (v : ℕ → ℂ) (j : Fin (k + q)),
+            ↑j ≠ k + ↑h →
+              (j = tailPick2039 fit qfit h w ∨ ∀ (w' : Fin d), j ≠ tailPick2039 fit qfit h w') →
+                have s := ↑(tailPick2039 fit qfit h w);
+                have u := k + ↑h;
+                have A := min (localAlpha2039 N q k s) (localAlpha2039 N q k u);
+                have B := min (localBeta2039 N P q k s) (localBeta2039 N P q k u);
+                A + min (localBeta2039 N P q k ↑j) (localBeta2039 N P q k u) ≤
+                    B + min (localAlpha2039 N q k ↑j) (localAlpha2039 N q k u) ∧
+                  normLead2039 (localAlpha2039 N q k ↑j) (localAlpha2039 N q k u) (localBeta2039 N P q k ↑j)
+                      (localBeta2039 N P q k u) A B (v ↑j) (v u) =
+                    if j = tailPick2039 fit qfit h w then -v ↑j else 0
+'RectangularH3.FA2039S.uniform_earlier_tail_local_lead2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+@uniform_terminal_main_local_lead2039 : ∀ {k q d : ℕ} (fit : d + 1 ≤ k) (qfit : q ≤ d) (N P : ℕ),
+  0 < N →
+    0 < P →
+      ∀ (h : Fin q) (w : Fin d),
+        ↑h ≤ ↑w →
+          ∀ (v : ℕ → ℂ) (j : Fin (k + q)),
+            ↑j ≠ k + ↑h →
+              (↑j < k ∨ ∀ (w' : Fin d), j ≠ tailPick2039 fit qfit h w') →
+                have s := ↑(tailPick2039 fit qfit h w);
+                have u := k + ↑h;
+                have A := min (localAlpha2039 N q k s) (localAlpha2039 N q k u);
+                have B := min (localBeta2039 N P q k s) (localBeta2039 N P q k u);
+                A + min (localBeta2039 N P q k ↑j) (localBeta2039 N P q k u) ≤
+                    B + min (localAlpha2039 N q k ↑j) (localAlpha2039 N q k u) ∧
+                  normLead2039 (localAlpha2039 N q k ↑j) (localAlpha2039 N q k u) (localBeta2039 N P q k ↑j)
+                      (localBeta2039 N P q k u) A B (v ↑j) (v u) =
+                    if ↑j < k then v u else 0
+'RectangularH3.FA2039S.uniform_terminal_main_local_lead2039' depends on axioms: [propext, Classical.choice, Quot.sound]
