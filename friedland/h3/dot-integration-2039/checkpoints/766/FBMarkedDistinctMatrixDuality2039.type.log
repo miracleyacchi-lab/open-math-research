@@ -1,0 +1,14 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M3350 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o FBMarkedDistinctMatrixDuality2039Type.olean FBMarkedDistinctMatrixDuality2039Type.lean
+RectangularH3.FBOriginalV24.fbDistinctTransposeSurjOfInj2039.{u_1, u_2, u_3} {K : Type u_1} {I : Type u_2}
+  {J : Type u_3} [Field K] [Fintype I] [Fintype J] (M : Matrix I J K) (inj : Function.Injective M.mulVec) :
+  Function.Surjective M.transpose.mulVec
+'RectangularH3.FBOriginalV24.fbDistinctTransposeSurjOfInj2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RectangularH3.FBOriginalV24.fbDistinctInjOfTransposeSurj2039.{u_1, u_2, u_3} {K : Type u_1} {I : Type u_2}
+  {J : Type u_3} [Field K] [Fintype I] [Fintype J] (M : Matrix I J K) (surj : Function.Surjective M.transpose.mulVec) :
+  Function.Injective M.mulVec
+'RectangularH3.FBOriginalV24.fbDistinctInjOfTransposeSurj2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+monitored_exit=0 elapsed_s=2.015 peak_rss_kib=2361584 proc_sample_kib=2351512 rusage_peak_kib=2361584 user_s=1.370 system_s=0.571
