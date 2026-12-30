@@ -411,3 +411,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0374 0215715ae168b9b45864a6039396424f48b841b1 16/16 exact; 0375 minimum-three square all ranks and fixed local mixed rank audit.
 
 - 0375 85703cd35e63421c1b67099b2b9cf54456d8ebe2 34/34 exact; 0376 arbitrary fixed local width actual high phase and minimum3 true short-kernel freedom.
+
+- 0376 ce9ff117f62d12d903c463f9ce34b7fc4a84b837 22/22 exact; 0377 independent true four many-low and top-residue transfers; anisotropic candidates.
