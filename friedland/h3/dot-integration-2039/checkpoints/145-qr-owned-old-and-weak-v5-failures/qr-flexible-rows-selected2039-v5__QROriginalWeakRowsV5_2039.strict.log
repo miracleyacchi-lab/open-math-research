@@ -1,0 +1,82 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o QROriginalWeakRowsV5_2039.olean QROriginalWeakRowsV5_2039.lean
+QROriginalWeakRowsV5_2039.lean:29:4: error: Type mismatch: After simplification, term
+  qrOwnerPoly_ann2039 mark i (dl i bb) (yl i bb) u z hz
+ has type
+  @Eq ℂ (∑ t, (eval u) (qrOwnerPoly2039 mark i (dl i bb) (yl i bb) t) * z t) 0
+but is expected to have type
+  @Eq ℂ
+    (∑ x,
+      (eval u)
+          (match
+            {
+                toFun := fun x =>
+                  high_weak_owned_rows2227.match_1 (fun x => HighRealRows2227 K R B) x (fun i b => Sum.inl (i, b))
+                    (fun i r => Sum.inr (Sum.inl (r, i))) (fun i j => Sum.inr (Sum.inr ⟨(i, (peer i) j), ⋯⟩)) fun e =>
+                    e.elim,
+                inj' := ⋯ }
+              (Sum.inl (i, Sum.inl (Sum.inl bb))) with
+          | Sum.inl ib => qrOwnerPoly2039 mark ib.1 (dl ib.1 ib.2) (yl ib.1 ib.2) x
+          | Sum.inr (Sum.inl ri) => qrOwnerPoly2039 mark ri.2 (dr ri.1 ri.2) (yr ri.1 ri.2) x
+          | Sum.inr (Sum.inr ij) => qrSharedPoly2039 mark (↑ij).1 (↑ij).2 x) *
+        z x)
+    0
+QROriginalWeakRowsV5_2039.lean:32:4: error: Type mismatch: After simplification, term
+  qrOwnerPoly_ann2039 mark i (dr rr i) (yr rr i) u z hz
+ has type
+  @Eq ℂ (∑ t, (eval u) (qrOwnerPoly2039 mark i (dr rr i) (yr rr i) t) * z t) 0
+but is expected to have type
+  @Eq ℂ
+    (∑ x,
+      (eval u)
+          (match
+            {
+                toFun := fun x =>
+                  high_weak_owned_rows2227.match_1 (fun x => HighRealRows2227 K R B) x (fun i b => Sum.inl (i, b))
+                    (fun i r => Sum.inr (Sum.inl (r, i))) (fun i j => Sum.inr (Sum.inr ⟨(i, (peer i) j), ⋯⟩)) fun e =>
+                    e.elim,
+                inj' := ⋯ }
+              (Sum.inl (i, Sum.inl (Sum.inr rr))) with
+          | Sum.inl ib => qrOwnerPoly2039 mark ib.1 (dl ib.1 ib.2) (yl ib.1 ib.2) x
+          | Sum.inr (Sum.inl ri) => qrOwnerPoly2039 mark ri.2 (dr ri.1 ri.2) (yr ri.1 ri.2) x
+          | Sum.inr (Sum.inr ij) => qrSharedPoly2039 mark (↑ij).1 (↑ij).2 x) *
+        z x)
+    0
+QROriginalWeakRowsV5_2039.lean:35:4: error: Type mismatch: After simplification, term
+  qrSharedPoly_ann_first2039 mark i ((peer i) jj) u z hz
+ has type
+  @Eq ℂ (∑ t, (eval u) (qrSharedPoly2039 mark i ((peer i) jj) t) * z t) 0
+but is expected to have type
+  @Eq ℂ
+    (∑ x,
+      (eval u)
+          (match
+            {
+                toFun := fun x =>
+                  high_weak_owned_rows2227.match_1 (fun x => HighRealRows2227 K R B) x (fun i b => Sum.inl (i, b))
+                    (fun i r => Sum.inr (Sum.inl (r, i))) (fun i j => Sum.inr (Sum.inr ⟨(i, (peer i) j), ⋯⟩)) fun e =>
+                    e.elim,
+                inj' := ⋯ }
+              (Sum.inl (i, Sum.inr jj)) with
+          | Sum.inl ib => qrOwnerPoly2039 mark ib.1 (dl ib.1 ib.2) (yl ib.1 ib.2) x
+          | Sum.inr (Sum.inl ri) => qrOwnerPoly2039 mark ri.2 (dr ri.1 ri.2) (yr ri.1 ri.2) x
+          | Sum.inr (Sum.inr ij) => qrSharedPoly2039 mark (↑ij).1 (↑ij).2 x) *
+        z x)
+    0
+QROriginalWeakRowsV5_2039.lean:69:74: error: Application type mismatch: The argument
+  h
+has type
+  f u = f v
+but is expected to have type
+  u = v
+in the application
+  congrArg Prod.snd h
+QROriginalWeakRowsV5_2039.lean:74:10: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.eq_zero_of_forall_eval_eq_zero`
+QROriginalWeakRowsV5_2039.lean:75:10: error: No goals to be solved
+QROriginalWeakRowsV5_2039.lean:107:15: error: unexpected token '('; expected ','
+'RectangularH3.PaperPencil.qrWeakRows_ann2039' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.PaperPencil.qrOriginalOrbitToWeak2039' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+QROriginalWeakRowsV5_2039.lean:125:14: error(lean.unknownIdentifier): Unknown constant `qrOriginalOrbit_B2_2039`
+monitored_exit=1 elapsed_s=4.632 peak_rss_kib=3510528 proc_sample_kib=3510436 rusage_peak_kib=3510528 user_s=3.405 system_s=1.088
