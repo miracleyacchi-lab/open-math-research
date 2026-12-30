@@ -1,0 +1,22 @@
+@OwnerSystem2039.local_coefficient2039 : ∀ {a b r : ℕ} (D : OwnerSystem2039 a b r) (i : Fin a) (g : Fin (D.ng i))
+  (N P : ℕ),
+  (D.partitions i).k g < N →
+    (D.partitions i).q g < P →
+      ∀ (u j : Fin ((D.partitions i).k g + (D.partitions i).q g)) (w : Fin (D.d i)),
+        j ≠ u →
+          (j = (D.partitions i).localPick g u w ∨ ∀ (w' : Fin (D.d i)), j ≠ (D.partitions i).localPick g u w') →
+            ∀ (x : Fin a),
+              have k := (D.partitions i).k g;
+              have q := (D.partitions i).q g;
+              have s := ↑((D.partitions i).localPick g u w);
+              have A := min (localAlpha2039 N q k s) (localAlpha2039 N q k ↑u);
+              have B := min (localBeta2039 N P q k s) (localBeta2039 N P q k ↑u);
+              A + min (localBeta2039 N P q k ↑j) (localBeta2039 N P q k ↑u) ≤
+                  B + min (localAlpha2039 N q k ↑j) (localAlpha2039 N q k ↑u) ∧
+                normLead2039 (localAlpha2039 N q k ↑j) (localAlpha2039 N q k ↑u) (localBeta2039 N P q k ↑j)
+                    (localBeta2039 N P q k ↑u) A B (D.localVel i g (↑j) x) (D.localVel i g (↑u) x) =
+                  if x = D.localDest i g u w then
+                    if (D.partitions i).kind g u w = true then if ↑j < k then 1 else 0
+                    else if j = (D.partitions i).localPick g u w then -1 else 0
+                  else 0
+'RectangularH3.FA2039S.OwnerSystem2039.local_coefficient2039' depends on axioms: [propext, Classical.choice, Quot.sound]

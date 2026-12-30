@@ -1,0 +1,13 @@
+@PhysicalChart2039.support : ∀ {a b c r : ℕ} {Q : Type u_1} {P : Type u_2} {H : Type u_3} [inst : Fintype Q]
+  [inst_1 : Fintype P] [inst_2 : DecidableEq Q] [inst_3 : DecidableEq H] (C : PhysicalChart2039 a b c r Q P H)
+  (Y : Fin r → Fin b → ℂ) (Z : Fin r → Fin c → ℂ) (i : Fin a) (j : Fin b × Fin c)
+  (col : PhysicalColumns2039 a b c r Q P), C.tags col ≠ i → C.mat Y Z (i, j) col = 0
+'RectangularH3.FA2039S.PhysicalChart2039.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PhysicalChart2039.grid_of_receiver_fills : ∀ {a b c r : ℕ} {Q : Type u_1} {P : Type u_2} {H : Type u_3}
+  [inst : Fintype Q] [inst_1 : Fintype P] [inst_2 : DecidableEq Q] [inst_3 : DecidableEq H]
+  (C : PhysicalChart2039 a b c r Q P H),
+  (∀ (g : Fin a), ∃ Y Z, Function.Surjective (receiverBlock2039 (C.mat Y Z) C.tags g).mulVec) →
+    RectangularH3.GridSpan a b c r
+'RectangularH3.FA2039S.PhysicalChart2039.grid_of_receiver_fills' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

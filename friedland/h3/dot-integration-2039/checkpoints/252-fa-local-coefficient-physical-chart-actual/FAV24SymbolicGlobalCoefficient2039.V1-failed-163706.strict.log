@@ -1,0 +1,822 @@
+FAV24SymbolicGlobalCoefficient2039.lean:41:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (j = (D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.groupPos p.fst).snd p.snd)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FAV24SymbolicGlobalCoefficient2039.lean:44:28: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  D.group (D.groupMark ?i ?g ?u)
+in the target expression
+  decide
+      (D.group (D.groupMark (D.owner p.fst) (D.groupPos p.fst).fst j) = D.group p.fst ∧
+        ↑(D.localPos (D.groupMark (D.owner p.fst) (D.groupPos p.fst).fst j)) <
+          D.localK (D.groupMark (D.owner p.fst) (D.groupPos p.fst).fst j)) =
+    decide (↑j < D.localK p.fst)
+
+case pos
+a b r : ℕ
+D : OwnerSystem2039 a b r
+p : D.Transfer
+j : Fin (D.localK p.fst + D.localQ p.fst)
+hk : D.transferKind p = true
+⊢ decide
+      (D.group (D.groupMark (D.owner p.fst) (D.groupPos p.fst).fst j) = D.group p.fst ∧
+        ↑(D.localPos (D.groupMark (D.owner p.fst) (D.groupPos p.fst).fst j)) <
+          D.localK (D.groupMark (D.owner p.fst) (D.groupPos p.fst).fst j)) =
+    decide (↑j < D.localK p.fst)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    j
+  has type
+    Fin (D.localK p.fst + D.localQ p.fst)
+  but is expected to have type
+    Fin
+      ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst +
+        (D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+  in the application
+    D.groupMark (D.owner p.fst) (D.groupPos p.fst).fst j
+FAV24SymbolicGlobalCoefficient2039.lean:48:4: error: unsolved goals
+case pos
+a b r : ℕ
+D : OwnerSystem2039 a b r
+p : D.Transfer
+j : Fin (D.localK p.fst + D.localQ p.fst)
+hk : ¬D.transferKind p = true
+eq : j = (D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.groupPos p.fst).snd p.snd
+⊢ sorry () = true
+FAV24SymbolicGlobalCoefficient2039.lean:49:4: error: unsolved goals
+case neg
+a b r : ℕ
+D : OwnerSystem2039 a b r
+p : D.Transfer
+j : Fin (D.localK p.fst + D.localQ p.fst)
+hk : ¬D.transferKind p = true
+eq : ¬j = (D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.groupPos p.fst).snd p.snd
+ne :
+  D.groupMark (D.owner p.fst) (D.groupPos p.fst).fst j ≠
+    D.groupMark (D.owner p.fst) (D.groupPos p.fst).fst
+      ((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.groupPos p.fst).snd p.snd)
+⊢ sorry () = false
+FAV24SymbolicGlobalCoefficient2039.lean:53:12: error: This simp argument is unused:
+  eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ne]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FAV24SymbolicGlobalCoefficient2039.lean:64:12: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => D.groupMark (D.owner _a) (D.groupPos _a).fst j = _a
+Error: Application type mismatch: The argument
+  j
+has type
+  Fin (D.localK u + D.localQ u)
+but is expected to have type
+  Fin ((D.partitions (D.owner _a)).k (D.groupPos _a).fst + (D.partitions (D.owner _a)).q (D.groupPos _a).fst)
+in the application
+  D.groupMark (D.owner _a) (D.groupPos _a).fst j
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+a b r : ℕ
+D : OwnerSystem2039 a b r
+N P : ℕ
+hN : 0 < N
+hP : 0 < P
+x u : Fin r
+ne : x ≠ u
+same : D.group x = D.group u
+j : Fin (D.localK u + D.localQ u)
+hj : D.groupMark (D.owner u) (D.groupPos u).fst j = x
+eq : ↑j = ↑(D.localPos u)
+⊢ D.groupMark (D.owner u) (D.groupPos u).fst j = u
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    j
+  has type
+    Fin (D.localK u + D.localQ u)
+  but is expected to have type
+    Fin ((D.partitions (D.owner u)).k (D.groupPos u).fst + (D.partitions (D.owner u)).q (D.groupPos u).fst)
+  in the application
+    D.groupMark (D.owner u) (D.groupPos u).fst j
+FAV24SymbolicGlobalCoefficient2039.lean:66:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  D.beta ?N ?P (D.groupMark ?i ?g ?u)
+in the target expression
+  D.beta N P (D.groupMark (D.owner u) (D.groupPos u).fst j) ≠ D.beta N P u
+
+a b r : ℕ
+D : OwnerSystem2039 a b r
+N P : ℕ
+hN : 0 < N
+hP : 0 < P
+x u : Fin r
+ne : x ≠ u
+same : D.group x = D.group u
+j : Fin (D.localK u + D.localQ u)
+hj : D.groupMark (D.owner u) (D.groupPos u).fst j = x
+hne : ↑j ≠ ↑(D.localPos u)
+⊢ D.beta N P (D.groupMark (D.owner u) (D.groupPos u).fst j) ≠ D.beta N P u
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    j
+  has type
+    Fin (D.localK u + D.localQ u)
+  but is expected to have type
+    Fin ((D.partitions (D.owner u)).k (D.groupPos u).fst + (D.partitions (D.owner u)).q (D.groupPos u).fst)
+  in the application
+    D.groupMark (D.owner u) (D.groupPos u).fst j
+FAV24SymbolicGlobalCoefficient2039.lean:89:96: error: unsolved goals
+a b r : ℕ
+D : OwnerSystem2039 a b r
+N P : ℕ
+hN : ∀ (u : Fin r), D.localK u < N
+hP : ∀ (u : Fin r), D.localQ u < P
+p : D.Transfer
+q : D.Pair
+hs : cofactorIndexSupport2039 D.src D.q0 D.qs q p
+same : D.group (D.l q) = D.group p.fst
+ne : D.l q ≠ p.fst
+x : Fin a
+j : Fin (D.localK p.fst + D.localQ p.fst)
+hj : D.groupMark (D.owner p.fst) (D.groupPos p.fst).fst j = D.l q
+support :
+  j = (D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.groupPos p.fst).snd p.snd ∨
+    ∀ (w : Fin (D.d (D.owner p.fst))),
+      j ≠ (D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.groupPos p.fst).snd w
+hnj : j ≠ D.localPos p.fst
+ho :
+  min
+        (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst)
+          ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.localPos p.fst) p.snd))
+        (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst)) +
+      min
+        (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑j)
+        (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst)) ≤
+    min
+        (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst)
+          ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.localPos p.fst) p.snd))
+        (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst)) +
+      min
+        (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑j)
+        (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst))
+hr :
+  normLead2039
+      (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+        ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑j)
+      (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+        ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst))
+      (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+        ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑j)
+      (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+        ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst))
+      (min
+        (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst)
+          ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.localPos p.fst) p.snd))
+        (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst)))
+      (min
+        (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst)
+          ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.localPos p.fst) p.snd))
+        (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst)))
+      (D.localVel (D.owner p.fst) (D.groupPos p.fst).fst (↑j) x)
+      (D.localVel (D.owner p.fst) (D.groupPos p.fst).fst (↑(D.localPos p.fst)) x) =
+    if x = D.localDest (D.owner p.fst) (D.groupPos p.fst).fst (D.localPos p.fst) p.snd then
+      if (D.partitions (D.owner p.fst)).kind (D.groupPos p.fst).fst (D.localPos p.fst) p.snd = true then
+        if ↑j < (D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst then 1 else 0
+      else
+        if j = (D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.localPos p.fst) p.snd then -1 else 0
+    else 0
+⊢ localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+      ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst)
+      ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.groupPos p.fst).snd p.snd) =
+    localAlpha2039 N (D.localQ p.fst) (D.localK p.fst)
+      ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.groupPos p.fst).snd p.snd)
+FAV24SymbolicGlobalCoefficient2039.lean:92:96: error: unsolved goals
+a b r : ℕ
+D : OwnerSystem2039 a b r
+N P : ℕ
+hN : ∀ (u : Fin r), D.localK u < N
+hP : ∀ (u : Fin r), D.localQ u < P
+p : D.Transfer
+q : D.Pair
+hs : cofactorIndexSupport2039 D.src D.q0 D.qs q p
+same : D.group (D.l q) = D.group p.fst
+ne : D.l q ≠ p.fst
+x : Fin a
+j : Fin (D.localK p.fst + D.localQ p.fst)
+hj : D.groupMark (D.owner p.fst) (D.groupPos p.fst).fst j = D.l q
+support :
+  j = (D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.groupPos p.fst).snd p.snd ∨
+    ∀ (w : Fin (D.d (D.owner p.fst))),
+      j ≠ (D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.groupPos p.fst).snd w
+hnj : j ≠ D.localPos p.fst
+ho :
+  min
+        (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst)
+          ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.localPos p.fst) p.snd))
+        (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst)) +
+      min
+        (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑j)
+        (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst)) ≤
+    min
+        (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst)
+          ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.localPos p.fst) p.snd))
+        (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst)) +
+      min
+        (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑j)
+        (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst))
+hr :
+  normLead2039
+      (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+        ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑j)
+      (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+        ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst))
+      (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+        ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑j)
+      (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+        ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst))
+      (min
+        (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst)
+          ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.localPos p.fst) p.snd))
+        (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst)))
+      (min
+        (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst)
+          ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.localPos p.fst) p.snd))
+        (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst)))
+      (D.localVel (D.owner p.fst) (D.groupPos p.fst).fst (↑j) x)
+      (D.localVel (D.owner p.fst) (D.groupPos p.fst).fst (↑(D.localPos p.fst)) x) =
+    if x = D.localDest (D.owner p.fst) (D.groupPos p.fst).fst (D.localPos p.fst) p.snd then
+      if (D.partitions (D.owner p.fst)).kind (D.groupPos p.fst).fst (D.localPos p.fst) p.snd = true then
+        if ↑j < (D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst then 1 else 0
+      else
+        if j = (D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.localPos p.fst) p.snd then -1 else 0
+    else 0
+hαs :
+  D.alpha N (D.source p) =
+    localAlpha2039 N (D.localQ p.fst) (D.localK p.fst)
+      ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.groupPos p.fst).snd p.snd)
+⊢ localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+      ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst)
+      ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.groupPos p.fst).snd p.snd) =
+    localBeta2039 N P (D.localQ p.fst) (D.localK p.fst)
+      ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.groupPos p.fst).snd p.snd)
+FAV24SymbolicGlobalCoefficient2039.lean:95:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  D.alpha ?N (D.groupMark ?i ?g ?u)
+in the target expression
+  D.alpha N (D.groupMark (D.owner p.fst) (D.groupPos p.fst).fst j) =
+    localAlpha2039 N (D.localQ p.fst) (D.localK p.fst) ↑j
+
+a b r : ℕ
+D : OwnerSystem2039 a b r
+N P : ℕ
+hN : ∀ (u : Fin r), D.localK u < N
+hP : ∀ (u : Fin r), D.localQ u < P
+p : D.Transfer
+q : D.Pair
+hs : cofactorIndexSupport2039 D.src D.q0 D.qs q p
+same : D.group (D.l q) = D.group p.fst
+ne : D.l q ≠ p.fst
+x : Fin a
+j : Fin (D.localK p.fst + D.localQ p.fst)
+hj : D.groupMark (D.owner p.fst) (D.groupPos p.fst).fst j = D.l q
+support :
+  j = (D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.groupPos p.fst).snd p.snd ∨
+    ∀ (w : Fin (D.d (D.owner p.fst))),
+      j ≠ (D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.groupPos p.fst).snd w
+hnj : j ≠ D.localPos p.fst
+ho :
+  min
+        (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst)
+          ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.localPos p.fst) p.snd))
+        (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst)) +
+      min
+        (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑j)
+        (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst)) ≤
+    min
+        (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst)
+          ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.localPos p.fst) p.snd))
+        (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst)) +
+      min
+        (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑j)
+        (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst))
+hr :
+  normLead2039
+      (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+        ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑j)
+      (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+        ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst))
+      (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+        ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑j)
+      (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+        ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst))
+      (min
+        (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst)
+          ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.localPos p.fst) p.snd))
+        (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst)))
+      (min
+        (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst)
+          ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.localPos p.fst) p.snd))
+        (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst)))
+      (D.localVel (D.owner p.fst) (D.groupPos p.fst).fst (↑j) x)
+      (D.localVel (D.owner p.fst) (D.groupPos p.fst).fst (↑(D.localPos p.fst)) x) =
+    if x = D.localDest (D.owner p.fst) (D.groupPos p.fst).fst (D.localPos p.fst) p.snd then
+      if (D.partitions (D.owner p.fst)).kind (D.groupPos p.fst).fst (D.localPos p.fst) p.snd = true then
+        if ↑j < (D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst then 1 else 0
+      else
+        if j = (D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.localPos p.fst) p.snd then -1 else 0
+    else 0
+hαs :
+  D.alpha N (D.source p) =
+    localAlpha2039 N (D.localQ p.fst) (D.localK p.fst)
+      ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.groupPos p.fst).snd p.snd)
+hβs :
+  D.beta N P (D.source p) =
+    localBeta2039 N P (D.localQ p.fst) (D.localK p.fst)
+      ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.groupPos p.fst).snd p.snd)
+⊢ D.alpha N (D.groupMark (D.owner p.fst) (D.groupPos p.fst).fst j) =
+    localAlpha2039 N (D.localQ p.fst) (D.localK p.fst) ↑j
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    j
+  has type
+    Fin (D.localK p.fst + D.localQ p.fst)
+  but is expected to have type
+    Fin
+      ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst +
+        (D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+  in the application
+    D.groupMark (D.owner p.fst) (D.groupPos p.fst).fst j
+FAV24SymbolicGlobalCoefficient2039.lean:97:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  D.beta ?N ?P (D.groupMark ?i ?g ?u)
+in the target expression
+  D.beta N P (D.groupMark (D.owner p.fst) (D.groupPos p.fst).fst j) =
+    localBeta2039 N P (D.localQ p.fst) (D.localK p.fst) ↑j
+
+a b r : ℕ
+D : OwnerSystem2039 a b r
+N P : ℕ
+hN : ∀ (u : Fin r), D.localK u < N
+hP : ∀ (u : Fin r), D.localQ u < P
+p : D.Transfer
+q : D.Pair
+hs : cofactorIndexSupport2039 D.src D.q0 D.qs q p
+same : D.group (D.l q) = D.group p.fst
+ne : D.l q ≠ p.fst
+x : Fin a
+j : Fin (D.localK p.fst + D.localQ p.fst)
+hj : D.groupMark (D.owner p.fst) (D.groupPos p.fst).fst j = D.l q
+support :
+  j = (D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.groupPos p.fst).snd p.snd ∨
+    ∀ (w : Fin (D.d (D.owner p.fst))),
+      j ≠ (D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.groupPos p.fst).snd w
+hnj : j ≠ D.localPos p.fst
+ho :
+  min
+        (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst)
+          ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.localPos p.fst) p.snd))
+        (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst)) +
+      min
+        (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑j)
+        (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst)) ≤
+    min
+        (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst)
+          ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.localPos p.fst) p.snd))
+        (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst)) +
+      min
+        (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑j)
+        (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst))
+hr :
+  normLead2039
+      (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+        ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑j)
+      (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+        ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst))
+      (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+        ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑j)
+      (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+        ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst))
+      (min
+        (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst)
+          ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.localPos p.fst) p.snd))
+        (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst)))
+      (min
+        (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst)
+          ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.localPos p.fst) p.snd))
+        (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst)))
+      (D.localVel (D.owner p.fst) (D.groupPos p.fst).fst (↑j) x)
+      (D.localVel (D.owner p.fst) (D.groupPos p.fst).fst (↑(D.localPos p.fst)) x) =
+    if x = D.localDest (D.owner p.fst) (D.groupPos p.fst).fst (D.localPos p.fst) p.snd then
+      if (D.partitions (D.owner p.fst)).kind (D.groupPos p.fst).fst (D.localPos p.fst) p.snd = true then
+        if ↑j < (D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst then 1 else 0
+      else
+        if j = (D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.localPos p.fst) p.snd then -1 else 0
+    else 0
+hαs :
+  D.alpha N (D.source p) =
+    localAlpha2039 N (D.localQ p.fst) (D.localK p.fst)
+      ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.groupPos p.fst).snd p.snd)
+hβs :
+  D.beta N P (D.source p) =
+    localBeta2039 N P (D.localQ p.fst) (D.localK p.fst)
+      ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.groupPos p.fst).snd p.snd)
+hαj : D.alpha N (D.l q) = localAlpha2039 N (D.localQ p.fst) (D.localK p.fst) ↑j
+⊢ D.beta N P (D.groupMark (D.owner p.fst) (D.groupPos p.fst).fst j) =
+    localBeta2039 N P (D.localQ p.fst) (D.localK p.fst) ↑j
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    j
+  has type
+    Fin (D.localK p.fst + D.localQ p.fst)
+  but is expected to have type
+    Fin
+      ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst +
+        (D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+  in the application
+    D.groupMark (D.owner p.fst) (D.groupPos p.fst).fst j
+FAV24SymbolicGlobalCoefficient2039.lean:99:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  D.vel (D.groupMark ?i ?g ?u) ?x
+in the target expression
+  D.vel (D.groupMark (D.owner p.fst) (D.groupPos p.fst).fst j) x =
+    D.localVel (D.owner p.fst) (D.groupPos p.fst).fst (↑j) x
+
+a b r : ℕ
+D : OwnerSystem2039 a b r
+N P : ℕ
+hN : ∀ (u : Fin r), D.localK u < N
+hP : ∀ (u : Fin r), D.localQ u < P
+p : D.Transfer
+q : D.Pair
+hs : cofactorIndexSupport2039 D.src D.q0 D.qs q p
+same : D.group (D.l q) = D.group p.fst
+ne : D.l q ≠ p.fst
+x : Fin a
+j : Fin (D.localK p.fst + D.localQ p.fst)
+hj : D.groupMark (D.owner p.fst) (D.groupPos p.fst).fst j = D.l q
+support :
+  j = (D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.groupPos p.fst).snd p.snd ∨
+    ∀ (w : Fin (D.d (D.owner p.fst))),
+      j ≠ (D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.groupPos p.fst).snd w
+hnj : j ≠ D.localPos p.fst
+ho :
+  min
+        (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst)
+          ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.localPos p.fst) p.snd))
+        (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst)) +
+      min
+        (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑j)
+        (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst)) ≤
+    min
+        (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst)
+          ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.localPos p.fst) p.snd))
+        (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst)) +
+      min
+        (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑j)
+        (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst))
+hr :
+  normLead2039
+      (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+        ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑j)
+      (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+        ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst))
+      (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+        ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑j)
+      (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+        ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst))
+      (min
+        (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst)
+          ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.localPos p.fst) p.snd))
+        (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst)))
+      (min
+        (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst)
+          ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.localPos p.fst) p.snd))
+        (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst)))
+      (D.localVel (D.owner p.fst) (D.groupPos p.fst).fst (↑j) x)
+      (D.localVel (D.owner p.fst) (D.groupPos p.fst).fst (↑(D.localPos p.fst)) x) =
+    if x = D.localDest (D.owner p.fst) (D.groupPos p.fst).fst (D.localPos p.fst) p.snd then
+      if (D.partitions (D.owner p.fst)).kind (D.groupPos p.fst).fst (D.localPos p.fst) p.snd = true then
+        if ↑j < (D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst then 1 else 0
+      else
+        if j = (D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.localPos p.fst) p.snd then -1 else 0
+    else 0
+hαs :
+  D.alpha N (D.source p) =
+    localAlpha2039 N (D.localQ p.fst) (D.localK p.fst)
+      ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.groupPos p.fst).snd p.snd)
+hβs :
+  D.beta N P (D.source p) =
+    localBeta2039 N P (D.localQ p.fst) (D.localK p.fst)
+      ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.groupPos p.fst).snd p.snd)
+hαj : D.alpha N (D.l q) = localAlpha2039 N (D.localQ p.fst) (D.localK p.fst) ↑j
+hβj : D.beta N P (D.l q) = localBeta2039 N P (D.localQ p.fst) (D.localK p.fst) ↑j
+⊢ D.vel (D.groupMark (D.owner p.fst) (D.groupPos p.fst).fst j) x =
+    D.localVel (D.owner p.fst) (D.groupPos p.fst).fst (↑j) x
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    j
+  has type
+    Fin (D.localK p.fst + D.localQ p.fst)
+  but is expected to have type
+    Fin
+      ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst +
+        (D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+  in the application
+    D.groupMark (D.owner p.fst) (D.groupPos p.fst).fst j
+FAV24SymbolicGlobalCoefficient2039.lean:100:97: error: unsolved goals
+a b r : ℕ
+D : OwnerSystem2039 a b r
+N P : ℕ
+hN : ∀ (u : Fin r), D.localK u < N
+hP : ∀ (u : Fin r), D.localQ u < P
+p : D.Transfer
+q : D.Pair
+hs : cofactorIndexSupport2039 D.src D.q0 D.qs q p
+same : D.group (D.l q) = D.group p.fst
+ne : D.l q ≠ p.fst
+x : Fin a
+j : Fin (D.localK p.fst + D.localQ p.fst)
+hj : D.groupMark (D.owner p.fst) (D.groupPos p.fst).fst j = D.l q
+support :
+  j = (D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.groupPos p.fst).snd p.snd ∨
+    ∀ (w : Fin (D.d (D.owner p.fst))),
+      j ≠ (D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.groupPos p.fst).snd w
+hnj : j ≠ D.localPos p.fst
+ho :
+  min
+        (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst)
+          ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.localPos p.fst) p.snd))
+        (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst)) +
+      min
+        (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑j)
+        (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst)) ≤
+    min
+        (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst)
+          ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.localPos p.fst) p.snd))
+        (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst)) +
+      min
+        (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑j)
+        (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst))
+hr :
+  normLead2039
+      (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+        ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑j)
+      (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+        ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst))
+      (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+        ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑j)
+      (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+        ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst))
+      (min
+        (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst)
+          ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.localPos p.fst) p.snd))
+        (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst)))
+      (min
+        (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst)
+          ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.localPos p.fst) p.snd))
+        (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst)))
+      (D.localVel (D.owner p.fst) (D.groupPos p.fst).fst (↑j) x)
+      (D.localVel (D.owner p.fst) (D.groupPos p.fst).fst (↑(D.localPos p.fst)) x) =
+    if x = D.localDest (D.owner p.fst) (D.groupPos p.fst).fst (D.localPos p.fst) p.snd then
+      if (D.partitions (D.owner p.fst)).kind (D.groupPos p.fst).fst (D.localPos p.fst) p.snd = true then
+        if ↑j < (D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst then 1 else 0
+      else
+        if j = (D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.localPos p.fst) p.snd then -1 else 0
+    else 0
+hαs :
+  D.alpha N (D.source p) =
+    localAlpha2039 N (D.localQ p.fst) (D.localK p.fst)
+      ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.groupPos p.fst).snd p.snd)
+hβs :
+  D.beta N P (D.source p) =
+    localBeta2039 N P (D.localQ p.fst) (D.localK p.fst)
+      ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.groupPos p.fst).snd p.snd)
+hαj : D.alpha N (D.l q) = localAlpha2039 N (D.localQ p.fst) (D.localK p.fst) ↑j
+hβj : D.beta N P (D.l q) = localBeta2039 N P (D.localQ p.fst) (D.localK p.fst) ↑j
+hvelj : D.vel (D.l q) x = D.localVel (D.owner p.fst) (D.groupPos p.fst).fst (↑j) x
+⊢ D.localVel (D.owner p.fst) (D.groupPos p.fst).fst (↑(D.groupPos p.fst).snd) x =
+    D.localVel (D.owner p.fst) (D.groupPos p.fst).fst (↑(D.localPos p.fst)) x
+FAV24SymbolicGlobalCoefficient2039.lean:107:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  normLead2039
+    (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+      ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑j)
+    (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+      ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst))
+    (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+      ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑j)
+    (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+      ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst))
+    (min
+      (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+        ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst)
+        ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.localPos p.fst) p.snd))
+      (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+        ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst)))
+    (min
+      (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+        ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst)
+        ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.localPos p.fst) p.snd))
+      (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+        ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst)))
+    (D.localVel (D.owner p.fst) (D.groupPos p.fst).fst (↑j) x)
+    (D.localVel (D.owner p.fst) (D.groupPos p.fst).fst (↑(D.localPos p.fst)) x)
+in the target expression
+  normLead2039 (localAlpha2039 N (D.localQ p.fst) (D.localK p.fst) ↑j) (D.alpha N p.fst)
+      (localBeta2039 N P (D.localQ p.fst) (D.localK p.fst) ↑j) (D.beta N P p.fst)
+      (min
+        (localAlpha2039 N (D.localQ p.fst) (D.localK p.fst)
+          ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.groupPos p.fst).snd p.snd))
+        (D.alpha N p.fst))
+      (min
+        (localBeta2039 N P (D.localQ p.fst) (D.localK p.fst)
+          ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.groupPos p.fst).snd p.snd))
+        (D.beta N P p.fst))
+      (D.localVel (D.owner p.fst) (D.groupPos p.fst).fst (↑j) x)
+      (D.localVel (D.owner p.fst) (D.groupPos p.fst).fst (↑(D.localPos p.fst)) x) =
+    if x = D.dest p then if D.transferMask p (D.l q) = true then ↑(D.sign p) else 0 else 0
+
+case right
+a b r : ℕ
+D : OwnerSystem2039 a b r
+N P : ℕ
+hN : ∀ (u : Fin r), D.localK u < N
+hP : ∀ (u : Fin r), D.localQ u < P
+p : D.Transfer
+q : D.Pair
+hs : cofactorIndexSupport2039 D.src D.q0 D.qs q p
+same : D.group (D.l q) = D.group p.fst
+ne : D.l q ≠ p.fst
+x : Fin a
+j : Fin (D.localK p.fst + D.localQ p.fst)
+hj : D.groupMark (D.owner p.fst) (D.groupPos p.fst).fst j = D.l q
+support :
+  j = (D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.groupPos p.fst).snd p.snd ∨
+    ∀ (w : Fin (D.d (D.owner p.fst))),
+      j ≠ (D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.groupPos p.fst).snd w
+hnj : j ≠ D.localPos p.fst
+ho :
+  min
+        (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst)
+          ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.localPos p.fst) p.snd))
+        (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst)) +
+      min
+        (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑j)
+        (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst)) ≤
+    min
+        (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst)
+          ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.localPos p.fst) p.snd))
+        (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst)) +
+      min
+        (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑j)
+        (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst))
+hr :
+  normLead2039
+      (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+        ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑j)
+      (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+        ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst))
+      (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+        ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑j)
+      (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+        ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst))
+      (min
+        (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst)
+          ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.localPos p.fst) p.snd))
+        (localAlpha2039 N ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst)))
+      (min
+        (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst)
+          ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.localPos p.fst) p.snd))
+        (localBeta2039 N P ((D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+          ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst) ↑(D.localPos p.fst)))
+      (D.localVel (D.owner p.fst) (D.groupPos p.fst).fst (↑j) x)
+      (D.localVel (D.owner p.fst) (D.groupPos p.fst).fst (↑(D.localPos p.fst)) x) =
+    if x = D.localDest (D.owner p.fst) (D.groupPos p.fst).fst (D.localPos p.fst) p.snd then
+      if (D.partitions (D.owner p.fst)).kind (D.groupPos p.fst).fst (D.localPos p.fst) p.snd = true then
+        if ↑j < (D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst then 1 else 0
+      else
+        if j = (D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.localPos p.fst) p.snd then -1 else 0
+    else 0
+hαs :
+  D.alpha N (D.source p) =
+    localAlpha2039 N (D.localQ p.fst) (D.localK p.fst)
+      ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.groupPos p.fst).snd p.snd)
+hβs :
+  D.beta N P (D.source p) =
+    localBeta2039 N P (D.localQ p.fst) (D.localK p.fst)
+      ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.groupPos p.fst).snd p.snd)
+hαj : D.alpha N (D.l q) = localAlpha2039 N (D.localQ p.fst) (D.localK p.fst) ↑j
+hβj : D.beta N P (D.l q) = localBeta2039 N P (D.localQ p.fst) (D.localK p.fst) ↑j
+hvelj : D.vel (D.l q) x = D.localVel (D.owner p.fst) (D.groupPos p.fst).fst (↑j) x
+hvelu : D.vel p.fst x = D.localVel (D.owner p.fst) (D.groupPos p.fst).fst (↑(D.localPos p.fst)) x
+⊢ normLead2039 (localAlpha2039 N (D.localQ p.fst) (D.localK p.fst) ↑j) (D.alpha N p.fst)
+      (localBeta2039 N P (D.localQ p.fst) (D.localK p.fst) ↑j) (D.beta N P p.fst)
+      (min
+        (localAlpha2039 N (D.localQ p.fst) (D.localK p.fst)
+          ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.groupPos p.fst).snd p.snd))
+        (D.alpha N p.fst))
+      (min
+        (localBeta2039 N P (D.localQ p.fst) (D.localK p.fst)
+          ↑((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.groupPos p.fst).snd p.snd))
+        (D.beta N P p.fst))
+      (D.localVel (D.owner p.fst) (D.groupPos p.fst).fst (↑j) x)
+      (D.localVel (D.owner p.fst) (D.groupPos p.fst).fst (↑(D.localPos p.fst)) x) =
+    if x = D.dest p then if D.transferMask p (D.l q) = true then ↑(D.sign p) else 0 else 0
+'RectangularH3.FA2039S.OwnerSystem2039.sameGroupNorm' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FA2039S.OwnerSystem2039.physicalLead_eq' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
