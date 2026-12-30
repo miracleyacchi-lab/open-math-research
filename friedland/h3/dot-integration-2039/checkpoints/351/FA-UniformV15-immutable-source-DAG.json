@@ -1,0 +1,97 @@
+{
+  "status": "RawPlanV14 strict local Fintype synth only on explicit P.system.ActivePacket alias sums and missing RHS weight parentheses. V15 exact raw P.Active/P.groupSize binders on both physical/scalar sums, same definitional underlying label set and actual ReceiverPacking goal, explicit parentheses. No added typeclass assumption or changed gate. All preceding raw term activeAllSent/actualCap corrections elaborated; no V14 acceptance. 9 immutable descendants, accepted ArmV13/packing/ScalarV2 retained.",
+  "modules": [
+    {
+      "old": "FAV24OwnerRawPlanV142039.lean",
+      "oldSHA": "6b3e347656d7bb6328e917c2105955e5cc843a1c8db3062384e842a26dc18dad",
+      "new": "FAV24OwnerRawPlanV152039.lean",
+      "newSHA": "9c4fcd5b3950d37c35e5eb6c39763dc29543090fb185875ff6730f6f9abbd2dc",
+      "imports": [
+        "import FAV24ReceiverArmFormulaV132039",
+        "import FAV24OutsideCardV102039",
+        "import FAV24ReceiverPackingV112039",
+        "import FAV24CycleOrder2039"
+      ]
+    },
+    {
+      "old": "FAV24RawOwnerDataV142039.lean",
+      "oldSHA": "6a0c341c77b50a963b109f45da9a23bcf2eb339221b61e88ebde3079cc213685",
+      "new": "FAV24RawOwnerDataV152039.lean",
+      "newSHA": "4c6afcde46c11ed5d4b8d391584739f9843ad1802e8b7082b6cfa0445c90a605",
+      "imports": [
+        "import FAV24OwnerRawPlanV152039"
+      ]
+    },
+    {
+      "old": "FAV24ScalarPacketTableBridgeV142039.lean",
+      "oldSHA": "c57757a574431158f9c90ad074f2049395a16dc4e1b930b24ee853fbd00f95c9",
+      "new": "FAV24ScalarPacketTableBridgeV152039.lean",
+      "newSHA": "596494f8cca9573808ed13ad465f798447fa742c1ba57ba633fccccba7cd9021",
+      "imports": [
+        "import FAV24ScalarPacketTableV22039",
+        "import FAV24RawOwnerDataV152039"
+      ]
+    },
+    {
+      "old": "FAV24ScalarGroupTableBridgeV142039.lean",
+      "oldSHA": "17b3d820d4b68a9ae034b84744078df0d24625df45ddb11371084a5456f53ff3",
+      "new": "FAV24ScalarGroupTableBridgeV152039.lean",
+      "newSHA": "1f868bc9af1e3a8f7a9d336b5f18eeebc587439ef5f01dc3b5a90b5673ff681e",
+      "imports": [
+        "import FAV24ScalarGroupTableV22039",
+        "import FAV24ScalarPacketTableBridgeV152039"
+      ]
+    },
+    {
+      "old": "FAV24DirectSeatPlanV142039.lean",
+      "oldSHA": "5d88d0715ebf93a0b8873b231bcdae9feda5f421ba16491e425b07b5f536b8e4",
+      "new": "FAV24DirectSeatPlanV152039.lean",
+      "newSHA": "b0fd2915ae2db6f93a0c751845aca2bf5219bee298cf7f372c6b0a2aeb0f550e",
+      "imports": [
+        "import FAV24OwnerRawPlanV152039",
+        "import FAV24SeatEmbeddingPermutation2039"
+      ]
+    },
+    {
+      "old": "FAV24ScalarDirectTableBridgeV142039.lean",
+      "oldSHA": "691484502e3132d88bfdbeb1949b8f4f6f558f768f37b32f77db4f633034068c",
+      "new": "FAV24ScalarDirectTableBridgeV152039.lean",
+      "newSHA": "6e6ba9021e05476cb66c446fbf87317d8095376ba6a0ce9a40f100a6438cdb10",
+      "imports": [
+        "import FAV24ScalarDirectTableV22039",
+        "import FAV24ScalarPacketTableBridgeV152039",
+        "import FAV24DirectSeatPlanV152039"
+      ]
+    },
+    {
+      "old": "FAV24ColoredReceiverProbeV142039.lean",
+      "oldSHA": "7ccef4e6268510e3d0755a972f827fc1e1035f8f574e432ea91754a2dd3d0cd3",
+      "new": "FAV24ColoredReceiverProbeV152039.lean",
+      "newSHA": "1ad4a9dfd62c88da29118ff126acd6aeb17523a118362cdef3d51d3bc4c7d0d7",
+      "imports": [
+        "import FAV24ColoredProbe2039",
+        "import FAV24OwnerRawPlanV152039"
+      ]
+    },
+    {
+      "old": "FAV24ScalarColorTableBridgeV142039.lean",
+      "oldSHA": "a080c6ba5db710c54751970c280f9c6d117786f701ea6a807b44fe0c61a10a62",
+      "new": "FAV24ScalarColorTableBridgeV152039.lean",
+      "newSHA": "c7a48e37d8d7d9a6af5068326b85b9a86ce8a55987242ea85e0009261d31e452",
+      "imports": [
+        "import FAV24ScalarColorTableV22039",
+        "import FAV24ScalarPacketTableBridgeV152039",
+        "import FAV24ColoredReceiverProbeV152039"
+      ]
+    },
+    {
+      "old": "FAV24CompactPacketTableV142039.lean",
+      "oldSHA": "98bb75cab4ed643d09c629a14e2eff6add797629b0c759566658aafa941d9450",
+      "new": "FAV24CompactPacketTableV152039.lean",
+      "newSHA": "ff0458db5ede6c7780a306aeb533236b9ba7566382f09502a56f73fc7d5dbfc7",
+      "imports": [
+        "import FAV24RawOwnerDataV152039"
+      ]
+    }
+  ]
+}
