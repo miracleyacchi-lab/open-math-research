@@ -425,3 +425,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0381 923acaa23c42dcb6d7b893101b8b0135c64a77d7 16/16 exact; 0382 unrestricted min3 balanced cyclic residual independent rank.
 
 - 0382 72d9973ca4c93b7740cf6278366ed163076bafbf 16/16 exact; 0383 all-q low-mid anisotropic candidate and transverse detector source.
+
+- 0383 97ee1242499bb469fd9d0f474772930edc7c02f4 16/16 exact after README propagation reread; 0384 sorted corollary candidate and independent low residue proof.
