@@ -1,0 +1,13 @@
+import FBV4SingletonDistinctPairsV24_2039
+#check @RectangularH3.FBOriginalV24.v4_local_pair3_distinct
+#print axioms RectangularH3.FBOriginalV24.v4_local_pair3_distinct
+#check @RectangularH3.FBOriginalV24.v4_local_pair12_distinct
+#print axioms RectangularH3.FBOriginalV24.v4_local_pair12_distinct
+#check @RectangularH3.FBOriginalV24.v4_local_pair14_distinct
+#print axioms RectangularH3.FBOriginalV24.v4_local_pair14_distinct
+#check @RectangularH3.FBOriginalV24.v4_local_pair15_distinct
+#print axioms RectangularH3.FBOriginalV24.v4_local_pair15_distinct
+#check @RectangularH3.FBOriginalV24.v4_local_pair16_distinct
+#print axioms RectangularH3.FBOriginalV24.v4_local_pair16_distinct
+#check @RectangularH3.FBOriginalV24.v4_local_pair17_distinct
+#print axioms RectangularH3.FBOriginalV24.v4_local_pair17_distinct
