@@ -1,0 +1,141 @@
+{
+  "status": "NO CERTIFIED CURRENT PUBLIC GITHUB-ONLY TARGETED REPLAY; manifest evidence only, no public access visibility check/all-branch search, no workflow or run changed",
+  "repository": "miracleyacchi-lab/open-math-research",
+  "branch": "research/h3-dot-integration-2039",
+  "v9_pinned_head": "85cba30aeb29af6e9d1cba3fe4ac88b3490ef7aa",
+  "v9_checkpoint_root": "friedland/h3/dot-integration-2039/checkpoints",
+  "checked_manifest_sha256": {
+    "h3-dot-integration-verified/restore-index-v9/H3-DOT-2039-RESTORE-INDEX-v9.json": "6dd07918389233b3ef8f9c56757f56229dbf11ecaf87be6d170958cf8b4fc3d0",
+    "h3-dot-base-recovery/restore-custody/RESTORE-MANIFEST-v1.json": "c82bbcd8b5dc2f925e75c1200fbeeafa1db2b6588ff298a5e9bd89d6a8561825",
+    "h3-dot-base-recovery/base/v/README-RUNTIME65.ja.txt": "df99aa80c7b4bc0e172ac0c7b82010a79c170d063c37362ecefbe6248393ffd8"
+  },
+  "base_selected_archives": [
+    {
+      "archive": "H3_Dot_SelectedActualFiniteCore2039.zip",
+      "sha256": "974e0ed4ed3eca3626ef1969ac32637f57f8c048b883d7c657389401eb2ed2cc",
+      "bytes": 1497263,
+      "checkpoint_pointer": "043-selected-f-core-accepted/ARCHIVE.txt",
+      "git_archive_path": null,
+      "known_from_v9": true,
+      "library_only_if_git_path_null": true
+    },
+    {
+      "archive": "H3_Dot_DPStageAAccepted2039.zip",
+      "sha256": "4756d7a3a86fb5392d12ca7b96a36e09b0a625f2a1290f44d30b0bcf8e405749",
+      "bytes": 67105690,
+      "checkpoint_pointer": "051-dp29-stage-a-accepted/ARCHIVE.txt",
+      "git_archive_path": null,
+      "known_from_v9": true,
+      "library_only_if_git_path_null": true
+    },
+    {
+      "archive": "H3_Dot_DPStageBAccepted2039.zip",
+      "sha256": "c1f2a9cdaf8d33abf74fcc68a372b265ffcfe3acdb26f4cc509eaf10ca78e416",
+      "bytes": 3664892,
+      "checkpoint_pointer": "052-dp29-stage-b-accepted/ARCHIVE.txt",
+      "git_archive_path": null,
+      "known_from_v9": true,
+      "library_only_if_git_path_null": true
+    },
+    {
+      "archive": "H3_Dot_DPStageCAccepted2039.zip",
+      "sha256": "d5686738528fbb1f37928216bbfd726ef9255bef9b37ed47461d41a4f9649d6d",
+      "bytes": 3745207,
+      "checkpoint_pointer": "056-dp29-stage-c-accepted/ARCHIVE.txt",
+      "git_archive_path": null,
+      "known_from_v9": true,
+      "library_only_if_git_path_null": true
+    },
+    {
+      "archive": "H3_Dot_FA1335RateSupport57Accepted2039.zip",
+      "sha256": "07f5e8a051797cd87b04ad000c8a339024871d6749c04ba779ab8b604e376827",
+      "bytes": 102257,
+      "checkpoint_pointer": "160-fa-graft-rate-support57/ARCHIVE.txt",
+      "git_archive_path": "160-fa-graft-rate-support57/H3_Dot_FA1335RateSupport57Accepted2039.zip",
+      "known_from_v9": true,
+      "library_only_if_git_path_null": false
+    },
+    {
+      "archive": "H3_Dot_FA1335GenericPacketCoreAccepted2039.zip",
+      "sha256": "9e9337df7507d9e216d97e1f8a6854c5c1a957f1cb2fa520a8144d932152b218",
+      "bytes": 502283,
+      "checkpoint_pointer": "192-fa-generic-packet-core-actual/ARCHIVE.txt",
+      "git_archive_path": "192-fa-generic-packet-core-actual/H3_Dot_FA1335GenericPacketCoreAccepted2039.zip",
+      "known_from_v9": true,
+      "library_only_if_git_path_null": false
+    },
+    {
+      "archive": "H3_Dot_FA1335GenericGeometryAAccepted2039.zip",
+      "sha256": "bf07b0606ffaa8ba54a6d0a8f1e7f9b4b2690a6bef345040b34724d5f7d4859d",
+      "bytes": 569806,
+      "checkpoint_pointer": "203-fa-generic-geometry-A-actual/ARCHIVE.txt",
+      "git_archive_path": "203-fa-generic-geometry-A-actual/H3_Dot_FA1335GenericGeometryAAccepted2039.zip",
+      "known_from_v9": true,
+      "library_only_if_git_path_null": false
+    }
+  ],
+  "late_generic_exact_archives": [
+    {
+      "archive": "H3_Dot_FA1335GenericGeometryBAccepted2039.zip",
+      "sha256": "0a161247b27fe608d330f2b5d8a99a62d4ee22281f74beb6c02d436a946cfb21",
+      "bytes": 591007,
+      "git_archive_path": "NOT IN v9 snapshot; root newer checkpoint readback required, do not infer absence"
+    },
+    {
+      "archive": "H3_Dot_FA1335GenericGeometryCAccepted2039.zip",
+      "sha256": "d55eb8ab51950eabb9bab7220fe59407fd174800b527b93830b363247e84e664",
+      "bytes": 629973,
+      "git_archive_path": "NOT IN v9 snapshot; root newer checkpoint readback required, do not infer absence"
+    }
+  ],
+  "missing_public_selected_archive_count": 4,
+  "missing_public_selected_archive_bytes": 76013052,
+  "direct_git_olean_blob_matches_v9": [],
+  "runtime_inputs": [
+    {
+      "name": "H3-P50-Lean-runtime.tar.zst",
+      "bytes": 388576667,
+      "sha256": "31fb2084a46bbfdd35b5f0a06221a5acaf0d7645028e596a73abca4ddd9d6278",
+      "git_commit": null,
+      "git_paths": []
+    },
+    {
+      "name": "H3-P50-Mathlib-2918.zip",
+      "bytes": 179062011,
+      "sha256": "bcfc64d141636013a09e5b9a20fee8cb76ace8e57e2345cd7dc9e52c4049946d",
+      "git_commit": null,
+      "git_paths": []
+    },
+    {
+      "name": "H3_RuntimePatch65.zip",
+      "bytes": 93197383,
+      "sha256": "95ddfe599bd2a83648435162b161f6880f8f2fab615c2f2341d22d2ae3715e59",
+      "git_commit": "e09b5dffd4b693f7495189956f364337886bca68",
+      "git_paths": [
+        "friedland/h3/recovery-20261228/H3_RuntimePatch65.zip.part000",
+        "friedland/h3/recovery-20261228/H3_RuntimePatch65.zip.part001",
+        "friedland/h3/recovery-20261228/H3_RuntimePatch65.zip.part002",
+        "friedland/h3/recovery-20261228/H3_RuntimePatch65.zip.part003",
+        "friedland/h3/recovery-20261228/H3_RuntimePatch65.zip.part004",
+        "friedland/h3/recovery-20261228/H3_RuntimePatch65.zip.part005",
+        "friedland/h3/recovery-20261228/H3_RuntimePatch65.zip.part006",
+        "friedland/h3/recovery-20261228/H3_RuntimePatch65.zip.part007",
+        "friedland/h3/recovery-20261228/H3_RuntimePatch65.zip.part008",
+        "friedland/h3/recovery-20261228/H3_RuntimePatch65.zip.part009",
+        "friedland/h3/recovery-20261228/H3_RuntimePatch65.zip.part010",
+        "friedland/h3/recovery-20261228/H3_RuntimePatch65.zip.part011"
+      ]
+    }
+  ],
+  "lean": "Lean 4.33.1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "runtime_constraint": "README-RUNTIME65.ja.txt explicitly says RuntimePatch65 is not standalone, needs P50 base runtime+Mathlib. Native n.so and ir.sig included in patch. Public official Lean release and fixed Mathlib sources may be an alternate route only after exact required standard/runtime object SHA compatibility is verified, not just version string. Current P50 exact input bytes Library-only by manifest.",
+  "recommended_targeted_CI": [
+    "Use exact immutable public repository paths or separate public immutable artifacts with verified SHA for all missing F/DP accepted archives and exact runtime/standard required subset; do not insert Library IDs/credentials into workflow. Verify actual repo/artifact access separately before any publication.",
+    "No original broad project imports: restore selected F/DP/support and generic Packet/A/B/C accepted objects from exact archive bytes, standard pinned runtime.",
+    "Use separate-directory generic restore smoke; one exact original theorem type alias strict/std3 and independent K of smoke only; no full selected proof replay or 4.9GB original import graph.",
+    "Resource gate based on actual CI MemAvailable/disk; current runner gate7.5GiB/1.5GiB+32MiB, cap6000. Actual stage C type peak3,497,316KiB and type K3,101,668KiB are local measurements, not CI guarantee.",
+    "Only after real successful CI run and exact artifact custody claim reproducible targeted CI. Full offline/whole H3 not claimed."
+  ]
+}
