@@ -1,0 +1,40 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M3350 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o FBV4DistinctPair1AuxEquationsV3_2039.olean FBV4DistinctPair1AuxEquationsV3_2039.lean
+FBV4DistinctPair1AuxEquationsV3_2039.lean:53:56: error: unsolved goals
+case «0»
+K : Type u_1
+inst✝ : Field K
+u : DP1QCoord2039 → K
+hs : Fin.succ 2 = 3
+⊢ u 0 + (u 1 + (u 2 + u 3)) = u 0 + u 1 + u 2 + u 3
+
+case «1»
+K : Type u_1
+inst✝ : Field K
+u : DP1QCoord2039 → K
+hs : Fin.succ 2 = 3
+⊢ u 0 + (u 1 + (u 2 + u 3)) = u 0 + u 1 + u 2 + u 3
+
+case «2»
+K : Type u_1
+inst✝ : Field K
+u : DP1QCoord2039 → K
+hs : Fin.succ 2 = 3
+⊢ u 0 + (u 1 + (u 2 + u 3)) = u 0 + u 1 + u 2 + u 3
+
+case «3»
+K : Type u_1
+inst✝ : Field K
+u : DP1QCoord2039 → K
+hs : Fin.succ 2 = 3
+⊢ u 0 + (u 1 + (u 2 + u 3)) = u 0 + u 1 + u 2 + u 3
+'RectangularH3.FBOriginalV24.dp1QAxisInjective2039' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FBOriginalV24.dp1RowDotBasis2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp1RowDotMarkSum2039' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp1RowDotGroupSum2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp1AuxGroupMomentRead2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp1SourceMomentAxisMarked2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp1AuxPhysicalQ6Zero2039' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+monitored_exit=1 elapsed_s=7.232 peak_rss_kib=2079448 proc_sample_kib=2079448 rusage_peak_kib=2079448 user_s=5.661 system_s=1.275
