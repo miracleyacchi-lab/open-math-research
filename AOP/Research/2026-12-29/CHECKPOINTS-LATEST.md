@@ -585,3 +585,7 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0453 42b529fc8c73ae0ecab25decb3d0c942b4454c35 28/28 exact; 0454 
 ### 0454 — FINAL independent root PASS exact fixed p=N−kS+1 (κ=1), fixed k≥2, actual Y≥2 physical factors W→∞,D=o(b), all appended widths via actual cube-star scalar rank and balanced tree. Neighboring p not inferred. FINAL independent n=3,A≥4 colliding active pseudo-spare full nearhalf λ∈(1,β3); actual prior typed upper k_*=2 threshold 2+.382 overlaps β3, hence all compact λ∈(1,∞) here too. Exact half/integer, n2, A3 remain. Low-degree all-order quadratic cycles source preserved PARTIAL candidate; full HH/global closure not claimed.
 
+
+- 0454 367db9f0f1d0d68d7288ca573758d88f7b3f3d89 22/22 exact; 0455 
+### 0455 — FINAL independent root PASS actual path-prefix Hall d≥1,t≥P, including both synthetic excess regimes and fixed actual shared coefficient matching. This removes A=3 obstruction in full compact nearhalf λ∈(1,β3), n,A≥3,a≥7. Both literal adjacent ranks; n,A≥4 and n3,A≥4 wider compact λ already accepted. A3 upper overlap extension and n2 remain open; no exact half/integer.
+
