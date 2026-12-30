@@ -367,3 +367,7 @@ True arbitrary active mixed ranks under physical retained gate at stated widths,
 - 0639 42e94b08e6758678e593a62ba3ec08479758a7c3 18/18 exact; 0640
 ### 0640 — Uniform growing physical ratio inclusive2 via inner mixed; sharper integer gate candidate
 Actual bounded physical axes, 1<=x/M<=2 incl moving/exact upper, retained A′ and ≥2 further W00→∞. Product tuning x=o(P_nonbin) allows growing x in resource gate. Separate V7 positive-integer stack arithmetic and fail-closed code retained as candidate threshold, no numeric global B claim. No Lean.
+
+- 0640 c8e25b343156733c3494ea665dd68ece4bb161f2 22/22 exact; 0641
+### 0641 — M−3 one-each both criticals and grouped literal Hall sharpening
+One genuine extra corner mark fills actual M residual after exact old image intersection, true r+1 full; x=y=1 M−3 all ranks. Separate actual grouped boundary Hall reduces finite cycles; exact gate improvement, compiler candidate numeric cutoff not accepted. No Lean.
