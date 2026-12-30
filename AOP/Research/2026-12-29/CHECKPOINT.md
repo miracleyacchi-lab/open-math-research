@@ -1,3 +1,3 @@
-# Checkpoint 0655
+# Checkpoint 0656
 
-### 0655 — A=2,d=0 bounded positive integer approach: actual multiple-private-high-root grouping saves dedicated donor packets under revised exact tail gates, with all original labels and common scalar constraints preserved. No d>0, numeric cutoff or global closure.
+### 0656 — LANDMARK: complete asymptotic all-rank/all-aspect classification (including exact true unbalanced defects) for actual bounded individual small factors, W→∞, D=o(b), b≤c two actual largest axes. No conjecture-wide closure, effective threshold or Lean.

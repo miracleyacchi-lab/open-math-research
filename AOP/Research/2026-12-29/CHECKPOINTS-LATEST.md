@@ -423,3 +423,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0654 69bcb09fe66a182796c54ec1394ce839adcae775 20/20 exact; 0655
 ### 0655 — A=2,d=0 bounded positive integer approach: actual multiple-private-high-root grouping saves dedicated donor packets under revised exact tail gates, with all original labels and common scalar constraints preserved. No d>0, numeric cutoff or global closure.
+
+- 0655 b1d64fdae8b2f450378d8fa63b710e658c291811 16/16 exact; 0656
+### 0656 — LANDMARK: complete asymptotic all-rank/all-aspect classification (including exact true unbalanced defects) for actual bounded individual small factors, W→∞, D=o(b), b≤c two actual largest axes. No conjecture-wide closure, effective threshold or Lean.
