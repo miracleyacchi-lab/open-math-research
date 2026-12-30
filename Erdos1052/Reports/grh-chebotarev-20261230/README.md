@@ -9,6 +9,7 @@
 $a=v_2(n)$ とする。$S$ は異なる二つ以上の行 $p^{v_p(n)}+1$ を割る奇素数の集合とする。
 
 - **[GRH を使わない分類](binary/README.md)**　$a\le200$ かつ $|S|\le1$ なら既知の 5 解だけで $K\le11$。$a$ が任意の大きさでも、自然密度が少なくとも 0.520994 の明示的な指数集合上では $|S|\ge2$ が必要である。これは指数の密度を述べる。
+- **[前稿の 2 分岐の検査](transfer.md)**　$S=\{p\}$、$v_p(n)\le16$ なら追加解には $K\ge81$ が必要である。$K$ の制限を外した検査では [92 通り](residual.tsv) の部分木が未判定。ここでの 92 は $B$ の初期部分の数であり、一般の未解決問題の残り件数を表すものではない。
 - **[任意の個数に対する構成](progressions.md)**　$v_2(a)$ を固定しても、解が存在すれば $|S|\ge j$ を強制する指数の等差数列を任意の $j$ で構成できる。数体 GRH と有効 Chebotarev から公差の上界も得た。これらの数列上での解の存在は未証明である。
 
 ## 得られた評価
@@ -36,3 +37,8 @@ $a=v_2(n)$ とする。$S$ は異なる二つ以上の行 $p^{v_p(n)}+1$ を割�
 - [整数計算](chain_bounds.py)、[主計算](primary.log)、[別設定](repeat.log)、[補助検査](check_numbers.py)、[補助検査ログ](numeric.log)
 
 新規性の優先権は主張しない。外部資料へのリンクと再現手順は各節に記載した。
+
+
+## 同日に確認した別の計算報告
+
+[Vincent Zhu, A formal classification of unitary perfect numbers through 10^100](https://isitsolved.com/journal/2612.02075/a-formal-classification-of-unitary-perfect-numbers-through) の抄録には値の範囲 $n\le10^{100}$ での分類が記載されている。確認できたのは検索結果の抄録であり、配布証明は未検証で、本稿の証明には使用していない。今回の $a\le200$ は 2 進付値の範囲であり、$n$ の大きさへの制限とは異なる。
