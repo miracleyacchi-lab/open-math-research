@@ -1,0 +1,22 @@
+start TriAAP3Pay Wed Dec 30 20:29:51 JST 2026
+RectangularH3.Backwards107.CurrentP71.reduce {a b c r : ℕ} (hs : Strict a b c) (hr : expected a b c = r)
+  (step : CurrentP71.hard a b c r → GridSpan a b c r) : GridSpan a b c r
+def RectangularH3.ShortPencil.Wide.slots : ℕ → ℕ → ℕ → ℕ :=
+fun a c r => min a (r / (c / 2))
+TriAAP3Pay.lean:39:2: error: Tactic `decide` proved that the proposition
+  restP3.length = 305 ∧ (restP3.all fun z => decide (¬divCase z.1 z.2 ∧ ¬prior z.1 z.2)) = true
+is false
+TriAAP3Pay.lean:50:8: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+case hr
+b c d : ℕ
+st : Strict 5 b c
+eq : deficit 5 b c = L 5 b + d
+hd : 15 ≤ d
+pay : paidP3 b d = true
+⊢ expected 5 b c = expected 5 b c
+'RectangularH3.SmallW.Raw.StarP3.restCount' depends on axioms: [propext, sorryAx]
+'RectangularH3.SmallW.Raw.StarP3.restSubset' depends on axioms: [propext, sorryAx, Quot.sound]
+'RectangularH3.SmallW.Raw.StarP3.usePaidP3' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.SmallW.Raw.StarP3.reducePaidP3' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+peak anon KiB: 909512
