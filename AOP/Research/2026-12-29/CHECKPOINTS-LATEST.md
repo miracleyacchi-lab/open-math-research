@@ -227,3 +227,7 @@ Actual multiple literal quota per donor, exact polynomial Rado and color Hall; e
 - 0604 534d8c810d76d4f1fe0d3acb6c7e569b97da706a 18/18 exact; 0605
 ### 0605 — Remaining C2 high-degree strict upper affine seed
 Physical GF7 Jacobian ambient5280, rank5280, determinant4, independent dense C++ replay. Thus W=(2,2,2), (33+5t,20+3t), r96+15t upper full by 0602 exact append; both C2 former W222 strict upper method exceptions resolved. No arbitrary all-rank or Lean.
+
+- 0605 112a70059aaf37c1286189b9f2d50e75f7c864e2 22/22 exact; 0606
+### 0606 — Actual second-order high-only packet and low-P observable lower
+Restricted high-only hidden repair c'<=P−1 genuine higher-order projected Schur; extends first-order method without claiming full affine base. Actual low-P finite hub lower if min(u,P−1)+min(v,Q−1)>=C; partial upper only available channels. No Lean.
