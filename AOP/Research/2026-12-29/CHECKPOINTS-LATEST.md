@@ -198,3 +198,7 @@ e44cb0a183ae433784459f02fd4cc131934e124c
 - 0527 562625bd7e86e5b390063d5480c63edf5d07fa72 16/16 exact; 0528 
 ### 0528 — FINAL arbitrary Segre core selected axis q≥3,k≥1 actual small-κ lower via external marks and multiaffine jets, exact 2κ−2<min factor block,2κ≤L, enough external labels, j≤q−j. Includes κ1 no reduced Hessian gate. Independent mathematical audit PASS. Same-target j>q−j and q2 other cases remain, no universal/Lean.
 
+
+- 0528 710e8df713f0ab59cb29c7d681fb70743bfe4c42 18/18 exact; 0529 
+### 0529 — LANDMARK FINAL min3 BOTH true adjacent critical ranks for every sufficiently large width pair in any fixed compact sorted aspect subinterval (8/7,5/4), including integer rounding/perfect gap. Actual triangular polynomial reserve row covectors and one genuine extra E direction Schur, exact literal coupling. Independent audit PASS, other ratios/endpoints/small sizes remain; no universal or Lean.
+
