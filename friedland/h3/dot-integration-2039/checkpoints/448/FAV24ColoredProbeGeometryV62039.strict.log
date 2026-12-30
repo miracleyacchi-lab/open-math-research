@@ -1,0 +1,46 @@
+FAV24ColoredProbeGeometryV62039.lean:141:2: error: Tactic `rfl` failed: The left-hand side
+  match ((R.probe x).basisEquiv p.fst) i with
+  | Sum.inl val => true
+  | Sum.inr val => false
+is not definitionally equal to the right-hand side
+  match (D.basisEquiv p.fst) i with
+  | Sum.inl val => true
+  | Sum.inr val => false
+
+a b r : ℕ
+D : OwnerSystem2039 a b r
+R : ColoredRouting2039 D
+x : Fin a
+p : D.Transfer
+i : Fin b
+⊢ (match ((R.probe x).basisEquiv p.fst) i with
+    | Sum.inl val => true
+    | Sum.inr val => false) =
+    match (D.basisEquiv p.fst) i with
+    | Sum.inl val => true
+    | Sum.inr val => false
+FAV24ColoredProbeGeometryV62039.lean:157:6: error: invalid 'calc' step, failed to synthesize `Trans` instance
+  Trans Eq Eq ?m.114
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+FAV24ColoredProbeGeometryV62039.lean:164:6: error: invalid 'calc' step, failed to synthesize `Trans` instance
+  Trans Eq Eq ?m.168
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+'RectangularH3.FA2039S.ColoredRouting2039.probeDest_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.ColoredRouting2039.probeVel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.ColoredRouting2039.probeSrc' depends on axioms: [propext, sorryAx, Quot.sound]
+'RectangularH3.FA2039S.ColoredRouting2039.probeQ0' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FA2039S.ColoredRouting2039.probeQs' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.ColoredRouting2039.probeSupport' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FA2039S.ColoredRouting2039.physicalLead_eq' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FA2039S.ColoredRouting2039.chart_lead' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
