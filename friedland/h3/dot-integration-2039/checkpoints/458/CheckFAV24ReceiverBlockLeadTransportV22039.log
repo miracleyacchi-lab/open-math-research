@@ -1,0 +1,15 @@
+@RectangularH3.FA2039S.physicalReceiverBlockLeadTransport2039 : ∀ {a b c r : ℕ} {Q : Type u_1} {P : Type u_2}
+  [inst : Fintype Q] [inst_1 : DecidableEq Q] (owner : Fin r → Fin a) (next : Fin a → Fin a) (l u : Q → Fin r)
+  (Y : Fin r → Fin b → ℂ) (Z : Fin r → Fin c → ℂ) (L₁ L₂ : Fin a → Q → P → ℂ) (s : P → Fin r) (m : P → Fin b → Fin r)
+  (src : P → Fin b → Bool) (q0 : P → Q) (qs : P → Fin b → Q) (dest₁ dest₂ : P → Fin a) (g : Fin a),
+  (∀ (p : P), dest₁ p = g ↔ dest₂ p = g) →
+    (∀ (q : Q) (p : P), RectangularH3.FA2039S.cofactorIndexSupport2039 src q0 qs q p → L₁ g q p = L₂ g q p) →
+      RectangularH3.FA2039S.receiverBlock2039
+          (RectangularH3.FA2039S.physicalMatrix2039 owner next l u Y Z L₁ s m src q0 qs)
+          (RectangularH3.FA2039S.physicalColumnOwner2039 owner next l dest₁) g =
+        RectangularH3.FA2039S.receiverBlock2039
+          (RectangularH3.FA2039S.physicalMatrix2039 owner next l u Y Z L₂ s m src q0 qs)
+          (RectangularH3.FA2039S.physicalColumnOwner2039 owner next l dest₂) g
+'RectangularH3.FA2039S.physicalReceiverBlockLeadTransport2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
