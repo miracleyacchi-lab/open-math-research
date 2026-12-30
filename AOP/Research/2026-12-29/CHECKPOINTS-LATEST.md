@@ -475,3 +475,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0406 f36f5f3dbef5fb5b0094461f7894a257d5d98f11 20/20 exact; 0407 FINAL dyadic favorable seed and true N2/tiny-low candidates.
 
 - 0407 a0d66c3860330016f257765e65d19d8cdfae6d11 20/20 exact; 0408 FINAL all rational D0≥32 equal remaining axis lone binary density family.
+
+- 0408 ae8683a39908b5a489deffced74971d0507510b6 16/16 exact; 0409 FINAL N2 joint literal source audit, relaxed virtual seed source and even candidate.

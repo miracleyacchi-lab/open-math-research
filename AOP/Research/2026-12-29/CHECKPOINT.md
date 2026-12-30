@@ -1,4 +1,4 @@
-# Checkpoint 0408
+# Checkpoint 0409
 
-### 0408 LANDMARK
-FINAL independent sparse degree3 actual density and dyadic gap threshold32, union gives every fixed rational D0=A+2≥32 for (2,A n,n,n) all sufficiently large integral n, true all ranks, no parity or phase gaps. Does not cover other ratios or unequal remaining axes. Four all-fixed-rational comparable aspect rays synthesis conditional on tiny-high/low audits, source preserved not accepted globally yet. H3 paused.
+### 0409
+FINAL independent true min3 N=2 dual-role jointly controlled actual B and source ℓ under weakened budgets; N2 β<.5 compact open asymptotic both criticals. General N≥2 exact η shift-basis extension candidate pending. HH bounded deficit relaxed p<q/a>b exact source independently reported PASS, mirror arithmetic prior PASS now gives full comparable growing actual binary-core theorem, written combined audit pending next. True even-small seed binary-block inflation/UFD partial fiber candidate, not yet accepted. H3 paused.
