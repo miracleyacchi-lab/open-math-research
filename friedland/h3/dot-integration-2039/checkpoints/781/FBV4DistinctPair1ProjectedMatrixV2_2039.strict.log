@@ -1,0 +1,23 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M3350 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o FBV4DistinctPair1ProjectedMatrixV2_2039.olean FBV4DistinctPair1ProjectedMatrixV2_2039.lean
+FBV4DistinctPair1ProjectedMatrixV2_2039.lean:107:30: error: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+FBV4DistinctPair1ProjectedMatrixV2_2039.lean:233:6: error: Type mismatch: After simplification, term
+  h0
+ has type
+  @Eq ℂ (∑ g, dp1MomentVal2039 point g 1 c * z (g, a, 0)) (0 (Sum.inr h))
+but is expected to have type
+  @Eq ℂ (∑ x, dp1MomentVal2039 point x 1 c * z (x, a, 0)) 0
+FBV4DistinctPair1ProjectedMatrixV2_2039.lean:243:15: error: Invalid rewrite argument: The pattern to be substituted is a metavariable (`?z (?g, ?a, 0)`) in this equality
+  ?z (?g, ?a, 0) = ∑ b, dp1ZConormal2039 ?z ?g ?a b
+'RectangularH3.FBOriginalV24.dp1ProjectedRadRead2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp1ProjectedOrdRead2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp1ProjectedSingleCellRead2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp1ZConormalSum2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp1ZConormalNonzeroBasis2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp1ProjectedRadOrd2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp1ProjectedRadMark2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp1OrdinaryBasisRead2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp1PrivateBasisRead2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp1ProjectedSurj2039' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+monitored_exit=1 elapsed_s=4.612 peak_rss_kib=2389812 proc_sample_kib=2387672 rusage_peak_kib=2389812 user_s=3.243 system_s=1.176
