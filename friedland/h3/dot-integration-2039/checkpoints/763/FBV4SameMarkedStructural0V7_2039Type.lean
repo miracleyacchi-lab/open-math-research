@@ -1,0 +1,3 @@
+import FBV4SameMarkedStructural0V7_2039
+#check RectangularH3.FBOriginalV24.SM25Local.actual_same_pair
+#print axioms RectangularH3.FBOriginalV24.SM25Local.actual_same_pair
