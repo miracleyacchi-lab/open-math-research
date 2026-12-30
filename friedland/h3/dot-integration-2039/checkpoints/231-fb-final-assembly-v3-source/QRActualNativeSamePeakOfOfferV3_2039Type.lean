@@ -1,0 +1,3 @@
+import QRActualNativeSamePeakOfOfferV3_2039
+#check @RectangularH3.DotFiniteNarrow2039.qrNativeSummedSamePeakOfOffer2039
+#print axioms RectangularH3.DotFiniteNarrow2039.qrNativeSummedSamePeakOfOffer2039
