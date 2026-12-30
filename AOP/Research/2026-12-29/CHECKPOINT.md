@@ -1,3 +1,3 @@
-# Checkpoint 0505
+# Checkpoint 0506
 
-### 0505 LANDMARK — FINAL zero-leading both-negative integer affine offsets M=0, a≥6,t,A≥2, balanced or deficient s'≥A−1 (mirror s≥t−1), actual seedless eventual floor via protected column, true old-core bilinear correction and defect descent (no spare cross row), independently audited. Extreme deficient below gate remains. FINAL explicit 3000t≤W resource capacity for signed physical period proofs, actual checksum role-grid pure base locus and rank margins. No universal AOP/Lean.
+### 0506 — FINAL actual bounded mixed-sign fixed-core endpoint h,m bounded, p+q=M−1,p≥C+1,q≥2,p−3>p/(q+1), both criticals individually under literal scope. Finite true stationary LL/HL/HH mask interface, virtual clone then release, actual connected graph and product-preserving finite poles, exact ω normalization, both B signs and perfect h0 case independently audited. Complementary mirrored bounded counts only under mirrored degree gates. No general bounded all profiles or Lean. Master1529 index retained.
