@@ -1,0 +1,50 @@
+FAV24UniformLocalTail2039.lean:44:6: error: Tactic `apply` failed: could not unify the conclusion of `normLead_opposite2039 (tailVel2039 N (↑w + 1))
+  (tailVel2039 N (↑h + 1)) (tailSlope2039 N P q (↑w + 1)) (tailSlope2039 N P q (↑h + 1)) ?m.271 ?m.272 ?m.273 ?m.274 ha
+  hb`
+  normLead2039 (tailVel2039 N (↑w + 1)) (tailVel2039 N (↑h + 1)) (tailSlope2039 N P q (↑w + 1))
+      (tailSlope2039 N P q (↑h + 1)) ?m.271 ?m.272 ?m.273 ?m.274 =
+    -?m.273
+with the goal
+  normLead2039 (tailVel2039 N (↑w + 1)) (tailVel2039 N (↑h + 1)) (tailSlope2039 N P q (↑w + 1))
+      (tailSlope2039 N P q (↑h + 1)) (min (tailVel2039 N (↑w + 1)) (tailVel2039 N (↑h + 1)))
+      (min (tailSlope2039 N P q (↑w + 1)) (tailSlope2039 N P q (↑h + 1))) (v s) (v (k + ↑h)) =
+    if tailPick2039 fit qfit h w = tailPick2039 fit qfit h w then -v s else 0
+
+Note: The full type of `normLead_opposite2039 (tailVel2039 N (↑w + 1)) (tailVel2039 N (↑h + 1))
+  (tailSlope2039 N P q (↑w + 1)) (tailSlope2039 N P q (↑h + 1)) ?m.271 ?m.272 ?m.273 ?m.274 ha hb` is
+  ?m.271 + tailSlope2039 N P q (↑h + 1) = ?m.272 + tailVel2039 N (↑w + 1) →
+    normLead2039 (tailVel2039 N (↑w + 1)) (tailVel2039 N (↑h + 1)) (tailSlope2039 N P q (↑w + 1))
+        (tailSlope2039 N P q (↑h + 1)) ?m.271 ?m.272 ?m.273 ?m.274 =
+      -?m.273
+
+case inl.right
+k q d : ℕ
+fit : d + 1 ≤ k
+qfit : q ≤ d
+N P : ℕ
+hN : 0 < N
+hP : 0 < P
+h : Fin q
+w : Fin d
+earlier : ↑w < ↑h
+v : ℕ → ℂ
+s : ℕ := ⋯
+u : ℕ := ⋯
+hs : s = k + ↑w
+hu : u = k + ↑h
+αs : localAlpha2039 N q k s = tailVel2039 N (↑w + 1)
+αu : localAlpha2039 N q k u = tailVel2039 N (↑h + 1)
+βs : localBeta2039 N P q k s = tailSlope2039 N P q (↑w + 1)
+βu : localBeta2039 N P q k u = tailSlope2039 N P q (↑h + 1)
+ha : tailVel2039 N (↑w + 1) < tailVel2039 N (↑h + 1)
+hb : tailSlope2039 N P q (↑h + 1) < tailSlope2039 N P q (↑w + 1)
+hn : ↑(tailPick2039 fit qfit h w) ≠ k + ↑h
+⊢ normLead2039 (tailVel2039 N (↑w + 1)) (tailVel2039 N (↑h + 1)) (tailSlope2039 N P q (↑w + 1))
+      (tailSlope2039 N P q (↑h + 1)) (min (tailVel2039 N (↑w + 1)) (tailVel2039 N (↑h + 1)))
+      (min (tailSlope2039 N P q (↑w + 1)) (tailSlope2039 N P q (↑h + 1))) (v s) (v (k + ↑h)) =
+    if tailPick2039 fit qfit h w = tailPick2039 fit qfit h w then -v s else 0
+'RectangularH3.FA2039S.uniform_earlier_tail_local_lead2039' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FA2039S.uniform_terminal_main_local_lead2039' depends on axioms: [propext, Classical.choice, Quot.sound]

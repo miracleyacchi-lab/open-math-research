@@ -1,0 +1,4 @@
+import FAV24UniformLocalMain2039
+open RectangularH3.FA2039S
+#check @uniform_main_local_lead2039
+#print axioms uniform_main_local_lead2039

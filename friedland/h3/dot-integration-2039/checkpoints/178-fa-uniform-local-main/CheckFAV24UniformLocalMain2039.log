@@ -1,0 +1,15 @@
+@uniform_main_local_lead2039 : ∀ {k q d : ℕ} (fit : d + 1 ≤ k) (N P : ℕ),
+  k < N →
+    q < P →
+      ∀ (u : Fin k) (w : Fin d) (v : ℕ → ℂ) (j : Fin (k + q)),
+        ↑j ≠ ↑u →
+          (j = mainPick2039 fit u w ∨ ∀ (w' : Fin d), j ≠ mainPick2039 fit u w') →
+            have s := ↑(mainPick2039 fit u w);
+            have A := min (localAlpha2039 N q k s) (localAlpha2039 N q k ↑u);
+            have B := min (localBeta2039 N P q k s) (localBeta2039 N P q k ↑u);
+            A + min (localBeta2039 N P q k ↑j) (localBeta2039 N P q k ↑u) ≤
+                B + min (localAlpha2039 N q k ↑j) (localAlpha2039 N q k ↑u) ∧
+              normLead2039 (localAlpha2039 N q k ↑j) (localAlpha2039 N q k ↑u) (localBeta2039 N P q k ↑j)
+                  (localBeta2039 N P q k ↑u) A B (v ↑j) (v ↑u) =
+                if j = mainPick2039 fit u w then -v (min ↑j ↑u) else 0
+'RectangularH3.FA2039S.uniform_main_local_lead2039' depends on axioms: [propext, Classical.choice, Quot.sound]
