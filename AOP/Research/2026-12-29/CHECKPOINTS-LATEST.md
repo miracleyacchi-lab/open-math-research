@@ -29,3 +29,7 @@ Full checkpoint index through 0553 preserved byte-for-byte at immutable commit e
 - 0560 6e684e7c8179fa1f371d4ef722152d356a95b1d1 16/16 exact; 0561 
 ### 0561 — MANDATORY 0559 strict affine scalar LOWER corrected route: independent HH and mixed injection opens + structural mixed→HH selected zero (same scope confirmed). FINAL low-P positive-u zero H/L normalized upper with actual private reserve last-solve; remaining positive even-u,L=A col parity excess only in stated low P range. Independent audits PASS, no universal/Lean.
 
+
+- 0561 8cc32b6fd737e00f38284a4b554844b5c3dc6831 18/18 exact; 0562 
+### 0562 — PARTIAL exterior-free pure binary actual vector-field obstruction yields one genuine repair direction (defect≤κ−1), correlated iteration immersion unproved. FINAL auxiliary n2 literal min-rank bounded independent full donor domains at true distinct high nodes, no expanding invisible-column use. Independent math scope PASS, no universal/Lean.
+
