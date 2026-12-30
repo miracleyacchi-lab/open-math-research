@@ -426,3 +426,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0655 b1d64fdae8b2f450378d8fa63b710e658c291811 16/16 exact; 0656
 ### 0656 — LANDMARK: complete asymptotic all-rank/all-aspect classification (including exact true unbalanced defects) for actual bounded individual small factors, W→∞, D=o(b), b≤c two actual largest axes. No conjecture-wide closure, effective threshold or Lean.
+
+- 0656 b643d451019686571f9f6464e90d92be63f679f5 16/16 exact; 0657
+### 0657 — Actual four-factor all-rank region 200≤d≤a≤b≤c≤min(5ab/4,(ab−a−b+2)(a+b+d−3)/(a+b−2)), including true unbalanced three-core via K24, while actual own h independent. Full four-factor balanced range still open.
