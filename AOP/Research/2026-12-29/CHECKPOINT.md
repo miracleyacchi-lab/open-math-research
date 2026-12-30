@@ -1,2 +1,2 @@
-# Checkpoint 0334
-FINAL independent high-k minimum/partition and conditional lone binary A2. Root mathematical PASS arbitrary dimensions correction band, secondary pending. New pure and virtual mixed candidates retained. No full AOP/Lean; H3 paused.
+# Checkpoint 0335
+LANDMARK complete rank classification for every appended width in the independently verified effective-axis family, exact unbalanced formulas. Pure nonperfect adjacent families independent. Other candidates clearly separated. Not full AOP; no Lean; H3 paused.
