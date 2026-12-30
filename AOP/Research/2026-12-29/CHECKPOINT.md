@@ -1,4 +1,4 @@
-# Checkpoint 0404
+# Checkpoint 0405
 
-### 0404 LANDMARK
-FINAL independent actual dyadic density all strict interior phases for (2,A n,n,n), e≥8 power2, e/2+2<D0=A+2<e, arbitrary actual remainder, both criticals. Root independent exact rational phase arithmetic removes phase gate for fixed rational D0, integral n (all sufficiently large progressions), no parity; excludes irrational rounded phase boundary or narrow dyadic intervals. Strong complementary lone-binary subfamily, no arbitrary unequal axes global. H3 paused.
+### 0405 LANDMARK
+FINAL independent true physical HH-only and ineffective LH/HL strip bounded-deficit rank under exact no-LL graph gates, true lower rank loss ≤C(p+1)+pqC² independent of two large dimensions for fixed actual W; root block deletion gives real independent seed lower loss O_W(1). No full fixed W claim. Non-dyadic fixed binary seed admission + growing small core normalized recovery exact candidate under audit. Generic bounded support-union injection/matching source candidate. H3 paused.

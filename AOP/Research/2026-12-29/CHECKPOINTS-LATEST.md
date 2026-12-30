@@ -467,3 +467,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0402 d4d13c86dfdd22c027062f2b4cbe4c4778f5d7d6 22/22 exact; 0403 actual exact S=0 seam root independent PASS.
 
 - 0403 82783186cdf94ad57ee028da5c4c4e2f0e4e87d8 16/16 exact; 0404 FINAL dyadic density and rational phase all integral shapes.
+
+- 0404 ae711e6511b6ab1312d4bd9007f6a3e45dc40c51 16/16 exact; 0405 FINAL true fixed-W bounded tangent deficit, seed admission candidate.
