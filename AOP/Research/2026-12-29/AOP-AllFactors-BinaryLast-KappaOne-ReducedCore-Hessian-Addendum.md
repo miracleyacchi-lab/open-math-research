@@ -1,0 +1,14 @@
+# Arbitrary core binary-last κ=1 using reduced-factor actual Hessian rank
+
+Status mathematical addendum for independent audit to AOP-LoneBinary-BinaryLast-KappaOne-ActualNonbirationalQuadratic.md. Base Y any Segre product W=Z⊗C, vector last core factor c≥2, Z product remaining core factors n_i. N0=∏n_i, S0=1+Σ(n_i−1), S=S0+c−1, L=S−1, N=N0 c. Binary addition odd actual p=2k+1, κ=1,e=L−1,Δ=L. Assume true base pure independence through k+1 and reduced core Z×C^{c−1} true pure independence through k (if c−1=1 just Z). Assume
+ M0=N0−S0−k+1>L,
+ Q0=Σ_{i<j in Z}(n_i−1)(n_j−1)>L.
+Then actual lower κ=1 central transfer maximal.
+
+Fix old B_j at z0⊗c0, others k−1 generic in C_rest. Reduced k independence gives other true tangents independent plus fixed z0⊗C_rest fiber (contained tangent of one additional generic reduced mark with fixed z0, condition by homogeneity). In C0 slice rank S0 from true T_Z(z0), other k−1 simple pure Z radials independent modulo it since M0>0. Both rank opens simultaneous; full actual old T_B rank kS. 
+
+Conormal linear system supported C0 has dim M0 (annihilator T_Z plus those simple projected radials). Fixed second osculating (E_{2,Z}) contains tangent with direct additional two-factor derivative coordinates Q0; these correspond exactly quadratic coefficients on affine chart at z0. In V_Z/T_Z, P span of k−1 actual projected pure Z radials has generic intersection with fixed E2 quotient dimension max(0,(k−1)+Q0−(N0−S0)). Indeed pure Z radials generically independent modulo ANY fixed subspace until capacity (actual pure linear spanning, choose successively); use quotient by E2 to maximize projected rank, and separately P independent modulo tangent. Finite nonempty opens meet actual reduced tangent independence. Therefore conormal restriction to quadratic forms (dual E2 quotient) has rank exactly
+ Q0−dim(P∩ E2quot)=min(Q0,M0)>L.
+All these are actual rank-open of full old B generic, witnessed by reduced-factor specialization. No full arbitrary offblock quadric freedom needed.
+
+Now actual A' simple span-map dominance gives H_B generic L-plane inside T_B^⊥ exactly prior (each T_{a_i}+D_B=W by true k+1 independence and k−1 simple fill count N). Quadratic restriction is generic L-subspace of actual available system of dimension>L, whose full projective image nondegenerate; if source dimension drops then nondominant, otherwise nonlinear image degree≥2 and generic projection to P^{L−1} nonbirational. Direction-limit graphs at old B_j and old A_i have respectively first/second invertible linear jet; both dim L−1, forcing contradiction if joint image dim<L by equality in same irreducible joint closure. Thus genuine joint differential L and one central owner's actual transfer κ=1. Exact arbitrary-order binary lower terminal under stated reduced-factor/Hessian gates; not κ>1. No Lean or global AOP.

@@ -1,3 +1,3 @@
-# Checkpoint 0517
+# Checkpoint 0518
 
-### 0517 — FINAL off-diagonal packet p=1,u=0 highly skew ratio extension under both sign gates; FINAL exact Cauchy one-mode decrement with a genuine single simple fiber filling small δ marker cokernel under stated margin. Reserve pairing remains open. Independent math audit PASS, no Lean.
+### 0518 — FINAL arbitrary Segre core binary-last κ=1 exact lower under reduced pure and quadratic rank gates; FINAL arbitrary selected axis q and any j small-e upper/equal via ONE actual high source, exact physical cross-radial degeneration and correlated Grassmann rank (not independence assumed). Independent math audit PASS, not Lean; broad gates remain.

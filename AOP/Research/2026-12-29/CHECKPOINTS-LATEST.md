@@ -154,3 +154,7 @@ e44cb0a183ae433784459f02fd4cc131934e124c
 - 0516 e6e6ca39a32755509aa117960dadb9b4ad006e49 20/20 exact; 0517 
 ### 0517 — FINAL off-diagonal packet p=1,u=0 highly skew ratio extension under both sign gates; FINAL exact Cauchy one-mode decrement with a genuine single simple fiber filling small δ marker cokernel under stated margin. Reserve pairing remains open. Independent math audit PASS, no Lean.
 
+
+- 0517 653582f87047f61db967a6e1a6201319a4ef4fe3 18/18 exact; 0518 
+### 0518 — FINAL arbitrary Segre core binary-last κ=1 exact lower under reduced pure and quadratic rank gates; FINAL arbitrary selected axis q and any j small-e upper/equal via ONE actual high source, exact physical cross-radial degeneration and correlated Grassmann rank (not independence assumed). Independent math audit PASS, not Lean; broad gates remain.
+

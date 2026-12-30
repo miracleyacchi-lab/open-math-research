@@ -159,3 +159,5 @@ FINAL independent arbitrary-a three-moment actual spare literal global cyclic pa
 ### 0516 — FINAL scoped actual off-diagonal fractional packet and repetition (ALL sufficiently large integer macro dimensions on fixed ratio under both-sign H_g,L_g gates); FINAL actual binary-last odd κ=1 lower via nonbirational direction graph, under reduced pure independence/M0>L. Independent mathematical scope audit PASS, not Lean, universal conjecture remains open.
 
 ### 0517 — FINAL off-diagonal packet p=1,u=0 highly skew ratio extension under both sign gates; FINAL exact Cauchy one-mode decrement with a genuine single simple fiber filling small δ marker cokernel under stated margin. Reserve pairing remains open. Independent math audit PASS, no Lean.
+
+### 0518 — FINAL arbitrary Segre core binary-last κ=1 exact lower under reduced pure and quadratic rank gates; FINAL arbitrary selected axis q and any j small-e upper/equal via ONE actual high source, exact physical cross-radial degeneration and correlated Grassmann rank (not independence assumed). Independent math audit PASS, not Lean; broad gates remain.
