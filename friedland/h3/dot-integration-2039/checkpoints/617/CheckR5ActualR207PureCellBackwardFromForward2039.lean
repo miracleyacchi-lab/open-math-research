@@ -1,0 +1,8 @@
+import R5ActualR207PureCellBackwardFromForward2039
+open FACombo.R5 FACombo.R5.R5ActualR2072039
+#check literal_inverse_from_forward2039
+#print axioms literal_inverse_from_forward2039
+#check cellBackwardBound
+#print axioms cellBackwardBound
+#check cellBackwardInverse
+#print axioms cellBackwardInverse
