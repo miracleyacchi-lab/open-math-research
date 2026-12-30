@@ -1,0 +1,20 @@
+FBBlockSupportedCommonAmbient.lean:59:62: error: Type mismatch
+  R
+has type
+  Type u_6
+of sort `Type (u_6 + 1)` but is expected to have type
+  Type u_8
+of sort `Type (u_8 + 1)`
+FBBlockSupportedCommonAmbient.lean:59:46: error: Application type mismatch: The argument
+  rowTag
+has type
+  Row → I
+of sort `Type (max u_3 u_4)` but is expected to have type
+  ?m.100 → I
+of sort `Type (max u_8 u_3)` in the application
+  TaggedRows rowTag
+'RectangularH3.FBOriginalV24.supported_ambient_from_slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.common_supported_ambient_with_radial' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

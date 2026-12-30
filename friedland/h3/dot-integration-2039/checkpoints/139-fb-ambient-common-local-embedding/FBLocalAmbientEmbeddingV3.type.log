@@ -1,0 +1,17 @@
+@ambient_slice_onto_of_local : ∀ {K : Type u_1} {Row : Type u_2} {Col : Type u_3} {LRow : Type u_4} {LCol : Type u_5}
+  {I : Type u_6} [inst : Field K] [inst_1 : Fintype Col] [inst_2 : Fintype LCol] (rowTag : Row → I) (i : I)
+  (M : Matrix Row Col K) (L : Matrix LRow LCol K) (row : LRow ≃ TaggedRows rowTag i) (col : LCol → Col),
+  (∀ (r : LRow) (c : LCol), L r c = M (↑(row r)) (col c)) →
+    Function.Surjective L.mulVec → Function.Surjective (ambientSlice rowTag M i).mulVec
+@local_augment_entry_read : ∀ {K : Type u_1} [inst : Field K] {N : Type u_2} {U : Type u_3} {D : Type u_4}
+  {P : Type u_5} {H : Type u_6} {O : Type u_7} {V : Type u_8} {T : Type u_9} {R : Type u_10} {G : Type u_11}
+  [inst_1 : DecidableEq N] [inst_2 : DecidableEq D] [inst_3 : DecidableEq O] [inst_4 : DecidableEq T] (n : N ↪ O)
+  (u : U → V) (d : D ↪ T) (p : P → R) (h : H → G) (A : Matrix O V K) (B : Matrix R T K) (C : G → Matrix O T K)
+  (A0 : Matrix N U K) (B0 : Matrix P D K) (C0 : H → Matrix N D K),
+  (∀ (i : N) (j : U), A0 i j = A (n i) (u j)) →
+    (∀ (i : P) (j : D), B0 i j = B (p i) (d j)) →
+      (∀ (h0 : H) (i : N) (j : D), C0 h0 i j = C (h h0) (n i) (d j)) →
+        ∀ (r : N × D) (c : U × D ⊕ N × P ⊕ H),
+          augmentMatrix A0 B0 C0 r c = augmentMatrix A B C (n r.1, d r.2) (augmentLocalColumn n u d p h c)
+'RectangularH3.FBOriginalV24.ambient_slice_onto_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.local_augment_entry_read' depends on axioms: [propext, Quot.sound]

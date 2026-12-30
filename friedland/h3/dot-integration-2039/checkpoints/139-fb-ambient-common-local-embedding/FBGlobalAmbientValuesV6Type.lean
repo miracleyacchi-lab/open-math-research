@@ -1,0 +1,4 @@
+import FBGlobalAmbientValuesV6
+open RectangularH3.FBOriginalV24
+#check @ambient_correction_sum_exact
+#print axioms ambient_correction_sum_exact

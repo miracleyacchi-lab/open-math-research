@@ -1,0 +1,21 @@
+@supported_ambient_from_slices : ∀ {K : Type u_3} {I : Type u_4} {Row : Type u_1} {Col : Type u_2} [inst : Field K]
+  [inst_1 : Fintype Col] (rowTag : Row → I) (colTag : Col → I) (M : Matrix Row Col K),
+  (∀ (r : Row) (c : Col), rowTag r ≠ colTag c → M r c = 0) →
+    (∀ (i : I), Function.Surjective (ambientSlice rowTag M i).mulVec) → Function.Surjective M.mulVec
+@common_supported_ambient_with_radial : ∀ {K : Type u_3} {X : Type u_4} {I : Type u_5} {Row : Type u_1} {Col : Type u_2}
+  [inst : Field K] [Infinite K] [Fintype I] [Fintype Row] [inst_4 : Fintype Col] {R : Type u_1} {C : Type u_2}
+  [Fintype R] [inst_6 : Fintype C] (rowTag : Row → I) (colTag : Col → I) (M : Matrix Row Col (MvPolynomial X K))
+  (Rad : Matrix R C (MvPolynomial X K)),
+  (∀ (r : Row) (c : Col), rowTag r ≠ colTag c → M r c = 0) →
+    (∀ (i : I), ∃ x, Function.Surjective ((M.submatrix (fun r => ↑r) id).map ⇑(MvPolynomial.eval x)).mulVec) →
+      (∃ x, Function.Surjective (Rad.map ⇑(MvPolynomial.eval x)).mulVec) →
+        ∀ (q : MvPolynomial X K),
+          q ≠ 0 →
+            ∃ x,
+              (MvPolynomial.eval x) q ≠ 0 ∧
+                Function.Surjective (M.map ⇑(MvPolynomial.eval x)).mulVec ∧
+                  Function.Surjective (Rad.map ⇑(MvPolynomial.eval x)).mulVec
+'RectangularH3.FBOriginalV24.supported_ambient_from_slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.common_supported_ambient_with_radial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
