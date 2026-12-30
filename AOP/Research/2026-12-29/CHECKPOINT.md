@@ -1,3 +1,3 @@
-# Checkpoint 0459
+# Checkpoint 0460
 
-### 0459 — FINAL independent root PASS near-half varying λ→1 under absolute actual f≥ceil(3n(a−2)/(A−2)), n,A≥3,a≥7. Both-orientation A≥4 yields finite integer affine offset strip if both absolute gates fail; exact packet sign obstruction checked. No proof of remaining affine rays or α=1/2 itself, no switched n2 claim. Prior signed floor coverage remains separate, do not duplicate.
+### 0460 — FINAL independent root PASS shared cube H0 with s distinct H_t actual owners, extends fixed κ=s to every fixed 1≤s<k, q=kS−s, actual Y≥2,W→∞,D=o(b), all appended widths at fixed p. Actual two physical core designs, true direct tangent, distinct owner scalars per relation, full intrinsic exterior gluing. No s≥k/varying s/k, no arbitrary residue. Master delta1352 preserved. Intermediate tiny-low divisibility and partial mixed-group signed windows candidates remain unaudited.
