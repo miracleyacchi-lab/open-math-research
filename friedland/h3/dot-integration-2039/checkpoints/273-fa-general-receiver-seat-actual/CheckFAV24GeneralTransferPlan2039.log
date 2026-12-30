@@ -1,0 +1,14 @@
+@TransferRecipePlan2039.physical_box : ∀ {a b c r : ℕ} {Q : Type u_1} {P : Type u_2} {H : Type u_3} [inst : Fintype Q]
+  [inst_1 : Fintype P] [inst_2 : DecidableEq Q] [inst_3 : DecidableEq H] {C : PhysicalChart2039 a b c r Q P H}
+  {g : Fin a} {eval : Fin r} {n s d : ℕ} {mark : Fin n → Fin r} {markNext : Fin s → Fin r}
+  {R : SlotRecipe2039 n (b - s) d} (D : TransferRecipePlan2039 C g eval mark markNext R) (Y : Fin r → Fin b → ℂ)
+  (Z : Fin r → Fin c → ℂ) (F : Matrix (Fin b) (Fin (b - s)) ℂ),
+  RectangularH3.Packet.QuotientSplit (Matrix.of fun i j => Y (markNext i) j) F →
+    Function.Surjective (Matrix.of fun i j => Y (markNext i) j).mulVec →
+      RectangularH3.Packet.Spark ((Matrix.of fun i j => Y (mark i) j) * F) →
+        RectangularH3.Packet.box (RectangularH3.Packet.axis g)
+            (Matrix.vecMul (SlotRecipe2039.row ((Matrix.of fun i j => Y (mark i) j) * F) R)
+              (Matrix.of fun i j => Y (mark i) j))
+            (Z eval) ∈
+          (C.mat Y Z).mulVecLin.range
+'RectangularH3.FA2039S.TransferRecipePlan2039.physical_box' depends on axioms: [propext, Classical.choice, Quot.sound]

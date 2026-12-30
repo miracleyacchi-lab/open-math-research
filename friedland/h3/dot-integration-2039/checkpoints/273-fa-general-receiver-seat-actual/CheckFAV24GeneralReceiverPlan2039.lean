@@ -1,0 +1,6 @@
+import FAV24GeneralReceiverPlan2039
+open RectangularH3.FA2039S
+#check @PhysicalReceiverPlan2039.receiverFilled
+#print axioms PhysicalReceiverPlan2039.receiverFilled
+#check @PhysicalReceiverPlan2039.grid_of_physical_plans
+#print axioms PhysicalReceiverPlan2039.grid_of_physical_plans

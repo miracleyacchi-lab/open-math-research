@@ -1,0 +1,10 @@
+@OwnerPacketPartition2039.codesPrivateCompatible : ∀ {m d : ℕ} {G : Type u_1} (D : OwnerPacketPartition2039 m d G)
+  {k n : ℕ} (h : k + d = m) (code : Fin n ↪ D.LocalCode),
+  (∀ (i j : Fin n),
+      (code i).fst = (code j).fst →
+        D.rowEval (code i) = D.rowEval (code j) ∨ D.ordinaryCode (code i) ∧ D.ordinaryCode (code j)) →
+    (Function.Injective fun i => (D.codeRecipe h (code i)).pivot) ∧
+      ∀ (i j : Fin n), (D.codeRecipe h (code i)).compatible (D.codeRecipe h (code j)).pivot
+'RectangularH3.FA2039S.OwnerPacketPartition2039.codesPrivateCompatible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

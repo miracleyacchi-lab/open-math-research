@@ -1,0 +1,4 @@
+import FAV24LocalSeatCompatibility2039
+open RectangularH3.FA2039S
+#check @OwnerPacketPartition2039.codesPrivateCompatible
+#print axioms OwnerPacketPartition2039.codesPrivateCompatible

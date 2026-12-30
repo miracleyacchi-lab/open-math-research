@@ -1,0 +1,4 @@
+import FAV24GeneralTransferPlan2039
+open RectangularH3.FA2039S
+#check @TransferRecipePlan2039.physical_box
+#print axioms TransferRecipePlan2039.physical_box

@@ -1,0 +1,14 @@
+@PhysicalReceiverPlan2039.receiverFilled : ∀ {a b c r : ℕ} {Q : Type u_1} {P : Type u_2} {H : Type u_3}
+  [inst : Fintype Q] [inst_1 : Fintype P] [inst_2 : DecidableEq Q] [inst_3 : DecidableEq H]
+  {C : PhysicalChart2039 a b c r Q P H} {g : Fin a} {I : Type u_4} (D : PhysicalReceiverPlan2039 C g I),
+  ∃ Y Z, Function.Surjective (receiverBlock2039 (C.mat Y Z) C.tags g).mulVec
+'RectangularH3.FA2039S.PhysicalReceiverPlan2039.receiverFilled' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@PhysicalReceiverPlan2039.grid_of_physical_plans : ∀ {a b c r : ℕ} {Q : Type u_1} {P : Type u_2} {H : Type u_3}
+  [inst : Fintype Q] [inst_1 : Fintype P] [inst_2 : DecidableEq Q] [inst_3 : DecidableEq H]
+  {C : PhysicalChart2039 a b c r Q P H} {I : Fin a → Type u_4}
+  (plans : (g : Fin a) → PhysicalReceiverPlan2039 C g (I g)), RectangularH3.GridSpan a b c r
+'RectangularH3.FA2039S.PhysicalReceiverPlan2039.grid_of_physical_plans' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

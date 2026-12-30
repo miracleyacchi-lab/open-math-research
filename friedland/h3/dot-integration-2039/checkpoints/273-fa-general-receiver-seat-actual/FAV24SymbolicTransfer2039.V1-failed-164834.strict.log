@@ -1,0 +1,95 @@
+FAV24SymbolicTransfer2039.lean:94:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(D.localPos (D.groupMark ?i ?g ?u))
+in the target expression
+  ↑(D.localPos (D.groupMark (D.owner u) (D.groupPos u).fst j)) < D.localK (D.groupMark (D.owner u) (D.groupPos u).fst j)
+
+case mp
+a b r : ℕ
+D : OwnerSystem2039 a b r
+u : Fin r
+z : Fin (D.M (D.owner u))
+hg : D.group (D.mark (D.owner u) z) = D.group u
+j : Fin (D.localK u + D.localQ u)
+hk :
+  ↑(D.localPos (D.groupMark (D.owner u) (D.groupPos u).fst j)) < D.localK (D.groupMark (D.owner u) (D.groupPos u).fst j)
+hj : D.groupMark (D.owner u) (D.groupPos u).fst j = D.mark (D.owner u) z
+⊢ ∃ j, (D.partitions (D.owner u)).mark (D.groupPos u).fst ((Fin.castLEEmb ⋯) j) = z
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    j
+  has type
+    Fin (D.localK u + D.localQ u)
+  but is expected to have type
+    Fin ((D.partitions (D.owner u)).k (D.groupPos u).fst + (D.partitions (D.owner u)).q (D.groupPos u).fst)
+  in the application
+    D.groupMark (D.owner u) (D.groupPos u).fst j
+FAV24SymbolicTransfer2039.lean:105:11: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  D.group (D.groupMark ?i ?g ?u)
+in the target expression
+  D.group (D.groupMark (D.owner u) (D.groupPos u).fst ((Fin.castLEEmb ⋯) j)) = D.group u ∧
+    ↑(D.localPos (D.groupMark (D.owner u) (D.groupPos u).fst ((Fin.castLEEmb ⋯) j))) <
+      D.localK (D.groupMark (D.owner u) (D.groupPos u).fst ((Fin.castLEEmb ⋯) j))
+
+case mpr
+a b r : ℕ
+D : OwnerSystem2039 a b r
+u : Fin r
+z : Fin (D.M (D.owner u))
+j : Fin (D.localK u)
+hj : (D.partitions (D.owner u)).mark (D.groupPos u).fst ((Fin.castLEEmb ⋯) j) = z
+he : D.mark (D.owner u) z = D.groupMark (D.owner u) (D.groupPos u).fst ((Fin.castLEEmb ⋯) j)
+⊢ D.group (D.groupMark (D.owner u) (D.groupPos u).fst ((Fin.castLEEmb ⋯) j)) = D.group u ∧
+    ↑(D.localPos (D.groupMark (D.owner u) (D.groupPos u).fst ((Fin.castLEEmb ⋯) j))) <
+      D.localK (D.groupMark (D.owner u) (D.groupPos u).fst ((Fin.castLEEmb ⋯) j))
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    (Fin.castLEEmb ⋯) j
+  has type
+    Fin (D.localK u + D.localQ u)
+  but is expected to have type
+    Fin ((D.partitions (D.owner u)).k (D.groupPos u).fst + (D.partitions (D.owner u)).q (D.groupPos u).fst)
+  in the application
+    D.groupMark (D.owner u) (D.groupPos u).fst ((Fin.castLEEmb ⋯) j)
+FAV24SymbolicTransfer2039.lean:117:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if D.localK p.fst ≤ ↑(D.localPos p.fst) then ?m.115 else ?m.116
+in the target expression
+  decide
+      (D.group (D.mark (D.owner p.fst) z) = D.group p.fst ∧
+        ↑(D.localPos (D.mark (D.owner p.fst) z)) < D.localK (D.mark (D.owner p.fst) z)) =
+    if (D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst ≤ ↑(D.localPos p.fst) then
+      decide (∃ j, (D.partitions (D.owner p.fst)).mark (D.groupPos p.fst).fst ((Fin.castLEEmb ⋯) j) = z)
+    else false
+
+case pos
+a b r : ℕ
+D : OwnerSystem2039 a b r
+p : D.Transfer
+z : Fin (D.M (D.owner p.fst))
+hk : D.transferKind p = true
+hu : D.localK p.fst ≤ ↑(D.localPos p.fst)
+⊢ decide
+      (D.group (D.mark (D.owner p.fst) z) = D.group p.fst ∧
+        ↑(D.localPos (D.mark (D.owner p.fst) z)) < D.localK (D.mark (D.owner p.fst) z)) =
+    if (D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst ≤ ↑(D.localPos p.fst) then
+      decide (∃ j, (D.partitions (D.owner p.fst)).mark (D.groupPos p.fst).fst ((Fin.castLEEmb ⋯) j) = z)
+    else false
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    D.localPos p.fst
+  has type
+    Fin (D.localK p.fst + D.localQ p.fst)
+  but is expected to have type
+    Fin
+      ((D.partitions (D.owner p.fst)).k (D.groupPos p.fst).fst +
+        (D.partitions (D.owner p.fst)).q (D.groupPos p.fst).fst)
+  in the application
+    ↑(D.localPos p.fst)
+'RectangularH3.FA2039S.OwnerSystem2039.globalMain_iff_ownerMain' depends on axioms: [propext, sorryAx, Quot.sound]
+'RectangularH3.FA2039S.OwnerSystem2039.maskOwner' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.OwnerSystem2039.transferPlan' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
