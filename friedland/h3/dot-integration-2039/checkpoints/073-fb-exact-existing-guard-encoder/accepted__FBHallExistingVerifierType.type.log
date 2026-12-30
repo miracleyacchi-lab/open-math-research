@@ -1,0 +1,39 @@
+@verifies_of_decoded_firstPlan : ∀ {a b E j : ℕ} {o : Fin b} {q p : Fin b → ℕ}
+  {U V : Fin b → Finset (Fin (a - (j + 1)))} {Q P : ℕ → ℕ} {C D : ℕ → ℕ → Bool},
+  ↑o = 0 →
+    RectangularH3.Upper.Move.V24Integer.firstPlan a b j o q p U V →
+      (∀ (i : Fin b), 0 < q i) →
+        ∑ i, q i = E + j + 1 →
+          (∀ (i : Fin b), Q ↑i = q i) →
+            (∀ (i : Fin b), P ↑i = p i) →
+              (∀ (i : Fin b) (t : Fin (a - (j + 1))), C ↑i ↑t = true ↔ t ∈ U i) →
+                (∀ (i : Fin b) (t : Fin (a - (j + 1))), D ↑i ↑t = true ↔ t ∈ V i) →
+                  RectangularH3.Upper.Move.V24Integer.verifies a b E j Q P C D = true
+@codes_of_firstPlan : ∀ {a b E j : ℕ} {o : Fin b} {q p : Fin b → ℕ} {U V : Fin b → Finset (Fin (a - (j + 1)))},
+  0 < a - (j + 1) →
+    ↑o = 0 →
+      RectangularH3.Upper.Move.V24Integer.firstPlan a b j o q p U V →
+        (∀ (i : Fin b), 0 < q i) →
+          ∑ i, q i = E + j + 1 →
+            (∀ (i : Fin b), q i < 256) →
+              (∀ (i : Fin b), p i < 256) →
+                ∃ Q P C D,
+                  RectangularH3.Upper.Move.V24Integer.verifies a b E j (RectangularH3.AppendixV.Table.byte Q)
+                      (RectangularH3.AppendixV.Table.byte P) (RectangularH3.AppendixV.Table.flag (a - (j + 1)) C)
+                      (RectangularH3.AppendixV.Table.flag (a - (j + 1)) D) =
+                    true
+@hallRows_verifies : ∀ {a b E j : ℕ} {o : Fin b} {q p u v : Fin b → ℕ},
+  HallRows a j E o q p u v →
+    ↑o = 0 →
+      q o < 256 →
+        j < 256 →
+          ∃ Q P C D,
+            RectangularH3.Upper.Move.V24Integer.verifies a b E j (RectangularH3.AppendixV.Table.byte Q)
+                (RectangularH3.AppendixV.Table.byte P) (RectangularH3.AppendixV.Table.flag (a - (j + 1)) C)
+                (RectangularH3.AppendixV.Table.flag (a - (j + 1)) D) =
+              true
+'RectangularH3.DotFBWeighted.original_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.DotFBWeighted.original_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.DotFBWeighted.verifies_of_decoded_firstPlan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.DotFBWeighted.codes_of_firstPlan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.DotFBWeighted.hallRows_verifies' depends on axioms: [propext, Classical.choice, Quot.sound]
