@@ -1,0 +1,5 @@
+import QRGroupTargetProjV6_2039
+#check @RectangularH3.FBOriginalV24.qrGroupTargetProjected2039
+#print axioms RectangularH3.FBOriginalV24.qrGroupTargetProjected2039
+#check @RectangularH3.FBOriginalV24.qrGroupTargetAmbient2039
+#print axioms RectangularH3.FBOriginalV24.qrGroupTargetAmbient2039

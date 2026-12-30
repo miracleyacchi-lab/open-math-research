@@ -1,0 +1,21 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o QRGroupTargetProjV6_2039Type.olean QRGroupTargetProjV6_2039Type.lean
+@RectangularH3.FBOriginalV24.qrGroupTargetProjected2039 : ∀ {K : Type u_1} {U : Type u_2} {G : Type u_3} {P : Type u_4}
+  {D : Type u_5} {H : Type u_6} [inst : Field K] [inst_1 : Fintype U] [Fintype G] [inst_3 : Fintype P]
+  [inst_4 : Fintype H] [inst_5 : DecidableEq G] [inst_6 : DecidableEq D] (Q : Matrix G U K) (B : Matrix P D K)
+  (C : H → Matrix (U ⊕ G) D K) (good : G → Finset D),
+  (∀ (g : G), Function.Surjective (RectangularH3.FBOriginalV24.qrTargetSpanMatrix2039 B (good g)).mulVec) →
+    (∀ (g : G) (d : ↥(good g)),
+        RectangularH3.FBOriginalV24.qrGroupUnit2039 g ↑d ∈ (RectangularH3.FBOriginalV24.qrGroupCorrLin2039 Q C).range) →
+      ∀ (S : Matrix G D K), ∃ Y l, Y * B + RectangularH3.FBOriginalV24.qrGroupSum2039 Q (∑ h, l h • C h) = S
+'RectangularH3.FBOriginalV24.qrGroupTargetProjected2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RectangularH3.FBOriginalV24.qrGroupTargetAmbient2039 : ∀ {K : Type u_1} {U : Type u_2} {G : Type u_3} {P : Type u_4}
+  {D : Type u_5} {H : Type u_6} [inst : Field K] [inst_1 : Fintype U] [inst_2 : Fintype G] [inst_3 : Fintype P]
+  [inst_4 : Fintype H] [inst_5 : DecidableEq G] [inst_6 : DecidableEq D] [inst_7 : Fintype D] [inst_8 : DecidableEq U]
+  (Q : Matrix G U K) (B : Matrix P D K) (C : H → Matrix (U ⊕ G) D K) (good : G → Finset D),
+  (∀ (g : G), Function.Surjective (RectangularH3.FBOriginalV24.qrTargetSpanMatrix2039 B (good g)).mulVec) →
+    (∀ (g : G) (d : ↥(good g)),
+        RectangularH3.FBOriginalV24.qrGroupUnit2039 g ↑d ∈ (RectangularH3.FBOriginalV24.qrGroupCorrLin2039 Q C).range) →
+      Function.Surjective
+        (RectangularH3.FBOriginalV24.augmentMatrix (RectangularH3.FBOriginalV24.qrGroupFree2039 Q) B C).mulVec
+'RectangularH3.FBOriginalV24.qrGroupTargetAmbient2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=0 elapsed_s=1.804 peak_rss_kib=2062304 proc_sample_kib=2046948 rusage_peak_kib=2062304 user_s=1.123 system_s=0.597
