@@ -1,3 +1,3 @@
-# Checkpoint 0515
+# Checkpoint 0516
 
-### 0515 — FINAL n2 all bounded positive half f>0 smaller-n ρ>2 true floor by actual two expanding poles and Hermite scalar module deformation, degree-one pseudo-spare and robust low/moment incidence independently audited. With 0514 n≥3, all bounded positive f in n≥2,ρ>2 smaller-n orientation. Opposite orientation, n1 and other residuals remain. No universal AOP/Lean.
+### 0516 — FINAL scoped actual off-diagonal fractional packet and repetition (ALL sufficiently large integer macro dimensions on fixed ratio under both-sign H_g,L_g gates); FINAL actual binary-last odd κ=1 lower via nonbirational direction graph, under reduced pure independence/M0>L. Independent mathematical scope audit PASS, not Lean, universal conjecture remains open.

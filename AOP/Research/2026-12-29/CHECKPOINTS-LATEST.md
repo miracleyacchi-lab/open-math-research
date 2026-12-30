@@ -146,3 +146,7 @@ e44cb0a183ae433784459f02fd4cc131934e124c
 - 0514 1eefd9062424116607ae7238ba27c77cc5b90a2f 22/22 exact; 0515 
 ### 0515 — FINAL n2 all bounded positive half f>0 smaller-n ρ>2 true floor by actual two expanding poles and Hermite scalar module deformation, degree-one pseudo-spare and robust low/moment incidence independently audited. With 0514 n≥3, all bounded positive f in n≥2,ρ>2 smaller-n orientation. Opposite orientation, n1 and other residuals remain. No universal AOP/Lean.
 
+
+- 0515 65d9c0bcbfa51e02c3ec4288325d6f57ca3aa317 16/16 exact; 0516 
+### 0516 — FINAL scoped actual off-diagonal fractional packet and repetition (ALL sufficiently large integer macro dimensions on fixed ratio under both-sign H_g,L_g gates); FINAL actual binary-last odd κ=1 lower via nonbirational direction graph, under reduced pure independence/M0>L. Independent mathematical scope audit PASS, not Lean, universal conjecture remains open.
+
