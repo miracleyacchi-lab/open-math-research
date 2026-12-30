@@ -1,0 +1,12 @@
+@FACombo.R5.pivotInverse_of_actualRREF : ∀ {K : Type u_1} [inst : Field K] {I : Type u_2} {N : Type u_3} {F : Type u_4}
+  [inst_1 : Fintype I] [inst_2 : DecidableEq I] (A : Matrix I N K) (e : I ⊕ F ≃ N) (C : Matrix I I K)
+  (R : Matrix I N K),
+  C * A = R → (∀ (i j : I), R i (e (Sum.inl j)) = if i = j then 1 else 0) → C * FACombo.R5.pivotBlock A e = 1
+'FACombo.R5.pivotInverse_of_actualRREF' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FACombo.R5.kernelChart_eq_table : ∀ {K : Type u_1} [inst : Field K] {I : Type u_2} {N : Type u_3} {F : Type u_4}
+  [inst_1 : Fintype I] [inst_2 : DecidableEq F] (A : Matrix I N K) (e : I ⊕ F ≃ N) (C : Matrix I I K) (R : Matrix I N K)
+  (B : Matrix N F K),
+  C * A = R →
+    (∀ (i : I) (j : F), B (e (Sum.inl i)) j = -R i (e (Sum.inr j))) →
+      (∀ (i j : F), B (e (Sum.inr i)) j = if i = j then 1 else 0) → FACombo.R5.kernelChart A e C = B
+'FACombo.R5.kernelChart_eq_table' depends on axioms: [propext, Classical.choice, Quot.sound]
