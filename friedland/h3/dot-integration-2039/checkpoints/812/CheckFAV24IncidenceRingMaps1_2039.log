@@ -1,0 +1,12 @@
+@incLocalAR_map : ∀ {a b r : ℕ} (P : IncPlan a b r) {R : Type u_1} {S : Type u_2} [inst : CommRing R]
+  [inst_1 : CommRing S] (f : R →+* S) (Y : Fin r → Fin b → R) (i : Fin a) (j : Fin (P.M i)),
+  (incLocalAR P Y i j).map ⇑f = incLocalAR P (fun t k => f (Y t k)) i j
+'RectangularH3.FA2039S.incLocalAR_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incLocalCR_map : ∀ {a b c r : ℕ} (P : IncPlan a b r) {R : Type u_1} {S : Type u_2} [inst : CommRing R]
+  [inst_1 : CommRing S] (f : R →+* S) (Z : Fin r → Fin c → R) (i : Fin a) (j : Fin (P.M i)),
+  (incLocalCR P Z i j).map ⇑f = incLocalCR P (fun t k => f (Z t k)) i j
+'RectangularH3.FA2039S.incLocalCR_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incSpecialPairsR_map : ∀ {a b c r : ℕ} (P : IncPlan a b r) {R : Type u_1} {S : Type u_2} [inst : CommRing R]
+  [inst_1 : CommRing S] (f : R →+* S) (Y : Fin r → Fin b → R) (Z : Fin r → Fin c → R),
+  (incSpecialPairsR P Y Z).map ⇑f = incSpecialPairsR P (fun t k => f (Y t k)) fun t k => f (Z t k)
+'RectangularH3.FA2039S.incSpecialPairsR_map' depends on axioms: [propext, Classical.choice, Quot.sound]
