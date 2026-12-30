@@ -1,0 +1,8 @@
+import FBActualAmbientOrbitFinal2039
+open RectangularH3.PaperPencil
+#check @fbProductActualReindexed
+#check @fbProductCoordinateCell
+#check @fbActualOrbit_of_full_ambient2039
+#print axioms fbProductActualReindexed
+#print axioms fbProductCoordinateCell
+#print axioms fbActualOrbit_of_full_ambient2039

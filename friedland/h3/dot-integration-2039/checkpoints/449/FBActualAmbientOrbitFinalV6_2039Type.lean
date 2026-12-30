@@ -1,0 +1,4 @@
+import FBActualAmbientOrbitFinalV6_2039
+open RectangularH3.PaperPencil
+#check @fbActualOrbit_of_full_ambient2039
+#print axioms fbActualOrbit_of_full_ambient2039

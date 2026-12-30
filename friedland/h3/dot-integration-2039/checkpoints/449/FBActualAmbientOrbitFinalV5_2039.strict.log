@@ -1,0 +1,108 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o FBActualAmbientOrbitFinalV5_2039.olean FBActualAmbientOrbitFinalV5_2039.lean
+FBActualAmbientOrbitFinalV5_2039.lean:43:34: error: Type mismatch
+  baseFrame.left
+has type
+  (det fun x y =>
+      match y with
+      | Sum.inl r_1 => Rad r_1 (e.symm x)
+      | Sum.inr e_1 => C0 (e.symm x) e_1) ≠
+    0
+but is expected to have type
+  (det fun x y =>
+      match y with
+      | Sum.inl r_1 => Rad r_1 (e.symm x)
+      | Sum.inr j => C0 (e.symm x) j) ≠
+    0
+FBActualAmbientOrbitFinalV5_2039.lean:51:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (F0.submatrix id ⇑e.symm * fun x y =>
+        match y with
+        | Sum.inl r_1 => Rad r_1 (e.symm x)
+        | Sum.inr e_1 => C0 (e.symm x) e_1).submatrix
+    id Sum.inr
+in the target expression
+  ((F0.submatrix id ⇑e.symm * fun x y =>
+            match y with
+            | Sum.inl r_1 => Rad r_1 (e.symm x)
+            | Sum.inr j => C0 (e.symm x) j).submatrix
+        id Sum.inr).det ≠
+    0
+
+a b r : ℕ
+M R B O : Type
+inst✝⁵ : Fintype M
+inst✝⁴ : Fintype R
+inst✝³ : Fintype B
+inst✝² : Fintype O
+inst✝¹ : DecidableEq M
+inst✝ : DecidableEq O
+ax : M ⊕ R ≃ Fin a
+bx : M ⊕ B ≃ Fin b
+tag : M ⊕ O ≃ Fin r
+e : Fin a × Fin b ≃ Fin r ⊕ Fin (a * b - r)
+X : O → Fin a → ℂ
+Y : O → Fin b → ℂ
+rad : Function.Surjective (ambientRadial (fbRadialX ax tag X) (fbRadialY bx tag Y)).mulVec
+onto :
+  Function.Surjective
+    (ambientPhysicalMatrix X Y (fbRadialX ax tag X) (fbRadialY bx tag Y) (physicalFreeCell ax bx)
+        (physicalPrivateCell ax bx) (physicalOwnerA ax) (physicalOwnerB bx)).mulVec
+Rad : Matrix (Fin r) (Fin a × Fin b) ℂ := ambientRadial (fbRadialX ax tag X) (fbRadialY bx tag Y)
+L : Matrix (Fin r) (Fin a × Fin b) ℂ
+C0 : Matrix (Fin a × Fin b) (Fin (a * b - r)) ℂ
+F0 : Matrix (Fin (a * b - r)) (Fin a × Fin b) ℂ
+hL : L * Radᵀ = 1
+hC : L * C0 = 0
+hF : F0 * Radᵀ = 0
+hFC : F0 * C0 = 1
+surF : Function.Surjective F0.mulVec
+base : PhysicalRecord M R B × Fin (a * b - r) → ℂ := fun ju => F0 ju.2 (physicalRecordCell ax bx ju.1)
+s0 : HighRealRows2227 M R B × Fin (a * b - r) → ℂ
+s : Matrix (Fin (a * b - r)) (PhysicalRecord M R B) ℂ := fun u j => s0 (j, u)
+G : Matrix (Fin (a * b - r)) (Fin a × Fin b) ℂ
+l : AmbientDirection O (Fin a) (Fin b) (PhysicalPrivate M R B) → ℂ
+gFixed : ∀ (e : Fin (a * b - r)) (i : M), G e (physicalFixedCell ax bx i) = 0
+gRec :
+  ∀ (e : Fin (a * b - r)) (j : PhysicalRecord M R B),
+    G e (physicalRecordCell ax bx j) + (F0 * negativePrivateMotion ax bx l) e j = s e j
+gRad : G * (ambientRadial X Y)ᵀ + F0 * (ambientOrdDerivative X Y l)ᵀ = 0
+D : FBActualCurveData e (fbTagMark tag) := fbActualAffineData ax bx tag e X Y C0 F0 G l
+mEq :
+  D.M0 = fun x y =>
+    match y with
+    | Sum.inl r_1 => Rad r_1 (e.symm x)
+    | Sum.inr j => C0 (e.symm x) j
+baseFrame :
+  have M := fun x y =>
+    match y with
+    | Sum.inl r_1 => Rad r_1 (e.symm x)
+    | Sum.inr e_1 => C0 (e.symm x) e_1;
+  M.det ≠ 0 ∧
+    (∀ (e_1 : Fin (a * b - r)) (r_1 : Fin r), (F0.submatrix id ⇑e.symm * M) e_1 (Sum.inl r_1) = 0) ∧
+      (F0.submatrix id ⇑e.symm * M).submatrix id Sum.inr = 1
+md : D.M0.det ≠ 0
+h0 : ∀ (u : Fin (a * b - r)) (j : Fin r), (D.F0 * D.M0) u (Sum.inl j) = 0
+⊢ ((F0.submatrix id ⇑e.symm * fun x y =>
+            match y with
+            | Sum.inl r_1 => Rad r_1 (e.symm x)
+            | Sum.inr j => C0 (e.symm x) j).submatrix
+        id Sum.inr).det ≠
+    0
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  function expected
+    Rad r
+@fbActualOrbit_of_full_ambient2039 : ∀ {a b r : ℕ} {M R B O : Type} [inst : Fintype M] [inst_1 : Fintype R]
+  [inst_2 : Fintype B] [inst_3 : Fintype O] [inst_4 : DecidableEq M] [inst_5 : DecidableEq O] (ax : M ⊕ R ≃ Fin a)
+  (bx : M ⊕ B ≃ Fin b) (tag : M ⊕ O ≃ Fin r) (e : Fin a × Fin b ≃ Fin r ⊕ Fin (a * b - r)) (X : O → Fin a → ℂ)
+  (Y : O → Fin b → ℂ),
+  Function.Surjective (ambientRadial (fbRadialX ax tag X) (fbRadialY bx tag Y)).mulVec →
+    Function.Surjective
+        (ambientPhysicalMatrix X Y (fbRadialX ax tag X) (fbRadialY bx tag Y) (physicalFreeCell ax bx)
+            (physicalPrivateCell ax bx) (physicalOwnerA ax) (physicalOwnerB bx)).mulVec →
+      QRActualOrbitRecords2039 (fbTagMark tag)
+'RectangularH3.PaperPencil.fbActualOrbit_of_full_ambient2039' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+monitored_exit=1 elapsed_s=5.046 peak_rss_kib=3524468 proc_sample_kib=3518588 rusage_peak_kib=3524468 user_s=3.753 system_s=1.265
