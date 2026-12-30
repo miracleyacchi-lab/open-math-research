@@ -1,0 +1,149 @@
+{
+  "status": "SOURCE ONLY; no Lean, raw reader, numeric checker/eval or new row acceptance executed. Exactly one approved batch per invocation, stop first issue before separate next authorization.",
+  "accepted_pilot_data_object": "h3-dot-integration-verified/fa-selected-fast1451-pilot109-paid-2039-v1/FASelectedFast1451Pilot109Paid2039.olean",
+  "pilot_data_object_sha256": "f8a825159285f1c52275e1572b9dfcac3c5eda9e960b6309889dd054ff088a7d",
+  "pilot_accepted_manifest_sha256": "345892a6e70ab8a20f4fe7ee2ebea9000886da30bfd4f69a14481e42cbd7820f",
+  "accepted_fast_manifest_sha256": "d7ee366ab6fdb521beda5b4af6a8d10fd5ef7a46393d221b0d0ab828f9154d07",
+  "accepted_uniform_five_list_sha256": "d271f5749fb6fc439bb11f2edaa2984c92adadc5541a03c970a410545a54d29f",
+  "accepted_direct_manifest_sha256": "18544836c7c7d6bf28cab38ce5b3758475b9ee2155629b6333ea33c44210a879",
+  "original_frozen_sources": {
+    "original-frozen/FAScalarFast1451OnePilotV22039.lean": "6fbba125f29bcff7d9df8329a7a5c039b7586da6d07086c6afa7abea8581e69d",
+    "original-frozen/FAScalarBool1451Rows0001N008V22039.lean": "66f5b1fe0321e0ecbb2beb8e048a531feb5ac6edb18aa025a152a878aa794d5e",
+    "original-frozen/FAScalarBool1451Rows0001N008V22039.manifest.json": "29d08d78ee85ea5b78bfe1e5f04598d7982b4a3d471848483fa02ec4d0e710da"
+  },
+  "rows_total": 8,
+  "donors_total": 71,
+  "accepted_row_never_evaluated_again": {
+    "index": 0,
+    "key": [
+      13,
+      14,
+      37,
+      109,
+      2
+    ]
+  },
+  "batches": [
+    {
+      "batch": 1,
+      "module": "FASelectedFast1451UnseenBatch01Paid2039",
+      "type_module": "FASelectedFast1451UnseenBatch01PaidTypeAudit2039",
+      "original_object_array_indices": [
+        1,
+        2
+      ],
+      "source_scalar_1451_row_indices": [
+        2,
+        3
+      ],
+      "literal_rows_a_b_c_r_k": [
+        [
+          13,
+          15,
+          36,
+          114,
+          2
+        ],
+        [
+          13,
+          16,
+          38,
+          122,
+          2
+        ]
+      ],
+      "target_paid_fqn": "RectangularH3.DotFiniteNarrow2039.FA1314FastPilot1092039.batch01PaidRecord2039",
+      "source_sha256": {
+        "FASelectedFast1451UnseenBatch01Paid2039.lean": "865d0d4bc8c633f29efb3439ad3eff523125ff861f7a489e3ae1fc18a19825b7",
+        "FASelectedFast1451UnseenBatch01PaidTypeAudit2039.lean": "7acc0f2e6b4d3960584af2afa8bdd9cb7f9cb91ebb193dc77355e439ce2a897f"
+      }
+    },
+    {
+      "batch": 2,
+      "module": "FASelectedFast1451UnseenBatch02Paid2039",
+      "type_module": "FASelectedFast1451UnseenBatch02PaidTypeAudit2039",
+      "original_object_array_indices": [
+        3,
+        4
+      ],
+      "source_scalar_1451_row_indices": [
+        4,
+        5
+      ],
+      "literal_rows_a_b_c_r_k": [
+        [
+          13,
+          16,
+          39,
+          123,
+          2
+        ],
+        [
+          13,
+          16,
+          40,
+          125,
+          2
+        ]
+      ],
+      "target_paid_fqn": "RectangularH3.DotFiniteNarrow2039.FA1314FastPilot1092039.batch02PaidRecord2039",
+      "source_sha256": {
+        "FASelectedFast1451UnseenBatch02Paid2039.lean": "419ead7e48377d66fb93f39793326a78f755ff1817193e9343284124b5371488",
+        "FASelectedFast1451UnseenBatch02PaidTypeAudit2039.lean": "7e15231f516d7d9df89a5de09a876213ed005a9919a9cc1544b6ba35001a517b"
+      }
+    },
+    {
+      "batch": 3,
+      "module": "FASelectedFast1451UnseenBatch03Paid2039",
+      "type_module": "FASelectedFast1451UnseenBatch03PaidTypeAudit2039",
+      "original_object_array_indices": [
+        5,
+        6,
+        7
+      ],
+      "source_scalar_1451_row_indices": [
+        6,
+        7,
+        8
+      ],
+      "literal_rows_a_b_c_r_k": [
+        [
+          13,
+          16,
+          41,
+          126,
+          2
+        ],
+        [
+          13,
+          17,
+          37,
+          126,
+          2
+        ],
+        [
+          13,
+          17,
+          41,
+          132,
+          2
+        ]
+      ],
+      "target_paid_fqn": "RectangularH3.DotFiniteNarrow2039.FA1314FastPilot1092039.batch03PaidRecord2039",
+      "source_sha256": {
+        "FASelectedFast1451UnseenBatch03Paid2039.lean": "e20c6a56cdc6bf9a5dd7276893354344e16b90081bf26b650a1fec8cd5513385",
+        "FASelectedFast1451UnseenBatch03PaidTypeAudit2039.lean": "9acc063a39786dfa406b670914b480803a60335d7f95f393382d75e815ff567e"
+      }
+    }
+  ],
+  "gates": {
+    "cap_mib": 4800,
+    "min_mem_available_kib": 6815744,
+    "min_disk_free_bytes": 1717986918,
+    "strict_timeout_s": 90,
+    "independent_K_timeout_s": 90,
+    "shared_nonblocking_lock": "h3-dot-lean.lock",
+    "required": "strict+K for proof and type module; exact std3 axiom audit; fresh output directory and explicit parent authorization; no auto next batch"
+  },
+  "runner_sha256": "92ba38cb3f9fa010bb8bdb5bf530424117b08501e0d62a1d894f81587f30046e"
+}
