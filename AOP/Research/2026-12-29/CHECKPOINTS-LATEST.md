@@ -219,3 +219,7 @@ Actual W=(2,2,2), P3/Q5, l6/m2, integer widths (18+5t,10+3t), r48+15t all upper 
 - 0602 b72e938467b073b7331992a0d684efebef2685c6 28/28 exact; 0603
 ### 0603 — Symbolic arbitrary-width cross motifs
 All k>=3,m>=k−1, actual k×m cross array rank k m(k−2), no finite minors; directed pure shift and shared open argument exact. 0601 arbitrary mixed-width reduction now needs only own-core motif family for k>=5. No universal AOP or Lean.
+
+- 0603 795a052fe7afb33d440fae348290e563eb7a75d9 16/16 exact; 0604
+### 0604 — Bounded positive integer tail and reserve capacity sharpening
+Actual multiple literal quota per donor, exact polynomial Rado and color Hall; exclude all tail packets from regular reserve Hall, preserving mandatory special labels, avoiding earlier huge preallocation. Exact per-shape finite gates proven; numerical global cutoffs still candidates. No Lean.

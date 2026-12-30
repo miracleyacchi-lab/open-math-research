@@ -1,4 +1,4 @@
-# Checkpoint 0603
+# Checkpoint 0604
 
-### 0603 — Symbolic arbitrary-width cross motifs
-All k>=3,m>=k−1, actual k×m cross array rank k m(k−2), no finite minors; directed pure shift and shared open argument exact. 0601 arbitrary mixed-width reduction now needs only own-core motif family for k>=5. No universal AOP or Lean.
+### 0604 — Bounded positive integer tail and reserve capacity sharpening
+Actual multiple literal quota per donor, exact polynomial Rado and color Hall; exclude all tail packets from regular reserve Hall, preserving mandatory special labels, avoiding earlier huge preallocation. Exact per-shape finite gates proven; numerical global cutoffs still candidates. No Lean.
