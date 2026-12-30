@@ -225,3 +225,5 @@ FINAL independent arbitrary-a three-moment actual spare literal global cyclic pa
 ### 0549 — LANDMARK FINAL min3 true BOTH adjacent critical ranks eventually every compact sorted aspect (11/10,8/7), includes exact former 8/7 and moving seam. Actual transposed base+3 residual poles, four-eval low-degree relation + exact coefficient seed, long7 literal reserve and real E Schur. Combined compact (11/10,2) all ranks. Independent scope PASS; 11/10/2 endpoints/near square remain.
 
 ### 0550 — FINAL abstract and conditional actual HH-only one-hole scalar maximum rank, arbitrary optional private omitted targets, no symmetry, exact Hall and full hole-row/col projection contradiction. High-high hub hole local solved; low/LL endpoint interface remains. Independent math audit PASS.
+
+### 0551 — FINAL actual several-high SAME-low small κ for THREE core under reduced C/base locus, regular quadrics, external tκ and all dimension gates; exact CI Koszul argument, not pairwise inference. FINAL all low-P u=0 normalized upper (private β0 reserve repair), combined 0548 both criticals for this scope, u≥1 remains. Independent math audits PASS, no universal/Lean.
