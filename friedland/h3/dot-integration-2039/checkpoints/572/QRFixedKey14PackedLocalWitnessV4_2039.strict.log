@@ -1,0 +1,4 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o QRFixedKey14PackedLocalWitnessV4_2039.olean QRFixedKey14PackedLocalWitnessV4_2039.lean
+'RectangularH3.FAOriginalQR2039.FixedKey14.cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FAOriginalQR2039.FixedKey14.localWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=0 elapsed_s=2.004 peak_rss_kib=2347580 proc_sample_kib=2334304 rusage_peak_kib=2347580 user_s=1.416 system_s=0.537
