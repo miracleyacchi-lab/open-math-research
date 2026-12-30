@@ -639,3 +639,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0726 8068a500930f6fd592f529d63b8ea88b0a12d362 20/20 exact; 0727
 ### 0727 — LANDMARK ALL adjacent critical remainders and both signs for higher intrinsic s≤d/8,d≥40,a≥162; one-low exact routing plus earlier j1..d−2 and multiples, no integer room or divisibility gate. Larger s and general AOP unresolved.
+
+- 0727 7c446fd48455ffe6621a92d764012f042c792460 16/16 exact; 0728
+### 0728 — LANDMARK all nonextreme protected M0 incl A2 multi-defect descent min(e,D,C0), balanced min(e,D); selected relation subspace and actual finite protected pool, single-grid widths, removes small-e gate. No extreme multi or numeric cutoff.
