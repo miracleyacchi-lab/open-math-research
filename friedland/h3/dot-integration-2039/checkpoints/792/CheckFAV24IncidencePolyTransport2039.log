@@ -1,0 +1,12 @@
+@grid_of_incidence_polyTransport : ∀ {a b c r : ℕ} (P : IncPlan a b r)
+  (T :
+    Matrix (RectangularH3.TensorIndex a b c) ((RectangularH3.ArmIndex a b c r ⊕ IncF P) ⊕ IncK P)
+      (MvPolynomial (IncVar b c r) ℂ))
+  (p : (i : Fin a) → Fin (P.M i) → MvPolynomial (IncVar b c r) ℂ),
+  (∀ (u : IncVar b c r → ℂ), T.map ⇑(MvPolynomial.eval u) = incIdeal P (incYEval u) (incZEval u)) →
+    (∀ (u : IncVar b c r → ℂ) (i : Fin a) (j : Fin (P.M i)),
+        (MvPolynomial.eval u) (p i j) = (incLocalA P (incYEval u) i j).det) →
+      (∀ (i : Fin a) (j : Fin (P.M i)), ∃ Y, (incLocalA P Y i j).det ≠ 0) →
+        (∀ (g : Fin a), ∃ Y Z, Function.Surjective (receiverBlock2039 (incIdeal P Y Z) (incIdealTag P) g).mulVec) →
+          RectangularH3.GridSpan a b c r
+'RectangularH3.FA2039S.grid_of_incidence_polyTransport' depends on axioms: [propext, Classical.choice, Quot.sound]

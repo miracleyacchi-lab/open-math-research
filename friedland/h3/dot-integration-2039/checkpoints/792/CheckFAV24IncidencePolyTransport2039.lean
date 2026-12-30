@@ -1,0 +1,4 @@
+import FAV24IncidencePolyTransport2039
+open RectangularH3.FA2039S
+#check @grid_of_incidence_polyTransport
+#print axioms grid_of_incidence_polyTransport
