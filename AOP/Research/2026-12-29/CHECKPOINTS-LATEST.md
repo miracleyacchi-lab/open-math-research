@@ -547,3 +547,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0442 8f90be82ca6297807bee378b7d22dbb3d2675bd8 16/16 exact; 0443 FINAL boundary p/q=C variable-root actual fixed core extension; hybrid source candidate.
 
 - 0443 4600a248b3db1766cf698812744d1c166fa54022 20/20 exact; 0444 FINAL material skew interior loglog growth gate root audited.
+
+- 0444 5c9c2e8c683faa8fdd76b937fc1f9cf505df0d04 24/24 exact; 0445 FINAL arbitrary-a continuous nearhalf cyclic literal theorem.

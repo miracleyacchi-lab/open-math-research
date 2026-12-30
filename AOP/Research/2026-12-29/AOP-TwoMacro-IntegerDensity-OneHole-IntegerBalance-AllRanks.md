@@ -1,0 +1,61 @@
+# Integer density seam: exact universal two-macro families from integer high-target balance
+
+## Claim
+Let X be a genuine fixed Segre core of at least two nontrivial factors, M=its affine ambient, s=projective dimension, C=s−1≥3. Take integers P,Q≥C+1 with P+Q=M. Let
+  L=ceil(CPQ/M),   D=CPQ−(L−1)M.
+Suppose there exist positive integers x,y with x+y=C and
+  x(Q−1)+2 ≤ L ≤ x(Q−1)+C,
+  y(P−1)+2 ≤ L ≤ y(P−1)+C,
+  D≥C.
+Then for every integer t≥L, the genuine format X × P^(Qt−1) × P^(Pt−1) has expected dimension at every secant rank. All conditions are exact finite arithmetic, no finite exceptional packet determinant required in this family. Proof uses the universal complete-packet theorem (independent PASS) and the exact one-hole high-high restriction and LL slot-packing proofs (to be independently checked along with this synthesis). Not an assertion that the arithmetic conditions hold for every P,Q,C.
+
+In particular, whenever CP/M=x and CQ/M=y are INTEGERS at least2, they sum C, and L=xQ=yP, D=M. Both displayed interval gates follow immediately: L−x(Q−1)=x∈[2,C] and similarly y. Thus arbitrary fixed actual core satisfying these divisibility and integer-balance conditions has the whole infinite seam, for example normalized half split P=Q=M/2 whenever M even and C even≥4 (and P≥C+1). No dependence on v≥182 large-core appendix or prior literal GF packet checks.
+
+## 1. Exact critical integers
+The ambient of full format is M P Q t²; its affine tangent dimension is Mt+C. Its expected critical quotient is
+  M P Q t²/(Mt+C) = P Q t − g(t),
+  g(t)= C P Q t/(Mt+C).
+Let L0=CPQ/M. Then g(t)<L0≤L and
+  L0−g(t)=L0 C/(Mt+C)< C/M   for t≥L.
+As L0−(L−1)=D/M≥C/M, g(t)>L−1. Thus the actual consecutive critical integers are r_lower=PQt−L and r_upper=PQt−(L−1), both nonperfect. For λ=L (lower independent goal) or λ=L−1 (upper spanning goal), set D_λ=CPQ−λM. Then D_L≤0 and D_{L−1}=D≥C. This exact arithmetic holds for both at every t≥L.
+
+## 2. Actual owner graph and local rank
+Partition Qt macro rows and Pt macro cols into t independent Q×P packet blocks. Occupy every packet by its complete K_{Q,P}, except remove precisely one edge in each of λ distinct packets (possible t≥L≥λ). This gives r=PQt−λ actual owners. Each high row degree P and high col degree Q; exactly λ low rows degree P−1, λ low cols degree Q−1. No low-low occupied cell. All owner marks are actual generically chosen pure core products (same physical marks throughout).
+
+At basis specialization of both macro axes, each cell's affine tangent matrix comprises its local genuine core tangent if occupied and the simple radial lines of all other owners in its row/col. Generic expected local ranks follow from true tangent dimension C+2 and pure spanning, with common finite product open. High-high occupied cells K_C; mixed occupied K_{C−1}; high-high empty full rank; mixed empty 1-dimensional coker; LL empty 2-dimensional coker. Other rank deficits are exactly these. True physical first-order formula from AOP-TwoMacro-IntegerDensity-ActualPacketTransfer-Lifting applies. Complete packets have CPQ source relation dim and λ(P+Q)=λM target scalar rows (their high rows/cols with all external low vertices). The external true low owner pools mutually disjoint with no low-low owners. Universal complete-packet rank proof AOP-TwoMacro-IntegerDensity-UniversalCompletePacket-PhysicalScalarHyperplanes gives full expected rank within each such packet, column injective lower D_L≤0 or row onto upper D≥C>0. Their source and target blocks disjoint from all hole-packet blocks; no complete-packet owner can transfer to any LL target at first order because its row and column are both high.
+
+## 3. Resolve every high-target row of a one-hole packet exactly
+In each hole packet, notation Q′=Q−1,P′=P−1 and C′=C−2. External low rows other than its own number λ−1, likewise external low cols. It has precisely (λ−1)P′ low-row/high-col scalar targets and (λ−1)Q′ high-row/low-col targets.
+
+The interval hypotheses for λ=L or L−1 give
+  h_R = λ−xQ′−1 ∈[0,C−1],
+  h_C = λ−yP′−1 ∈[0,C−1].
+In particular λ−1≥Q′ and P′. Apply the exact dummy-radial baseline of AOP-TwoMacro-IntegerDensity-OneHole-HighHighRestriction-ActualRank: assign one distinct external low row to each high row, one external low col to each high col, with initial motions only that row/col mixed dummy owner. These 2P′Q′ scalar high-target equations are onto on high-high K and vanish on its actual K′ of dimension C′ per cell; they have no mixed-source columns. Generic dummy motions into these baseline targets may be varied later while keeping full rank: kernel remains K′⊕mixed because both dummy coefficients zero on K′ and number independent baseline equations equals codimension. This exact observation is proved in the LL packing source.
+
+There remain (λ−1−Q′)=λ−Q row-type external groups, and λ−P col-type external groups. Allocate (x−1) distinct row groups to EACH high row (total (x−1)Q′) and (y−1) col groups to EACH high column (total (y−1)P′). Since h_R,h_C≥0, there are enough. These are disjoint whole groups. On K′ the actual local row/column test families span its dual, by the high-high restriction source §3: projection to respective high radial coefficients injective, actual row/col labels independent modulo full target foreign column/row, actual pure conormals spanning (or generic nonzero multipliers). Each cell has exactly (x−1)+(y−1)=C′ independent target tests, from distinct baseline-assigned row/col pools. Finite common opens apply. Hence ALL remaining high-high sources and these target rows are consumed in exact square rank (no scalar rounding residue). Set ordinary high-high motions toward all other high-target groups zero; additional dummy-owner motions vanish on K′.
+
+The remaining external row-target groups are literally h_R, assigned to the hole's one low row using its mixed A motions; similarly h_C whole col groups assigned to its one low column with mixed B motions. By the true individual spanning rank and groupwise compatibility of AOP-TwoMacro-IntegerDensity-OneHole-LowLow-ActualSlotPacking, these groups' target equations are onto on their unique mixed source per high column (or row) and consume exactly h_R or h_C from its genuine C−1 mixed relation dim. These motions are disjoint from the high-high source blocks (source shared row or column is low); all ordinary high-high motions into these groups were set zero. All high-target scalar rows are now resolved, and all high-high source dimensions consumed. The remaining mixed-source dimensions per cell are
+  u_R=C−1−h_R=C+xQ′−λ (low-row mixed),
+  u_C=C−1−h_C=C+yP′−λ (low-col mixed),
+both nonnegative ≤C−1. Same counts in each hole. This allocation used only whole target groups within each packet; no hidden target residue.
+
+High-high ordinary motions can have induced LL entries from a mixed source (the latter had a foreign high-high coefficient), but these are FIXED after the above choices and handled by a leading-scaling argument in §5. They do not alter the verified high target ranks.
+
+## 4. Exact LL combinatorial packing
+There are λ low rows and λ low cols. Each row has P′ mixed sources of dimension u_R, giving row total A=u_R P′; each col has Q′ mixed sources of dim u_C, giving B=u_C Q′. Arithmetic:
+ A+B = C(P′+Q′)+ C P′Q′−λ(P′+Q′)
+     = 2λ+CPQ−λM−C
+     = 2λ + D_λ−C.
+In lower case A+B≤2λ (strict), so every mixed source dimension can be allocated. In upper case A+B≥2λ, so every LL target's two rows can be allocated. For lower use A*=A,B*=B and each source's full u_R/u_C. For upper choose integers 0≤A*≤A,0≤B*≤B,A*+B*=2λ (e.g. A*=min(A,2λ)), distribute A* slots among P′ source cells in each low row with each ≤u_R, and B* among Q′ cells in each low col ≤u_C. These source utilization integers exist by total capacity.
+
+Let a0=floor(A*/2), b0=floor(B*/2), α=A* mod2, β=B* mod2. Work in λ×λ LL grid labeled mod λ. Assign a0 distinct cyclic difference offsets (s−r mod λ) to full row-owned target cells (2 slots each); assign b0 disjoint offsets to full column-owned targets. If one or both of α,β=1, choose one further unused offset: give it the extra one row slot if α=1 and one column slot if β=1. This is feasible because A*+B*≤2λ, so a0+b0≤λ; if any odd, at least one remaining offset, including both odd case. Each row gets exactly A* slots, each col exactly B*; no target receives >2. When A*+B*=2λ every target gets exactly2 (same parity α=β; if both odd they share the final offset).
+
+For EACH low row distribute its full-owned target cells among its prescribed integer source utilizations k_j as follows. Each source gets floor(k_j/2) distinct exclusive cells (two slots). Its one leftover slot iff k_j odd is paired with a different odd source in that row, assigning each pair to one further full row-owned target. If odd count itself odd, assign last singleton to the row's extra-offset cell. Counts exactly exhaust floor(A*/2) row-owned cells and α extra singleton. Analog in each column. Shared target cells either two same-side singletons, or one row and one column singleton on the common odd offset; unshared singleton only permitted lower spare capacity. Every source has exclusive pairs plus at most one singleton and uses ≤ its actual remaining dimension. This is precisely the LL actual slot-packing lemma's combinatorial gate, no capacity rounding loss.
+
+## 5. First-order transfer full, respecting shared variables
+On the actual baseline+high-target kernel, LL own-mixed motions have the exact matrix space from the LL packing proof. All high-high sources eliminated. Additional dummy motions do not affect the remaining high target rows on K′, or mixed columns (they only act LL); initial baseline rank is full on a nonempty generic open in dummy variables and has fixed kernel K′⊕mixed. The actual slot lemma gives maximal allocated rank on this fixed residual with some dummy-motion values, using actual pair independence and common real mark/λ opens. These values need not preserve the sparse original baseline values, but the baseline full-rank open intersects the slot-minor open. Any FIXED induced LL matrix A0 from the ordinary high-high/mixed high-target motions does not spoil this: the residual LL matrix in dummy variables is A0+A1(μ), with constant physical high target residual spaces, and a maximal slot minor of A1 has nonzero leading homogeneous part, hence the same minor of A0+A1 polynomial not identically zero (equivalently scale dummy μ along its rank witness). Initial baseline rank remains a nonempty open, so all requirements hold simultaneously. No arbitrary independent injection into baseline used, no assumption of zero A0. Lower: all mixed residual source dims allocated, so column injectivity. Upper: all LL rows allocated, so row fullness.
+
+All actual pure mark rank opens from universal complete packets, hole baseline/high-target tests, and LL pair tests intersect in the same irreducible product of all physical owner mark parameters and motion variables. Each individual witness may specialize shared low pools differently, but defines a nonempty open on this product (the previous proofs explicitly establish same-source/pool compatibility for joint local minors). The physical motion coordinates used in complete packets concern distinct owners; high-target packet rows disjoint, LL slots use only mixed owners. Thus the full original first-order map has column injectivity lower or row surjectivity upper. The original actual tangent matrix rank is restored to expected rank by the true Schur derivative construction at small nonzero perturbation (realizable by varying actual A/B factor marks). Both critical ranks proved; all secants by actual subset/extension monotonicity.
+
+## 6. Exact remaining scope
+This synthesizes a nontrivial infinite arbitrary-core family at the density seam without finite format witnesses. It uses only the arithmetic gate of the Claim; if L−1 falls outside the intervals or D<C, the high-target integer grouping or per-hole signed capacity need not fit. The present proof does not solve those primitive remainders. One-hole allocation was purposely chosen no LL owners, so prior complete-packet and pair-pool compatibility remain literal. No conclusion outside these stated gates.
