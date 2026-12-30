@@ -1,3 +1,3 @@
-# Checkpoint 0687
+# Checkpoint 0688
 
-### 0687 — LANDMARK actual first intrinsic central κ≤h j≥3 BOTH signs, all parity, via unique singleton velocity monomial and true paired/split joint rank. Upper κ>h if intrinsic supply suffices. No all first-layer cases/higher layers/global AOP.
+### 0688 — Exact row-sign grouped G local residue refinement, V16/V17 candidate compiler custody (shifted concavity, G-cycle/finite residue tests). No validated numerical global B or universal AOP.
