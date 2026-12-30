@@ -270,3 +270,7 @@ e44cb0a183ae433784459f02fd4cc131934e124c
 - 0545 9a5c1f85b483ea132a4daa1ddc582a45f99b1260 18/18 exact; 0546 
 ### 0546 — LANDMARK FINAL bounded actual high hubs remove color transport obstruction for arbitrary compatible affine offsets. All literal high-degree lower floor-sum≥C, upper ceiling-sum C with both maxima≥2 (including one deficit zero), and stated max-one subcases, actual triangular channel/flow proofs. Literal cap arithmetic exact. Scalar overlap/extreme capacity and low degrees remain. Independent math audit PASS.
 
+
+- 0546 5fb966851146eb200d5d11765bfa4fadca92e2be 18/18 exact; 0547 
+### 0547 — FINAL first genuine same-target two-high κ1 lower for THREE-factor core under exact n_i≥5, pure k+2, irreducibility and 2 external mark gates, j≤2l. Actual irreducible high hypersurface sections and polynomial Koszul/multiaffine jets; no pairwise-only inference. FINAL mixed γ min-block addendum. Independent math audit PASS, q3 pure external-free/κ>1 etc remain.
+

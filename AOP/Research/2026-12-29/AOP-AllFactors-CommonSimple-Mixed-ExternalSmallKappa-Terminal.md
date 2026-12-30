@@ -1,0 +1,13 @@
+# Genuine mixed common-simple extension of small-κ external mark theorem
+
+Status exact arithmetic/geometric addendum to independently accepted AOP-AllFactors-SmallKappa-ExternalMarks-ActualLowerPair-Injection.md. This is a meaningful mixed AOP terminal even where pure critical small κ with distinct lows has rare/vacuous arithmetic. 
+
+Base Segre Y arbitrary nontrivial factors n_f≥2, ambient N, affine tangent S,L=S−1, true generic pure independence through k+1. Selected axis q≥2. Actual p=qk+j full owners, k≥1,1≤j<q. In addition γ≥0 actual independent genuine common-axis fibers: each is fixed pure core radial g_s times entire selected vector space \C^q. Thus common radial total r_tot=p+γ in grouped slices; auxiliary common labels have no own tangent arms beyond their genuine given fiber. Define mixed e=N−r_tot−kL, κ=(k+1)L−(N−r_tot)>0, e>0. Require
+ (q−2)k+j−1+γ≥κ,
+ 2κ−2<min_f(n_f−1),
+ 2κ≤L.
+Then any selected actual high/low pair has nonempty open full κ-dimensional motion injection via ONE fixed high owner, exactly as prior external mark theorem. If j≤q−j distinct lows, combined lower full tangent expected (jκ≤(q−j)e). In q=2,j=1, this applies when γ≥κ, even though no other owner group. 
+
+Proof remove κ ACTUAL simple radial labels outside chosen high/low ownership, taken from common γ and/or other groups as needed, leaving P0 dimension r_tot−κ. True high tangent plus P0 exactly fills W with only own radial intersection by count, high projected direct U_i dimsL. Old low quotient dimL, each true owner π|U_i iso since pure k+1 tangent + (r_tot−κ−k−1) other simple lines count N. Same actual linear π,M_i; at another high owner first jet π iso and M_i higher order. Fixed small quotient U of rank below min block cannot make pair generically rank≤1 by exact multiaffine UFD argument. Greedy κ reinserted pure labels yields all 2κ columns π(a_s),M_i(a_s) independent and actual high relation injection. Common labels remain their genuine fixed selected-axis fibers through all motions, no fake owner scalar. Finite intrinsic pair opens meet true ranks, distinct target low summands independent. No new arithmetic assumption beyond mixed capacities. No j>l joint claim. 
+
+Caution pure adjacent ranks with γ=0 often force j>l if κ is very small: signed room R=lL−qκ, |R|<L+q, gives κ>((l−1)L/q)−1; for q≥3,j≤l and large ≥3-factor core this may conflict small-block gate. Mixed arbitrary γ is where this terminal enlarges induction coverage. No claim all large-core pure critical formats from it. No Lean/global AOP.
