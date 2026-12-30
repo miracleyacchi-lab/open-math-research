@@ -636,3 +636,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0725 39813babb7ee4a43693b3370763d28c12bd2fc87 18/18 exact; 0726
 ### 0726 — LANDMARK actual nondivisible arbitrary-order mixed all-q first-axis reserve repair under lower-a0 local and exact C-width/base congruence gates; higher intrinsic s≤d/8 now j=1..d−2 both signs, one true split; smaller positive-half multibridge exact aggregate budget. No l1/full AOP or Lean.
+
+- 0726 8068a500930f6fd592f529d63b8ea88b0a12d362 20/20 exact; 0727
+### 0727 — LANDMARK ALL adjacent critical remainders and both signs for higher intrinsic s≤d/8,d≥40,a≥162; one-low exact routing plus earlier j1..d−2 and multiples, no integer room or divisibility gate. Larger s and general AOP unresolved.

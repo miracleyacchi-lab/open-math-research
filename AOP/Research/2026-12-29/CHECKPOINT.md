@@ -1,3 +1,3 @@
-# Checkpoint 0726
+# Checkpoint 0727
 
-### 0726 — LANDMARK actual nondivisible arbitrary-order mixed all-q first-axis reserve repair under lower-a0 local and exact C-width/base congruence gates; higher intrinsic s≤d/8 now j=1..d−2 both signs, one true split; smaller positive-half multibridge exact aggregate budget. No l1/full AOP or Lean.
+### 0727 — LANDMARK ALL adjacent critical remainders and both signs for higher intrinsic s≤d/8,d≥40,a≥162; one-low exact routing plus earlier j1..d−2 and multiples, no integer room or divisibility gate. Larger s and general AOP unresolved.
