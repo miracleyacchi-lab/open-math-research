@@ -1,0 +1,1 @@
+Actual BlockFactorsV2 strict2.213/type1.482/K3.191 all0 std3; exact block-support and common same-variable factor sample. LayoutV2 failed solely missing BigOperators import (no accepted object); LayoutV3 adds one actual standard import, no math change. Defs-only chart and producer import-only simplification pending, not checked. No local rank or FB closure.
