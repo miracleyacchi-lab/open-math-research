@@ -1,0 +1,55 @@
+{
+  "status": "SOURCE ONLY full exact W13\u00d713 [99,103] target, all five ranks. Genuine accepted paid r100/101/102/103, r99 original endpoint impossible, no previous old checker or fast validity replay.",
+  "bounds": [
+    99,
+    103
+  ],
+  "rank_count": 5,
+  "r99_math": "cLow=max(14,floor(98*24/71)+1)=34; cHigh=min(143,floor(99*24/70))=33; actual original numeric endpoint false required by kernel certificate",
+  "actual_paid_roots": [
+    "RectangularH3.DotFiniteNarrow2039.FA1313OtherShift100102103Batch012039.paidRecord2039",
+    "RectangularH3.DotFiniteNarrow2039.faFirstScalarPaidRecord2039",
+    "RectangularH3.DotFiniteNarrow2039.FA1313OtherShift100102103Batch022039.paidRecord2039"
+  ],
+  "actual_paid_dependencies": [
+    {
+      "dir": "h3-dot-integration-verified/fa-first-selected-scalar-group-paid-records-2039-v1",
+      "manifest": "FIRST-SELECTED-PAID-RECORDS-ACCEPTED.sha256",
+      "manifest_sha256": "34c56ebe085bb8f87b0094680a7cea13580e754d967a44dc70626c00dc323ecc",
+      "modules": [
+        "FAFirstSelectedScalarGroupPaidRecords2039",
+        "FAFirstSelectedScalarGroupPaidRecordsTypeAudit2039"
+      ]
+    },
+    {
+      "dir": "h3-dot-integration-verified/fa1313-other-shift100102103-batch01-paid-2039-v1",
+      "manifest": "OTHER-SHIFT100102103-BATCH-PAID-ACCEPTED.sha256",
+      "manifest_sha256": "ef3aaf7480a136ebfe6b1c3490077691af8b383d97e03e26e75e6656f1a9aa5b",
+      "modules": [
+        "FASelected1313OtherShift100102103Batch01Paid2039",
+        "FASelected1313OtherShift100102103Batch01PaidTypeAudit2039"
+      ]
+    },
+    {
+      "dir": "h3-dot-integration-verified/fa1313-other-shift100102103-batch02-paid-2039-v1",
+      "manifest": "OTHER-SHIFT100102103-BATCH-PAID-ACCEPTED.sha256",
+      "manifest_sha256": "365d1a99f1df18fbd263c0b7bb9424f37e5f8281b53ddd4f6d18c4e6118ed424",
+      "modules": [
+        "FASelected1313OtherShift100102103Batch02Paid2039",
+        "FASelected1313OtherShift100102103Batch02PaidTypeAudit2039"
+      ]
+    }
+  ],
+  "target_cover_fqn": "RectangularH3.DotFiniteNarrow2039.FA1313OtherShiftRankBand2039.rankBandCover2039",
+  "new_source_sha256": {
+    "FASelected1313OtherShiftRankBand2039.lean": "0d90e5463f5a2ebc7c37a02cd83f16941f2102b96cddd947e1a592bd8a5b6a36",
+    "FASelected1313OtherShiftRankBandTypeAudit2039.lean": "afbeb0cf1ec372dc283adbfde9eb91a4254700fbdf5aba2372fcef2eb8dacfaf"
+  },
+  "runner_sha256": "d9791bc04998003add5946b27328a9548a38d3ea43bea47cef6f92bc5547c97f",
+  "resource": {
+    "cap_mib": 4800,
+    "min_mem_kib": 6815744,
+    "min_disk_bytes": 1717986918,
+    "stop_first": true
+  }
+}
