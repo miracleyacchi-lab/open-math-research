@@ -1,3 +1,3 @@
-# Checkpoint 0509
+# Checkpoint 0510
 
-### 0509 LANDMARK — FINAL ALL both-negative integer affine offset families EVENTUAL actual floor independence for a=t+A≥6,t,A≥2, fixed positive offsets and leading M≥0. Extreme M=0 including t2 actual simultaneous old B/C derivative matched using exact moving cross inverse, nonzero old-core bilinear detection, seedless defect descent independently audited. Finite smaller widths, half offsets, n1 and upper separate. No universal AOP/Lean.
+### 0510 — FINAL bounded mixed-sign fixed-core p=C≥3,q≥C+1 true both signs individually, moving LL/path vs direct actual masked private blocks and variable β highrow rank, no prior graph gate. FINAL typed dual κ~d² exact bounded-level weighted counts, glues all actual tiny-high κ²+κd²=o(b) and κ=o(d³) typed regime, no missing quadratic scale. Independent audits. p=C2 and p<C other cases not inferred; no universal AOP/Lean.
