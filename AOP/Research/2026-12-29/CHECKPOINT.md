@@ -1,3 +1,3 @@
-# Checkpoint 0709
+# Checkpoint 0710
 
-### 0709 — Scoped A=2 protected zero-leading one-step defect descent now needs larger detection pool only, not larger physical D. Retain actual corner and union width gates; no multi-defect or universal result.
+### 0710 — V21 candidate compiler and exact normalized interval correlations, accepted A2 larger alternative pool; no numeric global B validation.

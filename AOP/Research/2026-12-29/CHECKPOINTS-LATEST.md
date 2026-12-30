@@ -585,3 +585,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0708 27e4af4e3a4feba6bc0d28e38ab8d4cd96c9f8b0 24/24 exact; 0709
 ### 0709 — Scoped A=2 protected zero-leading one-step defect descent now needs larger detection pool only, not larger physical D. Retain actual corner and union width gates; no multi-defect or universal result.
+
+- 0709 f2a7e595cc0fd092e6e5450951a2ddb244a6ed77 16/16 exact; 0710
+### 0710 — V21 candidate compiler and exact normalized interval correlations, accepted A2 larger alternative pool; no numeric global B validation.
