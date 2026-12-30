@@ -1,3 +1,3 @@
-# Checkpoint 0453
+# Checkpoint 0454
 
-### 0453 — FINAL independent root PASS large tiny-low exact whole slots + hybrid boundary, b/σ+sqrt(log(σ+1))=o(d), σ=o(b), actual signs; combined small linear gate all tiny-low if d/sqrt b→∞. FINAL actual arbitrary-a full compact fractional slope λ∈(1,∞), n,A≥4, via multipole spare cyclic and exact typed upper overlap; exact half/integer and low n/A remain. n3 pseudo-spare and cross-packet second-order primary-max remain candidates. C2..13 exact signed-window arithmetic diagnostic code/results only, not tangent rank or closure counts.
+### 0454 — FINAL independent root PASS exact fixed p=N−kS+1 (κ=1), fixed k≥2, actual Y≥2 physical factors W→∞,D=o(b), all appended widths via actual cube-star scalar rank and balanced tree. Neighboring p not inferred. FINAL independent n=3,A≥4 colliding active pseudo-spare full nearhalf λ∈(1,β3); actual prior typed upper k_*=2 threshold 2+.382 overlaps β3, hence all compact λ∈(1,∞) here too. Exact half/integer, n2, A3 remain. Low-degree all-order quadratic cycles source preserved PARTIAL candidate; full HH/global closure not claimed.
