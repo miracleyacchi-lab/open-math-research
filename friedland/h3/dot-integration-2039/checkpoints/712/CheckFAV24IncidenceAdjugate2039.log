@@ -1,0 +1,9 @@
+@RectangularH3.FA2039S.incAdjPure : ∀ {R : Type u_1} {G : Type u_2} {J : Type u_3} {I : Type u_4} [inst : CommRing R]
+  [inst_1 : Fintype J] [inst_2 : Fintype I] [inst_3 : DecidableEq I] (M : Matrix G J R) (C : Matrix J I R)
+  (F : Matrix G I R) (A : Matrix I I R), M * C = F * A → M * (C * A.adjugate) = A.det • F
+@RectangularH3.FA2039S.incAdjCancel : ∀ {R : Type u_1} {G : Type u_2} {J : Type u_3} {I : Type u_4} [inst : CommRing R]
+  [inst_1 : Fintype J] [inst_2 : Fintype I] [inst_3 : DecidableEq I] (M : Matrix G J R) (C : Matrix J I R)
+  (F : Matrix G I R) (A : Matrix I I R) (d : J → R) (v : I → R),
+  M * C = F * A → M.mulVec d = F.mulVec v → M.mulVec (RectangularH3.FA2039S.incKernel A C d v) = 0
+'RectangularH3.FA2039S.incAdjPure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.incAdjCancel' depends on axioms: [propext, Classical.choice, Quot.sound]

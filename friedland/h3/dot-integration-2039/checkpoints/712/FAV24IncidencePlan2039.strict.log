@@ -1,0 +1,47 @@
+FAV24IncidencePlan2039.lean:14:58: error: Application type mismatch: The argument
+  d i
+has type
+  Fin a → ℕ
+but is expected to have type
+  ℕ
+in the application
+  Fin (d i)
+FAV24IncidencePlan2039.lean:14:47: error: Function expected at
+  f
+but this term has type
+  ?m.21
+
+Note: Expected a function because this term is being applied to the argument
+  i
+
+Hint: The identifier `f` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+FAV24IncidencePlan2039.lean:15:19: error: Function expected at
+  f
+but this term has type
+  ?m.28
+
+Note: Expected a function because this term is being applied to the argument
+  i
+
+Hint: The identifier `f` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+'RectangularH3.FA2039S.IncPlan' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+FAV24IncidencePlan2039.lean:40:22: error: Variable name `g` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _g
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+FAV24IncidencePlan2039.lean:51:2: error: `f` is not a field of structure `IncPlan`
+FAV24IncidencePlan2039.lean:50:7: error: Type mismatch
+  d
+has type
+  Fin 13 → ℕ
+but is expected to have type
+  Fin 13 → Fin 13 → ℕ
+'RectangularH3.FA2039S.R219Incidence2039.next_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.R219Incidence2039.no_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.R219Incidence2039.special_away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.R219Incidence2039.labels_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.R219Incidence2039.split_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.R219Incidence2039.piv_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.R219Incidence2039.plan' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

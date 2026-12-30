@@ -1,0 +1,6 @@
+import FAV24R219IncidenceReceiverArithmeticV2_2039
+#check RectangularH3.FA2039S.R219Incidence2039.receiverGate
+#check RectangularH3.FA2039S.R219Incidence2039.incomingBudget
+#print axioms RectangularH3.FA2039S.R219Incidence2039.receiverGate
+#print axioms RectangularH3.FA2039S.R219Incidence2039.incomingBudget
+#print axioms RectangularH3.FA2039S.R219Incidence2039.sourceDims
