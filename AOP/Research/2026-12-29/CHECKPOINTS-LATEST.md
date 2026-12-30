@@ -531,3 +531,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0690 d4041989bb52f8af5c31cb691f7937ce95f51bd6 26/26 exact; 0691
 ### 0691 — LANDMARK first intrinsic central j≥2 all parity both signs and j1 low-only exact gate; new genuine low-P affine upper boundary u=P−1,H=0 via standalone complete HH donor packets; independent 0670/0672 dependency clarification. Other hidden and nonintrinsic regimes remain.
+
+- 0691 a44a3b7dcac66e4b97d49022cb6487f9ee5f02c3 20/20 exact; 0692
+### 0692 — Actual new strict rectangular shape (7,100,320) lower floor527 via exact physical source gates and independent integer flow, all ranks with inherited PAPER ceiling; extra radial movement mechanism partial only. No all a7 or global B.
