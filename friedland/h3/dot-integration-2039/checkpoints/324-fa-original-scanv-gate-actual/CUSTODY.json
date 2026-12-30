@@ -1,0 +1,33 @@
+{
+  "status": "ACTUAL ACCEPTED exact modular ScanV gate phase strict/K/type/allowed axioms, no width closure or true count",
+  "accepted_manifest_sha256": "12f3c62fc4fbc3455a6d9d216b0ac5ff4029f46b1ce8daedc79193e9d1054467",
+  "objects": {
+    "FinitePostDPScanVBridge2039": "f193fffeb040e19d3de0fce0c810eba6069a5e74f473588bcd0ca8294b70fa84",
+    "FinitePostDPScanVTypeAudit2039": "199c4fc23b6a3a02305e9d3ac9b7862bdb99b3694969811e1aed3963294cf0cc"
+  },
+  "measurements": {
+    "FinitePostDPScanVBridge2039": {
+      "strict": {
+        "s": 4.017,
+        "peak_kib": 3505184
+      },
+      "K": {
+        "s": 5.036,
+        "peak_kib": 3093348
+      }
+    },
+    "FinitePostDPScanVTypeAudit2039": {
+      "strict": {
+        "s": 2.805,
+        "peak_kib": 3482700
+      },
+      "K": {
+        "s": 5.047,
+        "peak_kib": 3093428
+      }
+    }
+  },
+  "source_parent_sha256": "c4298dedcf6d11d79eaf95fd8a5f6848d8d07c81ad02a95fb0b3ee9baeb778d2",
+  "scope": "Exact Hall numeric gates/row deficit transported to actual original done1161 soundness hypothesis, no actual Hall proposal theorem consumed yet.",
+  "restore": "Verify archive manifest and accepted phase manifest; restore accepted/ into actual phase workdir. Prior exact dependencies via accepted-parents.relative.sha256 and source manifests. Do not replay accepted stages merely for custody."
+}
