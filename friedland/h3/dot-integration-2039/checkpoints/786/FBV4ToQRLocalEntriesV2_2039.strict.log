@@ -1,0 +1,52 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o FBV4ToQRLocalEntriesV2_2039.olean FBV4ToQRLocalEntriesV2_2039.lean
+FBV4ToQRLocalEntriesV2_2039.lean:90:4: error: 'change' tactic failed, pattern
+  (if l = o then D.X o (v4localRecvA p j) * if v4localRecvB p j = b then 1 else 0 else 0) =
+    if l = o then D.X o (qrlocalRecvA (v4QRSpec p) j) * if qrlocalRecvB (v4QRSpec p) j = b then 1 else 0 else 0
+is not definitionally equal to target
+  v4localCorr p D (Sum.inl (o, b)) l j =
+    qrlocalCorr (v4QRSpec p) (v4ToQRFactors p D) (v4ToQRLabel p (Sum.inl (o, b))) l j
+FBV4ToQRLocalEntriesV2_2039.lean:99:47: error: Application type mismatch: The argument
+  v4QRRecvB_read p j
+has type
+  qrlocalRecvB (v4QRSpec p) j = v4localRecvB p j
+but is expected to have type
+  b1 = b0
+in the application
+  congrArg Fin.val (v4QRRecvB_read p j)
+FBV4ToQRLocalEntriesV2_2039.lean:100:6: error: 'change' tactic failed, pattern
+  (if l = o then (if v4localRecvA p j = i then 1 else 0) * D.Y o b0 else 0) =
+    if l = o then (if qrlocalRecvA (v4QRSpec p) j = i then 1 else 0) * D.Y o b1 else 0
+is not definitionally equal to target
+  v4localCorr p D (Sum.inr (Sum.inl ⟨(o, i), hs⟩)) l j =
+    qrlocalCorr (v4QRSpec p) (v4ToQRFactors p D) (v4ToQRLabel p (Sum.inr (Sum.inl ⟨(o, i), hs⟩))) l j
+FBV4ToQRLocalEntriesV2_2039.lean:104:8: error: 'change' tactic failed, pattern
+  (D.X l (v4localPrivateA p x) * D.Y l (v4localPrivateB p x) *
+      if v4localRecvA p j = v4localPrivateOwner p x ∧ v4localRecvB p j = b then 1 else 0) =
+    D.X l (qrlocalPrivateA (v4QRSpec p) x) * D.Y l (qrlocalPrivateB (v4QRSpec p) x) *
+      if qrlocalRecvA (v4QRSpec p) j = qrlocalPrivateOwner (v4QRSpec p) x ∧ qrlocalRecvB (v4QRSpec p) j = b then 1
+      else 0
+is not definitionally equal to target
+  v4localCorr p D (Sum.inr (Sum.inr (Sum.inl (x, b)))) l j =
+    qrlocalCorr (v4QRSpec p) (v4ToQRFactors p D) (v4ToQRLabel p (Sum.inr (Sum.inr (Sum.inl (x, b))))) l j
+FBV4ToQRLocalEntriesV2_2039.lean:109:8: error: 'change' tactic failed, pattern
+  (D.X l (v4localPrivateA p x) * D.Y l (v4localPrivateB p x) *
+      if v4localRecvA p j = i ∧ ↑(v4localRecvB p j) = 0 then 1 else 0) =
+    D.X l (qrlocalPrivateA (v4QRSpec p) x) * D.Y l (qrlocalPrivateB (v4QRSpec p) x) *
+      if qrlocalRecvA (v4QRSpec p) j = i ∧ ↑(qrlocalRecvB (v4QRSpec p) j) = 0 then 1 else 0
+is not definitionally equal to target
+  v4localCorr p D (Sum.inr (Sum.inr (Sum.inr ⟨(x, i), hp⟩))) l j =
+    qrlocalCorr (v4QRSpec p) (v4ToQRFactors p D) (v4ToQRLabel p (Sum.inr (Sum.inr (Sum.inr ⟨(x, i), hp⟩)))) l j
+'RectangularH3.FBOriginalV24.v4QRSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4ToQRFactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4QRFreeA_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4QRFreeB_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4QRRecvA_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4QRRecvB_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4QRPrivA_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4QRPrivB_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4QRPrivOwner_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4ToQRLabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4ToQR_aRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4ToQR_bRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4ToQR_cRead' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+monitored_exit=1 elapsed_s=2.804 peak_rss_kib=2055016 proc_sample_kib=2055016 rusage_peak_kib=2054816 user_s=1.823 system_s=0.953
