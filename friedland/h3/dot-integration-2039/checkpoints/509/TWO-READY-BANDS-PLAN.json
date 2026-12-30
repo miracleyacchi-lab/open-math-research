@@ -1,0 +1,109 @@
+{
+  "status": "SOURCE ONLY two independently proved conditional band targets; no arithmetic/Lean evaluation. One authorized band per run, no full width closure.",
+  "frozen_lookup_sha256": "b669a1f64e36f73f9a5b35661910b80b386bed916c9245996f5f6e769a0035c0",
+  "full_necessary_rank_interval": [
+    85,
+    129
+  ],
+  "bands": [
+    {
+      "tag": "Initial",
+      "bounds": [
+        85,
+        92
+      ],
+      "module": "FASelected1313InitialRankBand2039",
+      "type_module": "FASelected1313InitialRankBandTypeAudit2039",
+      "target_cover_fqn": "RectangularH3.DotFiniteNarrow2039.FA1313InitialRankBand2039.rankBandCover2039",
+      "source_sha256": {
+        "FASelected1313InitialRankBand2039.lean": "f18102d8d7a0f8b6ebd81ddc5cf40d965ecd9e6ef870058c8f75fcf135c9fe5e",
+        "FASelected1313InitialRankBandTypeAudit2039.lean": "bf0ca4b7990ba21b8348e25b578c93cbdff494a2c2c42de768066a6f7ba15b7c"
+      }
+    },
+    {
+      "tag": "Middle",
+      "bounds": [
+        104,
+        109
+      ],
+      "module": "FASelected1313MiddleRankBand2039",
+      "type_module": "FASelected1313MiddleRankBandTypeAudit2039",
+      "target_cover_fqn": "RectangularH3.DotFiniteNarrow2039.FA1313MiddleRankBand2039.rankBandCover2039",
+      "source_sha256": {
+        "FASelected1313MiddleRankBand2039.lean": "e95efea940e268c7b0d7f70afb9687dd9cabf0bb8ce85d453c660c6dccf9cf16",
+        "FASelected1313MiddleRankBandTypeAudit2039.lean": "075d23f1531269e506a176f42e6314916d7ae9897c3bb4a59c9600412755d7a3"
+      }
+    }
+  ],
+  "initial_math": "r\u226492 gives 24r\u22642208 <2233=29\u00b777\u226429(169\u2212r), so cHigh<29=L+5. Actual checker cert still required.",
+  "middle_actual_old_routes": {
+    "r104": {
+      "a": "13",
+      "b": "13",
+      "cHigh": "38",
+      "r": "104",
+      "E": "65",
+      "L": "24",
+      "status": "mod_a",
+      "witness": "{\"type\":\"mod_a\"}"
+    },
+    "r109": {
+      "a": "13",
+      "b": "13",
+      "cHigh": "43",
+      "r": "109",
+      "E": "60",
+      "L": "24",
+      "status": "odd_0",
+      "witness": "{\"type\":\"odd\",\"t\":5,\"u\":3,\"perm\":0,\"axes\":[13,13,43]}"
+    }
+  },
+  "middle_actual_paid_ranks": [
+    105,
+    106,
+    107,
+    108
+  ],
+  "actual_paid_dependencies": [
+    {
+      "dir": "h3-dot-integration-verified/fa1313-direct-fast105-paid-2039-v1",
+      "manifest": "DIRECT-FAST105-PAID-ACCEPTED.sha256",
+      "manifest_sha256": "47a2165ab7c1c25d17ff0fde662c3ba9dacff31f69d889e4f9616837bdc57708",
+      "modules": [
+        "FASelected1313DirectFastRow105Paid2039",
+        "FASelected1313DirectFastRow105PaidTypeAudit2039"
+      ]
+    },
+    {
+      "dir": "h3-dot-integration-verified/fa1313-direct-fast106108-batch01-paid-2039-v1",
+      "manifest": "DIRECT-FAST106108-BATCH-PAID-ACCEPTED.sha256",
+      "manifest_sha256": "cebdf59c61db6eb77709d3f71eeb3ca5f8f3babfe6d8f50c79746afb6bab4549",
+      "modules": [
+        "FASelected1313DirectFast106108Batch01Paid2039",
+        "FASelected1313DirectFast106108Batch01PaidTypeAudit2039"
+      ]
+    },
+    {
+      "dir": "h3-dot-integration-verified/fa1313-direct-fast106108-batch02-paid-2039-v1",
+      "manifest": "DIRECT-FAST106108-BATCH-PAID-ACCEPTED.sha256",
+      "manifest_sha256": "a27bdd1d1106dd99c4c1ee6a10586235cdb3631ffbe3e610fb1c76210cb76e8f",
+      "modules": [
+        "FASelected1313DirectFast106108Batch02Paid2039",
+        "FASelected1313DirectFast106108Batch02PaidTypeAudit2039"
+      ]
+    },
+    {
+      "dir": "h3-dot-integration-verified/fa-direct-fast-delta-selected-stage001-2039-v1",
+      "manifest": "UNIFORM-STAGE-ACCEPTED.sha256",
+      "manifest_sha256": "e417cbae7e6bc43cc26962b78492a10a1920d97d456e98730ad732f68186b8b9",
+      "modules": []
+    }
+  ],
+  "runner_sha256": "89ab7701813ee13430cd0c921ee6b33aaafb4eb48b33053efcac1214162a3d94",
+  "resource": {
+    "cap_mib": 4800,
+    "min_mem_kib": 6815744,
+    "min_disk_bytes": 1717986918,
+    "stop_first": true
+  }
+}
