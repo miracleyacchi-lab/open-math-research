@@ -1,0 +1,5 @@
+import FBV4DistinctPair1FreeCoordV4_2039
+#check RectangularH3.FBOriginalV24.dp1RankIndexOnto2039
+#print axioms RectangularH3.FBOriginalV24.dp1RankIndexOnto2039
+#check RectangularH3.FBOriginalV24.dp1TopFreeActualOnto2039
+#print axioms RectangularH3.FBOriginalV24.dp1TopFreeActualOnto2039
