@@ -1,0 +1,30 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o FBSameMarkedPolynomialsV2_2039Type.olean FBSameMarkedPolynomialsV2_2039Type.lean
+@smX_free : ∀ {a n d : ℕ} (L : SameMarkedLayout a n d) (u : SMFree a) (i : Fin a),
+  smX L (L.freeLabel u) i = MvPolynomial.X (Sum.inr (L.freeLabel u, i))
+'RectangularH3.FBOriginalV24.smX_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+@smX_base : ∀ {a n d : ℕ} (L : SameMarkedLayout a n d) (g : Fin d) (i : Fin a),
+  smX L (L.base g) i =
+    (if ↑i < 6 then MvPolynomial.X (Sum.inr (L.base g, i)) else 0) -
+      ∑ u, if L.group (L.freeLabel u) = g then MvPolynomial.X (Sum.inr (L.freeLabel u, i)) else 0
+'RectangularH3.FBOriginalV24.smX_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+@smFreeSample_read : ∀ {a n d : ℕ} (L : SameMarkedLayout a n d) (u v : SMFree a),
+  (smAfreePoly L).map (⇑(MvPolynomial.eval (smFreeEval L))) u v = if u = v then 1 else 0
+'RectangularH3.FBOriginalV24.smFreeSample_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+@smFreeSample_onto : ∀ {a n d : ℕ} (L : SameMarkedLayout a n d),
+  Function.Surjective ((smAfreePoly L).map ⇑(MvPolynomial.eval (smFreeEval L))).mulVec
+'RectangularH3.FBOriginalV24.smFreeSample_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+@smAuxX_free : ∀ {a n d : ℕ} (L : SameMarkedLayout a n d) (target : Fin d) (u : SMFree a) (i : Fin a),
+  smXval L (smAuxEval L target) (L.freeLabel u) i = if L.slot target (L.freeLabel u) = some i then 1 else 0
+'RectangularH3.FBOriginalV24.smAuxX_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+@smAuxX_group_sum : ∀ {a n d : ℕ} (L : SameMarkedLayout a n d) (target g : Fin d) (i : Fin a),
+  (smXval L (smAuxEval L target) (L.base g) i +
+      ∑ u, if L.group (L.freeLabel u) = g then smXval L (smAuxEval L target) (L.freeLabel u) i else 0) =
+    if L.slot target (L.base g) = some i then 1 else 0
+'RectangularH3.FBOriginalV24.smAuxX_group_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@smAuxY_read : ∀ {a n d : ℕ} (L : SameMarkedLayout a n d) (target g : Fin d) (b : Fin 4),
+  smYgval L (smAuxEval L target) g b =
+    (if b = L.color g then 1 else 0) + (if L.alpha target g = true then 1 else 0) * if b = 0 then 1 else 0
+'RectangularH3.FBOriginalV24.smAuxY_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+@smTargetPoly : {a n d : ℕ} →
+  SameMarkedLayout a n d → Fin d → Matrix (Fin a × Fin 4) (SMRad n ⊕ SMCorr a n d) (SMPol a n d)
+monitored_exit=0 elapsed_s=2.620 peak_rss_kib=2063728 proc_sample_kib=2047808 rusage_peak_kib=2063728 user_s=1.815 system_s=0.723
