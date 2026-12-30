@@ -1,0 +1,82 @@
+# Compact checkpoint index 0554
+Full checkpoint index through 0553 preserved byte-for-byte at immutable commit e7e01fb4e9a70687d01290eeb7c4e6a62c7e27a9 in Checkpoints/0553/CHECKPOINTS-LATEST.md; full older index also in 0441. Read that exact index for every earlier checkpoint and immutable SHA. Latest archived 0553 e7e01fb4e9a70687d01290eeb7c4e6a62c7e27a9 16/16.
+- 0554 live-ledger compaction only; no result added or deleted.
+
+- 0554 97cf0a13a836e359fb4e64670d341532bfbab431 14/14 custody compaction; 0555 
+### 0555 — LANDMARK FINAL min3 BOTH true adjacent criticals eventually EVERY compact sorted aspect subinterval (1,2), all internal seams. Structured actual arbitrary transposed base projection maps and constrained polynomial determinant placement (not arbitrary full evaluations), unrestricted long reserve and literal E Schur. Independent math audit PASS; moving limits near square or2 and finite sizes remain, no universal.
+
+
+- 0555 0dc04305ed73f06b0cff4f8fda53ce7c188d2264 16/16 exact; 0556 
+### 0556 — LANDMARK FINAL arbitrary-core actual external multi-high same-low partial/full weighted transfer under stated reduced base codim and uniform owner derivative gates, local factorial complete-intersection theorem (SGA2 primary verified), unequal batches, E=e onto and δ0 one-high upper. No stationary jet gap or min-block gate as before; real exterior remains required. Independent scope audit PASS, no universal/Lean.
+
+
+- 0556 0012ef43ca6642513ca50b882a27cda9d0a2ee91 16/16 exact; 0557 
+### 0557 — FINAL low-P positive u,H,L normalized UPPER except literal even-u,L=P−1,col odd excess regime. New overlap-first exact cyclic allocation removes old z≤Δ bound, actual observable parity/LL and projected switches. Independent math audit PASS; zero H/L and excluded parity remain.
+
+
+- 0557 ed80cc463bdf81ee1152e1169940e6b992d98688 16/16 exact; 0558 
+### 0558 — FINAL n1 half s=g−1 true floor, actual disjoint ordinary omissions and left-null target rows, genuine degree0 tied literal elimination; earlier-only triple invisibility ≤actual Δ, full rank on visible. Complements prior n1 charged and s≥g,d0≥0 scopes. Independent math audit PASS, z<h and universal remain.
+
+
+- 0558 5499fcaabc273c136321633f2c1d9c5586ec0ca8 16/16 exact; 0559 
+### 0559 — LANDMARK FINAL strict scalar-overlap affine LOWER all high P,Q with H,L>0,S>0 via all-low hubs and individual one-hole ordinary packets, actual packet-local baseline leakage cancellation and reserved hub scalar targets. Independent math audit PASS; S=0 and upper scalar interface/low P remain.
+
+
+- 0559 0f2048fe2799586bac1296adb89026f719a4b217 16/16 exact; 0560 
+### 0560 — FINAL genuine binary-axis extreme reorientation both signs even p bands x∈(2,4)/(4,8), recursive actual binary pairs all p/gcd x>8 away powers-of-two endpoints under finite axis and W→∞ gates. Physical square count-general transitivity. Independent math audit PASS, odd p low x and endpoints remain.
+
+
+- 0560 6e684e7c8179fa1f371d4ef722152d356a95b1d1 16/16 exact; 0561 
+### 0561 — MANDATORY 0559 strict affine scalar LOWER corrected route: independent HH and mixed injection opens + structural mixed→HH selected zero (same scope confirmed). FINAL low-P positive-u zero H/L normalized upper with actual private reserve last-solve; remaining positive even-u,L=A col parity excess only in stated low P range. Independent audits PASS, no universal/Lean.
+
+
+- 0561 8cc32b6fd737e00f38284a4b554844b5c3dc6831 18/18 exact; 0562 
+### 0562 — PARTIAL exterior-free pure binary actual vector-field obstruction yields one genuine repair direction (defect≤κ−1), correlated iteration immersion unproved. FINAL auxiliary n2 literal min-rank bounded independent full donor domains at true distinct high nodes, no expanding invisible-column use. Independent math scope PASS, no universal/Lean.
+
+
+- 0562 349c37bf9145acd9ce3919024e8bd25b912667a2 18/18 exact; 0563 
+### 0563 — LANDMARK FINAL all-p gcd-free binary-square extreme compact x∈(4,8) under actual binary/retained W gates, H1 deep-low hyperplane strata and high+low motions, H3 joint incoming MDS; stronger aggregate defect-bundle rank. Independent scope audits PASS, earlier recursive x>8 remains, endpoints/odd lower x separate.
+
+
+- 0563 e8d4e573a3423c1f8031f6f0ba5f35e4dbeca052 20/20 exact; 0564 
+### 0564 — LANDMARK FINAL min3 moving near-square b−c=δ=o(B), δ≫sqrt(B) (or sufficiently large absolute K0 sqrt(B) under finite gates), actual compressed polynomial-code reserve with J extra rank rather than Jd, both signs. Mandatory rounding-order clarification (finite theta joint rank THEN exact Gale K-only open). Independent math audit PASS. Smaller gap/ratio2 remains.
+
+
+- 0564 1243a493aa9e97000b39d01e6813255dad56c4fe 18/18 exact; 0565 
+### 0565 — MANDATORY compressed reserve rounding order agent addendum (same correction as 0564). FINAL substantial strict scalar-overlap arbitrary affine UPPER high P,Q with u≥s_R,v≥s_C,D≥max(s_R,s_C) (s=1/2), actual lowhub reservation, one-hole added baseline projection and separate mixed LL/HH onto. Independent math audit PASS, low baseline/insufficient D remain.
+
+
+- 0565 0c94cc49a1094c915f8312bc70863080282872ef 18/18 exact; 0566 
+### 0566 — normalized low-short-degree complete and primitive extension, conditional actual exterior-free binary collision
+Both true adjacent ranks (and all ranks by monotonicity) eventual for normalized fixed primitive rays C≥4,3≤P≤C, Q≥C+2 and previously accepted symmetric high P. Full mixed-block structural separation, joint observable top-up, mandatory binary Taylor quotient correction. Binary collision conditional on local gates only. P1/P2, arbitrary affine/nondivisible M and universal AOP remain open; no Lean certification.
+
+
+- 0566 2c7f87d7a6909f2a3e1809b7159a1bd1b0ead93e 22/22 exact; 0567 
+### 0567 — actual all-cubic near-square reserve, unconditional binary cubic product, short-degree two lower
+Both true critical min3 ranks for B≥1000,3≤C−B≤B/100 via actual F-derivative; removes the prior moving √B gate. Actual binary axis all ranks if core N≥(3L+1)(L+1)(L+2), no core-proof assumption. Exact normalized P=2 lower when M>4C, λ=2C, finite t gate. These are mathematical scoped proofs, not universal AOP or Lean.
+
+
+- 0567 bacc4b61f7fceeb2106451cfe3d0c301940fcb0f 20/20 exact; 0568 
+### 0568 — n2 opposite negative, residue-adaptive binary gate, min3 moving ratio-two endpoint
+True eventual smaller-n n2 bounded negative opposite offsets via actual weighted Hermite and linear Δ visible discard. Actual binary collision gate D=L+2min(κ,e)−1. Min3 both true criticals wherever B≥1000,3≤2B−C≤B/100,v≥5 with actual raw-independent full minor and subsequent open intersection. Small v remains; universal AOP and Lean not completed.
+
+
+- 0568 9e9050df3d2d48c30b6b3605a5bd449b3d7584f6 20/20 exact; 0569 
+### 0569 — P2 paired scalar projection, fractional primitive packet
+Actual ≤Q/2 local column projection at even Q; sufficient adaptive g=2 fractional packets for all necessary λ, primitive extension only when normalized integer sign proved. No full Q-column hyperplane, no universal AOP/Lean.
+
+
+- 0569 4faadf87c5423b6988a8bef40276ceb731158153 16/16 exact; 0570 
+### 0570 — forced private scalar zero at S=0, actual low conormal flattening rank gate
+Abstract one-hole injection with hyperplane coefficients on both hole neighborhoods; conditional physical use, S0 global still open. Actual uniform rank-r exclusion (R) for low conormal with near-boundary base; in extreme reorientation ranks diverge and no common coefficient divisor, but binary transfer remains. No universal AOP or Lean.
+
+
+- 0570 8376c6eff5711f632838f5f3395c0a38bebb75b5 18/18 exact; 0571 
+### 0571 — actual four-factor binary skew theorem and extreme coefficient-zero obstruction
+All ranks of (2,a,b,c) when 162≤a≤b≤c≤ab/2, true reduced-core osculating quotient removes stationary gap (uses audited min161 balanced theorem). Separate extreme W0=o(b) actual conormal coefficient-zero codim≥3; not binary odd transfer. No general nonbinary axis, universal AOP or Lean.
+
+
+- 0571 320f53d0712cd5086e9164e0855c799fc7030aa9 20/20 exact; 0572 
+### 0572 — min3 ratio-two remaining small-v endpoint and P2 odd scalar rank
+All true critical ranks in explicit high strip B≥1000,3≤2B−C≤B/100 (v≤4 direct actual normals plus 0568 v≥5). P2 odd/dummy genuine local paired projection and L1 complete/punctured maximal rank, global normalized signs remain separately. No universal AOP or Lean.
+

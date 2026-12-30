@@ -75,3 +75,8 @@ Abstract one-hole injection with hyperplane coefficients on both hole neighborho
 ### 0571 — actual four-factor binary skew theorem and extreme coefficient-zero obstruction
 All ranks of (2,a,b,c) when 162≤a≤b≤c≤ab/2, true reduced-core osculating quotient removes stationary gap (uses audited min161 balanced theorem). Separate extreme W0=o(b) actual conormal coefficient-zero codim≥3; not binary odd transfer. No general nonbinary axis, universal AOP or Lean.
 
+
+- 0571 320f53d0712cd5086e9164e0855c799fc7030aa9 20/20 exact; 0572 
+### 0572 — min3 ratio-two remaining small-v endpoint and P2 odd scalar rank
+All true critical ranks in explicit high strip B≥1000,3≤2B−C≤B/100 (v≤4 direct actual normals plus 0568 v≥5). P2 odd/dummy genuine local paired projection and L1 complete/punctured maximal rank, global normalized signs remain separately. No universal AOP or Lean.
+
