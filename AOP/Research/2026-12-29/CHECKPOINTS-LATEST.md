@@ -41,3 +41,7 @@ Full checkpoint index through 0553 preserved byte-for-byte at immutable commit e
 - 0563 e8d4e573a3423c1f8031f6f0ba5f35e4dbeca052 20/20 exact; 0564 
 ### 0564 — LANDMARK FINAL min3 moving near-square b−c=δ=o(B), δ≫sqrt(B) (or sufficiently large absolute K0 sqrt(B) under finite gates), actual compressed polynomial-code reserve with J extra rank rather than Jd, both signs. Mandatory rounding-order clarification (finite theta joint rank THEN exact Gale K-only open). Independent math audit PASS. Smaller gap/ratio2 remains.
 
+
+- 0564 1243a493aa9e97000b39d01e6813255dad56c4fe 18/18 exact; 0565 
+### 0565 — MANDATORY compressed reserve rounding order agent addendum (same correction as 0564). FINAL substantial strict scalar-overlap arbitrary affine UPPER high P,Q with u≥s_R,v≥s_C,D≥max(s_R,s_C) (s=1/2), actual lowhub reservation, one-hole added baseline projection and separate mixed LL/HH onto. Independent math audit PASS, low baseline/insufficient D remain.
+
