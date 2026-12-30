@@ -1,0 +1,14 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4800 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o FinitePostDPOldArithmetic2039.olean FinitePostDPOldArithmetic2039.lean
+'RectangularH3.DotFiniteNarrow2039.rateNumeric_eq2039' does not depend on any axioms
+'RectangularH3.DotFiniteNarrow2039.oldArithmeticNumeric_of_beyond2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.oldArithmeticNumeric_of_postFA2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.oldArithmeticNumeric_of_postFB2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.postFB_rate_rank_cap2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.postFB_tail_rank_cap2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=0 elapsed_s=5.428 peak_rss_kib=3512924 proc_sample_kib=3497792 rusage_peak_kib=3512924 user_s=3.434 system_s=1.877
