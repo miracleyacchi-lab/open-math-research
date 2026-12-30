@@ -97,3 +97,6 @@ True eventual smaller-n n2 bounded negative opposite offsets via actual weighted
 
 ### 0569 — P2 paired scalar projection, fractional primitive packet
 Actual ≤Q/2 local column projection at even Q; sufficient adaptive g=2 fractional packets for all necessary λ, primitive extension only when normalized integer sign proved. No full Q-column hyperplane, no universal AOP/Lean.
+
+### 0570 — forced private scalar zero at S=0, actual low conormal flattening rank gate
+Abstract one-hole injection with hyperplane coefficients on both hole neighborhoods; conditional physical use, S0 global still open. Actual uniform rank-r exclusion (R) for low conormal with near-boundary base; in extreme reorientation ranks diverge and no common coefficient divisor, but binary transfer remains. No universal AOP or Lean.
