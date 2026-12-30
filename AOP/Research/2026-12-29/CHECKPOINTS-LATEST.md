@@ -58,3 +58,7 @@ e44cb0a183ae433784459f02fd4cc131934e124c
 - 0492 3bda43a6dfc705707cb23cc68e0a9887e155ea3d 18/18 exact; 0493 
 ### 0493 LANDMARK — FINAL actual uncapped shared-cycle fixed-core strict same-side noninteger low-degree q≥2,q<C,p≥C+1,p+q=M−1 BOTH true criticals, every compact strict angle with literal dense/graph/detector gates. No A/L cap, congruence or padding. Exact square special block local rank witnesses may use different stationary poles; intersect finite common opens, no simultaneous special poles, no cycle saturation. Opposite strict prior. Equality/bounded/seam gates remain distinct; integer p+q=M−2, q1, broader AOP open. Signed small-period nearest multiple synthesis and master delta1506 preserved (master pre-0493 candidate note superseded here). No Lean certification.
 
+
+- 0493 0a4b8c96d7d4b047e8aea4fe18a2773682a82735 20/20 exact; 0494 
+### 0494 — FINAL actual same-color degree-preserving switch structural reserve repair and seven literal extreme-skew C7/C8 D<C normalized families, exact checker replay identical; with 0485/0487 ALL 35 normalized C7/C8 D<C pairs eventually both actual criticals. D≥C table still pending. Exact half-affine residual filter accepted as symbolic planning, no new rank or unknown counts; negative swapped range −g≤f≤0 in ρ>2,A≥3 dispatch via previously accepted actual gates. No universal AOP/Lean.
+
