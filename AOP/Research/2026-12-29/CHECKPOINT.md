@@ -1,3 +1,3 @@
-# Checkpoint 0681
+# Checkpoint 0682
 
-### 0681 — Genuine one-macro concentrated linear deficit with ANY fixed sufficiently large actual local product, including odd-size trimmed Gray path; growing bounded residual factor count permits any fixed finite positive θ under actual retained growth/macro gates, no binary condition.
+### 0682 — LANDMARK full moving central mixed all-q family for variable even complete-advance t in exact gates; zero-leading starting defect refined via true concavity and shifted strict line. Nonperfect exterior/odd t and whole AOP remain.

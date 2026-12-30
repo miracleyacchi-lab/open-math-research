@@ -501,3 +501,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0680 06302eb6de877045cf11867cd7d7d40a634c5cde 22/22 exact; 0681
 ### 0681 — Genuine one-macro concentrated linear deficit with ANY fixed sufficiently large actual local product, including odd-size trimmed Gray path; growing bounded residual factor count permits any fixed finite positive θ under actual retained growth/macro gates, no binary condition.
+
+- 0681 96209ae9c234859c7bb0b808e8689e38aed22a06 16/16 exact; 0682
+### 0682 — LANDMARK full moving central mixed all-q family for variable even complete-advance t in exact gates; zero-leading starting defect refined via true concavity and shifted strict line. Nonperfect exterior/odd t and whole AOP remain.
