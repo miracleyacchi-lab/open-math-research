@@ -1,0 +1,144 @@
+{
+  "status": "SOURCE ONLY, 3 frozen OtherShift869 source indices0,1,2, previously unseen. Existing exact donor decoder, arbitrary original s unchanged. Separate 2+1 batches; no old Row.check or geometry replay.",
+  "source_pins_relative_to_workspace": {
+    "h3-dot-fa-window/FA-OtherShift-compact-owners-869.json": "08979eb807ef19b68a6ec86aeac4bb7ea9a7cca20219a2cb24882b39552692dc",
+    "h3-dot-fa-window/FA-OtherShift-unique-plans.json": "128bbfa0143ffe9cf76e23bfd3aab429f2204051d0f64061b22af0d83b12f684",
+    "h3-dot-fa-lead/build_compact_scalar_bool_shards_v2_2039.py": "202efc3d0807f894bca3f47258450f583538320a0d784a767d785fc68686a245"
+  },
+  "accepted_fast_aggregate_manifest_sha256": "d7ee366ab6fdb521beda5b4af6a8d10fd5ef7a46393d221b0d0ab828f9154d07",
+  "batches": [
+    {
+      "batch": 1,
+      "module": "FASelected1313OtherShift100102103Batch01Paid2039",
+      "type_module": "FASelected1313OtherShift100102103Batch01PaidTypeAudit2039",
+      "original_source_indices": [
+        0,
+        1
+      ],
+      "row_keys": [
+        {
+          "a": 13,
+          "b": 13,
+          "c": 34,
+          "r": 100,
+          "s": 5
+        },
+        {
+          "a": 13,
+          "b": 13,
+          "c": 36,
+          "r": 102,
+          "s": 3
+        }
+      ],
+      "donor_source_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "donor_count": 21,
+      "exact_index_remap": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19,
+        "20": 20
+      },
+      "target_paid_fqn": "RectangularH3.DotFiniteNarrow2039.FA1313OtherShift100102103Batch012039.paidRecord2039",
+      "source_sha256": {
+        "FASelected1313OtherShift100102103Batch01Paid2039.lean": "3c031100edf960456c2b171b7563a05a612a5dd58bf60febcceb9e98c7849926",
+        "FASelected1313OtherShift100102103Batch01PaidTypeAudit2039.lean": "679dffc5c5cb98aee03458431485810e1f2f962fc13754282c44377e0bfc09ea"
+      }
+    },
+    {
+      "batch": 2,
+      "module": "FASelected1313OtherShift100102103Batch02Paid2039",
+      "type_module": "FASelected1313OtherShift100102103Batch02PaidTypeAudit2039",
+      "original_source_indices": [
+        2
+      ],
+      "row_keys": [
+        {
+          "a": 13,
+          "b": 13,
+          "c": 37,
+          "r": 103,
+          "s": 6
+        }
+      ],
+      "donor_source_indices": [
+        16,
+        19,
+        21,
+        13,
+        22,
+        7,
+        23,
+        4,
+        10,
+        24
+      ],
+      "donor_count": 10,
+      "exact_index_remap": {
+        "16": 0,
+        "19": 1,
+        "21": 2,
+        "13": 3,
+        "22": 4,
+        "7": 5,
+        "23": 6,
+        "4": 7,
+        "10": 8,
+        "24": 9
+      },
+      "target_paid_fqn": "RectangularH3.DotFiniteNarrow2039.FA1313OtherShift100102103Batch022039.paidRecord2039",
+      "source_sha256": {
+        "FASelected1313OtherShift100102103Batch02Paid2039.lean": "d72b84d999b10d8b353bc67ccb6d70242bfd2f0f3bad09a0166d3ac07d872781",
+        "FASelected1313OtherShift100102103Batch02PaidTypeAudit2039.lean": "42aea8178c54993347b5d196052aad8537f0021d0e4e69452fc1404f739612a2"
+      }
+    }
+  ],
+  "runner_sha256": "3c7089859269b86c8ebe49bbfacdb0f416dc361c2598faca502b36e520d39685",
+  "gate": {
+    "cap_mib": 4800,
+    "min_mem_kib": 6815744,
+    "min_disk_bytes": 1717986918,
+    "strict_and_K_and_separate_type_K_std3": true,
+    "explicit_parent_approval_each_batch": true,
+    "stop_first": true
+  }
+}
