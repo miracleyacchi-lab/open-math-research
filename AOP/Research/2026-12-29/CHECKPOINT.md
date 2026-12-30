@@ -1,3 +1,3 @@
-# Checkpoint 0748
+# Checkpoint 0749
 
-### 0748 — LANDMARK actual active A2 rank3 margin extends to q_i<2S1, growing x varying four axes high aspect c≥(2+ε)mb; minimal C=c=p0+1 reserve extreme actual scaling removes final width/remainder gate under seed. No smaller C/compact varying m/universal AOP.
+### 0749 — LANDMARK variable growing retained m all compact deficits, combines growing-x c≥(2+ε)mb to complete high-aspect four growing-axis rank classification under exact gates. Actual triple-spare Pascal pivot + mandatory distinct leftover and odd pooled triple/pair boundary capacity. No smaller-aspect/global proof.
