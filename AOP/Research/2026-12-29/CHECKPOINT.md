@@ -1,3 +1,3 @@
-# Checkpoint 0529
+# Checkpoint 0530
 
-### 0529 — LANDMARK FINAL min3 BOTH true adjacent critical ranks for every sufficiently large width pair in any fixed compact sorted aspect subinterval (8/7,5/4), including integer rounding/perfect gap. Actual triangular polynomial reserve row covectors and one genuine extra E direction Schur, exact literal coupling. Independent audit PASS, other ratios/endpoints/small sizes remain; no universal or Lean.
+### 0530 — PARTIAL genuine extreme all-period near-critical LOWER bound p−r0J with explicit O_M(W) owner loss; graph bank projected ordinary deletion and actual disjoint last chunks. Fixed W bounded loss, no exact floor or adaptive reserve coupling claim. Independent scope audit PASS.

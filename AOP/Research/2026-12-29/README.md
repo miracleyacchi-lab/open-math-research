@@ -183,3 +183,5 @@ FINAL independent arbitrary-a three-moment actual spare literal global cyclic pa
 ### 0528 — FINAL arbitrary Segre core selected axis q≥3,k≥1 actual small-κ lower via external marks and multiaffine jets, exact 2κ−2<min factor block,2κ≤L, enough external labels, j≤q−j. Includes κ1 no reduced Hessian gate. Independent mathematical audit PASS. Same-target j>q−j and q2 other cases remain, no universal/Lean.
 
 ### 0529 — LANDMARK FINAL min3 BOTH true adjacent critical ranks for every sufficiently large width pair in any fixed compact sorted aspect subinterval (8/7,5/4), including integer rounding/perfect gap. Actual triangular polynomial reserve row covectors and one genuine extra E direction Schur, exact literal coupling. Independent audit PASS, other ratios/endpoints/small sizes remain; no universal or Lean.
+
+### 0530 — PARTIAL genuine extreme all-period near-critical LOWER bound p−r0J with explicit O_M(W) owner loss; graph bank projected ordinary deletion and actual disjoint last chunks. Fixed W bounded loss, no exact floor or adaptive reserve coupling claim. Independent scope audit PASS.

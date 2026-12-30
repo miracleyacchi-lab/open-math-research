@@ -202,3 +202,7 @@ e44cb0a183ae433784459f02fd4cc131934e124c
 - 0528 710e8df713f0ab59cb29c7d681fb70743bfe4c42 18/18 exact; 0529 
 ### 0529 — LANDMARK FINAL min3 BOTH true adjacent critical ranks for every sufficiently large width pair in any fixed compact sorted aspect subinterval (8/7,5/4), including integer rounding/perfect gap. Actual triangular polynomial reserve row covectors and one genuine extra E direction Schur, exact literal coupling. Independent audit PASS, other ratios/endpoints/small sizes remain; no universal or Lean.
 
+
+- 0529 e8d532b5b741e0f7d25040ec828f08c96142a07a 16/16 exact; 0530 
+### 0530 — PARTIAL genuine extreme all-period near-critical LOWER bound p−r0J with explicit O_M(W) owner loss; graph bank projected ordinary deletion and actual disjoint last chunks. Fixed W bounded loss, no exact floor or adaptive reserve coupling claim. Independent scope audit PASS.
+
