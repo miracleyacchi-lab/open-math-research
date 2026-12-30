@@ -166,3 +166,6 @@ Both binary odd moving endpoints unbounded offsets and finite true binary-pair r
 
 ### 0592 — actual affine degree2 large-Q lower, arbitrary-a high strip, min3 lone-binary high classification
 P2 affine m2C−1 lower C≥5,Q≥100,l≥ceil Q/2 actual graph. Arbitrary-a actual critical near-unbalanced t≥a,B≥4a v² full rank per sign. (2,3,b,c) b≥3,c≥2b−2 complete high classification with exact cube templates and independent finite raw ranks, known unbalanced defects. No universal AOP or Lean.
+
+### 0593 — COMPLETE paper-level three-factor minimum vector dimension 3 classification
+All 116 finite actual normal/Gale determinants independently replayed and exact, source raw0588–0590, gate991037 independent BigInt0591, full per-case log with native optimized LU. Explicit B≥1000 and prior exact δ1–3/square/unbalanced scopes; all balanced strict rectangles expected, known defects retained. This closes the specific min3 mathematical classification, NOT the full AOP or Lean verification.
