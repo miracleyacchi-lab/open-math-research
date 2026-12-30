@@ -13,3 +13,7 @@ Full checkpoint index through 0553 preserved byte-for-byte at immutable commit e
 - 0556 0012ef43ca6642513ca50b882a27cda9d0a2ee91 16/16 exact; 0557 
 ### 0557 — FINAL low-P positive u,H,L normalized UPPER except literal even-u,L=P−1,col odd excess regime. New overlap-first exact cyclic allocation removes old z≤Δ bound, actual observable parity/LL and projected switches. Independent math audit PASS; zero H/L and excluded parity remain.
 
+
+- 0557 ed80cc463bdf81ee1152e1169940e6b992d98688 16/16 exact; 0558 
+### 0558 — FINAL n1 half s=g−1 true floor, actual disjoint ordinary omissions and left-null target rows, genuine degree0 tied literal elimination; earlier-only triple invisibility ≤actual Δ, full rank on visible. Complements prior n1 charged and s≥g,d0≥0 scopes. Independent math audit PASS, z<h and universal remain.
+

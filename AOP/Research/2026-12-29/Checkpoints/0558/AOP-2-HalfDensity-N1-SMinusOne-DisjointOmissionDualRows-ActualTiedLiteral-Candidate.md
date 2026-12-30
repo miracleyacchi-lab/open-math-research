@@ -1,0 +1,51 @@
+# n=1 half s=g−1: disjoint ordinary omissions, dual target rows, actual degree-zero literal (candidate)
+
+New full true-floor candidate in fixed n=1,A=a−1≥6, g=P=A−1,d=P−1,F=2P, oriented comparable half h/E→ρ=(2A−1)/3>2, s=−f=g−1=P−1. Complements independently PASSed n1 direct degree-zero elimination for s≥g,d0≥0 and prior charged range s≤g−2. No spare channel, exact tied N. Handles bounded-room nonperfect affine offsets and positive-linear Δ. Independent audit required. No n1 s>g,z<h claim.
+
+## 1. Exact dims, low ordinary omission construction
+
+Use s actual disjoint triple blocks and G=K−2s ordinary pairs, true one-pole effective block output w=K−s=E+1; E=K−g. All triple blocks mandatory (each low donor retains one effective coordinate). Each low donor has one omitted ORDINARY block. Its scalar low X supported on all s triples plus its own omitted ordinary block; own P=s+1 coefficient rows at one label span these independent actual functions (one slope functional per triple plus one ordinary) by ordinary/triple λ Vandermonde. Exact low residual E, only block omission. Normalize effective moment coords as in PASS n1 direct note: retained triple e=g1−pλ(ζ)g2, generic nonzero factor; ordinary e itself. No missing low rows since n1.
+
+Let
+ D=ceil(h/E), e=D E−h∈[0,E),
+ m0=h+D−1, q=z−m0, d0=z−h.
+All D,q,d0 bounded for fixed half offsets, q→of-order ρF and q≥3 eventual. Exact signed
+ zE−hw=hF+Δ ⇒ d0 E=h(F+1)+Δ.
+Split m0 earlier donors root limit t1 (common), and q later donors root limit t0≠t1 (common). All later donors omit same distinguished ordinary coord V0. They have shared visible effective coordinates R0 of size E: all s triple coords plus remaining ordinary. Partition earlier donor omissions among ordinary G=w−s=E+1−s coords, each coord i with integer omission count o_i∈{D−1,D,D+1}, distinguished V0 count D−1. These can be chosen exactly: minimum total (D−1)G gives difference m0−min=E−e+(D−1)s>0; maximum total with V0 fixed (D+1)G−2 exceeds m0 by E+e−O(sD)>0. Every integer in between reached by unit increments, each count≥0. Assign earlier donors in disjoint sets O_i of sizes o_i, each donor belongs one ordinary omission set. Earlier retained count at ordinary i =m0−o_i=h−c_i where c_i=o_i−D+1∈{0,1,2}. At V0 c=0. Triple blocks all retained on all m0 earlier, no ordinary earlier overfull count.
+
+## 2. Actual moment rank and disjoint left null supports
+
+Choose generic fullspark earlier h×m0 moment B_1 (distinct every h columns independent; rank h). For each ordinary i, its retained column subspace has codim c_i. Dual left annihilator L_i dimension c_i maps injectively under B_1^T to coefficient vectors supported on its omitted donor set O_i. O_i pairwise disjoint ⇒ sum of all L_i direct in C^h dual. Therefore choose one common GL(h) row transformation of this freely available actual B_1 to make each L_i a coordinate covector set A_i of size c_i, disjoint across i. This just chooses actual physical B_1 entries differently, no change of literal rows or physical target basis. Fullspark preserved. V0 has c=0, triples full h span earlier. Total C=Σ c_i≤h. Choose actual later coefficient matrix B_0 h×q generic fullspark in rows (any ≤q rows independent; h≥q eventually).
+
+Each ordinary i∈R0 has earlier moment image all target coordinates except A_i; later B_0 adds onto A_i since c_i≤2<q and corresponding row restriction full rank. V0 absent later but earlier already full. Triples earlier already full. Thus moment row-full h w. For any later variable vector V_i∈C^q per effective coord i∈R0, it can be corrected by earlier moment variables iff
+     (B_0 V_i)_{A_i}=0
+(with empty A_i for triple coords). Earlier correction unique on ordinary retained inputs (their moment columns independent), while each triple coordinate has earlier-only kernel dimension m0−h=D−1. Define visible Y_i=B_0 V_i∈T=im B_0, B_0 injective (q<h). Every Y_i lies independently in T_i=T∩{coords A_i zero}, dim q−c_i, and can be lifted to actual full moment kernel. Other independent earlier-only variables count
+   I_inv=s(D−1).
+No ordinary earlier invisible vars. True total low+moment kernel dimension hF+Δ, hence visible direct sum dimension q E−Σ c_i=hF+Δ−I_inv.
+
+For nonperfect actual half offsets, Δ≥I_inv eventually. If Δ grows linearly with widths, immediate constant I_inv. If bounded, fixed affine offset arithmetic: exact f=−s means 2r=(2A−1)c−s; d0=3b−2r so b=ρ c+(d0−s)/3. Here u=2A−1=F+1=3ρ, a=A+1, P=A−1, s=P−1. Expand actual Δ=abc−r(b+c+P):
+ coefficient of c² zero by half ratio; coefficient of c=(d0−uP+sρ)/2. Bounded Δ forces d0=ρ(F+1). Then
+   Δ=s[(d0−s)/3+P]/2=s(d0+F+1)/6=sρ(ρ+1)/2.
+Since ρ>2, this is strictly greater than sρ≥s(D−1) eventually (D=ceil(h/E), if limit ρ integer can have D−1=ρ, otherwise D−1≤floorρ). Exact zero room perfect case separately accepted; bounded affine formula gives positive. More generally compatible bounded f and half widths force d0 integer bounded by exact signed count; split finitely many d0 possibilities, if linear coefficient positive grows, if negative no eventual true floor, if zero as above. No numerical ray count. Thus visible capacity q E−C≥hF on all these eventual true floor sequences.
+
+## 3. Actual degree-zero tied literal elimination
+
+Same exact n1 direct formula as PASS prior source. Each N_Hj constant fitted to one physical moment coefficient, high multiplier after common target scalar normalization ell_t(s0)=(ζ−t)/(s0−t). For a triple retained effective coord at low root t, high multiplier after its moment normalization is h_(λ,t)(s0)/h_(λ,t)(ζ) (actual ratio). At high label s0 distinct generic, for ordinary difference ell_t0−ell_t1 nonzero; for any triple difference h_(λ,t0)(s0)/h_(λ,t0)(ζ)−h_(λ,t1)(s0)/h_(λ,t1)(ζ) nonzero generic as previous argument. All earlier donors root t1 and later root t0. For each coord, actual moment equation Σ earlier B_1 e+Σ later B_0 e=0. Therefore high literal after elimination is exactly
+    Σ_(i∈R0) [true high scalar X_(H,p,i) × nonzero common difference C_(H,p,i)] h_(λ_i,s_(H,p))(u) · (Y_i)_H .
+Earlier-only triple kernels invisible, counted above, not falsely recovered. V0 later absent, so its literal contribution zero. Independent actual high scalar X per ordinary/triple block; common difference can be absorbed into that independent scalar. Thus on true visible domain ⊕ T_i, high literal row group H has two labels p with actual polynomial degree d=P−1, arbitrary coefficient duals size P each. No spare N or independently variable literal coefficient.
+
+## 4. Uniform actual high scalar incidence gives full hF visible row rank
+
+For generic nodes, each target dual coefficient u_H has two functionals on Poly_{P−1}, corresponding isomorphically to contraction polynomials H_(H,p)(λ)=u_(H,p)(hλ,s) of degree≤d. At nonzero target block at least one nonzero polynomial. Let S subset support of m≥1 such target blocks. A high literal relation restricted visible inputs uses for each effective coord i a vector v_i∈C^h supported on S with entries
+   (v_i)_H=Σ_p X_(H,p,i) H_(H,p)(λ_i) times included nonzero correction factors.
+At H and coord i if at least one polynomial coefficient nonzero, independent scalar X realizes arbitrary entry; if both zero entry fixed0. For each H support, simultaneous zeros at distinct λ_i count≤d (choose nonzero p); specifying these costs at least that many independent coefficient equations (onto Poly_d eval fullspark). Thus any prescribed zero pattern costs at least total missing scalar entries.
+
+Need v_i annihilate T_i. Generic B_0 fullspark rows ensures for any S and disjoint A_i target set size c_i≤2, rank of projection of T_i onto coordinates S is exactly min(q−c_i, |S minus A_i|): solve row constraints B_0(A_i) V=0, then evaluation on other rows independent up to remaining q−c_i by fullspark. Thus absent zero entries, annihilation gives r_i=min(q−c_i,m−|S∩A_i|) independent equations in arbitrary supported v_i. Missing entries can cost at most their number, exactly paid by tuple coefficient zero costs. Across block coords i, actual high scalar variables independent; fixed u, total linear incidence codim≥Σ r_i minus missing count. As in other strata proofs, total dimension then generic-X fiber ≤F m−Σ r_i for support coefficient tuples annihilating all visible T_i. Prove Σ r_i≥F m:
+- If m≥q+2, m−|S∩A_i|≥q and r_i=q−c_i. Sum visible capacity≥hF≥Fm.
+- If m≤q−2, q−c_i≥m so r_i=m−|S∩A_i|. Since A_i disjoint, sum≥E m−m≥F m eventually.
+- Remaining m=q−1,q,q+1 are bounded constants q≥3 (in fact q grows only with fixed ρF and is large), each r_i≥m−3, so E(m−3)≥Fm for m≥4 eventual. Here q≥5 eventual because d0≈ρ(F+1), D≈ρ, q=d0−D+1≥ρF−O(1)>5. Thus all intervening cases m≥4, exact positivity.
+Consequently generic high scalar X fibers have affine dimension≤0 for nonzero coefficient tuples; since homogeneous, no nonzero tuple (would give positive-dimensional scaling line). Finite support/zero patterns, common generic open. Full literal row rank hF on visible subdomain, hence actual full combined rank irrespective invisible earlier vars counted within Δ. No rank contributions inferred from merely correct scalar count.
+
+## 5. Finite true lift and scope
+
+At normalized low roots t1/t0, all low own baseline ranks nonzero, no n1 low missing derivative. Moment full rank with chosen actual B matrices independent high scalars. True literal elimination and high scalar incidence as above exhibit nonzero rank minor. At finite distinct perturbation of low labels, actual moment constant N values refit (one pole), actual low retained directions continuous at nonzero moment normalizations, rank minor persists. Then release low scalar supports; accepted one-pole effective scalar quotient actual isomorphism generic jointly physical X (negative triple module), so reduced coefficient nonzero rank open meets actual right-module rank opens. Apply exact previous conormal lift and finite actual left perturbation. This gives literal true-floor rank for n1 s=g−1 in fixed oriented half ρ>2, no same-sign spare assumption. Complements PASSed prior charged n1 s≤g−2 and n1 s≥g,d0≥0 scope. Opposite d0<0 can occur only s>g here and remains unproved. Independent audit requested.

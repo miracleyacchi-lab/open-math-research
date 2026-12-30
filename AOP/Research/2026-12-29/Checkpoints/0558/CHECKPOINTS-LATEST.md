@@ -1,0 +1,19 @@
+# Compact checkpoint index 0554
+Full checkpoint index through 0553 preserved byte-for-byte at immutable commit e7e01fb4e9a70687d01290eeb7c4e6a62c7e27a9 in Checkpoints/0553/CHECKPOINTS-LATEST.md; full older index also in 0441. Read that exact index for every earlier checkpoint and immutable SHA. Latest archived 0553 e7e01fb4e9a70687d01290eeb7c4e6a62c7e27a9 16/16.
+- 0554 live-ledger compaction only; no result added or deleted.
+
+- 0554 97cf0a13a836e359fb4e64670d341532bfbab431 14/14 custody compaction; 0555 
+### 0555 — LANDMARK FINAL min3 BOTH true adjacent criticals eventually EVERY compact sorted aspect subinterval (1,2), all internal seams. Structured actual arbitrary transposed base projection maps and constrained polynomial determinant placement (not arbitrary full evaluations), unrestricted long reserve and literal E Schur. Independent math audit PASS; moving limits near square or2 and finite sizes remain, no universal.
+
+
+- 0555 0dc04305ed73f06b0cff4f8fda53ce7c188d2264 16/16 exact; 0556 
+### 0556 — LANDMARK FINAL arbitrary-core actual external multi-high same-low partial/full weighted transfer under stated reduced base codim and uniform owner derivative gates, local factorial complete-intersection theorem (SGA2 primary verified), unequal batches, E=e onto and δ0 one-high upper. No stationary jet gap or min-block gate as before; real exterior remains required. Independent scope audit PASS, no universal/Lean.
+
+
+- 0556 0012ef43ca6642513ca50b882a27cda9d0a2ee91 16/16 exact; 0557 
+### 0557 — FINAL low-P positive u,H,L normalized UPPER except literal even-u,L=P−1,col odd excess regime. New overlap-first exact cyclic allocation removes old z≤Δ bound, actual observable parity/LL and projected switches. Independent math audit PASS; zero H/L and excluded parity remain.
+
+
+- 0557 ed80cc463bdf81ee1152e1169940e6b992d98688 16/16 exact; 0558 
+### 0558 — FINAL n1 half s=g−1 true floor, actual disjoint ordinary omissions and left-null target rows, genuine degree0 tied literal elimination; earlier-only triple invisibility ≤actual Δ, full rank on visible. Complements prior n1 charged and s≥g,d0≥0 scopes. Independent math audit PASS, z<h and universal remain.
+

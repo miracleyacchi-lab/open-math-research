@@ -66,3 +66,5 @@ Next: verify low P full exceptional and nonnormalized hub candidate; near-square
 ### 0556 — LANDMARK FINAL arbitrary-core actual external multi-high same-low partial/full weighted transfer under stated reduced base codim and uniform owner derivative gates, local factorial complete-intersection theorem (SGA2 primary verified), unequal batches, E=e onto and δ0 one-high upper. No stationary jet gap or min-block gate as before; real exterior remains required. Independent scope audit PASS, no universal/Lean.
 
 ### 0557 — FINAL low-P positive u,H,L normalized UPPER except literal even-u,L=P−1,col odd excess regime. New overlap-first exact cyclic allocation removes old z≤Δ bound, actual observable parity/LL and projected switches. Independent math audit PASS; zero H/L and excluded parity remain.
+
+### 0558 — FINAL n1 half s=g−1 true floor, actual disjoint ordinary omissions and left-null target rows, genuine degree0 tied literal elimination; earlier-only triple invisibility ≤actual Δ, full rank on visible. Complements prior n1 charged and s≥g,d0≥0 scopes. Independent math audit PASS, z<h and universal remain.
