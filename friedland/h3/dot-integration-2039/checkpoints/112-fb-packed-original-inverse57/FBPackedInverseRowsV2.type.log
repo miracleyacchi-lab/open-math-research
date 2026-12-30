@@ -1,0 +1,17 @@
+@RectangularH3.FBOriginalV24.compact_fixed_inverse_rows : ∀ {n p : ℕ} (B A0 C0 Q0 : ℕ)
+  (ARow CRow QRow PC PQ : Fin n → ℕ),
+  0 < B →
+    0 < A0 →
+      0 < C0 →
+        0 < Q0 →
+          n * (A0 - 1) * (C0 - 1) < B →
+            p * (Q0 - 1) + 1 < B →
+              (∀ (i : Fin n), PC i = RectangularH3.FBOriginalV24.spreadDigits C0 B n (CRow i)) →
+                (∀ (i : Fin n), PQ i = RectangularH3.FBOriginalV24.spreadDigits Q0 B n (QRow i)) →
+                  (∀ (i : Fin n), RectangularH3.FBOriginalV24.packedRowDot A0 n (ARow i) PC = p * PQ i + B ^ ↑i) →
+                    ((RectangularH3.FBOriginalV24.natZMatrix p fun i j =>
+                          RectangularH3.FBOriginalV24.radixDigit A0 (ARow i) j) *
+                        RectangularH3.FBOriginalV24.natZMatrix p fun i j =>
+                          RectangularH3.FBOriginalV24.radixDigit C0 (CRow i) j) =
+                      1
+'RectangularH3.FBOriginalV24.compact_fixed_inverse_rows' depends on axioms: [propext, Classical.choice, Quot.sound]

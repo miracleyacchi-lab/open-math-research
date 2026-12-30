@@ -1,0 +1,5 @@
+import FBSpreadPackedDigitsV2
+#check @RectangularH3.FBOriginalV24.spreadDigits_eq_pack
+#check @RectangularH3.FBOriginalV24.packedRowDot_eq_sum
+#print axioms RectangularH3.FBOriginalV24.spreadDigits_eq_pack
+#print axioms RectangularH3.FBOriginalV24.packedRowDot_eq_sum

@@ -1,0 +1,3 @@
+import FBInvPackedae1cf18e40bfd7b4442e
+#check @RectangularH3.FBOriginalV24.FBInvFixedae1cf18e40bfd7b4442e.Iinverse
+#print axioms RectangularH3.FBOriginalV24.FBInvFixedae1cf18e40bfd7b4442e.Iinverse

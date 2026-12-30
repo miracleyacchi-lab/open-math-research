@@ -1,0 +1,7 @@
+RectangularH3.FBOriginalV24.spreadDigits_eq_pack : ∀ (B0 B1 n z : ℕ),
+  RectangularH3.FBOriginalV24.spreadDigits B0 B1 n z =
+    RectangularH3.FBOriginalV24.packNat B1 (RectangularH3.FBOriginalV24.radixDigit B0 z)
+RectangularH3.FBOriginalV24.packedRowDot_eq_sum : ∀ (B n z : ℕ) (v : Fin n → ℕ),
+  RectangularH3.FBOriginalV24.packedRowDot B n z v = ∑ i, RectangularH3.FBOriginalV24.radixDigit B z i * v i
+'RectangularH3.FBOriginalV24.spreadDigits_eq_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.packedRowDot_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]

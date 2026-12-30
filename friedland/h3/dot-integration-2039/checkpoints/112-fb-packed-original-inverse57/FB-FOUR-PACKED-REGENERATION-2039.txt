@@ -1,0 +1,24 @@
+H3 FB V.4 remaining four marked↔marked ordered-pair SOURCE-ONLY compact certificate regeneration
+
+No rank search or accepted proof recomputation is performed. Source variants are not accepted objects. Parent owns all strict runs, shared lock and official integration. Use a NEW isolated scratch directory (never overwrite accepted or original files).
+
+Original frozen inputs (SHA256, readback verified):
+  v24_last3_original.json fbb98e75321760263c14ddcbe185b82a8ee16e3041beec1d52339dd483ab3858
+  v24_last3_fixed_inverse.npz ad9d7a7d05f9bcc7f1000550c9180b23724ec00be5ec95d22085779ce61966e7
+  gen_fb_all_pairs_v2.py a2856a4549cdbc994863b99b6ab87e17707b08b3aa216bac6f6364b8b0497072
+  split_fb_pair_v2_modules.py b2cd23bc7ea11481a29e8c0fce99a1ec4f3db11facc90d9a1dfa8ef1efe3361d
+  FBInverseDedupV2Ledger.json d1b9df0740ca48704fdd0ab4f81b7afc897973eb0ec4c08d75a8a3b54cf0868d
+  FB-AllPairs-V2-StageManifest.json 2fb314475122fbb1f8a5f4ffa4a72ab5bc79549ef9141b0de0b467b2e533cd5e
+  gen_fb_four_packed_inverse.py 9ab3d99a6898c7f866d58e2e3d0cbd730233741edc955b5290f1cfd887f81a46
+  FB-FourPackedInverse-SourceOnly-Ledger.json fcb5fb57fa134b7fca0122d01cd8f0d5ed66f95e8804a993cd37d56c793e6e18
+
+The original input files and source generators are in the earlier last3 fixed witness/source custody. If original stage files are unavailable, restore these exact inputs and regenerate in a fresh empty source folder with Python+numpy:
+  python gen_fb_all_pairs_v2.py 0 1 3 5 6 7 8 9 10 11 12 13 14 15 16 17 18
+  python split_fb_pair_v2_modules.py 0 1 3 5 6 7 8 9 10 11 12 13 14 15 16 17 18
+Then compare original ledger SHA and stage manifest SHA above before anything else. No accepted pair2/4 generation or replay required. These original sources are not to be mixed with the packed alternative providers (same mathematical namespaces); no original files modified by new variant generator.
+  python gen_fb_four_packed_inverse.py
+The new generator checks every selected original matrix+inverse byte SHA (16 uses, 10 unique incl 4 large sizes392/435), actual integer D=A*C from supplied frozen inverse and Q=(D-I)/1009, exact D mod p=I and digit caps. This is fixed certificate conversion, not solving a rank problem. It also checks original 48 stage source SHA and modifies only their import lines to select alternative module filenames. Match generated ledger SHA fcb5fb...; all per-file SHA/bytes in ledger. Exact regenerated 10 provider source total20,368,812 bytes and 48 stage source total4,386,879 bytes; do not duplicate in durable archive if reproducibly generated.
+
+Accepted generic helper FBRadixPackedQuotient.lean SHA582ec66... / .olean SHA78c661fc... exact strict,type,independent K std3 checked. FBSpreadPackedDigitsV2 and FBPackedInverseRowsV2 are source-only, require strict/type/K before any provider run. Previous FBSpreadPackedDigits failed recursive simp, old source+logs retained separately. Type audit files archived. Preserve the pinned Lean4.33.1/Mathlib runtime from 2039 and exclusive lock. For every provider, strict+exact type+allowed axioms+independent K before adoption. Never rerun a failed source unchanged. No whole FB implication without common actual physical chart and actual downstream source proof.
+
+The structural singleton and marked→singleton mathematical arguments independently reviewed, but are not yet accepted Lean substitutes for their local types. Pair2 and pair4 have actual accepted certificates, do not recompute. Remaining source variants target 0,1,8,9 only.
