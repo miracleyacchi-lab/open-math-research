@@ -1,0 +1,4 @@
+import FAR5PackedActualZModReadV22039
+open FACombo.R5
+#check actualZModMatrixRead2039
+#print axioms actualZModMatrixRead2039
