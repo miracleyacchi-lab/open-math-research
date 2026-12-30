@@ -299,3 +299,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0319 31ab8d9808fde2e11fe0020bf3e28a3118c701ed 28/28 fixed fractional mixing and actual witness replay. 0320 partial scalar rows/distance4 root, exact critical interval arithmetic.
 
 - 0320 5a449b49c3f94273842f2996fafa7f2449e9e712 18/18 partial rows and critical arithmetic. 0321 FINAL independent genuine fractional mixing and exact all-rank interval.
+
+- 0321 da8e0d86a79961f281db2afeb514b73bf45ffbee 14/14 final independent fractional two-row. 0322 root symbolic binary Hadamard and physical graph owner H=C+1; new general candidates.
