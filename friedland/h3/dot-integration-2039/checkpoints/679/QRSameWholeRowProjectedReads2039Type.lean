@@ -1,0 +1,7 @@
+import QRSameWholeRowProjectedReads2039
+#check @RectangularH3.FAOriginalQR2039.qrWholeLeaderProj
+#print axioms RectangularH3.FAOriginalQR2039.qrWholeLeaderProj
+#check @RectangularH3.FAOriginalQR2039.qrWholeFreeProj
+#print axioms RectangularH3.FAOriginalQR2039.qrWholeFreeProj
+#check @RectangularH3.FAOriginalQR2039.qrWholeOneColumnMem
+#print axioms RectangularH3.FAOriginalQR2039.qrWholeOneColumnMem
