@@ -1,0 +1,12 @@
+# Three macro base axes, arbitrary other factors, all balanced appended widths above fixed constant
+30 December 2026 JST. Exact synthesis corollary CONDITIONAL on independent acceptance of AOP-ThreeMacroscopic-AllConstantDensityQ-CombinedConnector-VandermondeMultiSquare-20261230.md (new all-q constant band). Other ingredients independently accepted. No assertion below d0 or generic AOP.
+
+Base actual vector factors dims≥2, N product,S=sum(d_i−1), at least three actual dims≥ε S for fixed 0<ε≤1. Other factors/count arbitrary. Define d0=ceil(1+8/ε³) (≥3). For all sufficiently large S depending ε, EVERY appended integer d with
+       d0≤d≤N−S
+has both adjacent exact critical ranks expected, hence all secant ranks expected. In particular if this appended factor chosen largest in full format, then d≥max actual base dim≥ε S≥d0 for large S, so entire balanced regime with three other macro base dimensions covered (e.g. three comparable scaled base axes and arbitrary largest last width). No d<d0 claim from this synthesis.
+
+For true critical p=floor/ceil(Nd/(S+d)), q=N−p is ceil/floor(NS/(S+d)), q≥S by balanced d≤N−S. Let X=N/(S+d). High X≥3S/2: accepted sharp high-occupancy theorem requires G=N(d−1)/[(S+1)(S+d)]≥S+3+1/d. Since N≥ε³S³ and G increasing d, at d0 and S≥d0,
+    G≥ε³S³(d0−1)/(4S²)≥2S≥S+3+1/d
+for S≥5. Thus exact high branch consumes both true critical signs. 
+Low X<3S/2: both rounded q≤S X+1<1.5S²+1, hence q≤2S² for large S. Accepted near-end small-residue+square-escape union q=S..floorδS² (δ=(ε/200)^3/10^8, sufficiently large S), each fixed p all d. New all constant-density theorem choose fixed Qmin=δ/2>0,Qmax=2. Covers every integer q satisfying δ S²/2≤q≤2S². These exact two integer intervals overlap for large S and union covers ALL S≤q≤2S², including floor/ceil boundaries. Thus both actual critical q values in low branch eligible, full expected. All r by actual true subsets/appending from adjacent critical ranks. No modular residue arithmetic needed. Base p≥q in low branch automatic N≥ε³S³≫q. High theorem hypotheses exact arbitrary base and d≥3.
+If d>N−S, known unbalanced law separate, not expected-rank assertion. If d<d0, high gate may still hold depending N or existing small-factor theorem, but not implied universally by this argument. No global arbitrary shapes with fewer than three macro axes after chosen last removal.
