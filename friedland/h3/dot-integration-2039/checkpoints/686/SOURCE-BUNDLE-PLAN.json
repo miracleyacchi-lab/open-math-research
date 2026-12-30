@@ -1,0 +1,79 @@
+{
+  "status": "SOURCE ONLY derived from actual audited supplied fixed r192 transcript; not Lean proof. No elimination or seed/rank search.",
+  "phase": "radial",
+  "input_raw_sha256": "803ef9b75bc7b3f6d6c312b2fe09c12827ada7e46f4e8a93a4fa5b8d238f685f",
+  "input_products_manifest_sha256": "5c8a88bec8c0e2f678277d626a3cb09b9b3eaa364d26ffaebdf393e20bd72789",
+  "generic_provider_manifest_sha256": "d276b015ddc7716fd8e80c985f59612315ea234ffa93cea1c930192d1841deee",
+  "available_kib_at_gate": 9186116,
+  "free_bytes_at_gate": 1780940800,
+  "report": {
+    "root": "FACombo.R5.R5ActualR1922039.radialW_eq",
+    "shape": [
+      81,
+      81,
+      162
+    ],
+    "pure_radial_rows": 81,
+    "chunks": 14,
+    "source_only": true
+  },
+  "products": [
+    {
+      "name": "radialRREF",
+      "shape": [
+        81,
+        81,
+        162
+      ],
+      "source": "R5Packedr192_radialRREF2039.lean",
+      "sha256": "b4a6e0fd7d017083af9d2457217c62fbd6828f4bbe9227422cfbfd45d66c251f"
+    }
+  ],
+  "source_files": {
+    "R5Packedr192_radialRREF2039.lean": "b4a6e0fd7d017083af9d2457217c62fbd6828f4bbe9227422cfbfd45d66c251f",
+    "CheckR5Packedr192_radialRREF2039.lean": "397fdd9c82c2a7988d7692614f1e59c049b47aa571e4d02861092c909873abfd",
+    "R5ActualR192Prime2039.lean": "cb94599c6e1e6562b4361c1e9f22bc88f80edb83297f963897074360ec744ad4",
+    "CheckR5ActualR192Prime2039.lean": "733f2f5d841297499b8f9970a6f8870950bab3b132b54a87c85b25c5e5632978",
+    "R5ActualR192PureCellData2039.lean": "706db63989ce340368d3a19b2cfa90ca9cda44335c34a0ec349290c55ba10c28",
+    "R5ActualR192PureCellForwardBound2039.lean": "2564b5bfd7cd0870342326ac1965dbde8539ea88921bbe9119891cdfcd4634db",
+    "CheckR5ActualR192PureCellForwardBound2039.lean": "6f58b48df92ee74812a1847649b91d1e1a39a957a431a3794e764342d874a5ee",
+    "R5ActualR192PureCellForwardInverse2039.lean": "57e434dbeb7041bf127f28b8acb2b143c4d84c77d1982f484d7cfe9f8ec64280",
+    "CheckR5ActualR192PureCellForwardInverse2039.lean": "b835009e8db06ce11463ee01de6a77898cb9316367561c4d71d0c39ff855945c",
+    "R5ActualR192PureCellBackwardFromForward2039.lean": "a2e86d4f9a15a1c3a4a94bd6fe2bb47b61926feaf741a54d311ed0f78a20752c",
+    "CheckR5ActualR192PureCellBackwardFromForward2039.lean": "e897e0407efb9226e9d1ab78e65338ef5d5fabb5141690cff32bbdabe6b45945",
+    "R5ActualR192PureRadialData2039.lean": "78a4d7a4c3270319535df95ae3c7dbaefeb36ea1350266d01d0937da661dce4c",
+    "CheckR5ActualR192PureRadialData2039.lean": "0ffc98d5399edd9b26776f80262b78724518abfc208d6ea69a096f66c1944263",
+    "R5ActualR192PureRadialChunk000.lean": "fe4ef30f1640afb3bc88c8f45dbfea010eb381cfac854693d4191b6b755c820b",
+    "CheckR5ActualR192PureRadialChunk000.lean": "d2f3c949c1dd00122bc6c9c992c1ce4a863dd8c7d3a4990af321660deafb895e",
+    "R5ActualR192PureRadialChunk006.lean": "d69e74b74750d87246d53bc2091b99e4a95b5a7169beceb03fd42cc5d1b4914a",
+    "CheckR5ActualR192PureRadialChunk006.lean": "34042b5416607eb218b3c8103063bea1318b9633bc5b359626b64ecd15bdba8d",
+    "R5ActualR192PureRadialChunk012.lean": "68159ecdaafa8ccd761728794d1d809e1eacbe71a07a2c0b077d3fb4c04deb44",
+    "CheckR5ActualR192PureRadialChunk012.lean": "92ea08f36929c2302f5913e6341ab3855864bf4826a77f5f9682dfdbbb4e5d6c",
+    "R5ActualR192PureRadialChunk018.lean": "82b6bfd084251e006a9a6a78b1315572c93f95f3f44d6106110c26e9357c2cb3",
+    "CheckR5ActualR192PureRadialChunk018.lean": "aeca890e4beb5341827962df7ca46050b20d11888bffad378f5cee25c368452e",
+    "R5ActualR192PureRadialChunk024.lean": "ba66d9bbcd73acbba0ed4226be86c2959bebd7fe4b705b6e01802160218c3bd2",
+    "CheckR5ActualR192PureRadialChunk024.lean": "5d04128149da7814b2b53fc6a08afdb9077fee47af4ace5515bf3977e313b69f",
+    "R5ActualR192PureRadialChunk030.lean": "b40dfe70b24fa9ce502c3eede769ddec425d01cad79d35a0914a5070ab7fd4ca",
+    "CheckR5ActualR192PureRadialChunk030.lean": "4e1551179abc98c34b77718e6e0838d61a35902e5315e551ce8b47e9d286b5f9",
+    "R5ActualR192PureRadialChunk036.lean": "72d6ab045665cd9278fe44a01699f5148aef266a1122d7bdd7ae0665496cb3f3",
+    "CheckR5ActualR192PureRadialChunk036.lean": "d7fb708f18d20d82ab6638b7c14d17d3d9412338a052233982db7cae61b19486",
+    "R5ActualR192PureRadialChunk042.lean": "bca75cc0a63fad556f0e807be7434e68a9a9af5c382754cc5204865a6fda0d65",
+    "CheckR5ActualR192PureRadialChunk042.lean": "3ef0675cb6818d684f40fd262f89e430ab4c113df4e7d25779132afedaf3134f",
+    "R5ActualR192PureRadialChunk048.lean": "3f4c5f9f04c2231f77cb556e62224480f29c41475c01d46834461d3f3d8a62b2",
+    "CheckR5ActualR192PureRadialChunk048.lean": "6e4784c5c062405fde909f25584331fe0ecf49ca831fbf8e42c2cc5ec57292eb",
+    "R5ActualR192PureRadialChunk054.lean": "8406bbfd3af4a4cf959cec33475aa448a4bf16cd9f531444e1df9683e3175b25",
+    "CheckR5ActualR192PureRadialChunk054.lean": "669771c3572d5b598ae3536279f5161b18dd1a5a79a3361581dfc6f48d2de724",
+    "R5ActualR192PureRadialChunk060.lean": "76c550789bf693711255a7a320c9e605a28d3a5836fee8383e157a02ff5f7180",
+    "CheckR5ActualR192PureRadialChunk060.lean": "efec11c1870d78568237d0cc636794e2e23640d59004277d5b318dde1aee3ad4",
+    "R5ActualR192PureRadialChunk066.lean": "cec0d569ae183c7dd01b07718d2ae4ab0628a35d32998656ef211f6389eb594c",
+    "CheckR5ActualR192PureRadialChunk066.lean": "fb091db829d987de6f7c41f567bd31e92b3a7e94609584ded126a11a6e2476fa",
+    "R5ActualR192PureRadialChunk072.lean": "f9093f37bda317b350d685c1af3391786783669fde6e2b3ffe08974e48ad0f6b",
+    "CheckR5ActualR192PureRadialChunk072.lean": "4f91bb343dddf6c0bb9abb38950d24e2efd8c9424075d9404b9ce1ffa9883daf",
+    "R5ActualR192PureRadialChunk078.lean": "e23260cc10d3aba0f24e021f6c278f329d84e5c245d77b99d45cc23a89d6c720",
+    "CheckR5ActualR192PureRadialChunk078.lean": "3441df342b8dd4f478bc5fe0a3f3bedd9ca14525cca85fdb568991793b2bdc15",
+    "R5ActualR192PureRadialChunkValid.lean": "5f24657948bab0fd366e0270381fb70b72d4e54972e428e3c634ba264b539248",
+    "CheckR5ActualR192PureRadialChunkValid.lean": "5a2f210f7b0fa516b7fa0de2f023010aac55eb59e48c58a3ff907922cd6923e4",
+    "R5ActualR192Radial2039.lean": "9c21dfe5e164445644f0cca84e9978b4fcdb8402c31b35cc23fe68478cdc49d5",
+    "CheckR5ActualR192Radial2039.lean": "fc3657fb7a636003fdb244032e1893b360a70eac80dd02eb2c21bb6cc53e1d63"
+  }
+}
