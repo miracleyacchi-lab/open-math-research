@@ -1,0 +1,12 @@
+# Mandatory V23 correction: exact A2 seam deletion difference needs both endpoints
+
+30 December 2026. Author discovered omission in standalone V20–V22 candidate compact A2Seam correlation refinement; all previous numerical candidate outputs from those versions are SUPERSEDED and were never independently promoted to a global B_a. Earlier physical source theorems unaffected. This is a mandatory exact candidate code correction, not rank recomputation.
+
+Underlying actual source AOP-2-OneBase-Rado-RestrictedZeroThird-NearSquare-ExactLambdaTwoSeam.md §§2–3 requires for EVERY integer deletion size t from 0 through m0=ceil(D/E) the left block parameter floor[(min(h,z0-t)-1)/|h-z0+t|]>=t+1 (unless dimension equality or other trivial direction). Its displayed sufficient Diff=|h-z0|+m0 is conservative. To sharpen using signed differences, actual uniform upper must bound max_(0<=t<=m0)|h-z0+t|, which EXACTLY equals max(|h-z0|,|h-z0+m0|) by convexity of absolute value. Actual uniform lower min(h,z0-m0) unchanged. Thus if new lower Lmin−1 > (m0_upper+1) times a VALID upper of that MAX, the precise sparse-third-row proof §3 applies directly; one need not prove the original more conservative displayed Diff bound.
+
+Earlier V20 correlation derivation correctly gives one interval DD for normalized (h-z0+m0)/B and zlower for (z0-m0)/B. But its code took min(previous signed whole-deletion interval upper,abs(DD)), omitting t=0 in the correlated alternative. If h-z0<0 and adding m0 partially cancels it, t=0 may be larger. Correct replacement:
+   Dzero = (k+2)alpha-1 -(k+2)epsilon/B,
+   endpoint0 = min(absmax(old normalized H-z0 interval), absmax(Dzero interval)),
+   endpointM = absmax(DD interval),
+   Di = min(previous signed full-deletion interval upper, max(endpoint0,endpointM)).
+Both candidate upper terms in min bound ALL t. Dzero exact from r/B=n+alpha-epsilon/B. New zlower unchanged, all right cone, raw stack and actual theorem gates unchanged. Code V23 actually implements every term above, retains guarded normalized Dn intersection, all other accepted physical gate changes V22 unchanged. No numerical cutoff promotion. One fixed a7 scalar smoke of corrected V23 passed 11.8s; no rank/shape sweep.
