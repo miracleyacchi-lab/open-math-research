@@ -410,3 +410,5 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 ### 0685 — Actual growing selected axis bounded deficit ratios with D=O(b), exact q near S/2S; improved only-G-cycle A2 Hall via total residual cap; mandatory adjacent offset placement clarification. Exact scope only.
 
 ### 0686 — Fixed retained large product (or separate gcd≥32 even small W≥4) concentrated macro growing deficit; full local moving central even shift odd m even K family; actual grouped balanced list smaller exact G. No broader unproved scopes.
+
+### 0687 — LANDMARK actual first intrinsic central κ≤h j≥3 BOTH signs, all parity, via unique singleton velocity monomial and true paired/split joint rank. Upper κ>h if intrinsic supply suffices. No all first-layer cases/higher layers/global AOP.

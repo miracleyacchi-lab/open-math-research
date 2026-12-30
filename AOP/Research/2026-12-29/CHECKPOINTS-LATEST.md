@@ -516,3 +516,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0685 b65363418826250ff8677fe3a2ff4ac0315ec027 20/20 exact; 0686
 ### 0686 — Fixed retained large product (or separate gcd≥32 even small W≥4) concentrated macro growing deficit; full local moving central even shift odd m even K family; actual grouped balanced list smaller exact G. No broader unproved scopes.
+
+- 0686 29585c23b685df5341f325e205f7363c77491c7a 20/20 exact; 0687
+### 0687 — LANDMARK actual first intrinsic central κ≤h j≥3 BOTH signs, all parity, via unique singleton velocity monomial and true paired/split joint rank. Upper κ>h if intrinsic supply suffices. No all first-layer cases/higher layers/global AOP.
