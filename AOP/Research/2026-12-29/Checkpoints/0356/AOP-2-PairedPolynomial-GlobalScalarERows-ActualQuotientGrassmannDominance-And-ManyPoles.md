@@ -1,0 +1,42 @@
+# Paired-polynomial actual short module: ALL scalar E rows and quotient pole maps jointly generic
+
+30 December 2026 JST. Major exact parameter-realization lemma toward unbounded bulk network, motivated by actual Grassmann span dominance. Unlike prior selected-label full E freedom, this gives globally independent SCALAR E coordinates at ALL physical labels, and (under explicit capacity) actual full pole maps jointly arbitrary with them. No complete high rank theorem from this file; literal rows remain structured polynomial columns.
+
+## 1. Actual short basis and independent scalar E rows
+
+Let c=2K+f, K>0,f≥0, d≥0, r=(d+2)c−K=(2d+3)K+(d+2)f. Actual ambient right space has pairs e_j,f_j for j=1..K and leftover F basis dim f. Fix distinct λ_j and monic p_j(z)=(z−λ_j)^{d+1}. Choose short polynomial basis
+    G_j(z)=p_j(z)e_j+f_j .
+It is pointwise full rank on P¹ (separate coordinate pairs, nonzero constant f_j at finite nodes, leading e_j at ∞), top injective. All true allowable physical b_i at distinct nodes t_i have exact form in pair/leftover coordinates
+    b_i^T e_j = X_{ij},   b_i^T f_j=−p_j(t_i) X_{ij},
+    b_i|F = Y_i arbitrary.
+All scalar X,Y parameters mutually independent. Actual divided maps
+    E_i(G_j)(z)=X_{ij} h_{j,t_i}(z),
+    h_{j,t}(z)=[p_j(z)−p_j(t)]/(z−t), degree d.
+At fixed t the coefficient columns of h_{j,t} are Vandermonde up to invertible triangular row transform (coefficient of z^{d−k} polynomial of λ_j degree k, leading nonzero binomial), so any ≤d+1 distinct columns independent. Evaluations at any ≤d+1 distinct other nodes of independent such columns have generic full rank (nonzero opens), or use generic λ/nodes jointly. Thus scalar X row supports can realize convenient coordinate kernel constraints and high polynomial test input bases. We do NOT assert all E_i entries free; this exact global multiplicative structure is enough for local rank witnesses and possible block-diagonal coordinate proofs.
+
+Actual degree≤d+1 interpolation image columns for each j are X_j pointwise multiplied by scalar polynomials in t of degree≤2d+2: e side degree≤d+1 and f side p_j times degree≤d+1, span all degrees 0..2d+2 (overlap one, p monic). For leftover Y_l columns degrees≤d+1. Generic full ROW rank r by coordinate support witness: split physical labels into K disjoint groups size 2d+3 (one X_j support all nonzero there) and f disjoint groups size d+2 (one Y_l each); Vandermonde independent. Thus TRUE degree≤d+1 kernel exactly span G_j, no lower kernel, full actual B rank (no constant kernel), and nonzero primal labels. Lower-degree≤d eval image exactly
+    L_X + span{D^q Y_l, q=0..d, l=1..f},
+    L_X=span{D^q X_j, q=0..2d+1, j=1..K},
+where D=diag(t_i), because e and p_j times degree≤d span scalar Poly_{2d+1}. These full lower columns independent generically, same sparse witness. Let ambient quotient after fixed X moments (mathcal Y=C^r/L_X), dimension K+(d+2)f, final true quotient Z0 dimension w=K+f. The annihilator W⊂L_X^⊥ of full lower span is w-plane. This W is precisely the actual right interpolation quotient dual used in high necessary row map, not a surrogate.
+
+## 2. Genuine Grassmann dominance of W conditional on fixed generic X
+
+Vary Y_1,...,Y_f only, keeping actual X,nodes and short basis fixed. Map their actual moment column span (span{D^qY_l}) modulo L_X to Grassmannian of ((d+1)f)-planes in (mathcal Y), on full rank chart. At such chart, varying one Y_l gives its (d+1) tangent columns in quotient W^*:
+    δY_l ↦ (Z0 D^q δY_l)_{q=0..d}.
+This is surjective onto all (d+1) tuples of quotient vectors iff the dual map from ⊕_{q=0}^d W has injective sum of D^q W (ordinary transpose dual with bilinear pairing). At the SAME sparse support witness of §1, W splits into a 1-dimensional line on each of K groups size2d+3 and f groups size d+2, annihilator of weighted Vandermonde row columns; every line vector has all support coordinates nonzero (delete any one node/full square Vandermonde). Its first d+1 shifts independent within group by Vandermonde, and groups disjoint. Therefore ⊕ D^q W injective, actual full Grassmann tangent differential onto because all Y_l vary independently, each of their d+1 columns independent variations modulo S. This is genuine parameter dominance akin tangent replacement, not independent matrix assumption.
+
+The derivative/full-rank condition is a nonempty open in full X,Y parameter tuple; hence for generic fixed X (and distinct t) it is nonempty in Y fiber (e.g. nonzero polynomial coefficient in Y). Characteristic-zero surjective differential implies dominant Grassmann map for that fixed generic X. Thus actual W ranges over generic w-planes in fixed L_X^⊥, even keeping ALL X scalar E coordinates fixed. Cases f=0 Grassmann target point, trivial.
+
+## 3. Joint actual arbitrary pole maps with ALL X, under stack dimension capacity
+
+Fix L distinct extra poles ζ_l outside physical t. Actual pole maps from previous genuine formula
+    M_l = Z0 diag(1/(t_i−ζ_l)) X
+on short TOP coordinates (e_j). Let (ar X_l) be corresponding r×K columns modulo L_X in (mathcal Y). Claim their combined K L columns independent for generic X provided
+    (L−1)K ≤ (d+2) f.
+Proof: choose X_j supported on disjoint groups of size (2d+2)+L each; possible total K(2d+2+L)≤r by gate. On each group the weighted polynomial columns 1,t,...,t^{2d+1} and reciprocal columns 1/(t−ζ_l) are independent: multiply by common ∏(t−ζ), obtain polynomial basis of degrees≤2d+1+L (independent by principal poles then polynomial part). Evaluate at distinct required number of nodes, Vandermonde. Thus stack independent modulo fixed L_X at this concrete X. This is a nonempty rank open in X independent of Y, and can intersect the generically nonempty Grassmann-dominance and true kernel opens of §2 (different sparse witnesses okay). Physical nodes may be any generic distinct away from poles.
+
+Fix generic X in those opens. Since final quotient (Z:mathcal Y→C^w) has generic kernel by actual Y-dominance and quotient coordinate basis may be chosen freely, its restrictions to the DIRECT sum of L independent (ar X_l) can be jointly generic arbitrary w×K maps. Indeed any assignments extend linearly on (mathcal Y); generic extension full row rank (w≤dim(mathcal Y)); projection from full linear maps to assignments surjective, full rank open nonempty. The resulting nonempty desired rank-open on quotient maps descends to Grassmann kernel (or use frame bundle; actual rank statements invariant common output GL), so actual Y choices achieve it. Thus the actual parameter map gives jointly arbitrary generic ALL scalar E variables X and all these L full right pole maps (up to common W basis), under the stated stack gate. No requirement L≤d+1 here for right maps (left N polynomial still restricts independent pair weights), no selected label number bound, no long-column physical row interpolation restriction. True kernel and actual quotient shape preserved.
+
+## 4. Scope and next use
+
+This lemma potentially allows an abstract rank witness with convenient SPECIAL scalar X supports (even zero on bulk coordinate planes) to be RELEASED after proving nonzero matrix minor, then lift to actual global X,Y/pole geometry with generic X, exact kernel and actual full B rank. It does not allow claiming special globally zero X is actual full rank. Unlike previous selected-only arbitrary full E, ALL scalar rows jointly free, but column polynomial factors h_{j,t}(z) fixed true structure. Local literal rank witnesses can exploit its Vandermonde columns: choose supports of d+1 per own label, ≤d+1 independent target eval columns, common small V input blocks on which high E onto Poly_d using disjoint coordinate indices. Parent bulk mixed-pool model could use block-diagonal pole matrices in abstract witness, with X only on selected small coordinate subset, if remaining literal/low constraints on that subset shown full rank. The stack gate asymptotically for K/c≈α<.5 is L−1≤(d+2)(1−2α)/α (strict for eventual), often nontrivial. No claim current unbounded bulk bridge plus literal rows solved; exact small-plane bulk-size arithmetic and moment/literal combined rank remain. This is genuine quotient Grassmann dominance independent of ALL scalar E variables, addressing previous physical-map obstacle, not an arbitrary abstract generic matrix assumption.

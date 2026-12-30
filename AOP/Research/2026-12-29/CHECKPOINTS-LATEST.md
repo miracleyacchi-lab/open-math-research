@@ -367,3 +367,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0353 cc8ea4a9211c68d93a8322447754e0fd0b0e3394 18/18 readback. 0354 independently audited growing-k comparable three-base all remainder interval, new physical transfer candidates.
 
 - 0354 a93edc0a6ebb14cbf94e183364197171d7c82bbd 20/20 readback. 0355 exact actual square Schur transfer independent, low/mid and density candidates.
+
+- 0355 e991b10d9192cff68acd674594de621868261e6b 20/20 readback. 0356 independent denominator-unbounded local interval control, paired polynomial source.
