@@ -1,0 +1,16 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o QRW13SmallBankPaidV4_2039.olean QRW13SmallBankPaidV4_2039.lean
+QRW13SmallBankPaidV4_2039.lean:22:43: error: This simp argument is unused:
+  or_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [rows, firstRows, middleRows, lastRows] at hz
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.DotFiniteNarrow2039.W13SmallBankPaid2039.offers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.W13SmallBankPaid2039.rowCover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.W13SmallBankPaid2039.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=1 elapsed_s=5.813 peak_rss_kib=3556788 proc_sample_kib=3556788 rusage_peak_kib=3556552 user_s=3.440 system_s=2.178

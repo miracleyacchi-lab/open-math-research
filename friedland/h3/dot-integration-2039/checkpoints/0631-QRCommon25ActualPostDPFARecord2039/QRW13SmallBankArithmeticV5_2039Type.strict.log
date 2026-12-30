@@ -1,0 +1,15 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o QRW13SmallBankArithmeticV5_2039Type.olean QRW13SmallBankArithmeticV5_2039Type.lean
+firstChecked : firstRows.all FAHall2039.qrNativeKeyOK2039 = true
+'RectangularH3.DotFiniteNarrow2039.W13SmallBankPaid2039.firstChecked' depends on axioms: [propext, Quot.sound]
+middleChecked : middleRows.all FAHall2039.qrNativeKeyOK2039 = true
+'RectangularH3.DotFiniteNarrow2039.W13SmallBankPaid2039.middleChecked' depends on axioms: [propext]
+lastChecked : lastRows.all FAHall2039.qrNativeKeyOK2039 = true
+'RectangularH3.DotFiniteNarrow2039.W13SmallBankPaid2039.lastChecked' depends on axioms: [propext]
+rowsChecked : rows.all FAHall2039.qrNativeKeyOK2039 = true
+'RectangularH3.DotFiniteNarrow2039.W13SmallBankPaid2039.rowsChecked' depends on axioms: [propext, Quot.sound]
+@paidActual : ∀ {B : RectangularH3.Backwards107.Scope} (x : RectangularH3.DotFiniteCoverage2039.RankRow2039),
+  FAHall2039.qrNativeRosterHit2039 rows x.a x.b x.r = true → RectangularH3.DotFiniteNarrow2039.ExactGridRowCover2039 B x
+'RectangularH3.DotFiniteNarrow2039.W13SmallBankPaid2039.paidActual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+monitored_exit=0 elapsed_s=4.640 peak_rss_kib=3552756 proc_sample_kib=3541556 rusage_peak_kib=3552756 user_s=2.692 system_s=1.764
