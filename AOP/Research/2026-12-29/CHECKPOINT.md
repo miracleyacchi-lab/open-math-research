@@ -1,3 +1,3 @@
-# Checkpoint 0496
+# Checkpoint 0497
 
-### 0496 LANDMARK — FINAL ALL normalized fixed-core C7/C8 integer density seams eventual (2173 pairs: C7 640, C8 1533). D≥C 4276 actual signs whole or exact even nested gate, all literal tables independently replayed identical; D<C 35 previously closed actual relay/switch. All ranks each actual threshold (D≥C t≥L0, D<C per literal). No tangent rank sweep, arbitrary C/slope or Lean.
+### 0497 — FINAL actual retained physical core W/b→∞,D=o(b), fixed k≥2, all signed integer residues q=kS±s nearest 1≤s≤S−s, arbitrary reduced period, all appended widths fixed p. Actual truncated coordinate grid and Hamming coloring, true small base-locus pure section with ≤9 forms, negative common banks and positive full blocks/variable supports independently audited; with prior near-boundary all bounded q/S at/above S individually. No W=O(b), growing k, universal AOP or Lean.
