@@ -1,0 +1,10 @@
+import FAV24SymbolicSeatRowsV42039
+open RectangularH3.FA2039S
+#check @OwnerSystem2039.PlacedReceiver.rowEvalSeat
+#print axioms OwnerSystem2039.PlacedReceiver.rowEvalSeat
+#check @OwnerSystem2039.PlacedReceiver.samePacketTransferEval
+#print axioms OwnerSystem2039.PlacedReceiver.samePacketTransferEval
+#check @OwnerSystem2039.PlacedReceiver.noTransferVsFillerPacket
+#print axioms OwnerSystem2039.PlacedReceiver.noTransferVsFillerPacket
+#check @OwnerSystem2039.PlacedReceiver.samePacketOrdinaryTransferEval
+#print axioms OwnerSystem2039.PlacedReceiver.samePacketOrdinaryTransferEval

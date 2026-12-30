@@ -1,0 +1,4 @@
+import FAV24SymbolicSeatCompatibilityV62039
+open RectangularH3.FA2039S
+#check @OwnerSystem2039.PlacedReceiver.rowsCompatible
+#print axioms OwnerSystem2039.PlacedReceiver.rowsCompatible

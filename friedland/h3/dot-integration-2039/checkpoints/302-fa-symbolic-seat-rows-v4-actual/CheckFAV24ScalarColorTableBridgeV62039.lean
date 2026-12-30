@@ -1,0 +1,4 @@
+import FAV24ScalarColorTableBridgeV62039
+open RectangularH3 RectangularH3.FA2039S RectangularH3.FA2039S.ScalarPacketTable2039.ColorTable
+#check @grid_of_color_row
+#print axioms grid_of_color_row

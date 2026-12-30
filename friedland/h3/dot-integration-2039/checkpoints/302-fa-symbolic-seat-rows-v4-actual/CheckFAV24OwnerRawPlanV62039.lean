@@ -1,0 +1,6 @@
+import FAV24OwnerRawPlanV62039
+open RectangularH3 RectangularH3.FA2039S RectangularH3.FA2039S
+#check @RawOwnerPlan2039.grid_of_raw_owner_plan
+#print axioms RawOwnerPlan2039.grid_of_raw_owner_plan
+#check @RawOwnerPlan2039.grid_of_numeric_plan
+#print axioms RawOwnerPlan2039.grid_of_numeric_plan

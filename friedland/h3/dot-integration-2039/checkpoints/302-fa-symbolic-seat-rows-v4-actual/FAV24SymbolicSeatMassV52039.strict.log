@@ -1,0 +1,28 @@
+FAV24SymbolicSeatMassV52039.lean:86:27: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  i ≥ 0
+  h ≥ 0
+  f ≥ 1
+  e ≥ 0
+  e - f ≥ 0
+  c ≥ 0
+  c - h ≥ 1
+  c - i ≥ 1
+  b ≥ 0
+  b - c ≤ -1
+  b - h ≤ -1
+  b - i ≤ -1
+where
+ b := ↑↑own
+ c := ↑a
+ e := ↑t
+ f := ↑↑0
+ h := ↑↑↑(seq 0)
+ i := ↑↑g
+'RectangularH3.FA2039S.OwnerSystem2039.PlacedReceiver.seatTokenMass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FA2039S.OwnerSystem2039.PlacedReceiver.ownerRowsMass' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

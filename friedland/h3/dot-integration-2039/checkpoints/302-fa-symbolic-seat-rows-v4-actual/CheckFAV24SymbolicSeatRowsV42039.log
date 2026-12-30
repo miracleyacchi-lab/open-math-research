@@ -1,0 +1,19 @@
+@OwnerSystem2039.PlacedReceiver.rowEvalSeat : ∀ {a b r : ℕ} {D : OwnerSystem2039 a b r} {g : Fin a} {ell : ℕ}
+  {I : Type u_1} (U : D.PlacedReceiver g ell I) (c : ℕ) (own prev : Fin a) (hn : D.next own = prev) (s : Fin ell)
+  (v : U.Rows own s), ∃ x, U.placed x = (D.rowData c (U.rowCode own prev hn s v)).fst ∧ U.seat x = s
+'RectangularH3.FA2039S.OwnerSystem2039.PlacedReceiver.rowEvalSeat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OwnerSystem2039.PlacedReceiver.samePacketTransferEval : ∀ {a b r : ℕ} {D : OwnerSystem2039 a b r} {g : Fin a} {ell : ℕ}
+  {I : Type u_1} (U : D.PlacedReceiver g ell I) (own : Fin a) (s : Fin ell) (p q : U.Transfer own s),
+  D.group (↑p).fst = D.group (↑q).fst → (↑p).fst = (↑q).fst
+'RectangularH3.FA2039S.OwnerSystem2039.PlacedReceiver.samePacketTransferEval' depends on axioms: [propext, Quot.sound]
+@OwnerSystem2039.PlacedReceiver.noTransferVsFillerPacket : ∀ {a b r : ℕ} {D : OwnerSystem2039 a b r} {g : Fin a}
+  {ell : ℕ} {I : Type u_1} (U : D.PlacedReceiver g ell I) (own : Fin a) (s : Fin ell) (p : U.Transfer own s) (x : I),
+  U.reserved x = false → D.group (↑p).fst ≠ D.group (U.placed x)
+'RectangularH3.FA2039S.OwnerSystem2039.PlacedReceiver.noTransferVsFillerPacket' depends on axioms: [propext, Quot.sound]
+@OwnerSystem2039.PlacedReceiver.samePacketOrdinaryTransferEval : ∀ {a b r : ℕ} {D : OwnerSystem2039 a b r} {g : Fin a}
+  {ell : ℕ} {I : Type u_1} (U : D.PlacedReceiver g ell I) (own : Fin a) (s : Fin ell) (v : U.Ordinary own s)
+  (p : U.Transfer own s), D.group (U.placed ↑v) = D.group (↑p).fst → U.placed ↑v = (↑p).fst
+'RectangularH3.FA2039S.OwnerSystem2039.PlacedReceiver.samePacketOrdinaryTransferEval' depends on axioms: [propext,
+ Quot.sound]
