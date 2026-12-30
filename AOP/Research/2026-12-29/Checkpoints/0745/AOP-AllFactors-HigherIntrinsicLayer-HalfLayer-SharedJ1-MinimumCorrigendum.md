@@ -1,0 +1,3 @@
+# Half-layer shared j=1 endpoint numerical correction
+
+The immutable AllRemainders-HalfLayer-PairedPacking note §4 states two shared-C j=1 capacity bounds as >1.23k. At d=161,s=d/2 (worst continuous endpoint, admissible integer only improves) the exact stated expressions evaluate to 1.2269124242k (high) and 1.2268100000k (low). Replace BOTH displayed lower numerical constants with >1.22k. This remains strictly greater than required high ≤1.125h and low <1.053k in the respective shared cases. No formula, rank argument, or domain changed. All other listed endpoint minima checked numerically by independent arithmetic evaluation of exact displayed bounds.

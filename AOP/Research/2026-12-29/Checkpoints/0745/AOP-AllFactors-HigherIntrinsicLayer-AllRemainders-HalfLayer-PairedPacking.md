@@ -1,0 +1,84 @@
+# All adjacent higher-intrinsic remainders through s≤d/2
+
+Status: complete mathematical candidate for independent audit, advancing the previously audited all-sign third-layer theorem. Uses the accepted structural lemmas DirectPartialConversionAndBalancedCorrections, SinglePeelConversion-PairedPartialBins, SplitPartial-SharedC-Bins and prior exact j≥3,j=2,j=1,l=1 residue routes. New uniform 40≤d≤a≤b≤c,a≥162, k=ab−(a+b−2)+s, 1≤s≤floor(d/2), all adjacent p=dk+j, 1≤j≤d−1, BOTH signs and perfect. No room or divisibility gate. Multiples already independently accepted through s≤d/2. This is not arbitrary higher layers, all four-factor AOP or Lean.
+
+## 1. Common exact arithmetic and adjustable reserve
+
+Same literal notation M=ab,A0=a+b−2,L=c+A0−1,N=Mc,u=A0−s,k=M−u,h=k+1,q=s+1,m=s+2,j highs,l=d−j,p adjacent. k=floor x, x=N/(L+d). e=N−p−kL,κ=L−e, nonnegative exact adjacent/integrality. Original core unbalanced c≥h, since v_min=c−h≥(k/u)(d+s−1)−1>0. k>.987M,u/k<.013,a u/k<2.03,k/u>79.9. Actual c<(k+1)(A0+d−1)/(u−1), ratio (A0+d−1)/(u−1)≤1+1.5d/(1.5d−3)<2.053, so L/k<2.07; for s1 still <1.56. True grouped f_low=ks+e,f_high=hq−κ>0 (s1 sharper), true independent original incoming radials. K=lks+jhq,D=K+le−jκ, B=min(K,D). Select E_H=f_high, E_L=ks+e except distribute lower surplus le−jκ subtracting ≤e per low; all E_L≥ks; Δ=K−B upper <L+d, lower/perfect zero. Prior exact modular counts retained. e≤(j+1)L/d+1,κ≤(l+1)L/d+1.
+
+New direct partial conversion max reserve n_max≥d q0 for q0=q or m true throughout half-layer, every step q0 attainable, so all former minima T (≤d q0) possible with n≤max(s0²,T+q0), congruent actual own count. Explicit unchanged choices:
+- j≥3,l≥2: n_l≤max(s²,(3+d/l)s+2), n_h≤max(q²,(5+d/j)q+2).
+- j=2: n_l≤max(s²,7s+5), n_h≤max(q²,(5+d/2)q+2).
+- j=1: n_l≤max(s²,4s+3), n_h≤(d+1)q+1.
+- l=1: n_l≤d s+2, n_h≤max(q²,6q+3).
+All are maximal chosen count bounds with minima as prior proofs, not arbitrary independent relation counts. All actual chronological earlier-span partial directions and complete partner structure unchanged.
+
+Now q≤.525d,m≤.55d and q/a<.507,m/a<.513 (a≥162). Two partial owner items from distinct source groups can share a C bin since 2m≤u−1. Use accepted paired partial packing lemma: effective reserved private bin count P_bin≤max(max_i P_i,ceil(P_total/2)), plus separate split bin if present, where P_i count of ordinary selected partial owners from source i. Each bin excludes at most two source types, never combines partials of same source. Complete active item slots in other private bins size m; floor((u−1)/m)≥(u−s−3)/(s+2), ratio (u−s−3)/u>.65 (u≥1.5a−2,s+3≤.5a+3). Thus if effective bin count P and shared overhead δ (only optional split case) the full active item capacity exceeds
+ .65 k [d+s−1−u/k−uP/k−uδ/k]/(s+2).
+All specific bounds below ensure nonpartial private bin number >m, since k/u>79.9 and all brackets linear positive ≫m/(k/u). When split and c>k+h, use independently passed shared-C lemma: δ=c−(k+h)>0, δu/k<3.03, d≥161, s≥(d−3)/2, a≤d+1,b≤d+3. If no split or c≤k+h, δ=0 in packing (original joint quotient surj if split). Exact shared common ordinary filler counts verified §6.
+
+## 2. j≥3,l≥2 route and paired packing
+
+Use third-layer balanced correction route (true previous integer proof unchanged): low corrections dispersed across highs in q chunks, ordinary low partial receipt per high ≤ls/j+3q plus possible special owner; high regular corrections max m via exact Hall (additional m reserve as before), remaining high partials cyclic. Check each high R_H≥n_h+m, as needed: n_h<.276d², low receipt ≤d²/6+1.575d<.207d². For s≥4, L/q<.414k, combined n_h+m+low receipt<.497d²<.504k, ample. For s≤3, q≤4, n_h≤(4/3)d+22, low receipt≤d+12,m≤5, sum <.017k, L/q<.78k. Thus all high residues and corrections fit. Same low partial baseline≤ks and exact whole high block Hall, (j−1)(h−n_h)>h. Upper omissions/discards exact as before.
+
+At LOW target all regular low partials from its one low predecessor ≤n_l, high receipt only initial η_L≤q, n_l≥q. Pairing gives effective P_L≤n_l. At HIGH target, max high source count≤n_h, max any low source count≤2s+1 (initial plus correction and possible special), n_h≥2s+1 by reserve. Total partial receipt ≤n_h+m+ls/j+3q+1. So paired
+ P_H≤max(n_h,2s+1,ceil((n_h+m+ls/j+3q+1)/2)).
+n_h/a≤max(.507(d/2+1),.507(5+d/3)+2/162)≤.2535d+.507 (first dominates upper constant from d40). The half-total term divided by a ≤.210084d+1.278 (ceil rounding included); less than .2535d+.507 for d≥40. Hence P_H/a≤.2535d+.507. Full high capacity
+ >.65 k(.48539d+s−2.043)/(s+2)>1.10k
+at s=d/2,d40 worst, enough for high active complete labels≤h.
+
+Low complete active labels are at most k+e/q, not the larger rough bound: preceding low source's complete count k−n_l, remaining high units ≤e/q+m_i+δ_i, where earlier ordinary low spend m_i≤T_l−1, special indicator δ_i≤1, n_l≥T_l, by exact low contribution ks−s(m_i−ρ_L+δ_i). Add cancels n_l. Thus low ≤k+e/q≤k+L/q, actual for s1 ≤1.78k. n_l/a≤.25d+1.513 and uP_L/k≤.5075d+3.0714.
+- If d≥80,s≥13: capacity >.65k(.4925d+s−4.085)/(s+2)>1.165k (s=d/2,d80), active ≤1+2.07/14<1.148.
+- If d≥80,s≤12: n_l≤max(144,(3+d/2)12+2)≤6d+38; uP_L/k≤2.03(6+38/162)<12.66; capacity >.65k(d+s−13.673)/(s+2)>3.1k.
+- If d<80, a≥162>2d, n_l≤.25d²+1.5d+2 => uP_L/k<.25375d+1.574. For s≥5 capacity >.65k(.74625d+s−2.587)/(s+2)>1.396k (d40,s20), active ≤1+2.07/6=1.345. For s≤4, n_l≤2d+14 =>uP_L/k<4.236, capacity >.65k(d+s−5.249)/(s+2)>3.8k.
+Thus all actual full items fit. Ordinary pairing/fill §6.
+
+## 3. j=2 route and paired packing
+
+Exact previous TwoHighs proof unchanged including 3q extra low reserve and balanced high budgets. κ/q≥[(1−3/d)L−1]/q>1.73d>q so upper larger-budget discard still nonnegative. R_H≥h−L/q−ds/2−2q−1: for s≥5,q≥6,L/q<.345k,n_h<.330d², ordinary low receipt ds/2+2q<.277d², combined <.607d²<.615k. For s≤4, n_h≤2.5d+27, low receipt≤2d+10, sum<.030k, L/q<.78k. Hence R_H≥n_h. All exact θ_i,C_i and one extra m low reserve conditions as prior; opposite high full block bounds unaffected.
+
+At LOW, one predecessor ≤n_l; high partial total ≤q+m=2q+1≤n_l by reserve. Pair bins P_L≤n_l, n_l/a≤.25d since max(s²,7s+5)/a. Capacity >.65k(.4925d+s−1.013)/(s+2)>1.14k, active complete labels ≤E_L/s≤k+(3L/d+1)/s<1.078k for s≥2. For s1, n_l≤12 and same capacity direct actual count huge (>7k).
+
+At HIGH, all ordinary high partials from opposite ≤n_h, maximum low source regular receipt ≤2s+3q+1≤n_h (3q reserve may come from one low plus two normal small residues). Total partial count ≤n_h+ds/2+2q+1. For d≥80, n_h/a≤.2535d+2.548, half-total divided by a ≤.25175d+1.785, so P_H/a≤.2535d+2.548; capacity >.65k(.48539d+s−6.186)/(s+2)>1.12k (s=d/2,d80). For d<80,a≥162>2d, n_h≤.2625d²+2.625d+2 ⇒n_h/a≤.13125d+1.3375 (dominates q² bound in this d range), half-total divided by a ≤.128125d+1.180; P_H/a≤.13125d+1.3375, capacity >.65k(.73356d+s−3.729)/(s+2)>1.34k (d40). High active full count≤h. No split in j2. Ordinary paired Hall §6.
+
+## 4. j=1 balanced low residuals and paired packing
+
+Use prior OneHigh exact split/special omission and residue routing through low partials, H full low block filling. Need updated H_u=floor(E_H/s)≥(hq−L)/s−1: for s≥3 >.643k−1>ds≤.507k; for s2 >.465k−1≫2d, s1 sharper >.44k−1≫d. H low ordinary partial receipts≤ds before complete block. Available whole low block count l C_l, C_l=(k−n_l)/q>1.4d since n_l<.251d²<.255k; enough H demand P_H≤2h/q. Exact same low reserve and congruences. h−w≥ls: for s≥4, h−w≥h−(L+d)/q>.584k>.507k≥ls; for s≤3 sharper s1 or q≥3 gives >.216k≫3d.
+
+We improve low complete block flow to ensure balanced actual remaining high-unit requests. After low special contributions, regular partial cyclic receipts A_L and H completely filled, set integer D_L=(E'_L−s A_L)/q nonnegative, divisible as before, and r_L=D_L mod s∈[0,s−1]. Remaining total high units R_total=h−w≥ls>∑r_L, with R_total≡∑D_L≡∑r_L mod s (exact total complete low block units identity). Choose nonnegative integers z_L with total (R_total−∑r_L)/s, distributed as evenly as possible across all l lows. Set R_L=r_L+s z_L. Then
+ R_L≤R_total/l+2s≤h/(d−1)+2s.
+Each ≤D_L since D_L≥s(k−n_l−2)/q>.372k−1, whereas this desired bound <.032k+1 (d/k<.0063). Therefore exact low target complete block demand B_L=(D_L−R_L)/s nonnegative integer, total equals remaining complete low block supply l C_l−P_H. Any single low target demand≤3.07k/q (E_L/(s q)), receives from other lows remaining supply ≥ (l−1)C_l−P_H≥(38·.745k−2h)/q≫3.07k/q. Any subset≥2 targets sees all low sources, total equality. Integral no-self flow realizes EXACT B_L, no rounding. Thus high partial residue and m-unit group allocation as prior (n_h≥d q ensures all η_L after w0 discard, remainder congruent m, total high supply enough). Crucially each low receives at most R_L actual high partial owners, in addition to preceding low ordinary partials; no claim high partials arbitrarily balanced independent of low block counts.
+
+Actual high partial bin count regular ≤ds, from distinct low sources per-source≤2s; optional split bin separate. Pair effective P_H≤ds/2+2. uP_H/k≤.5075d+.0251. For s≥8, full capacity >.65k(.4925d+s−1.039)/(s+2)>1.14k (d40), active count E_H/s≤(1+1/s)h≤1.125h. For s≤7, P_H≤3.5d+2 ⇒uP/k<7.131, capacity >.65k(d+s−8.144)/(s+2)>2.37k, active ≤2h. If c>k+h and split, subtract shared δu/k<3.03 from bracket; necessarily d≥161,s≥(d−3)/2 so s≥8 and capacity >.65k(.4925d+s−4.069)/(s+2)>1.23k, ample even to 1.125h.
+
+Actual LOW bin count: regular low predecessor ≤n_l, high regular received ≤min(n_h,R_L), pair if possible, reserve separately any special split/omission (safe +3):
+ P_L≤max(n_l,min(n_h,R_L))+3.
+n_l/a≤.25d (small threshold 4s+3 also fits). Full active count ≤E_L/s≤k+2L/(d s)+1/s<1.053k if s≥2; s1 can be ≤1.104k but packing huge (P_L/a≤max(7/a,2(d+1)/a+1/a)+3/a<2.04, uP/k<4.15, m=3, no shared). For s≥2:
+- If a≥2d, n_h/a≤.2625d+.269, P_L/a≤.2625d+.288, uP/k≤.532875d+.585. Capacity >.65k(.467125d+s−1.598)/(s+2)>1.09k, d40 worst.
+- If a<2d, then d≥82. If b≥8a use u/k< (1+a/b)/(.987a)<1.14/a. n_h/a≤.507(d+1)+1/a, P_L/a≤.507d+.533, so uP/k<.57798d+.608. Capacity >.65k(.42202d+s−1.621)/(s+2)>1.11k, d82 worst.
+- If a<2d,b<8a, R_L/a≤h/[a(d−1)]+2s/a<16d/(d−1)+1+.001<17.2, smaller than .25d for d≥82. Thus P_L/a≤.25d+.019, uP/k<.5075d+.039. Capacity >.65k(.4925d+s−1.052)/(s+2)>1.21k, d82 worst. In shared split case a≤d+1,b≤d+3,d≥161 this last subcase holds; subtract3.03 shared bracket giving >.65k(.4925d+s−4.082)/(s+2)>1.23k.
+Therefore actual full items fit all j1 targets. Genuine split rank after shared/private assignment checked §6.
+
+## 5. l=1 route and paired packing
+
+Exact previous OneLow allocation (one possible high q-direction split, low upper omitted partial, all low residues to highs, separate balanced low q-packets and complete blocks), balanced high corrections with reception ≤m rather than concentrating. New n_l≥j s+1 and n_h≥5q+2 same reserves. High residual after low stage
+ R_H≥h−κ/q−k/j−3q−2>.912k
+since κ≤2L/d+1, κ/q<2.07k/d+.5≤.05175k+.5, k/j≤k/39,3q≤1.575d<.00993k. Regular high receipt≤n_h+m, n_h<.276d², ample. Whole high block Hall exact as prior. Low gets only high ordinary η_L≤q plus possible split owner.
+
+High regular low receipt ≤s+n_l/j+q≤3s+2 (n_l≤d s+2 gives n_l/j≤s+1). High ordinary high partials ≤n_h+m. Since n_h≥5q+2≥m+3s+2, pairing from distinct sources yields effective P_bin≤n_h plus reserve separately up to two special owners. Hence P_H/a≤.2535d+.526 from n_h≤max(q²,6q+3). High full capacity >.65k(.48539d+s−2.081)/(s+2)>1.10k; active labels ≤h+k/j+q<1.03k. If shared split with c>k+h subtract3.03 giving >.65k(.48539d+s−5.111)/(s+2)>1.20k (d≥161). Low P_L≤q+1=m, uP_L/k<1.042, capacity >.65k(d+s−2.055)/(s+2)>1.71k; full active labels ≤E_L/q≤ks/q+L/q<k+1.07k/q≤1.535k (for s1 sharper). Shared case capacity after −3.03 still >.65k(d+s−5.085)/(s+2)>1.86k. Actual split lemma dimension gates unchanged.
+
+## 6. Actual ordinary and shared fill, physical rank
+
+All previous per-target actual AB data independent in ordinary bins, now pairs of partial items only from distinct source groups; each excludes all other labels of either group, product GL independence remains valid for internally independent subspaces with total dim≤u_T. Complete items go nonpartial bins, partners distinct via cyclic bins. Total constrained actual owner-label count (not paired bin count!) <2.01k active complete + .80d² selected partial labels <2.821k in every target. For explicit absolute partial label bounds: j≥3 general n_l<.290d²,n_h<.276d², high total <.497d², low <.304d²; j2 high total <.607d², low n_l<.251d²+2q+1; j1 n_l<.251d²,n_h<.539d² so even unbalanced sum+2<.80d², high ds+1<.501d²; l1 high n_h<.276d² plus m+3s+4<.33d², low small. Active complete count: j≥3 low ≤k+e/q<2.01k, j2 low ≤E_L/s<1.156k, j1 high ≤2h, j1 low ≤E_L/s<1.104k, l1 both earlier. Thus count uniform.
+
+If optional split event, common dedicated filler group G independent of source and both targets exists: combined constrained <5.642k across both tests, while ≥37 other groups each ≥k labels; if no group had ≥u common ordinary spare labels, combined constrained >37(k−u)>37·.987k, impossible. Choose one such genuine G and exact filler subsets as original split lemma. Split source is low (j1) with intrinsic s or high (l1) with intrinsic q; destination rank t_T≥1, dimensions u_T+s_source−t_T≤A0 satisfied as previous. Dedicated split bins counted separately. If c≤k+h use original joint C projection lemma. If c>k+h, use shared complement lemma: reserve δ shared bins per test, choose δu<3.03k common ordinary labels outside T,U, source split, and chosen G (possible since ≥d−4 groups each≥k, combined constrained across both<5.642k, hence spare>(d−4−5.642)k≫3.03k for d≥161). Assign δ(u−1) baseline shared labels and δ extras actual C=z+private, fills low & high shared bins as proved, high extras remain ordinary private labels; all selected movements and split/filler bins private. Deduct δ from full capacity previously accounted exactly. All actual AB shared bin independence opens intersect private-bin and joint AB kernel opens (genuine source families, actual target freely generic dual constraints). Both targets' private C packings simultaneously attainable with shared compatibility by lemma.
+
+Ordinary radial Hall after constrained owners and optional dedicated/shared fills. Remaining singles before shared >(d−1)k−2.821k−u>(d−3.834)k. In shared case deduct ≤3.03k more. For subsets of ≤2 ordinary source types, outside-source remaining labels >(d−5.85)k without shared, >(d−8.88)k with shared (each source≤h<1.00004k).
+Bound ANY single source's excluded bin capacity:
+- general j≥3 max selected from one source≤max(n_l,n_h)+special small count, actual ordinary paired bins excluding this source ≤that count; n_l<.290d²,n_h<.276d²; ≤u·.291d², normalized <.591d;
+- j2 max source≤n_h<.330d² or n_l<.251d² (individual high/low regular corrections included in their actual partial totals), bound <.670d;
+- j1 high max one low source ordinary receive≤2s, small; j1 low high actual received≤min(n_h,R_L), and predecessor low ≤n_l; exact P/a bounds §4 imply uP/k<.7d in all cases (a≥2d coefficient .532875d+.585; a<2d,b≥8a .57798d+.608; a<2d,b<8a .5075d+.039). Special bins only dedicated removed or one ordinary, bounded by total P;
+- l1 ordinary high source count≤n_h<.276d², low source per high ≤3s+2, low target high residues≤q, all u-normalized <.7d.
+Uniform excluded capacity <.7d k per source. For subset of 1 or2 source types, every inaccessible remaining bin contains a selected partial from EACH type, hence inaccessible capacity≤any member's forbidden bound. Other-source count above >.7dk (d≥40; with shared d≥161), so singleton/pair Hall holds. Any subset of ≥3 source types sees all residual bins because each paired bin excludes ≤2, total cap≥ordinary count by exact E_T+incoming radial count and shared/split deductions. Integral fill assigns all actual ordinary labels, including high extras after shared elimination. All rank tests genuine nonempty opens on common actual source C/structured AB data, intersect as previous.
+
+Physical motion: each complete block one actual target with nonzero distinct weights, ordinary partial owner one destination, optional single split partial one private variable along both actual target axes. Descending monomial in private partial variables isolates their own actual w terms, complete blocks exclusive. Split joint rank actual proved across its two true packings (original or shared complement C case), all other directions block-exclusive. Thus true simultaneous kernel→cokernel derivative rank B and expected min(dN,p(L+d)). ALL adjacent remainders for higher intrinsic layers 1≤s≤d/2, both signs/perfect, no rounding room. No all-rank conclusion outside these literal layers. No universal AOP/Lean.
