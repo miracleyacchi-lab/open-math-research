@@ -1,3 +1,3 @@
-# Checkpoint 0551
+# Checkpoint 0552
 
-### 0551 — FINAL actual several-high SAME-low small κ for THREE core under reduced C/base locus, regular quadrics, external tκ and all dimension gates; exact CI Koszul argument, not pairwise inference. FINAL all low-P u=0 normalized upper (private β0 reserve repair), combined 0548 both criticals for this scope, u≥1 remains. Independent math audits PASS, no universal/Lean.
+### 0552 — LANDMARK FINAL gcd-free actual reorientation for growing retained W with a fixed actual factor a≥3 and compact x/a phase gates (or finite actual fixed-factor recursive list). Both adjacent and all appended widths at fixed p under exact prior near-boundary/partition/penultimate theorems. Independent math audit PASS, outside ratio/factor gates remains.
