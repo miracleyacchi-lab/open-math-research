@@ -1,0 +1,3 @@
+import FAR5ActualBandedParR6MinBCMStage2039
+#check @FACombo.R5.part_of_actual_banded_original2039
+#print axioms FACombo.R5.part_of_actual_banded_original2039
