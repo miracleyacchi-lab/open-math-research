@@ -1,0 +1,10 @@
+@paddedWeight_actualAssignment2039 : ∀ {p ell : ℕ} (standard desired : Fin p ↪ Fin ell) (w : Fin p → ℕ)
+  (pi : Equiv.Perm (Fin ell)),
+  (∀ (u : Fin p), (Equiv.symm pi) (standard u) = desired u) →
+    ∀ (s : Fin ell), paddedWeight2039 standard w (pi s) = ∑ u, if desired u = s then w u else 0
+'RectangularH3.FA2039S.paddedWeight_actualAssignment2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RawOwnerPlan2039.grid_of_direct_owner_plan : ∀ {a b r : ℕ} (P : RawOwnerPlan2039 a b r) (c : ℕ)
+  (ok : (g : Fin a) → P.RawDirectReceiverGate c g), GridSpan a b c r
+'RectangularH3.FA2039S.RawOwnerPlan2039.grid_of_direct_owner_plan' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

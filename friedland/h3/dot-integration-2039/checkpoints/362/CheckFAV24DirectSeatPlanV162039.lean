@@ -1,0 +1,6 @@
+import FAV24DirectSeatPlanV162039
+open RectangularH3 RectangularH3.FA2039S RectangularH3.FA2039S
+#check @paddedWeight_actualAssignment2039
+#print axioms paddedWeight_actualAssignment2039
+#check @RawOwnerPlan2039.grid_of_direct_owner_plan
+#print axioms RawOwnerPlan2039.grid_of_direct_owner_plan

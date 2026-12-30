@@ -1,0 +1,4 @@
+Row.check_sound : ∀ (T : Array Donor) (F : ScalarPacketTable2039.Row), Row.check T F = true → Row.valid T F
+'RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.check_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

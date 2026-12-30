@@ -1,0 +1,4 @@
+import FAV24CommonOpenExtraPolys2039
+open RectangularH3.FA2039S
+#check @receiver_common_open_extra2039
+#print axioms receiver_common_open_extra2039
