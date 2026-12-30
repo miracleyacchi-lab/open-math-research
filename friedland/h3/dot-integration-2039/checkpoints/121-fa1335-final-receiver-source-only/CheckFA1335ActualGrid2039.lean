@@ -1,0 +1,4 @@
+import FA1335ActualGrid2039
+open RectangularH3.FAActual13352039
+#check @grid_actual_1335_2039
+#print axioms grid_actual_1335_2039
