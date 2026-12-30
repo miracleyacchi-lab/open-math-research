@@ -1,0 +1,47 @@
+{
+  "scope": "Strict/K/exact type/K only for the fixed original r192 prime and cell map.\nNo radial-row chunks, rank computations, certificate generation, or chart.\nForward finite checks once; backward symbolic accepted finite permutation lemma.\n",
+  "source_bundle_manifest_sha256": "789bafa0f3e460f00ddf48ec454e96ed3db4eb9371846cf822d7faae2f1787ba",
+  "packed_actual_manifest_sha256": "f42d6fc6c6cf4ce9ededbd7a449f2c34ce2b90b6f025bd8e3f4938aeded6514a",
+  "runner_source_manifest_sha256": "d7f9ffe1c7045ab3f5dc2d32a8fd5b713d6988cf132d0b198273497067955fde",
+  "modules": [
+    "R5ActualR192Prime2039",
+    "R5ActualR192PureCellData2039",
+    "R5ActualR192PureCellForwardBound2039",
+    "R5ActualR192PureCellForwardInverse2039",
+    "R5ActualR192PureCellBackwardFromForward2039"
+  ],
+  "source_files": {
+    "R5ActualR192Prime2039.lean": "cb94599c6e1e6562b4361c1e9f22bc88f80edb83297f963897074360ec744ad4",
+    "CheckR5ActualR192Prime2039.lean": "733f2f5d841297499b8f9970a6f8870950bab3b132b54a87c85b25c5e5632978",
+    "R5ActualR192PureCellData2039.lean": "706db63989ce340368d3a19b2cfa90ca9cda44335c34a0ec349290c55ba10c28",
+    "CheckR5ActualR192PureCellData2039.lean": "7b7479d04012dfeea6930c9237e6e137e6acc6cc06f198de63f4316367cd728b",
+    "R5ActualR192PureCellForwardBound2039.lean": "2564b5bfd7cd0870342326ac1965dbde8539ea88921bbe9119891cdfcd4634db",
+    "CheckR5ActualR192PureCellForwardBound2039.lean": "6f58b48df92ee74812a1847649b91d1e1a39a957a431a3794e764342d874a5ee",
+    "R5ActualR192PureCellForwardInverse2039.lean": "57e434dbeb7041bf127f28b8acb2b143c4d84c77d1982f484d7cfe9f8ec64280",
+    "CheckR5ActualR192PureCellForwardInverse2039.lean": "b835009e8db06ce11463ee01de6a77898cb9316367561c4d71d0c39ff855945c",
+    "R5ActualR192PureCellBackwardFromForward2039.lean": "a2e86d4f9a15a1c3a4a94bd6fe2bb47b61926feaf741a54d311ed0f78a20752c",
+    "CheckR5ActualR192PureCellBackwardFromForward2039.lean": "e897e0407efb9226e9d1ab78e65338ef5d5fabb5141690cff32bbdabe6b45945"
+  },
+  "accepted_inverse_provider_passes": {
+    "R5-r207-RadialPureSplitV4-2039/R5ActualR207PureCellData2039.PASS": "3b8c6ed53e78d4fe7732ccfc677a9d039add91e3aa3aa6199cf0affd49d71cb3",
+    "R5-r207-RadialPureSplitV4-2039/CheckR5ActualR207PureCellData2039.PASS": "e42056efabacce122f0af2c7fd396223262c8e5768098e516ba19a7cda3f9371",
+    "R5-r207-RadialPureSplitV4-2039/R5ActualR207PureCellForwardBound2039.PASS": "1fd0d812b27b8edc3a16f935ddd142b8df48a5eb8b0c6b4c0917c60e4a94f17e",
+    "R5-r207-RadialPureSplitV4-2039/CheckR5ActualR207PureCellForwardBound2039.PASS": "c404e4f46242427662b3577cb18f863e6c2e0d342a8382b3ae9d1e5b6ccab881",
+    "R5-r207-RadialPureSplitV4-2039/R5ActualR207PureCellForwardInverse2039.PASS": "1caec78570b7379758de64309cab0a30e7b331b0f7475949693007e074d1ad7f",
+    "R5-r207-RadialPureSplitV4-2039/CheckR5ActualR207PureCellForwardInverse2039.PASS": "475c685f99fbd3e56e9ac8a8e2cfd869435cf1eea51dac5720306fc757237460",
+    "R5-r207-RadialPureBackwardFromForwardV4Source-2039/R5ActualR207PureCellBackwardFromForward2039.PASS": "3264e5d4c73ea8cb00b2c536f493cdc3844d783be740077de2cf7a640c9d0e3e",
+    "R5-r207-RadialPureBackwardFromForwardV4Source-2039/CheckR5ActualR207PureCellBackwardFromForward2039.PASS": "b0c33b4f5b5926b14b07199f60e32428716af0d3bfa15b9b2487ebc73e0a2dd4"
+  },
+  "standard_math_pins": {
+    "Mathlib/Tactic/NormNum/Prime.olean": "bcff5a281e7603abaae8c3a3995c2c9a7019cfc35f6156736ebd2f276cf188c2",
+    "Mathlib/Data/Fin/Tuple/Basic.olean": "ab089904241177a41e2df606ff155f67619bd177ec076552491b6ec5e939df4d",
+    "Mathlib/Data/Fintype/Card.olean": "486710e337f319d22837c09f3e565f22b5574a8d410251560c275c89bd8c5b40",
+    "Mathlib/Data/Fintype/Basic.olean": "deb60b12448ed0da3c47558f095bb38029c96b8df1be242df3a5c1f53e509e91",
+    "Mathlib/Data/Fintype/EquivFin.olean": "0ee87166db1662cd2d24ff99d57bccdf109c20fd0f0e38c35320d71f772a7391"
+  },
+  "omega_pin": "280aa742e537120eb8e2f436fdc8417e2482b173262df6f88bddfbaea87c770c",
+  "cap_mib": 3350,
+  "total_timeout_s": 120,
+  "mem_available_kib": 9229548,
+  "free_disk_bytes": 1775448064
+}
