@@ -1,0 +1,3 @@
+# Checkpoint 0474
+
+### 0474 — FINAL independent mathematical PASS linked A2,n≥5 true FLOOR compact λ∈(1,1.5] via clean actual two-pencil relay, allowed projected high kernel bundle and fixed ideal moment/actual d0 literal rank; with prior >1.5 all compact λ>1. Upper separate PAPER in strict domain; no half/integer. FINAL low-q bounded E−k opposite seam exact twin/pencil independent scales, q<C≤2q−2 strict p−3−ρ and positive linear counts. FINAL independent root PASS larger material tiny-low e≫d,e=o(d³),e=o(b), exact e|Tκ with T small Θ(d), actual two-pencil TAG geometry and dimension lemma, H′ Shearer. Nondivisible weighted extension not yet audited. No full AOP.
