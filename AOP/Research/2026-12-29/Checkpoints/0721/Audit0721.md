@@ -1,0 +1,5 @@
+# Root independent mathematical audit 0721
+
+PASS exact higher intrinsic layers d≥40,a≥162,d≤a≤b≤c, s≤d/8, p=dk+j adjacent, k=M−A0+s. True adjustable partial counts via omitted complete quotient groups and actual triangular earlier span, explicit adjacency addendum e=f(L+d)−j and κ≥(l−1)L/d−1. For j≥3,l≥2, exact low special omission and modulo q, high discard/modulo m with 3 distinct highs, whole-block integral Hall. Quantitative n_l,n_h, residual R_H and P_T bounds, actual partial bin exclusions and ordinary Hall, common actual projected rank opens and descending monomial. BOTH signs incl perfect, no room/divisibility gate.
+
+PASS j=2,l≥38 same scope: reserve 3q low partials gives one L* high-unit residual≥m, balance high low receipts preserving modulo q, b_i difference<q, discard from larger. Exact θ_i residues and capacities min(α_i,β_i), U=E0 or E0+m and actual reserved low amount, opposite high block bound, remaining low integral routing. Actual bin packing constants and Hall checked, same monomial. Hence 2≤j≤d−2, no j1/l1 or higher s. No full AOP or Lean.

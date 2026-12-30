@@ -1,0 +1,6 @@
+# Exact adjacent remainder arithmetic clarification
+
+This supplements immutable /agent_notes/AOP-AllFactors-HigherIntrinsicLayer-FlexiblePartialResidues-AllSigns.md §2. The main candidate's modular allocation, actual target packing and global monomial passed root audit; this note supplies the requested explicit sign bounds. Let x=N/(L+d), p=dk+j either floor or ceil of d x, 1≤j≤d−1. Then f=x−k belongs to [(j−1)/d,(j+1)/d], with strict outside endpoints for the adjacent possibilities, so k≤x<k+1. Compute exactly
+ e=N−p−kL = f(L+d)−j,
+ κ=L−e = (1−f)(L+d)−(d−j).
+Consequently e≥(j−1)L/d−1 and κ≥(l−1)L/d−1, l=d−j. For j≥2,l≥2 and current format L≫d (indeed L>k>.987ab≥.987·162 d), both are positive; in particular 0≤e,κ≤L. For j=1 or l=1 one instead uses strict adjacent bounds e>−1 or κ>−1 and integrality to obtain nonnegativity, though the modular routing itself has no such scope yet. Exact signed total room dN−p(L+d)=d e−jL remains unchanged. No enlargement of audited 3≤j≤d−2, 1≤s≤d/8 scope in this addendum.

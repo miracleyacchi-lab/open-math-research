@@ -618,3 +618,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0719 1f4f18ab075530ee68977e8378421d3a368fb358 20/20 exact; 0720
 ### 0720 — LANDMARK actual arbitrary-order Hamming composition, exact uniform moving and nonuniform resonant-color perfect families; integer local mixed all-q extension and general physical factor unit ±1 nonperfect appending/finite chains. Exact gates, no arbitrary mixed-sign closure or general AOP.
+
+- 0720 7d7391b4d9d026c8cf953d0e9895f6fa1dcdffa3 20/20 exact; 0721
+### 0721 — LANDMARK higher intrinsic both adjacent signs including perfect and tiny/no rounding room, all 2≤j≤d−2,s≤d/8,d≥40,a≥162. True flexible triangular partial residues and exact modular flow; j=2 distinct reserve and balanced two-high proof. No j=1/l=1 or larger s/full AOP.

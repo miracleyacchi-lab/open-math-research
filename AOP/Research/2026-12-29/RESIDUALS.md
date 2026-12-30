@@ -478,3 +478,5 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 ### 0719 — MANDATORY V23 correction, V20–V22 candidate numeric outputs SUPERSEDED (both compact seam deletion endpoints); actual M−3 multi-R/C corner gate relaxed C+1≥2xy via support B arms and nonradial W directions, same donor gates. No numeric cutoff/Lean or global proof.
 
 ### 0720 — LANDMARK actual arbitrary-order Hamming composition, exact uniform moving and nonuniform resonant-color perfect families; integer local mixed all-q extension and general physical factor unit ±1 nonperfect appending/finite chains. Exact gates, no arbitrary mixed-sign closure or general AOP.
+
+### 0721 — LANDMARK higher intrinsic both adjacent signs including perfect and tiny/no rounding room, all 2≤j≤d−2,s≤d/8,d≥40,a≥162. True flexible triangular partial residues and exact modular flow; j=2 distinct reserve and balanced two-high proof. No j=1/l=1 or larger s/full AOP.
