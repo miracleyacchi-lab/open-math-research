@@ -1,0 +1,4 @@
+import FBV4AllLocalWitnessesV4_2039
+open RectangularH3.FBOriginalV24
+#check @v4_all_local_witnesses
+#print axioms v4_all_local_witnesses

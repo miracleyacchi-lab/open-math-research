@@ -1,0 +1,188 @@
+{
+  "status": "source only; exact declaration moves and import-only body-preserving adaptation; local template V4 pending",
+  "records": [
+    {
+      "moved_from": [
+        "FBV4PairCoordinateMapsV3_2039",
+        "FBV4PairPhysicalLabelsV3_2039"
+      ],
+      "literal_block_sha": [
+        "786c598ee354d14c21d0148830e3644a7460323bd8120b44d1f85ed2dda87980",
+        "57b4799b7f2232c9f9088b83d8754249e113416e5ab801776168ca10ecd7667c",
+        "28f1a7edc3e28640ab12600b3539656a5273da0708a22c8804113b656deca257"
+      ],
+      "module": "FBV4GlobalMarkBlockBasic2039",
+      "sha": "1f015a7c264362948c0e09d8d0e6aa8234bd4c1597bb5adbb4a648b4a7d8c827"
+    },
+    {
+      "exact_move_to": "FBV4GlobalMarkBlockBasic2039",
+      "import_latest_template": "FBV4LocalOriginalTemplateV4_2039",
+      "old": "FBV4PairCoordinateMapsV3_2039",
+      "old_sha": "143cfe24938474618a3aa8c868b38f8af04a9a2cf85ac21828531acffebd3e71",
+      "module": "FBV4PairCoordinateMapsV4_2039",
+      "sha": "5906e0241fdfeac9f35a0ec2dd52780315489daa46fdd02f021a0366ae337bfe"
+    },
+    {
+      "exact_move_to": "FBV4GlobalMarkBlockBasic2039",
+      "old": "FBV4PairPhysicalLabelsV3_2039",
+      "old_sha": "4d3bb7c465aed2529097878787a3d2994bacb195f49a3c6562b0fb91ddc19e47",
+      "module": "FBV4PairPhysicalLabelsV4_2039",
+      "sha": "a47f748067b3db91898902e984c63d154d5d295704abc7257ed138f9388d69b0"
+    },
+    {
+      "imports": {
+        "FBV4PairPhysicalLabelsV3_2039": "FBV4PairPhysicalLabelsV4_2039"
+      },
+      "old": "FBV4PairSampleLiftV3_2039",
+      "old_sha": "a15626b469c0d45d058dddd4ef9f2650730f3ec3b70d56614e233f9d65e742ae",
+      "module": "FBV4PairSampleLiftV4_2039",
+      "sha": "99ad255ceb4d6cb8657d2255c69c8b1edebe5aa21ea940222213f5febcc9d68e"
+    },
+    {
+      "imports": {
+        "FBV4PairSampleLiftV3_2039": "FBV4PairSampleLiftV4_2039"
+      },
+      "old": "FBV4PairActualSliceV3_2039",
+      "old_sha": "50b5e95ec79261d7cfda155123bfa55e66766df63dfed2d0cd91b64545d33d51",
+      "module": "FBV4PairActualSliceV4_2039",
+      "sha": "4e86c2c1037d233dfbed78519f951d4cef696493d9443194b82537a16dc5c55f"
+    },
+    {
+      "imports": {
+        "FBV4PairPhysicalLabelsV3_2039": "FBV4GlobalMarkBlockBasic2039"
+      },
+      "old": "FBV4TrueRadialSampleV3_2039",
+      "old_sha": "909b76927ea481e0ffb3e6a11570dfde1e0d83e79f78c8dece6dfd995c6afbb9",
+      "module": "FBV4TrueRadialSampleV4_2039",
+      "sha": "5578d50276fe53b12e0c57c5e28530ab5cb17fca2d73c8e9950ac5f92ee05020"
+    },
+    {
+      "imports": {
+        "FBV4LocalOriginalTemplateV3_2039": "FBV4LocalOriginalTemplateV4_2039"
+      },
+      "old": "FBV4Pair00PackedLocalBridgeV2_2039",
+      "old_sha": "b2ac84d9577e52b71e6acc32cf19d1d66f4b9c10fb144cdd4e5d79a9f08914f7",
+      "module": "FBV4Pair00PackedLocalBridgeV4_2039",
+      "sha": "9841258453b836f82de89d6317118486d5e69dbe17ca642a8be5a66107729bf3"
+    },
+    {
+      "imports": {
+        "FBV4LocalOriginalTemplateV3_2039": "FBV4LocalOriginalTemplateV4_2039"
+      },
+      "old": "FBV4Pair01PackedLocalBridgeV2_2039",
+      "old_sha": "bab5f5820c819b0b9076fac811dc90605e7db891728d7017d8ec456e752f48ac",
+      "module": "FBV4Pair01PackedLocalBridgeV4_2039",
+      "sha": "4387972de5949a537f1bddfa438b97ae1fcd1cee21992be8224cee15c7a7dece"
+    },
+    {
+      "imports": {
+        "FBV4LocalOriginalTemplateV3_2039": "FBV4LocalOriginalTemplateV4_2039"
+      },
+      "old": "FBV4Pair08PackedLocalBridgeV2_2039",
+      "old_sha": "8e5af37862e8b108457153cf551522fc8e28aa2d296980e21d2866791f9edb58",
+      "module": "FBV4Pair08PackedLocalBridgeV4_2039",
+      "sha": "2c5e07ccaf04fcf0f509286062a0c8fbcb75aed3af9ffa000ab7ff84525f5ebb"
+    },
+    {
+      "imports": {
+        "FBV4LocalOriginalTemplateV3_2039": "FBV4LocalOriginalTemplateV4_2039"
+      },
+      "old": "FBV4Pair09PackedLocalBridgeV2_2039",
+      "old_sha": "21229fdfec035e09fdc47a7d6be8908f25d585e963cd69e9180ced9a8f180997",
+      "module": "FBV4Pair09PackedLocalBridgeV4_2039",
+      "sha": "fd2ad31838e143149c2bd30da3e99213ea5675f28c47ce1ae0b5c4a3fe8bc55a"
+    },
+    {
+      "imports": {
+        "FBV4LocalOriginalTemplateV3_2039": "FBV4LocalOriginalTemplateV4_2039"
+      },
+      "old": "FBV4Pair02LocalBridgeV2_2039",
+      "old_sha": "748fe2607ff725d51cefd5fec5d1280561c946b2dfdddd1a5fbb1152b58432ca",
+      "module": "FBV4Pair02LocalBridgeV4_2039",
+      "sha": "121eb12f065bbef293adce65a670fdf799e0b81f2cb9db7b6d2a9eaccccd3f3c"
+    },
+    {
+      "imports": {
+        "FBV4LocalOriginalTemplateV3_2039": "FBV4LocalOriginalTemplateV4_2039"
+      },
+      "old": "FBV4Pair05LocalBridgeV3_2039",
+      "old_sha": "8cfd47fd703ce1a7873252646c249b53c4a57a1b0afa4c58d49417bd820df014",
+      "module": "FBV4Pair05LocalBridgeV4_2039",
+      "sha": "aa87d5c98702b01c2fcff10c1f9904ceacf5a54a939a323e4839889964797119"
+    },
+    {
+      "imports": {
+        "FBV4LocalOriginalTemplateV3_2039": "FBV4LocalOriginalTemplateV4_2039"
+      },
+      "old": "FBV4Pair27LocalBridgeV3_2039",
+      "old_sha": "f2efab2625a3ecfa01e97a80d25e23f3cc55485023123aa4689b3f6611df425d",
+      "module": "FBV4Pair27LocalBridgeV4_2039",
+      "sha": "5188ebb4694c80cc5935e3434d9c896c4ae049e4539ea4b7a1d678a0c58f6f0d"
+    },
+    {
+      "imports": {
+        "FBV4LocalOriginalTemplateV3_2039": "FBV4LocalOriginalTemplateV4_2039"
+      },
+      "old": "FBV4SingletonDistinctLocalV3_2039",
+      "old_sha": "69506ade6f7b078f8ba9284420e99da18c9ba1438b4185135a3d21c20a79928b",
+      "module": "FBV4SingletonDistinctLocalV4_2039",
+      "sha": "a72f08de444de973e4ead8d461ad2446f92718f106d4d45159aa9ebd2f711bcc"
+    },
+    {
+      "imports": {
+        "FBV4LocalOriginalTemplateV3_2039": "FBV4LocalOriginalTemplateV4_2039"
+      },
+      "old": "FBV4SingletonSameLocalV2_2039",
+      "old_sha": "b6f52e0e942c9eb42b1a8e385f770c35ce84528cb6fe2c3a1ad5f032121b0899",
+      "module": "FBV4SingletonSameLocalV4_2039",
+      "sha": "b4a0bda2313df04f5cbe7e8aacfb74b6a693c7b62ba87d1df6a378074c665ed5"
+    },
+    {
+      "imports": {
+        "FBV4LocalOriginalTemplateV3_2039": "FBV4LocalOriginalTemplateV4_2039"
+      },
+      "old": "FBV4SingletonFreeLocalV2_2039",
+      "old_sha": "c7031358fc64440e46a522ca32a5ea225c1ee62f012311717f574317e95de561",
+      "module": "FBV4SingletonFreeLocalV4_2039",
+      "sha": "5c32b61699d804562bebea613f4831662e796ec8b0034d38b98cfb013204466f"
+    },
+    {
+      "imports": {
+        "FBV4Pair00PackedLocalBridgeV2_2039": "FBV4Pair00PackedLocalBridgeV4_2039",
+        "FBV4Pair01PackedLocalBridgeV2_2039": "FBV4Pair01PackedLocalBridgeV4_2039",
+        "FBV4Pair08PackedLocalBridgeV2_2039": "FBV4Pair08PackedLocalBridgeV4_2039",
+        "FBV4Pair09PackedLocalBridgeV2_2039": "FBV4Pair09PackedLocalBridgeV4_2039",
+        "FBV4Pair02LocalBridgeV2_2039": "FBV4Pair02LocalBridgeV4_2039",
+        "FBV4Pair05LocalBridgeV3_2039": "FBV4Pair05LocalBridgeV4_2039",
+        "FBV4Pair27LocalBridgeV3_2039": "FBV4Pair27LocalBridgeV4_2039",
+        "FBV4SingletonDistinctLocalV3_2039": "FBV4SingletonDistinctLocalV4_2039",
+        "FBV4SingletonSameLocalV2_2039": "FBV4SingletonSameLocalV4_2039",
+        "FBV4SingletonFreeLocalV2_2039": "FBV4SingletonFreeLocalV4_2039"
+      },
+      "old": "FBV4AllLocalWitnessesV3_2039",
+      "old_sha": "fc252f8e9d45f9ea50aa1b916796d03d3f417737768c3d21af0cd910cedb8cd8",
+      "module": "FBV4AllLocalWitnessesV4_2039",
+      "sha": "5ed9fb4fdf11075d2603320d48a2ac1fb96053ff359537ed2ca8946d35676748"
+    },
+    {
+      "imports": {
+        "FBV4PairActualSliceV3_2039": "FBV4PairActualSliceV4_2039",
+        "FBV4TrueRadialSampleV3_2039": "FBV4TrueRadialSampleV4_2039"
+      },
+      "old": "FBV4ActualOrbitFromLocalV3_2039",
+      "old_sha": "e12883041dcf982be3fb8080fbbc56ed1a8dfc5971719abf072d4808da750ec8",
+      "module": "FBV4ActualOrbitFromLocalV4_2039",
+      "sha": "c82020cdbe178395747b29edcc80902b7f45705e4065841a04f25dc216ad1af2"
+    },
+    {
+      "imports": {
+        "FBV4AllLocalWitnessesV3_2039": "FBV4AllLocalWitnessesV4_2039",
+        "FBV4ActualOrbitFromLocalV3_2039": "FBV4ActualOrbitFromLocalV4_2039"
+      },
+      "old": "FBV4OriginalThreeOrbitOffersV3_2039",
+      "old_sha": "ec643507cbc75fa9c9d05dc55e2c63050593d26f78fa1fa37506ab5f5b84f5f6",
+      "module": "FBV4OriginalThreeOrbitOffersV4_2039",
+      "sha": "34f1b57feb33d522655107a391194aab95e4366ed6a4dc25b1d04c2af300f366"
+    }
+  ]
+}

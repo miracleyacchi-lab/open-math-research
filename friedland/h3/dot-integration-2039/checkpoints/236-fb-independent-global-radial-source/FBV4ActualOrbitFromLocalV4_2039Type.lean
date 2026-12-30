@@ -1,0 +1,6 @@
+import FBV4ActualOrbitFromLocalV4_2039
+open RectangularH3.FBOriginalV24
+#check @v4_actual_orbit_from_local_witnesses
+#print axioms v4_actual_orbit_from_local_witnesses
+#check @v4_poly_orbit_from_local_witnesses
+#print axioms v4_poly_orbit_from_local_witnesses
