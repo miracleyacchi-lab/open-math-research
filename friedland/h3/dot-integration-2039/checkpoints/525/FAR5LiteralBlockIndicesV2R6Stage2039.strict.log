@@ -1,0 +1,9 @@
+FAR5LiteralBlockIndicesV2R6Stage2039.lean:56:10: error: typeclass instance problem is stuck
+  AddCommMonoid ?m.120
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `AddCommMonoid` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+'FACombo.R5.blockEquiv' depends on axioms: [propext, Quot.sound]
+'FACombo.R5.inj_of_flatBlock' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FACombo.R5.reducedFlatOutside2039' depends on axioms: [propext, Classical.choice, Quot.sound]
