@@ -1,0 +1,4 @@
+@incIdeal_support : ∀ {a b c r : ℕ} (P : IncPlan a b r) (Y : Fin r → Fin b → ℂ) (Z : Fin r → Fin c → ℂ) (g : Fin a)
+  (kw : Fin b × Fin c) (col : (RectangularH3.ArmIndex a b c r ⊕ IncF P) ⊕ IncK P),
+  incIdealTag P col ≠ g → incIdeal P Y Z (g, kw) col = 0
+'RectangularH3.FA2039S.incIdeal_support' depends on axioms: [propext, Classical.choice, Quot.sound]
