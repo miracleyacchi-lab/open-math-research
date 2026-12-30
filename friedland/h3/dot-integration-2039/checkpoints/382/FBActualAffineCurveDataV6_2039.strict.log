@@ -1,0 +1,152 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o FBActualAffineCurveDataV6_2039.olean FBActualAffineCurveDataV6_2039.lean
+FBActualAffineCurveDataV6_2039.lean:62:8: error: Variable name `D` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _D
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+FBActualAffineCurveDataV6_2039.lean:63:8: error: Variable name `D` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _D
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+FBActualAffineCurveDataV6_2039.lean:64:8: error: Variable name `D` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _D
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+FBActualAffineCurveDataV6_2039.lean:65:8: error: Variable name `D` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _D
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+FBActualAffineCurveDataV6_2039.lean:66:8: error: Variable name `D` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _D
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+FBActualAffineCurveDataV6_2039.lean:69:8: error: Variable name `D` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _D
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+FBActualAffineCurveDataV6_2039.lean:71:21: error: Variable name `D` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _D
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+FBActualAffineCurveDataV6_2039.lean:74:25: error: Variable name `D` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _D
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+FBActualAffineCurveDataV6_2039.lean:81:2: error: 'change' tactic failed, pattern
+  ∑ n, Polynomial.C (A i n) * Polynomial.C (B n j) = Polynomial.C (∑ n, A i n * B n j)
+is not definitionally equal to target
+  ((A.map ⇑Polynomial.C * B.map ⇑Polynomial.C) i j).coeff n✝ = ((A * B).map (⇑Polynomial.C) i j).coeff n✝
+FBActualAffineCurveDataV6_2039.lean:87:2: error: Unused tactic linter: `ext i j` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FBActualAffineCurveDataV6_2039.lean:88:2: error: Unused tactic linter: `change (D.H i j) = _` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FBActualAffineCurveDataV6_2039.lean:89:2: error: Unused tactic linter: `simp only [H, const_matrix_product, Matrix.add_apply, Matrix.smul_apply,
+  Matrix.map_apply]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FBActualAffineCurveDataV6_2039.lean:90:2: error: Unused tactic linter: `rw [map_add]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FBActualAffineCurveDataV6_2039.lean:91:2: error: Unused tactic linter: `rfl` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FBActualAffineCurveDataV6_2039.lean:97:2: error: Unused tactic linter: `ext w z` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FBActualAffineCurveDataV6_2039.lean:98:2: error: Unused tactic linter: `rcases z with l | j` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FBActualAffineCurveDataV6_2039.lean:99:2: error: Unused tactic linter: `·
+  simp [chart, ActualFrameChart.M, M0, M1, M2, fbFrameCoeff, fbAffine, Matrix.smul_apply, smul_eq_mul] <;>
+    ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FBActualAffineCurveDataV6_2039.lean:101:2: error: Unused tactic linter: `·
+  simp [chart, ActualFrameChart.M, M0, M1, M2, fbFrameCoeff, Matrix.smul_apply, smul_eq_mul]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FBActualAffineCurveDataV6_2039.lean:109:2: error: Unused tactic linter: `ext w j` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FBActualAffineCurveDataV6_2039.lean:110:2: error: Unused tactic linter: `rcases j with ib | (ri | ij) <;>
+    simp [chart, ActualFrameChart.P, P0, P1, P2, fbRecordLeft, fbRecordRight, fbAffine, Matrix.smul_apply,
+      smul_eq_mul] <;>
+  ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FBActualAffineCurveDataV6_2039.lean:116:5: error: Variable name `h0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+FBActualAffineCurveDataV6_2039.lean:116:10: error: Variable name `u` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _u
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+FBActualAffineCurveDataV6_2039.lean:116:12: error: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+FBActualAffineCurveDataV6_2039.lean:117:5: error: Variable name `h1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+FBActualAffineCurveDataV6_2039.lean:117:10: error: Variable name `u` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _u
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+FBActualAffineCurveDataV6_2039.lean:117:12: error: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+FBActualAffineCurveDataV6_2039.lean:118:5: error: Variable name `u` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _u
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+FBActualAffineCurveDataV6_2039.lean:118:7: error: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+FBActualAffineCurveDataV6_2039.lean:124:5: error: Variable name `hC` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hC
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+FBActualAffineCurveDataV6_2039.lean:137:14: error(lean.unknownIdentifier): Unknown constant `FBActualCurveData.chart_M_eval`
+FBActualAffineCurveDataV6_2039.lean:138:14: error(lean.unknownIdentifier): Unknown constant `FBActualCurveData.chart_P_eval`
+FBActualAffineCurveDataV6_2039.lean:139:14: error(lean.unknownIdentifier): Unknown constant `FBActualCurveData.chart_zero_rad`
+FBActualAffineCurveDataV6_2039.lean:140:14: error(lean.unknownIdentifier): Unknown constant `FBActualCurveData.chart_guard_zero`
+monitored_exit=1 elapsed_s=4.826 peak_rss_kib=3524628 proc_sample_kib=3524628 rusage_peak_kib=3524628 user_s=3.363 system_s=1.223
