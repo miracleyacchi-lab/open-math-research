@@ -170,3 +170,5 @@ FINAL independent arbitrary-a three-moment actual spare literal global cyclic pa
 ### 0520 — FINAL p+q=M−1 q=1/p=1 endpoints from all-layer 0250 + exact actual tangent slice span; FINAL standalone Cauchy marker any FIXED prescribed δ-dimensional partial last fiber fills old δ coker using nested Wronski flag. Actual adaptive reserve pairing not closed. Math audit PASS, no formal verification.
 
 ### 0521 — LANDMARK FINAL full fixed-core degree-sum M−1 eventual classification (all positive p,q expected; q0/p0 exact unbalanced determinantal rank). FINAL min3 swapped singleton true BOTH signs via actual common literal reserve if signed d integer interval fits (compact aspect 8/7..5/4, room/overshoot≥m sufficient eventual). Master delta1600. Independent scope audits PASS, no Lean, general M−2/other cases remain.
+
+### 0522 — PARTIAL accepted low+moment maximum row rank all bounded negative half offsets (small-n orientation, ρ>2) with true weighted physical triple module and robust missing coefficient incidence. High literal hF residual still unproved, including tight negative room. Not true tangent rank or full floor; independent scope audit PASS.
