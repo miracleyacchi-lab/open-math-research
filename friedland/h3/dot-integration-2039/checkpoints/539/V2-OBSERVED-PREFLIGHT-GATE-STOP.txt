@@ -1,0 +1,7 @@
+Observed actual V2 tool result (no raw/Lean output directory, no lock acquired):
+Traceback (most recent call last):
+  File "replay_jdirect_low_three_raw_only2039.py", line 28, in <module>
+    mon=R/'h3-dot-integration-candidates/run_monitored.py';assert SHA(mon)=='30aad2a20a07c50fd460ac54a813f2ef009b88c08e1e6b0d9a74c8a65fe47a66'
+AssertionError
+
+Read-only diagnosis: on-disk monitor SHA=30aad2a20a07c50fd460ac54a813f2ef009b88c08e1e6b0d9a74c8a65de47a66 identical to already accepted other raw-runner pin. Original JDirect runner SHA literal typo hex index 57 f versus d; no monitor content changed or gate bypass. V3 changed pin only, source metadata unchanged. No actual V3 run yet; separately authorize.
