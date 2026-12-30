@@ -552,3 +552,6 @@ At 03:15 JST arbitrary chosen-axis c≥2 one-extra all-room induction independen
 
 ### 0375
 Minimum-three square all ranks: even floor induction actual three-mark donor independent audit plus raw base 3×6×6 r8 rank104, minor determinant140 mod1009; known odd square and b4 exceptions preserved via pinned prior sources. Rectangular min3 remains. Product-Cauchy Fourier torus all rectangles independently proved for compatible empty physical subgrid only, occupied labels remain. Arbitrary fixed local width mixed normal/special-diagonal proof independently passed with exact cap/p gate; strict high-phase and equal-axis Farey partial coverage candidates retain parity/rational boundary losses. No global AOP proof or resumed H3 Lean.
+
+### 0376
+Arbitrary fixed local width high phase independently passed actual downstream (both literal signs, strict gaps and δ<ek−εn, all remainders). Three-factor minimum3 global short Fourier kernel and last moment dominant in true η parameter, independent root audit: K and L jointly generic, residual fiber h(h−m)(N−1); coupled diagonal/extra-Q obstacle remains. Four-factor top residue Rado/Pluecker source and arbitrary-width middle flexible rows are candidates pending audit. No global AOP proof; H3 Lean paused.

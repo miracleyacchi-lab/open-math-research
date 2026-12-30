@@ -1,0 +1,18 @@
+# Arbitrary fixed block width middle phase: flexible integer row split
+Status: exact downstream extension of accepted A2 both-high middle-phase geometry, conditional arbitrary local mixed width proof. Improves row arithmetic by varying high own count modulo e and R0, not claiming all phase. Here a divisible e (no singleton).
+
+Format (2,a,b,c), a largest, fixed e≥2 strict e k<min, split m=a/e normal blocks. r=m q+s,d=m−s, η=e(2M−r)−q(B−1), δ=B−1−η, global R=dη−sδ. Interior s,d,η,δ Θ(n), middle gate δ<2e k−ε n. Every surplus pair q+1 BOTH cells high, desired row0 relation κ0, row1 κ1=δ−κ0. Choose κ0 in integer interval I with strict linear margins
+    max(ε' n, δ−e k+ε' n) ≤ κ0 ≤ min(δ−ε' n, e k−ε' n),
+positive interval length Θ(n) by middle gate and δ>0 (choose ε' small). Ensures both relations positive, both smaller than opposite simple counts≈e k by Θ(n). Row balance exact condition: choose integer d0 (# deficit lows row0), d1=d−d0, with
+    min(0,R) ≤ d0 η−s κ0 ≤ max(0,R).
+Then row1 room R−(d0η−sκ0) same sign. Must actually find such integers; not automatic.
+
+Each integer κ0 attainable if gcd(B−3,e)=1: choose common surplus own row0 g0 nearest (q+1)/2 with congruence g0(B−3)+q+1≡κ0 mod e (shift O(e)), g1=q+1−g0. Solve integer R0 by κ0=g0(B−3)+e R0+q+1−eM, Δ=O(n). General gcd only κ0≡q+1 mod gcd possible; use exact modular gate instead. All g≈e k+O(1), true local mixed rank.
+
+Sufficient row arithmetic when gcd(B−3,e)=1: G=gcd(s,η), R divisible G; set η'=η/G,s'=s/G,R'=R/G. Choose M0 consecutive allowed κ0 integers in I. Residues −s'κ0 modulo η' run injectively up to η' (gcd1), allowed room residues min(0,R')..max(0,R') length |R'|+1. If M0+|R'|≥η' (or |R'|≥η'−1), pigeonhole intersection. Lift exact d0 from residue, row balance. d0/d≈κ0/δ away0/1 by margins (difference O(1) from R/eta), thus d0,d1 Θ(n). This is stronger than simply |R|≥η; residual shortfall η'−M0 often small for e near owner max. Also if d and δ both even, κ0=δ/2,d0=d/2 works (provided congruence and middle margin). No guarantee if these gates fail.
+
+Deficit pairs assign d0 low row0/high row1, d1 opposite. Choose high offsets large fixed v for row1 and solve row0 offset to exact R0, distribute floor/ceil among row groups (both Θ(n)), true high κ>0 and low σ=κ+η, own e k+O(1). Exact local mixed capacity arbitrary e.
+
+Primary binary motions only actual deficit LOW marks, separate row pools. Nested τ powers on O(n) prefix per row yield each deficit opposite target entire required full-fiber prefix plus last κ mod e partial image, independent flag by local deletion and target capacities η≫e. Surplus pairs BOTH high, all such primary derivatives into opposite surplus high coker0, their relation spaces untouched. Target F0 dimη+e', e'<e, independent of all opposite-surplus-high labels (prefix only deficit lows).
+
+Secondary source surplus high in row ε to deficit low same row: move opposite SURPLUS HIGH own mark A vector toward target block, binary unchanged. Its own B/C derivative columns go to opposite target HIGH coker0, A derivative fixed; binary SIMPLE derivative originally in source high gains arbitrary target y⊗BC in low same row. Exact single block. Source relation projection onto any κ_ε SIMPLE labels iso by deleting those columns (actual mixed capacity, strict simple margin), full-spark. Target F0 adding any z reserve full fibers rank min(dim,e z), F' dimη loses e'<e so nonzero zero-eval cone dim≤η−z for z≥1. Complete row graph max-rank coker derivative identical to accepted middle A2 proof, actual maximal separately each row. Row arithmetic same sign makes combined global expected rank. Both signs if gates literal. No cross-row higher-order transfer claimed, arbitrary remainder or tiny exact room row congruence remains open.
