@@ -1,3 +1,3 @@
-# Checkpoint 0732
+# Checkpoint 0733
 
-### 0732 — Direct actual flexible partial conversion and balanced corrections (new quantitative region pending); M−3 fewer A donors by exact physical R/C donor packets and triangular residues, saves s≤min(x,y−1), improved corner gate. No wider universal theorem.
+### 0733 — Actual physical B-block unit radial same-sign ± room both adjacent criticals, exact growing-axis rays; adaptive integer window same E0,H0; all-high positive-f two-pole actual dominance removes selected group size cap under exact reserve/high-row gates. No unrestricted or numerical cutoff.
