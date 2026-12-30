@@ -399,3 +399,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0369 0bd326f67de60d10b983f67fce855cd2116cba6d 28/28 readback. 0370 independent all balanced d≥3 exact3+finite nonbinary and conditional generic manyowner.
 
 - 0370 f49a9f4f13bb0c4619b428d3e3cb5ecc4535b5f2 16/16 readback. 0371 independently audited linear-width and arbitrary finite joint ranks, λ2 candidate.
+
+- 0371 05fd2d04ec5bf956b8bb9e9669be0e67a794167f 22/22 readback. 0372 independent λ2 exact seam and neighborhood, no continuity.

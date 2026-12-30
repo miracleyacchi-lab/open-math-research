@@ -1,0 +1,3 @@
+# Checkpoint 0372
+
+11:25 JST 0372: FINAL independent written actual exact λ=2 seam and small CLOSED neighborhood for fixed a≥2n≥6,n≥3,A≥4, all integer dimensions sufficiently large BOTH criticals: true pinned width3 third-slice zero rows, constrained moment rank KEEP ALL actual outputs, Rado on genuine same kernel. Union earlier λ>2 and below-two intervals yields uninterrupted upper donor-ratio region down to exact below-two gate (no continuity inference). HHLL local physical second order PASS orally written pending; product-Cauchy full compatible rectangle abstract max-rank candidate oral not global owner cells. Six actual lanes, user last11:23, H3 pause; no global AOP/Lean.
