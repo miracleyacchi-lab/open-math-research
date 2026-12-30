@@ -1,0 +1,7 @@
+import FinitePostDPGridPaidChecksOr2039
+#check @RectangularH3.DotFiniteNarrow2039.GridPaidSoundChecker2039
+#check @RectangularH3.DotFiniteNarrow2039.gridPaidChecksOr2039
+#check @RectangularH3.DotFiniteNarrow2039.gridPaidChecksOr_sound2039
+#check @RectangularH3.DotFiniteNarrow2039.executableSliceGrid_of_paidRecords2039
+#print axioms RectangularH3.DotFiniteNarrow2039.gridPaidChecksOr_sound2039
+#print axioms RectangularH3.DotFiniteNarrow2039.executableSliceGrid_of_paidRecords2039
