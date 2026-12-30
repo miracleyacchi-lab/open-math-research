@@ -444,3 +444,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0661 7afe1d387ef8f2796d6a1c4620a955ccd5d2f20a 18/18 exact; 0662
 ### 0662 — Actual intrinsic first unbalanced layer curve derivative minors and packed sparse-driver target rank (global routing/excess open), positive bounded half near-square A=n+1 actual two-extra pair pooling exact rank-capacity improvement. No whole parent/global B/Lean.
+
+- 0662 25673af9e919bf129f1f1d867e688849c9bb6b07 18/18 exact; 0663
+### 0663 — Positive half f actual pair pooling for general n≥3,A≥n+1 with exact R-dimensional common/exclusive bundles and at most 3(R−1) additional rounding per pair. Original physical gates and no global cutoff remain.

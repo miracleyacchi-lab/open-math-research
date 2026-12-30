@@ -1,3 +1,3 @@
-# Checkpoint 0662
+# Checkpoint 0663
 
-### 0662 — Actual intrinsic first unbalanced layer curve derivative minors and packed sparse-driver target rank (global routing/excess open), positive bounded half near-square A=n+1 actual two-extra pair pooling exact rank-capacity improvement. No whole parent/global B/Lean.
+### 0663 — Positive half f actual pair pooling for general n≥3,A≥n+1 with exact R-dimensional common/exclusive bundles and at most 3(R−1) additional rounding per pair. Original physical gates and no global cutoff remain.
