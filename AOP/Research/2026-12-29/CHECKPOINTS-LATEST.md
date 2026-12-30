@@ -480,3 +480,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0673 4c4537134e1c4eab78b7b8c4129cf9b73bb2bd0c 18/18 exact; 0674
 ### 0674 — Actual specialized moving-central lower own residual image exactly coordinate W0 on one extra probe; explicit limitation: same-physical-tuple relative exterior rank not established, not nonperfect closure.
+
+- 0674 0d5e0006e90acfaf88c96391abd683ada84fd38e 16/16 exact; 0675
+### 0675 — Exact coupled exterior pivot containing own Q, explicit sparse-pair special-tuple method obstruction to nonperfect joint rank; not a generic AOP defect. Perfect-exterior theorem intact.

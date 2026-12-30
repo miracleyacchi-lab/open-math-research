@@ -386,3 +386,5 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 ### 0673 — All protected nonextreme zero-leading deficient star remainders now take D≥ceil(A/t)+1 (or earlier smaller gate), exact actual source allocation under prior physical dependencies. No extreme/no faster zero-leading decrement.
 
 ### 0674 — Actual specialized moving-central lower own residual image exactly coordinate W0 on one extra probe; explicit limitation: same-physical-tuple relative exterior rank not established, not nonperfect closure.
+
+### 0675 — Exact coupled exterior pivot containing own Q, explicit sparse-pair special-tuple method obstruction to nonperfect joint rank; not a generic AOP defect. Perfect-exterior theorem intact.

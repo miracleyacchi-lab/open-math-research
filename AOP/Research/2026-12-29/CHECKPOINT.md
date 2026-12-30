@@ -1,3 +1,3 @@
-# Checkpoint 0674
+# Checkpoint 0675
 
-### 0674 — Actual specialized moving-central lower own residual image exactly coordinate W0 on one extra probe; explicit limitation: same-physical-tuple relative exterior rank not established, not nonperfect closure.
+### 0675 — Exact coupled exterior pivot containing own Q, explicit sparse-pair special-tuple method obstruction to nonperfect joint rank; not a generic AOP defect. Perfect-exterior theorem intact.
