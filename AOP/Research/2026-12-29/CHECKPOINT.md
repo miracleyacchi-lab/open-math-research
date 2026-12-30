@@ -1,4 +1,4 @@
-# Checkpoint 0604
+# Checkpoint 0605
 
-### 0604 — Bounded positive integer tail and reserve capacity sharpening
-Actual multiple literal quota per donor, exact polynomial Rado and color Hall; exclude all tail packets from regular reserve Hall, preserving mandatory special labels, avoiding earlier huge preallocation. Exact per-shape finite gates proven; numerical global cutoffs still candidates. No Lean.
+### 0605 — Remaining C2 high-degree strict upper affine seed
+Physical GF7 Jacobian ambient5280, rank5280, determinant4, independent dense C++ replay. Thus W=(2,2,2), (33+5t,20+3t), r96+15t upper full by 0602 exact append; both C2 former W222 strict upper method exceptions resolved. No arbitrary all-rank or Lean.

@@ -223,3 +223,7 @@ All k>=3,m>=k−1, actual k×m cross array rank k m(k−2), no finite minors; di
 - 0603 795a052fe7afb33d440fae348290e563eb7a75d9 16/16 exact; 0604
 ### 0604 — Bounded positive integer tail and reserve capacity sharpening
 Actual multiple literal quota per donor, exact polynomial Rado and color Hall; exclude all tail packets from regular reserve Hall, preserving mandatory special labels, avoiding earlier huge preallocation. Exact per-shape finite gates proven; numerical global cutoffs still candidates. No Lean.
+
+- 0604 534d8c810d76d4f1fe0d3acb6c7e569b97da706a 18/18 exact; 0605
+### 0605 — Remaining C2 high-degree strict upper affine seed
+Physical GF7 Jacobian ambient5280, rank5280, determinant4, independent dense C++ replay. Thus W=(2,2,2), (33+5t,20+3t), r96+15t upper full by 0602 exact append; both C2 former W222 strict upper method exceptions resolved. No arbitrary all-rank or Lean.
