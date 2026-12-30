@@ -1,0 +1,17 @@
+Lean4.33.1 fixed Mathlib 0df444a360eaa60ab8c11dca51a86af692955474. Restore prior accepted objects by SHA and original archive manifests. Replay with exact base/v env65.sh, old/parent:old/math-full, FA helper workspace and FA arithmetic module path; shared flock and MemAvailable>=4450000 kB. Ordinary strict lean --load-dynlib="$ROOT65/runtime/n.so" -j1 -DwarningAsError=true -Ddebug.skipKernelTC=false -o MODULE.olean MODULE.lean then independent leanchecker -v MODULE. All strict/K already PASS. Replay topological order:
+FAV24ReceiverPath2039
+FAV24CycleOrder2039
+FAV24BaselineBoxes2039
+FAV24CommonGrid2039
+FAV24SeatLifts2039
+FAV24PacketIndices2039
+FAV24BaselineKernel2039
+FAV24LocalCofactor2039
+FAV24PacketOrders2039
+FAV24ActualLeadBoxes2039
+FAV24PacketRecipes2039
+FAV24ReceiverPlanWitness2039
+FAV24PhysicalRecipe2039
+FAV24PhysicalArmCounts2039
+FA1335PhysicalData2039
+Separate exact #check source included but IMPORT AUDIT STILL PENDING due C priority. Each old strict proof #print axioms confirms only standard3. No whole FA or candidate GridSpan claim.
