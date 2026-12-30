@@ -1,0 +1,25 @@
+balancedSpread_sum : ∀ (n S : ℕ), 0 < n → ∑ i, balancedSpread n S i = S
+balancedSpread_le : ∀ (n S cap : ℕ), 0 < n → S ≤ n * cap → ∀ (i : Fin n), balancedSpread n S i ≤ cap
+balancedSpread_pos : ∀ (n S : ℕ), 0 < n → n ≤ S → ∀ (i : Fin n), 0 < balancedSpread n S i
+balancedSpread_ge : ∀ (n S lo : ℕ), 0 < n → n * lo ≤ S → ∀ (i : Fin n), lo ≤ balancedSpread n S i
+balancedRest_sum : ∀ (n S head : ℕ), 0 < n → ∑ i, balancedRest n S head i = head + S
+rowCeil_le_from_mul : ∀ (T b k : ℕ), 0 < b → T ≤ b * k → rowCeil T b ≤ k
+balancedHeightRows_spec : ∀ (n T : ℕ),
+  0 < n →
+    n + 1 ≤ T →
+      balancedHeightRows n T 0 = rowCeil T (n + 1) ∧
+        ∑ i, balancedHeightRows n T i = T ∧
+          ∀ (i : Fin (n + 1)), 0 < balancedHeightRows n T i ∧ balancedHeightRows n T i ≤ balancedHeightRows n T 0
+balancedPaymentRows_spec : ∀ (n j : ℕ),
+  0 < n →
+    j ≤ n →
+      balancedPaymentRows n j 0 = 0 ∧
+        ∑ i, balancedPaymentRows n j i = j * j ∧ ∀ (i : Fin (n + 1)), balancedPaymentRows n j i ≤ j
+'RectangularH3.DotFBWeighted.balancedSpread_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.DotFBWeighted.balancedSpread_le' depends on axioms: [propext, Quot.sound]
+'RectangularH3.DotFBWeighted.balancedSpread_pos' depends on axioms: [propext, Quot.sound]
+'RectangularH3.DotFBWeighted.balancedSpread_ge' depends on axioms: [propext, Quot.sound]
+'RectangularH3.DotFBWeighted.balancedRest_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.DotFBWeighted.rowCeil_le_from_mul' depends on axioms: [propext, Quot.sound]
+'RectangularH3.DotFBWeighted.balancedHeightRows_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.DotFBWeighted.balancedPaymentRows_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
