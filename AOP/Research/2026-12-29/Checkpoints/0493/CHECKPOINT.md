@@ -1,0 +1,3 @@
+# Checkpoint 0493
+
+### 0493 LANDMARK — FINAL actual uncapped shared-cycle fixed-core strict same-side noninteger low-degree q≥2,q<C,p≥C+1,p+q=M−1 BOTH true criticals, every compact strict angle with literal dense/graph/detector gates. No A/L cap, congruence or padding. Exact square special block local rank witnesses may use different stationary poles; intersect finite common opens, no simultaneous special poles, no cycle saturation. Opposite strict prior. Equality/bounded/seam gates remain distinct; integer p+q=M−2, q1, broader AOP open. Signed small-period nearest multiple synthesis and master delta1506 preserved (master pre-0493 candidate note superseded here). No Lean certification.
