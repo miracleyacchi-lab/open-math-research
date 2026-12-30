@@ -1,0 +1,51 @@
+# Actual short-bottom chains: many cokernel directions and partial pole maps
+
+30 December 2026 JST. Structural alternative for λ close1 when independent FULL raw pole maps are excessive. This proves physical control of many f-dimensional cokernels and partial cross images, with explicit selected-label and rank capacities. No complete critical rank/continuous near-half theorem from this file alone.
+
+## 1. Actual short and selected scalar rows
+
+Let c=K+w, w=K+f, K>0,f>0, d≥1. Set true short polynomial matrix (c×K)
+    G_s(t)=[H(t); B(t)], H(t)=t^{d+1} I_K + lower deg≤d, B(t) w×K deg≤d.
+Top leading space S_top=C^K. Long G_l(t) c×w has leading degree d+2 bottom I_w, top leading0, all lower coeffs deg≤d+1 arbitrary. Full square column-specific leading identity G=[G_s,G_l].
+
+Select m≤K actual label nodes t_i distinct, off all extra poles. Prescribe generic E_i: C^K→Poly_d jointly, requiring their top coefficient rows v_i∈(C^K)^* independent (generic as m≤K). Choose physical row b_i^T=(v_i,bottom_i) with bottom_i arbitrary independent. To impose actual divided linear map, solve
+    v_i H(t) + bottom_i B(t) = (t−t_i) E_i(t).
+The highest coefficient agrees because v_i was leading of E_i; all lower coefficients of H can be chosen independently to satisfy (v_i independent); B remains freely variable. Thus actual short E maps arbitrary jointly at these selected labels in a common affine fiber with unrestricted B. For each long column impose b_i^T G_l(t_i)=0 by adjusting the top constant vector (v_i independent), with bottom long coeffs unrestricted. This leaves a constant-rank affine incidence of coefficient matrices, selected E/nodes/bottom rows, irreducible on the open v_i independent.
+
+In this incidence det G simple roots is nonempty polynomial open: choose diagonal G with monic scalar short polynomials degree d+1, long degree d+2, selected b_i top distinct coordinate rows and bottom0, corresponding selected root t_i assigned to its short diagonal, all other roots distinct and disjoint from selected and extra poles. Actual E then the corresponding scalar quotient. B=0 at this ONE determinant witness is harmless. Therefore generic short/selected data admit simple determinant roots in compatible long fiber; later nonempty rank opens on B and long matrices will intersect this generic incidence. For det-simple G, the genuine left null roots provide all remaining primal labels; selected rows are actual unique null lines. Standard adjugate division and highest column degree using independent leading vectors prove exact right short interpolation kernel, no lower kernel, full primal B rank, as in earlier actual polynomial matrix sources. No separate assumption of arbitrary all-label E.
+
+## 2. Bottom evaluation annihilator stack and example
+
+Let ζ_1,...,ζ_L distinct base poles. Require B(ζ_l) full column rank K. Its left kernel W_l=ann im B(ζ_l) dim f. Choose a row basis ℓ_l of W_l (rational pivot chart). Consider linear evaluation map on bottom w-vector polynomials degree≤d+1:
+    Ev(v)=(ℓ_l v(ζ_l))_{l=1}^L.
+Claim generic B gives surjectivity if
+    L≤d(floor(K/f)+1)+2.
+Moreover one can prescribe an arbitrary FULL bottom vector value at any ONE extra pole ξ outside these base poles simultaneously with all base evaluations, provided the slightly stronger L≤d(floor(K/f)+1)+1. At one of the base poles itself, can prescribe full vector value consistent with its imposed ℓ_l quotient under the original +2 gate.
+
+Proof explicit B witness: split K into f balanced nonnegative integers k_j (sum K, min floor K/f), split bottom rows into corresponding f blocks of k_j+1. In each block choose columns e_s−t^d e_{s+1} for s=1,...,k_j (degree≤d), full column rank at every finite t. The block left kernel row ℓ(t)=(t^{d k_j},t^{d(k_j−1)},...,1) (check ℓ_s−t^dℓ_{s+1}=0). Thus scalar ℓ(t)v(t) as vector polynomial entries degree≤d+1 spans all univariate degrees 0..d k_j+d+1: monomial intervals [d q,d q+d+1] cover without gaps. Evaluation at distinct L poles onto if L≤d(k_j+1)+2 (Vandermonde), block independent. To prescribe a FULL vector at a distinct ξ, subtract its constant value and write remaining v(t)=(t−ξ)u(t), entries degree≤d. Then ℓ(t)u(t) spans degrees0..d k_j+d, so can prescribe L base values if L≤d(k_j+1)+1 (all factors ζ_l−ξ nonzero). At an existing base pole ξ=ζ_s its own quotient already determined by prescribed full vector, other L−1 evaluations need ≤d(k_j+1)+1, equivalent original +2. All blocks simultaneous. A zero-length block k_j=0 simply one left null coordinate, same degree span. These are exact matrix rank-open conditions for generic B and pole tuple, with one common B choice; for finitely many cross poles retain simultaneous by intersecting their opens. Pointwise finite rank of generic B can be included (rank-drop codim f+1>1, or use bidiag witness for finite collection); only pole ranks needed here.
+
+## 3. Actual desired cokernel dual subspaces at base poles
+
+At each base ζ_l choose any desired full-row f×w frame F_l (abstract, rank-open use). Impose the linear constraints on bottom long polynomial columns
+    ℓ_l G_{l,bottom}(ζ_l)=F_l.
+These are simultaneously solvable by §2 Ev, after subtract fixed leading monomials, independent of all top entries. Top constant corrections meet actual selected label null constraints without modifying them. For any one base pole, we may prescribe full G_long(ζ_l) values consistent with these constraints: bottom by augmented eval lemma, top arbitrary value at pole then adjust by (t−ζ_l) times constant top vector to satisfy selected labels (degree1≤d+1, t_i≠ζ_l). Thus choose invertible quotient basis at that pole meeting F_l constraints, since the ambient f covectors (0,ℓ_l) annihilate actual short G_s and independent, so they define f independent rows on ambient c-space quotient by im G_s; extend the prescribed full-row F_l coordinates to a complete basis. This witnesses invertibility of G(ζ_l). All L invertibility rank opens intersect common affine long coefficient constraints (with selected label equations); finite rank prescriptions can be special but nonzero minors persist.
+
+For true actual det-simple geometry, M_ζ=−bottom(G(ζ)^−1)|S_top. It is injective since B(ζ) full column rank ⇒ S_top∩im G_s(ζ)=0. Each ambient (0,ℓ_l) killing top and short has long coordinates (0,F_l). Hence F_l M_ζ_l=0, rows independent, and since w−K=f they are EXACT dual cokernel span. Thus generic desired cokernel frames can be prescribed jointly at many base poles, even if full independent raw maps not possible. For rank witnesses, it suffices choose any special F_l and achieve G invertible at poles (not necessarily simple det there): nonzero rank minor in unrestricted actual coefficient incidence persists and meets det-simple open from §1. Do not silently claim EVERY exact closed frame prescription admits simple determinant; rank-open release is the intended use.
+
+## 4. Partial cross map realization jointly with those cokernels
+
+Choose additional distinct cross poles ξ_j off all base/selected poles. Impose stronger §2 +1 gate for augmented bottom eval at any cross. At each cross choose target covector frame Λ_j∈Mat(u_j,w) full row rank and desired T_j∈Mat(u_j,K). Assume the concatenated rows of ALL T_j together with selected v_i are independent in C^K^*, so m+Σ_j u_j≤K. For each j choose ambient covectors a_j=(−T_j,L_j) with
+    L_j B(ξ_j)=T_j H(ξ_j).
+Possible since B full column rank K, independently row-wise. Then a_j G_s(ξ_j)=0. a_j rows independent because top T_j independent. Impose
+    a_j G_long(ξ_j)=Λ_j.
+These equations coexist exactly with all base bottom frame constraints: after selecting bottom coefficients solving them, adjust each top long column by a constant vector to arbitrarily satisfy all cross equations and m selected label constraints, because their top row covectors (−T_j,v_i) independent. Thus linear constraints surjective for arbitrary Λ_j and desired bases, with top/bottom polynomial degrees maintained.
+
+At any one base pole, prescribe full long value consistent with F_l as §3; adjust top remaining by (t−ζ_l) constant, all cross and selected nodes off it, so independence survives nonzero scalar factors. At any one cross pole, prescribe full bottom value using augmented Ev and full top value, both consistent with that cross's a_j G_long=Λ_j; then adjust top by (t−ξ_j) constant for other cross/selected equations (its own already satisfied). We can choose invertible quotient basis meeting its frame Λ_j because ambient a_j independent mod short and target Λ_j independent. Thus G invertible at all poles on common nonempty rank-open within compatible affine coefficient fiber.
+
+Exact cross relation when G(ξ_j) invertible:
+    Λ_j M_ξ_j = T_j.
+Indeed a_j=(0,Λ_j)G^-1 in full column coordinates since a_j kills short and a_j G_long=Λ_j, and take restriction to S_top with minus sign of M. This permits e.g. Λ_j a designated base cokernel frame and arbitrary independent response rows T_j on selected top-source subspaces, provided their combined top row independence (including selected v_i) is maintained. Again for desired downstream rank-open, witness at these special compatible polynomial matrices with extra-pole invertibility, then RELEASE all special frame and T equations into the common incidence and meet actual det-simple rank open; no claim arbitrary dependent exact prescriptions necessarily det-simple.
+
+## 5. Remaining use restrictions
+
+This is a genuine high-dimensional alternative when f≪K: base pole count up to d(floor K/f+1)+2, growing like d K/f, and cross partial-response total row capacity K−m; not limited to d+1 independent FULL maps or old (L−1)K≤A f. But selected-label freedom only at m≤K physical rows; and the independent cross rows requirement constrains common source consumption. Need an exact combined literal+moment rank construction exploiting coker/partial control (especially large unbounded pool or H-type partition) while preserving actual low ranks and all high literal rows. No new near-half interval, no proof of arbitrary source-transfer network claimed here.
