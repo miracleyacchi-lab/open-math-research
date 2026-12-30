@@ -1,0 +1,1 @@
+Actual strict, independent verbose K, separate exact type/axioms PASS for whole arbitrary-color physical shared leading chart. Only standard3. No whole colored receiver GridSpan or literal data claim. Next transport lint-only failed, unaccepted.

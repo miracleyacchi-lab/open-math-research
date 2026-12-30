@@ -1,0 +1,47 @@
+@RectangularH3.FA2039S.ColoredRouting2039.probeDest_iff : ∀ {a b r : ℕ}
+  {D : RectangularH3.FA2039S.OwnerSystem2039 a b r} (R : RectangularH3.FA2039S.ColoredRouting2039 D) (x : Fin a)
+  (p : D.Transfer), (R.probe x).dest p = x ↔ R.dest p = x
+'RectangularH3.FA2039S.ColoredRouting2039.probeDest_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RectangularH3.FA2039S.ColoredRouting2039.probeVel : ∀ {a b r : ℕ} {D : RectangularH3.FA2039S.OwnerSystem2039 a b r}
+  (R : RectangularH3.FA2039S.ColoredRouting2039 D) (x : Fin a) (u : Fin r), (R.probe x).vel u x = R.vel u x
+'RectangularH3.FA2039S.ColoredRouting2039.probeVel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RectangularH3.FA2039S.ColoredRouting2039.physicalLead_eq : ∀ {a b r : ℕ}
+  {D : RectangularH3.FA2039S.OwnerSystem2039 a b r} (R : RectangularH3.FA2039S.ColoredRouting2039 D) (N P : ℕ),
+  (∀ (u : Fin r), D.localK u < N) →
+    (∀ (u : Fin r), D.localQ u < P) →
+      ∀ (p : D.Transfer) (q : D.Pair),
+        RectangularH3.FA2039S.cofactorIndexSupport2039 D.src D.q0 D.qs q p →
+          ∀ (x : Fin a),
+            RectangularH3.FA2039S.packetLeadRow2039 D.owner D.next D.l D.u D.group (D.alpha N) (D.beta N P) (D.scaleA N)
+                (D.scaleB N P) R.vel x q p =
+              if x = R.dest p then if D.transferMask p (D.l q) = true then ↑(D.sign p) else 0 else 0
+'RectangularH3.FA2039S.ColoredRouting2039.physicalLead_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RectangularH3.FA2039S.ColoredRouting2039.chart_lead : ∀ {a b r : ℕ} {D : RectangularH3.FA2039S.OwnerSystem2039 a b r}
+  (R : RectangularH3.FA2039S.ColoredRouting2039 D) (c : ℕ) (p : D.Transfer) (q : D.Pair),
+  RectangularH3.FA2039S.cofactorIndexSupport2039 D.src D.q0 D.qs q p →
+    ∀ (x : Fin a),
+      (R.chart c).lead x q p = if x = R.dest p then if D.transferMask p (D.l q) = true then ↑(D.sign p) else 0 else 0
+'RectangularH3.FA2039S.ColoredRouting2039.chart_lead' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RectangularH3.FA2039S.ColoredRouting2039.probeSrc : ∀ {a b r : ℕ} {D : RectangularH3.FA2039S.OwnerSystem2039 a b r}
+  (R : RectangularH3.FA2039S.ColoredRouting2039 D) (x : Fin a) (p : D.Transfer) (i : Fin b),
+  (R.probe x).src p i = D.src p i
+'RectangularH3.FA2039S.ColoredRouting2039.probeSrc' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RectangularH3.FA2039S.ColoredRouting2039.probeQ0 : ∀ {a b r : ℕ} {D : RectangularH3.FA2039S.OwnerSystem2039 a b r}
+  (R : RectangularH3.FA2039S.ColoredRouting2039 D) (x : Fin a) (p : D.Transfer), (R.probe x).q0 p = D.q0 p
+'RectangularH3.FA2039S.ColoredRouting2039.probeQ0' depends on axioms: [propext, Quot.sound]
+@RectangularH3.FA2039S.ColoredRouting2039.probeQs : ∀ {a b r : ℕ} {D : RectangularH3.FA2039S.OwnerSystem2039 a b r}
+  (R : RectangularH3.FA2039S.ColoredRouting2039 D) (x : Fin a) (p : D.Transfer) (i : Fin b),
+  (R.probe x).qs p i = D.qs p i
+'RectangularH3.FA2039S.ColoredRouting2039.probeQs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RectangularH3.FA2039S.ColoredRouting2039.probeSupport : ∀ {a b r : ℕ} {D : RectangularH3.FA2039S.OwnerSystem2039 a b r}
+  (R : RectangularH3.FA2039S.ColoredRouting2039 D) (x : Fin a) (p : D.Transfer) (q : D.Pair),
+  RectangularH3.FA2039S.cofactorIndexSupport2039 D.src D.q0 D.qs q p →
+    RectangularH3.FA2039S.cofactorIndexSupport2039 (R.probe x).src (R.probe x).q0 (R.probe x).qs q p
+'RectangularH3.FA2039S.ColoredRouting2039.probeSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RectangularH3.FA2039S.ColoredRouting2039.probeBasis : ∀ {a b r : ℕ} {D : RectangularH3.FA2039S.OwnerSystem2039 a b r}
+  (R : RectangularH3.FA2039S.ColoredRouting2039 D) (x : Fin a) (p : D.Transfer) (i : Fin b),
+  (R.probe x).basis p i = D.basis p i
+'RectangularH3.FA2039S.ColoredRouting2039.probeBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RectangularH3.FA2039S.ColoredRouting2039.srcOwnRead : ∀ {a b r : ℕ} (S : RectangularH3.FA2039S.OwnerSystem2039 a b r)
+  (p : S.Transfer) (i : Fin b), S.src p i = true ↔ S.owner (S.basis p i) = S.owner (S.evalMark p)
+'RectangularH3.FA2039S.ColoredRouting2039.srcOwnRead' depends on axioms: [propext, Classical.choice, Quot.sound]
