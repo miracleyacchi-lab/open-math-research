@@ -1,0 +1,5 @@
+import QRActualNativeGridOfOrbit2039
+#check @RectangularH3.DotFiniteNarrow2039.qrNativeSummedRecordOfOrbit2039
+#check @RectangularH3.DotFiniteNarrow2039.grid_of_qr_native_orbit2039
+#print axioms RectangularH3.DotFiniteNarrow2039.qrNativeSummedRecordOfOrbit2039
+#print axioms RectangularH3.DotFiniteNarrow2039.grid_of_qr_native_orbit2039

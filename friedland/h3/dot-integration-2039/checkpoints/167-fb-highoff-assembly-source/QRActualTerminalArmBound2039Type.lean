@@ -1,0 +1,3 @@
+import QRActualTerminalArmBound2039
+#check @FAHall2039.qrTerminalOwnerArmBound2039
+#print axioms FAHall2039.qrTerminalOwnerArmBound2039

@@ -1,0 +1,11 @@
+import QRActualHighOffTerminalReindexV4_2039
+#check @RectangularH3.PaperPencil.qrHighOffPairEquiv2039
+#check @RectangularH3.PaperPencil.qrHighOffSumReindex2039
+#check @RectangularH3.PaperPencil.qrMarkedTerminalOfRaw2039
+#check @RectangularH3.PaperPencil.qrHighOffTerminalOverlapCap2039
+#check @RectangularH3.PaperPencil.qrHighOffTerminalOverlapCapKt2039
+#print axioms RectangularH3.PaperPencil.qrHighOffPairEquiv2039
+#print axioms RectangularH3.PaperPencil.qrHighOffSumReindex2039
+#print axioms RectangularH3.PaperPencil.qrMarkedTerminalOfRaw2039
+#print axioms RectangularH3.PaperPencil.qrHighOffTerminalOverlapCap2039
+#print axioms RectangularH3.PaperPencil.qrHighOffTerminalOverlapCapKt2039
