@@ -1,4 +1,4 @@
-# Checkpoint 0618
+# Checkpoint 0619
 
-### 0618 — Explicit uniform high-degree M−2 adjacent rank size theorem
-Actual core ambient M, projective C+1,C>=2, literal p+q=M−2 and P,Q>=C+1, min macro axes>=100M^6. Exhaustive exact phase arithmetic and finite graph reserve counts, previous accepted geometric proofs and GF7 exceptions. Each adjacent rank separately under its literal gate; both imply all-rank, no claim other degree phases or general AOP/Lean.
+### 0619 — Actual ternary selected axis one-high two-low cube transfer
+For (3,a,b,c), 162<=a<=b<=c<=ab/2, exact adjacent ranks p≡1 mod3 using actual opposite-low cube relation, full incidence and shared rank opens, balanced 3-core prior. General exact gate. p≡2 mod3 still pending standalone proof. No Lean.
