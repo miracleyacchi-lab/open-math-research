@@ -1,0 +1,6 @@
+import FAV24SpecialBlockAdjugateV22039
+open RectangularH3.FA2039S
+#check @deletedPair_globalCancel2039
+#print axioms deletedPair_globalCancel2039
+#check @fromCols_scaledSpecial_surj2039
+#print axioms fromCols_scaledSpecial_surj2039

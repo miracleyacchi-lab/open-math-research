@@ -1,0 +1,36 @@
+{
+  "status": "Source-only six-color ordinary probe exact term gate transport, identical original actual binary proof per recipient and one global chart. Open BigOperators, literal localPos bound, avoid redundant same-if rewrites, explicit exact seatsAtOK predecessor proposition congrArg already kernel accepted in scalar base bridge. Same physical data/owner/labels/destinations/gates. No check or coverage.",
+  "modules": [
+    {
+      "old": "FAV24ColoredProbe2039.lean",
+      "oldSHA": "ca45cfbe0570c30e600b35afca755e88b890254062e1e42900f31be1d417daff",
+      "new": "FAV24ColoredProbeV22039.lean",
+      "newSHA": "91fdc103d96e9cd6f4178baece1095f9dd4c4942298f327d3df43b8b3df4c878",
+      "imports": [
+        "import FAV24SymbolicChart2039",
+        "import FAV24ColorBits2039"
+      ]
+    },
+    {
+      "old": "FAV24ColoredReceiverProbeV152039.lean",
+      "oldSHA": "1ad4a9dfd62c88da29118ff126acd6aeb17523a118362cdef3d51d3bc4c7d0d7",
+      "new": "FAV24ColoredReceiverProbeV162039.lean",
+      "newSHA": "7738cfbb9072bf019261bf4e0498c87fe314f5dbd268718e161953ba3b85720e",
+      "imports": [
+        "import FAV24ColoredProbeV22039",
+        "import FAV24OwnerRawPlanV152039"
+      ]
+    },
+    {
+      "old": "FAV24ScalarColorTableBridgeV162039.lean",
+      "oldSHA": "14a53c81339c84a3ff738ff93bfedcdecadb58f04ada6759728b5d355dfc9b7c",
+      "new": "FAV24ScalarColorTableBridgeV172039.lean",
+      "newSHA": "2f52f8b36ed667d8bed73b53b4625b6ae5831933f214fc6766c1eff53a7e2b6b",
+      "imports": [
+        "import FAV24ScalarColorTableV22039",
+        "import FAV24ScalarPacketTableBridgeV162039",
+        "import FAV24ColoredReceiverProbeV162039"
+      ]
+    }
+  ]
+}

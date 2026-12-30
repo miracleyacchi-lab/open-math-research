@@ -1,0 +1,6 @@
+import FAV24HybridSpecialGrid2039
+open RectangularH3.FA2039S
+#check @fromCols_assoc_surj2039
+#print axioms fromCols_assoc_surj2039
+#check @grid_of_hybrid_special_chart2039
+#print axioms grid_of_hybrid_special_chart2039
