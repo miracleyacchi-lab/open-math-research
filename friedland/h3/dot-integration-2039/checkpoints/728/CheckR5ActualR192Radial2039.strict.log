@@ -1,0 +1,11 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M3350 -DwarningAsError=true -Ddebug.skipKernelTC=false -o CheckR5ActualR192Radial2039.olean CheckR5ActualR192Radial2039.lean
+FACombo.R5.R5ActualR1922039.prime192 : Nat.Prime 1009
+'FACombo.R5.R5ActualR1922039.prime192' depends on axioms: [propext, Classical.choice, Quot.sound]
+FACombo.R5.R5ActualR1922039.radialPhysical :
+  markData.selectedRadial radialSel = FACombo.R5.R5Packedr192_radialRREF2039.data.R 162 81 1009
+'FACombo.R5.R5ActualR1922039.radialPhysical' depends on axioms: [propext, Classical.choice, Quot.sound]
+FACombo.R5.R5ActualR1922039.radialProduct : radialInv * markData.selectedRadial radialSel = radialReduced
+'FACombo.R5.R5ActualR1922039.radialProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+FACombo.R5.R5ActualR1922039.radialW_eq : radialChart.W = radialW
+'FACombo.R5.R5ActualR1922039.radialW_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=0 elapsed_s=2.406 peak_rss_kib=2561936 proc_sample_kib=2548688 rusage_peak_kib=2561936 user_s=1.601 system_s=0.675
