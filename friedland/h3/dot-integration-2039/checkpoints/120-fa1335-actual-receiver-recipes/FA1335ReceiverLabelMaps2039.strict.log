@@ -1,0 +1,41 @@
+FA1335ReceiverLabelMaps2039.lean:78:6: error: 'change' tactic failed, pattern
+  reserveLabel g v ≠ labelFn g (Sum.inl w)
+is not definitionally equal to target
+  reserveLabel g v ≠
+    {
+        toFun := fun j =>
+          Sum.elim (fun x => (labels g) (Sum.inl x)) (fun x => (labels g) (Sum.inr ⟨0, x⟩)) (finSumFinEquiv.symm j),
+        inj' := ⋯ }
+      j
+FA1335ReceiverLabelMaps2039.lean:86:6: error: 'change' tactic failed, pattern
+  reserveLabel g v ≠ labelFn g (Sum.inr ⟨0, w⟩)
+is not definitionally equal to target
+  reserveLabel g v ≠
+    {
+        toFun := fun j =>
+          Sum.elim (fun x => (labels g) (Sum.inl x)) (fun x => (labels g) (Sum.inr ⟨0, x⟩)) (finSumFinEquiv.symm j),
+        inj' := ⋯ }
+      j
+FA1335ReceiverLabelMaps2039.lean:97:6: error: 'change' tactic failed, pattern
+  fillLabel g v ≠ ownerLabel ⟨g, w⟩
+is not definitionally equal to target
+  fillLabel g v ≠
+    {
+        toFun := fun j =>
+          Sum.elim (fun x => (labels g) (Sum.inl x)) (fun x => (labels g) (Sum.inr ⟨0, x⟩)) (finSumFinEquiv.symm j),
+        inj' := ⋯ }
+      j
+FA1335ReceiverLabelMaps2039.lean:100:6: error: 'change' tactic failed, pattern
+  fillLabel g v ≠ ownerLabel ⟨reverseTag g 0, w⟩
+is not definitionally equal to target
+  fillLabel g v ≠
+    {
+        toFun := fun j =>
+          Sum.elim (fun x => (labels g) (Sum.inl x)) (fun x => (labels g) (Sum.inr ⟨0, x⟩)) (finSumFinEquiv.symm j),
+        inj' := ⋯ }
+      j
+'RectangularH3.FAActual13352039.labelFn_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FAActual13352039.labelFn_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FAActual13352039.placedFn_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FAActual13352039.reserveOwnerCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FAActual13352039.placedOutside' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

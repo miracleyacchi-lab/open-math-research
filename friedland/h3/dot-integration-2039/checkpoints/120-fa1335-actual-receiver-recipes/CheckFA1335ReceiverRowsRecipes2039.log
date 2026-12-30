@@ -1,0 +1,37 @@
+@castRowEquiv_eq2039 : ∀ {n k d n' k' d' : ℕ} (hn : n = n') (hk : k = k') (hd : d = d') (e : Fin k' ⊕ Fin d' ≃ Fin n')
+  (x : Fin k ⊕ Fin d), Fin.cast hn ((castRowEquiv2039 hn hk hd e) x) = e (Sum.map (Fin.cast hk) (Fin.cast hd) x)
+EinjAll : ∀ (g : FAHall2039.FAFullPacket1335.Owner) (i : Fin 11) (j : Fin (FAHall2039.FAFullPacket1335.ell g))
+  (w : Fin (n g i j)) (x y : Fin (ks g i) ⊕ Fin (dk g i)), Efn g i j w x = Efn g i j w y → x = y
+EsurjAll : ∀ (g : FAHall2039.FAFullPacket1335.Owner) (i : Fin 11) (j : Fin (FAHall2039.FAFullPacket1335.ell g))
+  (w : Fin (n g i j)) (v : Fin (m g i.succ)), ∃ x, Efn g i j w x = v
+rowDPositive : ∀ (g : FAHall2039.FAFullPacket1335.Owner) (i : Fin 11), 0 < dk g i
+transferPivotExact : ∀ (g : FAHall2039.FAFullPacket1335.Owner) (i : Fin 11)
+  (j : Fin (FAHall2039.FAFullPacket1335.ell g)) (w : Fin (n g i j)),
+  rowTransferNat g i j w ≠ 0 → Efn g i j w (Sum.inr (rowSel g i j w)) = rowPivot g i j w
+rowPivotExact : ∀ (g : FAHall2039.FAFullPacket1335.Owner) (i : Fin 11) (j : Fin (FAHall2039.FAFullPacket1335.ell g))
+  (w : Fin (n g i j)), (rows g i j w).pivot = rowPivot g i j w
+pivotInvExact : ∀ (g : FAHall2039.FAFullPacket1335.Owner) (i : Fin 11) (j : Fin (FAHall2039.FAFullPacket1335.ell g))
+  (w : Fin (n g i j)), pivotInv g i j (rowPivot g i j w) = ↑w
+rowPivotsUnique : ∀ (g : FAHall2039.FAFullPacket1335.Owner) (i : Fin 11) (j : Fin (FAHall2039.FAFullPacket1335.ell g))
+  (x y : Fin (n g i j)), rowPivot g i j x = rowPivot g i j y → x = y
+rowPivotInj : ∀ (g : FAHall2039.FAFullPacket1335.Owner) (i : Fin 11) (j : Fin (FAHall2039.FAFullPacket1335.ell g)),
+  Function.Injective fun w => (rows g i j w).pivot
+actualMaskPivot : ∀ (g : FAHall2039.FAFullPacket1335.Owner) (i : Fin 11) (j : Fin (FAHall2039.FAFullPacket1335.ell g))
+  (w : Fin (n g i j)), rowKind g i j w = true → rowMask g i j w (Efn g i j w (Sum.inr (rowSel g i j w))) = true
+actualMaskComp : ∀ (g : FAHall2039.FAFullPacket1335.Owner) (i : Fin 11) (j : Fin (FAHall2039.FAFullPacket1335.ell g))
+  (w v : Fin (n g i j)),
+  rowKind g i j w = true → rowMask g i j w (rowPivot g i j v) = true → ∃ x, rowPivot g i j v = Efn g i j w (Sum.inr x)
+rowCompatible : ∀ (g : FAHall2039.FAFullPacket1335.Owner) (i : Fin 11) (j : Fin (FAHall2039.FAFullPacket1335.ell g))
+  (w v : Fin (n g i j)), (rows g i j w).compatible (rows g i j v).pivot
+'RectangularH3.FAActual13352039.castRowEquiv_eq2039' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.EinjAll' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.EsurjAll' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.rowDPositive' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.transferPivotExact' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.rowPivotExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FAActual13352039.pivotInvExact' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.rowPivotsUnique' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.rowPivotInj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FAActual13352039.actualMaskPivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FAActual13352039.actualMaskComp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FAActual13352039.rowCompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
