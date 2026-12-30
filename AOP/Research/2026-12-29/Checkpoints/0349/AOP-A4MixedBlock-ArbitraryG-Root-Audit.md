@@ -1,0 +1,2 @@
+# Independent A4 finite exact rank replay
+30 Dec 2026 10:24 JST. Root reconstructed all 99 exact finite cases from literal generator and performed independent JS mod1009 elimination using actual owner/fiber columns. All 99 return full column rank. Char0 finite local templates only; no global arbitrary aspect inference.
