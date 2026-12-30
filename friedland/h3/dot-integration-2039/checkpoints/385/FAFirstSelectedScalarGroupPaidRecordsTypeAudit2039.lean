@@ -1,0 +1,14 @@
+import FAFirstSelectedScalarGroupPaidRecords2039
+open RectangularH3.DotFiniteNarrow2039
+#check @faFirstScalarAllValid2039
+#check @faFirstScalarPaidRecord2039
+#check @faFirstGroupAllValid2039
+#check @faFirstGroupPaidRecord2039
+#check @faFirstScalarExactGridCover2039
+#check @faFirstGroupExactGridCover2039
+#print axioms faFirstScalarAllValid2039
+#print axioms faFirstScalarPaidRecord2039
+#print axioms faFirstGroupAllValid2039
+#print axioms faFirstGroupPaidRecord2039
+#print axioms faFirstScalarExactGridCover2039
+#print axioms faFirstGroupExactGridCover2039
