@@ -1,0 +1,4 @@
+import FBActualAmbientOrbitClosureReadP1V10_2039
+open RectangularH3.PaperPencil
+#check @fbActualAffineData_P1
+#print axioms fbActualAffineData_P1
