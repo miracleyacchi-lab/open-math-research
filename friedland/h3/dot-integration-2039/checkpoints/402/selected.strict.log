@@ -1,0 +1,104 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4800 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 --run /workspace/scratch/2ad3bf610b58/h3-dot-fa-graft2039/BuildSelectedFA1335Diagnostic2039.lean SelectedActualFADirectDeltaStage0012039 /workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa-direct-delta-selected-stage001-2039-v1/roots.txt /workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa-direct-delta-selected-stage001-2039-v1/providers.absolute.txt /workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa-direct-delta-selected-stage001-2039-v1/imports.txt /workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa-direct-delta-selected-stage001-2039-v1/external-names.txt /workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa-direct-delta-selected-stage001-2039-v1/expected-new.txt /workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa-direct-delta-selected-stage001-2039-v1/generated-extras.txt
+STANDARD/APPROVED SELECTED IMPORTS 51
+EXTERNAL NAME PREFLIGHT total=144 present=144 missing=0
+RAW CANDIDATES 86, roots 2
+PREFLIGHT selected=47 actual_imported=208 missing=0
+STAGE EXACT PREFLIGHT expected=47 generated_extras=3 normalized_unique=50
+CHOSEN RAW RectangularH3.FA2039S.RawOwnerPlan2039.packingDirect._proof_3 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24DirectSeatPlanV162039.olean)
+CHOSEN RAW RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.grid_of_direct_row : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableBridgeV182039.olean)
+CHOSEN RAW RectangularH3.FA2039S.RawOwnerPlan2039.grid_of_direct_owner_plan : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24DirectSeatPlanV162039.olean)
+CHOSEN RAW RectangularH3.FA2039S.RawOwnerPlan2039.RawDirectReceiverGate.fit : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24DirectSeatPlanV162039.olean)
+CHOSEN RAW RectangularH3.FA2039S.RawOwnerPlan2039.packingDirect._proof_4 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24DirectSeatPlanV162039.olean)
+CHOSEN RAW RectangularH3.FA2039S.RawOwnerPlan2039.packingDirect._proof_5 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24DirectSeatPlanV162039.olean)
+CHOSEN RAW RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Donor.mk : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean)
+CHOSEN RAW RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.instInhabitedPacket.default : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean)
+CHOSEN RAW RectangularH3.FA2039S.paddedWeight_actualAssignment2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24DirectSeatPlanV162039.olean)
+CHOSEN RAW RectangularH3.FA2039S.RawOwnerPlan2039.packingDirect._proof_1 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24DirectSeatPlanV162039.olean)
+CHOSEN RAW RectangularH3.FA2039S.RawOwnerPlan2039.RawDirectReceiverGate.mk : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24DirectSeatPlanV162039.olean)
+CHOSEN RAW RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.instInhabitedDonor.default : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean)
+CHOSEN RAW RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Donor : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean)
+CHOSEN RAW RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.packet : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean)
+CHOSEN RAW RectangularH3.FA2039S.RawOwnerPlan2039.packingDirect._proof_2 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24DirectSeatPlanV162039.olean)
+CHOSEN RAW RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.seatNat : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean)
+CHOSEN RAW RectangularH3.FA2039S.RawOwnerPlan2039.RawDirectReceiverGate.assign : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24DirectSeatPlanV162039.olean)
+CHOSEN RAW RectangularH3.FA2039S.RawOwnerPlan2039.packingDirect : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24DirectSeatPlanV162039.olean)
+CHOSEN RAW RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.donor : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean)
+CHOSEN RAW RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Packet.seatA : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean)
+CHOSEN RAW RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.valid : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean)
+CHOSEN RAW RectangularH3.FA2039S.RawOwnerPlan2039.RawDirectReceiverGate.weightCap : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24DirectSeatPlanV162039.olean)
+CHOSEN RAW RectangularH3.FA2039S.seatEmbeddingPermutation2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24SeatEmbeddingPermutation2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Donor.d : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean)
+CHOSEN RAW RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.raw : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean)
+CHOSEN RAW RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Donor.M : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean)
+CHOSEN RAW RectangularH3.FA2039S.RawOwnerPlan2039.RawDirectReceiverGate.fixedBound : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24DirectSeatPlanV162039.olean)
+CHOSEN RAW RectangularH3.FA2039S.RawOwnerPlan2039.RawDirectReceiverGate.cap : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24DirectSeatPlanV162039.olean)
+CHOSEN RAW RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Packet : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean)
+CHOSEN RAW RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Donor.groups : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean)
+CHOSEN RAW RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Packet.mask : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean)
+CHOSEN RAW RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Packet.seatB : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean)
+CHOSEN RAW RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Packet.mk : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean)
+CHOSEN RAW RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.instDecidableDirectSeatsOK : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean)
+CHOSEN RAW RectangularH3.FA2039S.RawOwnerPlan2039.RawDirectReceiverGate.maxArm : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24DirectSeatPlanV162039.olean)
+CHOSEN RAW RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.directSeatsOK : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean)
+CHOSEN RAW RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.instDecidableValid : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean)
+CHOSEN RAW RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.check_sound : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean)
+CHOSEN RAW RectangularH3.FA2039S.RawOwnerPlan2039.RawDirectReceiverGate.sizes : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24DirectSeatPlanV162039.olean)
+CHOSEN RAW RectangularH3.FA2039S.RawOwnerPlan2039.RawDirectReceiverGate.enough : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24DirectSeatPlanV162039.olean)
+CHOSEN RAW RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.instInhabitedDonor : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean)
+CHOSEN RAW RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Packet.k : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean)
+CHOSEN RAW RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.instInhabitedPacket : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean)
+CHOSEN RAW RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Packet.q : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean)
+CHOSEN RAW RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.check : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean)
+CHOSEN RAW RectangularH3.FA2039S.RawOwnerPlan2039.RawDirectReceiverGate : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24DirectSeatPlanV162039.olean)
+CHOSEN RAW RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Packet.n : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ScalarDirectTableV22039.olean)
+ROOT RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.grid_of_direct_row
+verified RectangularH3.FA2039S.RawOwnerPlan2039.RawDirectReceiverGate
+verified RectangularH3.FA2039S.RawOwnerPlan2039.RawDirectReceiverGate.fit
+verified RectangularH3.FA2039S.RawOwnerPlan2039.packingDirect._proof_3
+verified RectangularH3.FA2039S.paddedWeight_actualAssignment2039
+verified RectangularH3.FA2039S.RawOwnerPlan2039.RawDirectReceiverGate.assign
+verified RectangularH3.FA2039S.seatEmbeddingPermutation2039
+verified RectangularH3.FA2039S.RawOwnerPlan2039.RawDirectReceiverGate.cap
+verified RectangularH3.FA2039S.RawOwnerPlan2039.RawDirectReceiverGate.maxArm
+verified RectangularH3.FA2039S.RawOwnerPlan2039.packingDirect._proof_4
+verified RectangularH3.FA2039S.RawOwnerPlan2039.RawDirectReceiverGate.enough
+verified RectangularH3.FA2039S.RawOwnerPlan2039.packingDirect._proof_5
+verified RectangularH3.FA2039S.RawOwnerPlan2039.RawDirectReceiverGate.sizes
+verified RectangularH3.FA2039S.RawOwnerPlan2039.packingDirect._proof_1
+verified RectangularH3.FA2039S.RawOwnerPlan2039.RawDirectReceiverGate.weightCap
+verified RectangularH3.FA2039S.RawOwnerPlan2039.packingDirect._proof_2
+verified RectangularH3.FA2039S.RawOwnerPlan2039.RawDirectReceiverGate.fixedBound
+verified RectangularH3.FA2039S.RawOwnerPlan2039.packingDirect
+verified RectangularH3.FA2039S.RawOwnerPlan2039.grid_of_direct_owner_plan
+verified RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Packet
+verified RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Donor
+verified RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.instInhabitedDonor.default
+verified RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.instInhabitedDonor
+verified RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.donor
+verified RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Donor.groups
+verified RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.instInhabitedPacket.default
+verified RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.instInhabitedPacket
+verified RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.packet
+verified RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Packet.seatA
+verified RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Donor.d
+verified RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Donor.M
+verified RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Packet.mask
+verified RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Packet.k
+verified RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Packet.q
+verified RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.raw
+verified RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Packet.seatB
+verified RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.seatNat
+verified RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.directSeatsOK
+verified RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Packet.n
+verified RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.valid
+verified RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.grid_of_direct_row
+ROOT RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.check_sound
+verified RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.instDecidableDirectSeatsOK
+verified RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.instDecidableValid
+verified RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.check
+verified RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.check_sound
+STAGE EXACT POSTCHECK expected=47 generated_extras=3
+AXIOMS RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.grid_of_direct_row #[propext, Classical.choice, Quot.sound]
+AXIOMS RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.check_sound #[propext, Classical.choice, Quot.sound]
+MODULE SAVED SelectedActualFADirectDeltaStage0012039; independent K required, no new mathematical closure.
+monitored_exit=0 elapsed_s=8.038 peak_rss_kib=3720156 proc_sample_kib=3720156 rusage_peak_kib=3720156 user_s=4.734 system_s=3.148
