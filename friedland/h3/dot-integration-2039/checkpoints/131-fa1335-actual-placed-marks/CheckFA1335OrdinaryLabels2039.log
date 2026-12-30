@@ -1,0 +1,5 @@
+ordinaryLabel : ∀ (g : FAHall2039.FAFullPacket1335.Owner) (i : Fin 11) (j : Fin (FAHall2039.FAFullPacket1335.ell g))
+  (w : Fin (n g i j)),
+  rowTransferNat g i j w = 0 →
+    FAHall2039.FAFullPacket1335.ownerLabel ⟨reverseTag g i.succ, rowPivot g i j w⟩ = rowEval g i j w
+'RectangularH3.FAActual13352039.ordinaryLabel' depends on axioms: [propext, Classical.choice, Quot.sound]

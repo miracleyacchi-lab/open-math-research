@@ -1,0 +1,21 @@
+rawReservedOwnerBound : ∀ (g : FAHall2039.FAFullPacket1335.Owner) (i : Fin 11)
+  (j : Fin (FAHall2039.FAFullPacket1335.ell g)) (w : Fin (n g i j)),
+  rowReserved g i j w = true → rowReservedOwner g i j w < RectangularH3.FAActual13352039.a
+rawReservedGroupBound : ∀ (g : FAHall2039.FAFullPacket1335.Owner) (i : Fin 11)
+  (j : Fin (FAHall2039.FAFullPacket1335.ell g)) (w : Fin (n g i j)) (h : rowReserved g i j w = true),
+  rowReservedGroup g i j w < FAHall2039.FAFullPacket1335.ng (rowROwner g i j w h)
+rowActive : ∀ (g : FAHall2039.FAFullPacket1335.Owner) (i : Fin 11) (j : Fin (FAHall2039.FAFullPacket1335.ell g))
+  (w : Fin (n g i j)) (h : rowReserved g i j w = true),
+  FAHall2039.FAFullPacket1335.active g (rowRGroup g i j w h) = true
+rowReservedPos : ∀ (g : FAHall2039.FAFullPacket1335.Owner) (i : Fin 11) (j : Fin (FAHall2039.FAFullPacket1335.ell g))
+  (w : Fin (n g i j)) (h : rowReserved g i j w = true),
+  rowSitePos g i j w < FAHall2039.FAFullPacket1335.p (rowRGroup g i j w h).fst (rowRGroup g i j w h).snd
+rowFillerPos : ∀ (g : FAHall2039.FAFullPacket1335.Owner) (i : Fin 11) (j : Fin (FAHall2039.FAFullPacket1335.ell g))
+  (w : Fin (n g i j)),
+  rowReserved g i j w = false →
+    rowSitePos g i j w < FAHall2039.FAFullPacket1335.K g - FAHall2039.FAFullPacket1335.loadLiteral g j
+'RectangularH3.FAActual13352039.rawReservedOwnerBound' does not depend on any axioms
+'RectangularH3.FAActual13352039.rawReservedGroupBound' does not depend on any axioms
+'RectangularH3.FAActual13352039.rowActive' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.rowReservedPos' does not depend on any axioms
+'RectangularH3.FAActual13352039.rowFillerPos' does not depend on any axioms
