@@ -641,3 +641,7 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0467 66329a66104a58b94ede43cf926305e827d6f610 24/24 exact; 0468 
 ### 0468 — FINAL independent mathematical PASS favorable low-q complete HH + all critical rank assembly q<C≤2q−2,p≥C+1, strict E/m≥1+η,k−E≥ηa,p−3−ρ≥η, all degree counts linear, actual oriented compact graph; not expanded scope yet. FINAL independent root PASS true A2,n≥5 FLOOR all compact λ>3/2 via actual d0 grouped disjoint residual, generic high strict one-short and moment-only base. Upper only under own finite t>P or prior strict PAPER ceiling, not new all signs. FINAL exact rounded typed-base arithmetic for moving integer h≥H0(a,n), n≥3,A≥2; bounded affine offset residual only in this approach. No full AOP.
 
+
+- 0468 ee8c9df78caedfb52930020819c5a11279ccafa9 26/26 exact; 0469 
+### 0469 — FINAL independent mathematical PASS expanded actual low-q color-cycle full both criticals, strict compact q<C≤2q−2,p≥C+1,p+q=M−1,k−E≥ηa (orientation ρ<p/q), all four degree counts linear. Removes prior E/m>1 and whole-palette gate; actual single-target exact HL paths, graph connectivity, finite ε,t=0 selectors and complete row quotas. No reverse orientation/seam/D=q−1. Fixed product-Cauchy local robustness, σ1 k2 paired marker, balanced-B intermediate scale improvement frozen candidates pending audit.
+
