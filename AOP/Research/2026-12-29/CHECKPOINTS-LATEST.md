@@ -323,3 +323,7 @@ Independent full exact 18 target actual GF251 minors for all 13 residual square 
 - 0628 cfe4bf8ee41d678d04cd33be21c446b53baab538 28/28 exact; 0629
 ### 0629 — Longer aspect arbitrary d and many actual axes hyperrectangle path
 All (d,a,b,c),3<=d<=a,a>=162,c<=ab/3 all ranks; d<=16 c<=ab/2, other arbitrary d individual adjacent endpoint gates. Separate any fixed number h of actual axes u_j+1 (u_j>=2), product M, compact(M,2M) with true path modular corners and moving inner seams. No universal AOP or Lean.
+
+- 0629 63d78343a577bcd92c6134112882db2fefa0659d 18/18 exact; 0630
+### 0630 — Actual small-remainder Plücker span and viable low-P S0 lower
+Both dual normal and primal output exact exterior-power rank transfer for small remainder gates at arbitrary denominator. Separately all viable lowP S0 lower arithmetic (no conditional slot allocation) using actual prior graph; hidden regimes/upper remain. No Lean.
