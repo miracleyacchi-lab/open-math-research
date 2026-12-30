@@ -1,0 +1,17 @@
+@actual_polynomial_frame_basis : ∀ {K : Type u_1} [inst : Field K] {R : Type u_2} {E : Type u_3} {J : Type u_4}
+  [inst_1 : Fintype R] [inst_2 : Fintype E] [inst_3 : DecidableEq R] [inst_4 : DecidableEq E]
+  (M : Matrix (R ⊕ E) (R ⊕ E) (Polynomial K)) (H : Matrix E (R ⊕ E) (Polynomial K))
+  (P : Matrix (R ⊕ E) J (Polynomial K)),
+  (∀ (e : E) (r : R), H e (Sum.inl r) = 0) →
+    ∀ (t : K),
+      Polynomial.eval t M.det ≠ 0 →
+        Polynomial.eval t (H.submatrix id Sum.inr).det ≠ 0 →
+          have Rad := (M.map ⇑(Polynomial.evalRingHom t)).transpose.submatrix Sum.inl id;
+          have V := (P.map ⇑(Polynomial.evalRingHom t)).transpose;
+          ∃ N,
+            Function.Surjective Rad.mulVec ∧
+              Function.Injective N.mulVec ∧
+                N.mulVecLin.range = Rad.mulVecLin.ker ∧
+                  ∀ (j : J) (e : E),
+                    (V * N) j e = Polynomial.eval t ((H * M.adjugate * P) e j) / Polynomial.eval t M.det
+'RectangularH3.FBOriginalV24.actual_polynomial_frame_basis' depends on axioms: [propext, Classical.choice, Quot.sound]

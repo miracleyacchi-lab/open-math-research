@@ -1,0 +1,28 @@
+@physicalCombinedG_fixed : ∀ {K : Type u_1} {Mark : Type u_2} {R : Type u_3} {B : Type u_4} {A : Type u_5}
+  {D : Type u_6} {E : Type u_7} [inst : CommRing K] [inst_1 : DecidableEq Mark] (ax : Mark ⊕ R ≃ A) (bx : Mark ⊕ B ≃ D)
+  (Rec : Matrix E (PhysicalRecord Mark R B) K) (Free : Matrix E (R × B) K) (e : E) (i : Mark),
+  physicalCombinedG ax bx Rec Free e (physicalFixedCell ax bx i) = 0
+'RectangularH3.FBOriginalV24.physicalCombinedG_fixed' depends on axioms: [propext, Quot.sound]
+@physicalCombinedG_record : ∀ {K : Type u_1} {Mark : Type u_2} {R : Type u_3} {B : Type u_4} {A : Type u_5}
+  {D : Type u_6} {E : Type u_7} [inst : CommRing K] [inst_1 : DecidableEq Mark] (ax : Mark ⊕ R ≃ A) (bx : Mark ⊕ B ≃ D)
+  (Rec : Matrix E (PhysicalRecord Mark R B) K) (Free : Matrix E (R × B) K) (e : E) (j : PhysicalRecord Mark R B),
+  physicalCombinedG ax bx Rec Free e (physicalRecordCell ax bx j) = Rec e j
+'RectangularH3.FBOriginalV24.physicalCombinedG_record' depends on axioms: [propext, Quot.sound]
+@physicalCombinedG_free : ∀ {K : Type u_1} {Mark : Type u_2} {R : Type u_3} {B : Type u_4} {A : Type u_5} {D : Type u_6}
+  {E : Type u_7} [inst : CommRing K] [inst_1 : DecidableEq Mark] (ax : Mark ⊕ R ≃ A) (bx : Mark ⊕ B ≃ D)
+  (Rec : Matrix E (PhysicalRecord Mark R B) K) (Free : Matrix E (R × B) K) (e : E) (j : R × B),
+  physicalCombinedG ax bx Rec Free e (physicalFreeCell ax bx j) = Free e j
+'RectangularH3.FBOriginalV24.physicalCombinedG_free' depends on axioms: [propext, Quot.sound]
+@physical_G_from_projected_eq : ∀ {K : Type u_1} {Mark : Type u_2} {R : Type u_3} {B : Type u_4} {A : Type u_5}
+  {D : Type u_6} {O : Type u_7} {E : Type u_8} [inst : CommRing K] [inst_1 : DecidableEq Mark] [inst_2 : Fintype Mark]
+  [inst_3 : Fintype R] [inst_4 : Fintype B] [inst_5 : Fintype A] [inst_6 : Fintype D] (ax : Mark ⊕ R ≃ A)
+  (bx : Mark ⊕ B ≃ D) (T : Matrix O (A × D) K) (s fw : Matrix E (PhysicalRecord Mark R B) K)
+  (freeG : Matrix E (R × B) K) (ordD : Matrix E O K),
+  freeG * (T.submatrix id (physicalFreeCell ax bx)).transpose + ordD -
+        fw * (T.submatrix id (physicalRecordCell ax bx)).transpose =
+      -(s * (T.submatrix id (physicalRecordCell ax bx)).transpose) →
+    ∃ G,
+      (∀ (e : E) (i : Mark), G e (physicalFixedCell ax bx i) = 0) ∧
+        (∀ (e : E) (j : PhysicalRecord Mark R B), G e (physicalRecordCell ax bx j) + fw e j = s e j) ∧
+          G * T.transpose + ordD = 0
+'RectangularH3.FBOriginalV24.physical_G_from_projected_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

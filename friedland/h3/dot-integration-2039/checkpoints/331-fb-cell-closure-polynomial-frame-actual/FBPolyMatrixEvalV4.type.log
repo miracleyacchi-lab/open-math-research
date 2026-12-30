@@ -1,0 +1,11 @@
+@eval_matrix_mul : ∀ {K : Type u_1} [inst : Field K] {I : Type u_2} {N : Type u_3} {H : Type u_4} [inst_1 : Fintype N]
+  (t : K) (A : Matrix I N (Polynomial K)) (B : Matrix N H (Polynomial K)),
+  (A * B).map ⇑(Polynomial.evalRingHom t) = A.map ⇑(Polynomial.evalRingHom t) * B.map ⇑(Polynomial.evalRingHom t)
+'RectangularH3.FBOriginalV24.eval_matrix_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@eval_matrix_smul : ∀ {K : Type u_1} [inst : Field K] {I : Type u_2} {H : Type u_3} (t : K) (d : Polynomial K)
+  (A : Matrix I H (Polynomial K)),
+  (d • A).map ⇑(Polynomial.evalRingHom t) = Polynomial.eval t d • A.map ⇑(Polynomial.evalRingHom t)
+'RectangularH3.FBOriginalV24.eval_matrix_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@eval_matrix_one : ∀ {K : Type u_1} [inst : Field K] {N : Type u_2} [inst_1 : DecidableEq N] (t : K),
+  Matrix.map 1 ⇑(Polynomial.evalRingHom t) = 1
+'RectangularH3.FBOriginalV24.eval_matrix_one' depends on axioms: [propext, Classical.choice, Quot.sound]

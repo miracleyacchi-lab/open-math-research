@@ -1,0 +1,4 @@
+import FBPolynomialFrameBasisV4
+open RectangularH3.FBOriginalV24
+#check @actual_polynomial_frame_basis
+#print axioms actual_polynomial_frame_basis
