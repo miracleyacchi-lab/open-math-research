@@ -1,0 +1,65 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M3350 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o FBV4DistinctPair1ProjectedMatrixV3_2039Type.olean FBV4DistinctPair1ProjectedMatrixV3_2039Type.lean
+RectangularH3.FBOriginalV24.dp1ProjectedRadRead2039 (point : RectangularH3.FBOriginalV24.DP1Var2039 → ℂ)
+  (z : RectangularH3.FBOriginalV24.DP1ProjRow2039 → ℂ) (g : RectangularH3.FBOriginalV24.DP1Group2039)
+  (q : RectangularH3.FBOriginalV24.DP1Rad2039) :
+  (RectangularH3.FBOriginalV24.dp1ProjectedMatrix2039 point).transpose.mulVec z (Sum.inl (g, q)) =
+    ∑ d, RectangularH3.FBOriginalV24.dp1RadMatrix2039 q d * z (g, d)
+'RectangularH3.FBOriginalV24.dp1ProjectedRadRead2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp1ProjectedOrdRead2039 (point : RectangularH3.FBOriginalV24.DP1Var2039 → ℂ)
+  (z : RectangularH3.FBOriginalV24.DP1ProjRow2039 → ℂ) (l : RectangularH3.FBOriginalV24.DP1Label2039)
+  (b : RectangularH3.FBOriginalV24.DP1B2039) :
+  (RectangularH3.FBOriginalV24.dp1ProjectedMatrix2039 point).transpose.mulVec z (Sum.inr (Sum.inl (l, b))) =
+    ∑ a, RectangularH3.FBOriginalV24.dp1XVal2039 point l a * z (RectangularH3.FBOriginalV24.dp1GroupOf2039 l, a, b)
+'RectangularH3.FBOriginalV24.dp1ProjectedOrdRead2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp1ProjectedSingleCellRead2039 (point : RectangularH3.FBOriginalV24.DP1Var2039 → ℂ)
+  (z : RectangularH3.FBOriginalV24.DP1ProjRow2039 → ℂ) (h : RectangularH3.FBOriginalV24.DP1Corr2039)
+  (a : RectangularH3.FBOriginalV24.DP1A2039) (b : RectangularH3.FBOriginalV24.DP1B2039)
+  (v : RectangularH3.FBOriginalV24.DP1Group2039 → ℂ)
+  (eq :
+    ∀ (g : RectangularH3.FBOriginalV24.DP1Group2039) (d : RectangularH3.FBOriginalV24.DP1D2039),
+      RectangularH3.FBOriginalV24.dp1GroupCorrection2039 point h g d = if d.1 = a ∧ d.2 = b then v g else 0) :
+  (RectangularH3.FBOriginalV24.dp1ProjectedMatrix2039 point).transpose.mulVec z (Sum.inr h) = ∑ g, v g * z (g, a, b)
+'RectangularH3.FBOriginalV24.dp1ProjectedSingleCellRead2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp1ZConormalSum2039 (z : RectangularH3.FBOriginalV24.DP1ProjRow2039 → ℂ)
+  (g : RectangularH3.FBOriginalV24.DP1Group2039) (a : RectangularH3.FBOriginalV24.DP1A2039) :
+  ∑ b, RectangularH3.FBOriginalV24.dp1ZConormal2039 z g a b = z (g, a, 0)
+'RectangularH3.FBOriginalV24.dp1ZConormalSum2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp1ZConormalNonzeroBasis2039 (z : RectangularH3.FBOriginalV24.DP1ProjRow2039 → ℂ)
+  (g : RectangularH3.FBOriginalV24.DP1Group2039) (a : RectangularH3.FBOriginalV24.DP1A2039)
+  (b : RectangularH3.FBOriginalV24.DP1B2039) (hb : b ≠ 0) :
+  RectangularH3.FBOriginalV24.dp1ZConormal2039 z g a b = z (g, a, b)
+'RectangularH3.FBOriginalV24.dp1ZConormalNonzeroBasis2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp1ProjectedRadOrd2039 (z : RectangularH3.FBOriginalV24.DP1ProjRow2039 → ℂ)
+  (g : RectangularH3.FBOriginalV24.DP1Group2039) (q : RectangularH3.FBOriginalV24.DP1ReceiverLabel2039) :
+  ∑ d, RectangularH3.FBOriginalV24.dp1RadMatrix2039 (Sum.inl q) d * z (g, d) =
+    RectangularH3.FBOriginalV24.dp1ZConormal2039 z g (↑q).2 (↑q).1
+'RectangularH3.FBOriginalV24.dp1ProjectedRadOrd2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp1ProjectedRadMark2039 (z : RectangularH3.FBOriginalV24.DP1ProjRow2039 → ℂ)
+  (g : RectangularH3.FBOriginalV24.DP1Group2039) :
+  ∑ d, RectangularH3.FBOriginalV24.dp1RadMatrix2039 (Sum.inr ()) d * z (g, d) = z (g, 1, 0)
+'RectangularH3.FBOriginalV24.dp1ProjectedRadMark2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp1OrdinaryBasisRead2039 (point : RectangularH3.FBOriginalV24.DP1Var2039 → ℂ)
+  (z : RectangularH3.FBOriginalV24.DP1ProjRow2039 → ℂ)
+  (zero :
+    ∀ (l : RectangularH3.FBOriginalV24.DP1Label2039) (j : RectangularH3.FBOriginalV24.DP1B2039),
+      ∑ a, RectangularH3.FBOriginalV24.dp1XVal2039 point l a * z (RectangularH3.FBOriginalV24.dp1GroupOf2039 l, a, j) =
+        0)
+  (l : RectangularH3.FBOriginalV24.DP1Label2039) (b : RectangularH3.FBOriginalV24.DP1B2039) :
+  ∑ a,
+      RectangularH3.FBOriginalV24.dp1XVal2039 point l a *
+        RectangularH3.FBOriginalV24.dp1ZConormal2039 z (RectangularH3.FBOriginalV24.dp1GroupOf2039 l) a b =
+    0
+'RectangularH3.FBOriginalV24.dp1OrdinaryBasisRead2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp1PrivateBasisRead2039 (z : RectangularH3.FBOriginalV24.DP1ProjRow2039 → ℂ)
+  (v : RectangularH3.FBOriginalV24.DP1Group2039 → ℂ) (a : RectangularH3.FBOriginalV24.DP1A2039)
+  (zero : ∀ (j : RectangularH3.FBOriginalV24.DP1B2039), ∑ g, v g * z (g, a, j) = 0)
+  (b : RectangularH3.FBOriginalV24.DP1B2039) : ∑ g, v g * RectangularH3.FBOriginalV24.dp1ZConormal2039 z g a b = 0
+'RectangularH3.FBOriginalV24.dp1PrivateBasisRead2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp1ProjectedSurj2039 (point : RectangularH3.FBOriginalV24.DP1Var2039 → ℂ)
+  (rankGamma : Function.Surjective (RectangularH3.FBOriginalV24.dp1GammaVal2039 point).mulVec)
+  (rankL :
+    ∀ (b : RectangularH3.FBOriginalV24.DP1B2039),
+      Function.Injective ((RectangularH3.FBOriginalV24.dp1PolyL2039 b).map ⇑(MvPolynomial.eval point)).mulVec) :
+  Function.Surjective (RectangularH3.FBOriginalV24.dp1ProjectedMatrix2039 point).mulVec
+'RectangularH3.FBOriginalV24.dp1ProjectedSurj2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=0 elapsed_s=2.216 peak_rss_kib=2377884 proc_sample_kib=2364360 rusage_peak_kib=2377884 user_s=1.418 system_s=0.759
