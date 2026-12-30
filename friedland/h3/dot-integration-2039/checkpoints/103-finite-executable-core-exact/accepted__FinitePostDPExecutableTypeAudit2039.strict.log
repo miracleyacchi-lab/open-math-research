@@ -1,0 +1,113 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4800 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o FinitePostDPExecutableTypeAudit2039.olean FinitePostDPExecutableTypeAudit2039.lean
+RectangularH3.DotFiniteCoverage2039.mem_executableResidualSlice2039 : ∀
+  (keep : RectangularH3.DotFiniteCoverage2039.RankRow2039 → Bool)
+  (wit : RectangularH3.DotFiniteCoverage2039.ExecutableDPWitness2039) {a b r rCap : ℕ},
+  r ≤ rCap →
+    a * b < 2 * r →
+      3 * b < a * b - r →
+        RectangularH3.DotFiniteCoverage2039.endpointNumeric2039 { a := a, b := b, r := r } = true →
+          keep { a := a, b := b, r := r } = true →
+            RectangularH3.DotFiniteCoverage2039.dpHitNumeric2039 wit { a := a, b := b, r := r } = false →
+              { a := a, b := b, r := r } ∈
+                RectangularH3.DotFiniteCoverage2039.executableResidualSlice2039 keep wit rCap a b
+@RectangularH3.DotFiniteCoverage2039.all_slice_rows2039 : ∀ {P : RectangularH3.DotFiniteCoverage2039.RankRow2039 → Prop}
+  (check keep : RectangularH3.DotFiniteCoverage2039.RankRow2039 → Bool)
+  (wit : RectangularH3.DotFiniteCoverage2039.ExecutableDPWitness2039) {rCap a b : ℕ},
+  (∀ (x : RectangularH3.DotFiniteCoverage2039.RankRow2039), check x = true → P x) →
+    (RectangularH3.DotFiniteCoverage2039.executableResidualSlice2039 keep wit rCap a b).all check = true →
+      ∀ x ∈ RectangularH3.DotFiniteCoverage2039.executableResidualSlice2039 keep wit rCap a b, P x
+'RectangularH3.DotFiniteCoverage2039.mem_executableResidualSlice2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.DotFiniteCoverage2039.all_slice_rows2039' depends on axioms: [propext, Quot.sound]
+RectangularH3.DotFiniteNarrow2039.LNumeric_eq2039 : ∀ (a b : ℕ),
+  RectangularH3.DotFiniteCoverage2039.LNumeric2039 a b = RectangularH3.L a b
+RectangularH3.DotFiniteNarrow2039.upperNumeric_eq2039 : ∀ (a b : ℕ), (a - 1) * (b - 1) = RectangularH3.Upper a b
+RectangularH3.DotFiniteNarrow2039.rankLowNumeric_eq2039 : ∀ (a b r : ℕ),
+  RectangularH3.DotFiniteCoverage2039.rankLowNumeric2039 a b r = RectangularH3.Backwards107.smallRankLow0225 a b r
+RectangularH3.DotFiniteNarrow2039.rankHighNumeric_eq2039 : ∀ (a b r : ℕ),
+  RectangularH3.DotFiniteCoverage2039.rankHighNumeric2039 a b r = RectangularH3.Backwards107.smallRankHigh0225 a b r
+RectangularH3.DotFiniteNarrow2039.dpScanNumeric_eq2039 : RectangularH3.DotFiniteCoverage2039.dpScanNumeric2039 =
+  RectangularH3.V24Central.DP29.scan
+RectangularH3.DotFiniteNarrow2039.dpLaneNumeric_eq2039 : RectangularH3.DotFiniteCoverage2039.dpLaneNumeric2039 =
+  RectangularH3.V24Central.DP29.lane
+RectangularH3.DotFiniteNarrow2039.dpFastNumeric_eq2039 : RectangularH3.DotFiniteCoverage2039.dpFastNumeric2039 =
+  RectangularH3.V24Central.DP29.fast
+RectangularH3.DotFiniteNarrow2039.dpHitNumeric_sound2039 : ∀
+  (wit : RectangularH3.DotFiniteCoverage2039.ExecutableDPWitness2039)
+  (x : RectangularH3.DotFiniteCoverage2039.RankRow2039),
+  RectangularH3.DotFiniteCoverage2039.dpHitNumeric2039 wit x = true →
+    RectangularH3.Reduction980.paidFB_DP29 x.a x.b (RectangularH3.Backwards107.smallRankHigh0225 x.a x.b x.r)
+RectangularH3.DotFiniteNarrow2039.mem_executableSliceA2039 : ∀
+  (keep : RectangularH3.DotFiniteCoverage2039.RankRow2039 → Bool)
+  (wit : RectangularH3.DotFiniteCoverage2039.ExecutableDPWitness2039) {a b r : ℕ},
+  RectangularH3.DotFiniteNarrow2039.PostDPFA2039 a b r →
+    RectangularH3.Backwards107.literalFiniteWindow0031 a b r →
+      keep { a := a, b := b, r := r } = true →
+        { a := a, b := b, r := r } ∈ RectangularH3.DotFiniteCoverage2039.executableResidualSlice2039 keep wit 931 a b
+RectangularH3.DotFiniteNarrow2039.mem_executableSliceB2039 : ∀
+  (keep : RectangularH3.DotFiniteCoverage2039.RankRow2039 → Bool)
+  (wit : RectangularH3.DotFiniteCoverage2039.ExecutableDPWitness2039) {a b r : ℕ},
+  RectangularH3.DotFiniteNarrow2039.PostDPFB2039 a b r →
+    RectangularH3.Backwards107.literalFiniteWindow0031 a b r →
+      keep { a := a, b := b, r := r } = true →
+        { a := a, b := b, r := r } ∈ RectangularH3.DotFiniteCoverage2039.executableResidualSlice2039 keep wit 5556 a b
+@RectangularH3.DotFiniteNarrow2039.executableSliceCover_of_partition2039 : ∀ {B P : RectangularH3.Backwards107.Scope}
+  (keep : RectangularH3.DotFiniteCoverage2039.RankRow2039 → Bool)
+  (wit : RectangularH3.DotFiniteCoverage2039.ExecutableDPWitness2039)
+  (oldCheck paidCheck : RectangularH3.DotFiniteCoverage2039.RankRow2039 → Bool) {rCap a b : ℕ},
+  (∀ (x : RectangularH3.DotFiniteCoverage2039.RankRow2039),
+      oldCheck x = true → ¬RectangularH3.DotFiniteNarrow2039.ExactRowGuard2039 B x) →
+    (∀ (x : RectangularH3.DotFiniteCoverage2039.RankRow2039),
+        paidCheck x = true → P x.a x.b (RectangularH3.Backwards107.smallRankHigh0225 x.a x.b x.r)) →
+      ((RectangularH3.DotFiniteCoverage2039.executableResidualSlice2039 keep wit rCap a b).all fun x =>
+            oldCheck x || paidCheck x) =
+          true →
+        ∀ x ∈ RectangularH3.DotFiniteCoverage2039.executableResidualSlice2039 keep wit rCap a b,
+          RectangularH3.DotFiniteNarrow2039.ExactRowCover2039 B P x
+RectangularH3.DotFiniteNarrow2039.finite1275_of_executableSlices2039 : ∀
+  (keepA keepB : RectangularH3.DotFiniteCoverage2039.RankRow2039 → Bool)
+  (wa wb : RectangularH3.DotFiniteCoverage2039.ExecutableDPWitness2039) (PA PB : RectangularH3.Backwards107.Scope),
+  RectangularH3.Reduction980.valid1160 PA →
+    RectangularH3.Reduction980.valid1160 PB →
+      (∀ {a b r : ℕ},
+          RectangularH3.DotFiniteNarrow2039.PostDPFA2039 a b r →
+            RectangularH3.Backwards107.literalFiniteWindow0031 a b r → keepA { a := a, b := b, r := r } = true) →
+        (∀ {a b r : ℕ},
+            RectangularH3.DotFiniteNarrow2039.PostDPFB2039 a b r →
+              RectangularH3.Backwards107.literalFiniteWindow0031 a b r → keepB { a := a, b := b, r := r } = true) →
+          (∀ (a b : ℕ),
+              13 ≤ a →
+                a ≤ 24 →
+                  a ≤ b →
+                    b ≤ 64 →
+                      ∀ x ∈ RectangularH3.DotFiniteCoverage2039.executableResidualSlice2039 keepA wa 931 a b,
+                        RectangularH3.DotFiniteNarrow2039.ExactRowCover2039
+                          RectangularH3.DotFiniteNarrow2039.PostDPFA2039 PA x) →
+            (∀ (a b : ℕ),
+                25 ≤ a →
+                  a ≤ 47 →
+                    a ≤ b →
+                      b < 4 * a →
+                        b ≤ 187 →
+                          ∀ x ∈ RectangularH3.DotFiniteCoverage2039.executableResidualSlice2039 keepB wb 5556 a b,
+                            RectangularH3.DotFiniteNarrow2039.ExactRowCover2039
+                              RectangularH3.DotFiniteNarrow2039.PostDPFB2039 PB x) →
+              RectangularH3.Reduction980.finite1275
+'RectangularH3.DotFiniteNarrow2039.LNumeric_eq2039' does not depend on any axioms
+'RectangularH3.DotFiniteNarrow2039.upperNumeric_eq2039' does not depend on any axioms
+'RectangularH3.DotFiniteNarrow2039.rankLowNumeric_eq2039' does not depend on any axioms
+'RectangularH3.DotFiniteNarrow2039.rankHighNumeric_eq2039' does not depend on any axioms
+'RectangularH3.DotFiniteNarrow2039.dpScanNumeric_eq2039' does not depend on any axioms
+'RectangularH3.DotFiniteNarrow2039.dpLaneNumeric_eq2039' does not depend on any axioms
+'RectangularH3.DotFiniteNarrow2039.dpFastNumeric_eq2039' depends on axioms: [Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.dpHitNumeric_sound2039' depends on axioms: [propext]
+'RectangularH3.DotFiniteNarrow2039.mem_executableSliceA2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.mem_executableSliceB2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.executableSliceCover_of_partition2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.finite1275_of_executableSlices2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+monitored_exit=0 elapsed_s=3.622 peak_rss_kib=3486428 proc_sample_kib=3474288 rusage_peak_kib=3486428 user_s=2.576 system_s=0.993
