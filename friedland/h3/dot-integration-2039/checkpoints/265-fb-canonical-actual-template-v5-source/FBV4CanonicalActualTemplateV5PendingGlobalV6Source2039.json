@@ -1,0 +1,188 @@
+{
+  "status": "source-only latest convergence to actual accepted TemplateV5 and pending GlobalPolysV6 one import fix; two exact dependent-bound proof corrections, no rank/type change",
+  "actual_template_object_sha": "b864367ce4a28befb2744ca20701e2240b1a3fe6a8dcf44e267766e30a465c11",
+  "records": [
+    {
+      "old": "FBV4Pair00PackedLocalBridgeV4_2039",
+      "old_sha": "9841258453b836f82de89d6317118486d5e69dbe17ca642a8be5a66107729bf3",
+      "new": "FBV4Pair00PackedLocalBridgeV5_2039",
+      "new_sha": "bab3dd7d45bf270ca7213765cb60e821675300428537a8f093a81da2f8a8c84c",
+      "imports": {
+        "FBV4LocalOriginalTemplateV4_2039": "FBV4LocalOriginalTemplateV5_2039"
+      },
+      "exact_proof_bound_patch": []
+    },
+    {
+      "old": "FBV4Pair01PackedLocalBridgeV4_2039",
+      "old_sha": "4387972de5949a537f1bddfa438b97ae1fcd1cee21992be8224cee15c7a7dece",
+      "new": "FBV4Pair01PackedLocalBridgeV5_2039",
+      "new_sha": "4558945da7394432f11b7118113885e73863374c1674bc6d815fc611548190c3",
+      "imports": {
+        "FBV4LocalOriginalTemplateV4_2039": "FBV4LocalOriginalTemplateV5_2039"
+      },
+      "exact_proof_bound_patch": []
+    },
+    {
+      "old": "FBV4Pair08PackedLocalBridgeV4_2039",
+      "old_sha": "2c5e07ccaf04fcf0f509286062a0c8fbcb75aed3af9ffa000ab7ff84525f5ebb",
+      "new": "FBV4Pair08PackedLocalBridgeV5_2039",
+      "new_sha": "603e51a4b2e0712cd1334ca6921b3b55e281060471205e995b07c852478b08de",
+      "imports": {
+        "FBV4LocalOriginalTemplateV4_2039": "FBV4LocalOriginalTemplateV5_2039"
+      },
+      "exact_proof_bound_patch": []
+    },
+    {
+      "old": "FBV4Pair09PackedLocalBridgeV4_2039",
+      "old_sha": "fd2ad31838e143149c2bd30da3e99213ea5675f28c47ce1ae0b5c4a3fe8bc55a",
+      "new": "FBV4Pair09PackedLocalBridgeV5_2039",
+      "new_sha": "34824f9515e5dd6dc78590e5f0791abf810227a3f7a1edcc9d8acf71e4344f0b",
+      "imports": {
+        "FBV4LocalOriginalTemplateV4_2039": "FBV4LocalOriginalTemplateV5_2039"
+      },
+      "exact_proof_bound_patch": []
+    },
+    {
+      "old": "FBV4Pair05LocalBridgeV4_2039",
+      "old_sha": "aa87d5c98702b01c2fcff10c1f9904ceacf5a54a939a323e4839889964797119",
+      "new": "FBV4Pair05LocalBridgeV5_2039",
+      "new_sha": "6c31877a2081f96420653d734a2b7839897221ce6cab270896e54e7bdbabfeca",
+      "imports": {
+        "FBV4LocalOriginalTemplateV4_2039": "FBV4LocalOriginalTemplateV5_2039"
+      },
+      "exact_proof_bound_patch": []
+    },
+    {
+      "old": "FBV4Pair27LocalBridgeV4_2039",
+      "old_sha": "5188ebb4694c80cc5935e3434d9c896c4ae049e4539ea4b7a1d678a0c58f6f0d",
+      "new": "FBV4Pair27LocalBridgeV5_2039",
+      "new_sha": "07f23d481516cf56707a6e4a6fd93f4065d4dac40c086da1c399c4e881c584fd",
+      "imports": {
+        "FBV4LocalOriginalTemplateV4_2039": "FBV4LocalOriginalTemplateV5_2039"
+      },
+      "exact_proof_bound_patch": []
+    },
+    {
+      "old": "FBV4SingletonDistinctLocalV4_2039",
+      "old_sha": "a72f08de444de973e4ead8d461ad2446f92718f106d4d45159aa9ebd2f711bcc",
+      "new": "FBV4SingletonDistinctLocalV5_2039",
+      "new_sha": "0a47b453e4362504f495e7296647a4feeb9a989abc4f7976f7b30b8fc4279b5f",
+      "imports": {
+        "FBV4LocalOriginalTemplateV4_2039": "FBV4LocalOriginalTemplateV5_2039"
+      },
+      "exact_proof_bound_patch": [
+        {
+          "old": "\u27e8l.val,by have z:=l.isLt;rw [pCard] at z;exact z\u27e9",
+          "new": "\u27e8l.val,lt_of_lt_of_le l.isLt (le_of_eq pCard)\u27e9"
+        }
+      ]
+    },
+    {
+      "old": "FBV4AllLocalWitnessesV4_2039",
+      "old_sha": "5ed9fb4fdf11075d2603320d48a2ac1fb96053ff359537ed2ca8946d35676748",
+      "new": "FBV4AllLocalWitnessesV5_2039",
+      "new_sha": "a72a21c63941466632857032db884f14d296fda83540abec19c414bef282cda2",
+      "imports": {
+        "FBV4Pair00PackedLocalBridgeV4_2039": "FBV4Pair00PackedLocalBridgeV5_2039",
+        "FBV4Pair01PackedLocalBridgeV4_2039": "FBV4Pair01PackedLocalBridgeV5_2039",
+        "FBV4Pair08PackedLocalBridgeV4_2039": "FBV4Pair08PackedLocalBridgeV5_2039",
+        "FBV4Pair09PackedLocalBridgeV4_2039": "FBV4Pair09PackedLocalBridgeV5_2039",
+        "FBV4Pair02LocalBridgeV4_2039": "FBV4Pair02LocalBridgeV5_2039",
+        "FBV4Pair05LocalBridgeV4_2039": "FBV4Pair05LocalBridgeV5_2039",
+        "FBV4Pair27LocalBridgeV4_2039": "FBV4Pair27LocalBridgeV5_2039",
+        "FBV4SingletonDistinctLocalV4_2039": "FBV4SingletonDistinctLocalV5_2039",
+        "FBV4SingletonSameLocalV4_2039": "FBV4SingletonSameLocalV5_2039",
+        "FBV4SingletonFreeLocalV4_2039": "FBV4SingletonFreeLocalV5_2039"
+      },
+      "exact_proof_bound_patch": []
+    },
+    {
+      "old": "FBV4GlobalMarkBlockBasicV2_2039",
+      "old_sha": "cc5ce257a76641515c042daf05dae9cba3d6976984c2765e9eca2518b276e800",
+      "new": "FBV4GlobalMarkBlockBasicV3_2039",
+      "new_sha": "80da5bf1a8a1234b1dd1e1eeabafb9b5d4fc9811844d62f2250ff27b70c557b3",
+      "imports": {
+        "FBV4GlobalPolynomialsV5_2039": "FBV4GlobalPolynomialsV6_2039"
+      },
+      "exact_proof_bound_patch": []
+    },
+    {
+      "old": "FBV4TrueRadialSampleV5_2039",
+      "old_sha": "877215bbd0aabd0a11dcc0bbc34163ccc1402881b3c9f8f89063341a84cbd021",
+      "new": "FBV4TrueRadialSampleV6_2039",
+      "new_sha": "09759aaaa575a76bf343745beb059fb6f7a44c2637355314172927c6fcd71e01",
+      "imports": {
+        "FBV4GlobalMarkBlockBasicV2_2039": "FBV4GlobalMarkBlockBasicV3_2039"
+      },
+      "exact_proof_bound_patch": []
+    },
+    {
+      "old": "FBV4PairCoordinateMapsV4_2039",
+      "old_sha": "5906e0241fdfeac9f35a0ec2dd52780315489daa46fdd02f021a0366ae337bfe",
+      "new": "FBV4PairCoordinateMapsV5_2039",
+      "new_sha": "b27ba0b2b91156555995155d6e4be33e001f3922f6a1be05fe308ed730631669",
+      "imports": {
+        "FBV4LocalOriginalTemplateV4_2039": "FBV4LocalOriginalTemplateV5_2039",
+        "FBV4GlobalMarkBlockBasic2039": "FBV4GlobalMarkBlockBasicV3_2039"
+      },
+      "exact_proof_bound_patch": []
+    },
+    {
+      "old": "FBV4PairPhysicalLabelsV4_2039",
+      "old_sha": "a47f748067b3db91898902e984c63d154d5d295704abc7257ed138f9388d69b0",
+      "new": "FBV4PairPhysicalLabelsV5_2039",
+      "new_sha": "f968359c975ac7fb068a831c88169a7be7a396a6526eadf462b60f161b1f5aa4",
+      "imports": {
+        "FBV4PairCoordinateMapsV4_2039": "FBV4PairCoordinateMapsV5_2039"
+      },
+      "exact_proof_bound_patch": []
+    },
+    {
+      "old": "FBV4PairSampleLiftV4_2039",
+      "old_sha": "99ad255ceb4d6cb8657d2255c69c8b1edebe5aa21ea940222213f5febcc9d68e",
+      "new": "FBV4PairSampleLiftV5_2039",
+      "new_sha": "924f737d7388ab320dd6427668b3296784d5c322533a4890dcef90095e15def2",
+      "imports": {
+        "FBV4PairPhysicalLabelsV4_2039": "FBV4PairPhysicalLabelsV5_2039"
+      },
+      "exact_proof_bound_patch": []
+    },
+    {
+      "old": "FBV4PairActualSliceV4_2039",
+      "old_sha": "4e86c2c1037d233dfbed78519f951d4cef696493d9443194b82537a16dc5c55f",
+      "new": "FBV4PairActualSliceV5_2039",
+      "new_sha": "dc8a6ad3353ac132d69af58dbd354591bd26eb00e292ae75e77644b484517068",
+      "imports": {
+        "FBV4PairSampleLiftV4_2039": "FBV4PairSampleLiftV5_2039"
+      },
+      "exact_proof_bound_patch": [
+        {
+          "old": "        rw [\u2190eq] at h\n        exact h",
+          "new": "        exact lt_of_lt_of_le h (le_of_eq (congrArg V4Block.width eq).symm)"
+        }
+      ]
+    },
+    {
+      "old": "FBV4ActualOrbitFromLocalV4_2039",
+      "old_sha": "c82020cdbe178395747b29edcc80902b7f45705e4065841a04f25dc216ad1af2",
+      "new": "FBV4ActualOrbitFromLocalV5_2039",
+      "new_sha": "005ef7682516ffcb096168fdff0cf20e1f1445dc122314c52ffeff857763c9af",
+      "imports": {
+        "FBV4PairActualSliceV4_2039": "FBV4PairActualSliceV5_2039",
+        "FBV4TrueRadialSampleV4_2039": "FBV4TrueRadialSampleV6_2039"
+      },
+      "exact_proof_bound_patch": []
+    },
+    {
+      "old": "FBV4OriginalThreeOrbitOffersV4_2039",
+      "old_sha": "34f1b57feb33d522655107a391194aab95e4366ed6a4dc25b1d04c2af300f366",
+      "new": "FBV4OriginalThreeOrbitOffersV5_2039",
+      "new_sha": "9d758cc1dbff11055fa06ba04d821a7081f4dc71e9bb96a366e61f32c336b32f",
+      "imports": {
+        "FBV4AllLocalWitnessesV4_2039": "FBV4AllLocalWitnessesV5_2039",
+        "FBV4ActualOrbitFromLocalV4_2039": "FBV4ActualOrbitFromLocalV5_2039"
+      },
+      "exact_proof_bound_patch": []
+    }
+  ]
+}
