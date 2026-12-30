@@ -1,0 +1,27 @@
+RectangularH3.FBOriginalV24.orbit_exclusion.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {I : Type u_2} {State : Type u_3}
+  {G : Type u_4} {Witness : Type u_5} [CommRing K] (actual : State → Prop) (act : State → G → State)
+  (record : State → I → K) (bad : State → Witness → Prop) (q : MvPolynomial I K) (hq : q ≠ 0)
+  (orbit : ∀ (p : MvPolynomial I K), p ≠ 0 → ∃ x g, actual x ∧ (MvPolynomial.eval (record (act x g))) p ≠ 0)
+  (stable : ∀ (x : State) (g : G) (v : Witness), actual x → bad x v → ∃ v', bad (act x g) v')
+  (excluded : ∀ (x : State) (v : Witness), bad x v → (MvPolynomial.eval (record x)) q = 0) :
+  ¬∀ (x : State), actual x → ∃ v, bad x v
+'RectangularH3.FBOriginalV24.orbit_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.orbit_pullback_image.{u_1, u_2, u_3} {K : Type u_1} {V : Type u_2} {Q : Type u_3} [Field K]
+  [AddCommGroup V] [Module K V] [AddCommGroup Q] [Module K Q] (F : V →ₗ[K] Q) (T : V ≃ₗ[K] V) (U : Submodule K V) :
+  Submodule.map (F ∘ₗ ↑T) (Submodule.map (↑T.symm) U) = Submodule.map F U
+'RectangularH3.FBOriginalV24.orbit_pullback_image' depends on axioms: [propext, Quot.sound]
+RectangularH3.FBOriginalV24.orbit_pullback_arm.{u_1, u_2} {K : Type u_1} {V : Type u_2} [Field K] [AddCommGroup V]
+  [Module K V] (T : V ≃ₗ[K] V) (D U : Submodule K V) (preserve : Submodule.map (↑T) D = D) (inside : U ≤ D) :
+  Submodule.map (↑T.symm) U ≤ D
+'RectangularH3.FBOriginalV24.orbit_pullback_arm' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.orbit_pullback_sum.{u_1, u_2, u_4} {K : Type u_1} {V : Type u_2} {I : Type u_4} [Field K]
+  [AddCommGroup V] [Module K V] (T : V ≃ₗ[K] V) (U : I → Submodule K V) :
+  ⨆ i, Submodule.map (↑T.symm) (U i) = Submodule.map (↑T.symm) (⨆ i, U i)
+'RectangularH3.FBOriginalV24.orbit_pullback_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.orbit_fixed_cell.{u_1, u_2, u_3} {K : Type u_1} {V : Type u_2} {Q : Type u_3} [Field K]
+  [AddCommGroup V] [Module K V] [AddCommGroup Q] [Module K Q] (F : V →ₗ[K] Q) (T : V ≃ₗ[K] V) (v : V) (fix : T v = v) :
+  (F ∘ₗ ↑T) v = F v
+'RectangularH3.FBOriginalV24.orbit_fixed_cell' depends on axioms: [propext, Quot.sound]
+RectangularH3.FBOriginalV24.orbit_form_pairing.{u_1, u_2} {K : Type u_1} {V : Type u_2} [Field K] [AddCommGroup V]
+  [Module K V] (ell : V →ₗ[K] K) (T : V ≃ₗ[K] V) (v : V) : (ell ∘ₗ ↑T) (T.symm v) = ell v
+'RectangularH3.FBOriginalV24.orbit_form_pairing' depends on axioms: [propext, Quot.sound]

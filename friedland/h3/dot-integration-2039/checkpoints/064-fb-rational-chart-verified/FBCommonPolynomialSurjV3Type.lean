@@ -1,0 +1,4 @@
+import FBCommonPolynomialSurjV3
+open RectangularH3.FBOriginalV24
+#check common_polynomial_surjective
+#print axioms common_polynomial_surjective

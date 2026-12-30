@@ -1,0 +1,8 @@
+RectangularH3.FBOriginalV24.common_polynomial_surjective.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {X : Type u_2}
+  {I : Type u_3} [Field K] [Infinite K] [Fintype I] {Rows : I → Type u_4} {Cols : I → Type u_5}
+  [(i : I) → Fintype (Rows i)] [(i : I) → Fintype (Cols i)] [(i : I) → DecidableEq (Rows i)]
+  (M : (i : I) → Matrix (Rows i) (Cols i) (MvPolynomial X K))
+  (each : ∀ (i : I), ∃ x, Function.Surjective ((M i).map ⇑(MvPolynomial.eval x)).mulVec) (q : MvPolynomial X K)
+  (hq : q ≠ 0) :
+  ∃ x, (MvPolynomial.eval x) q ≠ 0 ∧ ∀ (i : I), Function.Surjective ((M i).map ⇑(MvPolynomial.eval x)).mulVec
+'RectangularH3.FBOriginalV24.common_polynomial_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]

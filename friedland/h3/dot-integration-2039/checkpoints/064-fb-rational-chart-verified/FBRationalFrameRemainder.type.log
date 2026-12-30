@@ -1,0 +1,14 @@
+@RectangularH3.FBOriginalV24.affine_mul_quad : ∀ {K : Type u_1} {I : Type u_2} {N : Type u_3} {J : Type u_4}
+  [inst : CommRing K] [inst_1 : Fintype N] (t : K) (A B : Matrix I N K) (C D E : Matrix N J K),
+  (A + t • B) * (C + t • D + t ^ 2 • E) = A * C + t • (A * D + B * C) + t ^ 2 • (A * E + B * D + t • (B * E))
+@RectangularH3.FBOriginalV24.rational_frame_numerator_remainder : ∀ {K : Type u_1} {I : Type u_2} {N : Type u_3}
+  {J : Type u_4} [inst : CommRing K] [inst_1 : Fintype N] [inst_2 : DecidableEq N] (t : K) (M0 M1 M2 : Matrix N N K)
+  (F0 G : Matrix I N K) (P0 P1 P2 : Matrix N J K),
+  have M := M0 + t • M1 + t ^ 2 • M2;
+  have H := F0 * M0 + t • (G * M0 + F0 * M1);
+  have P := P0 + t • P1 + t ^ 2 • P2;
+  ∃ C, H * M.adjugate * P = M.det • (F0 * P0 + t • (F0 * P1 + G * P0)) + t ^ 2 • C
+'RectangularH3.FBOriginalV24.affine_mul_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.rational_frame_numerator_remainder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

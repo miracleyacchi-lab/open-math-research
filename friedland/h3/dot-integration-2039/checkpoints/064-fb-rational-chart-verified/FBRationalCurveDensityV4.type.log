@@ -1,0 +1,11 @@
+RectangularH3.FBOriginalV24.rational_curves_dense.{u_1, u_2} {I : Type u_1} {K : Type u_2} [Field K] [Infinite K]
+  (S : Set (I → K)) (b : I → K)
+  (curves :
+    ∀ (s : I → K),
+      ∃ den num,
+        Polynomial.eval 0 den ≠ 0 ∧
+          (∀ (i : I), Polynomial.eval 0 (num i) = Polynomial.eval 0 den * s i) ∧
+            ∀ (t : K),
+              Polynomial.eval t den ≠ 0 → (fun i => b i + t * Polynomial.eval t (num i) / Polynomial.eval t den) ∈ S)
+  (q : MvPolynomial I K) (hq : q ≠ 0) : ∃ x ∈ S, (MvPolynomial.eval x) q ≠ 0
+'RectangularH3.FBOriginalV24.rational_curves_dense' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+import FBRationalCurveDensityV4
+open RectangularH3.FBOriginalV24
+#check rational_curves_dense
+#print axioms rational_curves_dense

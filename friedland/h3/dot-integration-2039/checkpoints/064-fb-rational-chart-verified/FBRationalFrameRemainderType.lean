@@ -1,0 +1,5 @@
+import FBRationalFrameRemainder
+#check @RectangularH3.FBOriginalV24.affine_mul_quad
+#check @RectangularH3.FBOriginalV24.rational_frame_numerator_remainder
+#print axioms RectangularH3.FBOriginalV24.affine_mul_quad
+#print axioms RectangularH3.FBOriginalV24.rational_frame_numerator_remainder
