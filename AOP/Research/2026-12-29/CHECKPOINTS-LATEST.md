@@ -387,3 +387,7 @@ All actual four-factor ranks d>=40,c<=ab/(1+6/d),a>=162 sorted, true ordinary pa
 - 0644 9a2dd3dc06632505cd9235c53a63709427b38f8b 18/18 exact; 0645
 ### 0645 — C=P+1 scalar upper P>=4 and passive ratio2 finite six nonbinary
 Literal paired parity actual upper, P3 separate; actual passive Gray full ratio1..2 with retained inner A′, six bounded nonbinary plus growing binary factors cover growing x=o(W). No whole AOP or Lean.
+
+- 0645 ea30738bf799f4316f57391bce26a62775a845ec 18/18 exact; 0646
+### 0646 — Zero-leading D+2 exact corner pool and isolated own one-probe Loewner
+Tighter actual width gates, same one-step defect descent. Own packet h<=e+1 actual rank min(k,he) and exact h=floor/ceil(k/e) isolated cases; global correction remains. No numeric global B or Lean.
