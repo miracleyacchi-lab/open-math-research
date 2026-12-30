@@ -1,0 +1,21 @@
+@FACombo.R5.ActualMarkData2039.activeX_read : ∀ {a b r n0 W0 out : ℕ} (D : FACombo.R5.ActualMarkData2039) (t : Fin n0)
+  (i : Fin a), D.X (D.active t) i = D.activeX t i
+'FACombo.R5.ActualMarkData2039.activeX_read' depends on axioms: [Quot.sound]
+@FACombo.R5.ActualMarkData2039.selectedRadial_eq : ∀ {a b r n0 W0 out p : ℕ} (D : FACombo.R5.ActualMarkData2039)
+  [inst : Fact (Nat.Prime p)] (sel : Fin n0 ≃ Fin n0),
+  ((FACombo.R5.radialRows (FACombo.R5.castX D.X) (FACombo.R5.castY D.Y)).submatrix (fun t => D.active (sel t)) fun u =>
+      D.cells (Sum.inl u)) =
+    D.selectedRadial sel
+'FACombo.R5.ActualMarkData2039.selectedRadial_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FACombo.R5.ActualMarkData2039.radialChart : {a b r n0 W0 out p E : ℕ} →
+  (D : FACombo.R5.ActualMarkData2039) →
+    [inst : Fact (Nat.Prime p)] →
+      (sel : Fin n0 ≃ Fin n0) →
+        (split : Fin n0 ⊕ Fin E ≃ Fin W0) →
+          (C : Matrix (Fin n0) (Fin n0) (ZMod p)) →
+            C * FACombo.R5.pivotBlock (D.selectedRadial sel) split = 1 →
+              FACombo.R5.RestrictedRadialChart (FACombo.R5.castX D.X) (FACombo.R5.castY D.Y)
+'FACombo.R5.ActualMarkData2039.radialChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FACombo.R5.ActualMarkData2039.ownerMarks : {a b r n0 W0 out : ℕ} →
+  FACombo.R5.ActualMarkData2039 → {q k : ℕ} → k + q ≤ n0 → Fin q ⊕ Fin k ↪ Fin r
+'FACombo.R5.ActualMarkData2039.ownerMarks' depends on axioms: [propext, Quot.sound]

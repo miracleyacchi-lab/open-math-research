@@ -1,0 +1,19 @@
+@FACombo.R5.part_of_actual_banded_original2039 : ∀ {a b r q k p n0 W0 out E d L T : ℕ} [inst : Fact (Nat.Prime p)]
+  (marks : Fin q ⊕ Fin k ↪ Fin r) (W : FACombo.ZRows k q) (x : FACombo.ZRows r a) (y : FACombo.ZRows r b)
+  (radial : FACombo.R5.RestrictedRadialChart (FACombo.R5.castX x) (FACombo.R5.castY y))
+  (arms : FACombo.R5.ArmCharts radial.F (FACombo.R5.sharedMarks marks) (FACombo.R5.dedicatedMarks marks))
+  (mix : Fin k → Matrix (Fin L) (Fin L) (ZMod p)) (hL : 0 < L) (hd : 0 < d) (S : FACombo.R5.BandedStageData)
+  (rowBlock : Fin T → Fin k) (left right : Fin T → ℕ),
+  (∀ (s : Fin T) (v : Fin (S.origCount s)), ((FACombo.R5.blockEquiv k L hL).symm (S.original s v)).1 = rowBlock s) →
+    (∀ (s : Fin T), S.lo s = left s * d) →
+      (∀ (s : Fin T), S.lo s + S.len s = right s * d) →
+        (∀ (s : Fin T) (j : Fin q), FACombo.R5.gamma W (rowBlock s) j ≠ 0 → left s ≤ ↑j ∧ ↑j < right s) →
+          (∀ (t : Fin T),
+              S.coef t *
+                  S.localInput
+                    (FACombo.R5.flatBlock hL hd
+                      (FACombo.R5.reducedCoupling radial.F arms.B (arms.mixedA mix) (FACombo.R5.gamma W)))
+                    t =
+                S.localU t) →
+            FACombo.Part a b r (q + k) k
+'FACombo.R5.part_of_actual_banded_original2039' depends on axioms: [propext, Classical.choice, Quot.sound]
