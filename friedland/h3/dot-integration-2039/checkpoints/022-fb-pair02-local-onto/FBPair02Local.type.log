@@ -1,0 +1,29 @@
+RectangularH3.FBOriginalV24.FBPair02Local.actualProjection (i : Fin 70) (d : Fin 14) (g : Fin 5) :
+  (RectangularH3.FBOriginalV24.FBPair02KernelV2.JJ * Corr i * RectangularH3.FBOriginalV24.FBPair02KernelV2.FF.transpose)
+      d g =
+    ↑(RectangularH3.FBOriginalV24.FBPhysicalPair02.actualEntry i (flatten d g))
+RectangularH3.FBOriginalV24.FBPair02Local.selectedTransposeOnto :
+  Function.Surjective
+    (RectangularH3.FBOriginalV24.natZMatrix 1009
+          RectangularH3.FBOriginalV24.FBPhysicalPair02.actualEntry).transpose.mulVec
+RectangularH3.FBOriginalV24.FBPair02Local.localOnto
+  (R : Matrix (Fin 14) (Fin 5) RectangularH3.FBOriginalV24.FBPair02KernelV2.K) :
+  ∃ l,
+    ∑ i,
+        l i •
+          (RectangularH3.FBOriginalV24.FBPair02KernelV2.JJ * Corr i *
+            RectangularH3.FBOriginalV24.FBPair02KernelV2.FF.transpose) =
+      R
+RectangularH3.FBOriginalV24.FBPair02Local.pair02Augmented
+  (R : Matrix (Fin 71) (Fin 25) RectangularH3.FBOriginalV24.FBPair02KernelV2.K) :
+  ∃ Xfree Yrad l,
+    RectangularH3.FBOriginalV24.FBPair02KernelV2.A0 * Xfree +
+          Yrad * RectangularH3.FBOriginalV24.FBPair02KernelV2.BT.transpose +
+        ∑ i, l i • Corr i =
+      R
+'RectangularH3.FBOriginalV24.FBPair02Local.actualProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.FBPair02Local.selectedTransposeOnto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FBOriginalV24.FBPair02Local.localOnto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.FBPair02Local.pair02Augmented' depends on axioms: [propext, Classical.choice, Quot.sound]
