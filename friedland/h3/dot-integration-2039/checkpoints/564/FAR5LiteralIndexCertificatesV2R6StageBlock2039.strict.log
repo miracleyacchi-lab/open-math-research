@@ -1,0 +1,13 @@
+FAR5LiteralIndexCertificatesV2R6StageBlock2039.lean:53:18: error: Function expected at
+  Cell
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  a
+
+Hint: The identifier `Cell` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+'FACombo.R5.IndexEmbeddingData2039.embedding' does not depend on any axioms
+'FACombo.R5.IndexEmbeddingData2039.equiv' does not depend on any axioms
+'FACombo.R5.IndexEmbeddingData2039.cellEquiv' depends on axioms: [propext, sorryAx, Quot.sound]
+'FACombo.R5.StagePivotIndexData2039.equiv' does not depend on any axioms
