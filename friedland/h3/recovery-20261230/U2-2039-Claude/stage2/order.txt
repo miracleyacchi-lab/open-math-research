@@ -1,0 +1,6 @@
+# 前回の order.txt（18件）の後に続ける
+main PayAA1314
+main ClaudeTops7
+# 移送（lean --run、small の LEAN_PATH、Y_MAIN に main の LEAN_PATH）
+run join/ClaudeJoinA.lean -> JoinedClaudeA.olean
+small pending/ClaudeR1315   (import JoinedClaudeA)
