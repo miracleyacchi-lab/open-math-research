@@ -439,3 +439,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0388 3a5f48df931b940ff0d68a16d366cc872b8f351b 18/18 exact; 0389 new literal target freedom, full effective curve, nested residue tree sources.
 
 - 0389 5782c524a9d5018468580aa2c6a2a7fb85142fb1 18/18 exact; 0390 FINAL middle matched-high and dual matched-low independent written proofs.
+
+- 0390 7e0d2f086fb0abe9df9b4a78bf7bf5bd7360ae44 14/14 exact; 0391 FINAL nested Euclidean forest irrational/small gcd limiting ratio coverage.

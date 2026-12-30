@@ -1,4 +1,4 @@
-# Checkpoint 0390
+# Checkpoint 0391
 
-### 0390
-FINAL independent written both Euclidean matched-high and matched-low physical pivot residual reductions for lone-binary four-factor comparable shapes, exact actual quotient/dominance or global exterior span, resolved literal strict remainder gates. No universal arbitrary ratio incl integer boundaries. Nested forest generalization candidate still under audit. H3 paused.
+### 0391 LANDMARK
+FINAL independent written nested finite Euclidean forest actual lone-binary four-factor terminal exterior span transfer. Exact finite strict ratio operations, both signs, common private physical labels, no Schur fill. Comparable fixed aspects with irrational limiting residue ratio or rational reduced denominator satisfying 1/(p0+q0)<min(α,β−α/2) covered, leaving finite small denominator limits per aspect and other gates. No full AOP claim or Lean. H3 paused.
