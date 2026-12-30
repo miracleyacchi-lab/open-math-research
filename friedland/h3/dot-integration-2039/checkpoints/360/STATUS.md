@@ -1,0 +1,2 @@
+# DISTINCT marked1/9 exact mathematical candidate and independent audit
+Frozen author proof + explicit slot witness addendum, independent literature mathematical PASS. Exact original V4LocalWitness 1/9 only. No Lean acceptance, rank scan, new numeric witness, actual physical offer or whole FB/FA/F1275/H3 claim. Original fixed certs retained pending actual strict/type/K alternative. Source-only pair1 Lean-friendly framework forthcoming, separate from this math custody.
