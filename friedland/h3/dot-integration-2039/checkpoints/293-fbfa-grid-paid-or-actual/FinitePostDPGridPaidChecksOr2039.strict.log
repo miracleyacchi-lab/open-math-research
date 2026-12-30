@@ -1,0 +1,8 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4800 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o FinitePostDPGridPaidChecksOr2039.olean FinitePostDPGridPaidChecksOr2039.lean
+'RectangularH3.DotFiniteNarrow2039.gridPaidChecksOr_sound2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.executableSliceGrid_of_paidRecords2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+monitored_exit=0 elapsed_s=4.408 peak_rss_kib=3509960 proc_sample_kib=3498704 rusage_peak_kib=3509960 user_s=2.350 system_s=1.684
