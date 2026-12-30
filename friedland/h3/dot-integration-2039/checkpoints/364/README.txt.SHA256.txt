@@ -1,0 +1,2 @@
+c465a2752c2d72cd2575ba9d1507b34d72643bb4a996142b8b710756f03c5621  README.txt
+Full member retained in exact ZIP.
