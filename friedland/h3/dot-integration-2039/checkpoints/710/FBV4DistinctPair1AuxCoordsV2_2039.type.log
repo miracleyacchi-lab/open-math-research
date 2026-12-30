@@ -1,0 +1,49 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M3350 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o FBV4DistinctPair1AuxCoordsV2_2039Type.olean FBV4DistinctPair1AuxCoordsV2_2039Type.lean
+RectangularH3.FBOriginalV24.dp1TailAxesDisjoint2039 (b b' : RectangularH3.FBOriginalV24.DP1B2039) (t t' : Fin 2)
+  (eq : RectangularH3.FBOriginalV24.dp1TailAxis2039 b t = RectangularH3.FBOriginalV24.dp1TailAxis2039 b' t') : b = b'
+'RectangularH3.FBOriginalV24.dp1TailAxesDisjoint2039' depends on axioms: [propext, Quot.sound]
+RectangularH3.FBOriginalV24.dp1QAxisSlot2039 (b : RectangularH3.FBOriginalV24.DP1B2039)
+  (s : RectangularH3.FBOriginalV24.DP1Slot2039) :
+  RectangularH3.FBOriginalV24.dp1QAxis2039 b (RectangularH3.FBOriginalV24.dp1SlotCoord2039 s) =
+    RectangularH3.FBOriginalV24.dp1SlotAxis2039 b s
+'RectangularH3.FBOriginalV24.dp1QAxisSlot2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp1AuxGroupSum2039.{u_1} {K : Type u_1} [Field K] (b : RectangularH3.FBOriginalV24.DP1B2039)
+  (g : RectangularH3.FBOriginalV24.DP1Group2039) (a : RectangularH3.FBOriginalV24.DP1A2039) :
+  ∑ s, RectangularH3.FBOriginalV24.dp1AuxX2039 b (Sum.inl ⟨g, s⟩) a +
+      RectangularH3.FBOriginalV24.dp1AuxX2039 b (Sum.inr g) a =
+    RectangularH3.FBOriginalV24.dp1MarkSum2039 a
+'RectangularH3.FBOriginalV24.dp1AuxGroupSum2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp1AuxGroupTailSum2039.{u_1} {K : Type u_1} [Field K]
+  (b : RectangularH3.FBOriginalV24.DP1B2039) (g : RectangularH3.FBOriginalV24.DP1Group2039)
+  (a : RectangularH3.FBOriginalV24.DP1A2039) (tail : 6 ≤ ↑a) :
+  ∑ s, RectangularH3.FBOriginalV24.dp1AuxX2039 b (Sum.inl ⟨g, s⟩) a +
+      RectangularH3.FBOriginalV24.dp1AuxX2039 b (Sum.inr g) a =
+    0
+'RectangularH3.FBOriginalV24.dp1AuxGroupTailSum2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp1AuxGroupMarkSum2039.{u_1} {K : Type u_1} [Field K]
+  (b : RectangularH3.FBOriginalV24.DP1B2039) (g : RectangularH3.FBOriginalV24.DP1Group2039)
+  (a : RectangularH3.FBOriginalV24.DP1A2039) (lo : 1 ≤ ↑a) (hi : ↑a ≤ 5) :
+  ∑ s, RectangularH3.FBOriginalV24.dp1AuxX2039 b (Sum.inl ⟨g, s⟩) a +
+      RectangularH3.FBOriginalV24.dp1AuxX2039 b (Sum.inr g) a =
+    1
+'RectangularH3.FBOriginalV24.dp1AuxGroupMarkSum2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp1AuxYMark2039.{u_1} {K : Type u_1} [Field K]
+  (alpha : RectangularH3.FBOriginalV24.DP1Label2039 → K) (l : RectangularH3.FBOriginalV24.DP1Label2039) :
+  RectangularH3.FBOriginalV24.dp1AuxY2039 alpha l 0 = alpha l
+'RectangularH3.FBOriginalV24.dp1AuxYMark2039' depends on axioms: [propext, Quot.sound]
+RectangularH3.FBOriginalV24.dp1AuxYOrd2039.{u_1} {K : Type u_1} [Field K]
+  (alpha : RectangularH3.FBOriginalV24.DP1Label2039 → K) (l : RectangularH3.FBOriginalV24.DP1Label2039)
+  (c : RectangularH3.FBOriginalV24.DP1Color2039) :
+  RectangularH3.FBOriginalV24.dp1AuxY2039 alpha l ⟨↑c + 1, ⋯⟩ =
+    if RectangularH3.FBOriginalV24.dp1Color2039 (RectangularH3.FBOriginalV24.dp1GroupOf2039 l) = c then 1 else 0
+'RectangularH3.FBOriginalV24.dp1AuxYOrd2039' depends on axioms: [propext, Quot.sound]
+RectangularH3.FBOriginalV24.dp1ReceiverMarkSum2039.{u_1} {K : Type u_1} [Field K]
+  (j : RectangularH3.FBOriginalV24.DP1B2039) :
+  RectangularH3.FBOriginalV24.dp1ReceiverG2039 0 j + RectangularH3.FBOriginalV24.dp1ReceiverG2039 1 j +
+        RectangularH3.FBOriginalV24.dp1ReceiverG2039 2 j +
+      RectangularH3.FBOriginalV24.dp1ReceiverG2039 3 j =
+    if j = 0 then 1 else 0
+'RectangularH3.FBOriginalV24.dp1ReceiverMarkSum2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp1ReceiverCard2039 : Fintype.card RectangularH3.FBOriginalV24.DP1ReceiverLabel2039 = 71
+'RectangularH3.FBOriginalV24.dp1ReceiverCard2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=0 elapsed_s=2.015 peak_rss_kib=2055284 proc_sample_kib=2039856 rusage_peak_kib=2055284 user_s=1.294 system_s=0.525

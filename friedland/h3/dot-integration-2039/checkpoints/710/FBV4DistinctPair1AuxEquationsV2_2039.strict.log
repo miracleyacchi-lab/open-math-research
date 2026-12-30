@@ -1,0 +1,93 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M3350 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o FBV4DistinctPair1AuxEquationsV2_2039.olean FBV4DistinctPair1AuxEquationsV2_2039.lean
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+FBV4DistinctPair1AuxEquationsV2_2039.lean:53:56: error: unsolved goals
+case «0»
+K : Type u_1
+inst✝ : Field K
+u : DP1QCoord2039 → K
+⊢ u 0 + u 1 + u 2 + u (Fin.succ 2) = u 0 + u 1 + u 2 + u 3
+
+case «1»
+K : Type u_1
+inst✝ : Field K
+u : DP1QCoord2039 → K
+⊢ u 0 + u 1 + u 2 + u (Fin.succ 2) = u 0 + u 1 + u 2 + u 3
+
+case «2»
+K : Type u_1
+inst✝ : Field K
+u : DP1QCoord2039 → K
+⊢ u 0 + u 1 + u 2 + u (Fin.succ 2) = u 0 + u 1 + u 2 + u 3
+
+case «3»
+K : Type u_1
+inst✝ : Field K
+u : DP1QCoord2039 → K
+⊢ u 0 + u 1 + u 2 + u (Fin.succ 2) = u 0 + u 1 + u 2 + u 3
+FBV4DistinctPair1AuxEquationsV2_2039.lean:80:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i ∈ ?s, ?f i * ?a
+in the target expression
+  ((∑ x, dp1AuxX2039 b (Sum.inl ⟨g, x⟩) i * if dp1Color2039 g = c then 1 else 0) +
+      dp1AuxX2039 b (Sum.inr g) i * if dp1Color2039 g = c then 1 else 0) =
+    if dp1Color2039 g = c then 1 else 0
+
+K : Type u_1
+inst✝ : Field K
+b : DP1B2039
+alpha : DP1Label2039 → K
+g : DP1Group2039
+i : DP1A2039
+c : DP1Color2039
+lo : 1 ≤ ↑i
+hi : ↑i ≤ 5
+⊢ ((∑ x, dp1AuxX2039 b (Sum.inl ⟨g, x⟩) i * if dp1Color2039 g = c then 1 else 0) +
+      dp1AuxX2039 b (Sum.inr g) i * if dp1Color2039 g = c then 1 else 0) =
+    if dp1Color2039 g = c then 1 else 0
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    instDecidableEqFin 3 (dp1Color2039 (dp1GroupOf2039 (Sum.inl ⟨g, x⟩))) c
+  has type
+    Decidable (dp1Color2039 (dp1GroupOf2039 (Sum.inl ⟨g, x⟩)) = c)
+  but is expected to have type
+    Decidable (dp1Color2039 g = c)
+  in the application
+    @ite K (dp1Color2039 g = c) (instDecidableEqFin 3 (dp1Color2039 (dp1GroupOf2039 (Sum.inl ⟨g, x⟩))) c)
+'RectangularH3.FBOriginalV24.dp1QAxisInjective2039' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FBOriginalV24.dp1RowDotBasis2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp1RowDotMarkSum2039' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp1RowDotGroupSum2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp1AuxGroupMomentRead2039' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FBOriginalV24.dp1SourceMomentAxisMarked2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp1AuxPhysicalQ6Zero2039' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+monitored_exit=1 elapsed_s=5.029 peak_rss_kib=2082224 proc_sample_kib=2082224 rusage_peak_kib=2082224 user_s=4.353 system_s=0.631
