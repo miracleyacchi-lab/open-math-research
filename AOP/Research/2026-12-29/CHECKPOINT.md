@@ -1,3 +1,3 @@
-# Checkpoint 0502
+# Checkpoint 0503
 
-### 0502 — MANDATORY switch correction: no imposed zeros at deleted regular rows; project retained rank and absorb fixed deleted-output spill in effective diagonal Schur, preserving real LL own-motion freedom. Independent re-audit confirms 0494/0496/0499 under corrected proof, arithmetic unchanged. FINAL signed small-period extreme physical q=kS±s nearest, t=s/gcd=o(W), W/b may tend0, actual no-parking role-clone reserve separation and ≤9 section constraints independently audited. Supersedes t=o(D) gate, includes W≫b, not t≳W or general AOP/Lean.
+### 0503 — FINAL both-negative s>g shared-bottom half true floor two-band actual bad capture removes one-band v cap; v≥F no spare Δ gate, 0<v<F Δ≥d0(v+1), d0>0,h/G→ρ>2 and literal half gates. Positive-linear Δ covered in that category; bounded insufficient room remains. PASS PARTIAL actual local length-C single-target LH/one stationary occupied LL cycle exact square transverse detector, no global bounded-count graph/selector theorem. Independent root audits. No universal AOP/Lean.
