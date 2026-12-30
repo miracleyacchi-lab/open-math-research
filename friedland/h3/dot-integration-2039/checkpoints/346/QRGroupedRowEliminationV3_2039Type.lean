@@ -1,0 +1,6 @@
+import QRGroupedRowEliminationV3_2039
+set_option pp.universes true
+#check @RectangularH3.FBOriginalV24.qrGroupFreeSumZero2039
+#print axioms RectangularH3.FBOriginalV24.qrGroupFreeSumZero2039
+#check @RectangularH3.FBOriginalV24.qrGroupAmbientSurj2039
+#print axioms RectangularH3.FBOriginalV24.qrGroupAmbientSurj2039
