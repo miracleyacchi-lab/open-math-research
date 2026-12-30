@@ -1,3 +1,3 @@
-# Checkpoint 0499
+# Checkpoint 0500
 
-### 0499 — FINAL symbolic arbitrary C≥4 normalized D<C extreme-skew u=0 (λ<Q) all ranks eventual, actual switched reserve with regular position of partial group, exact cyclic/Hall allocation including l1 D1, independently audited. No general u≥1 or unrestricted AOP/Lean.
+### 0500 LANDMARK — FINAL fixed actual core W≥2, degree sum p+q=M−1, q≥1, min(h,l,k,m)→∞, all actual adjacent ranks eventual including approaches to integer density with counts growing. Exact prior central/boundary/ownerwise/q1 audits remotely read back, low-q uncapped actual gates and near-endpoint graph/quotas independently checked. Bounded counts and M−2 remain. FINAL bounded negative half s>g shared-bottom bad internal actual true floor if v=s−g≤(n+1)(d+1), Δ≥d0(v+1), d0>0,h/G→ρ>2 and literal gates; actual rational/jet and weighted prefix proof independently checked, no bounded Δ failure claim. No universal AOP or Lean.
