@@ -1,0 +1,153 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M6000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 --run BuildSelectedFA1335Diagnostic2039.lean SelectedActualFA1335GenericPacketCore2039 /workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa1335-generic-packet-core-2039-v1/roots.txt /workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa1335-generic-packet-core-2039-v1/providers.absolute.txt /workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa1335-generic-packet-core-2039-v1/imports.txt /workspace/scratch/2ad3bf610b58/h3-dot-fa-graft2039/FA1335-graft-external-candidates.txt /workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa1335-generic-packet-core-2039-v1/expected-new.txt /workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa1335-generic-packet-core-2039-v1/generated-extras.txt
+STANDARD/APPROVED SELECTED IMPORTS 1
+EXTERNAL NAME PREFLIGHT total=1050 present=1050 missing=0
+RAW CANDIDATES 126, roots 7
+PREFLIGHT selected=64 actual_imported=615 missing=0
+STAGE EXACT PREFLIGHT expected=64 generated_extras=1 normalized_unique=65
+CHOSEN RAW RectangularH3.Packet.slot_chart : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketSlots.olean)
+CHOSEN RAW RectangularH3.Packet.raw_rank_chart : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketSpark.olean)
+CHOSEN RAW RectangularH3.Packet.fresh_rows._proof_1_1 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketSlots.olean)
+CHOSEN RAW RectangularH3.Packet.kernel_assignment : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketSpark.olean)
+CHOSEN RAW RectangularH3.Packet.quotient_split._proof_1_1 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketQuotient.olean)
+CHOSEN RAW RectangularH3.Packet.expand_rows : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketReceiver.olean)
+CHOSEN RAW RectangularH3.Packet.far_chart : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketFibre.olean)
+CHOSEN RAW RectangularH3.Packet.slot_witness : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketSlots.olean)
+CHOSEN RAW RectangularH3.Packet.QuotientSplit.exact : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketQuotient.olean)
+CHOSEN RAW RectangularH3.Packet.quotient_split : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketQuotient.olean)
+CHOSEN RAW RectangularH3.Packet.spark_chart : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketSpark.olean)
+CHOSEN RAW RectangularH3.Packet.stackRows_mulVec : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketSlots.olean)
+CHOSEN RAW RectangularH3.Packet.Chart.ex : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketCharts.olean)
+CHOSEN RAW RectangularH3.Packet.split_vec : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketSpark.olean)
+CHOSEN RAW RectangularH3.Packet.middleMatrix : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketSlots.olean)
+CHOSEN RAW RectangularH3.Packet.inPart._proof_1 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketSpark.olean)
+CHOSEN RAW RectangularH3.Packet.atFibre : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketFibre.olean)
+CHOSEN RAW RectangularH3.Packet.Spark : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketSpark.olean)
+CHOSEN RAW RectangularH3.Packet.active_step : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketQuotient.olean)
+CHOSEN RAW RectangularH3.Packet.pull_projected : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketFibre.olean)
+CHOSEN RAW RectangularH3.Packet.raw_chart : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketFibre.olean)
+CHOSEN RAW RectangularH3.Packet.box : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketRows.olean)
+CHOSEN RAW RectangularH3.Packet.freeVars : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketFibre.olean)
+CHOSEN RAW RectangularH3.Packet.Par : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketFibre.olean)
+CHOSEN RAW RectangularH3.Packet.strong_conditioned_slots : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketFibre.olean)
+CHOSEN RAW RectangularH3.Packet.limitRows._proof_2 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketLimit.olean)
+CHOSEN RAW RectangularH3.Packet.Chart.pair : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketCharts.olean)
+CHOSEN RAW RectangularH3.Packet.Ambient : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketRows.olean)
+CHOSEN RAW RectangularH3.Packet.SlotsVar : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketSlots.olean)
+CHOSEN RAW RectangularH3.Packet.QuotientSplit.killed : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketQuotient.olean)
+CHOSEN RAW RectangularH3.Packet.QuotientSplit.lifted : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketQuotient.olean)
+CHOSEN RAW RectangularH3.Packet.inPart : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketSpark.olean)
+CHOSEN RAW RectangularH3.Packet.Chart : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketCharts.olean)
+CHOSEN RAW RectangularH3.Packet.outPart : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketSpark.olean)
+CHOSEN RAW RectangularH3.Packet.eval_fibre : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketFibre.olean)
+CHOSEN RAW RectangularH3.Packet.atFibre.eq_1 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketFibre.olean)
+CHOSEN RAW RectangularH3.Packet.fresh_spark : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketSpark.olean)
+CHOSEN RAW RectangularH3.Packet.Chart.all : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketCharts.olean)
+CHOSEN RAW RectangularH3.tangentMatrix_map : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/ProjectedTangent.olean)
+CHOSEN RAW RectangularH3.Packet.limitRows._proof_1 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketLimit.olean)
+CHOSEN RAW RectangularH3.Packet.axis : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketReceiver.olean)
+CHOSEN RAW RectangularH3.Packet.slot_rows : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketReceiver.olean)
+CHOSEN RAW RectangularH3.Packet.farRank : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketFibre.olean)
+CHOSEN RAW RectangularH3.Packet.QuotientSplit.split : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketQuotient.olean)
+CHOSEN RAW RectangularH3.Packet.middleBox._proof_1 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketCharges.olean)
+CHOSEN RAW RectangularH3.Packet.Chart.mono : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketCharts.olean)
+CHOSEN RAW RectangularH3.Packet.thirdBox : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketReceiver.olean)
+CHOSEN RAW RectangularH3.Packet.limitRows._proof_3 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketLimit.olean)
+CHOSEN RAW RectangularH3.Packet.middleBox._proof_2 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketCharges.olean)
+CHOSEN RAW RectangularH3.Packet.Chart.pull : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketFibre.olean)
+CHOSEN RAW RectangularH3.Packet.middleBox : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketCharges.olean)
+CHOSEN RAW RectangularH3.Packet.limitRows : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketLimit.olean)
+CHOSEN RAW RectangularH3.Packet.QuotientSplit : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketQuotient.olean)
+CHOSEN RAW RectangularH3.Packet.QuotientSplit.mk : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketQuotient.olean)
+CHOSEN RAW RectangularH3.Packet.thirdBox._proof_2 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketReceiver.olean)
+CHOSEN RAW RectangularH3.Packet.Coords : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketRows.olean)
+CHOSEN RAW RectangularH3.Packet.chart_surjective : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketCharts.olean)
+CHOSEN RAW RectangularH3.Packet.eventually_top : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketLimit.olean)
+CHOSEN RAW RectangularH3.Packet.spark_chart._simp_1_1 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketSpark.olean)
+CHOSEN RAW RectangularH3.Packet.stackRows : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketSlots.olean)
+CHOSEN RAW RectangularH3.Packet.fibre : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketFibre.olean)
+CHOSEN RAW RectangularH3.Packet.fresh_rows : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketSlots.olean)
+CHOSEN RAW RectangularH3.Packet.thirdBox._proof_1 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketReceiver.olean)
+CHOSEN RAW RectangularH3.Packet.outPart._proof_1 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent/PacketSpark.olean)
+EXISTING EXACT RAW TYPE RectangularH3.ArmIndex : Nat -> Nat -> Nat -> Nat -> Type; retained from actual imported env; all requested roots transitively axiom audited
+EXISTING EXACT RAW TYPE RectangularH3.tangentMatrix : forall {R : Type.{u_1}} [inst._@.ProjectedTangent.2225964952._hygCtx._hyg.3 : Semiring.{u_1} R] {a : Nat} {b : Nat} {c : Nat} {r : Nat}, ((Fin r) -> (Fin a) -> R) -> ((Fin r) -> (Fin b) -> R) -> ((Fin r) -> (Fin c) -> R) -> (Matrix.{0, 0, u_1} (RectangularH3.TensorIndex a b c) (RectangularH3.ArmIndex a b c r) R); retained from actual imported env; all requested roots transitively axiom audited
+EXISTING EXACT RAW TYPE RectangularH3.TensorIndex : Nat -> Nat -> Nat -> Type; retained from actual imported env; all requested roots transitively axiom audited
+ROOT RectangularH3.Packet.QuotientSplit.exact
+verified RectangularH3.Packet.QuotientSplit
+verified RectangularH3.Packet.QuotientSplit.killed
+verified RectangularH3.Packet.QuotientSplit.split
+verified RectangularH3.Packet.QuotientSplit.exact
+ROOT RectangularH3.Packet.active_step
+verified RectangularH3.Packet.quotient_split._proof_1_1
+verified RectangularH3.Packet.quotient_split
+verified RectangularH3.Packet.Spark
+verified RectangularH3.Packet.stackRows
+verified RectangularH3.Packet.fresh_rows._proof_1_1
+verified RectangularH3.Packet.stackRows_mulVec
+verified RectangularH3.Packet.fresh_rows
+verified RectangularH3.Packet.slot_witness
+verified RectangularH3.Packet.SlotsVar
+verified RectangularH3.Packet.middleMatrix
+verified RectangularH3.Packet.Chart
+verified RectangularH3.Packet.Chart.mono
+verified RectangularH3.Packet.chart_surjective
+verified RectangularH3.Packet.slot_chart
+verified RectangularH3.Packet.farRank
+verified RectangularH3.Packet.far_chart
+verified RectangularH3.Packet.Chart.ex
+verified RectangularH3.Packet.atFibre
+verified RectangularH3.Packet.Par
+verified RectangularH3.Packet.freeVars
+verified RectangularH3.Packet.fibre
+verified RectangularH3.Packet.eval_fibre
+verified RectangularH3.Packet.atFibre.eq_1
+verified RectangularH3.Packet.Chart.pull
+verified RectangularH3.Packet.pull_projected
+verified RectangularH3.Packet.raw_chart
+verified RectangularH3.Packet.Chart.pair
+verified RectangularH3.Packet.Chart.all
+verified RectangularH3.Packet.strong_conditioned_slots
+verified RectangularH3.Packet.QuotientSplit.lifted
+verified RectangularH3.Packet.raw_rank_chart
+verified RectangularH3.Packet.spark_chart._simp_1_1
+verified RectangularH3.Packet.spark_chart
+verified RectangularH3.Packet.fresh_spark
+verified RectangularH3.Packet.active_step
+ROOT RectangularH3.Packet.axis
+verified RectangularH3.Packet.Coords
+verified RectangularH3.Packet.axis
+ROOT RectangularH3.Packet.eventually_top
+verified RectangularH3.Packet.limitRows._proof_2
+verified RectangularH3.Packet.limitRows._proof_1
+verified RectangularH3.Packet.limitRows._proof_3
+verified RectangularH3.Packet.limitRows
+verified RectangularH3.Packet.eventually_top
+ROOT RectangularH3.Packet.kernel_assignment
+verified RectangularH3.Packet.inPart._proof_1
+verified RectangularH3.Packet.inPart
+verified RectangularH3.Packet.outPart._proof_1
+verified RectangularH3.Packet.outPart
+verified RectangularH3.Packet.split_vec
+verified RectangularH3.Packet.kernel_assignment
+ROOT RectangularH3.Packet.slot_rows
+verified RectangularH3.Packet.expand_rows
+verified RectangularH3.Packet.Ambient
+verified RectangularH3.Packet.box
+verified RectangularH3.Packet.thirdBox._proof_2
+verified RectangularH3.Packet.thirdBox._proof_1
+verified RectangularH3.Packet.thirdBox
+verified RectangularH3.Packet.middleBox._proof_1
+verified RectangularH3.Packet.middleBox._proof_2
+verified RectangularH3.Packet.middleBox
+verified RectangularH3.Packet.slot_rows
+ROOT RectangularH3.tangentMatrix_map
+verified RectangularH3.tangentMatrix_map
+STAGE EXACT POSTCHECK expected=64 generated_extras=1
+AXIOMS RectangularH3.Packet.QuotientSplit.exact #[propext, Classical.choice, Quot.sound]
+AXIOMS RectangularH3.Packet.active_step #[propext, Classical.choice, Quot.sound]
+AXIOMS RectangularH3.Packet.axis #[propext, Classical.choice, Quot.sound]
+AXIOMS RectangularH3.Packet.eventually_top #[propext, Classical.choice, Quot.sound]
+AXIOMS RectangularH3.Packet.kernel_assignment #[propext, Classical.choice, Quot.sound]
+AXIOMS RectangularH3.Packet.slot_rows #[propext, Classical.choice, Quot.sound]
+AXIOMS RectangularH3.tangentMatrix_map #[propext, Quot.sound]
+MODULE SAVED SelectedActualFA1335GenericPacketCore2039; independent K required, no new mathematical closure.
+monitored_exit=0 elapsed_s=11.226 peak_rss_kib=3698204 proc_sample_kib=3698204 rusage_peak_kib=3698204 user_s=6.690 system_s=3.547
