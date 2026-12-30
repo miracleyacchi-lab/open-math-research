@@ -1,0 +1,129 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o QRLiveLoss49AtActualPeakV2_2039.olean QRLiveLoss49AtActualPeakV2_2039.lean
+QRLiveLoss49AtActualPeakV2_2039.lean:9:42: error: unknown namespace `RectangularH3.SharedSpine`
+QRLiveLoss49AtActualPeakV2_2039.lean:36:74: error: Application type mismatch: The argument
+  K
+has type
+  Fin r → Prop
+but is expected to have type
+  Fin r → Submodule ℂ (Fin (a * b - r) → ℂ)
+in the application
+  paperLabelMatrix2135 K
+QRLiveLoss49AtActualPeakV2_2039.lean:22:101: error: Function expected at
+  eval
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  u
+
+Hint: The identifier `eval` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+QRLiveLoss49AtActualPeakV2_2039.lean:28:48: error: Function expected at
+  eval
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  (Sum.elim u F)
+
+Hint: The identifier `eval` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+QRLiveLoss49AtActualPeakV2_2039.lean:30:38: error: Function expected at
+  range
+but this term has type
+  ?m.2
+
+Note: Expected a function because this term is being applied to the argument
+  N.mulVecLin
+
+Hint: The identifier `range` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+QRLiveLoss49AtActualPeakV2_2039.lean:30:56: error: Function expected at
+  ker
+but this term has type
+  ?m.3
+
+Note: Expected a function because this term is being applied to the argument
+  (highRadial2135 (paperRawX1716 u) (paperRawY1716 u)).mulVecLin
+
+Hint: The identifier `ker` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+QRLiveLoss49AtActualPeakV2_2039.lean:31:27: error: Function expected at
+  ker
+but this term has type
+  ?m.3
+
+Note: Expected a function because this term is being applied to the argument
+  ((rawPairNormalConstraint (paperRawX1716 u) (paperRawY1716 u) i) * N).mulVecLin
+
+Hint: The identifier `ker` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+QRLiveLoss49AtActualPeakV2_2039.lean:36:12: error: Function expected at
+  range
+but this term has type
+  ?m.2
+
+Note: Expected a function because this term is being applied to the argument
+  R0.mulVecLin
+
+Hint: The identifier `range` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+QRLiveLoss49AtActualPeakV2_2039.lean:37:19: error: Function expected at
+  ker
+but this term has type
+  ?m.3
+
+Note: Expected a function because this term is being applied to the argument
+  R0ᵀ.mulVecLin
+
+Hint: The identifier `ker` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+QRLiveLoss49AtActualPeakV2_2039.lean:38:19: error: Function expected at
+  finrank
+but this term has type
+  ?m.4
+
+Note: Expected a function because this term is being applied to the argument
+  ℂ
+
+Hint: The identifier `finrank` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+QRLiveLoss49AtActualPeakV2_2039.lean:38:66: error: Function expected at
+  finrank
+but this term has type
+  ?m.4
+
+Note: Expected a function because this term is being applied to the argument
+  ℂ
+
+Hint: The identifier `finrank` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+QRLiveLoss49AtActualPeakV2_2039.lean:39:21: error: Function expected at
+  finrank
+but this term has type
+  ?m.4
+
+Note: Expected a function because this term is being applied to the argument
+  ℂ
+
+Hint: The identifier `finrank` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+QRLiveLoss49AtActualPeakV2_2039.lean:39:36: error: Function expected at
+  finrank
+but this term has type
+  ?m.4
+
+Note: Expected a function because this term is being applied to the argument
+  ℂ
+
+Hint: The identifier `finrank` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+QRLiveLoss49AtActualPeakV2_2039.lean:40:21: error: Function expected at
+  finrank
+but this term has type
+  ?m.4
+
+Note: Expected a function because this term is being applied to the argument
+  ℂ
+
+Hint: The identifier `finrank` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+QRLiveLoss49AtActualPeakV2_2039.lean:40:35: error: Function expected at
+  finrank
+but this term has type
+  ?m.4
+
+Note: Expected a function because this term is being applied to the argument
+  ℂ
+
+Hint: The identifier `finrank` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+QRLiveLoss49AtActualPeakV2_2039.lean:126:14: error(lean.unknownIdentifier): Unknown constant `qrLiveLoss49AtActualPeak2039`
+monitored_exit=1 elapsed_s=5.238 peak_rss_kib=3501688 proc_sample_kib=3501608 rusage_peak_kib=3501688 user_s=3.316 system_s=1.739
