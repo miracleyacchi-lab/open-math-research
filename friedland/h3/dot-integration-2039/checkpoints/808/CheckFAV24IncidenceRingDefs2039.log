@@ -1,0 +1,6 @@
+@incLocalAR_complex : ∀ {a b r : ℕ} (P : IncPlan a b r) (Y : Fin r → Fin b → ℂ) (i : Fin a) (j : Fin (P.M i)),
+  incLocalAR P Y i j = incLocalA P Y i j
+'RectangularH3.FA2039S.incLocalAR_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incIdealR_complex : ∀ {a b c r : ℕ} (P : IncPlan a b r) (Y : Fin r → Fin b → ℂ) (Z : Fin r → Fin c → ℂ),
+  incIdealR P Y Z = incIdeal P Y Z
+'RectangularH3.FA2039S.incIdealR_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
