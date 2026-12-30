@@ -1,0 +1,5 @@
+import FBMarkedDistinctMatrixDuality2039
+#check @RectangularH3.FBOriginalV24.fbDistinctTransposeSurjOfInj2039
+#print axioms RectangularH3.FBOriginalV24.fbDistinctTransposeSurjOfInj2039
+#check @RectangularH3.FBOriginalV24.fbDistinctInjOfTransposeSurj2039
+#print axioms RectangularH3.FBOriginalV24.fbDistinctInjOfTransposeSurj2039

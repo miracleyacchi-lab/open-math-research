@@ -1,0 +1,11 @@
+import FBV4DistinctPair1PolyDual2039
+#check @RectangularH3.FBOriginalV24.dp1PolyLAux2039
+#print axioms RectangularH3.FBOriginalV24.dp1PolyLAux2039
+#check @RectangularH3.FBOriginalV24.dp1AuxLOrdRead2039
+#print axioms RectangularH3.FBOriginalV24.dp1AuxLOrdRead2039
+#check @RectangularH3.FBOriginalV24.dp1AuxLMomentRead2039
+#print axioms RectangularH3.FBOriginalV24.dp1AuxLMomentRead2039
+#check @RectangularH3.FBOriginalV24.dp1AuxLInjective2039
+#print axioms RectangularH3.FBOriginalV24.dp1AuxLInjective2039
+#check @RectangularH3.FBOriginalV24.dp1PolyLTransposeWitness2039
+#print axioms RectangularH3.FBOriginalV24.dp1PolyLTransposeWitness2039
