@@ -1,0 +1,79 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M6000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o SelectedFA1335GenericGeometryATypeAudit2039.olean SelectedFA1335GenericGeometryATypeAudit2039.lean
+@FACombo.sumExtendMul2039 : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] (e : I ↪ J)
+  (x : J → ℂ) (f : I → ℂ), ∑ j, x j * Function.extend (⇑e) f (fun x => 0) j = ∑ i, x (e i) * f i
+'FACombo.sumExtendMul2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RectangularH3.FA2039S.cross_group_ratio_limit2039 : ∀ {G : ℕ},
+  0 < G →
+    ∀ (α₁ α₂ β₁ β₂ A B : ℕ) (x y c₁ c₂ : ℂ),
+      c₁ ≠ c₂ →
+        A < B + G + min α₁ α₂ →
+          Filter.Tendsto
+            (fun t =>
+              t ^ B / t ^ A * ((t ^ (G + α₁) * x - t ^ (G + α₂) * y) / RectangularH3.FA2039S.crossDen G β₁ β₂ c₁ c₂ t))
+            (nhdsWithin 0 {0}ᶜ) (nhds 0)
+'RectangularH3.FA2039S.cross_group_ratio_limit2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RectangularH3.FA2039S.finitePath2039 : ∀ {t : ℕ} {S : Fin (t + 1) → Type u_1}
+  (R : (i : Fin t) → S i.castSucc → S i.succ → Prop) (x0 : S 0),
+  (∀ (i : Fin t) (x : S i.castSucc), ∃ y, R i x y) → ∃ x, x 0 = x0 ∧ ∀ (i : Fin t), R i (x i.castSucc) (x i.succ)
+'RectangularH3.FA2039S.finitePath2039' depends on axioms: [propext, Classical.choice]
+@RectangularH3.FA2039S.grid_of_divided2039 : ∀ {a b c r : ℕ} {Q : Type u_1} [inst : Fintype Q] (owner : Fin r → Fin a)
+  (next : Fin a → Fin a),
+  (∀ (i : Fin a), next i ≠ i) →
+    ∀ (l u : Q → Fin r),
+      (∀ (q : Q), owner (l q) = owner (u q)) →
+        ∀ (s : Fin r → ℂ),
+          (∀ (q : Q), l q ≠ u q → s (l q) ≠ s (u q)) →
+            ∀ (v : Fin r → Fin a → ℂ) (y : Fin r → Fin b → ℂ) (z : Fin r → Fin c → ℂ) (θ : ℂ),
+              Function.Surjective
+                  ((RectangularH3.tangentMatrix (RectangularH3.FA2039S.chartX owner next s v 0 θ) y z).fromCols
+                      (RectangularH3.FA2039S.div0 owner next l u y z +
+                        θ • RectangularH3.FA2039S.div1 owner next l u s v y z)).mulVec →
+                RectangularH3.GridSpan a b c r
+'RectangularH3.FA2039S.grid_of_divided2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RectangularH3.FA2039S.nextOwner_noFix2039 : ∀ {a : ℕ}, 2 ≤ a → ∀ (i : Fin a), RectangularH3.FA2039S.nextOwner2039 i ≠ i
+'RectangularH3.FA2039S.nextOwner_noFix2039' depends on axioms: [propext, Quot.sound]
+@RectangularH3.FA2039S.packetCofactorMap2039 : ∀ {R : Type u_1} [inst : CommRing R] {r b : ℕ} {S : Type u_2}
+  [inst_1 : CommRing S] (f : R →+* S) (Y : Fin r → Fin b → R) (m : Fin b → Fin r) (s : Fin r),
+  (fun i => f (RectangularH3.FA2039S.packetCofactor2039 Y m s i)) =
+    RectangularH3.FA2039S.packetCofactor2039 (fun i j => f (Y i j)) m s
+'RectangularH3.FA2039S.packetCofactorMap2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RectangularH3.FA2039S.packetCofactorSplit2039 : ∀ {R : Type u_1} [inst : CommRing R] {r b : ℕ} (Y : Fin r → Fin b → R)
+  (m : Fin b → Fin r) (s : Fin r) (src : Fin b → Bool) (k : Fin b),
+  ((RectangularH3.FA2039S.packetBasis2039 Y m).det * Y s k -
+      ∑ i, if src i = true then RectangularH3.FA2039S.packetCofactor2039 Y m s i * Y (m i) k else 0) =
+    ∑ i, if src i = true then 0 else RectangularH3.FA2039S.packetCofactor2039 Y m s i * Y (m i) k
+'RectangularH3.FA2039S.packetCofactorSplit2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RectangularH3.FA2039S.receiver_common_open2039 : ∀ {G : Type u_1} {I : Type u_2} {J : Type u_3} [inst : Fintype J]
+  [inst_1 : DecidableEq G] {V : Type u_4} [Fintype G] [Fintype I] (T : Matrix (G × I) J (MvPolynomial V ℂ))
+  (tag : J → G),
+  (∀ (g : G) (i : I) (j : J), tag j ≠ g → T (g, i) j = 0) →
+    (∀ (g : G),
+        ∃ w,
+          Function.Surjective (RectangularH3.FA2039S.receiverBlock2039 (T.map ⇑(MvPolynomial.eval w)) tag g).mulVec) →
+      ∃ w, Function.Surjective (T.map ⇑(MvPolynomial.eval w)).mulVec
+'RectangularH3.FA2039S.receiver_common_open2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RectangularH3.FA2039S.reverseOwner_cover2039 : ∀ {a : ℕ} (g i : Fin a),
+  i ≠ g → ∃ j, RectangularH3.FA2039S.reverseOwner2039 g j = i
+'RectangularH3.FA2039S.reverseOwner_cover2039' depends on axioms: [propext, Quot.sound]
+@RectangularH3.FA2039S.reverseOwner_first2039 : ∀ {a : ℕ} (ha : 2 ≤ a) (g : Fin a),
+  RectangularH3.FA2039S.nextOwner2039 (RectangularH3.FA2039S.reverseOwner2039 g ⟨0, ⋯⟩) = g
+'RectangularH3.FA2039S.reverseOwner_first2039' depends on axioms: [propext, Quot.sound]
+@RectangularH3.FA2039S.reverseOwner_inj2039 : ∀ {a : ℕ} (g : Fin a),
+  Function.Injective (RectangularH3.FA2039S.reverseOwner2039 g)
+'RectangularH3.FA2039S.reverseOwner_inj2039' depends on axioms: [propext, Quot.sound]
+@RectangularH3.FA2039S.reverseOwner_other2039 : ∀ {a : ℕ} (g : Fin a) (i : Fin (a - 1)),
+  RectangularH3.FA2039S.reverseOwner2039 g i ≠ g
+'RectangularH3.FA2039S.reverseOwner_other2039' depends on axioms: [propext, Quot.sound]
+RectangularH3.FA2039S.same_group_ratio_limit2039 : ∀ (G α₁ α₂ β₁ β₂ A B : ℕ) (x y : ℂ),
+  β₁ ≠ β₂ →
+    A + min β₁ β₂ ≤ B + min α₁ α₂ →
+      Filter.Tendsto (fun t => t ^ B / t ^ A * ((t ^ (G + α₁) * x - t ^ (G + α₂) * y) / (t ^ (G + β₁) - t ^ (G + β₂))))
+        (nhdsWithin 0 {0}ᶜ)
+        (nhds
+          (0 ^ (B + min α₁ α₂ - (A + min β₁ β₂)) *
+            (RectangularH3.FA2039S.normDiff α₁ α₂ x y 0 / RectangularH3.FA2039S.normDiff β₁ β₂ 1 1 0)))
+'RectangularH3.FA2039S.same_group_ratio_limit2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FA2039S.same_group_slopes_separate2039 : ∀ (G β₁ β₂ : ℕ),
+  β₁ ≠ β₂ → ∀ᶠ (t : ℂ) in nhdsWithin 0 {0}ᶜ, t ^ (G + β₁) ≠ t ^ (G + β₂)
+'RectangularH3.FA2039S.same_group_slopes_separate2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=0 elapsed_s=3.225 peak_rss_kib=3496092 proc_sample_kib=3479312 rusage_peak_kib=3496092 user_s=1.998 system_s=1.178

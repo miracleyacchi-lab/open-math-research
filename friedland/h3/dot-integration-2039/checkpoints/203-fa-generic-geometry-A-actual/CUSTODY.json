@@ -1,0 +1,66 @@
+{
+  "status": "ACCEPTED exact original generic geometry stage A; no overall grid or uniform FA closure",
+  "object_sha256": "510639e9d060e78b6784afc1166b64cd98ec24d39b5dda9290fdb8635ef2919e",
+  "accepted_manifest_sha256": "a48722802d3e83c9ee5dd610e73ef9f0e92a398b513a4e92af742f2c250ae230",
+  "new_selected_count": 67,
+  "generated_extra_count": 0,
+  "actual_raw_nonrec_exact_count": 67,
+  "selected_recursor_kernel_postcheck": [],
+  "literal_original_roots": [
+    "FACombo.sumExtendMul2039",
+    "RectangularH3.FA2039S.cross_group_ratio_limit2039",
+    "RectangularH3.FA2039S.finitePath2039",
+    "RectangularH3.FA2039S.grid_of_divided2039",
+    "RectangularH3.FA2039S.nextOwner_noFix2039",
+    "RectangularH3.FA2039S.packetCofactorMap2039",
+    "RectangularH3.FA2039S.packetCofactorSplit2039",
+    "RectangularH3.FA2039S.receiver_common_open2039",
+    "RectangularH3.FA2039S.reverseOwner_cover2039",
+    "RectangularH3.FA2039S.reverseOwner_first2039",
+    "RectangularH3.FA2039S.reverseOwner_inj2039",
+    "RectangularH3.FA2039S.reverseOwner_other2039",
+    "RectangularH3.FA2039S.same_group_ratio_limit2039",
+    "RectangularH3.FA2039S.same_group_slopes_separate2039"
+  ],
+  "measurements": {
+    "strict": {
+      "s": 11.463,
+      "peak_kib": 3708680
+    },
+    "K": {
+      "s": 4.663,
+      "peak_kib": 3098464
+    },
+    "type": {
+      "s": 3.225,
+      "peak_kib": 3496092
+    },
+    "type_K": {
+      "s": 3.831,
+      "peak_kib": 3099248
+    },
+    "raw": {
+      "s": 0.802,
+      "peak_kib": 557636
+    }
+  },
+  "parents": {
+    "H3_Dot_FA1335GenericGeometry170Source2039.zip": {
+      "sha256": "c185626e99343b006af88e4367594063c62e95d03f35d4bdec6545aebe33095b",
+      "bytes": 27187
+    },
+    "H3_Dot_FA1335GenericGeometry170RunnerV2CustodySource2039.zip": {
+      "sha256": "8f7447b27d95be9431bff6f225bc5faa5c70210b60f3f440834d8542134e29e2",
+      "bytes": 4724
+    },
+    "H3_Dot_FA1335GenericPacketCoreAccepted2039.zip": {
+      "sha256": "9e9337df7507d9e216d97e1f8a6854c5c1a957f1cb2fa520a8144d932152b218",
+      "bytes": 502283
+    },
+    "H3_Dot_FA1335RateSupport57Accepted2039.zip": {
+      "sha256": "07f5e8a051797cd87b04ad000c8a339024871d6749c04ba779ab8b604e376827",
+      "bytes": 102257
+    }
+  },
+  "restore": "Verify archive MANIFEST and accepted stage manifest; restore accepted/ into this stage workdir, parents exact accepted objects and prior source manifests separately. No proof replay merely for custody. Future uniform selected transfer must verify actual same old original terminal levels/type/value or generated recursor exact/defeq, preserve all literal guards."
+}

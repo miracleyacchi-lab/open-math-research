@@ -1,0 +1,173 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M6000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 --run BuildSelectedFA1335Diagnostic2039.lean SelectedActualFA1335GenericGeometryA2039 /workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa1335-generic-geometry-A-2039-v1/roots.txt /workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa1335-generic-geometry-A-2039-v1/providers.absolute.txt /workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa1335-generic-geometry-A-2039-v1/imports.txt /workspace/scratch/2ad3bf610b58/h3-dot-fa-graft2039/FA1335-graft-external-candidates.txt /workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa1335-generic-geometry-A-2039-v1/expected-new.txt /workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa1335-generic-geometry-A-2039-v1/generated-extras.txt
+STANDARD/APPROVED SELECTED IMPORTS 2
+EXTERNAL NAME PREFLIGHT total=1050 present=1050 missing=0
+RAW CANDIDATES 131, roots 14
+PREFLIGHT selected=67 actual_imported=605 missing=0
+STAGE EXACT PREFLIGHT expected=67 generated_extras=0 normalized_unique=67
+CHOSEN RAW RectangularH3.FA2039S.packetCofactor2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24Cofactor2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.reverseOwner_inj2039._proof_1_1 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24CycleOrder2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.cross_group_ratio_limit2039._proof_1_1 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24Monomial2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.reverseOwner2039._proof_3 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24CycleOrder2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.normDiff_factor._proof_1_1 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24Monomial2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.same_group_slopes_separate2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24Monomial2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.divCoeff.match_1 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24Divided2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.nextOwner_noFix2039._proof_1_1 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24CycleOrder2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.receiverBlockMap2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ReceiverBlocks2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.normDiff : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24Monomial2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.normDiff_factor : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24Monomial2039.olean)
+CHOSEN RAW FACombo.sumExtendMul2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/PartAxisMono2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.reverseOwner_other2039._proof_1_1 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24CycleOrder2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.reverseOwner2039._proof_2 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24CycleOrder2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.cross_group_ratio_limit2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24Monomial2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.cross_group_ratio_eq : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24Monomial2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.divCoeff : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24Divided2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.same_group_ratio_eq._proof_1_1 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24Monomial2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.crossDen_zero._proof_1_1 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24Monomial2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.reverseOwner2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24CycleOrder2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.reverseOwner_first2039._proof_1_3 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24CycleOrder2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.reverseOwner_other2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24CycleOrder2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.reverseOwner_inj2039._proof_1_2 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24CycleOrder2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.normDiff_zero_lt : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24Monomial2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.packetCofactorSplit2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24Cofactor2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.reverseOwner_first2039._proof_1_2 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24CycleOrder2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.packetCofactorMass2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24Cofactor2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.packetCofactorMap2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24Cofactor2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.crossDen_cont : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24Monomial2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.grid_of_divided2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24Divided2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.reverseOwner_inj2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24CycleOrder2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.reverseOwner_cover2039._proof_1_3 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24CycleOrder2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.normDiff_cont : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24Monomial2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.same_group_ratio_limit2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24Monomial2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.reverseOwner2039._proof_1 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24CycleOrder2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.crossDen_zero : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24Monomial2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.reverseOwner_cover2039._proof_1_5 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24CycleOrder2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.nextOwner_noFix2039._proof_1_2 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24CycleOrder2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.div0 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24Divided2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.surj_of_receiver_blocks2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ReceiverBlocks2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.normDiff_den_nz : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24Monomial2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.reverseOwner_first2039._proof_1_4 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24CycleOrder2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.reverseOwner_cover2039._proof_1_1 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24CycleOrder2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.finitePath2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ReverseOwners2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.divided_actual2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24Divided2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.crossDen : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24Monomial2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.normDiff_zero_gt : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24Monomial2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.chartX : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24Divided2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.reverseOwner_inj2039._proof_1_3 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24CycleOrder2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.reverseOwner_first2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24CycleOrder2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.reverseOwner_cover2039._proof_1_2 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24CycleOrder2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.reverseOwner_other2039._proof_1_2 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24CycleOrder2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.receiverBlock2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ReceiverBlocks2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.reverseOwner_cover2039._proof_1_6 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24CycleOrder2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.normDiff_factor._proof_1_2 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24Monomial2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.reverseOwner_first2039._proof_1 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24CycleOrder2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.divided_chart2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24Divided2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.reverseOwner_cover2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24CycleOrder2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.reverseOwner_first2039._proof_1_1 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24CycleOrder2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.nextOwner_noFix2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24CycleOrder2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.receiver_common_open2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ReceiverBlocks2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.cross_group_ratio_eq._proof_1_1 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24Monomial2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.reverseOwner_inj2039._proof_1_4 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24CycleOrder2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.same_group_ratio_eq : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24Monomial2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.reverseOwner_cover2039._proof_1_4 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24CycleOrder2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.div1 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24Divided2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.packetBasis2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24Cofactor2039.olean)
+EXISTING EXACT RAW TYPE RectangularH3.FA2039S.nextOwner2039 : forall {a : Nat}, (Fin a) -> (Fin a); retained from actual imported env; all requested roots transitively axiom audited
+EXISTING EXACT RAW TYPE RectangularH3.FA2039S.nextOwner2039._proof_2 : forall {a : Nat} (i : Fin a), LT.lt.{0} Nat instLTNat (ite.{1} Nat (LT.lt.{0} Nat instLTNat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (Fin.val a i) (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1))) a) (Nat.decLt (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (Fin.val a i) (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1))) a) (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (Fin.val a i) (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1))) (OfNat.ofNat.{0} Nat 0 (instOfNatNat 0))) a; retained from actual imported env; all requested roots transitively axiom audited
+ROOT FACombo.sumExtendMul2039
+verified FACombo.sumExtendMul2039
+ROOT RectangularH3.FA2039S.cross_group_ratio_limit2039
+verified RectangularH3.FA2039S.cross_group_ratio_limit2039._proof_1_1
+verified RectangularH3.FA2039S.normDiff
+verified RectangularH3.FA2039S.normDiff_factor._proof_1_1
+verified RectangularH3.FA2039S.normDiff_factor._proof_1_2
+verified RectangularH3.FA2039S.normDiff_factor
+verified RectangularH3.FA2039S.crossDen
+verified RectangularH3.FA2039S.cross_group_ratio_eq._proof_1_1
+verified RectangularH3.FA2039S.cross_group_ratio_eq
+verified RectangularH3.FA2039S.crossDen_cont
+verified RectangularH3.FA2039S.normDiff_cont
+verified RectangularH3.FA2039S.crossDen_zero._proof_1_1
+verified RectangularH3.FA2039S.crossDen_zero
+verified RectangularH3.FA2039S.cross_group_ratio_limit2039
+ROOT RectangularH3.FA2039S.finitePath2039
+verified RectangularH3.FA2039S.finitePath2039
+ROOT RectangularH3.FA2039S.grid_of_divided2039
+verified RectangularH3.FA2039S.divCoeff.match_1
+verified RectangularH3.FA2039S.divCoeff
+verified RectangularH3.FA2039S.div0
+verified RectangularH3.FA2039S.chartX
+verified RectangularH3.FA2039S.divided_chart2039
+verified RectangularH3.FA2039S.div1
+verified RectangularH3.FA2039S.divided_actual2039
+verified RectangularH3.FA2039S.grid_of_divided2039
+ROOT RectangularH3.FA2039S.nextOwner_noFix2039
+verified RectangularH3.FA2039S.nextOwner_noFix2039._proof_1_1
+verified RectangularH3.FA2039S.nextOwner_noFix2039._proof_1_2
+verified RectangularH3.FA2039S.nextOwner_noFix2039
+ROOT RectangularH3.FA2039S.packetCofactorMap2039
+verified RectangularH3.FA2039S.packetBasis2039
+verified RectangularH3.FA2039S.packetCofactor2039
+verified RectangularH3.FA2039S.packetCofactorMap2039
+ROOT RectangularH3.FA2039S.packetCofactorSplit2039
+verified RectangularH3.FA2039S.packetCofactorMass2039
+verified RectangularH3.FA2039S.packetCofactorSplit2039
+ROOT RectangularH3.FA2039S.receiver_common_open2039
+verified RectangularH3.FA2039S.receiverBlock2039
+verified RectangularH3.FA2039S.receiverBlockMap2039
+verified RectangularH3.FA2039S.surj_of_receiver_blocks2039
+verified RectangularH3.FA2039S.receiver_common_open2039
+ROOT RectangularH3.FA2039S.reverseOwner_cover2039
+verified RectangularH3.FA2039S.reverseOwner2039._proof_2
+verified RectangularH3.FA2039S.reverseOwner2039._proof_1
+verified RectangularH3.FA2039S.reverseOwner2039._proof_3
+verified RectangularH3.FA2039S.reverseOwner2039
+verified RectangularH3.FA2039S.reverseOwner_cover2039._proof_1_3
+verified RectangularH3.FA2039S.reverseOwner_cover2039._proof_1_5
+verified RectangularH3.FA2039S.reverseOwner_cover2039._proof_1_1
+verified RectangularH3.FA2039S.reverseOwner_cover2039._proof_1_2
+verified RectangularH3.FA2039S.reverseOwner_cover2039._proof_1_6
+verified RectangularH3.FA2039S.reverseOwner_cover2039._proof_1_4
+verified RectangularH3.FA2039S.reverseOwner_cover2039
+ROOT RectangularH3.FA2039S.reverseOwner_first2039
+verified RectangularH3.FA2039S.reverseOwner_first2039._proof_1_3
+verified RectangularH3.FA2039S.reverseOwner_first2039._proof_1_2
+verified RectangularH3.FA2039S.reverseOwner_first2039._proof_1_4
+verified RectangularH3.FA2039S.reverseOwner_first2039._proof_1
+verified RectangularH3.FA2039S.reverseOwner_first2039._proof_1_1
+verified RectangularH3.FA2039S.reverseOwner_first2039
+ROOT RectangularH3.FA2039S.reverseOwner_inj2039
+verified RectangularH3.FA2039S.reverseOwner_inj2039._proof_1_1
+verified RectangularH3.FA2039S.reverseOwner_inj2039._proof_1_2
+verified RectangularH3.FA2039S.reverseOwner_inj2039._proof_1_3
+verified RectangularH3.FA2039S.reverseOwner_inj2039._proof_1_4
+verified RectangularH3.FA2039S.reverseOwner_inj2039
+ROOT RectangularH3.FA2039S.reverseOwner_other2039
+verified RectangularH3.FA2039S.reverseOwner_other2039._proof_1_1
+verified RectangularH3.FA2039S.reverseOwner_other2039._proof_1_2
+verified RectangularH3.FA2039S.reverseOwner_other2039
+ROOT RectangularH3.FA2039S.same_group_ratio_limit2039
+verified RectangularH3.FA2039S.normDiff_zero_lt
+verified RectangularH3.FA2039S.normDiff_zero_gt
+verified RectangularH3.FA2039S.normDiff_den_nz
+verified RectangularH3.FA2039S.same_group_ratio_eq._proof_1_1
+verified RectangularH3.FA2039S.same_group_ratio_eq
+verified RectangularH3.FA2039S.same_group_ratio_limit2039
+ROOT RectangularH3.FA2039S.same_group_slopes_separate2039
+verified RectangularH3.FA2039S.same_group_slopes_separate2039
+STAGE EXACT POSTCHECK expected=67 generated_extras=0
+AXIOMS FACombo.sumExtendMul2039 #[propext, Classical.choice, Quot.sound]
+AXIOMS RectangularH3.FA2039S.cross_group_ratio_limit2039 #[propext, Classical.choice, Quot.sound]
+AXIOMS RectangularH3.FA2039S.finitePath2039 #[propext, Classical.choice]
+AXIOMS RectangularH3.FA2039S.grid_of_divided2039 #[propext, Classical.choice, Quot.sound]
+AXIOMS RectangularH3.FA2039S.nextOwner_noFix2039 #[propext, Quot.sound]
+AXIOMS RectangularH3.FA2039S.packetCofactorMap2039 #[propext, Classical.choice, Quot.sound]
+AXIOMS RectangularH3.FA2039S.packetCofactorSplit2039 #[propext, Classical.choice, Quot.sound]
+AXIOMS RectangularH3.FA2039S.receiver_common_open2039 #[propext, Classical.choice, Quot.sound]
+AXIOMS RectangularH3.FA2039S.reverseOwner_cover2039 #[propext, Quot.sound]
+AXIOMS RectangularH3.FA2039S.reverseOwner_first2039 #[propext, Quot.sound]
+AXIOMS RectangularH3.FA2039S.reverseOwner_inj2039 #[propext, Quot.sound]
+AXIOMS RectangularH3.FA2039S.reverseOwner_other2039 #[propext, Quot.sound]
+AXIOMS RectangularH3.FA2039S.same_group_ratio_limit2039 #[propext, Classical.choice, Quot.sound]
+AXIOMS RectangularH3.FA2039S.same_group_slopes_separate2039 #[propext, Classical.choice, Quot.sound]
+MODULE SAVED SelectedActualFA1335GenericGeometryA2039; independent K required, no new mathematical closure.
+monitored_exit=0 elapsed_s=11.463 peak_rss_kib=3708680 proc_sample_kib=3708680 rusage_peak_kib=3708680 user_s=7.463 system_s=3.788
