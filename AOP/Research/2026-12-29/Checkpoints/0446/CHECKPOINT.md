@@ -1,0 +1,3 @@
+# Checkpoint 0446
+
+### 0446 — independent mathematical PASS: extreme retained physical subproduct K in (1,2), actual chosen last grows; no bound on number of retained actual factors. Prior joint actual-slice extension audited (K≤1 conditional theta<K and actual base lower only). Fixed W strict compact (2,3)/(2,2,2) degree-two ownerwise split-star, both signs independently PASS. New tiny-low transposed banks σ=o(d), signed one-hole windows, tangent-defect multiplicity, low-q second-layer private strips are candidates/partial pending audits; no new universal theorem. Hybrid sqrtlog independent secondary PASS. Master delta 1326 records previous exact acceptance.

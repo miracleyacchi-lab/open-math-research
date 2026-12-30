@@ -1,0 +1,12 @@
+# Master scope delta 2026-12-30 13:26 JST
+
+Read with 0413 master, 0422 delta and 0439 structured index. Latest independently audited actual mathematical results (no Lean/full AOP claim):
+- 0436 all narrow near-square lone binary (2,d,a,b), a≤b, d→∞,d=o(a), d−(b−a)→∞; both equality and unequal growing spare, all ranks. Bounded spare/material Δ>d remain.
+- 0437 material skew shared pair literal exact fixed capacity ratio, explicit perfect c/b→3 example; fixed-a 3factor short cubic eventual actual floor via prior V3, strict ceiling inherited paper.
+- 0438/0441/0444 material skew (2,d,b,c), d=o(b), c/b→ρ>1 fixed: true interior κ,σΘ(b) now d/log log b→∞ via hybrid variable radix exact actual labels, and tiny-HIGH κ=o(b), d/log(κ+1)→∞ high-owned multiplex. Tiny-LOW and ultra-slow remain.
+- 0440 fixed physical W central noninteger all profile p+q=M−1, min(h,l,k,m)→∞, p,q≥max(3,C+1) both actual adjacent all ranks. 0443 boundary degree broaden p,q≥max(3,C) through actual variable extra-root Rado. Small q, integer M−2 and bounded count profiles remain. Complete integer-density packet rank universal accepted 0435; noncomplete exception general remains, exact two example families 0424.
+- 0442 actual extreme (a,u,b,c), a,u→∞, a,u≤b≤c, c/b→∞, ub/c→finite K>1, all ranks by genuine joint j-low hyperplanes, uniform incidence and coker motion. Prior extreme relative seed K bounds subsumed there; retained multifactor extension candidate under audit. CRT exact perfect 0425 earlier, arbitrary K≤1 or nonperfect no seed not inferred.
+- 0445 arbitrary first-axis continuous nearhalf pair of actual criticals all ranks, n,A≥4, λ compact (1+2/A,β3), actual three moment + cubic spare and cyclic Hall, no denominator gate. Applies part of min7–160 strict central. Full min3 N1 no slack exact gated 0432; min3 seams, small k and min7–160 complementary remain.
+- No full H3 Lean restart. User progress 13:22 extreme theorem; no completion TXT. Continue exact independent audit, hash/source readback, no official submission.
+
+Primary mathematical bottlenecks now: (1) material skew tiny-LOW e=o(b) and ultraslow d≤O(log log b), boundary near-square spare bounded; (2) fixed W noncentral/low degree and integer noncomplete exception; (3) 3factor remaining min3 and min7..160 strict long-central; (4) extreme hierarchy K≤1 and generalized retained no-seed, true shared connector if nonperfect. No inference that these exhaust every untracked shape.
