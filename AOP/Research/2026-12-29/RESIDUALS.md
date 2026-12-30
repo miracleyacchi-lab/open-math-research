@@ -711,3 +711,6 @@ FINAL root independent extreme relative seed bounded K=Wc/ρ: actual last a→�
 
 ### 0428
 FINAL central fixed W grouped-private E≤k no-half both criticals under original literal gates, independent physical/lower and exact upper ≤1 deferral correction confirmed. FINAL independent narrow equal macro (2,d,n,n), d=o(n), d→∞: positive residue finite forest with actual row-load threshold half (all irrational or rational reduced denom≥3), growing tiny-low endpoint/near-half residual side; tiny-high and other edge remain. New N1 full-collision spare p<k aggregate and central no-margin source candidates. H3 paused.
+
+### 0429
+FINAL independent central actual fixed W E≤k full slot both criticals under literal graph reserve/holes/upper lm≥hk, removes actual axis order and virtual projection margins, all ALT raw corrections checked; E=k reserve/small q/p+q≠M−1 remain. New narrow equal macros tiny-HIGH shared-row canonical source and prescribed-coordinate full rectangle dependency candidate; if audited with previous tiny-low and positive forest, whole (2,d,n,n) d→∞,d=o(n) could close, not yet accepted. H3 paused.
