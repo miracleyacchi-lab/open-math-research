@@ -1,0 +1,1 @@
+Actual strict/K/type/typeK/std3 PASS actual restricted arm product, selected actual arm products, literal gamma weighted original band stage product and block offset. No numeric data or original Part.

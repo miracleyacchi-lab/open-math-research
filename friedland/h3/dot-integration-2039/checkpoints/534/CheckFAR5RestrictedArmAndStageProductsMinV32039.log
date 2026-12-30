@@ -1,0 +1,22 @@
+@FACombo.R5.RestrictedRadialChart.armProjectedRestrict : ∀ {K : Type u_1} [inst : Field K] {a b r n0 W0 out E : ℕ}
+  {X : Fin r → Fin a → K} {Y : Fin r → Fin b → K} (C : FACombo.R5.RestrictedRadialChart X Y) (t : Fin r),
+  FACombo.R5.armRows X Y t * C.F = ((FACombo.R5.armRows X Y t).submatrix id fun i => C.cellSplit (Sum.inl i)) * C.W
+'FACombo.R5.RestrictedRadialChart.armProjectedRestrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FACombo.R5.RestrictedRadialChart.selectedArmProjected : ∀ {K : Type u_1} [inst : Field K] {a b r n0 W0 out E : ℕ}
+  {X : Fin r → Fin a → K} {Y : Fin r → Fin b → K} (C : FACombo.R5.RestrictedRadialChart X Y) {L : ℕ} (t : Fin r)
+  (sel : Fin L ↪ FACombo.R5.Arm a b),
+  (FACombo.R5.armRows X Y t).submatrix (⇑sel) id * C.F =
+    ((FACombo.R5.armRows X Y t).submatrix ⇑sel fun i => C.cellSplit (Sum.inl i)) * C.W
+'FACombo.R5.RestrictedRadialChart.selectedArmProjected' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FACombo.R5.stageProduct_read : ∀ {K : Type u_1} [inst : Field K] {E : ℕ} {N : Type u_2} [inst_1 : Fintype N]
+  {q k d L : ℕ} (F : Matrix N (Fin E) K) (B : Fin q → Matrix (Fin E) (Fin d) K) (A : Fin k → Matrix (Fin L) N K)
+  (γ : Matrix (Fin k) (Fin q) K) (i : Fin k) (lo hi : ℕ) (h : hi ≤ q) (u : Fin L) (v : Fin (hi - lo) × Fin d),
+  (A i * F * FACombo.R5.stageColumns B γ i lo hi h) u v =
+    FACombo.R5.reducedCoupling F B A γ (i, u) (⟨lo + ↑v.1, ⋯⟩, v.2)
+'FACombo.R5.stageProduct_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FACombo.R5.bandColumnOffset : ∀ {q d : ℕ} (lo hi : ℕ) (h : hi ≤ q) (hd : 0 < d) (z : Fin ((hi - lo) * d)),
+  ↑(FACombo.R5.blockEncode q d
+        (⟨lo + ↑((FACombo.R5.blockEquiv (hi - lo) d hd).symm z).1, ⋯⟩,
+          ((FACombo.R5.blockEquiv (hi - lo) d hd).symm z).2)) =
+    lo * d + ↑z
+'FACombo.R5.bandColumnOffset' depends on axioms: [propext, Quot.sound]
