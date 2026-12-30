@@ -214,3 +214,7 @@ e44cb0a183ae433784459f02fd4cc131934e124c
 - 0531 34c0435bf5ceb78e88a7ef2ec0c2d5213b293773 16/16 exact; 0532 
 ### 0532 — FINAL actual nonnormalized colored-graph affine lower family a=Qt−α,b=Pt−β, α,β≥1,α+β=C, P,Q≥C+1 fixed, literal Δ=αβM. C=2 BOTH criticals (nonproportional included). General color-feasible lower/upper sufficient criterion with genuine LL channel separation and own-active local rank; arbitrary offsets and C>2 upper remain. Independent scope audit PASS.
 
+
+- 0532 2defc292022ad0336b61357b1cc2b03fb675b92e 16/16 exact; 0533 
+### 0533 — FINAL integral normalized ratio fractional packets all g≥2 (g1 prior exact), no deficiency bound, actual whole-group per-edge matching and true per-cell span, subsumes 0527. FINAL broader marked-duplicate standalone balanced bound with mandatory all-neighbor clarification. Independent audit PASS, nonintegral baseline gate failures and affine offsets remain.
+

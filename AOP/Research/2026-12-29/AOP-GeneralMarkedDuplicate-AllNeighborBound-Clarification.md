@@ -1,0 +1,3 @@
+# Required neighbor bound clarification
+
+In AOP-TwoMacro-GeneralMarkedDuplicate-BalancedIntegralDeficiencies §1, the bound 0≤r_j≤C−1 is required on EVERY occupied neighbor cell of the fixed source row (including untested cells), not just j∈J. The cyclic successor marks include all neighbor labels and the incoming marked count bound uses max over all of them. The applied §2 already explicitly imposes this on every occupied edge, so no theorem scope change. The tested subset forest condition |J|+Σ_{j∈J}r_j≤P is separate. Mirror columns. The later whole-group assignment proof bypasses this local lemma for the specific integral packet application.
