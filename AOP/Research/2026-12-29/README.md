@@ -161,3 +161,5 @@ FINAL independent arbitrary-a three-moment actual spare literal global cyclic pa
 ### 0517 — FINAL off-diagonal packet p=1,u=0 highly skew ratio extension under both sign gates; FINAL exact Cauchy one-mode decrement with a genuine single simple fiber filling small δ marker cokernel under stated margin. Reserve pairing remains open. Independent math audit PASS, no Lean.
 
 ### 0518 — FINAL arbitrary Segre core binary-last κ=1 exact lower under reduced pure and quadratic rank gates; FINAL arbitrary selected axis q and any j small-e upper/equal via ONE actual high source, exact physical cross-radial degeneration and correlated Grassmann rank (not independence assumed). Independent math audit PASS, not Lean; broad gates remain.
+
+### 0519 — FINAL all fixed core p+q=M−1, p,q≥2 bounded h,m and transpose l,k BOTH criticals from actual last-η LL/HL and high-q assembly plus prior q≤C; FINAL min3 actual shared-Γ raw three-pole moment max rank under finite m≥h−m gate, true upper only mv≤hw. Independent math PASS and obligatory pivot/gate addenda; no Lean, no full universal proof.

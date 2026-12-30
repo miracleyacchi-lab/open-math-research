@@ -158,3 +158,7 @@ e44cb0a183ae433784459f02fd4cc131934e124c
 - 0517 653582f87047f61db967a6e1a6201319a4ef4fe3 18/18 exact; 0518 
 ### 0518 — FINAL arbitrary Segre core binary-last κ=1 exact lower under reduced pure and quadratic rank gates; FINAL arbitrary selected axis q and any j small-e upper/equal via ONE actual high source, exact physical cross-radial degeneration and correlated Grassmann rank (not independence assumed). Independent math audit PASS, not Lean; broad gates remain.
 
+
+- 0518 e27c80cbcbbbc6c825d2feeec010216b5add0c89 18/18 exact; 0519 
+### 0519 — FINAL all fixed core p+q=M−1, p,q≥2 bounded h,m and transpose l,k BOTH criticals from actual last-η LL/HL and high-q assembly plus prior q≤C; FINAL min3 actual shared-Γ raw three-pole moment max rank under finite m≥h−m gate, true upper only mv≤hw. Independent math PASS and obligatory pivot/gate addenda; no Lean, no full universal proof.
+
