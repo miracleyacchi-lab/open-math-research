@@ -1,0 +1,44 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o QRActualNativeJointRowSupplyV10_2039Type.olean QRActualNativeJointRowSupplyV10_2039Type.lean
+RectangularH3.PaperPencil.qrActualNativeJointRowSupply2039 {a b c r τ mu p0 w p : ℕ} {K R B : Type} [Fintype K]
+  [Fintype R] [Fintype B] [DecidableEq K] [DecidableEq R] [DecidableEq B] (hr : 0 < r) (hab : r ≤ a * b) (hcr : c ≤ r)
+  (ht : 0 < τ) (ta : τ ≤ a) (tb : τ ≤ b) (mass : a * b - r ≤ τ * (a + b - 2 - τ + 1)) (rL : τ + 2 ≤ a + b)
+  (room : a * b - r + (τ + 1) ≤ r) (bad : ¬RectangularH3.GridSpan a b c r) (mx : Fin (r + 1) → ℕ) (pc : p0 ≤ c)
+  (_wp : w ≤ p) (pe : p ≤ a * b - r) (fix : p = a * b - r + r * w + r - mx 0)
+  (cap :
+    ∀ (u : RectangularH3.PaperPencil.PaperRawPairVars1716 a b r (Fin (r - c)) → ℂ),
+      ((RectangularH3.PaperPencil.paperRawKernelPoly1716 a b r (Fin (r - c))).map ⇑(MvPolynomial.eval u)).rank ≤ mu)
+  (peak : RectangularH3.PaperPencil.HighTruePWPeak2227 (Fin (r - c)) mu p0 w)
+  (ub :
+    ∀ (u : RectangularH3.PaperPencil.PaperRawPairVars1716 a b r (Fin (r - c)) → ℂ)
+      (F : RectangularH3.PaperPencil.PaperRawFVars1716 a b r → ℂ),
+      RectangularH3.PaperPencil.paperRawPairLayer1716 mu u F →
+        ∀ (t : Fin (r + 1)) (s : Fin ↑t ↪ Fin r),
+          ((RectangularH3.PaperPencil.paperRawSubsetPolyP60 a b r (↑t) (Fin (r - c)) ⇑s).map
+                ⇑(MvPolynomial.eval (Sum.elim u F))).rank ≤
+            mx t)
+  (att :
+    ∃ u F,
+      RectangularH3.PaperPencil.paperRawPairLayer1716 mu u F ∧
+        ∀ (t : Fin (r + 1)) (s : Fin ↑t ↪ Fin r),
+          ((RectangularH3.PaperPencil.paperRawSubsetPolyP60 a b r (↑t) (Fin (r - c)) ⇑s).map
+                ⇑(MvPolynomial.eval (Sum.elim u F))).rank =
+            mx t)
+  (mark : K ↪ Fin r) (offer : RectangularH3.PaperPencil.QROriginalOrbitSeed2039 mark)
+  (q : MvPolynomial (RectangularH3.PaperPencil.QRFullJointOutput2039 (a * b - r) p (1 + r * w - c * p) K R B) ℂ)
+  (hq : q ≠ 0) :
+  ∃ A Z C F lam,
+    Module.finrank ℂ ↥Z = p ∧
+      F.mulVecLin.range = Z ∧
+        (∀ (i : Fin r), C i ≤ Z) ∧
+          (∀ (i : Fin r), Module.finrank ℂ ↥(C i) = p - w) ∧
+            (∀ (s : Fin τ ↪ Fin r), ⊤ ⊓ ⨅ i, C (s i) = ⊥) ∧
+              (∀ (i : K) (b_1 : B), ∀ z ∈ C (mark i), A.mulVec z (Sum.inl (i, b_1)) = 0) ∧
+                (∀ (i : K) (a_1 : R), ∀ z ∈ C (mark i), A.mulVec z (Sum.inr (Sum.inl (a_1, i))) = 0) ∧
+                  (∀ (ij : RectangularH3.PaperPencil.HighOff2227 K),
+                      ∀ z ∈ C (mark (↑ij).1), A.mulVec z (Sum.inr (Sum.inr ij)) = 0) ∧
+                    (∀ (ij : RectangularH3.PaperPencil.HighOff2227 K),
+                        ∀ z ∈ C (mark (↑ij).2), A.mulVec z (Sum.inr (Sum.inr ij)) = 0) ∧
+                      (∀ (d : Fin (1 + r * w - c * p)), ∑ s, lam d s * (F.submatrix s id).det = 0) ∧
+                        (MvPolynomial.eval (Sum.elim (fun t => A t.1 t.2) fun t => lam t.1 t.2)) q ≠ 0
+'RectangularH3.PaperPencil.qrActualNativeJointRowSupply2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=0 elapsed_s=3.016 peak_rss_kib=3513512 proc_sample_kib=3503732 rusage_peak_kib=3513512 user_s=1.916 system_s=1.047

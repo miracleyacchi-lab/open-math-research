@@ -1,0 +1,3 @@
+import QRActualNativeJointRowSupplyV10_2039
+#check RectangularH3.PaperPencil.qrActualNativeJointRowSupply2039
+#print axioms RectangularH3.PaperPencil.qrActualNativeJointRowSupply2039
