@@ -1,0 +1,4 @@
+import FBActualBaseCompletionDetV4
+open RectangularH3.FBOriginalV24
+#check @actual_base_completion_det
+#print axioms actual_base_completion_det
