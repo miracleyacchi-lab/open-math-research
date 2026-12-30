@@ -340,3 +340,5 @@ Actual h=qn+r with r|q and h<=e+1, expected min(qk,he) under common prior killed
 
 ### 0651 — Extreme D4 exact allocation and smaller n1 direct-half gate
 Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8×15, independently validated, old true geometry applies. Exact n1 finite gate eliminates prior sqrt estimates. V8 candidate compiler not numeric B promotion. No Lean.
+
+### 0652 — Complete original three-core balanced four-factor region for d≥40,a≥162 (actual K23 small residues); growing pure binary physical selected-axis regime via ordinary duplicate parity graph. Mathematical proofs under exact gates, not Lean; larger-aspect four-factor, remaining low parameters and x comparable W remain.
