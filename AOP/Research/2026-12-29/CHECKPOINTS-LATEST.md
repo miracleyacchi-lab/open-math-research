@@ -230,3 +230,7 @@ e44cb0a183ae433784459f02fd4cc131934e124c
 - 0535 6bc8d76f9edbf7bd408ddffd4a22c8ecc6275a24 18/18 exact; 0536 
 ### 0536 — LANDMARK FINAL min3 BOTH true adjacent critical ranks eventually throughout every compact sorted aspect subinterval (5/4,7/5), genuine wide physical relay, degree5/6 single short or deg6/7 raw-independent actual map, long reserve arbitrary row interpolation and repeated-coordinate Cauchy rank. Includes perfect rounding. Independent audit PASS; 5/4 and other endpoints separate, no universal/Lean.
 
+
+- 0536 23ba7ecf07f536afe0d45b5e170bf4fda757ef55 16/16 exact; 0537 
+### 0537 — LANDMARK FINAL n2 both-negative tiny-room true floor omitted by 0503 (d0>0,0<v<F,Δ<d0(v+1)) actual one-pole genuine degree1 spare, two-source internal rank strata; FINAL d0=0,v>F true floor addendum. Combined prior negative s≤g, large-room and positive n2 coverage, z<h/n1 remain. Independent math audit PASS, no universal/Lean.
+
