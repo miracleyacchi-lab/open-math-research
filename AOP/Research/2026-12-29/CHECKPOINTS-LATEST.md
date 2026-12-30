@@ -438,3 +438,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0659 be878ac905ceeffa8ffe39e75b2e8c0ce364f2d9 16/16 exact; 0660
 ### 0660 — Genuine uniform mate-section pure kernel supply for growing quotient q=o(b) with O_C(b) actual prescribed mates/fillers, independent physical coordinate matching and projective/Koszul proof. New unbounded-axis theorem pending.
+
+- 0660 49dddb2b0deed342746d2cc6690f2618f315bf42 16/16 exact; 0661
+### 0661 — Growing genuine unbounded selected physical axis a≥(1/2+ε)x, x→∞=o(b), retained W0→∞, D=o(b), all fixed-p widths; isolated 4-core two-owner remainder exact h+q rank under stated parity/load gates. Other unbounded-axis regimes and joint S remain.

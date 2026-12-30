@@ -361,3 +361,5 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 ### 0659 — Actual common unequal-advance schedule and isolated small underadvanced four-core rank (h≥3, h≤e+1, h(e−1)≤k; separate h2,2e≤k). Whole joint S and arbitrary underadvanced counts remain.
 
 ### 0660 — Genuine uniform mate-section pure kernel supply for growing quotient q=o(b) with O_C(b) actual prescribed mates/fillers, independent physical coordinate matching and projective/Koszul proof. New unbounded-axis theorem pending.
+
+### 0661 — Growing genuine unbounded selected physical axis a≥(1/2+ε)x, x→∞=o(b), retained W0→∞, D=o(b), all fixed-p widths; isolated 4-core two-owner remainder exact h+q rank under stated parity/load gates. Other unbounded-axis regimes and joint S remain.
