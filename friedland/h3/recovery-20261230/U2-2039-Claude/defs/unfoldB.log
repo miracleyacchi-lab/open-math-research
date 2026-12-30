@@ -1,0 +1,144 @@
+count 15
+### RectangularH3.Backwards107.Scope : Type
+ℕ → ℕ → ℕ → Prop
+### RectangularH3.U2Sector40.bigRem1105 : ℕ → ℕ → ℕ → Prop
+fun a d E =>
+  have m := E / d;
+  have s := E % d;
+  (a - 2) * m < s ∧
+    3 ≤ m ∧
+      (8 ≤ m ∧ s ≤ (m - 3) * m ∨ m ≤ 7 ∧ 2500 ≤ d ∧ s < (m - 2) * m) ∧
+        (s * s ≤ E ∨ 4 * m + 1 ≤ d ∧ d ≤ (d + (a - 3)) / (s - m * (a - 3)) * (s - 1))
+### RectangularH3.U2Sector40.extra1105 : ℕ → ℕ → ℕ → Prop
+fun a b c =>
+  have E := deficit a b c;
+  have d := E - L a b;
+  have m := E / d;
+  have s := E % d;
+  U2Sector40.bigRem1105 a d E ∨
+    (a - 2) * m < s ∧
+        (4 * (a - 2) + 2 ≤ m ∧ s ≤ 2 * (a - 3) * m + (a - 2) ∨ 5 ≤ a ∧ 4 * (a - 2) ≤ m ∧ s ≤ 2 * (a - 3) * m) ∨
+      5 ≤ a ∧ 2 ≤ d ∧ 4 * a < b ∧ 25000 ≤ b ∧ d * d ≤ 4 * E
+### RectangularH3.U2Sector40.window1111 : ℕ → ℕ → Prop
+fun m s => 3 ≤ m ∧ (s ≤ (m - 3) * m ∨ m ≤ 7 ∧ s < (m - 2) * m)
+### RectangularH3.U2Sector40.range1112 : ℕ → ℕ → ℕ → Prop
+fun a b c =>
+  have E := deficit a b c;
+  have d := E - L a b;
+  25000 ≤ b ∧ 2 ≤ d ∧ (U2Sector40.window1111 (E / d) (E % d) ∨ 6 * d ^ 3 ≤ 5 * E ^ 2)
+### RectangularH3.U2Sector40.high1112 : ℕ → ℕ → ℕ → Prop
+fun a b c =>
+  have E := deficit a b c;
+  have d := E - L a b;
+  U2Sector40.range1112 a b c ∧ (a - 2) * (E / d) < E % d
+### RectangularH3.U2Sector40.trim1112 : Backwards107.Scope → Backwards107.Scope
+fun S a b c => (S a b c ∧ ¬U2Sector40.extra1105 a b c) ∧ ¬U2Sector40.high1112 a b c
+### RectangularH3.U2Sector40.bounds1086 : ℕ → ℕ → ℕ → Prop
+fun a d E =>
+  d * d ≤ 2 * E ∨
+    5 ≤ a ∧ d * d + d ≤ 3 * E ∨
+      6 ≤ a ∧ d * d + 2 * d ≤ 4 * E ∨ 7 ≤ a ∧ d * d ≤ 4 * E ∨ d * d ≤ 4 * E ∧ E % d ≤ (a - 2) * (E / d)
+### RectangularH3.U2Sector40.clustered1062 : ℕ → ℕ → ℕ → Prop
+fun a b c =>
+  have E := deficit a b c;
+  have d := E - L a b;
+  have H := d + (a - 3);
+  have r := expected a b c;
+  5 ≤ a ∧
+    2 ≤ d ∧
+      d < b - a + 2 ∧
+        (∃ j, j * H < E ∧ E ≤ j * (H + 1)) ∧
+          (d.gcd E ≠ 1 ∨
+            (∃ p q, 0 < q ∧ p ≤ b ∧ p * d ≤ q * E ∧ q * r ≤ p * (r - c)) ∨
+              5 ≤ d ∧
+                ∃ p q k,
+                  2 ≤ k ∧
+                    0 < q ∧
+                      k * q < d ∧
+                        (q * E = p * d + 1 ∨ p * d = q * E + 1) ∧
+                          E - b ≤ (k - 1) * p ∧ k * H ≤ E ∧ k ≤ p ∧ k ≤ E - k * p ∧ (p * d = q * E + 1 → k ≤ a - 3))
+### RectangularH3.U2Sector40.region1062 : ℕ → ℕ → ℕ → Prop
+fun a b c =>
+  have E := deficit a b c;
+  have d := E - L a b;
+  have m := E / d;
+  have s := E % d;
+  have H := d + (a - 3);
+  U2Sector40.clustered1062 a b c ∨
+    6 ≤ a ∧ 2 * a ≤ m ∧ m ≤ d ∧ E - b ≤ (a - 4) * m ∨
+      5 ≤ d ∧ 2 * b ≤ E ∧ d * (d - 1) ≤ E ∧ E + 1 ≠ d * d ∨
+        5 ≤ a ∧
+          5 ≤ d ∧
+            d < b - a + 2 ∧
+              ∃ u,
+                2 ≤ u ∧
+                  u ≤ a - 3 ∧
+                    u * H ≤ E ∧
+                      3 * (E - b) + u ≤ E ∧
+                        (2 ≤ s ∧ s ≤ (a - 3) * m ∧ E - b ≤ (u - 1) * m ∨
+                          u ≤ s ∧ 2 ≤ d - s ∧ s ≤ (a - 2) * m ∧ E - b ≤ (u - 1) * (2 * m))
+### RectangularH3.U2Sector40.wider1074 : ℕ → ℕ → ℕ → Prop
+fun a b c =>
+  have E := deficit a b c;
+  have d := E - L a b;
+  have m := E / d;
+  have s := E % d;
+  have H := d + (a - 3);
+  have r := expected a b c;
+  2 ≤ d ∧
+    d < b - a + 2 ∧
+      s ≤ (a - 3) * m ∧
+        (d.gcd E ≠ 1 ∨
+          (∃ p q, 0 < q ∧ p ≤ b ∧ p * d ≤ q * E ∧ q * r ≤ p * (r - c)) ∨
+            (3 ≤ d ∧
+                ∃ p q k,
+                  2 ≤ k ∧
+                    k * q < d ∧
+                      0 < q ∧
+                        (q * E = p * d + 1 ∨ p * d = q * E + 1) ∧
+                          E - b ≤ (k - 1) * p ∧ k * H ≤ E ∧ k ≤ p ∧ k ≤ E - k * p ∧ k ≤ s) ∨
+              3 ≤ d ∧
+                ∃ w,
+                  2 ≤ w ∧
+                    w * H ≤ E ∧
+                      3 * (E - b) + w ≤ E ∧ (E - b ≤ (w - 1) * (m + 1) ∨ 2 ≤ d - s ∧ E - b ≤ (w - 1) * (2 * m + 1)))
+### RectangularH3.U2Sector40.region1074 : ℕ → ℕ → ℕ → Prop
+fun a b c =>
+  have E := deficit a b c;
+  have d := E - L a b;
+  U2Sector40.region1062 a b c ∨
+    U2Sector40.wider1074 a b c ∨
+      (∃ j, 2 ≤ j ∧ j + 3 ≤ a ∧ a ≤ d ∧ 4 * j + 2 ≤ E / d ∧ d ≤ j * (E / d) + 1) ∨ a = 4 ∧ 2 ≤ d ∧ E % d = 1
+### RectangularH3.U2Sector40.Slim1078 : ℕ → ℕ → ℕ → Prop
+fun a b c =>
+  have E := deficit a b c;
+  have d := E - L a b;
+  have m := E / d;
+  3 ≤ d ∧
+    d < b - a + 2 ∧
+      ∃ w v,
+        2 ≤ w ∧ 1 ≤ v ∧ v ≤ a - 3 ∧ E % d ≤ v * m ∧ w * (d + v) ≤ E ∧ 3 * (E - b) + w ≤ E ∧ E - b ≤ (w - 1) * (m + 1)
+### RectangularH3.U2Sector40.region1086 : ℕ → ℕ → ℕ → Prop
+fun a b c =>
+  have E := deficit a b c;
+  have d := E - L a b;
+  U2Sector40.region1074 a b c ∨
+    U2Sector40.Slim1078 a b c ∨
+      E < d * d ∧ 4 * a < b ∧ 25000 ≤ b ∧ U2Sector40.bounds1086 a d E ∨
+        3 ≤ d ∧
+          d < b - a + 2 ∧
+            ∃ w v,
+              2 ≤ w ∧
+                1 ≤ v ∧
+                  v ≤ a - 3 ∧
+                    E % d ≤ v * (E / d) ∧
+                      w * (d + v) ≤ E ∧ 3 * (E - b) + w ≤ E ∧ 2 ≤ d - E % d ∧ E - b ≤ (w - 1) * (2 * (E / d) + 1)
+### RectangularH3.U2Sector40.further1094 : ℕ → ℕ → ℕ → Prop
+fun a b c =>
+  have E := deficit a b c;
+  have d := E - L a b;
+  have m := E / d;
+  have s := E % d;
+  s ≤ (a - 2) * m ∧
+    (4 * a + 1 ≤ d ∧ 2 * a ≤ m ∨
+      4 * m + 1 ≤ d ∧ 3 ≤ m ∧ (8 ≤ m ∧ a ≤ m + 4 ∧ s ≤ (m - 3) * m ∨ m ≤ 7 ∧ a ≤ 11 ∧ 2500 ≤ d ∧ s < (m - 2) * m))
