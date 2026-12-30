@@ -1,0 +1,39 @@
+FAR5ActualMarkDatR6MinBCM2039.lean:31:80: error: unsolved goals
+a b r n0 W0 out : ℕ
+D : ActualMarkData2039
+t : Fin n0
+i : Fin a
+⊢ Sum.elim (fun u => D.activeX u i) (fun u => if i = (D.cells (Sum.inr u)).2 then 1 else 0) (Sum.inl t) = D.activeX t i
+FAR5ActualMarkDatR6MinBCM2039.lean:35:80: error: unsolved goals
+a b r n0 W0 out : ℕ
+D : ActualMarkData2039
+t : Fin n0
+j : Fin b
+⊢ Sum.elim (fun u => D.activeY u j) (fun u => if j = (D.cells (Sum.inr u)).1 then 1 else 0) (Sum.inl t) = D.activeY t j
+FAR5ActualMarkDatR6MinBCM2039.lean:40:69: error: unsolved goals
+a b r n0 W0 out : ℕ
+D : ActualMarkData2039
+t : Fin out
+i : Fin a
+⊢ Sum.elim (fun u => D.activeX u i) (fun u => if i = (D.cells (Sum.inr u)).2 then 1 else 0) (Sum.inr t) =
+    if i = (D.cells (Sum.inr t)).2 then 1 else 0
+FAR5ActualMarkDatR6MinBCM2039.lean:45:69: error: unsolved goals
+a b r n0 W0 out : ℕ
+D : ActualMarkData2039
+t : Fin out
+j : Fin b
+⊢ Sum.elim (fun u => D.activeY u j) (fun u => if j = (D.cells (Sum.inr u)).1 then 1 else 0) (Sum.inr t) =
+    if j = (D.cells (Sum.inr t)).1 then 1 else 0
+FAR5ActualMarkDatR6MinBCM2039.lean:120:42: error: Application type mismatch: The argument
+  he
+has type
+  Sum.elim (fun j => ⟨k + ↑j, ⋯⟩) (fun i => ⟨↑i, ⋯⟩) (Sum.inr i) =
+    Sum.elim (fun j => ⟨k + ↑j, ⋯⟩) (fun i => ⟨↑i, ⋯⟩) (Sum.inr j)
+but is expected to have type
+  i = j
+in the application
+  congrArg Fin.val he
+'FACombo.R5.ActualMarkData2039.activeX_read' depends on axioms: [sorryAx, Quot.sound]
+'FACombo.R5.ActualMarkData2039.selectedRadial_eq' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FACombo.R5.ActualMarkData2039.radialChart' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FACombo.R5.ActualMarkData2039.ownerMarks' depends on axioms: [propext, sorryAx, Quot.sound]
