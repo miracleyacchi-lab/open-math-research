@@ -1,3 +1,3 @@
-# Checkpoint 0533
+# Checkpoint 0534
 
-### 0533 — FINAL integral normalized ratio fractional packets all g≥2 (g1 prior exact), no deficiency bound, actual whole-group per-edge matching and true per-cell span, subsumes 0527. FINAL broader marked-duplicate standalone balanced bound with mandatory all-neighbor clarification. Independent audit PASS, nonintegral baseline gate failures and affine offsets remain.
+### 0534 — LANDMARK FINAL all exact primitive fixed ratios for fixed core C≥4, P+Q=M,P,Q≥C+1, any factor multiplier g, both adjacent ranks eventual ALL scales. Adaptive true whole-group top-up, nested actual Schur, scalar local/global flow; no literal baseline gate. Includes 0533 integral, all nonintegral gate failures removed. Arbitrary affine offsets/low P,Q/variable core remain. Independent math audit PASS.
