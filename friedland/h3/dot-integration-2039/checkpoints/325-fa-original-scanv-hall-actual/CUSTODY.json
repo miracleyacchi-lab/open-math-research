@@ -1,0 +1,33 @@
+{
+  "status": "ACTUAL ACCEPTED exact modular ScanV hall phase strict/K/type/allowed axioms, no width closure or true count",
+  "accepted_manifest_sha256": "60a2dcf6fe53afae9412d74963183f98402d6e1682351c4e4160c1e978313d9d",
+  "objects": {
+    "FinitePostDPAutoHallOldCheck2039": "c9a65e13f83089b7a5a792dec9a9911610f7c0221f806b953692c3346134f259",
+    "FinitePostDPAutoHallOldCheckTypeAudit2039": "9167a7eb7c0f60a286b312f59554dbad30f651b3af2382a07a6dd7ff88e14e03"
+  },
+  "measurements": {
+    "FinitePostDPAutoHallOldCheck2039": {
+      "strict": {
+        "s": 4.408,
+        "peak_kib": 3508672
+      },
+      "K": {
+        "s": 6.054,
+        "peak_kib": 3098060
+      }
+    },
+    "FinitePostDPAutoHallOldCheckTypeAudit2039": {
+      "strict": {
+        "s": 3.842,
+        "peak_kib": 3487204
+      },
+      "K": {
+        "s": 5.44,
+        "peak_kib": 3098120
+      }
+    }
+  },
+  "source_parent_sha256": "c4298dedcf6d11d79eaf95fd8a5f6848d8d07c81ad02a95fb0b3ee9baeb778d2",
+  "scope": "Exact actual accepted autoHallRowsCheck positive theorem and done1161 oldSoundA/B connection, positive-only; no width .all or candidate counts.",
+  "restore": "Verify archive manifest and accepted phase manifest; restore accepted/ into actual phase workdir. Prior exact dependencies via accepted-parents.relative.sha256 and source manifests. Do not replay accepted stages merely for custody."
+}
