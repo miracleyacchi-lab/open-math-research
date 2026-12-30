@@ -315,3 +315,7 @@ p=mk+1,m<=a−3, literal Cauchy normals and exact Gale rank, no a−m>k needed. 
 - 0626 30e3ffb305fd937f545b15bba68ace0a6e533b08 16/16 exact; 0627
 ### 0627 — a7 square residual exact actual minors custody part1
 13 residual shapes, 18 targeted actual GF251 selected minors independently replayed, first7 raw shapes stored here, rest next. Mathematical all-square conclusion only after complete custody. No Lean.
+
+- 0627 cd3cf6710860fc081b593d8d0a9f8e96d507c6ad 36/36 exact; 0628
+### 0628 — FINAL a7 square mathematical classification all b>=7
+Independent full exact 18 target actual GF251 minors for all 13 residual square formats, raw custody complete 0627+0628. Combine actual 0622/0624 unbounded and fixed-r branches, both adjacent ranks all square widths hence all ranks. No strict off-square or Lean.
