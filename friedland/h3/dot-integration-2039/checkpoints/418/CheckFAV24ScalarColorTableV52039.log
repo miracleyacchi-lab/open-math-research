@@ -1,0 +1,13 @@
+@shiftRead2039 : ∀ {a : ℕ} (i : Fin a) {j : ℕ},
+  j < a → ↑(ScalarPacketTable2039.shift i j) = if ↑i + j < a then ↑i + j else ↑i + j - a
+'RectangularH3.FA2039S.ScalarPacketTable2039.ColorTable.shiftRead2039' depends on axioms: [propext, Quot.sound]
+@alternateAway2039 : ∀ {a : ℕ},
+  4 ≤ a → ∀ (x i : Fin a), alternate x i ≠ i ∧ alternate x i ≠ nextOwner2039 i ∧ alternate x i ≠ x
+'RectangularH3.FA2039S.ScalarPacketTable2039.ColorTable.alternateAway2039' depends on axioms: [propext, Quot.sound]
+Row.colorAway : ∀ (T : Array Donor) (F : ScalarPacketTable2039.Row),
+  Row.valid T F →
+    ∀ (i : Fin F.a) (g : Fin (Row.donor T F i).groups.size) (j : ℕ),
+      Row.color T F i g j ≠ i ∧ Row.color T F i g j ≠ nextOwner2039 i
+'RectangularH3.FA2039S.ScalarPacketTable2039.ColorTable.Row.colorAway' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

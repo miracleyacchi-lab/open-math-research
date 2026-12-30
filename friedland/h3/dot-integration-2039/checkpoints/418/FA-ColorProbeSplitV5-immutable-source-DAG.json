@@ -1,0 +1,45 @@
+{
+  "status": "ColorTableV5 / CheckV5 actual PASS. ColorProbeV4 failed strict local defeq support/branch and default heartbeat. V5 splits actual literal shared receiver coefficient lemma from rate proof, explicit typed negative cases; all new source unverified. No data eval.",
+  "modules": [
+    {
+      "module": "FAV24ColoredProbeGeometryV52039",
+      "SHA": "4ecff97f73e17493d059a052a71b79eb00c3785a34cc6405fd311f108560d1e9",
+      "imports": [
+        "import FAV24SymbolicChart2039",
+        "import FAV24ColorBitsV32039"
+      ]
+    },
+    {
+      "module": "FAV24ReceiverBlockLeadTransport2039",
+      "SHA": "b0fd4863aa666a782ef6c05fb22650b8207da6cbfc742fc31bc98f38e66d61d8",
+      "imports": [
+        "import FAV24GeneralPhysicalChart2039"
+      ]
+    },
+    {
+      "module": "FAV24ColoredProbeV52039",
+      "SHA": "4fb19aef271debc9a91902968973a969b3e79154eb20eec0cd02a4476a10cf61",
+      "imports": [
+        "import FAV24ColoredProbeGeometryV52039",
+        "import FAV24ReceiverBlockLeadTransport2039"
+      ]
+    },
+    {
+      "module": "FAV24ColoredReceiverProbeV192039",
+      "SHA": "ac712e429186ff8c3c2c83f19d984fc96672fd768531a8ef05436a24624bb839",
+      "imports": [
+        "import FAV24ColoredProbeV52039",
+        "import FAV24OwnerRawPlanV152039"
+      ]
+    },
+    {
+      "module": "FAV24ScalarColorTableBridgeV212039",
+      "SHA": "b8a85ec1d7c6b5ce51203862fdf962014c630d39cfb20179426bd579ae752b64",
+      "imports": [
+        "import FAV24ScalarColorTableV52039",
+        "import FAV24ScalarPacketTableBridgeV162039",
+        "import FAV24ColoredReceiverProbeV192039"
+      ]
+    }
+  ]
+}

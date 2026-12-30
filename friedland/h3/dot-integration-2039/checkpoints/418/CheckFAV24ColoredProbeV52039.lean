@@ -1,0 +1,5 @@
+import FAV24ColoredProbeV52039
+#check @RectangularH3.FA2039S.ColoredRouting2039.receiverBlock_probe
+#print axioms RectangularH3.FA2039S.ColoredRouting2039.receiverBlock_probe
+#check @RectangularH3.FA2039S.ColoredRouting2039.grid_of_probe_fills
+#print axioms RectangularH3.FA2039S.ColoredRouting2039.grid_of_probe_fills

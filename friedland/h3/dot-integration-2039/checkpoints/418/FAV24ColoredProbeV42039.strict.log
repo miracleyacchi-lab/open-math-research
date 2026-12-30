@@ -1,0 +1,73 @@
+FAV24ColoredProbeV42039.lean:79:19: error: Invalid field notation: Function `destBit_bound` does not have a usable parameter of type `ColoredRouting2039 ...` for which to substitute `R`
+
+Note: Such a parameter must be explicit, or implicit with a unique name, to be used by field notation
+FAV24ColoredProbeV42039.lean:145:56: error: Application type mismatch: The argument
+  hs
+has type
+  cofactorIndexSupport2039 D.src D.q0 D.qs q p
+but is expected to have type
+  cofactorIndexSupport2039 (R.probe x).src (R.probe x).q0 (R.probe x).qs q p
+in the application
+  OwnerSystem2039.physicalLead_eq (R.probe x) N P hN hP p q hs
+FAV24ColoredProbeV42039.lean:155:25: error: Type mismatch
+  Or.symm z
+has type
+  (x = D.owner (D.l q) ∨ x = D.next (D.owner (D.l q))) ∨ D.l q = D.u q
+but is expected to have type
+  R.dest p = x
+FAV24ColoredProbeV42039.lean:156:51: error: Type mismatch
+  Or.symm z
+has type
+  (x = D.owner (D.l q) ∨ x = D.next (D.owner (D.l q))) ∨ D.l q = D.u q
+but is expected to have type
+  (R.probe x).dest p = x
+FAV24ColoredProbeV42039.lean:157:4: error: Type mismatch
+  old
+has type
+  (if D.group (D.l q) = D.group (D.u q) then
+      0 ^
+          (D.scaleB N P p + min (D.alpha N (D.l q)) (D.alpha N (D.u q)) -
+            (D.scaleA N p + min (D.beta N P (D.l q)) (D.beta N P (D.u q)))) *
+        (normDiff (D.alpha N (D.l q)) (D.alpha N (D.u q)) (R.vel (D.l q) x) (R.vel (D.u q) x) 0 /
+          normDiff (D.beta N P (D.l q)) (D.beta N P (D.u q)) 1 1 0)
+    else 0) =
+    if x = (R.probe x).dest p then if D.transferMask p (D.l q) = true then ↑(D.sign p) else 0 else 0
+but is expected to have type
+  (if D.group (D.l q) = D.group (D.u q) then
+      0 ^
+          (D.scaleB N P p + min (D.alpha N (D.l q)) (D.alpha N (D.u q)) -
+            (D.scaleA N p + min (D.beta N P (D.l q)) (D.beta N P (D.u q)))) *
+        (normDiff (D.alpha N (D.l q)) (D.alpha N (D.u q)) (R.vel (D.l q) x) (R.vel (D.u q) x) 0 /
+          normDiff (D.beta N P (D.l q)) (D.beta N P (D.u q)) 1 1 0)
+    else 0) =
+    if x = R.dest p then if D.transferMask p (D.l q) = true then ↑(D.sign p) else 0 else 0
+FAV24ColoredProbeV42039.lean:207:32: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+FAV24ColoredProbeV42039.lean:205:2: error: (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+FAV24ColoredProbeV42039.lean:186:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+FAV24ColoredProbeV42039.lean:237:8: error: (kernel) unknown constant 'RectangularH3.FA2039S.ColoredRouting2039.receiverBlock_probe'
+'RectangularH3.FA2039S.ColoredRouting2039.probeDest_iff' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FA2039S.ColoredRouting2039.probeVel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.ColoredRouting2039.physicalLead_eq' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FA2039S.ColoredRouting2039.receiverBlock_probe' does not depend on any axioms
+'RectangularH3.FA2039S.ColoredRouting2039.grid_of_probe_fills' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ColoredRouting2039.grid_of_probe_fills]
