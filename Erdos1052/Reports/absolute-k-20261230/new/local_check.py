@@ -47,6 +47,15 @@ def check_solution(n):
     M = sum((F(1,q) for q in H & starts if q <= 1 << (v*v)),F(0))
     N = sum(row[q] <= v for q in starts)
     Z = N+ceil_rat(M)
+    R = starts-ordinary
+    O = starts&ordinary
+    def size(t):
+        return 1+ceil_log2(ceil_log2(t+4))
+    c1 = Counter(q for p in O for q in factor(p+1) if q!=2)
+    assert all(c <= counts[q] for q,c in c1.items())
+    M1 = sum((F(1,q) for q in R if q <= 1 << (size(len(O))**2) and c1[q]>threshold(q)),F(0))
+    Z1 = sum(q<=size(len(O)) for q in O)+sum(row[q]<=size(len(R)) for q in R)+ceil_rat(M1)
+    assert Z1 <= Z
     # Every start recognized from a finite cut really is a start.
     full = set(row.values()) | {2**fs[2]}
     for i in range(1, max(full).bit_length()+1):
@@ -57,7 +66,7 @@ def check_solution(n):
         ratio = prod(F(x+1,x) for x in kept)
         assert 0 <= 1-ratio/2 <= sum(F(1,x) for x in full-kept)
         assert (ratio < 2) == bool(full-kept)
-    print("n",n,"D",D,"v",v,"starts",sorted(starts),"H",sorted(H),"N",N,"M",M,"Z",Z)
+    print("n",n,"D",D,"v",v,"starts",sorted(starts),"H",sorted(H),"N",N,"M",M,"Z",Z,"S1",sorted(O),"Z1",Z1)
     return Z
 
 def check_sieve():

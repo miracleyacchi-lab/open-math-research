@@ -1,8 +1,8 @@
-n 6 D 1 v 3 starts [3] H [] N 1 M 0 Z 1
-n 60 D 1 v 3 starts [5] H [] N 0 M 0 Z 0
-n 90 D 0 v 2 starts [] H [] N 0 M 0 Z 0
-n 87360 D 2 v 3 starts [5, 13] H [] N 0 M 0 Z 0
-n 146361946186458562560000 D 6 v 3 starts [3, 5, 11, 13, 37, 109] H [] N 1 M 0 Z 1
+n 6 D 1 v 3 starts [3] H [] N 1 M 0 Z 1 S1 [3] Z1 1
+n 60 D 1 v 3 starts [5] H [] N 0 M 0 Z 0 S1 [5] Z1 0
+n 90 D 0 v 2 starts [] H [] N 0 M 0 Z 0 S1 [] Z1 0
+n 87360 D 2 v 3 starts [5, 13] H [] N 0 M 0 Z 0 S1 [5, 13] Z1 0
+n 146361946186458562560000 D 6 v 3 starts [3, 5, 11, 13, 37, 109] H [] N 1 M 0 Z 1 S1 [3, 11, 13, 37, 109] Z1 1
 Selberg truncations checked 192
 Scale checks: 2029 blocks, D=0..10000. Synthetic H test passed.
 PASS. No general stopping index or absolute K bound computed.
