@@ -1,0 +1,13 @@
+hall_transfer : ∀ (d T X₀ X A B H : ℕ),
+  1 ≤ d → X₀ ≤ X → X ≤ T → A ≤ H → B ≤ H + X → d * (T - X₀) ≤ max A (B - X₀) → d * (T - X) ≤ H
+@balanced_hall_quota : ∀ {I : Type u_1} [inst : Fintype I] (m d j : ℕ) (u v : I → ℕ),
+  1 ≤ m →
+    1 ≤ d →
+      (∀ (i : I), u i + v i ≤ m) →
+        balancedHallTest m d j u v →
+          ∃ U V,
+            (∀ (i : I), #(U i) ≤ u i) ∧
+              (∀ (i : I), #(V i) = v i) ∧
+                (∀ (i : I), Disjoint (U i) (V i)) ∧ ∀ (t : Fin m), d * (j - #{i | t ∈ V i}) ≤ #{i | t ∈ U i}
+'RectangularH3.DotFBWeighted.hall_transfer' depends on axioms: [propext, Quot.sound]
+'RectangularH3.DotFBWeighted.balanced_hall_quota' depends on axioms: [propext, Classical.choice, Quot.sound]

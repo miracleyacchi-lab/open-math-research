@@ -1,0 +1,5 @@
+@allowed_cell_cover : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [Fintype J] [DecidableEq I]
+  [inst_3 : DecidableEq J] (A : I → Finset J) (cap : I → ℕ) (demand : J → ℕ),
+  (∀ (S : Finset J), ∑ t ∈ S, demand t ≤ ∑ i, min (cap i) #(A i ∩ S)) →
+    ∃ U, (∀ (i : I), U i ⊆ A i) ∧ (∀ (i : I), #(U i) ≤ cap i) ∧ ∀ (t : J), #{i | t ∈ U i} = demand t
+'RectangularH3.DotFBWeighted.allowed_cell_cover' depends on axioms: [propext, Classical.choice, Quot.sound]

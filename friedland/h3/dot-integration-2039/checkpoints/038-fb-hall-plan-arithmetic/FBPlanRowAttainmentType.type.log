@@ -1,0 +1,27 @@
+row_charge_attained : ∀ (a m d j q p W v : ℕ),
+  1 ≤ d →
+    W + p + 1 + (d - 1) * (j + 1) = a + (d - 1) * q →
+      p + v ≤ q →
+        p ≤ j →
+          d * v ≤ W →
+            W ≤ m + (d - 1) * v →
+              p + W + d ≤ a + (d - 1) * v →
+                q ≤ j + 1 + v →
+                  ∃ u,
+                    u + v ≤ m ∧
+                      p + v ≤ q ∧
+                        p ≤ j ∧ p + u + v + d ≤ a ∧ p + u + v + 1 + (j + 1 + v - q) * (d - 1) = a ∧ u + d * v = W
+rowCeil_spec : ∀ (n k : ℕ), 0 < k → n ≤ k * rowCeil n k
+row_charge_attained_min : ∀ (a m d j q p W : ℕ),
+  2 ≤ d →
+    W + p + 1 + (d - 1) * (j + 1) = a + (d - 1) * q →
+      p + rowMinV a m d j q p W ≤ q →
+        p ≤ j →
+          d * rowMinV a m d j q p W ≤ W →
+            have v := rowMinV a m d j q p W;
+            ∃ u,
+              u + v ≤ m ∧
+                p + v ≤ q ∧ p ≤ j ∧ p + u + v + d ≤ a ∧ p + u + v + 1 + (j + 1 + v - q) * (d - 1) = a ∧ u + d * v = W
+'RectangularH3.DotFBWeighted.row_charge_attained' depends on axioms: [propext, Quot.sound]
+'RectangularH3.DotFBWeighted.rowCeil_spec' depends on axioms: [propext, Quot.sound]
+'RectangularH3.DotFBWeighted.row_charge_attained_min' depends on axioms: [propext, Quot.sound]

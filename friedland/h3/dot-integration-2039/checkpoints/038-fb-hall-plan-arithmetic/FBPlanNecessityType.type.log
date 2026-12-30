@@ -1,0 +1,17 @@
+row_charge : ∀ (a d j q p u v : ℕ),
+  1 ≤ d → p + u + v + 1 + (j + 1 + v - q) * (d - 1) ≤ a → u + d * v + p + 1 + (d - 1) * (j + 1) ≤ a + (d - 1) * q
+@total_of_column_quota : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J]
+  [inst_2 : DecidableEq J] (U V : I → Finset J) (d j : ℕ),
+  (∀ (t : J), d * (j - #{i | t ∈ V i}) ≤ #{i | t ∈ U i}) → Fintype.card J * (d * j) ≤ ∑ i, (#(U i) + d * #(V i))
+@firstPlan_mass_necessary : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J]
+  [inst_2 : DecidableEq J] (a E d j : ℕ) (q p : I → ℕ) (U V : I → Finset J),
+  1 ≤ d →
+    ∑ i, q i + d = E + j + 1 →
+      j * j ≤ ∑ i, p i →
+        (∀ (i : I), p i + #(U i) + #(V i) + 1 + (j + 1 + #(V i) - q i) * (d - 1) ≤ a) →
+          (∀ (t : J), d * (j - #{i | t ∈ V i}) ≤ #{i | t ∈ U i}) →
+            Fintype.card J * (d * j) + j * j + Fintype.card I + Fintype.card I * ((d - 1) * (j + 1)) + (d - 1) * d ≤
+              Fintype.card I * a + (d - 1) * (E + j + 1)
+'RectangularH3.DotFBWeighted.row_charge' depends on axioms: [propext, Quot.sound]
+'RectangularH3.DotFBWeighted.total_of_column_quota' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.DotFBWeighted.firstPlan_mass_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]

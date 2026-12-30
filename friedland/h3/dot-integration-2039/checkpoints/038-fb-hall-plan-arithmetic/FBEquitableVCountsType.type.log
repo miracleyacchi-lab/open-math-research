@@ -1,0 +1,18 @@
+@balanced_interval : ∀ {J : Type u_1} [inst : Fintype J] (L : J → ℕ) (k r : ℕ),
+  1 ≤ Fintype.card J →
+    r < Fintype.card J →
+      ∑ t, L t = Fintype.card J * k + r → (∀ (x y : J), L x ≤ L y + 1) → ∀ (t : J), k ≤ L t ∧ L t ≤ k + 1
+@equitable_subset_lower : ∀ {J : Type u_1} [inst : Fintype J] [DecidableEq J] (L : J → ℕ) (k r : ℕ),
+  ∑ t, L t = Fintype.card J * k + r →
+    (∀ (t : J), k ≤ L t ∧ L t ≤ k + 1) → ∀ (S : Finset J), #S * k + (#S - (Fintype.card J - r)) ≤ ∑ t ∈ S, L t
+@equitable_V : ∀ {I : Type u_1} [inst : Fintype I] (m : ℕ),
+  1 ≤ m →
+    ∀ (v : I → ℕ),
+      (∀ (i : I), v i ≤ m) →
+        ∃ V,
+          (∀ (i : I), #(V i) = v i) ∧
+            (∀ (t : Fin m), (∑ i, v i) / m ≤ #{i | t ∈ V i} ∧ #{i | t ∈ V i} ≤ (∑ i, v i) / m + 1) ∧
+              ∀ (S : Finset (Fin m)), #S * ((∑ i, v i) / m) + (#S - (m - (∑ i, v i) % m)) ≤ ∑ t ∈ S, #{i | t ∈ V i}
+'RectangularH3.DotFBWeighted.balanced_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.DotFBWeighted.equitable_subset_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.DotFBWeighted.equitable_V' depends on axioms: [propext, Classical.choice, Quot.sound]
