@@ -1,0 +1,17 @@
+{
+  "status": "SOURCE ONLY, no actual preflight/replay or grid proof",
+  "source_manifest_sha256": "5bc6f67cd91884bc9f25b38f60484c45899be6a4e8434d6af8f554977fdc8ce6",
+  "stage_plan_sha256": "f4df06d4b2ea4faab6ae3ae7e887707fef70d7e742eab4af684d11c6c8009681",
+  "boundary_sha256": "41f246630b86b330eb5f741064d5692839b8a3838286c6fa0369e348d84ba30d",
+  "selected64_exact_old_core_dependency_closed": true,
+  "generated_extra1": "RectangularH3.Packet.QuotientSplit.rec",
+  "provider_count": 10,
+  "provider_bytes": 2870936,
+  "downstream_boundary": {
+    "edges": 129,
+    "consumer_names": 41,
+    "old_names_direct": 21,
+    "consumer_providers": 19
+  },
+  "restore": "Extract source/ into h3-dot-fa-graft2039/generic-packet-core-source2039-v1; verify source manifest and common relative SHA. Requires exact prior selected F/DP objects only, no original FA/rate or selected sibling imports. Actual runner needs root-approved shared lock and gates >=7.5GiB memory, >=1.5GiB+4MiB disk. Postcheck original all64 literal raw compare, one generated rec exact or kernel defeq; no whole proof or uniform closure until downstream actual replay."
+}
