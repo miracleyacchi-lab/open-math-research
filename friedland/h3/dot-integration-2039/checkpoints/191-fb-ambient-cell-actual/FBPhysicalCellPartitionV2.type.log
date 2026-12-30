@@ -1,0 +1,15 @@
+@physicalCellCore : {K : Type u_1} →
+  {R : Type u_2} → {B : Type u_3} → [DecidableEq K] → PhysicalCellSet K R B ≃ (K ⊕ R) × (K ⊕ B)
+@physicalCellEquiv : {K : Type u_1} →
+  {R : Type u_2} →
+    {B : Type u_3} →
+      {A : Type u_4} → {D : Type u_5} → [DecidableEq K] → K ⊕ R ≃ A → K ⊕ B ≃ D → PhysicalCellSet K R B ≃ A × D
+@physicalPrivateRecord : {K : Type u_1} → {R : Type u_2} → {B : Type u_3} → PhysicalPrivate K R B ↪ PhysicalRecord K R B
+@physicalPrivateCell_read : ∀ {K : Type u_1} {R : Type u_2} {B : Type u_3} {A : Type u_4} {D : Type u_5}
+  [inst : DecidableEq K] (a : K ⊕ R ≃ A) (b : K ⊕ B ≃ D),
+  (∀ (i : K) (j : B), physicalPrivateCell a b (Sum.inl (i, j)) = (a (Sum.inl i), b (Sum.inr j))) ∧
+    ∀ (j : R) (i : K), physicalPrivateCell a b (Sum.inr (j, i)) = (a (Sum.inr j), b (Sum.inl i))
+'RectangularH3.FBOriginalV24.physicalCellCore' depends on axioms: [propext]
+'RectangularH3.FBOriginalV24.physicalCellEquiv' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FBOriginalV24.physicalPrivateRecord' does not depend on any axioms
+'RectangularH3.FBOriginalV24.physicalPrivateCell_read' depends on axioms: [propext, Quot.sound]

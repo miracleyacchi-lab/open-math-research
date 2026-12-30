@@ -1,0 +1,18 @@
+@ambientPhysicalMatrix_supported : ∀ {K : Type u_1} {A : Type u_2} {B : Type u_3} {O : Type u_4} {R : Type u_5}
+  {F : Type u_6} {P : Type u_7} {S : Type u_8} [inst : CommRing K] [inst_1 : DecidableEq A] [inst_2 : DecidableEq B]
+  [inst_3 : DecidableEq O] (X : O → A → K) (Y : O → B → K) (Xr : R → A → K) (Yr : R → B → K) (freeCell : F → A × B)
+  (privateCell : P → A × B) (ownerA : P → A) (ownerB : P → B) (blockO : O → S) (blockR : R → S) (blockB : B → S),
+  (∀ (o : O) (b : B), blockB b ≠ blockO o → Y o b = 0) →
+    (∀ (r : R) (b : B), blockB b ≠ blockR r → Yr r b = 0) →
+      ∀ (r : O × A × B) (c : AmbientColumn O A B R F P),
+        ambientRowTag blockO blockB r ≠ ambientColumnTag blockO blockR blockB freeCell privateCell ownerB c →
+          ambientPhysicalMatrix X Y Xr Yr freeCell privateCell ownerA ownerB r c = 0
+@ambientPhysicalMatrix_map : ∀ {K : Type u_1} {A : Type u_2} {B : Type u_3} {O : Type u_4} {R : Type u_5} {F : Type u_6}
+  {P : Type u_7} [inst : CommRing K] [inst_1 : DecidableEq A] [inst_2 : DecidableEq B] [inst_3 : DecidableEq O]
+  {L : Type u_8} [inst_4 : CommRing L] (f : K →+* L) (X : O → A → K) (Y : O → B → K) (Xr : R → A → K) (Yr : R → B → K)
+  (freeCell : F → A × B) (privateCell : P → A × B) (ownerA : P → A) (ownerB : P → B),
+  (ambientPhysicalMatrix X Y Xr Yr freeCell privateCell ownerA ownerB).map ⇑f =
+    ambientPhysicalMatrix (fun o a => f (X o a)) (fun o b => f (Y o b)) (fun r a => f (Xr r a)) (fun r b => f (Yr r b))
+      freeCell privateCell ownerA ownerB
+'RectangularH3.FBOriginalV24.ambientPhysicalMatrix_supported' depends on axioms: [propext]
+'RectangularH3.FBOriginalV24.ambientPhysicalMatrix_map' depends on axioms: [propext, Quot.sound]

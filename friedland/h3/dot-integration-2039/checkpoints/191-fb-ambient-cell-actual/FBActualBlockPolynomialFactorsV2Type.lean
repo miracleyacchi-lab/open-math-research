@@ -1,0 +1,6 @@
+import FBActualBlockPolynomialFactorsV2
+open RectangularH3.FBOriginalV24
+#check @blockYPoly_supported
+#check @block_pair_polynomial_lift
+#print axioms blockYPoly_supported
+#print axioms block_pair_polynomial_lift

@@ -1,0 +1,159 @@
+FBActualBlockPolynomialFactors.lean:16:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'X', which is 'noncomputable'
+FBActualBlockPolynomialFactors.lean:17:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'AddMonoidAlgebra.semiring', which is 'noncomputable'
+FBActualBlockPolynomialFactors.lean:24:26: error: don't know how to synthesize implicit argument `α`
+  @Eq (MvPolynomial (BlockFactorVars O (?m.11 blockO blockB o b h) B) K) (blockYPoly blockO blockB o b) 0
+context:
+K : Type u_1
+O : Type u_2
+A : Type u_3
+B : Type u_4
+S : Type u_5
+inst✝¹ : CommRing K
+inst✝ : DecidableEq S
+blockO : O → S
+blockB : B → S
+o : O
+b : B
+h : blockB b ≠ blockO o
+⊢ Type (max (max (max u_1 u_2) u_4) ?u.24)
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+FBActualBlockPolynomialFactors.lean:24:62: error: don't know how to synthesize implicit argument
+  @OfNat.ofNat (MvPolynomial (BlockFactorVars O (?m.11 blockO blockB o b h) B) K) 0 Zero.toOfNat0
+context:
+K : Type u_1
+O : Type u_2
+A : Type u_3
+B : Type u_4
+S : Type u_5
+inst✝¹ : CommRing K
+inst✝ : DecidableEq S
+blockO : O → S
+blockB : B → S
+o : O
+b : B
+h : blockB b ≠ blockO o
+⊢ OfNat (MvPolynomial (BlockFactorVars O (?m.11 blockO blockB o b h) B) K) 0
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+FBActualBlockPolynomialFactors.lean:24:26: error: don't know how to synthesize implicit argument `A`
+  @blockYPoly K O (?m.11 blockO blockB o b h) B S inst✝¹ inst✝ blockO blockB o b
+context:
+K : Type u_1
+O : Type u_2
+A : Type u_3
+B : Type u_4
+S : Type u_5
+inst✝¹ : CommRing K
+inst✝ : DecidableEq S
+blockO : O → S
+blockB : B → S
+o : O
+b : B
+h : blockB b ≠ blockO o
+⊢ Type ?u.24
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+FBActualBlockPolynomialFactors.lean:24:67: error: unsolved goals
+K : Type u_1
+O : Type u_2
+B : Type u_4
+S : Type u_5
+inst✝¹ : CommRing K
+inst✝ : DecidableEq S
+blockO : O → S
+blockB : B → S
+o : O
+b : B
+h : blockB b ≠ blockO o
+⊢ 0 = 0
+FBActualBlockPolynomialFactors.lean:62:4: error: unsolved goals
+case neg
+K : Type u_1
+O : Type u_2
+A : Type u_3
+B : Type u_4
+S : Type u_5
+inst✝¹ : CommRing K
+inst✝ : DecidableEq S
+blockO : O → S
+blockB : B → S
+i j : S
+Xi : BlockOrdinary blockO i → A → K
+Yi : BlockOrdinary blockO i → BlockColumn blockB i → K
+Xj : BlockOrdinary blockO j → A → K
+Yj : BlockOrdinary blockO j → BlockColumn blockB j → K
+xSame : ∀ (o : O) (hi : blockO o = i) (hj : blockO o = j), Xi ⟨o, hi⟩ = Xj ⟨o, hj⟩
+ySame :
+  ∀ (o : O) (b : B) (hi : blockO o = i) (hj : blockO o = j) (bi : blockB b = i) (bj : blockB b = j),
+    Yi ⟨o, hi⟩ ⟨b, bi⟩ = Yj ⟨o, hj⟩ ⟨b, bj⟩
+x : O → A → K := fun o a => if hi : blockO o = i then Xi ⟨o, hi⟩ a else if hj : blockO o = j then Xj ⟨o, hj⟩ a else 0
+y : O → B → K :=
+  fun o b =>
+    if hi : blockO o = i then if bi : blockB b = i then Yi ⟨o, hi⟩ ⟨b, bi⟩ else 0
+    else if hj : blockO o = j then if bj : blockB b = j then Yj ⟨o, hj⟩ ⟨b, bj⟩ else 0 else 0
+u : BlockFactorVars O A B → K := Sum.elim (fun oa => x oa.1 oa.2) fun ob => y ob.1 ob.2
+o : O
+ho : blockO o = j
+a : A
+hi : ¬blockO o = i
+⊢ ∀ (h : j = i), Xi ⟨o, ⋯⟩ a = Xj ⟨o, ⋯⟩ a
+FBActualBlockPolynomialFactors.lean:71:4: error: unsolved goals
+case neg
+K : Type u_1
+O : Type u_2
+A : Type u_3
+B : Type u_4
+S : Type u_5
+inst✝¹ : CommRing K
+inst✝ : DecidableEq S
+blockO : O → S
+blockB : B → S
+i j : S
+Xi : BlockOrdinary blockO i → A → K
+Yi : BlockOrdinary blockO i → BlockColumn blockB i → K
+Xj : BlockOrdinary blockO j → A → K
+Yj : BlockOrdinary blockO j → BlockColumn blockB j → K
+xSame : ∀ (o : O) (hi : blockO o = i) (hj : blockO o = j), Xi ⟨o, hi⟩ = Xj ⟨o, hj⟩
+ySame :
+  ∀ (o : O) (b : B) (hi : blockO o = i) (hj : blockO o = j) (bi : blockB b = i) (bj : blockB b = j),
+    Yi ⟨o, hi⟩ ⟨b, bi⟩ = Yj ⟨o, hj⟩ ⟨b, bj⟩
+x : O → A → K := fun o a => if hi : blockO o = i then Xi ⟨o, hi⟩ a else if hj : blockO o = j then Xj ⟨o, hj⟩ a else 0
+y : O → B → K :=
+  fun o b =>
+    if hi : blockO o = i then if bi : blockB b = i then Yi ⟨o, hi⟩ ⟨b, bi⟩ else 0
+    else if hj : blockO o = j then if bj : blockB b = j then Yj ⟨o, hj⟩ ⟨b, bj⟩ else 0 else 0
+u : BlockFactorVars O A B → K := Sum.elim (fun oa => x oa.1 oa.2) fun ob => y ob.1 ob.2
+o : O
+ho : blockO o = j
+b : B
+hb : blockB b = j
+read : blockB b = blockO o
+hi : ¬blockO o = i
+⊢ ∀ (h : j = i), (if h_1 : j = i then Yi ⟨o, ⋯⟩ ⟨b, ⋯⟩ else 0) = Yj ⟨o, ⋯⟩ ⟨b, ⋯⟩
+FBActualBlockPolynomialFactors.lean:55:33: error: This simp argument is unused:
+  hb
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [blockYPoly, read, u, y, ho]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FBActualBlockPolynomialFactors.lean:62:14: error: This simp argument is unused:
+  hi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [x, ho]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FBActualBlockPolynomialFactors.lean:71:14: error: This simp argument is unused:
+  hi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [y, ho, hb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FBActualBlockPolynomialFactors.lean:73:14: error(lean.unknownIdentifier): Unknown constant `blockYPoly_supported`
+'RectangularH3.FBOriginalV24.block_pair_polynomial_lift' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
