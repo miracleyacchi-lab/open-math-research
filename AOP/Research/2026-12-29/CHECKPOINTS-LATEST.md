@@ -597,3 +597,7 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0456 f8fa078e82433aa5ad9f3d04e656757637f578da 42/42 exact; 0457 
 ### 0457 — FINAL independent root PASS material skew endpoint growth gates: large tiny-low b/σ+loglog σ=o(d), σ→∞, σ=o(b); tiny-high d/[1+loglog(κ+exp(exp(1)))]→∞, κ=o(b), including bounded κ. Actual exact radix pools and compatible physical ownership. No remaining intermediate tiny-low or ultraslow endpoint closure. General L=n colliding active pseudo-spare A3 upper candidate frozen pending independent audit.
 
+
+- 0457 e56b97a448adf88f691277d48a1858e85653975a 20/20 exact; 0458 
+### 0458 — FINAL independent root PASS fixed κ=s≥2,k≥2s exact q=kS−s, growing physical Y≥2, all appended widths fixed p; true disjoint cube blocks and complete intrinsic exterior span, not bare rank or global donor assumption. FINAL actual full compact fractional λ∈(1,∞) for all fixed n,A≥3 (a=6 prior), generalized L=n pseudo-spare and A3 multipole/path upper overlap independently verified. Exact half/integer, lower n/A remain. Half absolute f strip/affine sign obstruction archived candidate for next audit; no affine ray closure.
+
