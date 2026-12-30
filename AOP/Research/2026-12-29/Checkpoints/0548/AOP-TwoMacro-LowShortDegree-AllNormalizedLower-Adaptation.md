@@ -1,0 +1,30 @@
+# All LOWER normalized critical ranks with low short P (3≤P≤C,C≥4)
+
+This adapts the independently established high-degree lower proof architecture using the new actual low-degree scalar/tree and mixed/LL observable lemmas. It is not an upper theorem. Genuine core of at least two nontrivial factors, projective dim C+1, ambient M=P+Q, C≥4,3≤P≤C,Q≥C+2. (M≥2C+2 guarantees Q bound.) Let μ=ceil(CPQ/M), S=μM−CPQ≥0. True lower r=PQt−μ for sufficiently large t as before. A=P−1,B=Q−1. Floors u=floor(μ/Q),v=floor(μ/P), c=u+v=C or C−1, H=μ−uQ,L=μ−vP.
+
+Key actual rank dependencies (audit requested of this combined scope, all local pieces already established):
+- AOP-TwoMacro-LowShortDegree-ActualScalarHyperplanes-HiddenKernel and LowShortDegree-TreeAndOrdinaryHHGroupRank: actual complete/ordinary/asymmetric scalar ranks when baseline u≤P−2,v≥C+1−P, row observable d=P−1. Ordinary group budget actual λ always met.
+- AOP-TwoMacro-LowShortDegree-MixedLL-ObservableCapacity-ConditionalRank: genuine mixed high tests h_R≤P−2 on lowrow sources, h_C≥C−P on lowcol sources, LL slots and shared foreign-label compatibility. Its maximal observable row same-side case and hidden col residuals handled exactly.
+- Earlier actual migrated endpoint lower/original-cross-line/direct endpoint switch and whole no-dummy lower architectures, with mandatory omitted/deleted-target PROJECTION not permanent coefficient zeros. Check actual special cross directions below, not blindly high-degree K* assumption.
+
+Uniform bound u<P/2: μ/Q≤CP/M+1/Q≤P/2−P/[2(C+1)]+1/Q<P/2 since M≥2(C+1),Q≥C+2,P≥3. Thus u≤floor((P−1)/2)≤P−2. Whenever c=C−1, v≥C+1−P. Complete ordinary packets for lower sign rank maximal by low-short-degree group theorem.
+
+## 1. c=C whole lower
+
+If u≥1, v≤C−1, choose whole lowrow residual v, lowcol residual u. Then actual h_R=C−1−v=u−1≤P−2, h_C=C−1−u≥C−P. Residual sum 2μ−H−L−C in [2μ−S−C,2μ] because HP+LQ=S ⇒H+L≤S. Exact lower signed-window theorem with actual low-P ordinary HH and mixed/LL local proofs applies (integer group counts, ordinary lower test h bounds). If u=0,v=C, then μ=CP,S=CP² huge. Instead choose row residual k=C+1−P, col residual0, giving h_R=P−2, h_C=C−1 within observable bounds. Total kA≤2μ, lower bound 2μ−S−C<0. Whole lower window satisfied. Original high/LL groupwise assignment rank under low-P conditional lemmas; row maximal observable same-side singleton covered. No normalized upper inference.
+
+## 2. c=C−1 with u≥1 (positive baseline original-cross line)
+
+Use exactly lower theorem AOP-TwoMacro-AllNormalizedLower-PositiveBaseline-OriginalCrossLine: initial row mixed capacities v/v+1 with x_R=L increments, col u/u+1 with x_C=H, total2μ−(C−1), odd-base-only parity reductions if excessive same-side singletons (original proof, H/L>0). After any reductions row min v−1, col max u+1. For P≥4, u+1≤P−2 (from strict u<P/2) ⇒ row high h_R max≤u+1≤P−2; col max capacity≤u+1≤P−1 ⇒ h_C≥C−P. For P=3,u≥1 forces u=1. Row min reduction would occur only for odd-base v and excessive row O_R; but A=2,x_R=L≥1 gives O_R=A−L≤1≤2L, so no row reduction. Thus h_R≤u=1=P−2. Col cap≤2=P−1 as required. All parity/private/free labels and LL slack own0 unused as prior; genuine low-P mixed/LL conditional rank applies without shared-list changes.
+
+Both endpoint scalar surpluses S+1, A projected retained rank after omit one regular bridge target β0 by actual low-P row-tree scalar rank, B internal column-injective. Original isolated special rank C−1 uses A c_A+1=v COLUMN-motion tests (full K_C dual) and B c_B+1=u ROW-motion tests (observable d=P−1). The u row tests independently attainable since u≤P−2; v independent col completes rank C−1 on actual cross K, common opens. True residual e line injected by designated B bridge col motion into omitted regular A target β0 (arbitrary scalar by full COLUMN projection on K_C). No mixed/LL outputs from this bridge-direction, retained A rank fixed independent. Same original fixed-quotient correction, B rank-open intersection, no omitted-row zeros. Thus exact earlier lower injection proof survives low P.
+
+## 3. c=C−1,u=0
+
+All row mixed residual C−1 (h_R0), col 0/1 capacities (h_C≥C−2≥C−P), so actual low-P mixed/LL lemma applies throughout.
+
+If S≥L, direct two-block lower in earlier positive-baseline source §4: R_C=H=μ active col singletons, B scalar surplus S−L, A S+1; original e specials C from B own0 (one row-direction observable nonzero, d≥2) and A C−1 col-direction full dual, rank C by choosing row test then col tests independent. LL own0 unused, all col groups FREE u0, actual private row slot quotas. Both actual asymmetric slab scalar maps column-injective via low-P lemma. Earlier graph and counts unchanged.
+
+If S<L, use actual AOP-TwoMacro-AllNormalizedLower-UZero-DirectEndpointSwitch-UnusedLL. Arithmetic still valid for P≥3: H=μ=(C−1)P+l, z=l−S≤l≤P−1, Δ=(lQ−S)/P>2l for C≥4, R_C=H+z<B. Original e C special tests as just above. β0 unused LL offset and opposite source pairing avoidance, exact direct A-B same-color switches. B matching z distinct holes, A retained incidence Hall proof uses only H≥z and b_i∈{l−1,l} (swapped row decreases1), no P≥C+1. Both actual row/col tree scalar maps injective on retained selected rows with lowP proof. Cross residual x coefficient into A omitted β0 via full COLUMN projection; y via ROW-direction on its true scalar line, nonzero actual marginal by low-P physical scalar hyperplane lemma (not assume full K* from row). Designated nonzero α row target pool disjoint from true high source lists. Other B motions affect only unused LL offset β0 (selected mixed/LL minor independent), as actual previous proof; full mixed/LL conditional geometry now established low P, all h/slot/list gates verified. Effective omitted fixed+diag lower kernel, B rank open, exact prior proof.
+
+All lower cases exhausted. Append complete ordinary packets actual column-injective (Dλ lower≤0), any sufficiently large t with Dt>Cλ_upper and at least required μ or2μ component blocks. No global upper for low P in this note, so not every-rank conclusion yet. Independent combined audit requested. No numerical rank tests.
