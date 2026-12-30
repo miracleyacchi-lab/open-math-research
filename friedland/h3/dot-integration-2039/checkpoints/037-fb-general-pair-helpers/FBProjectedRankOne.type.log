@@ -1,0 +1,13 @@
+RectangularH3.FBOriginalV24.projected_outer.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {N : Type u_2} {D : Type u_3}
+  {W : Type u_4} {G : Type u_5} [CommRing K] [Fintype N] [Fintype D] (J : Matrix W N K) (F : Matrix G D K) (v : N → K)
+  (w : D → K) (j : W) (g : G) : (J * outer v w * F.transpose) j g = J.mulVec v j * F.mulVec w g
+RectangularH3.FBOriginalV24.selected_outer_onto.{u_2, u_3, u_4, u_5, u_6, u_7} {N : Type u_2} {D : Type u_3}
+  {W : Type u_4} {G : Type u_5} {H : Type u_6} [Fintype N] [Fintype D] [Fintype H] [DecidableEq H] {F0 : Type u_7}
+  [Field F0] (J : Matrix W N F0) (F : Matrix G D F0) (v : H → N → F0) (w : H → D → F0) (e : W × G ≃ H)
+  (M L : Matrix H H F0) (entries : ∀ (i j : H), M i j = J.mulVec (v i) (e.symm j).1 * F.mulVec (w i) (e.symm j).2)
+  (inv : M * L = 1) (R : Matrix W G F0) : ∃ l, ∑ i, l i • (J * outer (v i) (w i) * F.transpose) = R
+RectangularH3.FBOriginalV24.projected_nat_value {p n h : ℕ} (V : Fin n → Fin h → ℕ) (J : Fin n → ℕ) (P : Fin h → ℕ)
+  (check : ∀ (i : Fin h), P i = (∑ j, J j * V j i) % p) (i : Fin h) : ↑(P i) = ∑ j, ↑(J j) * ↑(V j i)
+'RectangularH3.FBOriginalV24.projected_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.selected_outer_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.projected_nat_value' depends on axioms: [propext, Classical.choice, Quot.sound]

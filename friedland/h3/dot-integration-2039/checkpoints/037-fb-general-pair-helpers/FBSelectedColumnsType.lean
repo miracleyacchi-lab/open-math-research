@@ -1,0 +1,6 @@
+import FBSelectedColumns
+open RectangularH3.FBOriginalV24
+#check onto_of_selected_columns
+#check transpose_onto_of_right_inverse
+#print axioms onto_of_selected_columns
+#print axioms transpose_onto_of_right_inverse

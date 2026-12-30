@@ -1,0 +1,7 @@
+RectangularH3.FBOriginalV24.onto_of_selected_columns.{u_1, u_2, u_3} {K : Type u_1} {M : Type u_2} {N : Type u_3}
+  [Field K] [Fintype M] [Fintype N] [DecidableEq N] (A : Matrix M N K) (p : M ↪ N)
+  (onto : Function.Surjective (A.submatrix id ⇑p).mulVec) : Function.Surjective A.mulVec
+RectangularH3.FBOriginalV24.transpose_onto_of_right_inverse.{u_1, u_2} {K : Type u_1} {M : Type u_2} [Field K]
+  [Fintype M] [DecidableEq M] (A B : Matrix M M K) (inv : A * B = 1) : Function.Surjective A.transpose.mulVec
+'RectangularH3.FBOriginalV24.onto_of_selected_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.transpose_onto_of_right_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,12 @@
+RectangularH3.FBOriginalV24.packed_physical_product {m n k p : ℕ} (B capA capC : ℕ) (A : Fin m → Fin k → ℕ)
+  (C : Fin k → Fin n → ℕ) (R : Fin m → Fin n → ℕ) (PC : Fin k → ℕ) (PD : Fin m → ℕ) (pos : 0 < B)
+  (hcap : k * capA * capC < B) (ha : ∀ (i : Fin m) (j : Fin k), A i j ≤ capA)
+  (hc : ∀ (i : Fin k) (j : Fin n), C i j ≤ capC) (right : ∀ (i : Fin k) (j : Fin n), radixDigit B (PC i) j = C i j)
+  (hcpack : ∀ (i : Fin k), PC i < B ^ n) (hdpack : ∀ (i : Fin m), PD i < B ^ n)
+  (check : ∀ (i : Fin m), ∑ j, A i j * PC j = PD i) (out : ∀ (i : Fin m) (j : Fin n), radixDigit B (PD i) j % p = R i j)
+  (i : Fin m) (j : Fin n) : (∑ l, A i l * C l j) % p = R i j
+RectangularH3.FBOriginalV24.natMatrix_mod_product {m n k p : ℕ} (A : Fin m → Fin k → ℕ) (B : Fin k → Fin n → ℕ)
+  (R : Fin m → Fin n → ℕ) (eq : ∀ (i : Fin m) (j : Fin n), (∑ l, A i l * B l j) % p = R i j) :
+  natRectMatrix p A * natRectMatrix p B = natRectMatrix p R
+'RectangularH3.FBOriginalV24.packed_physical_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.natMatrix_mod_product' depends on axioms: [propext, Classical.choice, Quot.sound]

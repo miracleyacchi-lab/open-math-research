@@ -1,0 +1,6 @@
+import FBPackedPhysicalProduct
+open RectangularH3.FBOriginalV24
+#check packed_physical_product
+#check natMatrix_mod_product
+#print axioms packed_physical_product
+#print axioms natMatrix_mod_product
