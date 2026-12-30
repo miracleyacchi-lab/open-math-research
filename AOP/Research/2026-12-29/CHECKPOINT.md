@@ -1,3 +1,3 @@
-# Checkpoint 0535
+# Checkpoint 0536
 
-### 0535 — FINAL normalized primitive ray master synthesis + LANDMARK FINAL both criticals nonnormalized affine split α,β≥2, α+β=C (C≥4), true borrowed mixed kernel actual two switches, missing LL lines independent. General direct/borrow gate also sufficient. Extremes 1 and arbitrary offsets remain; no universal/Lean. Independent audit PASS.
+### 0536 — LANDMARK FINAL min3 BOTH true adjacent critical ranks eventually throughout every compact sorted aspect subinterval (5/4,7/5), genuine wide physical relay, degree5/6 single short or deg6/7 raw-independent actual map, long reserve arbitrary row interpolation and repeated-coordinate Cauchy rank. Includes perfect rounding. Independent audit PASS; 5/4 and other endpoints separate, no universal/Lean.

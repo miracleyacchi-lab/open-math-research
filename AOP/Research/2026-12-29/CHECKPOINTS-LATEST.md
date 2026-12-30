@@ -226,3 +226,7 @@ e44cb0a183ae433784459f02fd4cc131934e124c
 - 0534 e9560f0a98db397ca31a5259ad24e8d9eb8cface 16/16 exact; 0535 
 ### 0535 — FINAL normalized primitive ray master synthesis + LANDMARK FINAL both criticals nonnormalized affine split α,β≥2, α+β=C (C≥4), true borrowed mixed kernel actual two switches, missing LL lines independent. General direct/borrow gate also sufficient. Extremes 1 and arbitrary offsets remain; no universal/Lean. Independent audit PASS.
 
+
+- 0535 6bc8d76f9edbf7bd408ddffd4a22c8ecc6275a24 18/18 exact; 0536 
+### 0536 — LANDMARK FINAL min3 BOTH true adjacent critical ranks eventually throughout every compact sorted aspect subinterval (5/4,7/5), genuine wide physical relay, degree5/6 single short or deg6/7 raw-independent actual map, long reserve arbitrary row interpolation and repeated-coordinate Cauchy rank. Includes perfect rounding. Independent audit PASS; 5/4 and other endpoints separate, no universal/Lean.
+
