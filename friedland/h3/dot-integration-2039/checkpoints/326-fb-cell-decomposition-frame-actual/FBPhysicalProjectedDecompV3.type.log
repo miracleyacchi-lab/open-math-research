@@ -1,0 +1,14 @@
+@physical_cell_mul_decomp : ∀ {K : Type u_1} {Mark : Type u_2} {R : Type u_3} {B : Type u_4} {A : Type u_5}
+  {D : Type u_6} {O : Type u_7} {E : Type u_8} [inst : CommRing K] [inst_1 : DecidableEq Mark] [inst_2 : Fintype Mark]
+  [inst_3 : Fintype R] [inst_4 : Fintype B] [inst_5 : Fintype A] [inst_6 : Fintype D] (ax : Mark ⊕ R ≃ A)
+  (bx : Mark ⊕ B ≃ D) (G : Matrix E (A × D) K) (T : Matrix O (A × D) K) (Rec : Matrix E (PhysicalRecord Mark R B) K)
+  (Free : Matrix E (R × B) K),
+  (∀ (e : E) (i : Mark), G e (physicalFixedCell ax bx i) = 0) →
+    (∀ (e : E) (j : PhysicalRecord Mark R B), G e (physicalRecordCell ax bx j) = Rec e j) →
+      (∀ (e : E) (j : R × B), G e (physicalFreeCell ax bx j) = Free e j) →
+        G * T.transpose =
+          Rec * (T.submatrix id (physicalRecordCell ax bx)).transpose +
+            Free * (T.submatrix id (physicalFreeCell ax bx)).transpose
+@physical_slope_balance : ∀ {V : Type u_1} [inst : AddCommGroup V] (s f o w : V), f + o - w = -s → s - w + f + o = 0
+'RectangularH3.FBOriginalV24.physical_cell_mul_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.physical_slope_balance' depends on axioms: [propext]

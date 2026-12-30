@@ -1,0 +1,8 @@
+import FBV4IndependentRowOffers2039
+open RectangularH3.FBOriginalV24
+#check @v4_original_offer25_125_of_row_local
+#print axioms v4_original_offer25_125_of_row_local
+#check @v4_original_offer25_124_of_row_local
+#print axioms v4_original_offer25_124_of_row_local
+#check @v4_original_offer27_154_of_row_local
+#print axioms v4_original_offer27_154_of_row_local

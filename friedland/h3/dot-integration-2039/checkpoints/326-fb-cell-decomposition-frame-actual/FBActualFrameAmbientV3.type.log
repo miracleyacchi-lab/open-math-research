@@ -1,0 +1,13 @@
+@frame_basis_reindex : ∀ {K : Type u_1} {R : Type u_2} {E : Type u_3} {U : Type u_4} [inst : Field K]
+  [inst_1 : Fintype R] [inst_2 : Fintype E] [inst_3 : Fintype U] (e : U ≃ R ⊕ E) (Rad : Matrix R (R ⊕ E) K)
+  (N : Matrix (R ⊕ E) E K),
+  Function.Surjective Rad.mulVec →
+    Function.Injective N.mulVec →
+      N.mulVecLin.range = Rad.mulVecLin.ker →
+        have Rad' := Rad.submatrix id ⇑e;
+        have N' := N.submatrix (⇑e) id;
+        Function.Surjective Rad'.mulVec ∧ Function.Injective N'.mulVec ∧ N'.mulVecLin.range = Rad'.mulVecLin.ker
+@actual_frame_adjugate_inverse : ∀ {K : Type u_1} [inst : Field K] {N : Type u_2} [inst_1 : Fintype N]
+  [inst_2 : DecidableEq N] (M : Matrix N N K), M.det ≠ 0 → M * M.det⁻¹ • M.adjugate = 1 ∧ M.det⁻¹ • M.adjugate * M = 1
+'RectangularH3.FBOriginalV24.frame_basis_reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.actual_frame_adjugate_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]

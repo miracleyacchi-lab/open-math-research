@@ -1,0 +1,31 @@
+FBPolynomialFrameBasisV3.lean:29:21: error(lean.unknownIdentifier): Unknown constant `Polynomial.evalRingHom_apply`
+FBPolynomialFrameBasisV3.lean:26:86: error: unsolved goals
+K : Type u_1
+inst✝ : Field K
+I : Type u_2
+H : Type u_4
+t : K
+d : Polynomial K
+A : Matrix I H (Polynomial K)
+i : I
+j : H
+⊢ (Polynomial.evalRingHom t) d * (Polynomial.evalRingHom t) (A i j) =
+    Polynomial.eval t d * (Polynomial.evalRingHom t) (A i j)
+FBPolynomialFrameBasisV3.lean:71:8: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `L ?a✝ ?a✝¹` is a value of type
+  K
+FBPolynomialFrameBasisV3.lean:73:8: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `L ?a✝ ?a✝¹` is a value of type
+  K
+FBPolynomialFrameBasisV3.lean:96:10: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `L ?a✝ ?a✝¹` is a value of type
+  K
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  function expected
+    (Ht * L * Pt) e
+'RectangularH3.FBOriginalV24.eval_matrix_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.eval_matrix_smul' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.eval_matrix_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.actual_polynomial_frame_basis' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
