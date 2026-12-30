@@ -246,3 +246,7 @@ e44cb0a183ae433784459f02fd4cc131934e124c
 - 0539 7991757fc399e1f8512ace7341ff780701cf7982 18/18 exact; 0540 
 ### 0540 — FINAL general finite mixed-kernel capacity-flow upper for color-feasible nonnormalized profiles; direct+multiple borrowed true directions, exact per-target line separation and actual two-switch Schur. Automatic when L,U≥2,D_l,D_m≥1. Not all color feasibility or arbitrary affine offsets. Independent math audit PASS.
 
+
+- 0540 e5a42c7d80809f99e4620943e2d239ebf7dd8aec 16/16 exact; 0541 
+### 0541 — LANDMARK FINAL exact former 5/4 seam and moving neighborhood (not continuity): mixed-degree triangular physical reserve both row/column/gap, actual linked short at R<w and constant short5. Combined all min3 BOTH criticals eventually every compact sorted aspect subinterval (8/7,2), including former internal seams. Independent math audit PASS; endpoints/near square/small shapes and universal remain.
+
