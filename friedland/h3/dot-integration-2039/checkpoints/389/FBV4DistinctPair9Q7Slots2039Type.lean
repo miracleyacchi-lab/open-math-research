@@ -1,0 +1,7 @@
+import FBV4DistinctPair9Q7Slots2039
+#check RectangularH3.FBOriginalV24.dp9Q7SlotsZero2039
+#print axioms RectangularH3.FBOriginalV24.dp9Q7SlotsZero2039
+#check RectangularH3.FBOriginalV24.dp9Q7WeightNeZero2039
+#print axioms RectangularH3.FBOriginalV24.dp9Q7WeightNeZero2039
+#check RectangularH3.FBOriginalV24.dp9Q7Zero2039
+#print axioms RectangularH3.FBOriginalV24.dp9Q7Zero2039
