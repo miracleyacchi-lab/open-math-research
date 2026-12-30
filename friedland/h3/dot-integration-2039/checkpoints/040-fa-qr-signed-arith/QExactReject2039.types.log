@@ -1,0 +1,13 @@
+FAHall2039.qExactReject2039 {b l E c r t k w g D : ℕ} (hw : 0 < w) (wL : w < l) (hg : 0 < g) (gE : g ≤ E - l)
+  (arm : g ≤ (t - 1) * w) (pe : w + g ≤ E) (cost : 1 + r * w ≤ D + c * (w + g))
+  (h49 : D + g * (l - w - FAHall2039.qDelta34 b l w t) ≤ w * (E - (w + g)))
+  (h50 :
+    D + k * (l - w) * g ≤
+      (w + g) * (E - (w + g)) +
+        min (FAHall2039.qB1 k w g) (min (FAHall2039.qB2 k l E t g) (FAHall2039.qB3 b k (l - w) w g)))
+  (ok : FAHall2039.qExactScan b l E c r t k = true) : False
+FAHall2039.qExact1618191 : FAHall2039.qExactScan 18 32 97 63 191 4 5 = true
+FAHall2039.qExact2021296 : FAHall2039.qExactScan 21 39 124 93 296 4 5 = true
+'FAHall2039.qExactReject2039' depends on axioms: [propext, Quot.sound]
+'FAHall2039.qExact1618191' does not depend on any axioms
+'FAHall2039.qExact2021296' does not depend on any axioms

@@ -1,0 +1,14 @@
+FAHall2039.flexibleSeat2039 {C N reserved sent : ℕ} (fit : reserved + sent ≤ C) (enough : C ≤ N + sent) :
+  reserved ≤ N ∧ C - (reserved + sent) ≤ N - reserved ∧ reserved + (C - (reserved + sent)) ≤ N
+FAHall2039.signedDemand2039 {C N slack : ℕ} (h : N ≤ C + slack) : C + slack - N + N = C + slack
+FAHall2039.signedSeat2039 {C N slack reserved : ℕ} (h : N ≤ C + slack) (fit : reserved + (C + slack - N) ≤ C) :
+  reserved ≤ N ∧ C - (reserved + (C + slack - N)) ≤ N - reserved ∧ reserved + (C - (reserved + (C + slack - N))) ≤ N
+FAHall2039.signedDemand_total2039 {I : Type} [DecidableEq I] (s : Finset I) (C N slack D : I → ℕ)
+  (eq : ∀ g ∈ s, D g + N g = C g + slack g) : ∑ g ∈ s, D g + ∑ g ∈ s, N g = ∑ g ∈ s, C g + ∑ g ∈ s, slack g
+FAHall2039.fillOutsideSubset2039 {O : Type} [Fintype O] {s e : ℕ} (pin : Fin s ↪ O) (cap : s + e ≤ Fintype.card O) :
+  ∃ fill, ∀ (j : Fin e) (i : Fin s), fill j ≠ pin i
+'FAHall2039.flexibleSeat2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FAHall2039.signedDemand2039' depends on axioms: [propext]
+'FAHall2039.signedSeat2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FAHall2039.signedDemand_total2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FAHall2039.fillOutsideSubset2039' depends on axioms: [propext, Classical.choice, Quot.sound]
