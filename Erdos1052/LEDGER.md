@@ -6371,3 +6371,16 @@ Commit f7ea5c8b4d61a93fc30efb153d7b71c1a7909696. [Proof in Japanese](Reports/abs
 **Checks.** Two settings for L <= 511 used 372,634,614 and 138,166,295 states, with identical 73 binary-side candidates. The odd cofactor check used 71,149 states, with direct verification of the five witnesses. The main run uses no residue filter. An earlier screen which confused a prime divisor of a Fermat number with its full label was discarded. The cases with binary exponent 10 and labels 25,41, and the case L=129 with label 257, are regression controls. The pure projection is empty at 2^40. The two start thresholds give 23 and 22 odd-side rows, because the stronger projection for p=271 drops that row sooner. No unproved infinite-product step is used.
 
 **Open.** No global bound on K or L. Neither of the two residual 3-power families was excluded. Unbounded transfer, and multiple split bases outside the scope of the sparse-tail result, remain open here.
+
+## 2026-12-30 — GLn source audit, long chains and split primes
+
+[Proof notes, pinned-source checks and reproducible computations](Reports/grh-chebotarev-20261230/README.md). Commits 78fbfabd5060711ee83c9d8f13c45fb82f2ee847, 7cf3ac421aeee9a61cb9a3a88155f6f3a5376135, 8ad41ebbe3abe7457c4076059efbc15fe9e101a5.
+
+The MIT-pinned constantterm/gln challenge and comparator matched the two published SHA-256 digests. The source audit follows the Artin clause through the proof and describes the trivial representation and Euler factors. The full library was not rechecked locally. Extract.lean is an uncompiled projection draft. GRH-dependent results are labelled separately.
+
+* Odd exact prime-power chains have at most three nonsingle-exponent entries each. For any number of chains the ninth shortest has at most 10482 entries if it exists. The finite integer bounds for indices 1 through 12 and the total contribution bound for long chains do not invoke GRH.
+* With Dedekind GRH for the specified fields and explicit Chebotarev, K <= 3 exp(4096) 17^(b+1) for b chains. A logarithmically weighted count gives another sufficient boundedness criterion. The derivation does not bound b.
+* With at most one odd prime receiving from at least two rows, a = v2(n) <= 200 forces the five known solutions, with no bound on odd exponents. The checker verifies 2243 prime certificates and 1717 decompositions. A periodic set of exponents of density at least 0.520994 forces at least two split primes whenever a solution exists. For each required split count and fixed v2(a), a separate construction gives an infinite progression forcing that count, with a conditional effective bound on its step.
+* For exactly one split prime of exponent <= 16, the earlier projection and the present additions exclude any sixth solution with K <= 80. Both residual 3-power cases were examined with 95488651 visits at K <= 80 and zero hits. The unrestricted capped traversal leaves 50 + 42 prefixes of the binary forest at 128, listed in residual.tsv. These 92 prefixes only cover those two special cases.
+
+**Open.** No absolute bound for K and no infinite family of solutions. Existence of solutions on the exponent progressions is not asserted. These are paper arguments and integer checks, not Lean certification of the new results.
