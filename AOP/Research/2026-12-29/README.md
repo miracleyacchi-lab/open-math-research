@@ -217,3 +217,6 @@ All symbolic own-core motifs k<=m<=2k−1 via true grouped rank and complement f
 
 ### 0610 — Low-P affine u0 upper and strict observable scalar lower
 Upper u=0 all remainders (C>=4,3<=P<=C), mixed-block separation and true bounded hub/reserve repair. Lower u+v=C−1,H,L>0,S>0,u<=P−2 via actual all-low hubs and independent mixed/HH injections. Exact predecessor pins. S0 and other u>0 upper remain. No Lean.
+
+### 0611 — Actual growing-axis multi-main sign-compatible theorem
+General fixed m>=3 under exact spare axis gate a>=3m+2; genuine label list edge coloring (Galvin 1995), all local signs and gcd, any compact x>2 when a→∞ combined 0608; a>=11 covers compact(3.5,6), including moving/exact4. Same physical retained gates, no universal AOP or Lean.
