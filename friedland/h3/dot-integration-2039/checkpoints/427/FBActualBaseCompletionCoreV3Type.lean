@@ -1,0 +1,6 @@
+import FBActualBaseCompletionCoreV3
+open RectangularH3.FBOriginalV24
+#check @matrix_eq_of_mulVec_read
+#print axioms matrix_eq_of_mulVec_read
+#check @actual_base_completion
+#print axioms actual_base_completion

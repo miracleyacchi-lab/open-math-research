@@ -1,0 +1,42 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o FBActualBaseCompletionDetV2.olean FBActualBaseCompletionDetV2.lean
+FBActualBaseCompletionDetV2.lean:24:34: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  AddCommMonoid E
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FBActualBaseCompletionDetV2.lean:24:34: error: Ambiguous term
+  id
+Possible interpretations:
+  _root_.id : E → E
+  
+  ⇑LinearMap.id : E → E
+FBActualBaseCompletionDetV2.lean:25:20: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  AddCommMonoid E
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FBActualBaseCompletionDetV2.lean:25:20: error: Ambiguous term
+  id
+Possible interpretations:
+  _root_.id : E → E
+  
+  ⇑LinearMap.id : E → E
+FBActualBaseCompletionDetV2.lean:25:47: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  AddCommMonoid E
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FBActualBaseCompletionDetV2.lean:25:47: error: Ambiguous term
+  id
+Possible interpretations:
+  _root_.id : E → E
+  
+  ⇑LinearMap.id : E → E
+FBActualBaseCompletionDetV2.lean:36:4: error: Type mismatch
+  Equiv.sum_comp axis.symm ?m.222
+has type
+  ∑ i, ?m.222 (axis.symm i) = ∑ i, ?m.222 i
+but is expected to have type
+  ∑ x, A j (axis.symm x) * Rad k (axis.symm x) = (A * Radᵀ) j k
+'RectangularH3.FBOriginalV24.actual_base_completion_det' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+monitored_exit=1 elapsed_s=2.204 peak_rss_kib=2291244 proc_sample_kib=2284276 rusage_peak_kib=2291244 user_s=1.473 system_s=0.582

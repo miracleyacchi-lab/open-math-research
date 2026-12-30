@@ -1,0 +1,11 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o FBActualBaseCompletionCoreV3Type.olean FBActualBaseCompletionCoreV3Type.lean
+@matrix_eq_of_mulVec_read : ∀ {K : Type u_1} [inst : Field K] {I : Type u_2} {J : Type u_3} [inst_1 : Fintype J]
+  [DecidableEq J] (A B : Matrix I J K), (∀ (v : J → K), A.mulVec v = B.mulVec v) → A = B
+'RectangularH3.FBOriginalV24.matrix_eq_of_mulVec_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+@actual_base_completion : ∀ {K : Type u_1} {U : Type u_2} {R : Type u_3} {E : Type u_4} [inst : Field K]
+  [inst_1 : Fintype U] [Fintype R] [Fintype E] [DecidableEq U] [inst_5 : DecidableEq R] [inst_6 : DecidableEq E]
+  (Rad : Matrix R U K),
+  Function.Surjective Rad.mulVec →
+    ∀ (axis : U ≃ R ⊕ E), ∃ L C F, L * Rad.transpose = 1 ∧ L * C = 0 ∧ F * Rad.transpose = 0 ∧ F * C = 1
+'RectangularH3.FBOriginalV24.actual_base_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=0 elapsed_s=2.005 peak_rss_kib=2287464 proc_sample_kib=2271508 rusage_peak_kib=2287464 user_s=1.196 system_s=0.626
