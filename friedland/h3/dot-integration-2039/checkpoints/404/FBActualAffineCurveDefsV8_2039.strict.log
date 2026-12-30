@@ -1,0 +1,2 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o FBActualAffineCurveDefsV8_2039.olean FBActualAffineCurveDefsV8_2039.lean
+monitored_exit=0 elapsed_s=4.809 peak_rss_kib=3544584 proc_sample_kib=3524196 rusage_peak_kib=3544584 user_s=3.041 system_s=1.589
