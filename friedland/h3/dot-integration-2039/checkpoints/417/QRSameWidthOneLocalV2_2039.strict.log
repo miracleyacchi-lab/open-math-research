@@ -1,0 +1,77 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o QRSameWidthOneLocalV2_2039.olean QRSameWidthOneLocalV2_2039.lean
+QRSameWidthOneLocalV2_2039.lean:40:12: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => ↑(qrlocalRecvB p t') < _a
+Error: Application type mismatch: The argument
+  qrlocalRecvB p t'
+has type
+  QRLBdst2039 p
+but is expected to have type
+  Fin _a
+in the application
+  ↑(qrlocalRecvB p t')
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+p : QRPairSpec2039
+hs : qrlsame p = true
+hm : (qrlt p).width = 1
+D : QRLocalFactors2039 p :=
+  { X := fun x a => if ↑a = 0 then 1 else 0, Y := fun x x_1 => 1, RX := fun x a => if ↑a = 0 then 1 else 0,
+    RY := fun x x_1 => 1, sameX := ⋯, sameY := ⋯ }
+A0 : Matrix (QRLOsrc2039 p) (QRLU2039 p) ℂ := qrlocalA p D
+B0 : Matrix (QRLP2039 p) (QRLD2039 p) ℂ := qrlocalB p D
+C : QRLCorr2039 p → Matrix (QRLOsrc2039 p) (QRLD2039 p) ℂ := qrlocalCorr p D
+M : Matrix (QRLOsrc2039 p × QRLD2039 p) (QRLU2039 p × QRLD2039 p ⊕ QRLOsrc2039 p × QRLP2039 p ⊕ QRLCorr2039 p) ℂ :=
+  augmentMatrix A0 B0 C
+ch : QRLOsrc2039 p × QRLD2039 p → QRLU2039 p × QRLD2039 p ⊕ QRLOsrc2039 p × QRLP2039 p ⊕ QRLCorr2039 p :=
+  fun z => Sum.inr (Sum.inr (Sum.inr (Sum.inl ⟨(z.1, qrlocalRecvA p z.2), hs⟩)))
+o : QRLOsrc2039 p
+t : QRLD2039 p
+o' : QRLOsrc2039 p
+t' : QRLD2039 p
+h : qrlocalRecvA p t' = qrlocalRecvA p t
+h1 : ↑(qrlocalRecvB p t') < (qrlt p).width
+h2 : ↑(qrlocalRecvB p t) < (qrlt p).width
+⊢ qrlocalRecvB p t' = qrlocalRecvB p t
+QRSameWidthOneLocalV2_2039.lean:45:6: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => (if o' = o then (if _a then 1 else 0) * 1 else 0) = if (o', t') = (o, t) then 1 else 0
+Error: Application type mismatch: The argument
+  instDecidableEqFin (qrla p) (qrlocalRecvA p t') (qrlocalRecvA p t)
+has type
+  Decidable (qrlocalRecvA p t' = qrlocalRecvA p t)
+but is expected to have type
+  Decidable _a
+in the application
+  @ite ℂ _a (instDecidableEqFin (qrla p) (qrlocalRecvA p t') (qrlocalRecvA p t))
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+p : QRPairSpec2039
+hs : qrlsame p = true
+hm : (qrlt p).width = 1
+D : QRLocalFactors2039 p :=
+  { X := fun x a => if ↑a = 0 then 1 else 0, Y := fun x x_1 => 1, RX := fun x a => if ↑a = 0 then 1 else 0,
+    RY := fun x x_1 => 1, sameX := ⋯, sameY := ⋯ }
+A0 : Matrix (QRLOsrc2039 p) (QRLU2039 p) ℂ := qrlocalA p D
+B0 : Matrix (QRLP2039 p) (QRLD2039 p) ℂ := qrlocalB p D
+C : QRLCorr2039 p → Matrix (QRLOsrc2039 p) (QRLD2039 p) ℂ := qrlocalCorr p D
+M : Matrix (QRLOsrc2039 p × QRLD2039 p) (QRLU2039 p × QRLD2039 p ⊕ QRLOsrc2039 p × QRLP2039 p ⊕ QRLCorr2039 p) ℂ :=
+  augmentMatrix A0 B0 C
+ch : QRLOsrc2039 p × QRLD2039 p → QRLU2039 p × QRLD2039 p ⊕ QRLOsrc2039 p × QRLP2039 p ⊕ QRLCorr2039 p :=
+  fun z => Sum.inr (Sum.inr (Sum.inr (Sum.inl ⟨(z.1, qrlocalRecvA p z.2), hs⟩)))
+o : QRLOsrc2039 p
+t : QRLD2039 p
+o' : QRLOsrc2039 p
+t' : QRLD2039 p
+ae : qrlocalRecvA p t' = qrlocalRecvA p t ↔ t' = t
+⊢ (if o' = o then (if qrlocalRecvA p t' = qrlocalRecvA p t then 1 else 0) * 1 else 0) =
+    if (o', t') = (o, t) then 1 else 0
+'RectangularH3.FAOriginalQR2039.qrSameWidthOneLocal2039' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+monitored_exit=1 elapsed_s=2.223 peak_rss_kib=2325972 proc_sample_kib=2325852 rusage_peak_kib=2325972 user_s=1.426 system_s=0.717
