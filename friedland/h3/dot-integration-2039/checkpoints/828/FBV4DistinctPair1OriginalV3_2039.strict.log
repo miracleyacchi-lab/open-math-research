@@ -1,0 +1,146 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M3350 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o FBV4DistinctPair1OriginalV3_2039.olean FBV4DistinctPair1OriginalV3_2039.lean
+FBV4DistinctPair1OriginalV3_2039.lean:49:4: error: unsolved goals
+case inl
+q : DP1ReceiverLabel2039
+⊢ Sum.inl (dp1OrigRecvEquiv2039 ⟨↑(dp1OrigRecvEquiv2039.symm q), ⋯⟩) = Sum.inl q
+FBV4DistinctPair1OriginalV3_2039.lean:50:44: error: This simp argument is unused:
+  Equiv.apply_symm_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [dif_pos (show (dp1OrigRecvEquiv2039.symm q).val < 71 from (dp1OrigRecvEquiv2039.symm q).isLt)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FBV4DistinctPair1OriginalV3_2039.lean:67:49: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (Fin (v4ls 1).marked) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin (v4ls 1).marked
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FBV4DistinctPair1OriginalV3_2039.lean:69:66: error: Expected type must not contain free variables
+  (v4lt 1).marked = 1 ∧ ↑(v4localPrivateOwner 1 (Sum.inl (1, c), a).1) = v4lCp 1
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+FBV4DistinctPair1OriginalV3_2039.lean:77:73: error: unsolved goals
+point : DP1Var2039 → ℂ
+l : LOsrc 1
+u : LU 1
+⊢ dp1RankEquiv2039 (((smFlat3 19).symm.trans dp1RankEquiv2039.symm) u) = (smFlat3 19).symm u
+FBV4DistinctPair1OriginalV3_2039.lean:82:2: error: 'change' tactic failed, pattern
+  (eval point)
+      (dp1PolyX2039 (dp1OrigSrcEquiv2039 l) (v4localFreeA 1 u) *
+        dp1PolyY2039 (dp1OrigSrcEquiv2039 l) (v4localFreeB 1 u)) =
+    ?m.61
+is not definitionally equal to target
+  (eval point) (dp1PolyAFull2039 (dp1OrigSrcEquiv2039 l) ((smFlat3 19).symm u)) =
+    v4localA 1 (dp1OrigFactors2039 point) l u
+FBV4DistinctPair1OriginalV3_2039.lean:102:4: error: unsolved goals
+case mpr.left
+j : LD 1
+eqA : ↑(dp1OrigD2039 j).1 = ↑j / 4
+eqB : ↑(dp1OrigD2039 j).2 = ↑j % 4
+h : ↑j = 4
+⊢ 4 / 4 = ↑1
+FBV4DistinctPair1OriginalV3_2039.lean:103:4: error: unsolved goals
+case mpr.right
+j : LD 1
+eqA : ↑(dp1OrigD2039 j).1 = ↑j / 4
+eqB : ↑(dp1OrigD2039 j).2 = ↑j % 4
+h : ↑j = 4
+⊢ 4 % 4 = ↑0
+FBV4DistinctPair1OriginalV3_2039.lean:113:4: error: Tactic `rfl` failed: The left-hand side
+  dp1ReceiverX2039 (dp1OrigRecvEquiv2039 ⟨↑l, h⟩) (dp1OrigD2039 j).1 *
+    dp1ReceiverY2039 (dp1OrigRecvEquiv2039 ⟨↑l, h⟩) (dp1OrigD2039 j).2
+is not definitionally equal to the right-hand side
+  if h : ↑l < v4lNr 1 then
+    dp1ReceiverX2039 (dp1OrigRecvEquiv2039 ⟨↑l, h⟩) (v4localRecvA 1 j) *
+      dp1ReceiverY2039 (dp1OrigRecvEquiv2039 ⟨↑l, h⟩) (v4localRecvB 1 j)
+  else if ↑j = v4lCp 1 * (v4lt 1).width then 1 else 0
+
+case pos
+point : DP1Var2039 → ℂ
+l : LP 1
+j : LD 1
+h : ↑l < 71
+⊢ dp1ReceiverX2039 (dp1OrigRecvEquiv2039 ⟨↑l, h⟩) (dp1OrigD2039 j).1 *
+      dp1ReceiverY2039 (dp1OrigRecvEquiv2039 ⟨↑l, h⟩) (dp1OrigD2039 j).2 =
+    if h : ↑l < v4lNr 1 then
+      dp1ReceiverX2039 (dp1OrigRecvEquiv2039 ⟨↑l, h⟩) (v4localRecvA 1 j) *
+        dp1ReceiverY2039 (dp1OrigRecvEquiv2039 ⟨↑l, h⟩) (v4localRecvB 1 j)
+    else if ↑j = v4lCp 1 * (v4lt 1).width then 1 else 0
+FBV4DistinctPair1OriginalV3_2039.lean:111:38: error: declaration uses `sorry`
+FBV4DistinctPair1OriginalV3_2039.lean:129:2: error: unsolved goals
+case pos
+point : DP1Var2039 → ℂ
+l : LOsrc 1
+j : LD 1
+l' : DP1Label2039
+b : DP1B2039
+eq : dp1OrigSrcEquiv2039 l = l' ↔ l = dp1OrigSrcEquiv2039.symm l'
+hl : dp1OrigSrcEquiv2039 l = l'
+hb : (dp1OrigD2039 j).2 = b
+⊢ ¬l = dp1OrigSrcEquiv2039.symm l' → dp1XVal2039 point l' (dp1OrigD2039 j).1 = 0
+
+case pos
+point : DP1Var2039 → ℂ
+l : LOsrc 1
+j : LD 1
+l' : DP1Label2039
+b : DP1B2039
+eq : dp1OrigSrcEquiv2039 l = l' ↔ l = dp1OrigSrcEquiv2039.symm l'
+hl : ¬dp1OrigSrcEquiv2039 l = l'
+hb : (dp1OrigD2039 j).2 = b
+⊢ l = dp1OrigSrcEquiv2039.symm l' → 0 = dp1XVal2039 point l' (dp1OrigD2039 j).1
+FBV4DistinctPair1OriginalV3_2039.lean:141:4: error: 'change' tactic failed, pattern
+  (if (dp1OrigD2039 j).1 = 0 ∧ (dp1OrigD2039 j).2 = b then
+      dp1XVal2039 point (dp1OrigSrcEquiv2039 l) (dp1TailLift2039 t) * dp1YVal2039 point (dp1OrigSrcEquiv2039 l) 0
+    else 0) =
+    dp1XVal2039 point (dp1OrigSrcEquiv2039 l) (dp1TailLift2039 t) * dp1YVal2039 point (dp1OrigSrcEquiv2039 l) 0 *
+      if (dp1OrigD2039 j).1 = 0 ∧ (dp1OrigD2039 j).2 = b then 1 else 0
+is not definitionally equal to target
+  (dp1ActualC2039 point (Sum.inr (Sum.inl (t, b)))).submatrix (⇑dp1OrigSrcEquiv2039) (⇑dp1OrigD2039) l j =
+    v4localCorr 1 (dp1OrigFactors2039 point) (dp1OrigCorrLabel2039 (Sum.inr (Sum.inl (t, b)))) l j
+FBV4DistinctPair1OriginalV3_2039.lean:148:4: error: 'change' tactic failed, pattern
+  (if (dp1OrigD2039 j).1 = dp1MarkLift2039 i ∧ (dp1OrigD2039 j).2 = b then
+      dp1XVal2039 point (dp1OrigSrcEquiv2039 l) (dp1MarkLift2039 i) *
+        dp1YVal2039 point (dp1OrigSrcEquiv2039 l) (dp1OrdLift2039 c)
+    else 0) =
+    dp1XVal2039 point (dp1OrigSrcEquiv2039 l) (dp1MarkLift2039 i) *
+        dp1YVal2039 point (dp1OrigSrcEquiv2039 l) (dp1OrdLift2039 c) *
+      if (dp1OrigD2039 j).1 = dp1MarkLift2039 i ∧ (dp1OrigD2039 j).2 = b then 1 else 0
+is not definitionally equal to target
+  (dp1ActualC2039 point (Sum.inr (Sum.inr (Sum.inl (i, c, b))))).submatrix (⇑dp1OrigSrcEquiv2039) (⇑dp1OrigD2039) l j =
+    v4localCorr 1 (dp1OrigFactors2039 point) (dp1OrigCorrLabel2039 (Sum.inr (Sum.inr (Sum.inl (i, c, b))))) l j
+FBV4DistinctPair1OriginalV3_2039.lean:156:39: error: Application type mismatch: The argument
+  Fin.ext
+has type
+  ↑?m.340 = ↑?m.341 → ?m.340 = ?m.341
+but is expected to have type
+  ↑(dp1OrigD2039 j).2 = 0 → (dp1OrigD2039 j).2 = 0
+in the application
+  { mp := fun h => congrArg Fin.val h, mpr := Fin.ext }
+FBV4DistinctPair1OriginalV3_2039.lean:157:4: error: 'change' tactic failed, pattern
+  (if (dp1OrigD2039 j).1 = a ∧ (dp1OrigD2039 j).2 = 0 then
+      dp1XVal2039 point (dp1OrigSrcEquiv2039 l) 1 * dp1YVal2039 point (dp1OrigSrcEquiv2039 l) (dp1OrdLift2039 c)
+    else 0) =
+    dp1XVal2039 point (dp1OrigSrcEquiv2039 l) 1 * dp1YVal2039 point (dp1OrigSrcEquiv2039 l) (dp1OrdLift2039 c) *
+      if (dp1OrigD2039 j).1 = a ∧ ↑(dp1OrigD2039 j).2 = 0 then 1 else 0
+is not definitionally equal to target
+  (dp1ActualC2039 point (Sum.inr (Sum.inr (Sum.inr (c, a))))).submatrix (⇑dp1OrigSrcEquiv2039) (⇑dp1OrigD2039) l j =
+    v4localCorr 1 (dp1OrigFactors2039 point) (dp1OrigCorrLabel2039 (Sum.inr (Sum.inr (Sum.inr (c, a))))) l j
+FBV4DistinctPair1OriginalV3_2039.lean:140:15: error: This simp argument is unused:
+  eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hl, hb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.FBOriginalV24.dp1OrigFreeRead2039' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp1OrigRadMarkRead2039' depends on axioms: [propext, sorryAx, Quot.sound]
+'RectangularH3.FBOriginalV24.dp1OrigRadRead2039' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp1OrigCorrRead2039' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4_local_pair1_distinct_structural2039' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+monitored_exit=1 elapsed_s=14.628 peak_rss_kib=2390912 proc_sample_kib=2390912 rusage_peak_kib=2390912 user_s=15.946 system_s=1.275
