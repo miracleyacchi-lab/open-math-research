@@ -462,3 +462,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0667 2d95ddba979046435c0f434b20583e4526ffd3b1 28/28 exact; 0668
 ### 0668 — Stronger local first-intrinsic-layer packed target rank without global driver cap. Genuine exclusive one-target-source isolation; split-source joint determinant remains open.
+
+- 0668 7e7dcfac611bec57213c6e61d5384e79600974f8 16/16 exact; 0669
+### 0669 — Growing selected physical macro axis D=O(b), x=o(b) actual extension; strict-leading integer offsets simultaneous μ defect descent under exact spare-target gates; independent 160-case local V12 Taylor sign replay. No zero-leading/general cutoff or full AOP.
