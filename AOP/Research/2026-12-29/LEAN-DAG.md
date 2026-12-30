@@ -124,3 +124,6 @@ Actual u0 one-sided baseline lowhub scalar rank d−1, partial LL mode prerequis
 
 ### 0578 — explicit all min3 B≥1000 classification and S0 small endpoint lower
 Actual finite central dispatcher plus explicit endpoint strips and prior exact δ1/2/square/unbalanced scopes: every sorted three-factor shape with min vector dim3 and B≥1000 classified, known defects retained. Mandatory three-image J4 precision. Separate S0 u0,v≥2,2H<Q−1,Q≥5 actual lower partial mixed LL closure. Finite B<1000 and small scalar endpoints remain, no universal AOP or Lean.
+
+### 0579 — C2/C3 normalized finite raw custody only
+Literal GF1009 data 19 chunks, manifest, verifier and agent log preserved. Root independent replay and char-zero actual rank derivation pending; no accepted count or theorem from this raw checkpoint.
