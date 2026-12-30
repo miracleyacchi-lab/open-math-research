@@ -1,0 +1,118 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o FBV4SingletonDistinctLocalV19_2039.olean FBV4SingletonDistinctLocalV19_2039.lean
+FBV4SingletonDistinctLocalV19_2039.lean:51:6: error: unexpected identifier; expected '⟩'
+FBV4SingletonDistinctLocalV19_2039.lean:44:25: error(lean.unknownIdentifier): Unknown constant `Fin.castIso`
+FBV4SingletonDistinctLocalV19_2039.lean:45:27: error(lean.unknownIdentifier): Unknown constant `Fin.castIso`
+FBV4SingletonDistinctLocalV19_2039.lean:50:26: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `RectangularH3.FBOriginalV24.V4LocalFactors.mk` has 6 explicit field, but only 5 were provided
+FBV4SingletonDistinctLocalV19_2039.lean:51:4: error: unsolved goals
+p : Fin 19
+width : (v4ls p).width = 1
+unmark : (v4ls p).marked = 0
+same : v4lsame p = false
+d T : ℕ
+hd : 0 < d
+hT : 0 < T
+fit : d * T ≤ v4lNo p
+free : v4lNo p - d = v4la p - 6
+tf : T - 1 ≤ v4la p - 6
+hg : (v4lt p).height ≤ T * (v4lt p).width
+hp : 0 < v4la p * (v4lt p).width - (v4lt p).height
+a : ℕ := v4la p
+m : ℕ := (v4lt p).width
+g : ℕ := (v4lt p).height
+n : ℕ := v4lNo p
+a6 : 6 ≤ a
+owner : Fin a := ⟨v4lCp p, ⋯⟩
+ho : ↑owner < 6
+b0 : Fin m := ⟨0, ⋯⟩
+markOpt : Option (Fin m) := if (v4lt p).marked = 1 then some b0 else none
+X : Fin n → Fin a → ℂ
+rad : Fin (a * m - g) → Fin a × Fin m
+radInj : Function.Injective rad
+radFix : ∀ (b : Fin m), markOpt = some b → rad ⟨a * m - g - 1, ⋯⟩ = (owner, b)
+onto :
+  have A0 := fun o f => X o ⟨6 + ↑f, ⋯⟩ * 1;
+  have Rb := fun p t => if t = rad p then 1 else 0;
+  have C := fun p o t => if o = p.1 then X p.1 t.1 * if t.2 = p.2 then 1 else 0 else 0;
+  ∀ (R : Matrix (Fin n) (Fin a × Fin m) ℂ), ∃ V Y l, A0 * V + Y * Rb + ∑ p, l p • C p = R
+uCard : v4lU p = a - 6
+pCard : v4lP p = a * m - g
+eU : LU p ≃ Fin (a - 6) := sorry
+eP : LP p ≃ Fin (a * m - g) := sorry
+rx : LOdst p → LA p → ℂ := fun l j => if j = (rad ⟨↑l, ⋯⟩).1 then 1 else 0
+ry : LOdst p → LBdst p → ℂ := fun l j => if j = (rad ⟨↑l, ⋯⟩).2 then 1 else 0
+l : LOsrc p
+l' : LOdst p
+h : ↑l = ↑l'
+he : false = true
+⊢ ?m.331
+FBV4SingletonDistinctLocalV19_2039.lean:50:81: error: Missing eliminator: An eliminator must be provided when multiple induction targets are specified and no default eliminator has been registered
+
+Hint: Write `using <eliminator-name>` to specify an eliminator, or register a default eliminator with the attribute `[cases_eliminator]`
+FBV4SingletonDistinctLocalV19_2039.lean:26:71: error: unsolved goals
+p : Fin 19
+width : (v4ls p).width = 1
+unmark : (v4ls p).marked = 0
+same : v4lsame p = false
+d T : ℕ
+hd : 0 < d
+hT : 0 < T
+fit : d * T ≤ v4lNo p
+free : v4lNo p - d = v4la p - 6
+tf : T - 1 ≤ v4la p - 6
+hg : (v4lt p).height ≤ T * (v4lt p).width
+hp : 0 < v4la p * (v4lt p).width - (v4lt p).height
+a : ℕ := v4la p
+m : ℕ := (v4lt p).width
+g : ℕ := (v4lt p).height
+n : ℕ := v4lNo p
+a6 : 6 ≤ a
+owner : Fin a := ⟨v4lCp p, ⋯⟩
+ho : ↑owner < 6
+b0 : Fin m := ⟨0, ⋯⟩
+markOpt : Option (Fin m) := if (v4lt p).marked = 1 then some b0 else none
+X : Fin n → Fin a → ℂ
+rad : Fin (a * m - g) → Fin a × Fin m
+radInj : Function.Injective rad
+radFix : ∀ (b : Fin m), markOpt = some b → rad ⟨a * m - g - 1, ⋯⟩ = (owner, b)
+onto :
+  have A0 := fun o f => X o ⟨6 + ↑f, ⋯⟩ * 1;
+  have Rb := fun p t => if t = rad p then 1 else 0;
+  have C := fun p o t => if o = p.1 then X p.1 t.1 * if t.2 = p.2 then 1 else 0 else 0;
+  ∀ (R : Matrix (Fin n) (Fin a × Fin m) ℂ), ∃ V Y l, A0 * V + Y * Rb + ∑ p, l p • C p = R
+uCard : v4lU p = a - 6
+pCard : v4lP p = a * m - g
+eU : LU p ≃ Fin (a - 6) := sorry
+eP : LP p ≃ Fin (a * m - g) := sorry
+rx : LOdst p → LA p → ℂ := fun l j => if j = (rad ⟨↑l, ⋯⟩).1 then 1 else 0
+ry : LOdst p → LBdst p → ℂ := fun l j => if j = (rad ⟨↑l, ⋯⟩).2 then 1 else 0
+D : V4LocalFactors p := { X := X, Y := fun x x_1 => 1, RX := rx, RY := ry, sameX := ⋯, sameY := ⋯ }
+⊢ V4LocalWitness p
+'RectangularH3.FBOriginalV24.v4_singleton_distinct_local' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FBOriginalV24.v4_local_pair3_distinct' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FBOriginalV24.v4_local_pair12_distinct' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FBOriginalV24.v4_local_pair14_distinct' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FBOriginalV24.v4_local_pair15_distinct' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FBOriginalV24.v4_local_pair16_distinct' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FBOriginalV24.v4_local_pair17_distinct' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+monitored_exit=1 elapsed_s=37.120 peak_rss_kib=2826692 proc_sample_kib=2826692 rusage_peak_kib=2826692 user_s=30.858 system_s=6.143
