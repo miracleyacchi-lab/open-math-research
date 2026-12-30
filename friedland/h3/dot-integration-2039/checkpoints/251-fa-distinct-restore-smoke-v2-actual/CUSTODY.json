@@ -1,0 +1,86 @@
+{
+  "status": "ACTUAL ACCEPTED distinct-directory generic archive restore smoke V2. Exact raw imported original theorem and one literal-type generated constant alias, independent raw AST/proof and K all0. No original proof replay. Fixed F/DP/support/runtime remain required; NOT full offline or Git-only CI/FA closure.",
+  "accepted_manifest_sha256": "46f5e8db19afca0ec072b6687fa68e0ffa266903f2f3641e396b546d90a576ff",
+  "alias_object_sha256": "a1a6a406dbc68fa72aecfe893f5618821a5f4c490a59518f3d5ed7363f76bd3b",
+  "literal_original_root": "RectangularH3.FA2039S.grid_of_actual_receiver_witnesses2039",
+  "alias": "DotRestoredFA1335GenericExactAlias2039",
+  "alias_own_declarations": 1,
+  "measurement": {
+    "strict_generated_alias": {
+      "s": 7.419,
+      "peak_kib": 3690964
+    },
+    "independent_raw_exact_type_value": {
+      "s": 0.814,
+      "peak_kib": 547248
+    },
+    "independent_K": {
+      "s": 4.433,
+      "peak_kib": 3101580
+    }
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "parents": {
+    "H3_Dot_FAGenericChainDistinctRestoreSmokeSource2039.zip": {
+      "sha256": "5f8d3f91a982173d048cc3afe7c5b39897fc4bdabcae3661dc1e53ec3ca79d5d",
+      "bytes": 8878
+    },
+    "H3_Dot_FAGenericChainDistinctRestoreSmokeV1Blocked2039.zip": {
+      "sha256": "24f4b1f72bca78e0b125aa33f72547da74783bd0d28df43612368ce228c93798",
+      "bytes": 10328
+    },
+    "H3_Dot_FAGenericChainDistinctRestoreSmokeV2GeneratedAliasSource2039.zip": {
+      "sha256": "c1a554396ef4476f97e9c5fb9f5872124a675fe53e0486f0b2c0861b10f25179",
+      "bytes": 9477
+    },
+    "H3_Dot_FA1335GenericPacketCoreAccepted2039.zip": {
+      "sha256": "9e9337df7507d9e216d97e1f8a6854c5c1a957f1cb2fa520a8144d932152b218",
+      "bytes": 502283
+    },
+    "H3_Dot_FA1335GenericGeometryAAccepted2039.zip": {
+      "sha256": "bf07b0606ffaa8ba54a6d0a8f1e7f9b4b2690a6bef345040b34724d5f7d4859d",
+      "bytes": 569806
+    },
+    "H3_Dot_FA1335GenericGeometryBAccepted2039.zip": {
+      "sha256": "0a161247b27fe608d330f2b5d8a99a62d4ee22281f74beb6c02d436a946cfb21",
+      "bytes": 591007
+    },
+    "H3_Dot_FA1335GenericGeometryCAccepted2039.zip": {
+      "sha256": "d55eb8ab51950eabb9bab7220fe59407fd174800b527b93830b363247e84e664",
+      "bytes": 629973
+    }
+  },
+  "fixed_base": [
+    {
+      "label": "F",
+      "manifest_sha256": "314c11250df77e3f88e5927dafd14476d3d3b19fea0e54575822f277c1956e35",
+      "object_sha256": "3b491adc368b20f6ec6eb5bfbfc85b4bb49083de6dd2fea32236776effde060f"
+    },
+    {
+      "label": "DP-A",
+      "manifest_sha256": "cfaa75ee8c8bb998f1a3e81ef06d5b544524b26d68ea1f7f9875b02d73ffeb34",
+      "object_sha256": "b434b29282d73706adbbb983e18db2eb8a3ae19ac678f7ed50c582dad674ca0b"
+    },
+    {
+      "label": "DP-B",
+      "manifest_sha256": "dd3ea3689c1fea9cb97690b9574eb75fea42174e45e800ad1c37c62cf723c9ed",
+      "object_sha256": "0edf9a9be2ba8f87943a7e47d635966c203c9f606f9e2d422da936bb09b1dcdd"
+    },
+    {
+      "label": "DP-C",
+      "manifest_sha256": "5ab66a30d0908310ba01bfd8f1c546926fa0c0f9fd32c3b08986aa07dbb1b7d3",
+      "object_sha256": "53de8eeef17da2993747bae5716b97457a435b53321735fef4f0aeb8fe2bd0c1"
+    },
+    {
+      "label": "Support",
+      "manifest_sha256": "1d2b632d9d579a1c5b3fc4e86efb6c03542442161132f11957d2bd68966c3501",
+      "object_sha256": "f5fd04f502def27eca6b4fd1d11a729861931c613fea0fe967f31f3ad25caddd"
+    }
+  ],
+  "restored_exact_object_bytes": 6396424,
+  "restore": "Restore four exact generic parent archives into distinct directories according to source recipe (V1 smoke extraction was exact; V1 frontend alias failure preserved). V2 actual proof generated one alias without re-extraction; no need reproduce V1 failed alias to use accepted V2 object. Verify accepted manifest in this package, exact parent archives and fixed base manifests. This package deliberately includes no duplicate restored generic objects. Current Git-only CI input gap separate ledger."
+}
