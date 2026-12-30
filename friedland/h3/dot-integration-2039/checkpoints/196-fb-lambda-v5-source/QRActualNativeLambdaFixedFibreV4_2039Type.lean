@@ -1,0 +1,3 @@
+import QRActualNativeLambdaFixedFibreV4_2039
+#check RectangularH3.PaperPencil.qrActualFixedFibreLambda2039
+#print axioms RectangularH3.PaperPencil.qrActualFixedFibreLambda2039
