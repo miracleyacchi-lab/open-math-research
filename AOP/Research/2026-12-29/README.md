@@ -256,3 +256,6 @@ One actual local 56×59 GF1009 cross minor det640, independently reconstructed r
 
 ### 0623 — Two actual selected axes, rectangle/halo/corner transfer
 M=uv, actual dimensions u+1,v+1, compact M<x<2M plus moving inner endpoints, real corner budget and globally distinct labels. E.g. two actual dim3 axes cover (4,8) and seams with retained gates. No global AOP or Lean.
+
+### 0624 — Variable-core integer density and a7 smaller square closure
+Actual row-only theorem arbitrary t,Q,P_j, true core M,C, a=tQ,b=sum P_j,r=Qb and Q<=M−C−1. Both signs exact at that rank. a7 square all odd b>=23 and even b>=18, exact 13 remaining widths, actual width3 rank42 det726 independently verified. No universal AOP or Lean.
