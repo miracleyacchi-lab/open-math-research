@@ -1,0 +1,47 @@
+{
+  "status": "SOURCE ONLY future actual exact checked replay subject prior stages accepted",
+  "stage": "A",
+  "module": "SelectedActualFA1335GenericGeometryA2039",
+  "type_audit_module": "SelectedFA1335GenericGeometryATypeAudit2039",
+  "provider_dag_layers": [
+    0
+  ],
+  "new_count": 67,
+  "generated_extra_count": 0,
+  "new_kind_counts": {
+    "def": 11,
+    "theorem": 56
+  },
+  "normalized_unique": 67,
+  "root_count": 14,
+  "roots": [
+    "FACombo.sumExtendMul2039",
+    "RectangularH3.FA2039S.cross_group_ratio_limit2039",
+    "RectangularH3.FA2039S.finitePath2039",
+    "RectangularH3.FA2039S.grid_of_divided2039",
+    "RectangularH3.FA2039S.nextOwner_noFix2039",
+    "RectangularH3.FA2039S.packetCofactorMap2039",
+    "RectangularH3.FA2039S.packetCofactorSplit2039",
+    "RectangularH3.FA2039S.receiver_common_open2039",
+    "RectangularH3.FA2039S.reverseOwner_cover2039",
+    "RectangularH3.FA2039S.reverseOwner_first2039",
+    "RectangularH3.FA2039S.reverseOwner_inj2039",
+    "RectangularH3.FA2039S.reverseOwner_other2039",
+    "RectangularH3.FA2039S.same_group_ratio_limit2039",
+    "RectangularH3.FA2039S.same_group_slopes_separate2039"
+  ],
+  "SCCs": 67,
+  "imports": [
+    "SelectedActualFA1335GenericPacketCore2039",
+    "SelectedActualFA1335RateSupport2039"
+  ],
+  "provider_count": 7,
+  "provider_bytes": 2619368,
+  "expected_prior_names_count_in_graph": 121,
+  "raw_graph_sha256": "62f0671eb5770e69204f488f455572cd3fef836317edba8f80b5ec3b9dee4870",
+  "no_concrete_FA_rate_or_packet_dependencies": true,
+  "important": "Existing nextOwner three imported from accepted support, not replayed. Support includes incidental concrete data but zero selected dependency on its other 54 names. Reuse proof via exact raw terminal checks, not blanket future uniform scope.",
+  "independent_raw_nonrec_literal_count": 67,
+  "selected_recursors_kernel_postcheck": [],
+  "raw_compare_note": "Literal levels/type/value/family nonrec comparison mandatory; selected and extra generated recursors exact or kernel.isDefEq in checked builder, no proof irrelevance shortcut."
+}

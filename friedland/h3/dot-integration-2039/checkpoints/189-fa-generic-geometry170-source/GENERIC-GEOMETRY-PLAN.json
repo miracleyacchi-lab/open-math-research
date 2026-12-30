@@ -1,0 +1,178 @@
+{
+  "status": "SOURCE ONLY exact generic DAG, no actual proof yet",
+  "raw_graph_sha256": "62f0671eb5770e69204f488f455572cd3fef836317edba8f80b5ec3b9dee4870",
+  "old64_parent_source_manifest_sha256": "5bc6f67cd91884bc9f25b38f60484c45899be6a4e8434d6af8f554977fdc8ce6",
+  "accepted_support57_manifest_sha256": "1d2b632d9d579a1c5b3fc4e86efb6c03542442161132f11957d2bd68966c3501",
+  "generic_original_selected": 173,
+  "accepted3_excluded": [
+    "RectangularH3.FA2039S.nextOwner2039",
+    "RectangularH3.FA2039S.nextOwner2039._proof_1",
+    "RectangularH3.FA2039S.nextOwner2039._proof_2"
+  ],
+  "future_new170": 170,
+  "future_generated1": "RectangularH3.FA2039S.RawSeatState2039.rec",
+  "layers_counts": [
+    67,
+    32,
+    30,
+    15,
+    2,
+    8,
+    8,
+    5,
+    3
+  ],
+  "plans": [
+    {
+      "status": "SOURCE ONLY future actual exact checked replay subject prior stages accepted",
+      "stage": "A",
+      "module": "SelectedActualFA1335GenericGeometryA2039",
+      "type_audit_module": "SelectedFA1335GenericGeometryATypeAudit2039",
+      "provider_dag_layers": [
+        0
+      ],
+      "new_count": 67,
+      "generated_extra_count": 0,
+      "new_kind_counts": {
+        "def": 11,
+        "theorem": 56
+      },
+      "normalized_unique": 67,
+      "root_count": 14,
+      "roots": [
+        "FACombo.sumExtendMul2039",
+        "RectangularH3.FA2039S.cross_group_ratio_limit2039",
+        "RectangularH3.FA2039S.finitePath2039",
+        "RectangularH3.FA2039S.grid_of_divided2039",
+        "RectangularH3.FA2039S.nextOwner_noFix2039",
+        "RectangularH3.FA2039S.packetCofactorMap2039",
+        "RectangularH3.FA2039S.packetCofactorSplit2039",
+        "RectangularH3.FA2039S.receiver_common_open2039",
+        "RectangularH3.FA2039S.reverseOwner_cover2039",
+        "RectangularH3.FA2039S.reverseOwner_first2039",
+        "RectangularH3.FA2039S.reverseOwner_inj2039",
+        "RectangularH3.FA2039S.reverseOwner_other2039",
+        "RectangularH3.FA2039S.same_group_ratio_limit2039",
+        "RectangularH3.FA2039S.same_group_slopes_separate2039"
+      ],
+      "SCCs": 67,
+      "imports": [
+        "SelectedActualFA1335GenericPacketCore2039",
+        "SelectedActualFA1335RateSupport2039"
+      ],
+      "provider_count": 7,
+      "provider_bytes": 2619368,
+      "expected_prior_names_count_in_graph": 121,
+      "raw_graph_sha256": "62f0671eb5770e69204f488f455572cd3fef836317edba8f80b5ec3b9dee4870",
+      "no_concrete_FA_rate_or_packet_dependencies": true,
+      "important": "Existing nextOwner three imported from accepted support, not replayed. Support includes incidental concrete data but zero selected dependency on its other 54 names. Reuse proof via exact raw terminal checks, not blanket future uniform scope.",
+      "independent_raw_nonrec_literal_count": 67,
+      "selected_recursors_kernel_postcheck": [],
+      "raw_compare_note": "Literal levels/type/value/family nonrec comparison mandatory; selected and extra generated recursors exact or kernel.isDefEq in checked builder, no proof irrelevance shortcut."
+    },
+    {
+      "status": "SOURCE ONLY future actual exact checked replay subject prior stages accepted",
+      "stage": "B",
+      "module": "SelectedActualFA1335GenericGeometryB2039",
+      "type_audit_module": "SelectedFA1335GenericGeometryBTypeAudit2039",
+      "provider_dag_layers": [
+        1,
+        2
+      ],
+      "new_count": 62,
+      "generated_extra_count": 1,
+      "new_kind_counts": {
+        "theorem": 36,
+        "def": 20,
+        "ctor": 3,
+        "inductive": 2,
+        "recursor": 1
+      },
+      "normalized_unique": 63,
+      "root_count": 14,
+      "roots": [
+        "RectangularH3.FA2039S.actual_seat_quotient2039",
+        "RectangularH3.FA2039S.baseline_kernels2039",
+        "RectangularH3.FA2039S.cyclicCancelOfOwner2039",
+        "RectangularH3.FA2039S.grid_of_cyclicLimit2039",
+        "RectangularH3.FA2039S.normLead_equal2039",
+        "RectangularH3.FA2039S.normLead_strict2039",
+        "RectangularH3.FA2039S.normalizedKernel_scale_unique2039",
+        "RectangularH3.FA2039S.packetComplementUnit2039",
+        "RectangularH3.FA2039S.packetLeading2039",
+        "RectangularH3.FA2039S.packetSlopePair2039",
+        "RectangularH3.FA2039S.rawSeatChain2039",
+        "RectangularH3.FA2039S.rawSeat_path_property2039",
+        "RectangularH3.FA2039S.receiver_of_true_seats2039",
+        "RectangularH3.FA2039S.receiver_start2039"
+      ],
+      "SCCs": 58,
+      "imports": [
+        "SelectedActualFA1335GenericGeometryA2039"
+      ],
+      "provider_count": 13,
+      "provider_bytes": 3149776,
+      "expected_prior_names_count_in_graph": 188,
+      "raw_graph_sha256": "62f0671eb5770e69204f488f455572cd3fef836317edba8f80b5ec3b9dee4870",
+      "no_concrete_FA_rate_or_packet_dependencies": true,
+      "important": "Existing nextOwner three imported from accepted support, not replayed. Support includes incidental concrete data but zero selected dependency on its other 54 names. Reuse proof via exact raw terminal checks, not blanket future uniform scope.",
+      "independent_raw_nonrec_literal_count": 61,
+      "selected_recursors_kernel_postcheck": [
+        "RectangularH3.FA2039S.SlotRecipe2039.rec"
+      ],
+      "raw_compare_note": "Literal levels/type/value/family nonrec comparison mandatory; selected and extra generated recursors exact or kernel.isDefEq in checked builder, no proof irrelevance shortcut."
+    },
+    {
+      "status": "SOURCE ONLY future actual exact checked replay subject prior stages accepted",
+      "stage": "C",
+      "module": "SelectedActualFA1335GenericGeometryC2039",
+      "type_audit_module": "SelectedFA1335GenericGeometryCTypeAudit2039",
+      "provider_dag_layers": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "new_count": 41,
+      "generated_extra_count": 0,
+      "new_kind_counts": {
+        "theorem": 27,
+        "def": 14
+      },
+      "normalized_unique": 41,
+      "root_count": 8,
+      "roots": [
+        "RectangularH3.FA2039S.grid_of_actual_receiver_witnesses2039",
+        "RectangularH3.FA2039S.physicalNextBox2039",
+        "RectangularH3.FA2039S.physicalOrdinary2039",
+        "RectangularH3.FA2039S.physicalOwnY2039",
+        "RectangularH3.FA2039S.physicalOwnZ2039",
+        "RectangularH3.FA2039S.physical_transfer_recipe2039",
+        "RectangularH3.FA2039S.receiver_of_actual_path2039",
+        "RectangularH3.FA2039S.receiver_plan_witness2039"
+      ],
+      "SCCs": 41,
+      "imports": [
+        "SelectedActualFA1335GenericGeometryB2039"
+      ],
+      "provider_count": 12,
+      "provider_bytes": 2474392,
+      "expected_prior_names_count_in_graph": 250,
+      "raw_graph_sha256": "62f0671eb5770e69204f488f455572cd3fef836317edba8f80b5ec3b9dee4870",
+      "no_concrete_FA_rate_or_packet_dependencies": true,
+      "important": "Existing nextOwner three imported from accepted support, not replayed. Support includes incidental concrete data but zero selected dependency on its other 54 names. Reuse proof via exact raw terminal checks, not blanket future uniform scope.",
+      "independent_raw_nonrec_literal_count": 41,
+      "selected_recursors_kernel_postcheck": [],
+      "raw_compare_note": "Literal levels/type/value/family nonrec comparison mandatory; selected and extra generated recursors exact or kernel.isDefEq in checked builder, no proof irrelevance shortcut."
+    }
+  ],
+  "boundary_edges": 92,
+  "boundary_consumers": 27,
+  "boundary_generic_names": 51,
+  "future_after_rate122_join51_old64_generic170": 364,
+  "future_after_all_these_remaining_generated": 0,
+  "note": "All generic173 closed against old64 with no concrete FAActual/FAFullPacket dependency. Actual old64 and generic A/B/C not yet accepted. No blanket proof reuse until exact raw terminal identities. Remaining364 selected declarations after 407 selected accepted, conditional on ALL relevant actual stages; not residual rows/cases.",
+  "future_accepted_union_if_all_these": 407
+}
