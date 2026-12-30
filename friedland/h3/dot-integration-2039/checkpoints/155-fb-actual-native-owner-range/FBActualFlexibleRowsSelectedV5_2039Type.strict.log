@@ -1,0 +1,60 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o FBActualFlexibleRowsSelectedV5_2039Type.olean FBActualFlexibleRowsSelectedV5_2039Type.lean
+@RectangularH3.PaperPencil.fbActualArmRange2039 : ∀ {a b r : ℕ} {O K : Type} (mark : K → Fin r) (i : K)
+  (u : RectangularH3.PaperPencil.QRRawS2039 a b r O → ℂ) (N : Matrix (Fin a × Fin b) (Fin (a * b - r)) ℂ)
+  (dx : Fin a → ℂ) (dy : Fin b → ℂ),
+  (fun e =>
+      ((Matrix.of fun x t => (MvPolynomial.eval u) (RectangularH3.PaperPencil.qrOwnerPoly2039 mark i dx dy t)) * N) ()
+        e) ∈
+    (N.transpose * RectangularH3.PaperPencil.paperRawArms2135 u (mark i)).mulVecLin.range
+@RectangularH3.PaperPencil.fbActualSharedRangeFirst2039 : ∀ {a b r : ℕ} {O K : Type} (mark : K → Fin r) (i j : K)
+  (u : RectangularH3.PaperPencil.QRRawS2039 a b r O → ℂ) (N : Matrix (Fin a × Fin b) (Fin (a * b - r)) ℂ),
+  (fun e =>
+      ((Matrix.of fun x t => (MvPolynomial.eval u) (RectangularH3.PaperPencil.qrSharedPoly2039 mark i j t)) * N) () e) ∈
+    (N.transpose * RectangularH3.PaperPencil.paperRawArms2135 u (mark i)).mulVecLin.range
+@RectangularH3.PaperPencil.fbActualSharedRangeSecond2039 : ∀ {a b r : ℕ} {O K : Type} (mark : K → Fin r) (i j : K)
+  (u : RectangularH3.PaperPencil.QRRawS2039 a b r O → ℂ) (N : Matrix (Fin a × Fin b) (Fin (a * b - r)) ℂ),
+  (fun e =>
+      ((Matrix.of fun x t => (MvPolynomial.eval u) (RectangularH3.PaperPencil.qrSharedPoly2039 mark i j t)) * N) () e) ∈
+    (N.transpose * RectangularH3.PaperPencil.paperRawArms2135 u (mark j)).mulVecLin.range
+@RectangularH3.PaperPencil.fbActualOwnedRows2039 : ∀ {a b r : ℕ} {O K R B J : Type} [inst : Fintype B]
+  [inst_1 : Fintype R] [inst_2 : Fintype J] (mark : K ↪ Fin r) (peer : K → J ↪ K)
+  (other : ∀ (i : K) (j : J), (peer i) j ≠ i)
+  (idx : K → (B ⊕ R) ⊕ J ⊕ J ↪ RectangularH3.PaperPencil.HighRealRows2227 K R B),
+  (∀ (i : K) (b : B), (idx i) (Sum.inl (Sum.inl b)) = Sum.inl (i, b)) →
+    (∀ (i : K) (r : R), (idx i) (Sum.inl (Sum.inr r)) = Sum.inr (Sum.inl (r, i))) →
+      (∀ (i : K) (j : J), (idx i) (Sum.inr (Sum.inl j)) = Sum.inr (Sum.inr ⟨((peer i) j, i), ⋯⟩)) →
+        (∀ (i : K) (j : J), (idx i) (Sum.inr (Sum.inr j)) = Sum.inr (Sum.inr ⟨(i, (peer i) j), ⋯⟩)) →
+          ∀ (dl : K → B → Fin a → ℂ) (yl : K → B → Fin b → ℂ) (dr : R → K → Fin a → ℂ) (yr : R → K → Fin b → ℂ)
+            (u : RectangularH3.PaperPencil.QRRawS2039 a b r O → ℂ) (N : Matrix (Fin a × Fin b) (Fin (a * b - r)) ℂ)
+            (i : K),
+            have A :=
+              (RectangularH3.PaperPencil.qrFullOwnedPoly2039 (⇑mark) dl yl dr yr).map ⇑(MvPolynomial.eval u) * N;
+            (Matrix.of fun e l => A ((idx i) l) e).mulVecLin.range ≤
+              (N.transpose * RectangularH3.PaperPencil.paperRawArms2135 u (mark i)).mulVecLin.range
+@RectangularH3.PaperPencil.fbActualSharedSupportRead2039 : ∀ {a b r : ℕ} {O K R B J : Type} (mark : K ↪ Fin r)
+  (dl : K → B → Fin a → ℂ) (yl : K → B → Fin b → ℂ) (dr : R → K → Fin a → ℂ) (yr : R → K → Fin b → ℂ)
+  (u : RectangularH3.PaperPencil.QRRawS2039 a b r O → ℂ) (F : RectangularH3.PaperPencil.PaperRawFVars1716 a b r → ℂ)
+  (N : Matrix (Fin a × Fin b) (Fin (a * b - r)) ℂ) (S : Matrix (Fin (a * b - r)) (Fin r) ℂ),
+  N * S = RectangularH3.PaperPencil.paperLiteralSupport1550 F →
+    ∀ (o : J → RectangularH3.PaperPencil.HighOff2227 K),
+      have A := (RectangularH3.PaperPencil.qrFullOwnedPoly2039 (⇑mark) dl yl dr yr).map ⇑(MvPolynomial.eval u) * N;
+      (fun j => (A * S).row (Sum.inr (Sum.inr (o j)))) =
+        ((RectangularH3.PaperPencil.high_mixed_cell_probe2227 fun j => (mark (↑(o j)).1, mark (↑(o j)).2)).map
+            ⇑(MvPolynomial.eval (Sum.elim u F))).row
+@RectangularH3.PaperPencil.fbSharedSupportMatrixRead2039 : ∀ {a b r : ℕ} {O K R B J : Type} (mark : K ↪ Fin r)
+  (dl : K → B → Fin a → ℂ) (yl : K → B → Fin b → ℂ) (dr : R → K → Fin a → ℂ) (yr : R → K → Fin b → ℂ)
+  (u : RectangularH3.PaperPencil.QRRawS2039 a b r O → ℂ) (F : RectangularH3.PaperPencil.PaperRawFVars1716 a b r → ℂ)
+  (N : Matrix (Fin a × Fin b) (Fin (a * b - r)) ℂ) (M : Matrix (Fin (a * b - r)) (Fin r) ℂ),
+  N * M = RectangularH3.PaperPencil.paperLiteralSupport1550 F →
+    ∀ (o : J → RectangularH3.PaperPencil.HighOff2227 K),
+      have A := (RectangularH3.PaperPencil.qrFullOwnedPoly2039 (⇑mark) dl yl dr yr).map ⇑(MvPolynomial.eval u) * N;
+      (A * M).submatrix (fun j => Sum.inr (Sum.inr (o j))) id =
+        (RectangularH3.PaperPencil.high_mixed_cell_probe2227 fun j => (mark (↑(o j)).1, mark (↑(o j)).2)).map
+          ⇑(MvPolynomial.eval (Sum.elim u F))
+'RectangularH3.PaperPencil.fbActualArmRange2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.PaperPencil.fbActualSharedRangeFirst2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.PaperPencil.fbActualSharedRangeSecond2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.PaperPencil.fbActualOwnedRows2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.PaperPencil.fbActualSharedSupportRead2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.PaperPencil.fbSharedSupportMatrixRead2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=0 elapsed_s=3.006 peak_rss_kib=3514016 proc_sample_kib=3498844 rusage_peak_kib=3514016 user_s=1.920 system_s=0.959

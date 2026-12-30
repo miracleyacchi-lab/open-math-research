@@ -1,0 +1,355 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o FBActualFlexibleRowsSelectedV3_2039.olean FBActualFlexibleRowsSelectedV3_2039.lean
+FBActualFlexibleRowsSelectedV3_2039.lean:26:80: error: unsolved goals
+a b r : ℕ
+O K : Type
+mark : K → Fin r
+i : K
+u : QRRawS2039 a b r O → ℂ
+N : Matrix (Fin a × Fin b) (Fin (a * b - r)) ℂ
+dx : Fin a → ℂ
+dy : Fin b → ℂ
+X : Fin a → ℂ := paperRawX1716 u (mark i)
+Y : Fin b → ℂ := paperRawY1716 u (mark i)
+T : Matrix (Fin a × Fin b) (SharedSpine.MarkPairArm a b r) ℂ := paperRawArms2135 u (mark i)
+k : Fin a × Fin b
+j : Fin a
+⊢ (if j = k.1 then paperRawY1716 u (mark i) k.2 else 0) =
+    (SharedSpine.rawPairNormalConstraint (paperRawX1716 u) (paperRawY1716 u) (mark i))ᵀ k (Sum.inr (Sum.inl j))
+FBActualFlexibleRowsSelectedV3_2039.lean:29:80: error: unsolved goals
+a b r : ℕ
+O K : Type
+mark : K → Fin r
+i : K
+u : QRRawS2039 a b r O → ℂ
+N : Matrix (Fin a × Fin b) (Fin (a * b - r)) ℂ
+dx : Fin a → ℂ
+dy : Fin b → ℂ
+X : Fin a → ℂ := paperRawX1716 u (mark i)
+Y : Fin b → ℂ := paperRawY1716 u (mark i)
+T : Matrix (Fin a × Fin b) (SharedSpine.MarkPairArm a b r) ℂ := paperRawArms2135 u (mark i)
+colA : ∀ (k : Fin a × Fin b) (j : Fin a), T k (Sum.inr (Sum.inl j)) = if k.1 = j then Y k.2 else 0
+k : Fin a × Fin b
+j : Fin b
+⊢ (if j = k.2 then paperRawX1716 u (mark i) k.1 else 0) =
+    (SharedSpine.rawPairNormalConstraint (paperRawX1716 u) (paperRawY1716 u) (mark i))ᵀ k (Sum.inr (Sum.inr j))
+FBActualFlexibleRowsSelectedV3_2039.lean:35:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (Nᵀ * T) *ᵥ v
+in the target expression
+  (Nᵀ * T) *ᵥ v = fun e => ((of fun x t => (eval u) (qrOwnerPoly2039 mark i dx dy t)) * N) () e
+
+a b r : ℕ
+O K : Type
+mark : K → Fin r
+i : K
+u : QRRawS2039 a b r O → ℂ
+N : Matrix (Fin a × Fin b) (Fin (a * b - r)) ℂ
+dx : Fin a → ℂ
+dy : Fin b → ℂ
+X : Fin a → ℂ := paperRawX1716 u (mark i)
+Y : Fin b → ℂ := paperRawY1716 u (mark i)
+T : Matrix (Fin a × Fin b) (SharedSpine.MarkPairArm a b r) ℂ := paperRawArms2135 u (mark i)
+colA : ∀ (k : Fin a × Fin b) (j : Fin a), T k (Sum.inr (Sum.inl j)) = if k.1 = j then Y k.2 else 0
+colB : ∀ (k : Fin a × Fin b) (j : Fin b), T k (Sum.inr (Sum.inr j)) = if k.2 = j then X k.1 else 0
+v : Fin r ⊕ Fin a ⊕ Fin b → ℂ
+hv : (Nᵀ * T) *ᵥ v = Nᵀ *ᵥ FBOriginalV24.ownerRow X Y dx dy
+⊢ (Nᵀ * T) *ᵥ v = fun e => ((of fun x t => (eval u) (qrOwnerPoly2039 mark i dx dy t)) * N) () e
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    v
+  has type
+    Fin r ⊕ Fin a ⊕ Fin b → ℂ
+  but is expected to have type
+    SharedSpine.MarkPairArm a b r → ℂ
+  in the application
+    (Nᵀ * T) *ᵥ v
+FBActualFlexibleRowsSelectedV3_2039.lean:28:29: error: This simp argument is unused:
+  RectangularH3.SharedSpine.rawPairNormalConstraint
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [T, paperRawArms2135, Y, Matrix.transpose_apply, eq_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FBActualFlexibleRowsSelectedV3_2039.lean:28:81: error: This simp argument is unused:
+  Matrix.transpose_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [T, paperRawArms2135, RectangularH3.SharedSpine.rawPairNormalConstraint, Y, eq_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FBActualFlexibleRowsSelectedV3_2039.lean:31:29: error: This simp argument is unused:
+  RectangularH3.SharedSpine.rawPairNormalConstraint
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [T, paperRawArms2135, X, Matrix.transpose_apply, eq_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FBActualFlexibleRowsSelectedV3_2039.lean:31:81: error: This simp argument is unused:
+  Matrix.transpose_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [T, paperRawArms2135, RectangularH3.SharedSpine.rawPairNormalConstraint, X, eq_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FBActualFlexibleRowsSelectedV3_2039.lean:91:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (idx ?i) (Sum.inl (Sum.inl ?b))
+in the target expression
+  (of fun e l => ((qrFullOwnedPoly2039 (⇑mark) dl yl dr yr).map ⇑(eval u) * N) ((idx i) l) e).col
+      (Sum.inl (Sum.inl b)) ∈
+    ↑(Nᵀ * paperRawArms2135 u (mark i)).mulVecLin.range
+
+case inl.inl
+a b✝ r : ℕ
+O K R B J : Type
+inst✝² : Fintype B
+inst✝¹ : Fintype R
+inst✝ : Fintype J
+mark : K ↪ Fin r
+peer : K → J ↪ K
+other : ∀ (i : K) (j : J), (peer i) j ≠ i
+idx : K → (B ⊕ R) ⊕ J ⊕ J ↪ HighRealRows2227 K R B
+yy : ∀ (i : K) (b : B), (idx i) (Sum.inl (Sum.inl b)) = Sum.inl (i, b)
+xx : ∀ (i : K) (r : R), (idx i) (Sum.inl (Sum.inr r)) = Sum.inr (Sum.inl (r, i))
+ll : ∀ (i : K) (j : J), (idx i) (Sum.inr (Sum.inl j)) = Sum.inr (Sum.inr ⟨((peer i) j, i), ⋯⟩)
+tt : ∀ (i : K) (j : J), (idx i) (Sum.inr (Sum.inr j)) = Sum.inr (Sum.inr ⟨(i, (peer i) j), ⋯⟩)
+dl : K → B → Fin a → ℂ
+yl : K → B → Fin b✝ → ℂ
+dr : R → K → Fin a → ℂ
+yr : R → K → Fin b✝ → ℂ
+u : QRRawS2039 a b✝ r O → ℂ
+N : Matrix (Fin a × Fin b✝) (Fin (a * b✝ - r)) ℂ
+i : K
+b : B
+⊢ (of fun e l => ((qrFullOwnedPoly2039 (⇑mark) dl yl dr yr).map ⇑(eval u) * N) ((idx i) l) e).col
+      (Sum.inl (Sum.inl b)) ∈
+    ↑(Nᵀ * paperRawArms2135 u (mark i)).mulVecLin.range
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    u
+  has type
+    QRRawS2039 a b✝ r O → ℂ
+  but is expected to have type
+    PaperRawPairVars1716 a b✝ r O → ℂ
+  in the application
+    paperRawArms2135 u
+FBActualFlexibleRowsSelectedV3_2039.lean:93:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (idx ?i) (Sum.inl (Sum.inr ?r))
+in the target expression
+  (of fun e l => ((qrFullOwnedPoly2039 (⇑mark) dl yl dr yr).map ⇑(eval u) * N) ((idx i) l) e).col
+      (Sum.inl (Sum.inr r)) ∈
+    ↑(Nᵀ * paperRawArms2135 u (mark i)).mulVecLin.range
+
+case inl.inr
+a b r✝ : ℕ
+O K R B J : Type
+inst✝² : Fintype B
+inst✝¹ : Fintype R
+inst✝ : Fintype J
+mark : K ↪ Fin r✝
+peer : K → J ↪ K
+other : ∀ (i : K) (j : J), (peer i) j ≠ i
+idx : K → (B ⊕ R) ⊕ J ⊕ J ↪ HighRealRows2227 K R B
+yy : ∀ (i : K) (b : B), (idx i) (Sum.inl (Sum.inl b)) = Sum.inl (i, b)
+xx : ∀ (i : K) (r : R), (idx i) (Sum.inl (Sum.inr r)) = Sum.inr (Sum.inl (r, i))
+ll : ∀ (i : K) (j : J), (idx i) (Sum.inr (Sum.inl j)) = Sum.inr (Sum.inr ⟨((peer i) j, i), ⋯⟩)
+tt : ∀ (i : K) (j : J), (idx i) (Sum.inr (Sum.inr j)) = Sum.inr (Sum.inr ⟨(i, (peer i) j), ⋯⟩)
+dl : K → B → Fin a → ℂ
+yl : K → B → Fin b → ℂ
+dr : R → K → Fin a → ℂ
+yr : R → K → Fin b → ℂ
+u : QRRawS2039 a b r✝ O → ℂ
+N : Matrix (Fin a × Fin b) (Fin (a * b - r✝)) ℂ
+i : K
+r : R
+⊢ (of fun e l => ((qrFullOwnedPoly2039 (⇑mark) dl yl dr yr).map ⇑(eval u) * N) ((idx i) l) e).col
+      (Sum.inl (Sum.inr r)) ∈
+    ↑(Nᵀ * paperRawArms2135 u (mark i)).mulVecLin.range
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    u
+  has type
+    QRRawS2039 a b r✝ O → ℂ
+  but is expected to have type
+    PaperRawPairVars1716 a b r✝ O → ℂ
+  in the application
+    paperRawArms2135 u
+FBActualFlexibleRowsSelectedV3_2039.lean:95:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (idx ?i) (Sum.inr (Sum.inl ?j))
+in the target expression
+  (of fun e l => ((qrFullOwnedPoly2039 (⇑mark) dl yl dr yr).map ⇑(eval u) * N) ((idx i) l) e).col
+      (Sum.inr (Sum.inl j)) ∈
+    ↑(Nᵀ * paperRawArms2135 u (mark i)).mulVecLin.range
+
+case inr.inl
+a b r : ℕ
+O K R B J : Type
+inst✝² : Fintype B
+inst✝¹ : Fintype R
+inst✝ : Fintype J
+mark : K ↪ Fin r
+peer : K → J ↪ K
+other : ∀ (i : K) (j : J), (peer i) j ≠ i
+idx : K → (B ⊕ R) ⊕ J ⊕ J ↪ HighRealRows2227 K R B
+yy : ∀ (i : K) (b : B), (idx i) (Sum.inl (Sum.inl b)) = Sum.inl (i, b)
+xx : ∀ (i : K) (r : R), (idx i) (Sum.inl (Sum.inr r)) = Sum.inr (Sum.inl (r, i))
+ll : ∀ (i : K) (j : J), (idx i) (Sum.inr (Sum.inl j)) = Sum.inr (Sum.inr ⟨((peer i) j, i), ⋯⟩)
+tt : ∀ (i : K) (j : J), (idx i) (Sum.inr (Sum.inr j)) = Sum.inr (Sum.inr ⟨(i, (peer i) j), ⋯⟩)
+dl : K → B → Fin a → ℂ
+yl : K → B → Fin b → ℂ
+dr : R → K → Fin a → ℂ
+yr : R → K → Fin b → ℂ
+u : QRRawS2039 a b r O → ℂ
+N : Matrix (Fin a × Fin b) (Fin (a * b - r)) ℂ
+i : K
+j : J
+⊢ (of fun e l => ((qrFullOwnedPoly2039 (⇑mark) dl yl dr yr).map ⇑(eval u) * N) ((idx i) l) e).col
+      (Sum.inr (Sum.inl j)) ∈
+    ↑(Nᵀ * paperRawArms2135 u (mark i)).mulVecLin.range
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    u
+  has type
+    QRRawS2039 a b r O → ℂ
+  but is expected to have type
+    PaperRawPairVars1716 a b r O → ℂ
+  in the application
+    paperRawArms2135 u
+FBActualFlexibleRowsSelectedV3_2039.lean:97:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (idx ?i) (Sum.inr (Sum.inr ?j))
+in the target expression
+  (of fun e l => ((qrFullOwnedPoly2039 (⇑mark) dl yl dr yr).map ⇑(eval u) * N) ((idx i) l) e).col
+      (Sum.inr (Sum.inr j)) ∈
+    ↑(Nᵀ * paperRawArms2135 u (mark i)).mulVecLin.range
+
+case inr.inr
+a b r : ℕ
+O K R B J : Type
+inst✝² : Fintype B
+inst✝¹ : Fintype R
+inst✝ : Fintype J
+mark : K ↪ Fin r
+peer : K → J ↪ K
+other : ∀ (i : K) (j : J), (peer i) j ≠ i
+idx : K → (B ⊕ R) ⊕ J ⊕ J ↪ HighRealRows2227 K R B
+yy : ∀ (i : K) (b : B), (idx i) (Sum.inl (Sum.inl b)) = Sum.inl (i, b)
+xx : ∀ (i : K) (r : R), (idx i) (Sum.inl (Sum.inr r)) = Sum.inr (Sum.inl (r, i))
+ll : ∀ (i : K) (j : J), (idx i) (Sum.inr (Sum.inl j)) = Sum.inr (Sum.inr ⟨((peer i) j, i), ⋯⟩)
+tt : ∀ (i : K) (j : J), (idx i) (Sum.inr (Sum.inr j)) = Sum.inr (Sum.inr ⟨(i, (peer i) j), ⋯⟩)
+dl : K → B → Fin a → ℂ
+yl : K → B → Fin b → ℂ
+dr : R → K → Fin a → ℂ
+yr : R → K → Fin b → ℂ
+u : QRRawS2039 a b r O → ℂ
+N : Matrix (Fin a × Fin b) (Fin (a * b - r)) ℂ
+i : K
+j : J
+⊢ (of fun e l => ((qrFullOwnedPoly2039 (⇑mark) dl yl dr yr).map ⇑(eval u) * N) ((idx i) l) e).col
+      (Sum.inr (Sum.inr j)) ∈
+    ↑(Nᵀ * paperRawArms2135 u (mark i)).mulVecLin.range
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    u
+  has type
+    QRRawS2039 a b r O → ℂ
+  but is expected to have type
+    PaperRawPairVars1716 a b r O → ℂ
+  in the application
+    paperRawArms2135 u
+FBActualFlexibleRowsSelectedV3_2039.lean:116:28: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (high_mixed_cell_probe2227 ?xy).map ⇑(eval (Sum.elim ?u ?F))
+in the target expression
+  (fun j =>
+      ((qrFullOwnedPoly2039 (⇑mark) dl yl dr yr).map ⇑(eval u) * paperLiteralSupport1550 F).row
+        (Sum.inr (Sum.inr (o j)))) =
+    ((high_mixed_cell_probe2227 fun j => (mark (↑(o j)).1, mark (↑(o j)).2)).map ⇑(eval (Sum.elim u F))).row
+
+a b r : ℕ
+O K R B J : Type
+mark : K ↪ Fin r
+dl : K → B → Fin a → ℂ
+yl : K → B → Fin b → ℂ
+dr : R → K → Fin a → ℂ
+yr : R → K → Fin b → ℂ
+u : QRRawS2039 a b r O → ℂ
+F : PaperRawFVars1716 a b r → ℂ
+N : Matrix (Fin a × Fin b) (Fin (a * b - r)) ℂ
+S : Matrix (Fin (a * b - r)) (Fin r) ℂ
+same : N * S = paperLiteralSupport1550 F
+o : J → HighOff2227 K
+⊢ (fun j =>
+      ((qrFullOwnedPoly2039 (⇑mark) dl yl dr yr).map ⇑(eval u) * paperLiteralSupport1550 F).row
+        (Sum.inr (Sum.inr (o j)))) =
+    ((high_mixed_cell_probe2227 fun j => (mark (↑(o j)).1, mark (↑(o j)).2)).map ⇑(eval (Sum.elim u F))).row
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    F
+  has type
+    PaperRawFVars1716 a b r → ℂ
+  but is expected to have type
+    Fin r × Fin a × Fin b → ℂ
+  in the application
+    paperLiteralSupport1550 F
+FBActualFlexibleRowsSelectedV3_2039.lean:135:28: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (high_mixed_cell_probe2227 ?xy).map ⇑(eval (Sum.elim ?u ?F))
+in the target expression
+  ((qrFullOwnedPoly2039 (⇑mark) dl yl dr yr).map ⇑(eval u) * paperLiteralSupport1550 F).submatrix
+      (fun j => Sum.inr (Sum.inr (o j))) id =
+    (high_mixed_cell_probe2227 fun j => (mark (↑(o j)).1, mark (↑(o j)).2)).map ⇑(eval (Sum.elim u F))
+
+a b r : ℕ
+O K R B J : Type
+mark : K ↪ Fin r
+dl : K → B → Fin a → ℂ
+yl : K → B → Fin b → ℂ
+dr : R → K → Fin a → ℂ
+yr : R → K → Fin b → ℂ
+u : QRRawS2039 a b r O → ℂ
+F : PaperRawFVars1716 a b r → ℂ
+N : Matrix (Fin a × Fin b) (Fin (a * b - r)) ℂ
+M : Matrix (Fin (a * b - r)) (Fin r) ℂ
+same : N * M = paperLiteralSupport1550 F
+o : J → HighOff2227 K
+⊢ ((qrFullOwnedPoly2039 (⇑mark) dl yl dr yr).map ⇑(eval u) * paperLiteralSupport1550 F).submatrix
+      (fun j => Sum.inr (Sum.inr (o j))) id =
+    (high_mixed_cell_probe2227 fun j => (mark (↑(o j)).1, mark (↑(o j)).2)).map ⇑(eval (Sum.elim u F))
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    F
+  has type
+    PaperRawFVars1716 a b r → ℂ
+  but is expected to have type
+    Fin r × Fin a × Fin b → ℂ
+  in the application
+    paperLiteralSupport1550 F
+'RectangularH3.PaperPencil.fbSharedSupportMatrixRead2039' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.PaperPencil.fbActualArmRange2039' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.PaperPencil.fbActualSharedRangeFirst2039' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.PaperPencil.fbActualSharedRangeSecond2039' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.PaperPencil.fbActualOwnedRows2039' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.PaperPencil.fbActualSharedSupportRead2039' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+monitored_exit=1 elapsed_s=6.013 peak_rss_kib=3508324 proc_sample_kib=3508324 rusage_peak_kib=3508088 user_s=3.564 system_s=1.979

@@ -1,0 +1,13 @@
+import FBActualFlexibleRowsSelectedV5_2039
+#check @RectangularH3.PaperPencil.fbActualArmRange2039
+#check @RectangularH3.PaperPencil.fbActualSharedRangeFirst2039
+#check @RectangularH3.PaperPencil.fbActualSharedRangeSecond2039
+#check @RectangularH3.PaperPencil.fbActualOwnedRows2039
+#check @RectangularH3.PaperPencil.fbActualSharedSupportRead2039
+#check @RectangularH3.PaperPencil.fbSharedSupportMatrixRead2039
+#print axioms RectangularH3.PaperPencil.fbActualArmRange2039
+#print axioms RectangularH3.PaperPencil.fbActualSharedRangeFirst2039
+#print axioms RectangularH3.PaperPencil.fbActualSharedRangeSecond2039
+#print axioms RectangularH3.PaperPencil.fbActualOwnedRows2039
+#print axioms RectangularH3.PaperPencil.fbActualSharedSupportRead2039
+#print axioms RectangularH3.PaperPencil.fbSharedSupportMatrixRead2039

@@ -1,0 +1,68 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o FBFlexibleJointSelectedV5_2039.olean FBFlexibleJointSelectedV5_2039.lean
+FBFlexibleJointSelectedV5_2039.lean:33:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (SharedSpine.MarkPairArm a b r)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FBFlexibleJointSelectedV5_2039.lean:87:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (SharedSpine.MarkPairArm a b r)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FBFlexibleJointSelectedV5_2039.lean:98:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (high_mixed_cell_probe2227 ?xy).map ⇑(eval (Sum.elim ?u ?F))
+in the target expression
+  have A := (qrFullOwnedPoly2039 (⇑mark) dl yl dr yr).map ⇑(eval u) * N;
+  (A * M).submatrix (fun j => Sum.inr (Sum.inr (off j))) _root_.id =
+    (high_mixed_cell_probe2227 fun j => (mark (↑(off j)).1, mark (↑(off j)).2)).map ⇑(eval (Sum.elim u F))
+
+h a b r : ℕ
+K B R O : Type
+inst✝⁶ : Fintype K
+inst✝⁵ : Fintype B
+inst✝⁴ : Fintype R
+inst✝³ : Fintype O
+inst✝² : DecidableEq K
+inst✝¹ : DecidableEq B
+inst✝ : DecidableEq R
+mark : K ↪ Fin r
+peer : K → Fin h ↪ K
+other : ∀ (i : K) (j : Fin h), (peer i) j ≠ i
+idx : K → (B ⊕ R) ⊕ Fin h ⊕ Fin h ↪ HighRealRows2227 K R B
+hi : ∀ (i : K) (y : B), (idx i) (Sum.inl (Sum.inl y)) = Sum.inl (i, y)
+hj : ∀ (i : K) (x : R), (idx i) (Sum.inl (Sum.inr x)) = Sum.inr (Sum.inl (x, i))
+hl : ∀ (i : K) (j : Fin h), (idx i) (Sum.inr (Sum.inl j)) = Sum.inr (Sum.inr ⟨((peer i) j, i), ⋯⟩)
+hr : ∀ (i : K) (j : Fin h), (idx i) (Sum.inr (Sum.inr j)) = Sum.inr (Sum.inr ⟨(i, (peer i) j), ⋯⟩)
+dl : K → B → Fin a → ℂ
+yl : K → B → Fin b → ℂ
+dr : R → K → Fin a → ℂ
+yr : R → K → Fin b → ℂ
+u : QRRawS2039 a b r O → ℂ
+F : PaperRawFVars1716 a b r → ℂ
+N : Matrix (Fin a × Fin b) (Fin (a * b - r)) ℂ
+M : Matrix (Fin (a * b - r)) (Fin r) ℂ
+same : N * M = paperLiteralSupport1550 F
+flip : Bool
+gain :
+  ∀ (i : K),
+    let W := span ℂ (Set.range fun t => paper724WholeSourceArm1635 flip (mark i) t u F);
+    LinearIndependent ℂ (⇑W.mkQ ∘ fun j => paper724WholeSourceArm1635 (!flip) (mark i) (mark ((peer i) j)) u F)
+A : Matrix (HighRealRows2227 K R B) (Fin (a * b - r)) ℂ := (qrFullOwnedPoly2039 (⇑mark) dl yl dr yr).map ⇑(eval u) * N
+W : K → Submodule ℂ (Fin r → ℂ) := fun i => span ℂ (Set.range fun t => paper724WholeSourceArm1635 flip (mark i) t u F)
+i : K
+sgn : Bool
+j : Fin h
+off : Fin h → HighOff2227 K := fun l => if sgn = true then ⟨(i, (peer i) l), ⋯⟩ else ⟨((peer i) l, i), ⋯⟩
+eq :
+  have A := (qrFullOwnedPoly2039 (⇑mark) dl yl dr yr).map ⇑(eval u) * N;
+  (A * M).submatrix (fun j => Sum.inr (Sum.inr (off j))) _root_.id =
+    (high_mixed_cell_probe2227 fun j => (mark (↑(off j)).1, mark (↑(off j)).2)).map ⇑(eval (Sum.elim u F))
+⊢ (A * M).row ((idx i) (Sum.inr (if sgn = true then Sum.inr j else Sum.inl j))) =
+    paper724WholeSourceArm1635 sgn (mark i) (mark ((peer i) j)) u F
+'RectangularH3.PaperPencil.fbFlexibleTwoSidedJoint2039' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.PaperPencil.fbFlexibleLowArmJoint2039' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+monitored_exit=1 elapsed_s=4.008 peak_rss_kib=3516448 proc_sample_kib=3513236 rusage_peak_kib=3516448 user_s=2.845 system_s=1.082
