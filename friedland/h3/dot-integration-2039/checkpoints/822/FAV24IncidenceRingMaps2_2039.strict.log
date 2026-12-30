@@ -1,0 +1,26 @@
+FAV24IncidenceRingMaps2_2039.lean:36:35: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  f.mapMatrix A.adjugate
+in the target expression
+  (f.mapMatrix A).det * f (d j) - (C.map ⇑f *ᵥ A.adjugate.map ⇑f *ᵥ fun j => f (v j)) j =
+    (A.map ⇑f).det * f (d j) - (C.map ⇑f *ᵥ (A.map ⇑f).adjugate *ᵥ fun i => f (v i)) j
+
+R : Type u_1
+S : Type u_2
+inst✝⁴ : CommRing R
+inst✝³ : CommRing S
+I : Type u_3
+J : Type u_4
+inst✝² : Fintype I
+inst✝¹ : DecidableEq I
+inst✝ : Fintype J
+f : R →+* S
+A : Matrix I I R
+C : Matrix J I R
+d : J → R
+v : I → R
+j : J
+e : f ((C *ᵥ A.adjugate *ᵥ v) j) = (C.map ⇑f *ᵥ fun j => f ((A.adjugate *ᵥ v) j)) j
+⊢ (f.mapMatrix A).det * f (d j) - (C.map ⇑f *ᵥ A.adjugate.map ⇑f *ᵥ fun j => f (v j)) j =
+    (A.map ⇑f).det * f (d j) - (C.map ⇑f *ᵥ (A.map ⇑f).adjugate *ᵥ fun i => f (v i)) j
+'RectangularH3.FA2039S.incKernelMap' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.incIdealR_map' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
