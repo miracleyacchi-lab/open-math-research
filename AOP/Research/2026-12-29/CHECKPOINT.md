@@ -1,4 +1,4 @@
-# Checkpoint 0587
+# Checkpoint 0588
 
-### 0587 — low-min lone binary high-last-axis complete classification
-Actual (2,a,b,c), a≥4,b≥a²,c≥(a−1)(b−1), includes balanced expected and exact unbalanced defects, refined true flatten conormal GCD bound. No min161 assumption in this region, no c below threshold/a3 or universal AOP/Lean.
+### 0588 — min3 finite actual normal/Gale GF1009 RAW custody part 1 of 3
+Raw records and/or generator/agent summary preserved, 13 files. All reported 116 ranks PASS but root independent actual rank replay/dispatch completeness not yet accepted. Candidate evidence only, no finite closure claim.
