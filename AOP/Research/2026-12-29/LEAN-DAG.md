@@ -527,3 +527,6 @@ FINAL independent min3 actual ALL literal + W rank in periodic spacing subfamily
 
 ### 0388
 FINAL independent arbitrary-g owner density compressed special-normal exact local floor, e fixed≥5, residual Lres≤(N_B+N_C+3)(e−1) and actual global rank h≤H_pack or simple p≥Lres. No p small blanket. Min3 periodic exact arithmetic nonvacuity/perfect families source candidate. Four middle matched-high and dual matched-low independent reported PASS awaiting combined written audit. AOP all domains not complete; H3 paused.
+
+### 0389
+New exact source candidates: min3 all target literal row forms independently programmable via rotating-source triangular private poles, fixed degree and actual redundancy gates (source ties remain); nodal effective all-mark motions/ineffective transverse detector preserving curve-only compatibility (joint transverse still unresolved); lone-binary nested Euclidean forest physical pivot/source-label exterior transfer for finite strict limiting ratio stages (audit pending). These are not broad closure until independent verification. H3 paused.
