@@ -1,0 +1,14 @@
+FACombo.R5.ActualMarkData2039.radialChartFromRREF {a b r n0 W0 out p E : ℕ} [Fact (Nat.Prime p)]
+  (D : ActualMarkData2039) (sel : Fin n0 ≃ Fin n0) (split : Fin n0 ⊕ Fin E ≃ Fin W0)
+  (C : Matrix (Fin n0) (Fin n0) (ZMod p)) (R : Matrix (Fin n0) (Fin W0) (ZMod p)) (prod : C * D.selectedRadial sel = R)
+  (pivot : ∀ (i j : Fin n0), R i (split (Sum.inl j)) = if i = j then 1 else 0) :
+  RestrictedRadialChart (castX D.X) (castY D.Y)
+'FACombo.R5.ActualMarkData2039.radialChartFromRREF' depends on axioms: [propext, Classical.choice, Quot.sound]
+FACombo.R5.ActualMarkData2039.radialChartFromRREF_W {a b r n0 W0 out p E : ℕ} [Fact (Nat.Prime p)]
+  (D : ActualMarkData2039) (sel : Fin n0 ≃ Fin n0) (split : Fin n0 ⊕ Fin E ≃ Fin W0)
+  (C : Matrix (Fin n0) (Fin n0) (ZMod p)) (R : Matrix (Fin n0) (Fin W0) (ZMod p)) (B : Matrix (Fin W0) (Fin E) (ZMod p))
+  (prod : C * D.selectedRadial sel = R) (pivot : ∀ (i j : Fin n0), R i (split (Sum.inl j)) = if i = j then 1 else 0)
+  (kernelPivot : ∀ (i : Fin n0) (j : Fin E), B (split (Sum.inl i)) j = -R i (split (Sum.inr j)))
+  (kernelFree : ∀ (i j : Fin E), B (split (Sum.inr i)) j = if i = j then 1 else 0) :
+  (D.radialChartFromRREF sel split C R prod pivot).W = B
+'FACombo.R5.ActualMarkData2039.radialChartFromRREF_W' depends on axioms: [propext, Classical.choice, Quot.sound]

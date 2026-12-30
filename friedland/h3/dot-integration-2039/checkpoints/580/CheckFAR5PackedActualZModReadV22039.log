@@ -1,0 +1,4 @@
+FACombo.R5.actualZModMatrixRead2039 {m n p : ℕ} [NeZero p] (A : Matrix (Fin m) (Fin n) (ZMod p)) (R : Fin m → ℕ)
+  (width : ∀ (i : Fin m), R i < p ^ n) (test : ∀ (i : Fin m), (encodeActualRow2039 p n fun j => (A i j).val) = R i) :
+  A = RectangularH3.FBOriginalV24.natRectMatrix p fun i j => RectangularH3.FBOriginalV24.radixDigit p (R i) j
+'FACombo.R5.actualZModMatrixRead2039' depends on axioms: [propext, Classical.choice, Quot.sound]

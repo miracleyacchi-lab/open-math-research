@@ -1,0 +1,23 @@
+FACombo.R5.stageFactorLeft2039 {a b r q k p n0 W0 out E d L T : ℕ} [Fact (Nat.Prime p)] {marks : Fin q ⊕ Fin k ↪ Fin r}
+  {x : FACombo.ZRows r a} {y : FACombo.ZRows r b} {radial : RestrictedRadialChart (castX x) (castY y)}
+  {R : Matrix (Fin W0) (Fin E) (ZMod p)} (A : OwnerArmTable2039 radial R (sharedMarks marks) (dedicatedMarks marks))
+  (hL : 0 < L) (S : BandedStageData) (rowBlock : Fin T → Fin k) (t : Fin T) :
+  Matrix (Fin (S.origCount t)) (Fin E) (ZMod p)
+'FACombo.R5.stageFactorLeft2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+FACombo.R5.stageFactorRight2039 {a b r q k p n0 W0 out E d L T : ℕ} [Fact (Nat.Prime p)] {marks : Fin q ⊕ Fin k ↪ Fin r}
+  {x : FACombo.ZRows r a} {y : FACombo.ZRows r b} {radial : RestrictedRadialChart (castX x) (castY y)}
+  {R : Matrix (Fin W0) (Fin E) (ZMod p)} (A : OwnerArmTable2039 radial R (sharedMarks marks) (dedicatedMarks marks))
+  (G : FACombo.ZRows k q) (hd : 0 < d) (S : BandedStageData) (rowBlock : Fin T → Fin k) (left right : Fin T → ℕ)
+  (loRead : ∀ (s : Fin T), S.lo s = left s * d) (hiRead : ∀ (s : Fin T), S.lo s + S.len s = right s * d)
+  (rightBound : ∀ (s : Fin T), right s ≤ q) (t : Fin T) : Matrix (Fin E) (Fin (S.len t)) (ZMod p)
+'FACombo.R5.stageFactorRight2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+FACombo.R5.rawStageTable_factors2039 {a b r q k p n0 W0 out E d L T : ℕ} [Fact (Nat.Prime p)]
+  {marks : Fin q ⊕ Fin k ↪ Fin r} {x : FACombo.ZRows r a} {y : FACombo.ZRows r b}
+  {radial : RestrictedRadialChart (castX x) (castY y)} {R : Matrix (Fin W0) (Fin E) (ZMod p)}
+  (A : OwnerArmTable2039 radial R (sharedMarks marks) (dedicatedMarks marks)) (G : FACombo.ZRows k q) (hL : 0 < L)
+  (hd : 0 < d) (S : BandedStageData) (rowBlock : Fin T → Fin k) (left right : Fin T → ℕ)
+  (loRead : ∀ (s : Fin T), S.lo s = left s * d) (hiRead : ∀ (s : Fin T), S.lo s + S.len s = right s * d)
+  (rightBound : ∀ (s : Fin T), right s ≤ q) (t : Fin T) :
+  rawStageTable2039 A G hL hd S rowBlock left right loRead hiRead rightBound t =
+    stageFactorLeft2039 A hL S rowBlock t * stageFactorRight2039 A G hd S rowBlock left right loRead hiRead rightBound t
+'FACombo.R5.rawStageTable_factors2039' depends on axioms: [propext, Classical.choice, Quot.sound]

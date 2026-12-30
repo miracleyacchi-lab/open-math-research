@@ -1,0 +1,6 @@
+import FAR5ActualRadialRREFTable2039
+open FACombo.R5
+#check ActualMarkData2039.radialChartFromRREF
+#print axioms ActualMarkData2039.radialChartFromRREF
+#check ActualMarkData2039.radialChartFromRREF_W
+#print axioms ActualMarkData2039.radialChartFromRREF_W

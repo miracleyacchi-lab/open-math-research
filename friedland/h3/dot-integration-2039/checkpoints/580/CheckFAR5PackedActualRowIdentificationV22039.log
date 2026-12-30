@@ -1,0 +1,12 @@
+FACombo.R5.encodeActualRow_eq2039 (B n : ℕ) (v : Fin n → ℕ) :
+  encodeActualRow2039 B n v = RectangularH3.FBOriginalV24.packNat B v
+'FACombo.R5.encodeActualRow_eq2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+FACombo.R5.actualRowRead2039 {n p : ℕ} (hp : 0 < p) (v : Fin n → ℕ) (z : ℕ) (hv : ∀ (j : Fin n), v j < p)
+  (hz : z < p ^ n) (he : encodeActualRow2039 p n v = z) : RectangularH3.FBOriginalV24.radixDigit p z = v
+'FACombo.R5.actualRowRead2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+FACombo.R5.actualNatMatrixRead2039 {m n p : ℕ} (hp : 0 < p) (A : Fin m → Fin n → ℕ) (R : Fin m → ℕ)
+  (bound : ∀ (i : Fin m) (j : Fin n), A i j < p) (width : ∀ (i : Fin m), R i < p ^ n)
+  (test : ∀ (i : Fin m), encodeActualRow2039 p n (A i) = R i) :
+  RectangularH3.FBOriginalV24.natRectMatrix p A =
+    RectangularH3.FBOriginalV24.natRectMatrix p fun i j => RectangularH3.FBOriginalV24.radixDigit p (R i) j
+'FACombo.R5.actualNatMatrixRead2039' depends on axioms: [propext, Classical.choice, Quot.sound]
