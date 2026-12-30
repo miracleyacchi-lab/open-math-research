@@ -1,0 +1,9 @@
+@exists_ceiling_one : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] (w : I → J → ℕ) (cap : ℕ),
+  1 ≤ Fintype.card J →
+    (∀ (i : I) (t : J), w i t ≤ 1) → ∑ i, ∑ t, w i t ≤ Fintype.card J * cap → ∃ p, ∀ (t : J), ∑ i, w i ((p i) t) ≤ cap
+binary_reserve_cover : ∀ (n m cap : ℕ) (need : Fin m → ℕ),
+  1 ≤ n →
+    (∀ (t : Fin m), need t ≤ n) →
+      ∑ t, need t ≤ n * cap → ∃ U, (∀ (i : Fin n), #(U i) ≤ cap) ∧ ∀ (t : Fin m), #{i | t ∈ U i} = need t
+'RectangularH3.DotFBWeighted.exists_ceiling_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.DotFBWeighted.binary_reserve_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
