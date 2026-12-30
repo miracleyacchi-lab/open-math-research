@@ -1,0 +1,5 @@
+import QROverlapDepChartCountV8_2039
+#check FAHall2039.qrOverlapDepCardInEq2039
+#print axioms FAHall2039.qrOverlapDepCardInEq2039
+#check FAHall2039.qrOverlapDepCount2039
+#print axioms FAHall2039.qrOverlapDepCount2039
