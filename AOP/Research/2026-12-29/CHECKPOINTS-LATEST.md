@@ -609,3 +609,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0716 5a24041fc3656c8c4f5d6a36d86d90d1fdb5d30e 18/18 exact; 0717
 ### 0717 — True 2D inactive A paired donor with odd quotient, W=8 physical pure section and exact cycle grouping: capacity K distinct single-label donor relations, no moving endpoint closure yet. V22 candidate compiler, no global numerical cutoff.
+
+- 0717 2070e888202a865867a1d3df2ec7e4fb7626ec8d 20/20 exact; 0718
+### 0718 — Wider H>0 compatible eventual finite affine upper under exact partition/K1,v≥1 using nested δ/z/τ actual kernel lifts; actual M−3 arbitrary multi-R/C both adjacent criticals under t≥xy+x+y,C+2≥3xy and exact packet gates, separate donor determinant opens and shared corner projection. No wider/lower/full AOP.

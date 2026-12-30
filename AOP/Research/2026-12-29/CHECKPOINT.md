@@ -1,3 +1,3 @@
-# Checkpoint 0717
+# Checkpoint 0718
 
-### 0717 — True 2D inactive A paired donor with odd quotient, W=8 physical pure section and exact cycle grouping: capacity K distinct single-label donor relations, no moving endpoint closure yet. V22 candidate compiler, no global numerical cutoff.
+### 0718 — Wider H>0 compatible eventual finite affine upper under exact partition/K1,v≥1 using nested δ/z/τ actual kernel lifts; actual M−3 arbitrary multi-R/C both adjacent criticals under t≥xy+x+y,C+2≥3xy and exact packet gates, separate donor determinant opens and shared corner projection. No wider/lower/full AOP.
