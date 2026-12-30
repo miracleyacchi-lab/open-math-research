@@ -1,0 +1,11 @@
+FACombo.R5.R5ActualR2072039.rowWidth36 (i : Fin 6) : radialRightPack[↑(row36 i)]! < 1000003 ^ 132
+'FACombo.R5.R5ActualR2072039.rowWidth36' depends on axioms: [propext, Quot.sound]
+FACombo.R5.R5ActualR2072039.rowPhysical36 (i : Fin 6) :
+  pureEncode207 1000003 132 (radialNat (row36 i)) = radialRightPack[↑(row36 i)]!
+'FACombo.R5.R5ActualR2072039.rowPhysical36' depends on axioms: [propext, Quot.sound]
+FACombo.R5.R5ActualR2072039.pivotCheck36 (i : Fin 6) (j : Fin 66) : rawPivot (row36 i) j
+'FACombo.R5.R5ActualR2072039.pivotCheck36' depends on axioms: [propext, Quot.sound]
+FACombo.R5.R5ActualR2072039.kernelPivotCheck36 (i : Fin 6) (j : Fin 66) : rawKernelPivot (row36 i) j
+'FACombo.R5.R5ActualR2072039.kernelPivotCheck36' depends on axioms: [propext, Quot.sound]
+FACombo.R5.R5ActualR2072039.kernelFreeCheck36 (i : Fin 6) (j : Fin 66) : rawKernelFree (row36 i) j
+'FACombo.R5.R5ActualR2072039.kernelFreeCheck36' depends on axioms: [propext, Quot.sound]
