@@ -1,0 +1,14 @@
+FBCoordinateReceiverQuotientV2.lean:17:76: error: unexpected token 'omit'; expected 'lemma'
+FBCoordinateReceiverQuotientV2.lean:39:55: error: unexpected token 'omit'; expected 'lemma'
+FBCoordinateReceiverQuotientV2.lean:46:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'RectangularH3.FBOriginalV24.receiverSelect_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.receiverSelect_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.receiver_coordinate_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.receiverCoordEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]

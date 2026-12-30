@@ -1,0 +1,14 @@
+FBCoordinateReceiverQuotient.lean:18:0: error: automatically included section variable(s) unused in theorem `RectangularH3.FBOriginalV24.receiverSelect_mulVec`:
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FBCoordinateReceiverQuotient.lean:43:2: error: `dsimp` made no progress
+'RectangularH3.FBOriginalV24.receiverSelect_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.receiverSelect_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.receiver_coordinate_kernel' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FBOriginalV24.receiverCoordEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]

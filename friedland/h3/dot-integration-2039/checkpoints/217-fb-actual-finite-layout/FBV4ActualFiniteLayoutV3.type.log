@@ -1,0 +1,12 @@
+v4_B_card : ∀ (c : Fin 3), Fintype.card (V4BCells c) = v4b c
+v4_ord_card : ∀ (c : Fin 3), Fintype.card (V4Ordinary c) + 6 = v4r c
+v4_E_sum : ∀ (c : Fin 3), ∑ j, (v4block c j).height = v4a c * v4b c - v4r c
+v4pair_dispatch_exact : ∀ (c : Fin 3) (i j : V4BlockIndex c), v4pairSpec (v4pairDispatch c i j) = v4orderedPair c i j
+'RectangularH3.FBOriginalV24.v4_B_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4_ord_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4_E_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4pair_dispatch_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+v4_mark_block_count : ∀ (c : Fin 3), 6 ≤ v4blockCount c
+v4markBlock_width : ∀ (c : Fin 3) (i : Fin 6), (v4block c ((v4markBlock c) i)).width = 4
+'RectangularH3.FBOriginalV24.v4_mark_block_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4markBlock_width' depends on axioms: [propext, Classical.choice, Quot.sound]

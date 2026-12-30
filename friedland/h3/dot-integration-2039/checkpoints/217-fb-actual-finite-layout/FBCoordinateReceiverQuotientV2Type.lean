@@ -1,0 +1,9 @@
+import FBCoordinateReceiverQuotientV2
+#check @RectangularH3.FBOriginalV24.receiverSelect_mulVec
+#check @RectangularH3.FBOriginalV24.receiverSelect_onto
+#check @RectangularH3.FBOriginalV24.receiver_coordinate_kernel
+#check @RectangularH3.FBOriginalV24.receiverCoordEquiv
+#print axioms RectangularH3.FBOriginalV24.receiverSelect_mulVec
+#print axioms RectangularH3.FBOriginalV24.receiverSelect_onto
+#print axioms RectangularH3.FBOriginalV24.receiver_coordinate_kernel
+#print axioms RectangularH3.FBOriginalV24.receiverCoordEquiv
