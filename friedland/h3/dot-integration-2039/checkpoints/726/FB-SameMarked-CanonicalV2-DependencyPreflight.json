@@ -1,0 +1,207 @@
+{
+  "roots": [
+    "FBV4SameMarkedStructural0V2_2039",
+    "FBV4SameMarkedStructural8V2_2039"
+  ],
+  "state": "read-only dependency availability; proof checks pending",
+  "missing": [],
+  "nodes": [
+    {
+      "mod": "Mathlib.Data.Fintype.Prod",
+      "state": "actual object terminal",
+      "object_sha": "pinned standard"
+    },
+    {
+      "mod": "Mathlib.Data.Fintype.Sum",
+      "state": "actual object terminal",
+      "object_sha": "pinned standard"
+    },
+    {
+      "mod": "Mathlib.Data.Fin.Basic",
+      "state": "actual object terminal",
+      "object_sha": "pinned standard"
+    },
+    {
+      "mod": "FBSameMarkedLayout2039",
+      "state": "source-only pending",
+      "sha": "7216a6bbe4bbd2f4080d877df6ab9afc205d438216c5e06886cdaf0d687aa649",
+      "imports": [
+        "Mathlib.Data.Fintype.Prod",
+        "Mathlib.Data.Fintype.Sum",
+        "Mathlib.Data.Fin.Basic"
+      ]
+    },
+    {
+      "mod": "Mathlib.Data.Complex.Basic",
+      "state": "actual object terminal",
+      "object_sha": "pinned standard"
+    },
+    {
+      "mod": "Mathlib.Algebra.CharZero.Infinite",
+      "state": "actual object terminal",
+      "object_sha": "pinned standard"
+    },
+    {
+      "mod": "Mathlib.Algebra.MvPolynomial.Eval",
+      "state": "actual object terminal",
+      "object_sha": "pinned standard"
+    },
+    {
+      "mod": "Mathlib.LinearAlgebra.Matrix.ToLin",
+      "state": "actual object terminal",
+      "object_sha": "pinned standard"
+    },
+    {
+      "mod": "FBSameMarkedPolynomials2039",
+      "state": "source-only pending",
+      "sha": "425d44d1abfae262ad1bc65aeda73958d0fc91edbf5cccc4d5f346670a079217",
+      "imports": [
+        "FBSameMarkedLayout2039",
+        "Mathlib.Data.Complex.Basic",
+        "Mathlib.Algebra.CharZero.Infinite",
+        "Mathlib.Algebra.MvPolynomial.Eval",
+        "Mathlib.LinearAlgebra.Matrix.ToLin"
+      ]
+    },
+    {
+      "mod": "Mathlib.Tactic.Ring",
+      "state": "actual object terminal",
+      "object_sha": "pinned standard"
+    },
+    {
+      "mod": "FBSameMarkedSlotSpanV2_2039",
+      "state": "source-only pending",
+      "sha": "5c1ad7c2fc9cd7159f74800a20eafa0f70d04df8cc04794224e1d0b597d95480",
+      "imports": [
+        "FBSameMarkedPolynomials2039",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "mod": "FBSameMarkedAuxTargetV2_2039",
+      "state": "source-only pending",
+      "sha": "b941ecb4d82a9d46e89c872ded18e84583e7c4ec7f68c0ade4eb6488c501dc2b",
+      "imports": [
+        "FBSameMarkedSlotSpanV2_2039"
+      ]
+    },
+    {
+      "mod": "FBCommonPolynomialSurjV3",
+      "state": "actual object terminal",
+      "object_sha": "7f3f2dd48fefd2538aa850a5e843e6c110a1fbde7a12474f4c54e72b6faf5963"
+    },
+    {
+      "mod": "FBSameMarkedCommonV2_2039",
+      "state": "source-only pending",
+      "sha": "75f7379ef852bf2f2069a4a6373cc1362c1ad03efc4ab4122b924ff633f7a479",
+      "imports": [
+        "FBSameMarkedAuxTargetV2_2039",
+        "FBCommonPolynomialSurjV3"
+      ]
+    },
+    {
+      "mod": "FBSameMarkedRowEquivV2_2039",
+      "state": "source-only pending",
+      "sha": "0d0aeb0fc6d1d5e40b355f0650414d6e847b5fdabc26babd1c862e3786d08905",
+      "imports": [
+        "FBSameMarkedLayout2039"
+      ]
+    },
+    {
+      "mod": "QRGroupedRowEliminationV3_2039",
+      "state": "actual object terminal",
+      "object_sha": "044e9fa64d7daec8ee7b458149c3acf95c7351abca1599c01b64851d0d1637ec"
+    },
+    {
+      "mod": "FBSameMarkedGroupAlgebraV2_2039",
+      "state": "source-only pending",
+      "sha": "d1c6b77f6fa25ccd844ab0581ce075b86904dc1ed3fa3955241076177ae49c39",
+      "imports": [
+        "QRGroupedRowEliminationV3_2039",
+        "Mathlib.LinearAlgebra.Matrix.ToLin"
+      ]
+    },
+    {
+      "mod": "FBSameMarkedActualMatrixV2_2039",
+      "state": "source-only pending",
+      "sha": "da86d923871cd86d0b6ff8e6c7a955b1312dcc7b9cd7711b84139fcb0ab8c6e2",
+      "imports": [
+        "FBSameMarkedPolynomials2039",
+        "FBSameMarkedRowEquivV2_2039",
+        "FBSameMarkedGroupAlgebraV2_2039"
+      ]
+    },
+    {
+      "mod": "FBSameMarkedActualOntoV2_2039",
+      "state": "source-only pending",
+      "sha": "76576b4fb52999532ac49ed7563d7fb29fb8310a297e93332a8c21e5b89c38d8",
+      "imports": [
+        "FBSameMarkedCommonV2_2039",
+        "FBSameMarkedActualMatrixV2_2039"
+      ]
+    },
+    {
+      "mod": "FBSameMarked25Layout2039",
+      "state": "source-only pending",
+      "sha": "ee4c460bc88cb879c60e6c58ebecd0af834905f3901f8e76da1b405af53117c4",
+      "imports": [
+        "FBSameMarkedLayout2039"
+      ]
+    },
+    {
+      "mod": "Mathlib.Logic.Equiv.Fin.Basic",
+      "state": "actual object terminal",
+      "object_sha": "pinned standard"
+    },
+    {
+      "mod": "FBSameMarkedFlattenV2_2039",
+      "state": "source-only pending",
+      "sha": "38749f156e23cd380604e080dc69bd43b98c94f3b685db913b3f8a7d16631224",
+      "imports": [
+        "Mathlib.Logic.Equiv.Fin.Basic"
+      ]
+    },
+    {
+      "mod": "FBV4LocalOriginalTemplateV5_2039",
+      "state": "actual object terminal",
+      "object_sha": "b864367ce4a28befb2744ca20701e2240b1a3fe6a8dcf44e267766e30a465c11"
+    },
+    {
+      "mod": "FBV4SubfamilyIntoFullLocal",
+      "state": "actual object terminal",
+      "object_sha": "8b889fa67afc1e372d1329bc590b09acd7ae9a2a7019b30cc665c52cf00d8e79"
+    },
+    {
+      "mod": "FBV4SameMarkedStructural0V2_2039",
+      "state": "source-only pending",
+      "sha": "84d42f66dbb477c495260fd93568258ca7f691219da36dd148a5bad9d2c018d9",
+      "imports": [
+        "FBSameMarkedActualOntoV2_2039",
+        "FBSameMarked25Layout2039",
+        "FBSameMarkedFlattenV2_2039",
+        "FBV4LocalOriginalTemplateV5_2039",
+        "FBV4SubfamilyIntoFullLocal"
+      ]
+    },
+    {
+      "mod": "FBSameMarked27Layout2039",
+      "state": "source-only pending",
+      "sha": "7d422a30aa5eddd5e3f04b8c7b0e691754572e36e3b891568cfe5df28f5963be",
+      "imports": [
+        "FBSameMarkedLayout2039"
+      ]
+    },
+    {
+      "mod": "FBV4SameMarkedStructural8V2_2039",
+      "state": "source-only pending",
+      "sha": "f01532f36ecbdee4e5a20fb2c0c48b79bbc831695baa8f4f253433f812afed43",
+      "imports": [
+        "FBSameMarkedActualOntoV2_2039",
+        "FBSameMarked27Layout2039",
+        "FBSameMarkedFlattenV2_2039",
+        "FBV4LocalOriginalTemplateV5_2039",
+        "FBV4SubfamilyIntoFullLocal"
+      ]
+    }
+  ]
+}
