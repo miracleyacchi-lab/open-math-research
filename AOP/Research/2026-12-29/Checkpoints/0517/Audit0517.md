@@ -1,0 +1,5 @@
+# Independent scope audit
+
+PASS p=1,u=0 gate removal: no nonglobal row targets, row type only global; no forbidden local singleton support. Global-row/local-col v(q−1)≥q for v=C−1≥3 and q≥2. Both-global case extra local target rank remains. Repeat under BOTH signs' literal gates. No u≥1 claim.
+
+PASS Cauchy one-mode decrement under stated strict x-margin and 1≤δ≤d. Original Wronski rank incidence unchanged except c1=c+1. Variance z+v≥θ via sum of squared integer differences (sum over pairs divided M). Row and image feasibility yield A>0, θ≤x. Both F expressions verified; if d≥mθ, substitute image lower bound to obtain F≥d/m−δ/m≥0; if d<mθ and Tθ≥1, variance gives strict F>0, else row inequality gives F≥ z+(mθ/d)(v+(d/θ−r)A−δ/m)≥θ−δθ/d≥0. Projective incidence has −1. One real pure simple marker fiber cuts L1 by generic w⊥, so evaluation on old coker injective. Reserve coefficient-plane V vs marker eval plane U still requires actual joint transversality; two separate injectivities insufficient. No physical full coupling or universal result; mathematical only.

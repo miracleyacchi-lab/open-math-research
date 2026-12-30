@@ -1,3 +1,3 @@
-# Checkpoint 0516
+# Checkpoint 0517
 
-### 0516 — FINAL scoped actual off-diagonal fractional packet and repetition (ALL sufficiently large integer macro dimensions on fixed ratio under both-sign H_g,L_g gates); FINAL actual binary-last odd κ=1 lower via nonbirational direction graph, under reduced pure independence/M0>L. Independent mathematical scope audit PASS, not Lean, universal conjecture remains open.
+### 0517 — FINAL off-diagonal packet p=1,u=0 highly skew ratio extension under both sign gates; FINAL exact Cauchy one-mode decrement with a genuine single simple fiber filling small δ marker cokernel under stated margin. Reserve pairing remains open. Independent math audit PASS, no Lean.

@@ -150,3 +150,7 @@ e44cb0a183ae433784459f02fd4cc131934e124c
 - 0515 65d9c0bcbfa51e02c3ec4288325d6f57ca3aa317 16/16 exact; 0516 
 ### 0516 — FINAL scoped actual off-diagonal fractional packet and repetition (ALL sufficiently large integer macro dimensions on fixed ratio under both-sign H_g,L_g gates); FINAL actual binary-last odd κ=1 lower via nonbirational direction graph, under reduced pure independence/M0>L. Independent mathematical scope audit PASS, not Lean, universal conjecture remains open.
 
+
+- 0516 e6e6ca39a32755509aa117960dadb9b4ad006e49 20/20 exact; 0517 
+### 0517 — FINAL off-diagonal packet p=1,u=0 highly skew ratio extension under both sign gates; FINAL exact Cauchy one-mode decrement with a genuine single simple fiber filling small δ marker cokernel under stated margin. Reserve pairing remains open. Independent math audit PASS, no Lean.
+
