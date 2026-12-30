@@ -1,0 +1,88 @@
+{
+  "status": "SOURCE ONLY exact entire W13\u00d714 early rank band [92,104] using three actual paid records, old Hard/Flow sound prefix, actual necessary guards, empty DP lookup. No numerical eval/run/new covered band or whole-width claim.",
+  "width": [
+    13,
+    14
+  ],
+  "ranks": [
+    92,
+    104
+  ],
+  "rank_count": 13,
+  "actual_full_necessary_rank_range": [
+    92,
+    139
+  ],
+  "actual_paid_roots": [
+    "RectangularH3.DotFiniteNarrow2039.FA1314Color1002039.paid1002039",
+    "RectangularH3.DotFiniteNarrow2039.faFirstGroupPaidRecord2039",
+    "RectangularH3.DotFiniteNarrow2039.FA1314FastGroup1032039.paid1032039"
+  ],
+  "paid_literal_key_ranks": [
+    100,
+    101,
+    103
+  ],
+  "original_old_prefix": "formerOldCheckA2039 [] (actual Hard/Flow)",
+  "noDP": "fun _=>none, conservative no prior DP witness eval",
+  "accepted_dependencies": [
+    {
+      "dir": "h3-dot-integration-verified/fa-first-selected-scalar-group-paid-records-2039-v1",
+      "manifest": "FIRST-SELECTED-PAID-RECORDS-ACCEPTED.sha256",
+      "manifest_sha256": "34c56ebe085bb8f87b0094680a7cea13580e754d967a44dc70626c00dc323ecc",
+      "modules": [
+        "FAFirstSelectedScalarGroupPaidRecords2039",
+        "FAFirstSelectedScalarGroupPaidRecordsTypeAudit2039"
+      ]
+    },
+    {
+      "dir": "h3-dot-integration-verified/fa1314-fast-group103-paid-2039-v1",
+      "manifest": "FAST-GROUP103-PAID-ACCEPTED.sha256",
+      "manifest_sha256": "9d8696dc8108d7fa08f3ed08999d41c599cd2f739148df4d6354fccf50bdae54",
+      "modules": [
+        "FASelectedFast1314GroupRow103Paid2039",
+        "FASelectedFast1314GroupRow103PaidTypeAudit2039"
+      ]
+    },
+    {
+      "dir": "h3-dot-integration-verified/fa1314-color100-paid-2039-v1",
+      "manifest": "COLOR100-PAID-ACCEPTED.sha256",
+      "manifest_sha256": "a4d70b6d66bd7d065c726e01c7f487b5a58dde12c738a9e5042fb0622b3cae90",
+      "modules": [
+        "FASelected1314ColorRow100Paid2039",
+        "FASelected1314ColorRow100PaidTypeAudit2039"
+      ]
+    },
+    {
+      "dir": "h3-dot-integration-verified/fa-direct-delta-selected-stage001-2039-v1",
+      "manifest": "UNIFORM-STAGE-ACCEPTED.sha256",
+      "manifest_sha256": "18544836c7c7d6bf28cab38ce5b3758475b9ee2155629b6333ea33c44210a879",
+      "modules": []
+    },
+    {
+      "dir": "h3-dot-integration-verified/fa-fast-aggregate-selected-stage001-2039-v1",
+      "manifest": "UNIFORM-STAGE-ACCEPTED.sha256",
+      "manifest_sha256": "d7ee366ab6fdb521beda5b4af6a8d10fd5ef7a46393d221b0d0ab828f9154d07",
+      "modules": []
+    },
+    {
+      "dir": "h3-dot-integration-verified/fa-color-delta-selected-stage001-2039-v1",
+      "manifest": "UNIFORM-STAGE-ACCEPTED.sha256",
+      "manifest_sha256": "9af9e9a37992f9d9b7592a4072fb509de8efb996828ebbef59a67d55696c0a16",
+      "modules": []
+    }
+  ],
+  "rank_band_manifest_sha256": "61079e4b5ccfbfd76f89ddb4bc9efb8c5ef29a264c5ddde42d8c13aa18c48797",
+  "target_cover_fqn": "RectangularH3.DotFiniteNarrow2039.FA1314EarlyRankBand2039.earlyRankBandCover2039",
+  "source_pins": {
+    "FASelected1314EarlyRankBand2039.lean": "fbe34219aa1aae53016ebe4534df597e200013c6f1d74de3f1b0553c4c09ca01",
+    "FASelected1314EarlyRankBandTypeAudit2039.lean": "eddd0e0877e0d90dda3b2fafa907cf7c25a0db51dfbe73514eb2a55ea1e738f7"
+  },
+  "runner_sha256": "dd95df28711ce0b9245b8bee3f1cddb77245d8646393725cf6b748d7f7f129ce",
+  "resource": {
+    "cap_mib": 4800,
+    "min_mem_kib": 6815744,
+    "min_disk_bytes": 1717986918,
+    "stop_first": true
+  }
+}
