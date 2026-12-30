@@ -1,0 +1,11 @@
+@finiteBalancedHallTest_iff : ∀ {I : Type u_1} [inst : Fintype I] (m d j : ℕ) (u v : I → ℕ),
+  finiteBalancedHallTest m d j u v ↔ balancedHallTest m d j u v
+autoHallRowsTest_sound : ∀ (a n E j : ℕ),
+  autoHallRowsTest a n E j → HallRows a j E 0 (autoQ n E j) (autoP n j) (autoU a n E j) (autoV a n E j)
+autoHallRowsDecidable : (a n E j : ℕ) → Decidable (autoHallRowsTest a n E j)
+autoHallRowsCheck_sound : ∀ (a n E j : ℕ),
+  autoHallRowsCheck a n E j = true → HallRows a j E 0 (autoQ n E j) (autoP n j) (autoU a n E j) (autoV a n E j)
+'RectangularH3.DotFBWeighted.finiteBalancedHallTest_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.DotFBWeighted.autoHallRowsTest_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.DotFBWeighted.autoHallRowsDecidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.DotFBWeighted.autoHallRowsCheck_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
