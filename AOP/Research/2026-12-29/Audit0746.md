@@ -1,0 +1,7 @@
+# Root independent mathematical audit 0746
+
+PASS LANDMARK varying m≤a≤b all growing, growing x linear; exact α≠1,2x/a<α,1<α+2x/S1<1.5,x<b strict margins. Even main q_i via true modulo2d parity sum/net, underoccupied n_i<d genuine static whole A2 fibers fill actual missing last coordinate slots, leftover actual I′=Ω(bd) and accepted rank2/3 greedy. Actual donor-target eligible labels greedy O(d), true inactive q_j<b fractional margin with m growing physical mate slabs o(b), receiver variable group actual. Exact period assembly. Corollary high aspect c≥(8/3+ε)mb with growing x, no compact varying m/smaller aspect yet.
+
+PASS LANDMARK both reserve extreme gates now all u≥1,c≥p0+2, no P-width dependence, true final A wholly reserve. Common ζ outside finite owner spans+z, f0 private extended diagonal graph projection J and disjoint E_i, fu actual γ0 annihilator graph with D projection S+K1, true final E_out. No equal-base eval needed. Universal lower a0=p0,k,c gives explicit target family exact A_base inequality. c=p0+1 extreme pending; no full AOP.
+
+PASS h0 C=P≥3,u=P−1,v0,C−1 upper exact compatible eventual boundary: hidden line every foreign coeff nonzero, actual accepted scalar append support and FREE kill, sparse base graph, extra actual beta to retained FREE label at noFREE LL standalone with selected high scalar zero; irreducible linear bundle ordinary full at beta=0 witness and d_g/LL2 nonzero open. Fixed true J0 preimages, external high one level, actual global Schur. No lower/universal/Lean.

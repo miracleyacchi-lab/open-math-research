@@ -528,3 +528,5 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 ### 0744 — Actual pooled mixed moment boundary capacity, true shared donor Grassmann planes and exact bundle Hall across literal pairs, under explicit per-shape and high-data gates. No blanket positive-half or numeric B.
 
 ### 0745 — LANDMARK all adjacent remainder signs/perfect through higher intrinsic s≤d/2 (d≥40,a≥162), actual paired packing/one split shared C geometry, no room/divisibility. Mandatory shared j1 endpoint numeric correction >1.22k. Larger s and global AOP remain.
+
+### 0746 — LANDMARK varying retained m high aspect growing x c≥(8/3+ε)mb under exact linear margin; reserve-only final eval solves both extreme gates all u≥1,c≥p0+2; h0 hidden upper C=P boundary. All exact scopes, no full AOP/Lean.
