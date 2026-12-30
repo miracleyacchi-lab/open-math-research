@@ -98,3 +98,7 @@ e44cb0a183ae433784459f02fd4cc131934e124c
 - 0502 6257556a5d419df5de838e91b02756d7e2c31608 20/20 exact; 0503 
 ### 0503 — FINAL both-negative s>g shared-bottom half true floor two-band actual bad capture removes one-band v cap; v≥F no spare Δ gate, 0<v<F Δ≥d0(v+1), d0>0,h/G→ρ>2 and literal half gates. Positive-linear Δ covered in that category; bounded insufficient room remains. PASS PARTIAL actual local length-C single-target LH/one stationary occupied LL cycle exact square transverse detector, no global bounded-count graph/selector theorem. Independent root audits. No universal AOP/Lean.
 
+
+- 0503 75c66124f2c38198ecb13d7e071887b8f9e5ea04 20/20 exact; 0504 
+### 0504 LANDMARK — FINAL EVERY normalized fixed-core D<C pair, ARBITRARY C≥4,P,Q≥C+1,P+Q=M, eventual all ranks. Symbolic exact positive baseline parity/LL allocation, both-sided actual switched reserve projection with MANDATORY 0502 corrected proof, universal lower signed window and explicit threshold independently audited; u0 prior0499. No finite arithmetic diagnostic used; D≥C arbitrary remains, no universal AOP/Lean.
+

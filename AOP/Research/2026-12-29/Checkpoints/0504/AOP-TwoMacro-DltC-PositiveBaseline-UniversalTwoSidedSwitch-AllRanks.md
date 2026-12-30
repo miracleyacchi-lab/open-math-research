@@ -1,0 +1,83 @@
+# All normalized D<C seams with u,v≥1: symbolic residue, two-sided switched-reserve theorem
+
+This extends the u=0 proof AOP-TwoMacro-DltC-UZero-UniversalSkew-SwitchedReserve-AllRanks to every other D<C case with C≥4. The proof uses the actual same-color switch theorem, its MANDATORY deleted-target-projection/LL correction (no imposed deleted-row zeros), and the partial-position extension. Exact arithmetic below is symbolic, not inferred from enumeration. Independent review requested, especially two-sided actual common chart and parity/private allocation. No D≥C general claim.
+
+Notation: genuine fixed Segre core of projective dimension C+1, ambient M=P+Q, P≤Q, P,Q≥C+1, λ=ceil(CPQ/M)−1, D=CPQ−λM, 0<D<C. A=P−1,B=Q−1. Common baseline u=floor(λ/Q), v=floor(λ/P), u+v=C−1, H=λ−uQ,L=λ−vP, 0<H<Q,0<L<P. Assume u≥1 hence v≥u and v≥2. Set Δ_A=Q−H, Δ_B=P−L. Identities
+ HP+LQ=PQ−D,
+ P≤H+L≤Q−1,
+ Δ_A≥2, Δ_B≥1.
+The middle follows comparing HP+LQ with (H+L)P and (H+L)Q, using D<Q and H/Q+L/P<1; Δ_A≥2 because LQ=Δ_A P−D and Δ_A=1 would give LQ<P≤Q. H,L cannot both equal1 (then D=PQ−P−Q≥C at P,Q≥C+1,C≥4). Also:
+ H=1 ⇒ Δ_B Q=P+D<2Q ⇒ Δ_B=1, Q=P+D, L=A.
+ L=1 ⇒ Δ_A=(Q+D)/P<Q/2 ⇒ H>Δ_A
+ (since 2D<(P−2)Q for P≥C+1≥5).
+All floor claims and positivity as prior.
+
+## 1. Choose balanced residual profiles with exact extra counts
+
+Choose nonnegative a,b with a+b=C−1 and
+ a≤Δ_B−1−1_{L=1},
+ b≤Δ_A−1−1_{H=1}.
+These caps nonnegative (if L1 then Δ_B=P−1, if H1 then Δ_A=Q−1). Their sum is Δ_A+Δ_B−2−1_{L=1}−1_{H=1}≥P−2≥C−1 because H+L≤Q−1 and not both1. Thus choose e.g. a=max(0,C−1−b_cap), b=C−1−a. Put x_R=L+a, x_C=H+b, with 1≤x_R≤A,1≤x_C≤B. Initial low-row mixed capacities: v+1 on x_R sources, v on the others. Initial low-col capacities: u+1 on x_C, u on others. These are between 0 and C−1 (u,v≥1). Totals
+ R_R=vA+x_R, R_C=uB+x_C,
+ R_R+R_C=(vP+uQ−(C−1))+(H+L+C−1)=2λ.
+Actual assigned high counts h_R(j)=C−1−k_R(j), h_C(i)=C−1−k_C(i) nested profiles.
+
+We will alter some capacities in PAIRS preserving each side's total, in order to pack singleton LL slots. After alterations still
+ v−1≤k_R≤v+2, u−1≤k_C≤u+2,
+ 0≤k_R,k_C≤C−1,
+ H−1+k_R−v in [0,B], L−1+k_C−u in [0,A].
+Min v−1 used only if H≥2, min u−1 only if L≥2; max v+2 used only if Δ_A≥2,u≥2; max u+2 only if Δ_B≥2,v≥2. Also each side's final max increment ε_R=max k_R−v and ε_C=max k_C−u is 1 or2 (there were positive increments, and conversion never removes all maxima to below base+1).
+
+## 2. Exact parity tuning, no unresolved integer feasibility
+
+Let O_R,O_C counts odd capacities. Their difference is even since total 2λ. Pairing opposite singleton labels uses min(O_R,O_C); residual same-side pair counts are max(0,(O_R−O_C)/2) and max(0,(O_C−O_R)/2). Need these ≤ L and H respectively (FREE group capacities). If already true make no alteration. Otherwise at most ONE side is excessive.
+
+Suppose O_R−O_C>2L, write m=(O_R−O_C−2L)/2>0. Three cases:
+(1) v odd: odd row capacities are precisely base v. Convert m disjoint pairs v,v → v−1,v+1 (both even). There are at least 2m base odd entries by definition. H≥2: otherwise H1 gives L=A, so O_R≤A=L and no excess. Hence min v−1 allowed. Max v+1 remains. Row odd decreases by 2m, final row excess exactly2L.
+(2) v even,u≥2: odd row capacities are increments v+1. Convert m disjoint pairs v+1,v+1→v,v+2 (both even). Local max allowed since Δ_A≥2 and u≥2. Exact total and parity correction.
+(3) v even,u=1: v=C−2≥2, cannot increase row max to v+2. Instead increase col odd by converting m disjoint pairs of its even increment 2,2→1,3. Indeed initial O_R=x_R, O_C=B−x_C, hence 2m=H−L+C−1−B=C−1−L−(B−H)>0. This implies L≤C−2 ⇒ Δ_B≥3; col 3 allowed by Δ_B and C−1≥3. Moreover 2m≤C−1−L≤H−2 from H+L≥P≥C+1, so there are at least 2m col increment entries x_C≥H. This leaves row excess exactly2L, no col same-side excess. There are exactly m col entries of capacity3, each needs two slot offsets (one exclusive + singleton) although normal quota u=1. Reserve ONE extra FREE col offset per such source, using its singleton's OPPOSITE-paired offset. These are distinct, m≤H−1; in fact H≥2m+2. No other normal quota overflow.
+
+Suppose O_C−O_R>2H, write m=(O_C−O_R−2H)/2>0. Three mirror cases:
+(4) u odd: odd col capacities are base u. Convert m pairs u,u→u−1,u+1. L≥2: if L1 then O_C=B−x_C≤B−H=Δ_A−1<H, impossible excess. Min allowed. Col odd decreases by2m.
+(5) u even and Δ_B≥2: odd col entries are increments u+1. Convert m pairs u+1,u+1→u,u+2. Here u≥2,v≥u≥2, max allowed. No quota overflow.
+(6) u even and Δ_B=1 (so L=A,a=0): cannot use u+2. If v even, O_R=x_R=A and O_C=x_C≤H+C−1, difference≤H because A≥C, so no excess. Thus v odd, row increments v+1 all A even. Increase row odd by converting m pairs v+1,v+1→v,v+2. Here O_R=0,O_C=H+C−1, 2m=C−1−H≤A=x_R, max allowed by Δ_A≥2,u≥2. No overflow.
+
+All cases preserve profile bounds §1. Except (3), per-source SLOT demand ceil(capacity/2)≤v or u: v≥2 implies ceil((v+2)/2)≤v; u≥2 similarly, u=1 without case3 max2. Case3 exact one overflow per capacity3 col source already reserved in global free. Same-side singleton excess now within L/H. No hidden formal search.
+
+## 3. LL actual cyclic offset allocation and normal baseline alignment
+
+Form one offset slot for each exclusive pair from each source (floor(capacity/2)), pair odd singletons across orientations first, then remaining same-side singletons. Total λ offsets, each supplies two LL target rows. Mark all same-side shared offsets FREE on that orientation; distinct opposite singletons may each be private in their own orientation. In case3 mark the m special capacity3 col singleton offsets FREE on col side (paired opposite, distinct, no col same-side excess). These free requirements fit L/H by §2, and H≥2m+2 leaves additional col free room. All other sole-owner/opposite slot counts fit own private quota.
+
+Choose side for offset0: if L≥2 choose ROW side, otherwise H≥2 choose COL side (not both1). On the chosen side select one same-side shared pair slot if any, else an exclusive slot; in either case it is side-only. If choosing an exclusive consumes an additional free offset, there is room: without same-side excess this side has zero required free except case3 col m≤H−1. An exclusive exists on either side if needed: row capacities min≥2 (v even cannot reduce to v−1, v odd≥3), col total mean u+x_C/B>u≥1 so some capacity≥2. Put 0 in chosen side FREE; on other side no owner there, put 0 in that side's BRIDGE private list (u,v positive). At least one NONZERO free label on each side remains, since own0 side free count≥2 and other side all free nonzero.
+
+Assign all actual used offsets not marked free to the respective owner's normal private row/col list; each source at most v/u by §2 and shared same-side only FREE. Fill normal lists to quota from not-reserved unused offsets, then bridge private to v/u (including 0 on unowned side), fill remaining free to L/H. Exact counts Av+v+L=λ, Bu+u+H=λ. Distinct within each orientation; every LL source uses only its own private or free group, never bridge-private. All mixed high assigned groups in the opposite orientation at the opposite endpoint, so no LL forbidden mixed labels as in actual migrated chain (unlike ordinary one-hole private profiles). Rank is actual prior LL slots (exclusive, shared same and opposite). Same-color switches with distinct reserves do not alter the low row/col degrees and label intersections required for this proof: same-side source foreign row/col lists remain disjoint except common low pool; opposite A/B mixed source lists disjoint, no direct A-B high cross other than original bridge e (not mixed). Each new owner lives in its own physical row and col.
+
+Endpoint A nested high-test counts h_C, c_A=min h_C=v−ε_C, m_A=max h_C≤v+1. Endpoint B c_B=u−ε_R,m_B≤u+1. Original cross specials total c_A+1+c_B+1=C+1−ε_C−ε_R≤C−1, hence onto with genuine K_C. Assign all actual normal private offset labels exactly as baseline groups in their opposite slab and ALL reserves. All normal labels exclude own0; cross original outputs into endpoint ordinary baseline identically zero. Choose nested mixed high group labels out of bridge+free besides0; A full extra count K_A=L+v−1−m_A≥0, B K_B=H+u−1−m_B≥0 by min capacities. If A needs switched repair, choose β0 global free NONZERO; if K_A>0 reserve β0 outside all mixed group labels (there is room v+L−2≥m_A), so full extra. If K_A=0 make β0 last of m_A nested groups; it is then a partial group provided at least one regular target there (proved below), allowed exactly rows with positive col-type target count. No own0 or original wholly mixed special there. B mirror choose α0 global free NONZERO. If no repair on a side no reserved label needed. All original cross special directions available via bridge/private/free in opposite slab. Mixed assigned group maxima/counts as actual physical nested theorem.
+
+## 4. Both endpoint overloads and switched overlap assignment
+
+Endpoint A col-type regular counts per nonbridge row b_i=L+v−1−h_C(i)=L−1+k_C(i)−u, bridge b_*=L−1+ε_C. Uniform H row-type groups per A high col. All 0≤b_i≤A. Exact scalar excess over QA:
+ z_A'=H A+Σb_i−QA=R_C−λ+C−1−D−c_A=b−D+ε_C.
+Take z_A=max(0,z_A'). Mirror B has row-type counts H−1+k_R(j)−v at nonbridge high cols, bridge H−1+ε_R, uniform L col-type per B high row; excess z_B'=a−D+ε_R, z_B=max(0,z_B'). From a,b caps, D≥1 and ε≤2:
+ 0≤z_A≤Δ_A−1_{H=1}, 0≤z_B≤Δ_B−1_{L=1}.
+If no excess on a side, actual old asymmetric slab row-full (its extra-group count max allowed b_i≤A, respectively ≤B). If overloaded, use switch allocation on that side. For A cyclic balanced col-edge candidates b_i per row, counts per col c_j floor/ceil of Σb_i/A=Δ_A+z_A/A. Row candidates include all complement plus e_j=c_j−Δ_A≥0 overlaps in each col. Every col actually needing overlap has c_j≥Δ_A+1≥z_A+1. Greedy choose total z_A distinct NONBRIDGE rows (exclude prior overlap rows and bridge), possible. If β0 full, assign it to overlap in each selected row. Full allowed rows remaining Q−z_A≥2: z_A≤Q−H, and if H1 the extra cap z_A≤Q−H−1. If β0 partial (K_A=0), then min b_i=0 with profiles k−u between −1 and2. In the actual parity construction, either L=1 (min k=u, max ≤u+2) or L=2 (min k=u−1, ONLY odd-base reduction, max u+1). Thus all b_i≤2 and every candidate row positive has β0 allowed. Σb_i=Δ_A A+z_A and b_*≤2; number positive nonbridge rows ≥ceil((Δ_A A+z_A−2)/2)≥z_A+1, using A≥4 and Δ_A≥z_A≥1. Hence ≥2 allowed rows including bridge remain after z_A deletions. β0 indeed partial, not wholly mixed. Other nested partial groups each allow nonbridge max-capacity source + bridge. Assign each overlap's row-type label distinct in its col from global FREE H labels, then remaining actual labels bijectively to remaining candidates. Each switch deletes two regular target positions, one at its β0 row, one row-type group at its col; selected remainder edges disjoint and rank square QA−z_A by actual arbitrary-hole projected lemma.
+
+Mirror B: cyclic row candidates of each high col, balance per B row; excess-positive row has at least Δ_B+1≥z_B+1 candidates, choose overlaps at distinct NONBRIDGE high cols. α0 full or partial support analogous (B≥4; extra cap if L1 ensures full support ≥2 after deletions). One distinct spare complete block per overlap, switch exactly same row/col colors, normal/nonbridge coordinates. No overlap of spare blocks across endpoints. Original bridge row of A and bridge col of B untouched. New graph degrees and unique neighbor colors preserved exactly. All physical scalar lemma disjoint-label hypotheses as previous switch theorem.
+
+## 5. Actual two-sided switch theorem (mandatory projection correction retained)
+
+The physical proof of same-color double-switch reserve repair works with BOTH endpoint A and endpoint B switched as above. Each new switch has two actual cross K_C owners consuming C−1 uniquely assigned ordinary baseline tests into the missing-color high-target positions of their endpoint and reserve. Residual scalar1 each. No extra original cross special obligations; original e row/col label lists unchanged. Baseline ordinary preimages FIRST, then original e special preimage, then mixed assigned/LL and projected regular endpoints. All local baseline tests and scalar hyperplane/tree ranks remain exact generic actual geometry, not independent fictitious matrices. At A/B mixed-assigned scalar outputs impose only original partial-group zero restrictions (A col-oriented, B row-oriented, not LL own). **Neither endpoint imposes permanent zeros at deleted regular targets**; use projected regular target rank lemma on the retained rows, as mandatory correction. Thus all LL own variables fully available, existing mixed and LL slot rank opens intersect with projected regular endpoint rank opens.
+
+For every switch take its two independent designated extra motion variables in its SPARE physical row and col, giving arbitrary scalar at exactly its assigned deleted REGULAR endpoint target position. The mirrored switch at B works identically with row/col reversed. Here chosen β0/α0 may be a partially mixed group elsewhere, but designated target position is regular (not mixed-assigned), so its direct contribution to endpoint is only that target, never mixed/LL or original special. Extra variables change no baseline, source residual line, regular endpoint matrix or any mixed/LL row equation. Other designated variables in other switches belong distinct spare packets, no shared orientation conflict. Their other outputs are only inside their OWN spare internal transfer, solved last. Cross labels of A and B switches remain separate, so no direct opposite-endpoint output from these designated motions. All ordinary other-motion cross spills are fixed terms.
+
+For arbitrary switched scalar residuals after fixed baseline/special preimages, cancel true mixed-assigned and LL outputs by actual fixed right inverses. Their homogeneous RHS maps independent of ALL designated extra repair variables. Then cancel projected REGULAR endpoint A and B outputs via their actual fixed onto right inverses; any spill into deleted targets is another FIXED correction. No deleted-row zero constraints. Therefore the combined EFFECTIVE deleted matrix of size 2(z_A+z_B) is fixed plus independent diagonal scalars in their distinct deleted targets/input columns. Highest product monomial nonzero ⇒ onto. Simultaneously each reserve internal grid has one hole with physical crossed dummy row/col; uniform H,L extra groups, actual source PQ−1≥PQ−D=target, row-full by audited punctured theorem. This is nonempty generic open in same chart, no shared repair variable frozen: projected endpoint rank/mixed+LL independent of these repair directions, effective deleted determinant nonzero in them, all reserve rank opens intersect. Finally correct each reserve's remaining RHS using its internal onto transfer, which cannot reach other endpoints' high-target/LL cells (moves only toward low axes). Thus true upper full rank. Both-sided repair creates no circularity; different reserves and fixed linear corrections are essential. Extra complete packets append as before.
+
+## 6. Universal lower and exact critical threshold
+
+For ANY D<C pair here, lower λ'=λ+1 has X'=(λ'−1)(A+B)−CAB=CM−C−D−2λ>0, since 2λ<2CPQ/M≤CM/2. Signed window [X'−(M+C−D),X']. Let Nmax=(C−1)(A+B); Nmax−(X'−(M+C−D))=2+2λ>0. If X'≥Nmax select h_R=h_C=C−1. Otherwise take any monotone path of h_R,h_C from(0,0) to(C−1,C−1) incrementing one coordinate at each step. Predecessor of X' on its nondecreasing values N=h_R A+h_C B gives N≤X', gap <max(A,B)≤Q−1<M+C−D. Hence literal whole lower signed window holds. Bounds h≤C−1≤λ (indeed λ=ceil(CPQ/M)−1≥ceil(C(C+1)/2)−1). Lower individual actual theorem applies at true strict rounding, no D≥C needed.
+
+Upper each deficit component uses k=2+z_A+z_B blocks (two endpoints, exactly one distinct reserve per overlap). λ such components, append t−kλ complete packets. kD>C: if 2D>C immediate k≥2. Otherwise 1≤D≤C/2 and
+ k≥2+(a−D+ε_R)+(b−D+ε_C)≥C+3−2D.
+Concavity D(C+3−2D) on [1,C/2] gives minimum at endpoints C+1,3C/2, both>C. Thus all t≥kλ have Dt>Cλ and λ<g(t)<λ+1. Lower r=PQt−(λ+1), upper r=PQt−λ both proved; actual subset/superset yields every rank. No congruence restrictions.
+
+Together with previous u0 theorem, this gives EVERY D<C normalized fixed-core pair C≥4,P,Q≥C+1,P+Q=M an explicit eventual all-rank proof, conditional on independent acceptance of actual two-sided switch projection argument (its one-sided source amended by mandatory correction). No claim D≥C arbitrary, nonnormalized slopes, small t or general AOP. Exact mathematical review requested; finite arithmetic diagnostic not used as proof.
