@@ -1,0 +1,14 @@
+FAHall2039.arm34_sum_positions (d j p : ℕ) :
+  ∑ v ∈ Finset.range p, FAHall2039.arm34 d j v = if j < p then p - j - 1 + (d - j) else 0
+FAHall2039.arm34_sum_bits (d v m : ℕ) (hm : m ≤ d) :
+  ∑ j ∈ Finset.range m, FAHall2039.arm34 d j v = if v < m then d else m
+FAHall2039.slot34_le (d m start mask v : ℕ) (hm : m ≤ d) : FAHall2039.slot34 d m start mask v ≤ d
+FAHall2039.slot34_total (d m p start mask : ℕ) (hm : m ≤ d) (hp : m ≤ p) :
+  ∑ v ∈ Finset.range p, FAHall2039.slot34 d m start mask v = FAHall2039.selectedWeight34 d m p start mask
+FAHall2039.slot34_complement (d m start mask v : ℕ) (hm : m ≤ d) :
+  d - FAHall2039.slot34 d m start mask v + FAHall2039.slot34 d m start mask v = d
+'FAHall2039.arm34_sum_positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FAHall2039.arm34_sum_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FAHall2039.slot34_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FAHall2039.slot34_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FAHall2039.slot34_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
