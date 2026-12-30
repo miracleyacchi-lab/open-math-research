@@ -1,4 +1,4 @@
-# Checkpoint 0415
+# Checkpoint 0416
 
-### 0415
-FINAL independent tiny-HIGH c=o(S)>0, e=Θ(S) bounded-tree true shared canonical radial residual exterior rank, actual sparse four endpoints etc under literal comparable gates. Growing tiny-LOW still audit. Central strict fixed core actual full LOWER private batch substitute transverse source candidate, root §6 scale spot-check positive, independent full graph/epsilon/companion proof pending; upper not claimed. H3 paused.
+### 0416
+Candidates only: strict central fixed W upper companion actual adaptive detector slots, conditional on full lower multi-scale geometry; three macro full axes plus arbitrary extras synthesis conditional variable comparable lone-binary theorem; skew near-saturation full actual rectangle projection removes common-spare complement gate for near-square (2,d,n,n), no whole rank transfer. Source custody only, no promotion or H3 restart.
