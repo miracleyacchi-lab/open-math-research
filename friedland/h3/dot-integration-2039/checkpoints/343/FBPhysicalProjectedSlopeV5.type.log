@@ -1,0 +1,18 @@
+@actual_physical_record_slope : ∀ {K : Type u_1} {Mark : Type u_2} {R : Type u_3} {B : Type u_4} {A : Type u_5}
+  {D : Type u_6} {O : Type u_7} {Rad : Type u_8} {E : Type u_9} [inst : Field K] [inst_1 : DecidableEq Mark]
+  [inst_2 : Fintype Mark] [inst_3 : Fintype R] [inst_4 : Fintype B] [inst_5 : Fintype A] [inst_6 : Fintype D]
+  [inst_7 : Fintype O] [inst_8 : Fintype Rad] [inst_9 : DecidableEq A] [inst_10 : DecidableEq D]
+  [inst_11 : DecidableEq O] (ax : Mark ⊕ R ≃ A) (bx : Mark ⊕ B ≃ D) (X : O → A → K) (Y : O → D → K) (Xr : Rad → A → K)
+  (Yr : Rad → D → K) (F0 : Matrix E (A × D) K),
+  F0 * (ambientRadial Xr Yr).transpose = 0 →
+    Function.Surjective F0.mulVec →
+      Function.Surjective
+          (ambientPhysicalMatrix X Y Xr Yr (physicalFreeCell ax bx) (physicalPrivateCell ax bx) (physicalOwnerA ax)
+              (physicalOwnerB bx)).mulVec →
+        ∀ (s : Matrix E (PhysicalRecord Mark R B) K),
+          ∃ G l,
+            (∀ (e : E) (i : Mark), G e (physicalFixedCell ax bx i) = 0) ∧
+              (∀ (e : E) (j : PhysicalRecord Mark R B),
+                  G e (physicalRecordCell ax bx j) + (F0 * negativePrivateMotion ax bx l) e j = s e j) ∧
+                G * (ambientRadial X Y).transpose + F0 * (ambientOrdDerivative X Y l).transpose = 0
+'RectangularH3.FBOriginalV24.actual_physical_record_slope' depends on axioms: [propext, Classical.choice, Quot.sound]

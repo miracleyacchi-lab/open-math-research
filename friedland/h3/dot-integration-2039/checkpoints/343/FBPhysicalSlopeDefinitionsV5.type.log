@@ -1,0 +1,36 @@
+@physicalRecordProduct : {K : Type u_1} →
+  {Mark : Type u_2} →
+    {R : Type u_3} →
+      {B : Type u_4} →
+        {A : Type u_5} →
+          {D : Type u_6} →
+            {O : Type u_7} →
+              [Field K] →
+                [DecidableEq Mark] →
+                  Mark ⊕ R ≃ A → Mark ⊕ B ≃ D → (O → A → K) → (O → D → K) → Matrix O (PhysicalRecord Mark R B) K
+'RectangularH3.FBOriginalV24.physicalRecordProduct' depends on axioms: [propext, Quot.sound]
+@physicalOwnerA : {Mark : Type u_1} →
+  {R : Type u_2} → {B : Type u_3} → {A : Type u_4} → Mark ⊕ R ≃ A → PhysicalPrivate Mark R B → A
+'RectangularH3.FBOriginalV24.physicalOwnerA' depends on axioms: [Quot.sound]
+@physicalOwnerB : {Mark : Type u_1} →
+  {R : Type u_2} → {B : Type u_3} → {D : Type u_4} → Mark ⊕ B ≃ D → PhysicalPrivate Mark R B → D
+'RectangularH3.FBOriginalV24.physicalOwnerB' depends on axioms: [Quot.sound]
+@negativePrivateMotion : {K : Type u_1} →
+  {Mark : Type u_2} →
+    {R : Type u_3} →
+      {B : Type u_4} →
+        {A : Type u_5} →
+          {D : Type u_6} →
+            {O : Type u_7} →
+              [Field K] →
+                [DecidableEq Mark] →
+                  [Fintype Mark] →
+                    [Fintype R] →
+                      [Fintype B] →
+                        [DecidableEq A] →
+                          [DecidableEq D] →
+                            Mark ⊕ R ≃ A →
+                              Mark ⊕ B ≃ D →
+                                (AmbientDirection O A D (PhysicalPrivate Mark R B) → K) →
+                                  Matrix (A × D) (PhysicalRecord Mark R B) K
+'RectangularH3.FBOriginalV24.negativePrivateMotion' depends on axioms: [propext, Classical.choice, Quot.sound]

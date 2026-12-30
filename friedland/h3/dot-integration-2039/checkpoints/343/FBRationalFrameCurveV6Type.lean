@@ -1,0 +1,3 @@
+import FBRationalFrameCurveV6
+#check @RectangularH3.FBOriginalV24.rational_frame_curve_coefficients
+#print axioms RectangularH3.FBOriginalV24.rational_frame_curve_coefficients

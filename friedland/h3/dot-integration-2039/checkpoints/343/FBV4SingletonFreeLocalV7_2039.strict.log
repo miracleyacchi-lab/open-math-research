@@ -1,0 +1,24 @@
+FBV4SingletonFreeLocalV7_2039.lean:27:24: error(lean.unknownIdentifier): Unknown constant `Fin.castIso`
+FBV4SingletonFreeLocalV7_2039.lean:38:8: error: 'change' tactic failed, pattern
+  ↑o = ↑i
+is not definitionally equal to target
+  ↑o = ↑(row i)
+FBV4SingletonFreeLocalV7_2039.lean:42:8: error: 'change' tactic failed, pattern
+  ↑o = ↑i
+is not definitionally equal to target
+  ↑o = ↑(row i)
+FBV4SingletonFreeLocalV7_2039.lean:44:20: error: Application type mismatch: The argument
+  fun x => rfl
+has type
+  ∀ (x : ?m.246), ?m.250 x = ?m.250 x
+but is expected to have type
+  ?m.242 = ?m.244
+in the application
+  if_congr eq fun x => rfl
+FBV4SingletonFreeLocalV7_2039.lean:52:2: error: `simp` made no progress
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  function expected
+    (v4localA 6 D * fun i j => T (row i) j) o
+'RectangularH3.FBOriginalV24.v4_local_pair6_free' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

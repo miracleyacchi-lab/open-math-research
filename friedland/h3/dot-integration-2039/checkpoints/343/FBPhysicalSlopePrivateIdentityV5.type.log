@@ -1,0 +1,11 @@
+@physical_private_correction_record : ∀ {K : Type u_1} {Mark : Type u_2} {R : Type u_3} {B : Type u_4} {A : Type u_5}
+  {D : Type u_6} {O : Type u_7} {E : Type u_8} [inst : Field K] [inst_1 : DecidableEq Mark] [inst_2 : Fintype Mark]
+  [inst_3 : Fintype R] [inst_4 : Fintype B] [inst_5 : Fintype A] [inst_6 : Fintype D] [inst_7 : DecidableEq A]
+  [inst_8 : DecidableEq D] (ax : Mark ⊕ R ≃ A) (bx : Mark ⊕ B ≃ D) (X : O → A → K) (Y : O → D → K)
+  (F0 : Matrix E (A × D) K) (l : AmbientDirection O A D (PhysicalPrivate Mark R B) → K),
+  -(F0 * negativePrivateMotion ax bx l) * (physicalRecordProduct ax bx X Y).transpose =
+    F0 * (ambientPrivateDerivative (physicalOwnerA ax) (physicalOwnerB bx) l).transpose *
+      (ambientPrivateProduct X Y (physicalPrivateCell ax bx)).transpose
+'RectangularH3.FBOriginalV24.physical_private_correction_record' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

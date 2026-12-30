@@ -1,0 +1,130 @@
+FBV4Pair02LocalBridgeV6_2039.lean:64:79: error: unsolved goals
+l : Fin 71
+j : Fin 57
+⊢ ↑(X l (freeI j)) * ↑(Y l (freeJ j)) = ↑(X l (v4localFreeA 2 j)) * ↑(Y l (v4localFreeB 2 j))
+FBV4Pair02LocalBridgeV6_2039.lean:66:43: error: This simp argument is unused:
+  freeA_read
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [FBPair02Lift.Aint, v4localA, factors, freeB_read]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FBV4Pair02LocalBridgeV6_2039.lean:66:54: error: This simp argument is unused:
+  freeB_read
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [FBPair02Lift.Aint, v4localA, factors, freeA_read]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FBV4Pair02LocalBridgeV6_2039.lean:68:79: error: unsolved goals
+l : Fin 20
+j : Fin 25
+h : ↑l < v4lNr 2
+⊢ ↑(RX l j) * ↑(RY l 0) = ↑(RX ⟨↑l, ⋯⟩ (v4localRecvA 2 j)) * ↑(RY ⟨↑l, ⋯⟩ (v4localRecvB 2 j))
+FBV4Pair02LocalBridgeV6_2039.lean:72:45: error: This simp argument is unused:
+  recvA_read
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [FBPair02Lift.Bint, v4localB, h, factors, recvB_read, b0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FBV4Pair02LocalBridgeV6_2039.lean:72:56: error: This simp argument is unused:
+  recvB_read
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [FBPair02Lift.Bint, v4localB, h, factors, recvA_read, b0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FBV4Pair02LocalBridgeV6_2039.lean:72:67: error: This simp argument is unused:
+  b0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [FBPair02Lift.Bint, v4localB, h, factors, recvA_read, recvB_read]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FBV4Pair02LocalBridgeV6_2039.lean:79:4: error: unsolved goals
+case pos
+i : Fin 70
+l : Fin 71
+j : Fin 25
+h : rowIndex i < 71
+e : l = ⟨rowIndex i, h⟩
+⊢ ↑(X ⟨rowIndex i, h⟩ j) =
+    if ⟨rowIndex i, h⟩ = ⟨rowIndex i, ⋯⟩ then
+      if v4localRecvB 2 j = b0 then ↑(X ⟨rowIndex i, ⋯⟩ (v4localRecvA 2 j)) else 0
+    else 0
+FBV4Pair02LocalBridgeV6_2039.lean:80:4: error: unsolved goals
+case neg
+i : Fin 70
+l : Fin 71
+j : Fin 25
+h : rowIndex i < 71
+e : ¬l = ⟨rowIndex i, h⟩
+⊢ l = ⟨rowIndex i, ⋯⟩ → v4localRecvB 2 j = b0 → 0 = factors.X ⟨rowIndex i, ⋯⟩ (v4localRecvA 2 j)
+FBV4Pair02LocalBridgeV6_2039.lean:83:4: error: unsolved goals
+case pos
+i : Fin 70
+l : Fin 71
+j : Fin 25
+h : ¬rowIndex i < 71
+z :
+  v4localPrivateA 2 (priv (extraIndex i)) = cellI (extraIndex i) ∧
+    v4localPrivateB 2 (priv (extraIndex i)) = cellJ (extraIndex i) ∧
+      v4localPrivateOwner 2 (priv (extraIndex i)) = owner (extraIndex i)
+e : j = owner (extraIndex i)
+⊢ (v4localRecvA 2 (owner (extraIndex i)) = owner (extraIndex i) → ¬v4localRecvB 2 (owner (extraIndex i)) = b0) →
+    X l (cellI (extraIndex i)) = 0 ∨ Y l (cellJ (extraIndex i)) = 0
+FBV4Pair02LocalBridgeV6_2039.lean:84:4: error: unsolved goals
+case neg
+i : Fin 70
+l : Fin 71
+j : Fin 25
+h : ¬rowIndex i < 71
+z :
+  v4localPrivateA 2 (priv (extraIndex i)) = cellI (extraIndex i) ∧
+    v4localPrivateB 2 (priv (extraIndex i)) = cellJ (extraIndex i) ∧
+      v4localPrivateOwner 2 (priv (extraIndex i)) = owner (extraIndex i)
+e : ¬j = owner (extraIndex i)
+⊢ v4localRecvA 2 j = owner (extraIndex i) →
+    v4localRecvB 2 j = b0 →
+      factors.X l (v4localPrivateA 2 (priv (extraIndex i))) = 0 ∨
+        factors.Y l (v4localPrivateB 2 (priv (extraIndex i))) = 0
+FBV4Pair02LocalBridgeV6_2039.lean:79:61: error: This simp argument is unused:
+  recvA_read
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [FBPair02Lift.Cint, labels, h, e, v4localCorr, factors, recvB_read]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FBV4Pair02LocalBridgeV6_2039.lean:79:72: error: This simp argument is unused:
+  recvB_read
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [FBPair02Lift.Cint, labels, h, e, v4localCorr, factors, recvA_read]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FBV4Pair02LocalBridgeV6_2039.lean:83:61: error: This simp argument is unused:
+  recvA_read
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [FBPair02Lift.Cint, labels, h, e, v4localCorr, factors, recvB_read, z.1, z.2.1, z.2.2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FBV4Pair02LocalBridgeV6_2039.lean:83:72: error: This simp argument is unused:
+  recvB_read
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [FBPair02Lift.Cint, labels, h, e, v4localCorr, factors, recvA_read, z.1, z.2.1, z.2.2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FBV4Pair02LocalBridgeV6_2039.lean:84:53: error: This simp argument is unused:
+  recvA_read
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [FBPair02Lift.Cint, labels, h, e, v4localCorr, z.2.2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.FBOriginalV24.V4Pair02LocalBridge.actual_pair02_local' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

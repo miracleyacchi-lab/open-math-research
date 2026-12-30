@@ -1,0 +1,44 @@
+FBRationalFrameCurveV4.lean:52:2: error: unsolved goals
+case refine_1
+K : Type u_1
+I : Type u_2
+N : Type u_3
+J : Type u_4
+inst✝² : Field K
+inst✝¹ : Fintype N
+inst✝ : DecidableEq N
+M0 M1 M2 : Matrix N N K
+F0 G : Matrix I N K
+P0 P1 P2 : Matrix N J K
+baseFrame : M0.det ≠ 0
+t : Polynomial K := Polynomial.X
+M : Matrix N N (Polynomial K) := M0.map ⇑Polynomial.C + t • M1.map ⇑Polynomial.C + t ^ 2 • M2.map ⇑Polynomial.C
+H : Matrix I N (Polynomial K) :=
+  F0.map ⇑Polynomial.C * M0.map ⇑Polynomial.C +
+    t • (G.map ⇑Polynomial.C * M0.map ⇑Polynomial.C + F0.map ⇑Polynomial.C * M1.map ⇑Polynomial.C)
+P : Matrix N J (Polynomial K) := P0.map ⇑Polynomial.C + t • P1.map ⇑Polynomial.C + t ^ 2 • P2.map ⇑Polynomial.C
+den : Polynomial K := M.det
+numerator : Matrix I J (Polynomial K) := H * M.adjugate * P
+C : Matrix I J (Polynomial K)
+eq :
+  (F0.map ⇑Polynomial.C * M0.map ⇑Polynomial.C +
+          t • (G.map ⇑Polynomial.C * M0.map ⇑Polynomial.C + F0.map ⇑Polynomial.C * M1.map ⇑Polynomial.C)) *
+        (M0.map ⇑Polynomial.C + t • M1.map ⇑Polynomial.C + t ^ 2 • M2.map ⇑Polynomial.C).adjugate *
+      (P0.map ⇑Polynomial.C + t • P1.map ⇑Polynomial.C + t ^ 2 • P2.map ⇑Polynomial.C) =
+    (M0.map ⇑Polynomial.C + t • M1.map ⇑Polynomial.C + t ^ 2 • M2.map ⇑Polynomial.C).det •
+        (F0.map ⇑Polynomial.C * P0.map ⇑Polynomial.C +
+          t • (F0.map ⇑Polynomial.C * P1.map ⇑Polynomial.C + G.map ⇑Polynomial.C * P0.map ⇑Polynomial.C)) +
+      t ^ 2 • C
+num : I × J → Polynomial K := fun i => den * Polynomial.C ((F0 * P1 + G * P0) i.1 i.2) + t * C i.1 i.2
+hM : M.map ⇑(Polynomial.evalRingHom 0) = M0
+hd0 : Polynomial.eval 0 den = M0.det
+i : I
+j : J
+⊢ Polynomial.eval 0 den * (F0 * P1 + G * P0) i j =
+    Polynomial.eval 0
+        (M0.map ⇑Polynomial.C + Polynomial.X • M1.map ⇑Polynomial.C + Polynomial.X ^ 2 • M2.map ⇑Polynomial.C).det *
+      (F0 * P1 + G * P0) i j
+'RectangularH3.FBOriginalV24.rational_frame_curve_coefficients' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
