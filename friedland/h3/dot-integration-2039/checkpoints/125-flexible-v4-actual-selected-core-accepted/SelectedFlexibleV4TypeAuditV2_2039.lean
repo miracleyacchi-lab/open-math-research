@@ -1,0 +1,65 @@
+import SelectedActualFlexibleV4Core2039
+#check @RectangularH3.PaperPencil.paper_original_expanded_B2_allq0323
+#print axioms RectangularH3.PaperPencil.paper_original_expanded_B2_allq0323
+#check @RectangularH3.PaperPencil.high_true_arm_alias2227
+#print axioms RectangularH3.PaperPencil.high_true_arm_alias2227
+#check @RectangularH3.PaperPencil.high_true_arm_rows_annihilate2227
+#print axioms RectangularH3.PaperPencil.high_true_arm_rows_annihilate2227
+#check @RectangularH3.PaperPencil.high_weak_owned_rows2227
+#print axioms RectangularH3.PaperPencil.high_weak_owned_rows2227
+#check @RectangularH3.PaperPencil.HighRealRows2227
+#print axioms RectangularH3.PaperPencil.HighRealRows2227
+#check @RectangularH3.PaperPencil.HighOff2227
+#print axioms RectangularH3.PaperPencil.HighOff2227
+#check @RectangularH3.PaperPencil.paperRawArms2135
+#print axioms RectangularH3.PaperPencil.paperRawArms2135
+#check @RectangularH3.SharedSpine.rawPairNormalConstraint
+#print axioms RectangularH3.SharedSpine.rawPairNormalConstraint
+#check @RectangularH3.PaperPencil.high_mixed_cell_read2227
+#print axioms RectangularH3.PaperPencil.high_mixed_cell_read2227
+#check @RectangularH3.PaperPencil.paperLiteralSupport1550
+#print axioms RectangularH3.PaperPencil.paperLiteralSupport1550
+#check @RectangularH3.PaperPencil.high_joint_tangent_injective2227
+#print axioms RectangularH3.PaperPencil.high_joint_tangent_injective2227
+#check @RectangularH3.PaperPencil.high_one_sided_joint_direct2227
+#print axioms RectangularH3.PaperPencil.high_one_sided_joint_direct2227
+#check @RectangularH3.PaperPencil.paper724_either_local_full_arm_quotient_generates_actual_joint_injectivity1720
+#print axioms RectangularH3.PaperPencil.paper724_either_local_full_arm_quotient_generates_actual_joint_injectivity1720
+#check @RectangularH3.PaperPencil.paper724WholeSourceArm1635
+#print axioms RectangularH3.PaperPencil.paper724WholeSourceArm1635
+#check @RectangularH3.PaperPencil.highJointBlockPoly2227
+#print axioms RectangularH3.PaperPencil.highJointBlockPoly2227
+#check @RectangularH3.PaperPencil.paper724_original_low_arms_all_gain_or_each_has_a_real_two_h_mixed_source1719
+#print axioms RectangularH3.PaperPencil.paper724_original_low_arms_all_gain_or_each_has_a_real_two_h_mixed_source1719
+#check @RectangularH3.PaperPencil.paper724_one_paired_minor_source_supplies_every_q_of_the_actual_marked_roster1703
+#print axioms RectangularH3.PaperPencil.paper724_one_paired_minor_source_supplies_every_q_of_the_actual_marked_roster1703
+#check @RectangularH3.PaperPencil.paper_native_strong50_only_original_row_annihilation
+#print axioms RectangularH3.PaperPencil.paper_native_strong50_only_original_row_annihilation
+#check @RectangularH3.PaperPencil.paper_same_raw_record_full_profile_and_mixed_gains
+#print axioms RectangularH3.PaperPencil.paper_same_raw_record_full_profile_and_mixed_gains
+#check @RectangularH3.PaperPencil.paper_same_fibre_original_expanded_strong_count_data
+#print axioms RectangularH3.PaperPencil.paper_same_fibre_original_expanded_strong_count_data
+#check @RectangularH3.Bank29.roster30
+#print axioms RectangularH3.Bank29.roster30
+#check @RectangularH3.Bank29.privateExtension30
+#print axioms RectangularH3.Bank29.privateExtension30
+#check @RectangularH3.Bank29.ext30
+#print axioms RectangularH3.Bank29.ext30
+#check @RectangularH3.Bank29.graphAll48
+#print axioms RectangularH3.Bank29.graphAll48
+#check @RectangularH3.Bank29.step30
+#print axioms RectangularH3.Bank29.step30
+#check @RectangularH3.Bank29.Good30
+#print axioms RectangularH3.Bank29.Good30
+#check @RectangularH3.Bank29.count30
+#print axioms RectangularH3.Bank29.count30
+#check @RectangularH3.PaperPencil.high_exactly_shared_roster2227
+#print axioms RectangularH3.PaperPencil.high_exactly_shared_roster2227
+#check @RectangularH3.PaperPencil.high_offdiag_card2227
+#print axioms RectangularH3.PaperPencil.high_offdiag_card2227
+#check @instFintypeHighOff2227OfDecidableEq_cycle703
+#print axioms instFintypeHighOff2227OfDecidableEq_cycle703
+#check @instFintypeHighRealRows2227OfDecidableEq_cycle703
+#print axioms instFintypeHighRealRows2227OfDecidableEq_cycle703
+#check @instDecidableEqHighRealRows2227_cycle703
+#print axioms instDecidableEqHighRealRows2227_cycle703
