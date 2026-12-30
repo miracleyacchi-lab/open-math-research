@@ -1,4 +1,25 @@
-第24版の長方形H3、U2の第一辺5を担当してください。README.md と H3_U2_2039.ja.md を読み、作業ブランチを分けてください。dot は統合・公理監査を担当します。
-原稿 source/V24.tex 第7.52–7.56節と付録P.3を参照。TriAAS001 の6分割と TriAAStar、FamilyAA58 の供給を確認し、PivotAA98001、PivotAA98Side、PivotAACost、PivotAATest、PivotAAKeys、PivotAAList の順に確認。新しい標点 (8,18) から候補499組を16組にする案は未検証です。正確なリスト・各条件を再計算してください。
-TriAAP3Pay.failed.log は保存後に判明した初稿のエラーです。slots の定義は min a (r / (c / 2)) であり slots 5 b r = 7 は不可能です。元の定理の引数順と適用条件を確認し、305組という主張は使わないでください。CurrentP71.reduce にも expected の等式を与えてください。
-成果は独立した新規モジュールとコンパイル・leanchecker・公理の各ログ、残る型とともに返してください。入出力の定理名と import を明記し、公式統合ファイルは編集しないでください。
+Claudeへの依頼　U2の全残余を無条件で証明してください
+担当ブランチ案 research/h3-claude-u2-2039。第一辺5に限定せず、全ての a,b,c を担当する。FA・FBと公式統合はdotが担当。
+2026年12月30日　長方形H3・全残余の引継ぎ　旧分担を更新
+
+共通の保存先
+https://github.com/miracleyacchi-lab/open-math-research/tree/research/h3-recovery-20261230/friedland/h3/recovery-20261230/U2-2039
+証明データの基準コミットは 8fccd8dbf809e229803356871aaefe781f19d3f8。README.md に従い restore.py を実行し、58片と内部1,444ファイルを照合して新規ディレクトリに展開する。src と order.txt は検査済み320件、work/run は部分実行・未検査を含む。Lean 4.33.1、固定Mathlib、既存基底が必要。unpacked/parents の親版を再帰的に辿り replay.sh の各引数を確認。不足時は同リポジトリの research/h3-recovery-20261229、research/h3-recovery-20261227 も調べ、不足名と必要な版を記録する。復元中も独立な算術・原稿照合は進める。
+
+第24版 source/V24.tex 第6.19節以降を最優先し、既存の証明を再利用する。補足や別証明は対応する節・式・理由を記録。Strict は 4≤a≤b<c<(a−1)(b−1)、L=a+b−2、r=expected=⌈abc/(L+c)⌉、E=deficit=ab−r。自然数差 d=E−L を使う際は E=L+d の根拠を確保し、一律上限を仮定しない。
+
+固定する受け渡し型（RectangularH3 以下、略記）
+S = U2Sector40.trim1112 (Reduction980.tail1098 U2Sector40.bounds1086 U2Sector40.region1086 U2Sector40.further1094)
+R = Reduction980.secondPort1113 (Reduction980.after1267 S)
+F = Reduction980.finite1275
+records/JoinV1270.log と merge/JoinV1270.lean の Unified269.second1270 は Reduction980.originalSecond ↔ R。Unified269.official1275 は Upper.Ridge.Verified950.H3 ↔ R ∧ F。Claude が R、dot が F と最終統合を担当。さらに狭い残余を使う場合は必ずこの型まで戻す。U4・FCはこの同値の別入力に追加しない。
+
+互いの完了や元の担当者の復帰を待たず独立分を進める。共有保存版は維持し、作業場所を分ける。変更ごとに .lean、依存順、実行コマンド、検査ログ、未解決の正確な型、SHA-256を保存。書込権限があれば担当ブランチに記録しコミットを共有、なければ同内容をZIPで返す。重い検査は逐次実行。replay.sh の厳格設定、leanchecker -v、#print axioms を用い、sorry、admit、追加公理、native_decide、未検証の外部計算を証明に使わない。許容公理は propext、Classical.choice、Quot.sound の範囲。エラーを含むログや同値への帰着だけで完了と報告しない。
+
+実行順
+1. Bridge1113、Cut1267、UseZStrong、UseZRest、HigherAABox、BoxAA1306、BoxAA1315 の定義を展開。R に残る仮定を列ごとに記録し、範囲分割の網羅性もLeanで証明する。第一辺4は親版1241の V24Four.gridFourX と closedFourX を利用する。
+2. 第一辺5の第7.52〜7.56節。TriAAS001 の6分割、TriAAStar、FamilyAA58、StarAA1321 を順に確認。式(46)と付録P.3を接続。新標点(8,18)の PivotAA98001、PivotAA98Side、PivotAACost、PivotAATest、PivotAAKeys、PivotAAList を検査。499組から16組という数値予測と、残った各組の GridSpan は別々に証明する。小さいdや列挙の外側も取りこぼさない。
+3. TriAAP3Pay.failed.log を参照。305組の主張は初稿で decide が否定した。slots 5 b r は min 5 (r/(b/2)) なので7にならない。定理本体で必要な引数順を確認し再計算。CurrentP71.reduce には expected の等式も必要。候補数を合わせるために条件を変えない。
+4. 第一辺6・7は MiddleAA1311、WidthAA1312/1313、BridgeAA1318.section755、sevenAbove、HeightAA1316.sixLarge1316 を使う。第一辺8〜13は BoxAA1317、8以上は upper55U2 の各仮定を確認。b≥25000の既存大域証明を再利用し、小さいb、端点、14以上もRから漏れなく処理する。
+5. 第8章は第一辺5も含め全て担当する。第8.3〜8.5節の必要条件と既存の除外条件を突合し、高欠損側を処理。有限例では階数一定区間の右端を検査し、補題3.2で区間に戻す。有限表の未使用行の全検査を先決にしない。
+6. 最終納品は仮定なしの R の証明と、可能なら second1270.mpr による originalSecond。dotが取り込めるよう完全修飾名、import、検証コマンド、依存するコミットを添える。共通の GridSpan 補題は完成ごとにdotへ渡す。

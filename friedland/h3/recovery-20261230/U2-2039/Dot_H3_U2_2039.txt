@@ -1,6 +1,28 @@
-2026年12月30日 20時39分　長方形H3の再開用
-H3_V24_U2_2039.zip の SHA256SUMS と order.txt を確認。公式側の再検査済み起点は Unified269.official1275。U2を先に進め、次にFAとFBを供給する。
-1. work/run/JoinV1306.log の5件の型検査に続き、JoinedV1306.olean、bundle1306の公理とleanchecker終了を確認。main と small の依存が衝突するため統合時のprivate名の処理を保持する。
-2. TriAAS001 の6分割を確認し TriAAStar、StarAA1321、AllAA1324 を接続。BridgeAA1318 と HeightAA1316 は再検査済み。PayAA1314 を BoxAA1315 に接続する。
-3. FamilyAA58 と第7.52節を使う。PivotAA98001 と PivotAA98Side の新標点 (8,18)、PivotAACost、PivotAATest、PivotAAKeys、PivotAAList を確認。16組の数値予測を証明済みに含めない。TriAAP3Pay、PriorAA13Model と照合する。第8章上側とFA・FBも残っている。
-4. work のファイルは下書き。既存の検査ログを上書きせず、重い依存を使う検査は順次実行する。公式H3と残余の同値のみでは完了にしない。
+dotへの依頼　FA・FBの全域を無条件で証明し、ClaudeのU2と合わせて公式H3まで完成させてください
+担当ブランチ案 research/h3-dot-integration-2039。U2の全残余はClaudeが担当。FAから着手し、FBと統合準備も独立に進める。
+2026年12月30日　長方形H3・全残余の引継ぎ　旧分担を更新
+
+共通の保存先
+https://github.com/miracleyacchi-lab/open-math-research/tree/research/h3-recovery-20261230/friedland/h3/recovery-20261230/U2-2039
+証明データの基準コミットは 8fccd8dbf809e229803356871aaefe781f19d3f8。README.md に従い restore.py を実行し、58片と内部1,444ファイルを照合して新規ディレクトリに展開する。src と order.txt は検査済み320件、work/run は部分実行・未検査を含む。Lean 4.33.1、固定Mathlib、既存基底が必要。unpacked/parents の親版を再帰的に辿り replay.sh の各引数を確認。不足時は同リポジトリの research/h3-recovery-20261229、research/h3-recovery-20261227 も調べ、不足名と必要な版を記録する。復元中も独立な算術・原稿照合は進める。
+
+第24版 source/V24.tex 第6.19節以降を最優先し、既存の証明を再利用する。補足や別証明は対応する節・式・理由を記録。Strict は 4≤a≤b<c<(a−1)(b−1)、L=a+b−2、r=expected=⌈abc/(L+c)⌉、E=deficit=ab−r。自然数差 d=E−L を使う際は E=L+d の根拠を確保し、一律上限を仮定しない。
+
+固定する受け渡し型（RectangularH3 以下、略記）
+S = U2Sector40.trim1112 (Reduction980.tail1098 U2Sector40.bounds1086 U2Sector40.region1086 U2Sector40.further1094)
+R = Reduction980.secondPort1113 (Reduction980.after1267 S)
+F = Reduction980.finite1275
+records/JoinV1270.log と merge/JoinV1270.lean の Unified269.second1270 は Reduction980.originalSecond ↔ R。Unified269.official1275 は Upper.Ridge.Verified950.H3 ↔ R ∧ F。Claude が R、dot が F と最終統合を担当。さらに狭い残余を使う場合は必ずこの型まで戻す。U4・FCはこの同値の別入力に追加しない。
+
+互いの完了や元の担当者の復帰を待たず独立分を進める。共有保存版は維持し、作業場所を分ける。変更ごとに .lean、依存順、実行コマンド、検査ログ、未解決の正確な型、SHA-256を保存。書込権限があれば担当ブランチに記録しコミットを共有、なければ同内容をZIPで返す。重い検査は逐次実行。replay.sh の厳格設定、leanchecker -v、#print axioms を用い、sorry、admit、追加公理、native_decide、未検証の外部計算を証明に使わない。許容公理は propext、Classical.choice、Quot.sound の範囲。エラーを含むログや同値への帰着だけで完了と報告しない。
+
+実行順
+1. V24Box1139 の pendingFA、pendingFB、Final1160 の box1160、BoxAA1275 の finite1275 を確認。次の2命題を別々に証明し、And.intro で F を作る。
+FA = Box193 (box1160 done1275 (box1160 done1161 pendingFA))
+FB = Box193 (box1160 done1275 (box1160 done1161 pendingFB))
+FA は Unified109.finiteA、FB は Charge101.unmetBox Unified93.fb に遡る。古い未解決一覧をそのまま採用せず、最新の除外条件を適用する。
+2. 各箱で (a,b,r) の窓を列挙し、網羅性と重複、空区間を検証。右端 c=smallRankHigh0225 a b r で direct_rank_top_window0711 から Strict と expected=r を得る。trim1160 と既存の GridSpan を再利用。未処理窓だけ第24版の該当構成・付録の実証人をLean化。数値的な階数の報告だけで済ませない。
+3. work/run/JoinV1306.log の5件の型検査の後に必要なオブジェクト生成、bundle1306 の公理、独立再検査を確認。main と small の宣言衝突は merge/JoinV1270.lean と JoinV1306.lean を参照。PayAA1314.whole1314 を ready1315 に適用できることを同一環境で検査する。finite1315 まで縮めた場合は two1315 と finiteEq1306 の逆向きで finite1275 に戻す。統合が未検査なら公式側の基準は1275を維持する。
+4. Claudeの納品が originalSecond なら second1270.mp で R に変換。R と F から Unified269.official1275.mpr および exact1275.mpr を適用する。最後に次の公式型と定義的に一致する無条件定理を検査する。
+OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H2_R1.H3
+5. 最終定理に残余の引数がないこと、標準公理のみであること、独立再検査の終了コードとログを確認。再現可能なソース、依存、証人、検査記録、復元手順を一式保存。Claude待ちの間もFA・FBと統合処理の検査を完了させる。
