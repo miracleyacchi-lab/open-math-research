@@ -1,0 +1,6 @@
+import FA1313JDirectThreeConditional2039
+open RectangularH3.DotFiniteNarrow2039.FA1313JDirectThree2039
+#check @allValid_of_three2039
+#check @paidRecord_of_three2039
+#print axioms allValid_of_three2039
+#print axioms paidRecord_of_three2039
