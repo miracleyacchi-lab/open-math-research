@@ -305,3 +305,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0322 4b363591e53d960e1b5ecfb20ca1ebc5ffd7f349 26/26 verified symbolic Hadamard and owner graph. 0323 root general balanced residue and two-binary transitive all-aspect, H+1 all signs.
 
 - 0323 2ed4b801a3d95fea59e2f59f10ce52ef3e20e7d5 22/22 root general binary residue, two-binary grid, H+1 all signs. 0324 root general product and heterogeneous normal coupling PASS.
+
+- 0324 11e7d038d6f074878a4c00c2e279d0c84b20553b 16/16 root heterogeneous mixing. 0325 FINAL independent three-scale, binary/heterogeneous, root actual appended Hadamard, union ledger.
