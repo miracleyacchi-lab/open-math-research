@@ -1,0 +1,13 @@
+labelFn_inj : ∀ (g : FAHall2039.FAFullPacket1335.Owner), Function.Injective (labelFn g)
+labelFn_surj : ∀ (g : FAHall2039.FAFullPacket1335.Owner), Function.Surjective (labelFn g)
+placedFn_inj : ∀ (g : FAHall2039.FAFullPacket1335.Owner), Function.Injective (placedFn g)
+reserveOwnerCorrect : ∀ (g : FAHall2039.FAFullPacket1335.Owner) (v : FAHall2039.FAFullPacket1335.ReservedSite g),
+  owner (FAHall2039.FAFullPacket1335.reserveLabel g v) = (↑v.fst).fst
+placedOutside : ∀ (g : FAHall2039.FAFullPacket1335.Owner) (v : Placed g)
+  (j : Fin (FAHall2039.FAFullPacket1335.M g + m g 0)),
+  (placed g) v ≠ (RectangularH3.FA2039S.fixedReceiverMarks2039 (m g) (labels g)) j
+'RectangularH3.FAActual13352039.labelFn_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FAActual13352039.labelFn_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FAActual13352039.placedFn_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FAActual13352039.reserveOwnerCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FAActual13352039.placedOutside' depends on axioms: [propext, Classical.choice, Quot.sound]
