@@ -1,0 +1,3 @@
+import QRActualRowRangeAnn2039
+#check RectangularH3.PaperPencil.qrActualRowRangeAnnihilates2039
+#print axioms RectangularH3.PaperPencil.qrActualRowRangeAnnihilates2039
