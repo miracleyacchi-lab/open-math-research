@@ -1,0 +1,8 @@
+FACombo.R5.active_selected_armNat_read2039 {a b r n0 W0 out L p : ℕ} [Fact (Nat.Prime p)] (D : ActualMarkData2039)
+  (owner : Fin n0) (X Y : ℕ → ℕ) (xRead : ∀ (i : Fin a), D.activeX owner i = Int.ofNat (X ↑i))
+  (yRead : ∀ (j : Fin b), D.activeY owner j = Int.ofNat (Y ↑j)) (sel : Fin L ↪ Arm a b) (s : Fin L → ℕ)
+  (cA cB : Fin W0 → ℕ) (selRead : ∀ (i : Fin L), ↑(finSumFinEquiv (sel i)) = s i)
+  (aRead : ∀ (j : Fin W0), ↑(D.cells (Sum.inl j)).2 = cA j) (bRead : ∀ (j : Fin W0), ↑(D.cells (Sum.inl j)).1 = cB j) :
+  ((armRows (castX D.X) (castY D.Y) (D.active owner)).submatrix ⇑sel fun j => D.cells (Sum.inl j)) =
+    RectangularH3.FBOriginalV24.natRectMatrix p (originalArmNat2039 p a X Y s cA cB)
+'FACombo.R5.active_selected_armNat_read2039' depends on axioms: [propext, Classical.choice, Quot.sound]
