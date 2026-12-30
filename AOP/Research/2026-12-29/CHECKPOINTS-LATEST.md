@@ -461,3 +461,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0399 88b11082544411d34624135cc8fffd6a0e01d72c 14/14 exact; 0400 FINAL two binary large seed corollary and global fractional density exact mixed capacity.
 
 - 0400 7353024df22d1ea3dc7b7e711f24d46d5969da4c 18/18 exact; 0401 FINAL actual three-pole audit and root seed bridge.
+
+- 0401 57d44fe2e5c752eef6ced794302fbdb1d42bbb74 16/16 exact; 0402 FINAL bounded-small normalized-loss recovery actual all ranks, dyadic/tiny-low candidate sources.

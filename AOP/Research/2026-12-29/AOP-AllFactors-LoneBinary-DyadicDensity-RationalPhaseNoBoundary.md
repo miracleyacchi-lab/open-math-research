@@ -1,0 +1,9 @@
+# Rational dyadic aspect has NO limiting endpoint phase: all n eventually
+Status: exact arithmetic addendum to AOP-AllFactors-LoneBinary-EqualRemainingAxes-DyadicDensity-AllInteriorPhases.md, conditional its mathematical audits. Removes phase restriction entirely for every covered fixed rational aspect.
+
+Write D0=A+2=P/Q reduced positive rationals, a=A n integral ⇒ n=Q t integer since gcd(P−2Q,Q)=1. At either adjacent critical, x=r/a+O(1/n)=2n/D0+2/D0²+O(1/n) by polynomial division and global room O(n). Hence
+    e x = 2 e Q² t/P + 2 e Q²/P² + O(1/n)
+        = 2 e Q²(P t+1)/P² + O(1/n).
+For fixed residue t mod P the leading fractional phase constant. It could be integer only if P² divides 2e: gcd(P,Q)=1 and gcd(P,Pt+1)=1. But covered D0>e/2+2 and P≥D0 imply P²>2e for e≥8. Impossible. Therefore ALL finitely many residue classes t mod P have strict limiting interior phase θ∈(0,1) with positive minimum gap. The two adjacent criticals differ O(1/n) phase and same residue. Apply dyadic density theorem separately to finite classes, take finite max of thresholds. Thus for EVERY fixed rational D0∈(e/2+2,e), e power2≥8, (2,(D0−2)n,n,n) nondefective ALL ranks for all sufficiently large integral shapes, no phase or parity restriction. No need enumerate progressions.
+
+Remaining exact uncovered D0 ratios of this theorem: [3,6] up to e8 start (A≥1 gives D0≥3), endpoint D0=2^j, and narrow dyadic gaps [2^j,2^j+2] between successive open intervals (with shared endpoints not claimed). Coordinate with other generic fixed-aspect/Euclidean forest theorems before treating these as global residual. The e-phase endpoint is NOT a genuine residual in covered range.

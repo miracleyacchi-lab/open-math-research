@@ -566,3 +566,6 @@ FINAL independent actual large seed + two binary extras uniform critical lower r
 
 ### 0401
 FINAL independent true min3 three-pole tall left pencil and all literal rank under k0≥1,H0>0, both actual signs and exact budgets. Uses k0+2 channels instead of many; k0=0 and N1/N2 remain. Root exact block-kernel deletion lemma converts true constant deficiency D into independent lower after ≤D owner deletions, conditional bridge to fixed physical core seeds and growing normalized-loss recovery. Bounded-small seed/near-square proof independent reported PASS, written audit pending. H3 paused.
+
+### 0402 LANDMARK
+FINAL independent bounded-small normalized-loss recovery two comparable large axes, W→∞ bounded small dims and D=o(b). Any true bounded-loss seed under exact actual balanced range (A); binary seed near-square Δ≤(1−ε)D_all with true two-binary final or nonbinary and D²=o(b) (B). No arbitrary binary aspect. New broad dyadic density/rational phase theorem and true tiny-low initial conormal code sources candidates awaiting audit. H3 paused.
