@@ -1,0 +1,19 @@
+@FACombo.R5.reducedCoupling_read : ∀ {K : Type u_1} [inst : Field K] {N : Type u_2} {E : Type u_3} {D : Type u_4}
+  {L : Type u_5} {Q : Type u_6} {P : Type u_7} [inst_1 : Fintype N] [inst_2 : Fintype E] [inst_3 : Fintype D]
+  [inst_4 : Fintype Q] (F : Matrix N E K) (B : Q → Matrix E D K) (A : P → Matrix L N K) (γ : Matrix P Q K)
+  (z : Q → D → K) (i : P × L),
+  (FACombo.R5.reducedCoupling F B A γ).mulVec (fun j => z j.1 j.2) i =
+    (A i.1).mulVec (∑ j, γ i.1 j • (F * B j).mulVec (z j)) i.2
+'FACombo.R5.reducedCoupling_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FACombo.R5.reducedCoupling_zero : ∀ {K : Type u_1} [inst : Field K] {N : Type u_2} {E : Type u_3} {D : Type u_4}
+  {L : Type u_5} {Q : Type u_6} {P : Type u_7} [inst_1 : Fintype N] [inst_2 : Fintype E] [inst_3 : Fintype D]
+  [inst_4 : Fintype Q] (F : Matrix N E K) (B : Q → Matrix E D K) (A : P → Matrix L N K) (γ : Matrix P Q K)
+  (f : Q → N → K),
+  (∀ (j : Q), ∃ z, (F * B j).mulVec z = f j) →
+    (∀ (i : P), (A i).mulVec (∑ j, γ i j • f j) = 0) →
+      Function.Injective (FACombo.R5.reducedCoupling F B A γ).mulVec → ∀ (j : Q), f j = 0
+'FACombo.R5.reducedCoupling_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FACombo.R5.injective_of_selected_left_inverse : ∀ {K : Type u_1} [inst : Field K] {R : Type u_2} {S : Type u_3}
+  [inst_1 : Fintype S] [inst_2 : DecidableEq S] (M : Matrix R S K) (e : S ↪ R) (C : Matrix S S K),
+  C * M.submatrix (⇑e) id = 1 → Function.Injective M.mulVec
+'FACombo.R5.injective_of_selected_left_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
