@@ -1,0 +1,1 @@
+Actual selected MemV10 strict/K/type/typeK all0 std3; exact real chart membership, genuine radial rank and actual private/shared record and actual annihilator range=kernel. ProducerV10 failed explicit d.eval multiplication and local C alias slope plus redundant ring. V11 exact three local corrections pending; no actual all-q offer/density closure yet. No rank replay.
