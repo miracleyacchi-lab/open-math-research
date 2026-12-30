@@ -507,3 +507,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0682 05f864393b255eb90a6439470fc6a048963d3482 18/18 exact; 0683
 ### 0683 — Exact A2 cyclic interval boundary Hall reduces required full cycles; V15 local exact rounded stack normalization and integer tail enclosure candidate compiler. No global numeric cutoff/Lean.
+
+- 0683 b07cec4f1e16a662d4c33e8fbfdff7bc200e18ef 20/20 exact; 0684
+### 0684 — LANDMARK first intrinsic central h even both adjacent signs j≥3 via actual split-pair joint parity transfer under gates; one macro + growing submacro partial actual local copies; full mixed local all-q odd numerator shift with even advance and perfect exterior. Explicit small-class cyclic variation clarification. No whole AOP.
