@@ -1,0 +1,5 @@
+import QRActualDependentOverlapCoverageV11_2039
+#check FAHall2039.qrActualColumnMem2039
+#print axioms FAHall2039.qrActualColumnMem2039
+#check FAHall2039.qrActualOverlapDependentCoverage2039
+#print axioms FAHall2039.qrActualOverlapDependentCoverage2039
