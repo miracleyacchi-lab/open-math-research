@@ -1,0 +1,64 @@
+# Lone binary: exact A2-grid secondary transfer, all ranks on high-fraction critical phases
+
+Status: new full mathematical proof for stated broad congruence/phase class, independent audit requested. Uses actual mixed A2 capacity + uniform opposite-pair transfer on arbitrary subspaces from AOP-AllFactors-LoneBinary-A2MixedCapacity-UniformPairTransfer (candidate), and new secondary construction with **primary velocities separated by binary row**, fixed full-fiber deficit images, and full-spark residual simple codes. No shared-velocity independence assumption, unlike prior failed coupling. Not all lone-binary phases, no Lean.
+
+## Theorem
+
+Genuine format (2,a,b,c), a largest, a,b,c grow with fixed positive rational aspect and integer scale n, a even. Put B=b+c, M=bc, D=a+B−1, r either adjacent critical floor/ceil(2aM/D), m=a/2 actual A2 blocks, k=r/(2a). Write r=m q+s,0≤s<m, d=m−s, pair average q+s/m. Pair rooms
+ η=4M−2r−q(B−1),
+ δ=(B−1)−η.
+Assume along considered progression:
+- s,d=Theta(n) (strict interior fractional pair phase);
+- η,δ>0, and δ≤2k−ε n for some fixed ε>0.
+Then actual tangent rank expected for that critical r for all sufficiently large n. If both adjacent criticals meet these same asymptotic phase gates, ALL ranks expected. Equivalent strict asymptotic phase θ=lim frac(r/m) in (0,1), with (1−θ)(b+c)<2k by linear-in-n coefficients. For ratios a=A n,b=U n,c=V n, largest A, condition
+ θ>1−2UV/[(A+U+V)(U+V)]
+and θ<1. Fixed rational progressions have definite phase because r/m asymptotic affine in n plus O(1/n), provided frac limit nonzero. No claim low phases or odd a.
+
+Illustration equal a=b=c=n even: r/m=4n/3+4/9+O(1/n) at both criticals, θ classes 4/9,7/9,1/9 for n mod3 0,1,2. Strict threshold2/3. Hence (2,n,n,n) all ranks for every sufficiently large n≡4 mod6, genuinely nonperfect.
+
+## 1. Exact occupancies and local true ranks
+
+Split A into m genuine 2D blocks, binary basis rows0/1. Choose s surplus pairs with total q+1 owners, d deficit pairs total q. In EVERY surplus pair, high cell in row0 and low opposite row1; in EVERY deficit pair high in row1 and low opposite row0. All surplus highs same own count h_s, lows l_s=q+1−h_s; deficit highs h_d, lows l_d=q−h_d. Row totals R0=s h_s+d l_d, R1=s l_s+d h_d.
+
+Local expected column count for cell (g own, opposite g', binary row total R_ε) is g(B−2)+2R_ε+g' (own tangent gB, incoming A2 fibers R_ε−g each dim2, opposite simple g'). Actual rank min(2M,count) by proven mixed capacity witness §1 of A2MixedCapacity, all counts g=2k+O(1)≥2 and ≤min(b,c) strict (2k/b limit=2c/(a+b+c)<1). Actual local lists independent until fill, true relation/coker dimensions.
+
+Choose h_s,h_d so κ_s,κ_d>0 high relations and σ_s=κ_s−δ>0, σ_d=κ_d+η>0 low cokers, all O(n), same by type. Explicit feasibility: real baseline h_s=(q+1)/2,h_d=q/2 gives R0=R1=r/2, κ_s=δ/2, κ_d=−η/2. Set high offsets u,v and reduce opposite low counts accordingly. Let X=B−3>0. Then
+ Δκ_s=(X+2s)u−2d v,
+ Δκ_d=−2s u+(X+2d)v.
+Matrix determinant X(X+2m)>0, inverse nonnegative entries. Choose target κ_s=κ_d=10(a+B) in real solution (increments positive), then u,v=O(1) since all linear size coefficients and fixed aspect. Round h_s,h_d to nearest integers, preserve pair totals; errors in either κ≤(X+2m)/2=O(n), well within target margins >δ,η. Thus exact positive κ,σ, O(n), g=2k+O(1), R_ε=r/2+O(n). All high cells fill, low independent. Sum room indeed dη−sδ=2aM−rD by exact arithmetic.
+
+## 2. Deficit primary images fixed by a common pool of full fibers
+
+Deficit high h in row1, target low opposite row0, relation κ_d<σ_d=κ_d+η. Its omitted low-row labels are ALL surplus lows in row1; count s l_s=Theta(n²). Choose common subset J of floor(κ_d/2) of these actual labels, distributed among s groups with O(1) used per group possible since s=Theta(n),κ_d=O(n). If κ_d odd choose one additional label j*, also used. All remaining simple labels of each surplus low group are its RESERVE, size G_s=l_s−O(1)≥δ eventually by strict δ gate. Reserve labels never in J or j*.
+
+Set primary binary low-mark velocities in row1 nonzero exactly on J, initially no others. For each deficit high, remove J full A2 incoming fibers. Actual remaining expected column count is 2M+e where e=κ_d mod2∈{0,1}; exact mixed capacity says full and relation e, so projection of original K_h coefficients onto J has rank κ_d−e=2|J|, onto. Therefore primary transfer image into its opposite low coker is EXACT span of all selected actual J projected A2 fibers (weights scalar nonzero). These are independent since adding J full fibers to original low state raises rank2|J|≤κ_d<σ_d, by actual mixed capacity; local target data originally exclude same-row1 low labels. This common support works for all deficit pairs; no generic independent images assumed, literal coefficient onto.
+
+If e=0, deficit residual coker dual F'_l is exactly F0_l annihilator of original low span + J full fibers, dim η. If e=1, remove J leaves 1D relation, and removing additional j* full fiber leaves expected count2M−1 independent. Thus coefficient at j* nonzero on residual relation. Its projected full fiber independent modulo target low+J (room η+1≥2). Give j* small nonzero velocity τ. Each primary rank then κ_d for sufficiently small τ, and image limit τ→0 equals J full span plus one nonzero line in j* projected fiber (usual first-order last column minor). Consequently limiting F'_l⊂F0_l is codim1, dim η, where F0_l annihilator of original low+J has dim η+1. F'_l may depend on reserve data, but CONTAINMENT is enough below. Even case no limit needed. Crucial F0_l actual data excludes ALL RESERVE labels of all surplus low groups (those in opposite row1, different A blocks; only opposite own DEFICIT high simple and chosen J are used). No joint coefficient freedom assumed.
+
+## 3. Surplus primary residual simple code, independent velocity row
+
+Surplus high h in row0, target low opposite row1, relation κ_s>σ_s=κ_s−δ. Its omitted low-row labels are all DEFICIT lows row0, count d l_d=Theta(n²). Primary binary low velocities in row0 are INDEPENDENT physical coordinates from the deficit primary row1 pool above. Apply actual opposite-pair max-rank theorem A2MixedCapacity §§3–5: true local mixed state, f irreducible by row fiber+matrix tangent bounds, rank-history uniform defect, works on ANY actual subspace K'⊂K_h. Source/target counts satisfy κ_s=O(n), omitted L≫κ, exact local high/low ranks. Thus generic row0 low velocities simultaneously row-full every surplus target.
+
+Moreover for ANY specified δ simple binary-incoming labels from the opposite surplus low group, restrict high relation coefficients to zero on these labels. Removing them from high local list leaves count2M+κ_s−δ=2M+σ_s, exact mixed capacity fills, kernel restricted dimension σ_s. Thus original K_h projection onto those δ simple coordinates onto. Apply same uniform pair theorem to this actual restricted subspace: generic row0 low velocities injective on it (dim=target σ_s). Finitely many subsets/pairs meet common nonempty open. Surplus residual K'_h=ker primary map dimension δ now projects isomorphically onto ANY δ simple coordinates of opposite surplus low labels. In particular its projection to RESERVE subset is full spark: any δ coordinate functionals independent. This uses actual restricted-subspace theorem, not an arbitrary random code assumption. Shared row0 velocities among surplus pairs only finite rank-open conjunction. Deficit primary row1 velocities (including τ limit) have no effect on these opposite blocks or residual source spaces because primary transfers only high→opposite low same pair and source-row low marks; kernel excludes low columns. Thus K'_h genuinely fixed as τ→0.
+
+## 4. Reserve eval constraints in deficit targets, even odd primary parity
+
+For any deficit low residual target l row0, F0_l of §2 dim η+e depends only on own/foreign target data and chosen J, none reserve surplus-low row1 labels. For any specified z RESERVE labels across any surplus groups, add their true full A2 fiber at target. Local mixed capacity §1 applied with these extra full fibers (prior J counted as full fibers, original opposite simple independent) increases rank min(η+e,2z). All chosen labels actual generic independent of F0_l data; finite opens all subsets. Hence subspace of F0_l forms with f(A_l⊗p_j)=0 for these z labels has dim max(0,η+e−2z). This is stronger than one-evaluation full spark. Even if limiting F'_l⊂F0_l codim e correlates reserve labels, containment gives same bound for its zero strata. For any z≥1, e≤1, its affine nonzero f cone vanishing on at least z reserve fibers therefore dim≤η−z (empty if negative). (Finite union over subsets.) No assumption F'_l generic. This absorbs entire odd-primary one-line ambiguity.
+
+## 5. Literal independent secondary edges and complete residual max-rank
+
+Every residual source is surplus high row0; every residual coker is deficit low row0. They are different A blocks, so complete bipartite secondary directions available. For source h at A block i and target l at different block j, take an actual RESERVE mark in h's opposite low row1 block i. Move its A vector by arbitrary y∈A_j, toward row1 block j (a high because j deficit). Its B/C core tangent columns originate low (no original kernel). Full A derivative columns use constant ambient A directions, no change. Its binary derivative column originally SIMPLE incoming pure line in source high row0 block i, gains y⊗p in target low row0 block j. Thus on original kernel→coker Schur derivative exact one block
+ x ↦ x_mark [y⊗p] .
+All such y directions for labels and target blocks physically independent chart directions. No unwanted other block changes on original kernel. Project to already obtained primary residual K'_h and C'_l: same actual formula. For odd deficit primary use limiting residual quotient first, then continuity small τ; source K'_h independent of τ as §3.
+
+Fix any nonzero f_l in residual dual, let z_l be number of its vanishing RESERVE fiber labels across ALL surplus sources, z_lh subgroup count. Variable y and scalar coordinate evaluation on K'_h yields all coordinate functionals for nonzero eval labels; full-spark code rank≥δ−z_lh since total reserve size≥δ. Joint row span over ALL distinct sources direct in source dual summands, dimension≥Σ_h δ−z_l. If secondary matrix space max rank deficient, choose positive kernel u, dual coker v, u−v=Σ_h δ−Σ_l η. Max-rank Schur obstruction fBx=0 all physical variations. On fixed actual rank-max open coker vector bundle choose generic (A0,f), every nonzero low projection f_l active; other low projections identically zero generically. For some nonzero kernel x, some source h has x_h≠0; full-spark reserve projection injective, so at least one nonzero coordinate. For EVERY active l, arbitrary y in that complete edge forces f_l vanish on that label's full fiber. Thus z_l≥1. Choose generic bundle point minimizing each finite zero count simultaneously (nonzero eval open, all finite). Nearby f remains in bad cone at least z_l zeros; §4 actual local evaluation image dimension≤Σ_active(η−z_l).
+
+Differentiate actual constant-rank coker equation f A0=0: arbitrary allowed B has lift δf with δf A0=−fB, vertical dimensions all v. Choose one active target l and vary all its independent secondary blocks: output fB dimension≥Σ_hδ−z_l by full-spark. Evaluation differential rank≥v+Σ_hδ−z_l. Comparing to image dimension gives
+ u≤ z_l−Σ_active z_l'−Σ_inactive η ≤0,
+contradiction. Thus secondary transfer maximal either sign, no equal group counts/symmetry/independent generic matrix entries required.
+
+## 6. Exact actual rank and scope
+
+Primary opposite transfer full each pair, leaves precisely surplus source residuals and deficit coker residuals. Secondary physical directions independent of primary not needed but actual allowed; on their literal primary kernel/coker quotient we proved max rank. For odd deficit primary, maximal minor on limiting quotient persists for small nonzero τ by Grassmannian continuity (primary actual ranks constant for τ≠0; source fixed). Fix such primary choices. Then linear first-order Schur matrix primary + ε secondary has full transfer for small nonzero ε by ordinary Schur leading minor at primary. This combined coefficient vector is an actual single chart motion of original pure marks. Original tangent matrix at small nonzero t has rank original specialized rank plus maximal first-order gain, reaching min(2abc,rD). This is literal derivative rank in original format, not rank of tensor grouping.
+
+Both criticals meeting fixed-aspect phase gate therefore expected; every rank by subsets and span extension. Equal n even≡1 mod3 example as stated. Arbitrary lower fractional phases with δ≥2k represent a genuine residual: simple incoming reserve code cannot inject δ dimensions when δ>g_opp. Odd A axis decomposition also not treated. No universal AOP claim.

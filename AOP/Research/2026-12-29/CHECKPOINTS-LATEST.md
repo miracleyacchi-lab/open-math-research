@@ -323,3 +323,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0331 6238d085de3f9ab844741e38faf2cb0ccdf1858f 30/30 final higher multiplicity and global ledger. 0332 actual higher append independent, root consecutive exponential/polynomial, auto partition.
 
 - 0332 6660bdd33ce49c79d1d3228552c50696f3461c8c 32/32 final independent higher append, root exponential/polynomial/partition. 0333 FINAL independent consecutive exponential binary ladder, root 3S/2 arbitrary min gate.
+
+- 0333 4e6b2afbb5751bfc2f4e03887d57d115e3962246 16/16 final binary exponential. 0334 final arbitrary-min high-k/A2, root mixed arbitrary dimension exponential, pure adjacent candidates.
