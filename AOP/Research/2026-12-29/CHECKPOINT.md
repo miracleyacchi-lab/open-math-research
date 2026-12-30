@@ -1,3 +1,3 @@
-# Checkpoint 0506
+# Checkpoint 0507
 
-### 0506 — FINAL actual bounded mixed-sign fixed-core endpoint h,m bounded, p+q=M−1,p≥C+1,q≥2,p−3>p/(q+1), both criticals individually under literal scope. Finite true stationary LL/HL/HH mask interface, virtual clone then release, actual connected graph and product-preserving finite poles, exact ω normalization, both B signs and perfect h0 case independently audited. Complementary mirrored bounded counts only under mirrored degree gates. No general bounded all profiles or Lean. Master1529 index retained.
+### 0507 — FINAL every normalized fixed-core UPPER C≥4,D∈[1,M] eventually, explicit whole/migrated/two-sided corrected switched cases incl H0/L0, independently audited. D≥C arbitrary lower not inferred. FINAL directed cyclic discrepancy and product divisibility K|TnN0 under actual gates, symmetric tiny-high κ≫d²,κ²+κd²=o(b) states, scoped binary-last odd e1 central pencil joint differential; higher e noncollapse only. Positive f Rado conditional parameter gap preserved, not promoted. No universal AOP/Lean.
