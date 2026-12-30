@@ -1,2 +1,2 @@
-# Checkpoint 0327
-Root logarithmic residue band arithmetic PASS; FINAL independent general H owner and actual multicokernel packet. Other candidate sources retained, no unrestricted AOP/Lean; H3 paused.
+# Checkpoint 0328
+FINAL independent variable receiver both signs. Root mathematical PASS lone binary smallΔ and genuine weighted owner full-half support all signs. Other candidates preserved. Field C intended in weighted root evaluation. No full AOP/Lean; H3 paused.
