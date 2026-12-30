@@ -1,0 +1,35 @@
+{
+  "status": "ACTUAL strict/exact type/independent K/std3 all 9 generic rank-band declarations and type audit, no band certificate evaluated.",
+  "accepted_manifest_sha256": "61079e4b5ccfbfd76f89ddb4bc9efb8c5ef29a264c5ddde42d8c13aa18c48797",
+  "runner_sha256": "b81c934abebc8abab9941df9208efb8fa85ff69eff64b79e9a4b45b6d7d91c42",
+  "objects": {
+    "FinitePostDPRankBandProof2039.olean": "70f03e0816df8210174ed3ae000160537c5440e256b602e646c80aac8b170a3b",
+    "FinitePostDPRankBandProofTypeAudit2039.olean": "07634da2af2de22daf8d27d9467133f14a04823ec9fea48c3db428deffb6d90d"
+  },
+  "measurements": {
+    "FinitePostDPRankBandProof2039.independent.kernel": {
+      "elapsed_s": 5.05,
+      "peak_rss_kib": 3094472
+    },
+    "FinitePostDPRankBandProof2039.strict.log": {
+      "elapsed_s": 4.008,
+      "peak_rss_kib": 3513904
+    },
+    "FinitePostDPRankBandProofTypeAudit2039.independent.kernel": {
+      "elapsed_s": 4.63,
+      "peak_rss_kib": 3094664
+    },
+    "FinitePostDPRankBandProofTypeAudit2039.strict.log": {
+      "elapsed_s": 3.639,
+      "peak_rss_kib": 3483344
+    }
+  },
+  "scope": "Every original seven guard retained; rank band coverage depends on actual checker cert and old/paid soundness. Heterogeneous proof records independent checker functions, exact original width cap 931/5556 and old literal necessary rank window. No concrete band proof, no true residual count, no width/FA/FB closure.",
+  "root_types": [
+    "rankBandProofA2039",
+    "rankBandProofB2039",
+    "rankBandMetadata_sound2039",
+    "box193A_of_rankBandMetadata2039",
+    "box193B_of_rankBandMetadata2039"
+  ]
+}
