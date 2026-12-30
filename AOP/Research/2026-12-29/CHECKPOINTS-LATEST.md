@@ -576,3 +576,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0705 2b26a6be177074988b959e43a543ddfb4ab59eb9 20/20 exact; 0706
 ### 0706 — LANDMARK genuine affine upper hidden boundary u=P−1,C−2 including v=0 under exact corner gates, now both C−1 and C−2 upper boundaries; mandatory prior local parity arithmetic correction. No u>P−1 or lower/full AOP.
+
+- 0706 06ad563f767b8847a9dc58fc641ce19fd1bf2903 18/18 exact; 0707
+### 0707 — Full moving local odd-advance/odd-m/odd-s explicit fourth parity and special quadruple relay with mandatory +1 count correction; genuine (2,2,a,b,c) all ranks eventually strict product band c≤(1−ε)ab via actual pure matching and true residual conormal repair. No c≥ab or nonperfect ext/full AOP.
