@@ -1,0 +1,19 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4800 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o FBFormerCharge92Bridge2039Type.olean FBFormerCharge92Bridge2039Type.lean
+formerCharge92Levels_eq2039 : FormerCharge92Numeric.Levels = Cells92.Layout92.Levels
+formerCharge92Gate_eq2039 : FormerCharge92Numeric.Gate92 = Cells92.Layout92.Gate92
+formerCharge92_accepts2039 : ∀ (x : RankRow2039),
+  FormerCharge92Numeric.hit2039 x = true → Charge92.accepts x.a x.b (smallRankHigh0225 x.a x.b x.r) x.r
+formerCharge92_oldSoundA2039 : ∀ (x : RankRow2039),
+  FormerCharge92Numeric.hit2039 x = true → ¬ExactRowGuard2039 PostDPFA2039 x
+formerCharge92_oldSoundB2039 : ∀ (x : RankRow2039),
+  FormerCharge92Numeric.hit2039 x = true → ¬ExactRowGuard2039 PostDPFB2039 x
+'RectangularH3.DotFiniteNarrow2039.formerCharge92Levels_eq2039' does not depend on any axioms
+'RectangularH3.DotFiniteNarrow2039.formerCharge92Gate_eq2039' does not depend on any axioms
+'RectangularH3.DotFiniteNarrow2039.formerCharge92_accepts2039' depends on axioms: [propext, Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.formerCharge92_oldSoundA2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.formerCharge92_oldSoundB2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+monitored_exit=0 elapsed_s=3.214 peak_rss_kib=3491144 proc_sample_kib=3476984 rusage_peak_kib=3491144 user_s=2.059 system_s=1.129
