@@ -1,4 +1,4 @@
-# Checkpoint 0393
+# Checkpoint 0394
 
-### 0393
-FINAL independent arithmetic nonvacuity for true min3 periodic mixed perfect affine families, actual b,c,r and Gale integer gates, no automatic adjacent propagation. Candidate arbitrary g owner-density global fractional pure product interpolation/dual carry source e≥5 normal grouping feasible, purported exact global floor and p≥e−1, audit pending. No universal proof. H3 paused.
+### 0394
+Min3 actual target freedom and coprime all literal nonperiodic source independently reported PASS late 12:08, written audit pending. New stronger modewise active torus exact candidate removes gcd restriction without extra poles, same true pure/target/bin budgets. Not all min3, no new global conclusion. H3 paused.
