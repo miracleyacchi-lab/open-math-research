@@ -510,3 +510,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0683 b07cec4f1e16a662d4c33e8fbfdff7bc200e18ef 20/20 exact; 0684
 ### 0684 — LANDMARK first intrinsic central h even both adjacent signs j≥3 via actual split-pair joint parity transfer under gates; one macro + growing submacro partial actual local copies; full mixed local all-q odd numerator shift with even advance and perfect exterior. Explicit small-class cyclic variation clarification. No whole AOP.
+
+- 0684 15402e6e132e3e4c65f501839e34ce84a10b40ae 22/22 exact; 0685
+### 0685 — Actual growing selected axis bounded deficit ratios with D=O(b), exact q near S/2S; improved only-G-cycle A2 Hall via total residual cap; mandatory adjacent offset placement clarification. Exact scope only.
