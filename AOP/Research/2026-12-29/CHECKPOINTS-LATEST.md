@@ -593,3 +593,7 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0455 de5877bd2a7fe9cf0d5bc90458eec5e1c627594a 16/16 exact; 0456 
 ### 0456 — FINAL exact actual C4 sole normalized density signed-window obstruction M18,P7,Q11,W=(2,3,3), all t≥34. Literal GF1009 2601 owners, independent root graph/chain pattern and replay 17×562 high rows, residual 578×578 rank578 det999, exact prior log SHA equality. Actual char0 rational chart and complete-packet lift, t34 perfect, t>34 exact λ17 upper and λ18 lower signed gate. Original raw6 chunks, verifier, log, root replay and proof preserved. All C4 normalized profiles eventually, not arbitrary t/shapes. FINAL near-square Δ≤d−1 including bounded spare by larger A, no Δ≥d. Low-degree stationary cycles independent PASS PARTIAL exact local only; no global HH claim.
 
+
+- 0456 f8fa078e82433aa5ad9f3d04e656757637f578da 42/42 exact; 0457 
+### 0457 — FINAL independent root PASS material skew endpoint growth gates: large tiny-low b/σ+loglog σ=o(d), σ→∞, σ=o(b); tiny-high d/[1+loglog(κ+exp(exp(1)))]→∞, κ=o(b), including bounded κ. Actual exact radix pools and compatible physical ownership. No remaining intermediate tiny-low or ultraslow endpoint closure. General L=n colliding active pseudo-spare A3 upper candidate frozen pending independent audit.
+
