@@ -1,3 +1,3 @@
-# Checkpoint 0563
+# Checkpoint 0564
 
-### 0563 — LANDMARK FINAL all-p gcd-free binary-square extreme compact x∈(4,8) under actual binary/retained W gates, H1 deep-low hyperplane strata and high+low motions, H3 joint incoming MDS; stronger aggregate defect-bundle rank. Independent scope audits PASS, earlier recursive x>8 remains, endpoints/odd lower x separate.
+### 0564 — LANDMARK FINAL min3 moving near-square b−c=δ=o(B), δ≫sqrt(B) (or sufficiently large absolute K0 sqrt(B) under finite gates), actual compressed polynomial-code reserve with J extra rank rather than Jd, both signs. Mandatory rounding-order clarification (finite theta joint rank THEN exact Gale K-only open). Independent math audit PASS. Smaller gap/ratio2 remains.
