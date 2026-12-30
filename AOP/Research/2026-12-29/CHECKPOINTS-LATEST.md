@@ -617,3 +617,7 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0461 4419a6cbcd90b8d1747777d64ab2caf0a63feeed 16/16 exact; 0462 
 ### 0462 — FINAL independent root PASS n=2,A≥4 actual compact 3/2<λ<β3, degree-one sparse donor B basis double pole collision and correct moving moment kernel. Both literal criticals and all ranks eventual. Larger λ and λ≤3/2 not included (multi-L generic pair-support candidate under study). Intermediate tiny-low collective rank-cone with exact divisibility and explicit perfect examples frozen as candidate, no promotion before actual rank audit.
 
+
+- 0462 44e2b2f2e544e52ad64024360dd495ed4f5e92cf 20/20 exact; 0463 
+### 0463 — FINAL independent root PASS genuine intermediate material tiny-low d=o(σ), σ=o(d²), σd=o(b), exact T|H, σ|Tκ, T=Θ(σ/d), M=ceil(σ/T) strict small fraction. Actual collective rank-cone across all high components, full bank rank and exact JG=Hκ/σ; explicit infinite perfect examples ρ→3. No general divisibility removal. New favorable angular low-q full graph assembly candidate frozen pending independent audit, no final claim.
+
