@@ -540,3 +540,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0693 8de8114df70ff604df542beb13f98a082ee8e3c9 18/18 exact; 0694
 ### 0694 — LANDMARK all ranks eventually for three actual growing axes a≤b≤c with ab/c→∞ and ANY fixed physical extra list, true low-conormal irreducibility induction without radial-only p>B. Inherited min161 PAPER upper explicit; no changing extra list or c~ab/full AOP.
+
+- 0694 f5e6cfac8586c92d2568e007719d42194d4f6481 16/16 exact; 0695
+### 0695 — Extreme zero-leading corner smaller actual grid via true hole offset permutation; isolated four-core unit owner remainder true Cauchy surplus rank under explicit stronger Gstrong gate. No faster zero-leading decrement or general joint rank.
