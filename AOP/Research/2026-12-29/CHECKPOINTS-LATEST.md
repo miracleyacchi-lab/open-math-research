@@ -503,3 +503,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0420 87f2f1995e1544658d43502f6ab514a721a73fba 20/20 exact; 0421 FINAL full fixed-core strict favorable both criticals, actual transverse.
 
 - 0421 623662ddc06e1493ecf4b6b2daa095d6037bc5eb 16/16 exact; 0422 FINAL narrow equal macro cubic separation and independent reservoir corroboration.
+
+- 0422 d6de1cf01ae664dc541b488fc4460db6378dead6 20/20 exact; 0423 FINAL extreme actual relative seed and low-degree pure quotient root audit.
