@@ -471,3 +471,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0404 ae711e6511b6ab1312d4bd9007f6a3e45dc40c51 16/16 exact; 0405 FINAL true fixed-W bounded tangent deficit, seed admission candidate.
 
 - 0405 66eca2e013e61f721421eccb085eda59c3e6bedd 18/18 exact; 0406 FINAL non-dyadic fixed seed and growing small-core all-rank actual theorem.
+
+- 0406 f36f5f3dbef5fb5b0094461f7894a257d5d98f11 20/20 exact; 0407 FINAL dyadic favorable seed and true N2/tiny-low candidates.

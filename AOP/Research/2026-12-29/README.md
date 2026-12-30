@@ -528,3 +528,6 @@ FINAL independent true physical HH-only and ineffective LH/HL strip bounded-defi
 
 ### 0406 LANDMARK
 FINAL independent fixed binary seed exact non-dyadic aspect admission, real O_W(1) deficit, owner deletion and normalized recovery. Two comparable large axes with fixed finite limiting aspect ρ and x=1/(1+ρ) non-dyadic, growing bounded small core containing enough actual binary factors for fixed seed plus final grid or nonbinary, full rank classification under exact gates. Dyadic one-sided/transpose source candidate, degree3 sparse density large dyadic gap sources candidate awaiting audit. Not all fixed W or arbitrary dyadic. H3 paused.
+
+### 0407
+FINAL independent dyadic fixed binary seed favorable approach / bounded-below offsets, exact smaller-axis constant shift and actual owner deletion, normalized growing core recovery. Conditional p<q mirror awaiting explicit relaxed orientation audit. New min3 N2 dual-role true joint source literal/W target budget candidate, four terminal tiny-low true row conormal joint residual candidate, and degree3 dyadic gap threshold32 arithmetic candidate. H3 paused; no all AOP.

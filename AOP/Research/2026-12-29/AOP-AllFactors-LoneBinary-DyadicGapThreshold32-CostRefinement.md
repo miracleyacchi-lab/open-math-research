@@ -1,0 +1,14 @@
+# Sharpen large dyadic gap threshold from 128 to 32, exact arithmetic only
+Status: downstream arithmetic refinement to AOP-AllFactors-LoneBinary-LargeDyadicGaps-DegreeThree-CompleteRatios.md and sparse degree3 local proof. No new geometry. Conditional their audits. Replaces overly coarse ≥100k simple supply by 29k for NORMAL width in b=c gap; remainder has its own adequate full pool.
+
+Let P power2≥32, D0∈[P,P+2], e=2P≥64, k≈n/D0. For a normal width e group, degree2 size m2=P+1, degree3 size m3=ceil(2P/3)+1. Saving s=m2−m3=floor(P/3). Needed compression per axis ≤(P+1−D0)_+ k+o(n)≤k+o(n) (own g=e k+O(1), fixed special reservation); thus N3≤k/s+o(n). Earlier degree3 cell residue bound Λ(w)=2w+12+36/(w−3) (strict upper, from minrank w−3, compressed Kdim etc); for w≥64, Λ(w)<2w+13. Total leftover for NORMAL width e after exact degree2 fractional packing
+    L_res/k ≤ 2 Λ(e)/floor(P/3)+o(1)
+             < 6(4P+13)/(P−2)+o(1)
+             = 24+126/(P−2)+o(1) ≤28.2+o(1) at P=32, decreasing.
+Hence retaining p≥29k by strict margin suffices all actual local ranks, not 100k.
+
+High branch θ≥1/2: p−δ≥(e−D0)k+o(n)≥(P−2)k+o(n)≥30k+o(n), strict >29k. Middle θ<1/2: choose effective simple-removal cap C=(e−29.5)k, since e−29.5>D0 for P≥32 (P32:64−29.5=34.5>34). Thus C>B/2 by fixed margin, κ split interval length>η as prior and retains >29k simples on all restricted-source tests. Other normal target/source local tests retain full p≈e k. Same projected normal degree3 uniform single-primary proof valid (d=e−1≥63, D0≥P).
+
+Remainder widths w≤e+1 with g=w k+o(n) may need sparse grade3 only if ceil(w/2)+1≥D0≥P (otherwise degree2 exact), hence w≥2P−3≥61. If w≤2P, compression excess≤k+o(n), saving s_w=ceil(w/2)−ceil(w/3)≥w/6−1. Thus leftover ratio ≤2Λ(w)/s_w+o(1)<24+300/(w−6)+o(1)≤29.46+o(1)<w. If w=e+1≥65, excess≤2k+o(n), leftover ratio ≤4Λ(w)/s_w+o(1)<48+600/(w−6)+o(1)≤58.17+o(1)<w. Remainder actual simple count p=w k+o(n) never restricted by deleting source code labels (only normal surplus sources), so sufficient. This includes o(n) owner offsets from coprime down-round; fixed special reservation costs o(n).
+
+All earlier grade3 normal/partial residue proof assumptions w≥24/16 satisfied, actual projected grouping, pure interpolation, row parity and rational phase arithmetic unchanged. Thus exact large-gap theorem holds for P power2≥32 (e≥64) instead of ≥128. Union with degree2 open intervals covers EVERY fixed rational D0≥32, b=c one binary, all integral n sufficiently large, conditional audits. Does not claim P=16 (bounds inadequate), smaller comparable, b≠c, or irrational rounded varying aspect. No new numerical search.
