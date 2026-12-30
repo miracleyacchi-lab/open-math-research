@@ -1,3 +1,3 @@
-# Checkpoint 0500
+# Checkpoint 0501
 
-### 0500 LANDMARK — FINAL fixed actual core W≥2, degree sum p+q=M−1, q≥1, min(h,l,k,m)→∞, all actual adjacent ranks eventual including approaches to integer density with counts growing. Exact prior central/boundary/ownerwise/q1 audits remotely read back, low-q uncapped actual gates and near-endpoint graph/quotas independently checked. Bounded counts and M−2 remain. FINAL bounded negative half s>g shared-bottom bad internal actual true floor if v=s−g≤(n+1)(d+1), Δ≥d0(v+1), d0>0,h/G→ρ>2 and literal gates; actual rational/jet and weighted prefix proof independently checked, no bounded Δ failure claim. No universal AOP or Lean.
+### 0501 — FINAL actual typed dual two-tag geometry, exact κ|Te and weighted scoped tests, coarse and stronger cyclic padded signed-room terminals BOTH primal/dual (K≫d², literal |R|≥H e/(Tn) or Lκ/(Tn)); independently audited true rank inequalities, exact tiny-low e²+ed²=o(b) all residuals even ultraslow, separate perfect F/S=ℓ≤small δd exact divisibility. No near-perfect arbitrary or universal AOP/Lean.
