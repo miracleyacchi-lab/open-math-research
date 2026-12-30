@@ -1,0 +1,7 @@
+# Ternary chosen axis: same-low cube owner specialization obstructs that transfer method (not a secant defect)
+
+Consider a three-factor actual core. Let two opposite high owners be p=e0⊗e0⊗e0 and q=e1⊗e1⊗e1 in a 2×2×2 cube. Let z be a genuine low owner in the same cube with each factor coordinate nonzero. Change bases and rescale p,q so that z=(e0+e1)⊗(e0+e1)⊗(e0+e1). This preserves the tangent stars of p and q and their radial lines.
+
+Let M be the component of z in T_p along the direct sum T_p+T_q within the physical cube. Its coefficients are one at weights 0 and 1 and zero at weights 2 and 3. Define D to be the sum of the three coordinate derivatives of z that replace one factor e0+e1 by e1. At cube weight w the coefficient of D is w. Hence M=2z−D−p+q, by checking w=0,1,2,3. D∈T_z, and of course z∈T_z. Consequently M∈T_z+span(p,q). In the literal low quotient, which kills the true tangent at z and all actual radial lines including p and q, the transfer of the component M is zero.
+
+The same holds for the complementary component z−M. Thus the earlier useful cube decomposition when z was an *exterior simple mark* cannot be reused by treating z as an actual low owner. The conclusion is solely about this specialization/transfer construction. It proves neither generic rank defect nor a failure of all possible physical collisions. No Lean or global AOP conclusion.

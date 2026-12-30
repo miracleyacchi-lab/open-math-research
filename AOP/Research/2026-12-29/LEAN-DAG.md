@@ -223,3 +223,6 @@ Upper u=0 all remainders (C>=4,3<=P<=C), mixed-block separation and true bounded
 
 ### 0611 — Actual growing-axis multi-main sign-compatible theorem
 General fixed m>=3 under exact spare axis gate a>=3m+2; genuine label list edge coloring (Galvin 1995), all local signs and gcd, any compact x>2 when a→∞ combined 0608; a>=11 covers compact(3.5,6), including moving/exact4. Same physical retained gates, no universal AOP or Lean.
+
+### 0612 — Actual moving endpoint2 from above all widths; method-only cube warning
+q=2S+s,0<s=o(S) all gcd, chosen genuine a>=3, retained W0→∞ Y0>=2 factors,D=o(b). Exact all local widths incl bounded, near-S parity, monotonic actual active tails. Separate q3 same-low cube transfer obstructed at specialization only (not secant defect). No Lean.
