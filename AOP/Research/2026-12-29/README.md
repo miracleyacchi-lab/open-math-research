@@ -567,3 +567,6 @@ FINAL independent ALL sufficiently large comparable lone-binary four-factor shap
 
 ### 0419 LANDMARK
 FINAL independent ≥3 actual full macro factors each≥ε total projective dim, arbitrary remaining factors/count, all ranks for sufficiently large total. Fixed list induction actual binary+arbitrary axis and nonbinary/3 macro/lone-binary; W extra product growing high gate. Root exact arithmetic reservoir synthesis any selected base with max physical size o(base sum), any appended width; includes no-full-macro shapes and many one-macro shapes. Actual equal macro narrow last d→∞, n/d³→∞ source candidate (audit pending), targets sole comparable growth exception. H3 paused.
+
+### 0420 LANDMARK
+Root independent full comparable largest b≤c≤Cb and W_remaining→∞ all ranks eventually, no small-degree condition: D=o(b) prior 0413 or D≥δb with m=o(D) cubic W≥D³/12 high gate, else ≥3 full macros 0419. Sole excluded growth pattern exactly lone binary plus unbounded other small axis, fixed W/ρ→∞ outside. Central fixed-W full lower+upper favorable strict open aspect independently reported PASS; source arithmetic archived, written audit pending. No universal AOP. H3 paused.
