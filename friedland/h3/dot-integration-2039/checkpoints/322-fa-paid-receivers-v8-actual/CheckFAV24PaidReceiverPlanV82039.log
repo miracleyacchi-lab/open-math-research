@@ -1,0 +1,12 @@
+@OwnerSystem2039.PaidReceiverPlan.toSeatPlan : {a b r : ℕ} →
+  {D : OwnerSystem2039 a b r} →
+    {c : ℕ} → {g : Fin a} → {I : Type u_1} → [inst : Fintype I] → D.PaidReceiverPlan c g I → D.SeatPlan c g I
+'RectangularH3.FA2039S.OwnerSystem2039.PaidReceiverPlan.toSeatPlan' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OwnerSystem2039.grid_of_paid_receivers : ∀ {a b r : ℕ} (D : OwnerSystem2039 a b r) (c : ℕ) {I : Fin a → Type u_1}
+  [inst : (g : Fin a) → Fintype (I g)] (plans : (g : Fin a) → D.PaidReceiverPlan c g (I g)),
+  RectangularH3.GridSpan a b c r
+'RectangularH3.FA2039S.OwnerSystem2039.grid_of_paid_receivers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

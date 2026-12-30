@@ -1,0 +1,4 @@
+import FAV24RawOwnerDataV92039
+open RectangularH3 RectangularH3.FA2039S RectangularH3.FA2039S
+#check @RawOwnerData2039.grid_of_raw_data
+#print axioms RawOwnerData2039.grid_of_raw_data

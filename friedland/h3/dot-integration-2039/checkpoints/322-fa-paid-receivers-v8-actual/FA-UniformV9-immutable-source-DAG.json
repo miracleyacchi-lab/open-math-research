@@ -1,0 +1,134 @@
+{
+  "status": "PaidReceiverPlanV8 actual strict/K/type accepted. PackingDataV8 strict stopped on three local issues: Fin length semireducible cast rewrite, omitted receiver argument on K, and len rewrite. V9 exact term congrArg/actual flattened_right, explicitly unused receiver binder on K, and unfold len. Same theorem statements and geometric gates. New immutable descendants; prior objects/sources/logs untouched.",
+  "modules": [
+    {
+      "old": "FAV24ReceiverPackingDataV82039.lean",
+      "oldSHA": "84a254798f0265a7fbff8bb349f26881958febcc1f2e7c9b98b02d585fb68738",
+      "new": "FAV24ReceiverPackingDataV92039.lean",
+      "newSHA": "3cb3df92a576490ee6b38d1ce1fde701c0412b4b5cd15ed2571e0dc453ccaca4",
+      "imports": [
+        "import FAV24PaidReceiverPlanV82039",
+        "import FAV24PaddedSeatMass2039"
+      ]
+    },
+    {
+      "old": "FAV24ReceiverPackingV82039.lean",
+      "oldSHA": "c46fe0b138baf0071922d1448b26850cb53f20d773598efda58cb79cb3eadead",
+      "new": "FAV24ReceiverPackingV92039.lean",
+      "newSHA": "3fe9d0d4119c200f299dee5bedfd74df493e371f61ded81e9e6f06b85155b833",
+      "imports": [
+        "import FAV24ReceiverPackingDataV92039"
+      ]
+    },
+    {
+      "old": "FAV24OutsideCardV82039.lean",
+      "oldSHA": "a0a8a1ab6c156956325e6432a2e53a155b52214ce45477691f145cd7a751d10d",
+      "new": "FAV24OutsideCardV92039.lean",
+      "newSHA": "af698916043705d2bb88bc4059b9955b7145d078333150e840c2d581aad3afa3",
+      "imports": [
+        "import FAV24ReceiverPackingDataV92039"
+      ]
+    },
+    {
+      "old": "FAV24ReceiverArmFormulaV82039.lean",
+      "oldSHA": "6f6afb633331693d9d50ed5a29006667bad7e60429160a15a9c2ffe184d4247b",
+      "new": "FAV24ReceiverArmFormulaV92039.lean",
+      "newSHA": "8dc85bd0441057e05054a5f1f07958b1dcc7945422f24e25f9647945c0329c0a",
+      "imports": [
+        "import FAV24ReceiverPackingDataV92039"
+      ]
+    },
+    {
+      "old": "FAV24OwnerRawPlanV82039.lean",
+      "oldSHA": "3d50285bfe65a16d7da3a5d56a9f542b0b896f42ddb9bd64293e2bcb1a4140d0",
+      "new": "FAV24OwnerRawPlanV92039.lean",
+      "newSHA": "7af90740ce956562543c37f431a4c65a3dc6caaa868a915d3538732d17e3f77c",
+      "imports": [
+        "import FAV24ReceiverArmFormulaV92039",
+        "import FAV24OutsideCardV92039",
+        "import FAV24ReceiverPackingV92039",
+        "import FAV24CycleOrder2039"
+      ]
+    },
+    {
+      "old": "FAV24RawOwnerDataV82039.lean",
+      "oldSHA": "723128d98cf305087e12e9adf270b8edbb3f88ca1462edffd3c9aa31f980c043",
+      "new": "FAV24RawOwnerDataV92039.lean",
+      "newSHA": "d8719fcacfbf099df1f9aa329ce64c905837d93b3be8a045dcacb79bf0f4c514",
+      "imports": [
+        "import FAV24OwnerRawPlanV92039"
+      ]
+    },
+    {
+      "old": "FAV24ScalarPacketTableBridgeV82039.lean",
+      "oldSHA": "2a0534d1678b67d7048b62bd39e7cffc3af4cd8c19567344b6c2b0ca071a3f95",
+      "new": "FAV24ScalarPacketTableBridgeV92039.lean",
+      "newSHA": "36b66f5442952aa223ee48156125878a467395da5a9789f23a2a666e07dc949f",
+      "imports": [
+        "import FAV24ScalarPacketTable2039",
+        "import FAV24RawOwnerDataV92039"
+      ]
+    },
+    {
+      "old": "FAV24ScalarGroupTableBridgeV82039.lean",
+      "oldSHA": "a17e716dc929ca1987fe3c112c40fd4eac53998caba49feeaf63e4b95b8af581",
+      "new": "FAV24ScalarGroupTableBridgeV92039.lean",
+      "newSHA": "18a5e5c1c9fd941f53a5e00ad2611d656e650a733146ee13c57234d5c5a67bd8",
+      "imports": [
+        "import FAV24ScalarGroupTable2039",
+        "import FAV24ScalarPacketTableBridgeV92039"
+      ]
+    },
+    {
+      "old": "FAV24DirectSeatPlanV82039.lean",
+      "oldSHA": "1d9ba862397ca1e58731d0fea04b3018b5da41b1f24a0080d5310124ebd498b2",
+      "new": "FAV24DirectSeatPlanV92039.lean",
+      "newSHA": "f934bf096c5a1863a224547302be646b665ce429279256ac1005321c3f331880",
+      "imports": [
+        "import FAV24OwnerRawPlanV92039",
+        "import FAV24SeatEmbeddingPermutation2039"
+      ]
+    },
+    {
+      "old": "FAV24ScalarDirectTableBridgeV82039.lean",
+      "oldSHA": "18e17702e7b90072c08a39b9ff4f8bc5da81655b5dc96fa29014d22100c83702",
+      "new": "FAV24ScalarDirectTableBridgeV92039.lean",
+      "newSHA": "815ccdae8a8b5aac254fd2ec963cf151d28698d3f758a7da3fea3ea3b8da9148",
+      "imports": [
+        "import FAV24ScalarDirectTable2039",
+        "import FAV24ScalarPacketTableBridgeV92039",
+        "import FAV24DirectSeatPlanV92039"
+      ]
+    },
+    {
+      "old": "FAV24ColoredReceiverProbeV82039.lean",
+      "oldSHA": "16c8eb701fef2de429622f7579c81cecc9e002b26324a347287eb82946aa183f",
+      "new": "FAV24ColoredReceiverProbeV92039.lean",
+      "newSHA": "3f373e1cd1c7881f242a3f17ee8b0488379eef261f054199b006539940b6c8de",
+      "imports": [
+        "import FAV24ColoredProbe2039",
+        "import FAV24OwnerRawPlanV92039"
+      ]
+    },
+    {
+      "old": "FAV24ScalarColorTableBridgeV82039.lean",
+      "oldSHA": "1b6ca8589639bb23707a8a144508bff0c2ac8880f967e8d9e77828d2f3c70a67",
+      "new": "FAV24ScalarColorTableBridgeV92039.lean",
+      "newSHA": "21755d17b1eabbb1a78d9e76ca29ceab35d3f4c26a26d8a87bb5bf5629385a40",
+      "imports": [
+        "import FAV24ScalarColorTable2039",
+        "import FAV24ScalarPacketTableBridgeV92039",
+        "import FAV24ColoredReceiverProbeV92039"
+      ]
+    },
+    {
+      "old": "FAV24CompactPacketTableV82039.lean",
+      "oldSHA": "6710a6017a54bc78b4cc31446fccc846fd79029db9da4abdca8bca0488dc134a",
+      "new": "FAV24CompactPacketTableV92039.lean",
+      "newSHA": "8a9ab82b0485605a40cd32a8a0871b446057b9b5fe3209323f8a3c8a2af81358",
+      "imports": [
+        "import FAV24RawOwnerDataV92039"
+      ]
+    }
+  ]
+}
