@@ -1,0 +1,38 @@
+# Higher-residue genuine tilted append and disjoint toric Hadamard blocks
+
+30 December 2026 JST. New proof candidate for independent audit. This extends the actual tilted-slice proof AOP-Actual-Hadamard-Append-Product-Pencil-And-General-TwoBlock-Residue2.md (SHA256 fdf6f696e0f519f17115395a77549c7067c47345e14ab183760f2cf490018318, independently audited) from one-dimensional normals to arbitrary genuine f-dimensional normals. For the new block directness it uses full-spark coefficient restrictions and distinct Hamming-neighborhood limits, not arbitrary generic normal planes. Main stated supply is binary; no finite seed or dimension sweep.
+
+## 1. Full-spark genuine higher pencils and the tilted normal chart
+
+Let old core be m binary axes, ambient N0=2^m, dimension D0=m. Fix f≥1 with p0=N0−m−f≥1. Pin an actual old radial v0 at the coordinate 000...0. Choose p0 actual generic independent old pure radials including v0, span S0, and F0=S0^ann of dimension m+f. Choose L a set of m−1 further generic genuine pure products, so P=F0∩ann L has dimension f+1. This actual pencil (possibly higher-dimensional) is FULL-SPARK in its off-reserve coordinate coefficients: for any specified f+1 off-reserve coordinate positions I, choose the p0 and m−1 actual labels to be the coordinate pure basis of their complement, including v0 in the first set. Its size p0+m−1=N0−f−1 is exactly correct. Then the restrictions of P to I are all covectors, so that determinant is nonzero generically on this actual product tuple space with pinned v0. Finite opens give all such coordinate restrictions simultaneously. P also vanishes in the reserve coordinate. No old irreducibility restriction on the individual covectors is needed for this coefficient statement.
+
+Append a binary factor E. Keep the p0 old genuine marks x_i⊗e0. In slice e1 choose N0−1 actual generic inner products y_l including the above L of size m−1 and a complementary set J of size N0−m. Use marks y_l⊗(e1+ε_l e0), with all ε_l=e nonzero on J and ε_l≠e (also nonzero) on L. Their true radial count p0+N0−1=2N0−m−1−f equals new ambient minus new dimension minus f. True independence follows by projection to each physical slice, since y_l are independent and old marks independent. For the new common radial conormal every true form is (h0,h1) with h0∈F0 and
+  h1=−e h0+Σ_(l∈L)(e−ε_l) h0(y_l)Y_l+u φ_1,
+where Y_l are true extended duals to the independent y_l and φ_1 annihilates their hyperplane. This is obtained directly by evaluating on all tilted pure radial marks.
+
+At any chosen non-L label i∈J its E-arm requires h0(y_i)=h1(y_i)=0 (the latter follows from radial given the first); its old-core true tangent requires (h1+e h0)|T_(y_i)=0. The m-dimensional annihilator of span J, with basis Y_l for l∈L plus φ_1, restricts independently to that true m-dimensional projective tangent modulo radial: the true affine T_(y_i) dimension m+1 and the other N0−m−1 generic actual pure J marks are independent in its quotient, making T∩span J just C y_i. Hence the old-core tangent kills every h0(y_l) on L and forces u=0. The remaining true new normal space is exactly (h0,−e h0) where h0∈P and h0(y_i)=0, dimension f when that evaluation is nonzero. These are literal tangent equations, not arbitrary coefficients. All rank conditions on actual J labels coexist with any nonempty-open chosen H-block witness from §2, by freely choosing their true generic pure products conditional on the fixed generic old and L tuple. All selected true product coordinates may be taken nonzero at reserve before the tilt normalization.
+
+With the new pinned reserve v=v0⊗e0 and its scalar coordinate φ, the literal new Hadamard block at a normed selected mark has e1-slice component (up to a nonzero scalar)
+  −e · diag(y_i) [P∩ker(ev_(y_i))].
+Thus directness of k such inner-scaled f-spaces ensures directness of k genuine full new Hadamard f-blocks, without assuming any independent other slices or old Hadamard supply.
+
+## 2. Many independent genuine Hadamard blocks by pure coordinate limits
+
+Take the actual generic P above, with all f+1 off-reserve coordinate minors nonzero. At a binary coordinate vertex c≠reserve choose a genuine toric path y(τ)=⊗_ell(1,τ^(w_ell)), with signed rational weights w_ell slightly perturbed from +1 if c_ell=0 and −1 if c_ell=1, clearing denominators if desired. Choose perturbations of total absolute size <1/4 and generically distinct monomial weights. Thus relative to c the monomial weights increase first by Hamming distance, with strict generic order within each distance tier. For each finite positive τ these are genuine nonzero product coordinates, even if some weights have negative signs.
+
+Since P is full spark on off-reserve coordinates, the Grassmann limit of diag(y(τ))P is exactly the coordinate span of its first f+1 off-reserve monomials in that order. Indeed any Plücker coordinate is its nonzero old minor times τ to the sum of the chosen weights; the unique minimal sum uses the f+1 distinct smallest allowed weights. The linear functional sum of all coordinates is nonzero on this limiting space, and hence quotienting by its kernel yields the limit of the f-dimensional spaces
+  diag(y(τ))[P∩ker(ev_(y(τ)))].
+The limit is literally the sumzero subspace on those f+1 coordinates. Its dimension f and nonzero evaluation before intersection hold for generic sufficiently small parameter. If several centers have disjoint radius-R Hamming balls, each of size at least f+1 and avoiding the reserve, their corresponding first f+1 sets are entirely inside those disjoint balls. The limiting f-planes have disjoint coordinate supports and hence are directly independent. Their genuine finite-τ block rank is witnessed by a nonzero minor. Choose those actual toric labels among J and then intersect this nonempty rank open with the true J tangent/radial conditions of §1. No simultaneous arbitrary coefficient basis choice substitutes for actual points.
+
+Therefore the new appended binary core of dimension d=m+1 has true genuine Hadamard rank k f on k selected normal blocks if one can choose k such centers and k≤|J|=N0−m. The pinned tuple rank condition persists as a genuine open in the complete new radial tuple. No old Hadamard rows are required.
+
+## 3. Explicit exponential binary supply
+
+For m≥16 take R=floor(m/16). Every binary radius-R ball has volume ≥binom(m,R)≥(m/R)^R≥16^R≥2^(m/4−4): the binomial inequality follows by termwise comparison of (m−i)/(R−i)≥m/R. Select centers greedily from all binary vertices except the radius-R reserve ball, deleting after each selected center its radius-2R neighborhood. The centers thus have pairwise distance >2R and distance >R from reserve. The deleted volume is at most
+  Σ_(h≤2R) binom(m,h) ≤ 4^(2R)(5/4)^m ≤ 2^(3m/4),
+by the elementary generating bound at x=1/4 (multiply each term by x^(h−2R)≥1) and (5/4)^2<2. The initial available set has at least 2^(m−1) elements because the reserve ball is no larger than this upper radius-2R volume. Hence greedy yields at least 2^(m/4−1) centers (integer ceiling if needed).
+
+In particular for each binary d=m+1 with m≥16, true higher Hadamard directly independent k blocks at residue f are supplied whenever
+  f+1 ≤ 2^(m/4−4),  k ≤ 2^(m/4−1),
+  p0=2^m−m−f≥1, k≤2^m−m .
+These conditions are exact sufficient bounds; they guarantee the pure toric limit and enough actual J labels. The result holds on a generic true pinned-radial tuple with the original coordinate hyperplane basis, and each block has its full genuine tangent dimension. It is much stronger than the polynomial layer count when m grows, and does not use a literal dimension test. No claim for f near N0 without these guards.

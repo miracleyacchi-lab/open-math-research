@@ -319,3 +319,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0329 5609f32b61a5fe808072725955eebc4fb1b67a75 28/28 geometry candidate custody. 0330 root A2 mixed, Farey interval, outside coordinate, higher residue candidates.
 
 - 0330 b344c81930f45f9f74655d578e94d56787214d1e 32/32 root Farey/A2/outside. 0331 FINAL independent higher normal multiplicity and root adjacent CRT, new concise global obligations.
+
+- 0331 6238d085de3f9ab844741e38faf2cb0ccdf1858f 30/30 final higher multiplicity and global ledger. 0332 actual higher append independent, root consecutive exponential/polynomial, auto partition.
