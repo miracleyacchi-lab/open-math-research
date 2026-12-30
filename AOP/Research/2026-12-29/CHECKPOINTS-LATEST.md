@@ -522,3 +522,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0687 bd70da0eaaddaedceded730be5ca68bc3090ef60 16/16 exact; 0688
 ### 0688 — Exact row-sign grouped G local residue refinement, V16/V17 candidate compiler custody (shifted concavity, G-cycle/finite residue tests). No validated numerical global B or universal AOP.
+
+- 0688 6c472846c85e4aa0f3af13333e7914149058bbf3 24/24 exact; 0689
+### 0689 — Full local moving central EVEN s arbitrary m via genuine triple joint packing at exact K progression; fixed retained concentrated growing-deficit threshold W0≥8, or fixed λ<1/gcd≥2 with W0≥4. Exact gates only.

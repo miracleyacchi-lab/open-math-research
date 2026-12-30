@@ -414,3 +414,5 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 ### 0687 — LANDMARK actual first intrinsic central κ≤h j≥3 BOTH signs, all parity, via unique singleton velocity monomial and true paired/split joint rank. Upper κ>h if intrinsic supply suffices. No all first-layer cases/higher layers/global AOP.
 
 ### 0688 — Exact row-sign grouped G local residue refinement, V16/V17 candidate compiler custody (shifted concavity, G-cycle/finite residue tests). No validated numerical global B or universal AOP.
+
+### 0689 — Full local moving central EVEN s arbitrary m via genuine triple joint packing at exact K progression; fixed retained concentrated growing-deficit threshold W0≥8, or fixed λ<1/gcd≥2 with W0≥4. Exact gates only.
