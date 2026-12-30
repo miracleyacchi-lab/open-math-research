@@ -1,0 +1,26 @@
+FAV24SeatFill2039.lean:19:48: error(lean.unknownIdentifier): Unknown identifier `s`
+FAV24SeatFill2039.lean:19:53: error: unsolved goals
+O : Type u_1
+R : Type u_2
+inst✝¹ : Fintype O
+inst✝ : Fintype R
+e K arms : ℕ
+pin : R ↪ O
+load : Fin e → ℕ
+cap : ∀ (s : Fin e), load s ≤ K
+mass : ∑ s, load s = Fintype.card R + arms
+enough : K * e ≤ Fintype.card O + arms
+F : Type := (s : Fin e) × Fin (K - load s)
+⊢ ∑ x, (K - load x) = e * K - load (sorry ())
+FAV24SeatFill2039.lean:21:31: error(lean.unknownIdentifier): Unknown identifier `s`
+FAV24SeatFill2039.lean:23:35: error(lean.unknownIdentifier): Unknown identifier `s`
+FAV24SeatFill2039.lean:34:37: error: Application type mismatch: The argument
+  hC
+has type
+  Fintype.card R + Fintype.card F ≤ Fintype.card.{u_1} O
+but is expected to have type
+  Fintype.card R + ?m.177 ≤ Fintype.card.{0} ?m.184
+in the application
+  FAHall2039.fillOutsideSubset2039 (eqR.symm.toEmbedding.trans ?m.185) hC
+'RectangularH3.FA2039S.fillActualOutsideSeats2039' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.actualBalancedPlacement2039' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

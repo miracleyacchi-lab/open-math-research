@@ -1,0 +1,13 @@
+@balancePacketSeats2039 : ∀ {n e : ℕ} (w : Fin n → Fin e → ℤ) (d : ℤ),
+  0 ≤ d →
+    (∀ (i : Fin n) (s t : Fin e), w i s ≤ w i t + d) →
+      ∃ pi, ∀ (s t : Fin e), ∑ i, w i ((pi i) s) ≤ ∑ i, w i ((pi i) t) + d
+'RectangularH3.FA2039S.balancePacketSeats2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+@packetSeatsCapacity2039 : ∀ {n e : ℕ} (w : Fin n → Fin e → ℕ) (d K : ℕ),
+  (∀ (i : Fin n) (s t : Fin e), w i s ≤ w i t + d) →
+    ∑ i, ∑ s, w i s + (e - 1) * d ≤ K * e → ∃ pi, ∀ (s : Fin e), ∑ i, w i ((pi i) s) ≤ K
+'RectangularH3.FA2039S.packetSeatsCapacity2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+@packetSeatsCapacityStrict2039 : ∀ {n e : ℕ} (w : Fin n → Fin e → ℕ) (d K : ℕ),
+  (∀ (i : Fin n) (s t : Fin e), w i s ≤ w i t + d + 1) →
+    ∑ i, ∑ s, w i s + (e - 1) * d ≤ K * e → ∃ pi, ∀ (s : Fin e), ∑ i, w i ((pi i) s) ≤ K
+'RectangularH3.FA2039S.packetSeatsCapacityStrict2039' depends on axioms: [propext, Classical.choice, Quot.sound]
