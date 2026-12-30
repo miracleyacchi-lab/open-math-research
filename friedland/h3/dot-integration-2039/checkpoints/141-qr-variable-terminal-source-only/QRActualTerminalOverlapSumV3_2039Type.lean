@@ -1,0 +1,11 @@
+import QRActualTerminalOverlapSumV3_2039
+#check @FAHall2039.qrFiniteOwnerCodimSum2039
+#print axioms FAHall2039.qrFiniteOwnerCodimSum2039
+#check @FAHall2039.qrCyclicWindowAverage2039
+#print axioms FAHall2039.qrCyclicWindowAverage2039
+#check @FAHall2039.qrOneOwnerTerminalWindow2039
+#print axioms FAHall2039.qrOneOwnerTerminalWindow2039
+#check @FAHall2039.qrOrderedTerminalOverlap2039
+#print axioms FAHall2039.qrOrderedTerminalOverlap2039
+#check @FAHall2039.qrOrderedTerminalOverlapFloor2039
+#print axioms FAHall2039.qrOrderedTerminalOverlapFloor2039
