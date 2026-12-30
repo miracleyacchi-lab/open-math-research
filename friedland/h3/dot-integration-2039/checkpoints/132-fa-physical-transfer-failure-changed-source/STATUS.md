@@ -1,0 +1,1 @@
+NOT ACCEPTED: PhysicalTransfer strict failure two unused simp hk and actual recursion depth case-split on reducible basis literal; no independent K. Precisely corrected source removes unused hk, uses abstract finite Sum.elim identity on one arbitrary sum element then evaluates at actual basisEquiv p i, reasonable recursion bound. No extra assumptions or numeric witness changes.

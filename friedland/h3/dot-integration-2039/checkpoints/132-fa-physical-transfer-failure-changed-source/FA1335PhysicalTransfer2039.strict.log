@@ -1,0 +1,19 @@
+FA1335PhysicalTransfer2039.lean:57:17: error: This simp argument is unused:
+  hk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.false_eq_true, if_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FA1335PhysicalTransfer2039.lean:61:17: error: This simp argument is unused:
+  hk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [if_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FA1335PhysicalTransfer2039.lean:92:31: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+'RectangularH3.FAActual13352039.actualLeadSelect_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FAActual13352039.actualTransferBox' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
