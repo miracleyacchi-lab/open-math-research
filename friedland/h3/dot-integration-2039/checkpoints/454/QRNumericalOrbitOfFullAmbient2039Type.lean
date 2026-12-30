@@ -1,0 +1,3 @@
+import QRNumericalOrbitOfFullAmbient2039
+#check @RectangularH3.FAOriginalQR2039.qrNumericalOrbit_of_full_ambient2039
+#print axioms RectangularH3.FAOriginalQR2039.qrNumericalOrbit_of_full_ambient2039
