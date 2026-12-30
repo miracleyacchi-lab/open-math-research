@@ -565,3 +565,7 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0448 b4182e0b547b0402115db59ce9ce50e4fe7a7031 16/16 exact; 0449 
 ### 0449 — independent root PASS genuine LL allocated-slot lemma and signed arithmetic, including C=2 singleton-only. One-hole high-high no-dummy actual tree scalar surjection is stronger candidate pending separate audit; whole signed-window exact infinite family conditional until actual HH result accepted. No D<C claim.
 
+
+- 0449 d78863aa1bcbe7473be4bc36aa37c4b41d1ab78c 20/20 exact; 0450 
+### 0450 — FINAL independent mathematical PASS actual no-dummy high-high tree surjection, root LL slot packing and exact signed-window synthesis. At normalized density (fixed core, Qt, Pt), P+Q=M, P,Q≥C+1, all integer t≥L, both critical signs under D≥C and signed windows; all equal P=Q with C≥2, every eligible C=2,3, and all C=4 profiles except M18/P7/Q11 (D=2), exact arithmetic witnesses table. Not arbitrary fixed-core shapes or D<C. New full nearhalf λ>1 remains candidate.
+
