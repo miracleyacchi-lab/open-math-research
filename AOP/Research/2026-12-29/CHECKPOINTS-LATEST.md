@@ -558,3 +558,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0699 b40db33bfb61c5113457c855fe21d6b97c0e7c78 16/16 exact; 0700
 ### 0700 — Conditional protected nonextreme zero-leading simultaneous old defect decrement via exact bilinear product; actual bounded integer cluster and safe preflow/regular Hall improvements, maximum residual cycle refinement. Exact gates only, no global numeric cutoff.
+
+- 0700 9d9ec81577644899d17242defd9d0f4719b7795e 24/24 exact; 0701
+### 0701 — LANDMARK full moving-central mixed local all-q for exact ODD advance t with odd numerator shift/even m/progression, true mixed and all-under triple relay and perfect ext. No generic odd t or nonperfect closure.
