@@ -1,2 +1,3 @@
-# Checkpoint 0554
-Full prior ledgers immutable at 0553 e7e01fb4e9a70687d01290eeb7c4e6a62c7e27a9. Live summaries compacted before blob size risk, no prior proof lost or status change.
+# Checkpoint 0555
+
+### 0555 — LANDMARK FINAL min3 BOTH true adjacent criticals eventually EVERY compact sorted aspect subinterval (1,2), all internal seams. Structured actual arbitrary transposed base projection maps and constrained polynomial determinant placement (not arbitrary full evaluations), unrestricted long reserve and literal E Schur. Independent math audit PASS; moving limits near square or2 and finite sizes remain, no universal.
