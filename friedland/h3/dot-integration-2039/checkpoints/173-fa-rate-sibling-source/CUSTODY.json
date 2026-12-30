@@ -1,0 +1,11 @@
+{
+  "status": "SOURCE ONLY independent finite micro-checkpoint plan, no Lean run",
+  "plan_sha256": "e760866c12bf2a3e8f177a296c2e1c2848826c3490dfac0407976110bdbeee1a",
+  "source_manifest_sha256": "c44f20f50971d55bd6b387097d7acadee790f8aad80e1c28bef2adfc8ed43b63",
+  "prior_accepted_58": {
+    "support57_accepted_manifest_sha256": "1d2b632d9d579a1c5b3fc4e86efb6c03542442161132f11957d2bd68966c3501",
+    "isolate1_accepted_manifest_sha256": "1b5453098c950e2c34db9bd57ed0059ea2db3d706843ef61fb9c7274e013d4c1"
+  },
+  "scope": "16 disjoint original single-proof + 3 exact dependencies per stage; all stage raw dependency closure verified relative to same original accepted support/isolated chain. Parent root must approve explicit slot and each actual run; no loop. If all16 later accepted, total122 selected, remaining649+2; no claim now.",
+  "restore": "Extract source/ at h3-dot-fa-graft2039/rate-micro-sibling-source2039-v1; verify MICRO-SOURCE, common exact inputs relative workspace from original raw plan and builder. Each stage source manifest and exact provider hashes included; no original objects copied here. Runner expects tag and fresh output path, nonblocking shared lock, gate >=7.5GiB current MemAvailable and >=1.5GiB+4MiB disk free. Actual prior accepted objects must be restored from parent archives."
+}
