@@ -1,0 +1,5 @@
+# Root independent mathematical audit 0720
+
+PASS actual integer local mixed all-q extension of pure 0595, n≥1,2n≤a,c,p=nk,k≥2. External actual AC generic labels added to fixed-row conormal and grid rank, cross rank min(D0′,n(n−1)); same actual cyclic physical B perturbation, external B-full fibers unchanged. Exact formula.
+
+PASS arbitrary-order actual physical Hamming composition: direct sum of own mixed tangents, same-word cross-B full fibers, one-factor neighboring simple tensors; independent local input sets, common irreducible open; same signs yields expectation, mixed signs only lower bound. Uniform perfect arithmetic incl exact moving local congruences; nonuniform resonant color construction with selected count L+H0 and equal incidence, actual row count constant, explicit perfect families. Unit remainder ε∈{−1,0,1} appending any physical factor to actual p independent base: exact floor/ceil via one new/removed mark, all ranks. Finite nonperfect chains u′=uV/p with exact divisibility and explicit CRT seed; no arbitrary appended dimensions. No universal AOP or Lean.

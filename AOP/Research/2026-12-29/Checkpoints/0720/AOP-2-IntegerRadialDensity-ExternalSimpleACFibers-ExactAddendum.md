@@ -1,0 +1,15 @@
+# Integer radial density: true external B-full AC fibers addendum
+
+Read the exact earlier proof `AOP-2-ArbitraryA-IntegerRadialDensity-ActualConormalCyclicCrossRepair.md`, immutable Git commit ce35ce9c8117703a0307c5ed1ec2193f10b5bc63, checkpoint0595. It literally states only the pure tangent theorem at r=nB, not the mixed all-q theorem. The following addendum proves the mixed extension directly.
+
+Let a,k,c≥2, n≥1 integer, 2n≤a,c. Let p=nk. In A⊗B⊗C, take p full tangent marks and q≥0 extra simple AC fibers x'⊗B⊗z', with independent generic actual x',z'. Then the true generic dimension is min(akc,p(a+k+c−2)+kq).
+
+Use the exact proof of 0595 with k B-slots and n marks in each. In a fixed target slot l the conormal row W_l is on (A/U_l)×(C/V_l); it annihilates p−n projected foreign own pure radial marks and ALSO q projected external simple AC marks. They are generic independent actual AC labels for this fixed row, so by pure tensor spanning their total span has rank min((a−n)(c−n),p−n+q). Hence dim W_l=max(0,D0′), D0′=(a−n)(c−n)−(p−n)−q.
+
+For distinct source k0 and target l, the n×n actual Cartesian grid from source k0 still has independent projected x- and z-labels since 2n≤a,c. The p−2n other foreign own labels AND q external labels project to independently variable pure points. Their generic span modulo the full grid has rank the smaller of their count and quotient dimension. Thus full grid plus these labels has rank min((a−n)(c−n),n²+p−2n+q). The diagonal radial and other marks alone have rank min((a−n)(c−n),p−n+q), as above. For D0′>0 their subtraction gives rank min(D0′,n(n−1)) of the genuine off-diagonal cross evaluations on W_l. For D0′≤0 W_l=0 already. Each fixed-row condition is nonempty open on the SAME irreducible product of all own and external A,C label variables; take the finite intersection.
+
+Choose a cyclic derangement σ of the k≥2 B-slots. Perturb only the physical B factor of each own mark i in slot k0 to e_(k0)+ε c_(k0,i)e_(σ(k0)) with pairwise distinct scalar coefficients in the slot. External B-full radial fibers do not move; their constraints remain valid at all ε. Subtract the two true A/C owner arm constraints and divide by ε, precisely as in 0595, to obtain redundant at ε≠0 cross evaluations from source k0 in target σ(k0). At the augmented ε=0 constraint system each W_l therefore loses min(max(0,D0′),n(n−1)) dimensions. Finite ε≠0 rank at least this limit follows from the actual augmented minor; redundant rows do not alter true rank there. Remaining conormal ≤k max(0,D0′−n(n−1)).
+
+Exact arithmetic k(D0′−n(n−1))=akc−p(a+k+c−2)−kq. The usual parameter-count lower bound gives matching true conormal. This proves actual local all-q exactness, no extra physical condition, for integer n with 2n≤a,c. It neither asserts noninteger density nor mixed-sign unequal slots.
+
+This closes the stronger integer input needed in the physical Hamming-neighbor composition and its uniform/resonant color corollaries without relying on a misquotation of pure 0595.
