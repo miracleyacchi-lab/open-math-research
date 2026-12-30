@@ -1,0 +1,45 @@
+FBV4SingletonFreeLocalV6_2039.lean:13:26: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `RectangularH3.FBOriginalV24.V4LocalFactors.mk` has 6 explicit field, but only 5 were provided
+FBV4SingletonFreeLocalV6_2039.lean:14:61: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+l : LOsrc 6
+l' : LOdst 6
+e : ↑l = ↑l'
+h : v4lsame 6 = true
+⊢ ?m.51
+FBV4SingletonFreeLocalV6_2039.lean:14:44: error: Missing eliminator: An eliminator must be provided when multiple induction targets are specified and no default eliminator has been registered
+
+Hint: Write `using <eliminator-name>` to specify an eliminator, or register a default eliminator with the attribute `[cases_eliminator]`
+FBV4SingletonFreeLocalV6_2039.lean:15:26: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (Matrix (LOsrc 6) (LU 6) ℂ) 1
+numerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is
+  Matrix (LOsrc 6) (LU 6) ℂ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FBV4SingletonFreeLocalV6_2039.lean:17:4: error: 'change' tactic failed, pattern
+  (if ↑(v4localFreeA 6 i) = ↑o + 6 then 1 else 0) * 1 = if o = i then 1 else 0
+is not definitionally equal to target
+  v4localA 6 D o i = 1 o i
+FBV4SingletonFreeLocalV6_2039.lean:26:9: error: Invalid `⟨...⟩` notation: The expected type `LOsrc 6 → LU 6 → ℂ` is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+FBV4SingletonFreeLocalV6_2039.lean:27:2: error: Tactic `apply` failed: could not unify the conclusion of `@augmentMatrix_surjective`
+  ∃ a, augmentMatrix ?A ?B ?C *ᵥ a = ?b
+with the goal
+  V4LocalWitness 6
+
+Note: The full type of `@augmentMatrix_surjective` is
+  ∀ {K : Type ?u.63} {N : Type ?u.62} {U : Type ?u.61} {D : Type ?u.60} {P : Type ?u.59} {H : Type ?u.58}
+    [inst : CommRing K] [inst_1 : Fintype N] [inst_2 : Fintype U] [inst_3 : Fintype D] [inst_4 : Fintype P]
+    [inst_5 : Fintype H] [inst_6 : DecidableEq N] [inst_7 : DecidableEq D] (A : Matrix N U K) (B : Matrix P D K)
+    (C : H → Matrix N D K),
+    (∀ (R : Matrix N D K), ∃ X Y l, A * X + Y * B + ∑ i, l i • C i = R) →
+      Function.Surjective (augmentMatrix A B C).mulVec
+
+case refine_2
+D : V4LocalFactors 6 :=
+  { X := fun o a => if ↑a = ↑o + 6 then 1 else 0, Y := fun x x_1 => 1, RX := fun x x_1 => 0, RY := fun x x_1 => 1,
+    sameX := ⋯, sameY := ⋯ }
+aRead : v4localA 6 D = 1
+⊢ V4LocalWitness 6
+'RectangularH3.FBOriginalV24.v4_local_pair6_free' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

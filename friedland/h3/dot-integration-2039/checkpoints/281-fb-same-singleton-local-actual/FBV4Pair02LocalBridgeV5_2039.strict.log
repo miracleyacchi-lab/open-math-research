@@ -1,0 +1,147 @@
+FBV4Pair02LocalBridgeV5_2039.lean:26:33: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (Fin (v4ls 2).marked) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin (v4ls 2).marked
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FBV4Pair02LocalBridgeV5_2039.lean:25:58: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 0
+  c ≥ 0
+  c - d ≥ 0
+  0 ≤ a ≤ 17
+  0 ≤ a - 3*b ≤ 2
+  a - 3*b - c + d ≥ 0
+where
+ a := ↑↑t
+ b := ↑↑t / 3
+ c := ↑(v4ls 2).width
+ d := ↑(v4ls 2).marked
+FBV4Pair02LocalBridgeV5_2039.lean:26:26: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 6
+  0 ≤ a ≤ 18
+  a - b ≥ -6
+where
+ a := ↑(↑t - 18)
+ b := ↑(v4la 2)
+FBV4Pair02LocalBridgeV5_2039.lean:33:2: error: unsolved goals
+case pos.refine_2
+t : Fin 37
+h : ↑t < 18
+⊢ 1 + ↑t % 3 = ↑t % 3 + 1
+FBV4Pair02LocalBridgeV5_2039.lean:33:50: error: declaration uses `sorry`
+FBV4Pair02LocalBridgeV5_2039.lean:37:47: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (LBdst 2) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  LBdst 2
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FBV4Pair02LocalBridgeV5_2039.lean:38:45: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (LBdst 2) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  LBdst 2
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FBV4Pair02LocalBridgeV5_2039.lean:42:34: error(lean.unknownIdentifier): Unknown identifier `freeI`
+FBV4Pair02LocalBridgeV5_2039.lean:42:70: error(lean.unknownIdentifier): Unknown identifier `freeJ`
+FBV4Pair02LocalBridgeV5_2039.lean:48:35: error(lean.unknownIdentifier): Unknown identifier `v4localNr`
+FBV4Pair02LocalBridgeV5_2039.lean:45:79: error: unsolved goals
+l : Fin 20
+j : Fin 25
+h : ↑l < 20
+⊢ ↑(RX l j) * ↑(RY l 0) =
+    if h : ↑l < v4lNr 2 then ↑(RX ⟨↑l, ⋯⟩ j) * ↑(RY ⟨↑l, ⋯⟩ ⟨↑j % 1, ⋯⟩) else if ↑j = v4lCp 2 then 1 else 0
+FBV4Pair02LocalBridgeV5_2039.lean:48:100: error: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [FBPair02Lift.Bint, v4localB, v4localNr, v4la, v4lt, v4pairSpec, factors, v4localRecvA, v4localRecvB]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FBV4Pair02LocalBridgeV5_2039.lean:53:27: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (LBdst 2) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  LBdst 2
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FBV4Pair02LocalBridgeV5_2039.lean:53:30: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Subsingleton (LBdst 2)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FBV4Pair02LocalBridgeV5_2039.lean:55:2: error: unsolved goals
+case pos
+i : Fin 70
+l : Fin 71
+j : Fin 25
+ra : v4localRecvA 2 j = j
+rb : v4localRecvB 2 j = 0
+h : rowIndex i < 71
+e : l = ⟨rowIndex i, h⟩
+⊢ map (fun l u => if l = ⟨rowIndex i, ⋯⟩ then ↑(X l u) else 0) (fun x => ↑x) ⟨rowIndex i, h⟩ j =
+    if ⟨rowIndex i, h⟩ = ⟨rowIndex i, ⋯⟩ then if 0 = sorry () then ↑(X ⟨rowIndex i, ⋯⟩ j) else 0 else 0
+
+case neg
+i : Fin 70
+l : Fin 71
+j : Fin 25
+ra : v4localRecvA 2 j = j
+rb : v4localRecvB 2 j = 0
+h : rowIndex i < 71
+e : ¬l = ⟨rowIndex i, h⟩
+⊢ map (fun l u => if l = ⟨rowIndex i, ⋯⟩ then ↑(X l u) else 0) (fun x => ↑x) l j =
+    if l = ⟨rowIndex i, ⋯⟩ then if 0 = sorry () then ↑(X ⟨rowIndex i, ⋯⟩ j) else 0 else 0
+FBV4Pair02LocalBridgeV5_2039.lean:57:2: error: unsolved goals
+case pos
+i : Fin 70
+l : Fin 71
+j : Fin 25
+ra : v4localRecvA 2 j = j
+rb : v4localRecvB 2 j = 0
+h : ¬rowIndex i < 71
+z :
+  v4localPrivateA 2 (priv (extraIndex i)) = cellI (extraIndex i) ∧
+    v4localPrivateB 2 (priv (extraIndex i)) = cellJ (extraIndex i) ∧
+      v4localPrivateOwner 2 (priv (extraIndex i)) = owner (extraIndex i)
+e : j = owner (extraIndex i)
+⊢ map (fun l u => if u = owner (extraIndex i) then ↑(X l (cellI (extraIndex i))) * ↑(Y l (cellJ (extraIndex i))) else 0)
+      (fun x => ↑x) l (owner (extraIndex i)) =
+    if
+        v4localRecvA 2 (owner (extraIndex i)) = v4localPrivateOwner 2 (priv (extraIndex i)) ∧
+          v4localRecvB 2 (owner (extraIndex i)) = sorry () then
+      ↑(X l (cellI (extraIndex i))) * ↑(Y l (cellJ (extraIndex i)))
+    else 0
+
+case neg
+i : Fin 70
+l : Fin 71
+j : Fin 25
+ra : v4localRecvA 2 j = j
+rb : v4localRecvB 2 j = 0
+h : ¬rowIndex i < 71
+z :
+  v4localPrivateA 2 (priv (extraIndex i)) = cellI (extraIndex i) ∧
+    v4localPrivateB 2 (priv (extraIndex i)) = cellJ (extraIndex i) ∧
+      v4localPrivateOwner 2 (priv (extraIndex i)) = owner (extraIndex i)
+e : ¬j = owner (extraIndex i)
+⊢ map (fun l u => if u = owner (extraIndex i) then ↑(X l (cellI (extraIndex i))) * ↑(Y l (cellJ (extraIndex i))) else 0)
+      (fun x => ↑x) l j =
+    if v4localRecvA 2 j = v4localPrivateOwner 2 (priv (extraIndex i)) ∧ v4localRecvB 2 j = sorry () then
+      ↑(X l (cellI (extraIndex i))) * ↑(Y l (cellJ (extraIndex i)))
+    else 0
+FBV4Pair02LocalBridgeV5_2039.lean:50:109: error: unsolved goals
+case refine_1
+i : Fin 70
+l : Fin 71
+j : Fin 25
+ra : v4localRecvA 2 j = j
+⊢ OfNat (LBdst 2) 0
+FBV4Pair02LocalBridgeV5_2039.lean:56:30: error: declaration uses `sorry`
+'RectangularH3.FBOriginalV24.V4Pair02LocalBridge.actual_pair02_local' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

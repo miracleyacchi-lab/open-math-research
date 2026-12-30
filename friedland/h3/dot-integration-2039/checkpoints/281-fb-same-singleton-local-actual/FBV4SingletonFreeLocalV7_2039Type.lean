@@ -1,0 +1,4 @@
+import FBV4SingletonFreeLocalV7_2039
+open RectangularH3.FBOriginalV24
+#check @v4_local_pair6_free
+#print axioms v4_local_pair6_free

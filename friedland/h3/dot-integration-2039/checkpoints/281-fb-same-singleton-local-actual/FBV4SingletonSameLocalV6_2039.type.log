@@ -1,0 +1,10 @@
+v4_same_singleton_local : ∀ (p : Fin 19), v4lsame p = true → (v4lt p).width = 1 → V4LocalWitness p
+v4_local_pair4_same : V4LocalWitness 4
+v4_local_pair7_same : V4LocalWitness 7
+v4_local_pair13_same : V4LocalWitness 13
+v4_local_pair18_same : V4LocalWitness 18
+'RectangularH3.FBOriginalV24.v4_same_singleton_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4_local_pair4_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4_local_pair7_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4_local_pair13_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4_local_pair18_same' depends on axioms: [propext, Classical.choice, Quot.sound]
