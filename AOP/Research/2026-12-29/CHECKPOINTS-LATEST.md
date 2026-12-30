@@ -429,3 +429,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0383 97ee1242499bb469fd9d0f474772930edc7c02f4 16/16 exact after README propagation reread; 0384 sorted corollary candidate and independent low residue proof.
 
 - 0384 b22ea728cbc4a55b2603bded29da53b8ff0c242b 20/20 exact; 0385 FINAL independently audited all-rank three macro full + fourth unbounded original family.
+
+- 0385 88da8971a3bf121a7beca1824c3a9c249ce93d44 18/18 exact; 0386 literal periodic min3 source and dual four candidate.
