@@ -379,3 +379,7 @@ All ranks actual sorted (d,a,b,c), a>=162, d>=40 and c<=ab/(1+9/d), or d>=64 and
 - 0642 69560c73500767764709e15103006e98aca1c951 16/16 exact; 0643
 ### 0643 — Fully active passive physical axes remove active-product limitation
 Actual h>=5 donor axes, arbitrary fully-active passive axes via Gray receiver graph, true sink modular quotas with baseline labels and physical moves. Bounded small dimensions, enough nonbinary factors, growing x=o(W) under D=o b, all appended widths. No artificial grouping, comparable x or universal AOP/Lean.
+
+- 0643 203a7fc03fc870129f950d911067fbe8d181be11 16/16 exact; 0644
+### 0644 — Overlapping low role paths extend long aspect; isolated own equal-gap rank
+All actual four-factor ranks d>=40,c<=ab/(1+6/d),a>=162 sorted, true ordinary partial derivative rank preloading and actual path role overlap. Separate genuine own equal-gap packet k=2eg expected rank; unequal-gap and global joint S remain. No universal AOP or Lean.
