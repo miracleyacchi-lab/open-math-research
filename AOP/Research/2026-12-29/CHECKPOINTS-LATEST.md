@@ -343,3 +343,7 @@ All actual sorted four-factor (d,a,b,c),3<=d<=a<=b<=c<=ab/2,a>=162, all ranks. S
 - 0633 7f6b98c200c6d81219cc789e582f21407c6ecb68 16/16 exact; 0634
 ### 0634 — P=C scalar-overlap upper and uniform growing physical axis ratio
 All viable P=C positive-u scalar upper under exact floor sum C−1 and D gate, sharpened paired whole cells. Separate growing x/h, bounded physical axes, actual M product and 1<=x/M<=2−ε, grouped reduced periods including bounded d0, retained W0→∞ etc. Near upper moving ratio2 remains. No Lean.
+
+- 0634 ebdc77d40effe234f08fae2b506c20acab98afb2 18/18 exact; 0635
+### 0635 — General monotone tangent-rank propagation and exact plateau antichains
+Any order actual coordinatewise lower independence embedding and full-rank projection, exact finite minimal floor/maximal ceiling plateaus; per-shape source-gated arithmetic dispatcher code, no broad numeric completion. No Lean.
