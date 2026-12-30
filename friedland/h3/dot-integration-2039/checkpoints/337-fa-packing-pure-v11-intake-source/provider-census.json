@@ -1,0 +1,1682 @@
+{
+  "status": "SOURCE/HEADER inventory only. No exact raw closure yet. Must verify source imports against actual headers, literal compare reached terminals to corresponding accepted objects, verify generated recursors exact/kernel defeq, and actual imported preflight all remaining external names. No new proof acceptance.",
+  "roots": [
+    "RectangularH3.FA2039S.OwnerSystem2039.grid_of_receiver_packings",
+    "RectangularH3.FA2039S.ScalarPacketTable2039.Row.check_sound",
+    "FAScalarBool1451Rows0000N0012039.all_valid"
+  ],
+  "root_exact_records": [
+    {
+      "root_module": "FAV24ReceiverPackingV112039",
+      "root_fqn": "RectangularH3.FA2039S.OwnerSystem2039.grid_of_receiver_packings",
+      "root_object": "h3-dot-fa-lead/FAV24ReceiverPackingV112039.olean",
+      "root_object_sha256": "f02ab55b1f254bf35eb79091916ca877f1d781bafaec080154da563e7febf30f",
+      "root_source": "h3-dot-fa-lead/FAV24ReceiverPackingV112039.lean",
+      "root_source_sha256": "905672e1f1e3d9aea02c68c0f43d8e8ad3eabb8f58fc2e534c9765a92b241593",
+      "actual_root_status": "strict0_K0_exact_type0_no_declarations_in_type_audit",
+      "root_evidence": {
+        "h3-dot-fa-lead/FAV24ReceiverPackingV112039.PASS": "5c01595e6eac580b9310e561903804deb34be475f3540a9c1be2f8e598564a3e",
+        "h3-dot-fa-lead/FAV24ReceiverPackingV112039.lean": "905672e1f1e3d9aea02c68c0f43d8e8ad3eabb8f58fc2e534c9765a92b241593",
+        "h3-dot-fa-lead/FAV24ReceiverPackingV112039.olean": "f02ab55b1f254bf35eb79091916ca877f1d781bafaec080154da563e7febf30f",
+        "h3-dot-fa-lead/FAV24ReceiverPackingV112039.strict.log": "bf431b2c99c48ab8bb598fdf2b93a0e059468d00ba08ef965066cb0ba10ce866",
+        "h3-dot-fa-lead/FAV24ReceiverPackingV112039.strict.stats": "8486793824941a6dac3f4d6062b394819c7621ee0ce979cfd5fdea3282d56bdd",
+        "h3-dot-fa-lead/FAV24ReceiverPackingV112039.K.log": "b50cc7b7a726d7f1a0475144ee32043309de420e55ac7d3d91f310c9ff8bfb36",
+        "h3-dot-fa-lead/FAV24ReceiverPackingV112039.K.stats": "3df15045cc496f70f6ecaf6435b3e9e3ceb8ba1e0600b543f45a088bfe022a75",
+        "h3-dot-fa-lead/CheckFAV24ReceiverPackingV112039.PASS": "00acbed2de8b08f451c8933c69f33496df74ca1ad038e65eadd2fe641cf05f2c",
+        "h3-dot-fa-lead/CheckFAV24ReceiverPackingV112039.lean": "9e077f72df6d6b5b339a4af65c3e783c796d75b2342fae5bcb52b77aa75ac65d",
+        "h3-dot-fa-lead/CheckFAV24ReceiverPackingV112039.stats": "6edff71a535a23ccf6f90ebf6928f8da795439aa557f75383913bebd7f2fdb63",
+        "h3-dot-fa-lead/CheckFAV24ReceiverPackingV112039.log": "1f82e4ad166f2076f44f10df610be8a3e482399efd93ec23e7311ba589cc9298"
+      },
+      "root_type_exact": "\u2200 {a b r : \u2115} {D : OwnerSystem2039 a b r} (c : \u2115) (A : (g : Fin a) \u2192 D.ReceiverPacking c g), RectangularH3.GridSpan a b c r"
+    },
+    {
+      "root_module": "FAV24ScalarPacketTableV22039",
+      "root_fqn": "RectangularH3.FA2039S.ScalarPacketTable2039.Row.check_sound",
+      "root_object": "h3-dot-fa-lead/FAV24ScalarPacketTableV22039.olean",
+      "root_object_sha256": "3a9260137bd6229acbfeb7775fe0bf9226e5042772e1630427232818b16f84fa",
+      "root_source": "h3-dot-fa-lead/FAV24ScalarPacketTableV22039.lean",
+      "root_source_sha256": "2170958574b8904f514483286b55cbe26ca0327d44411df9256e5673b5602a57",
+      "actual_root_status": "strict0_K0_exact_type0_no_declarations_in_type_audit",
+      "root_evidence": {
+        "h3-dot-fa-lead/FAV24ScalarPacketTableV22039.PASS": "5285e3e2c7bb361d1828d79c4c25d28d02c45eadeea77a93eced703f03f41005",
+        "h3-dot-fa-lead/FAV24ScalarPacketTableV22039.lean": "2170958574b8904f514483286b55cbe26ca0327d44411df9256e5673b5602a57",
+        "h3-dot-fa-lead/FAV24ScalarPacketTableV22039.olean": "3a9260137bd6229acbfeb7775fe0bf9226e5042772e1630427232818b16f84fa",
+        "h3-dot-fa-lead/FAV24ScalarPacketTableV22039.strict.log": "36d6dcf6693f2f3d0fe972a7eb920ff52eb3c027ee57cc346efc3baaf537436d",
+        "h3-dot-fa-lead/FAV24ScalarPacketTableV22039.strict.stats": "9daf00ca451517a11bc9b969039e4ce3c038317d92da1e67c194fef38cd64cd4",
+        "h3-dot-fa-lead/FAV24ScalarPacketTableV22039.K.log": "57cec87bdb2e14a1fb4be4656e65ac5850fe8a9d047b801fbda5dff7bb2b90ea",
+        "h3-dot-fa-lead/FAV24ScalarPacketTableV22039.K.stats": "db46edb0beaa9c1f639c4eded46f928f6e32c7e84627b67d3e2329dcc014ec18",
+        "h3-dot-fa-lead/CheckFAV24ScalarPacketTableV22039.PASS": "f4b9c12916b690c524834d987e217709d47246af1d2adfc1a24e141e22dd992e",
+        "h3-dot-fa-lead/CheckFAV24ScalarPacketTableV22039.lean": "42d4ea4b25ec45a215e6b2a286c01c9d42a4b5e67578612e413ddbdbbd93aace",
+        "h3-dot-fa-lead/CheckFAV24ScalarPacketTableV22039.stats": "daa8baa70eee29268e564af68cb585c63321a6ed231a7e40649602e6c7822c45",
+        "h3-dot-fa-lead/CheckFAV24ScalarPacketTableV22039.log": "803183a53544cfecc2621d47d9c7831f2b407710f323ef3686bd154de6c2c0cc"
+      },
+      "root_type_exact": "\u2200 (T : Array Donor) (F : Row), Row.check T F = true \u2192 Row.valid T F"
+    },
+    {
+      "root_module": "FAScalarBool1451Rows0000N001V22039",
+      "root_fqn": "FAScalarBool1451Rows0000N0012039.all_valid",
+      "root_object": "h3-dot-fa-lead/FAScalarBool1451Rows0000N001V22039.olean",
+      "root_object_sha256": "97a6060de498a72442823655666eba89a51b389a087a1ca515cceef2c357c103",
+      "root_source": "h3-dot-fa-lead/FAScalarBool1451Rows0000N001V22039.lean",
+      "root_source_sha256": "c7b8d1a6c03821d80cd4a30f2fbfd1fc84542db5a40e18a21ee1a9b34a980f8f",
+      "actual_root_status": "strict0_K0_exact_type0_no_declarations_in_type_audit",
+      "root_evidence": {
+        "h3-dot-fa-lead/FAScalarBool1451Rows0000N001V22039.PASS": "42075a405510a61305dba6bf02193cf334629fda7ed606e554afcc3dbc85ad9f",
+        "h3-dot-fa-lead/FAScalarBool1451Rows0000N001V22039.lean": "c7b8d1a6c03821d80cd4a30f2fbfd1fc84542db5a40e18a21ee1a9b34a980f8f",
+        "h3-dot-fa-lead/FAScalarBool1451Rows0000N001V22039.olean": "97a6060de498a72442823655666eba89a51b389a087a1ca515cceef2c357c103",
+        "h3-dot-fa-lead/FAScalarBool1451Rows0000N001V22039.strict.log": "32dcac0a2de81ac19aa398fa02b97c9ad3edc93ee08b764be91b792f5d197865",
+        "h3-dot-fa-lead/FAScalarBool1451Rows0000N001V22039.strict.stats": "a04e8713a7eaaac2b8790af1c8c5c64ec72b95979815108bf350cb596612e4ee",
+        "h3-dot-fa-lead/FAScalarBool1451Rows0000N001V22039.K.log": "03ea940e924bd56903015c8f1f71092ce8e24374811ffc46a505f148ddeb806d",
+        "h3-dot-fa-lead/FAScalarBool1451Rows0000N001V22039.K.stats": "864d0511ccb5de3de443f3214f60b6226597267eb76e251780def4573639d8de",
+        "h3-dot-fa-lead/CheckFAScalarBool1451Rows0000N001V22039.PASS": "d5c9c7a165995f4a6235f31183443bfd735fcf7a7315919e00ab0ae2382bc873",
+        "h3-dot-fa-lead/CheckFAScalarBool1451Rows0000N001V22039.lean": "0d0514781d53ec1ad299c6349bb1984c70cefc23c5a72f83882106e2add8a47b",
+        "h3-dot-fa-lead/CheckFAScalarBool1451Rows0000N001V22039.stats": "feb9efbbb1e04d3b27fddb38271ad854399e5815229af5896d0f37e5da88ab0d",
+        "h3-dot-fa-lead/CheckFAScalarBool1451Rows0000N001V22039.log": "dbddeaf96131613edc58ca9b639456f9495e6871305dabf5e7fa40a73ecb93f1"
+      },
+      "root_type_exact": "\u2200 (i : Fin 1), RectangularH3.FA2039S.ScalarPacketTable2039.Row.valid FAScalarBool1451Rows0000N0012039.donors FAScalarBool1451Rows0000N0012039.rows[\u2191i]!"
+    }
+  ],
+  "immutable_module_maps": [
+    {
+      "path": "h3-dot-fa-lead/FA-UniformV3-immutable-source-DAG.json",
+      "sha256": "42ca6070a37b6c711116e6fd9f038e165731f1d9f28391c362cc3a859634ce51",
+      "old_names": 19
+    },
+    {
+      "path": "h3-dot-fa-lead/FA-UniformV4-immutable-source-DAG.json",
+      "sha256": "308b6aaf0d68eae662668eaafc51287ad203f1f7e916af6e97bc7665dab1dd9a",
+      "old_names": 17
+    },
+    {
+      "path": "h3-dot-fa-lead/FA-UniformV5-immutable-source-DAG.json",
+      "sha256": "79a1aa4c2d16b9d95ccbc27f0e5f696c80ec95f2839b982ad746857cb4efbd3b",
+      "old_names": 16
+    },
+    {
+      "path": "h3-dot-fa-lead/FA-UniformV6-immutable-source-DAG.json",
+      "sha256": "9e5805f33877d1aa1124503889d28a70c39b82b37339502bda5831070f64a61f",
+      "old_names": 16
+    },
+    {
+      "path": "h3-dot-fa-lead/FA-UniformV7-immutable-source-DAG.json",
+      "sha256": "9a6b13fd73330740ea97d6e02cd42108f97bbe723e12899dfb5c6cf47e13103f",
+      "old_names": 15
+    },
+    {
+      "path": "h3-dot-fa-lead/FA-UniformV8-immutable-source-DAG.json",
+      "sha256": "55830ba94c3ec064e860d2894890baaaaba9c705fcaa368d257159453b6724c2",
+      "old_names": 14
+    },
+    {
+      "path": "h3-dot-fa-lead/FA-UniformV9-immutable-source-DAG.json",
+      "sha256": "f3fa67a0beae716fe7ccb48b80c3897ef830c835274a11ce7859573b143cfd9a",
+      "old_names": 13
+    },
+    {
+      "path": "h3-dot-fa-lead/FA-UniformV10-and-ScalarV2-immutable-source-DAG.json",
+      "sha256": "48659000a29ff1ec032c14cf5394e8c349251ebd58484dbb8d8d3c9602eec420",
+      "old_names": 22
+    },
+    {
+      "path": "h3-dot-fa-lead/FA-UniformV11-immutable-source-DAG.json",
+      "sha256": "cde1f78626e9e1ecf43ea4e24778064d9b286a3c5d2a41aee3c824b257d634e5",
+      "old_names": 10
+    }
+  ],
+  "obsolete_mapped_imports": 0,
+  "local_source_modules": {
+    "FAScalarBool1451Rows0000N001V22039": {
+      "object": "h3-dot-fa-lead/FAScalarBool1451Rows0000N001V22039.olean",
+      "source": "h3-dot-fa-lead/FAScalarBool1451Rows0000N001V22039.lean",
+      "object_sha256": "97a6060de498a72442823655666eba89a51b389a087a1ca515cceef2c357c103",
+      "source_sha256": "c7b8d1a6c03821d80cd4a30f2fbfd1fc84542db5a40e18a21ee1a9b34a980f8f",
+      "bytes": 97200,
+      "source_imports": [
+        "FAV24ScalarPacketTableV22039"
+      ]
+    },
+    "FAV24ScalarPacketTableV22039": {
+      "object": "h3-dot-fa-lead/FAV24ScalarPacketTableV22039.olean",
+      "source": "h3-dot-fa-lead/FAV24ScalarPacketTableV22039.lean",
+      "object_sha256": "3a9260137bd6229acbfeb7775fe0bf9226e5042772e1630427232818b16f84fa",
+      "source_sha256": "2170958574b8904f514483286b55cbe26ca0327d44411df9256e5673b5602a57",
+      "bytes": 669184,
+      "source_imports": [
+        "FAV24CycleOrder2039",
+        "Packet34Arms2039",
+        "Mathlib.Data.Fintype.Sigma",
+        "Mathlib.Data.Fintype.Pi",
+        "Mathlib.Data.Fintype.Card"
+      ]
+    },
+    "Packet34Arms2039": {
+      "object": "h3-dot-fa-window/Packet34Arms2039.olean",
+      "source": "h3-dot-fa-window/Packet34Arms2039.lean",
+      "object_sha256": "26ae0ec4a2c38ef99acff82befe68de20202d45f1f3e30a67143fbc11d682026",
+      "source_sha256": "6d5d0bec2efac00eed53dcc5f338e21b4e419a0888e3f001a93ac67d48763f98",
+      "bytes": 403400,
+      "source_imports": [
+        "Mathlib.Algebra.BigOperators.Group.Finset.Lemmas",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Lean.Elab.Tactic.Omega"
+      ]
+    },
+    "FAV24CycleOrder2039": {
+      "object": "h3-dot-fa-lead/FAV24CycleOrder2039.olean",
+      "source": "h3-dot-fa-lead/FAV24CycleOrder2039.lean",
+      "object_sha256": "d6786f309cfb088d61f1fd011d217b034e21a25444d788ab9e6508858a2bd16f",
+      "source_sha256": "a1058e9bb2db6ec725f22471247efe8b147d1ce4e9590957de2a3a8b0c780696",
+      "bytes": 857016,
+      "source_imports": [
+        "Mathlib.Data.Fintype.EquivFin",
+        "Lean.Elab.Tactic.Omega"
+      ]
+    },
+    "FAV24ReceiverPackingV112039": {
+      "object": "h3-dot-fa-lead/FAV24ReceiverPackingV112039.olean",
+      "source": "h3-dot-fa-lead/FAV24ReceiverPackingV112039.lean",
+      "object_sha256": "f02ab55b1f254bf35eb79091916ca877f1d781bafaec080154da563e7febf30f",
+      "source_sha256": "905672e1f1e3d9aea02c68c0f43d8e8ad3eabb8f58fc2e534c9765a92b241593",
+      "bytes": 432008,
+      "source_imports": [
+        "FAV24ReceiverPackingDataV102039"
+      ]
+    },
+    "FAV24ReceiverPackingDataV102039": {
+      "object": "h3-dot-fa-lead/FAV24ReceiverPackingDataV102039.olean",
+      "source": "h3-dot-fa-lead/FAV24ReceiverPackingDataV102039.lean",
+      "object_sha256": "d2a74aa0a5a9d45e30bb935139fd6175acb4f6f57a5b15e45056c30e5fa7fbcc",
+      "source_sha256": "2bbaf723d5803f81c4401cf594723deade228c8630d87d1cfabb0eeba7deb766",
+      "bytes": 787680,
+      "source_imports": [
+        "FAV24PaidReceiverPlanV82039",
+        "FAV24PaddedSeatMass2039"
+      ]
+    },
+    "FAV24PaddedSeatMass2039": {
+      "object": "h3-dot-fa-lead/FAV24PaddedSeatMass2039.olean",
+      "source": "h3-dot-fa-lead/FAV24PaddedSeatMass2039.lean",
+      "object_sha256": "2f1b3431b1c5b61deb98d4599972091aee5796a10aa4c2400a26752f0904ecee",
+      "source_sha256": "b30f0c55cc1b0aaeb8326b3c1314454e9d8dff37ea102e4b6dc9b8af6f084e24",
+      "bytes": 286600,
+      "source_imports": [
+        "FAV24SeatFill2039",
+        "FAV24SeatCardinality2039"
+      ]
+    },
+    "FAV24SeatCardinality2039": {
+      "object": "h3-dot-fa-lead/FAV24SeatCardinality2039.olean",
+      "source": "h3-dot-fa-lead/FAV24SeatCardinality2039.lean",
+      "object_sha256": "1bcd64d0f379de95e2c0092af8b5f0c160af7a215c10b95fa13b6a05924e6364",
+      "source_sha256": "b82ec6f01d141fc410a0d103a5aed368783c7a4adbb2f9326c72e6d467702e7d",
+      "bytes": 185144,
+      "source_imports": [
+        "FAV24PacketOrders2039"
+      ]
+    },
+    "FAV24PacketOrders2039": {
+      "object": "h3-dot-fa-lead/FAV24PacketOrders2039.olean",
+      "source": "h3-dot-fa-lead/FAV24PacketOrders2039.lean",
+      "object_sha256": "2a741e07cb6452835aa3e01078d28d1544f177f9ce9357bfb858551a7ddb3ce7",
+      "source_sha256": "60f3c6664c7d6d810f82884b287d8b9da17cfbaccaf5b2898ada021de9877d99",
+      "bytes": 226432,
+      "source_imports": [
+        "FAV24PacketIndices2039",
+        "FAV24LeadingModes2039"
+      ]
+    },
+    "FAV24LeadingModes2039": {
+      "object": "h3-dot-fa-lead/FAV24LeadingModes2039.olean",
+      "source": "h3-dot-fa-lead/FAV24LeadingModes2039.lean",
+      "object_sha256": "366c3635540342082e3b77c19a74bdcf5d9c05dd350ba06798226bd5cb028912",
+      "source_sha256": "478fd34fa5513220b355daf4891d4a2a69d9bd987e2c1c88e5a20bee53413d74",
+      "bytes": 203848,
+      "source_imports": [
+        "FAV24PacketLeading2039"
+      ]
+    },
+    "FAV24PacketLeading2039": {
+      "object": "h3-dot-fa-lead/FAV24PacketLeading2039.olean",
+      "source": "h3-dot-fa-lead/FAV24PacketLeading2039.lean",
+      "object_sha256": "4fc0f216496742392736271857959b813ba7c5b9797a39875fefad4885259d7f",
+      "source_sha256": "92b57b7b35fbae7b4e7ba118a3c51d8586ad67e4b8363f68a2eeef1a549c0d45",
+      "bytes": 326200,
+      "source_imports": [
+        "FAV24LimitKernel2039",
+        "FAV24PacketRates2039",
+        "FAV24Cancel2039"
+      ]
+    },
+    "FAV24Cancel2039": {
+      "object": "h3-dot-fa-lead/FAV24Cancel2039.olean",
+      "source": "h3-dot-fa-lead/FAV24Cancel2039.lean",
+      "object_sha256": "6e266a2a6e1c827685ca346b0b6559b315c639d04a8f1d0c74e4ccde01174f35",
+      "source_sha256": "dd025d94dc596e7f0d10742cad40f998a5040d056d664a56ec517f5d3fcb0953",
+      "bytes": 233568,
+      "source_imports": [
+        "FAV24CyclicKernel2039",
+        "PartAxisMono2039",
+        "PacketQuotient"
+      ]
+    },
+    "PartAxisMono2039": {
+      "object": "h3-dot-fa-lead/PartAxisMono2039.olean",
+      "source": "h3-dot-fa-lead/PartAxisMono2039.lean",
+      "object_sha256": "7a6b3bfd6a8bba087fdd279e51fbda88c532c249fb6c8976728394fd87722595",
+      "source_sha256": "b7a79a311083f7a1c4bbc7b6229b1bcad201b4f443f22cc66581402bf73227d5",
+      "bytes": 169704,
+      "source_imports": [
+        "PartMono2039"
+      ]
+    },
+    "PartMono2039": {
+      "object": "h3-dot-fa-lead/PartMono2039.olean",
+      "source": "h3-dot-fa-lead/PartMono2039.lean",
+      "object_sha256": "c36d6b5c8cea93a81c9cd54519d553a2d60e2aa542fed57813aecceac78dc710",
+      "source_sha256": "10ba24f477d8b094f75bb62f9963316d5e71e03df74e03e7a390ba861ee07d2b",
+      "bytes": 323432,
+      "source_imports": [
+        "Repeat"
+      ]
+    },
+    "FAV24CyclicKernel2039": {
+      "object": "h3-dot-fa-lead/FAV24CyclicKernel2039.olean",
+      "source": "h3-dot-fa-lead/FAV24CyclicKernel2039.lean",
+      "object_sha256": "cef7a932feee2923d8ff6da733a47fecdbc3dad801b9e2676d7b065b432158a9",
+      "source_sha256": "edfc8229346e66ca2954e03093059cafc6ccfca95783370cc61577ed70edb9bf",
+      "bytes": 244248,
+      "source_imports": [
+        "FAV24Divided2039"
+      ]
+    },
+    "FAV24Divided2039": {
+      "object": "h3-dot-fa-lead/FAV24Divided2039.olean",
+      "source": "h3-dot-fa-lead/FAV24Divided2039.lean",
+      "object_sha256": "a6396bcb8c90cf99c212dc68662fc1a295502fd6726fa7fe098d4364fa242fa8",
+      "source_sha256": "bc66fd339ec162a4406eb9211e67bbb10a8c4f5938599899292f7c1b89c2c88f",
+      "bytes": 505656,
+      "source_imports": [
+        "ProjectedTangent",
+        "ContactOpen",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Data.Matrix.ColumnRowPartitioned"
+      ]
+    },
+    "FAV24PacketRates2039": {
+      "object": "h3-dot-fa-lead/FAV24PacketRates2039.olean",
+      "source": "h3-dot-fa-lead/FAV24PacketRates2039.lean",
+      "object_sha256": "d62f0370699286304d5edc67e61547915f951b438f2ffeb8f4ca3a4c4e8f7929",
+      "source_sha256": "23f0e84faf6220457a5dc29c259a3a79cdc943e169444f8e5e0faee678ef5040",
+      "bytes": 580488,
+      "source_imports": [
+        "FAV24Monomial2039"
+      ]
+    },
+    "FAV24Monomial2039": {
+      "object": "h3-dot-fa-lead/FAV24Monomial2039.olean",
+      "source": "h3-dot-fa-lead/FAV24Monomial2039.lean",
+      "object_sha256": "69dbf0b70f9b96493edbf656549c5a0394f718e2ad7982278285d913780a5b4b",
+      "source_sha256": "1bc3536f6a4263e8e065ff211425e51e4b1fd58c5e8f570f61a67155a2fc9e76",
+      "bytes": 575464,
+      "source_imports": [
+        "PacketLimit",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.FieldSimp"
+      ]
+    },
+    "FAV24LimitKernel2039": {
+      "object": "h3-dot-fa-lead/FAV24LimitKernel2039.olean",
+      "source": "h3-dot-fa-lead/FAV24LimitKernel2039.lean",
+      "object_sha256": "0826738a88bf5da8c95f8a8f2572b96b889fd9cd135e7fe8a1d1f44695d3cb57",
+      "source_sha256": "df30ce0bf2db18d4e28821bdcfa63fb5faaeb08179252d062cb36bc3a8aa1e8f",
+      "bytes": 157352,
+      "source_imports": [
+        "FAV24CyclicKernel2039",
+        "PacketLimit"
+      ]
+    },
+    "FAV24PacketIndices2039": {
+      "object": "h3-dot-fa-lead/FAV24PacketIndices2039.olean",
+      "source": "h3-dot-fa-lead/FAV24PacketIndices2039.lean",
+      "object_sha256": "6dbbeeb4ed3a179fe4d355270396142635c9ae325487eea7407176bbca798ba4",
+      "source_sha256": "5f1df819ee21614f483c046ced2f2a045a86073ac5d1d22c5bf0b25584c02a9f",
+      "bytes": 446008,
+      "source_imports": [
+        "FAV24SlotRecipes2039"
+      ]
+    },
+    "FAV24SlotRecipes2039": {
+      "object": "h3-dot-fa-lead/FAV24SlotRecipes2039.olean",
+      "source": "h3-dot-fa-lead/FAV24SlotRecipes2039.lean",
+      "object_sha256": "1b010fdb5dbf6c155d0cb4ecd4d6754b1950fe372cc30943c102caab8a51ad8d",
+      "source_sha256": "9d461ae8ad5c203568d16942b32cf3b01b7e66d50ae18c6ae85c0a6bf69f6711",
+      "bytes": 240544,
+      "source_imports": [
+        "PacketQuotient",
+        "FAV24CofactorPhysical2039"
+      ]
+    },
+    "FAV24CofactorPhysical2039": {
+      "object": "h3-dot-fa-lead/FAV24CofactorPhysical2039.olean",
+      "source": "h3-dot-fa-lead/FAV24CofactorPhysical2039.lean",
+      "object_sha256": "7543283ae1a365495105dc8ed232f0e04c448285616c4ac491603c3d3e9b9e34",
+      "source_sha256": "30d0e81cab6ef84d89d06d0700f68e9af3e8bedd17296826ccfc47231fd4b7f3",
+      "bytes": 254240,
+      "source_imports": [
+        "FAV24Cofactor2039"
+      ]
+    },
+    "FAV24Cofactor2039": {
+      "object": "h3-dot-fa-lead/FAV24Cofactor2039.olean",
+      "source": "h3-dot-fa-lead/FAV24Cofactor2039.lean",
+      "object_sha256": "c223b753e24d35a4b69b85e6d84a2cd184a1aff610d61eb4c489bb50dc7b453e",
+      "source_sha256": "16f5b1bcae02b1eae4fe74373ce8f58e0f65104344c81c3a0345e63e6bdd004c",
+      "bytes": 122440,
+      "source_imports": [
+        "FAV24Cancel2039",
+        "Mathlib.LinearAlgebra.Matrix.Adjugate"
+      ]
+    },
+    "FAV24SeatFill2039": {
+      "object": "h3-dot-fa-lead/FAV24SeatFill2039.olean",
+      "source": "h3-dot-fa-lead/FAV24SeatFill2039.lean",
+      "object_sha256": "70ec457dfa711b38195197cde2df1130e4133194d6fb5cde6ac43b4e1dd2a47d",
+      "source_sha256": "544f578de3ae3472c1e400abc3fb377737ba7309788f7142051d6707fc6e5bf5",
+      "bytes": 180760,
+      "source_imports": [
+        "FAV24SeatBalance2039",
+        "SignedSeat2039"
+      ]
+    },
+    "SignedSeat2039": {
+      "object": "h3-dot-fa-window/SignedSeat2039.olean",
+      "source": "h3-dot-fa-window/SignedSeat2039.lean",
+      "object_sha256": "055958b45df4e53de7029dc1ed99aaa0cdceff4f66e1f39e2d2d08ae13e009c4",
+      "source_sha256": "98daa8354e4061bce1c2343ab6154b929071a8af9b749d161b2c1ea63ca6554d",
+      "bytes": 146888,
+      "source_imports": [
+        "Mathlib.Algebra.BigOperators.Group.Finset.Lemmas",
+        "Mathlib.Data.Fintype.EquivFin",
+        "Lean.Elab.Tactic.Omega"
+      ]
+    },
+    "FAV24SeatBalance2039": {
+      "object": "h3-dot-fa-lead/FAV24SeatBalance2039.olean",
+      "source": "h3-dot-fa-lead/FAV24SeatBalance2039.lean",
+      "object_sha256": "856794be91947820b513e415e6ac6ddd9f245601afe5cd3e51de9bca7c2857a9",
+      "source_sha256": "2b21d608eeb0382d7c3e80e93bb9c4acee328e6ad30e685dc72d45163012dcd0",
+      "bytes": 567600,
+      "source_imports": [
+        "FAV24PacketOrders2039",
+        "Mathlib.Tactic.Linarith"
+      ]
+    },
+    "FAV24PaidReceiverPlanV82039": {
+      "object": "h3-dot-fa-lead/FAV24PaidReceiverPlanV82039.olean",
+      "source": "h3-dot-fa-lead/FAV24PaidReceiverPlanV82039.lean",
+      "object_sha256": "6e44b56e9cc1aea89535473a3246f48d9c770f9d4fe0b2aa1fa996da23921890",
+      "source_sha256": "513c111cb7d45b2b406c4e89b206e91ff2cb0a9422ed86e8c59f453b0781ed53",
+      "bytes": 515872,
+      "source_imports": [
+        "FAV24SymbolicSeatCompatibilityV72039"
+      ]
+    },
+    "FAV24SymbolicSeatCompatibilityV72039": {
+      "object": "h3-dot-fa-lead/FAV24SymbolicSeatCompatibilityV72039.olean",
+      "source": "h3-dot-fa-lead/FAV24SymbolicSeatCompatibilityV72039.lean",
+      "object_sha256": "88f38226200c5558e4356189b25ff15650da130b2285653880238ee01c97792a",
+      "source_sha256": "e36278aaebb4485eb064765002cd834e807f8b45ed0944a0d12a4b5c6fa2f06f",
+      "bytes": 665736,
+      "source_imports": [
+        "FAV24SymbolicSeatMassV62039",
+        "FAV24LocalSeatCompatibility2039"
+      ]
+    },
+    "FAV24LocalSeatCompatibility2039": {
+      "object": "h3-dot-fa-lead/FAV24LocalSeatCompatibility2039.olean",
+      "source": "h3-dot-fa-lead/FAV24LocalSeatCompatibility2039.lean",
+      "object_sha256": "bf766d57dece1be72dee1e4b47b57b1a08140f7a66c7fcc2a694c0b3710ea6b3",
+      "source_sha256": "996e66d4571936fed2c678cd81701306ed93bee5c4929a817be552332d502c33",
+      "bytes": 181360,
+      "source_imports": [
+        "FAV24SymbolicPacketPartition2039"
+      ]
+    },
+    "FAV24SymbolicPacketPartition2039": {
+      "object": "h3-dot-fa-lead/FAV24SymbolicPacketPartition2039.olean",
+      "source": "h3-dot-fa-lead/FAV24SymbolicPacketPartition2039.lean",
+      "object_sha256": "4c683fc07eceeb187327735d85c35d82f70806c044549966ee9d062c4511fc78",
+      "source_sha256": "1544f2884830668eaf6fc4d52eeda8810e6570d8091a6fcc22392b9b388662cd",
+      "bytes": 383736,
+      "source_imports": [
+        "FAV24PacketRecipes2039",
+        "FAV24PhysicalArmCounts2039"
+      ]
+    },
+    "FAV24PhysicalArmCounts2039": {
+      "object": "h3-dot-fa-lead/FAV24PhysicalArmCounts2039.olean",
+      "source": "h3-dot-fa-lead/FAV24PhysicalArmCounts2039.lean",
+      "object_sha256": "74efa8a829b88111a9041a8dd6e2b89a223baad3f623c419ac318877eedc2393",
+      "source_sha256": "122cf3f52d2bb2dfbc63c31f05b2e3e9f2f2f20631be621083b98a3984ab4fdf",
+      "bytes": 294920,
+      "source_imports": [
+        "FAV24PacketOrders2039",
+        "Packet34Arms2039"
+      ]
+    },
+    "FAV24PacketRecipes2039": {
+      "object": "h3-dot-fa-lead/FAV24PacketRecipes2039.olean",
+      "source": "h3-dot-fa-lead/FAV24PacketRecipes2039.lean",
+      "object_sha256": "816f94361ba398cd045f2134c54f2e9e50f1dc0908212cb0d2b18a2fd79a658f",
+      "source_sha256": "4049806c645e3027b7c1c9665a1757bedebd29e7a66888e5a3d9508ac97772aa",
+      "bytes": 129456,
+      "source_imports": [
+        "FAV24PacketIndices2039"
+      ]
+    },
+    "FAV24SymbolicSeatMassV62039": {
+      "object": "h3-dot-fa-lead/FAV24SymbolicSeatMassV62039.olean",
+      "source": "h3-dot-fa-lead/FAV24SymbolicSeatMassV62039.lean",
+      "object_sha256": "3d11b253672caba2b53013594c4a6c2a3b34b15e639534464c39400531ee026d",
+      "source_sha256": "02938be79d56b079829d11fcf9da24f32177c46202d83735c000508e97c5522a",
+      "bytes": 474256,
+      "source_imports": [
+        "FAV24SymbolicSeatRowsV42039",
+        "FAV24SeatCardinality2039"
+      ]
+    },
+    "FAV24SymbolicSeatRowsV42039": {
+      "object": "h3-dot-fa-lead/FAV24SymbolicSeatRowsV42039.olean",
+      "source": "h3-dot-fa-lead/FAV24SymbolicSeatRowsV42039.lean",
+      "object_sha256": "4ee98860448f72b794aa06565b9ab05c6aaa1ef983fec7d573de49df3c62884c",
+      "source_sha256": "8277695f70fad6e2f5f856fd9899797ec01b73eb2c98bb28c0310fb81742696c",
+      "bytes": 379360,
+      "source_imports": [
+        "FAV24SymbolicReceiverV32039"
+      ]
+    },
+    "FAV24SymbolicReceiverV32039": {
+      "object": "h3-dot-fa-lead/FAV24SymbolicReceiverV32039.olean",
+      "source": "h3-dot-fa-lead/FAV24SymbolicReceiverV32039.lean",
+      "object_sha256": "2eae817708efca41ed8a7278bd6834a643ffbd9712567b4565bd42024cc7707f",
+      "source_sha256": "073cc6162fded02e1bba4e8527db31d7db9671fb48b52d6e9c6197ab55bb6af7",
+      "bytes": 1197808,
+      "source_imports": [
+        "FAV24SymbolicTransferV32039",
+        "FAV24GeneralReceiverPlan2039"
+      ]
+    },
+    "FAV24GeneralReceiverPlan2039": {
+      "object": "h3-dot-fa-lead/FAV24GeneralReceiverPlan2039.olean",
+      "source": "h3-dot-fa-lead/FAV24GeneralReceiverPlan2039.lean",
+      "object_sha256": "ab9705c0011830600d51d491fe7c3e675a1af64a0bd290398526c1e3bf5988e8",
+      "source_sha256": "067734e99dd04d0d6acb8a89b7bd765ac6871110a95aedac6b7e74b482bc66cf",
+      "bytes": 1861872,
+      "source_imports": [
+        "FAV24GeneralTransferPlan2039",
+        "FAV24ReceiverPlanWitness2039",
+        "FAV24BaselineKernel2039",
+        "FAV24ReceiverPath2039"
+      ]
+    },
+    "FAV24ReceiverPath2039": {
+      "object": "h3-dot-fa-lead/FAV24ReceiverPath2039.olean",
+      "source": "h3-dot-fa-lead/FAV24ReceiverPath2039.lean",
+      "object_sha256": "3591184057fa6a179f6d91921bd3b88ffb4b464e939f0f4c84cea48855a3a909",
+      "source_sha256": "88d3bd39f259ad98212cecb1f1731d0ab0c73f75e7e20ea3d8d3446c1ece6829",
+      "bytes": 89296,
+      "source_imports": [
+        "FAV24RawSeatChain2039",
+        "FAV24ReceiverRank2039"
+      ]
+    },
+    "FAV24ReceiverRank2039": {
+      "object": "h3-dot-fa-lead/FAV24ReceiverRank2039.olean",
+      "source": "h3-dot-fa-lead/FAV24ReceiverRank2039.lean",
+      "object_sha256": "e9fd2472cf467b4d092793a94d01f7d16b99655cbd1ec262866be2d673da0032",
+      "source_sha256": "be010370539b4af247f4a13ed00055579297fff3ee828afa2bcd41e0b2a7103f",
+      "bytes": 129176,
+      "source_imports": [
+        "FAV24ReceiverBlocks2039",
+        "PacketReceiver",
+        "PacketQuotient"
+      ]
+    },
+    "FAV24ReceiverBlocks2039": {
+      "object": "h3-dot-fa-lead/FAV24ReceiverBlocks2039.olean",
+      "source": "h3-dot-fa-lead/FAV24ReceiverBlocks2039.lean",
+      "object_sha256": "cd33b57dde073d3eebd9d9b550f2433096229cf44976ce6b8911cd73c0a23b32",
+      "source_sha256": "91877cd56a43e36b4ed85d5aef31bf130e4f19bf97c6f937878ca8d8b56285e0",
+      "bytes": 139184,
+      "source_imports": [
+        "FAV24PacketLeading2039"
+      ]
+    },
+    "FAV24RawSeatChain2039": {
+      "object": "h3-dot-fa-lead/FAV24RawSeatChain2039.olean",
+      "source": "h3-dot-fa-lead/FAV24RawSeatChain2039.lean",
+      "object_sha256": "eb4e3b5028409dc87d37ebac173215501e36fbcd575be4766ec43dfd86d54829",
+      "source_sha256": "a1ecb85ecef3014e5f21e760257bc52a4678e8128d1f8565286b28412bc340f5",
+      "bytes": 479440,
+      "source_imports": [
+        "FAV24ReverseOwners2039"
+      ]
+    },
+    "FAV24ReverseOwners2039": {
+      "object": "h3-dot-fa-lead/FAV24ReverseOwners2039.olean",
+      "source": "h3-dot-fa-lead/FAV24ReverseOwners2039.lean",
+      "object_sha256": "7bfeb5c429832895c1aea2b33c9fad633cc1a1a4d8d2a5247fce5617a55da5a0",
+      "source_sha256": "418471d1339fe372ba082efb1bcc94530de627cce76caccb2477f2af7db6b92a",
+      "bytes": 249904,
+      "source_imports": [
+        "FAV24SlotRecipes2039"
+      ]
+    },
+    "FAV24BaselineKernel2039": {
+      "object": "h3-dot-fa-lead/FAV24BaselineKernel2039.olean",
+      "source": "h3-dot-fa-lead/FAV24BaselineKernel2039.lean",
+      "object_sha256": "e3771fdcea1e201cf7cb85ce33b8c27543ec6023c4232f8f20e0a968eaafa3b3",
+      "source_sha256": "f5d0c153c29c94c09d80c5d3aeed3bfc26a498bdd203f704bb6c09302eaebdc3",
+      "bytes": 164496,
+      "source_imports": [
+        "FAV24BaselineBoxes2039",
+        "FAV24InitialReceiver2039"
+      ]
+    },
+    "FAV24InitialReceiver2039": {
+      "object": "h3-dot-fa-lead/FAV24InitialReceiver2039.olean",
+      "source": "h3-dot-fa-lead/FAV24InitialReceiver2039.lean",
+      "object_sha256": "8d5030ebde459ee9af728e74c4cf029bded0e7218b25248f21cbe45afb5d1cf3",
+      "source_sha256": "dd30979029844a435db8aa757f0001affe406eef6db51eda65f8fc6c2f542ce8",
+      "bytes": 139112,
+      "source_imports": [
+        "FAV24SlotRecipes2039",
+        "PacketQuotient"
+      ]
+    },
+    "FAV24BaselineBoxes2039": {
+      "object": "h3-dot-fa-lead/FAV24BaselineBoxes2039.olean",
+      "source": "h3-dot-fa-lead/FAV24BaselineBoxes2039.lean",
+      "object_sha256": "6837a42766473340fc07dff9160fde099d83978aa53a0b0892e97105c2e1b31e",
+      "source_sha256": "01f01beb29aca1f7d4bee8ff6e25dc6dbb88642f0aa660de5517f85fcf133fd4",
+      "bytes": 162424,
+      "source_imports": [
+        "FAV24PhysicalPolynomial2039",
+        "FAV24ReceiverRank2039"
+      ]
+    },
+    "FAV24PhysicalPolynomial2039": {
+      "object": "h3-dot-fa-lead/FAV24PhysicalPolynomial2039.olean",
+      "source": "h3-dot-fa-lead/FAV24PhysicalPolynomial2039.lean",
+      "object_sha256": "918b02e738f92f65211c0dfc5daa61f47b564b7108f4c43103968d2369c55e4d",
+      "source_sha256": "ea6015b2f922b50f77a48be937c5794c76d31f705ca8de1d2db42fae80e28491",
+      "bytes": 364368,
+      "source_imports": [
+        "FAV24ActualCofactorGrid2039",
+        "FAV24ReceiverBlocks2039",
+        "FAV24CofactorMap2039"
+      ]
+    },
+    "FAV24CofactorMap2039": {
+      "object": "h3-dot-fa-lead/FAV24CofactorMap2039.olean",
+      "source": "h3-dot-fa-lead/FAV24CofactorMap2039.lean",
+      "object_sha256": "433f5c0cb4d9d3ead8dd68b59e8c555b746b2ec37c5664272cabf85b37c0584b",
+      "source_sha256": "71282084619091a6ad6317388611e4b40f09db163369d6236fed2a4ed1009adf",
+      "bytes": 74080,
+      "source_imports": [
+        "FAV24CofactorPhysical2039"
+      ]
+    },
+    "FAV24ActualCofactorGrid2039": {
+      "object": "h3-dot-fa-lead/FAV24ActualCofactorGrid2039.olean",
+      "source": "h3-dot-fa-lead/FAV24ActualCofactorGrid2039.lean",
+      "object_sha256": "a3f514aa46dc247973f8de47f65e10dee49125d1b7e28cc07ce9a8209f9f0683",
+      "source_sha256": "c2f3efd86311c54eb01f3ad0899f694e16c5fdd7f73ce034a1694856ab4fe468",
+      "bytes": 61816,
+      "source_imports": [
+        "FAV24PacketLeading2039",
+        "FAV24CofactorPhysical2039"
+      ]
+    },
+    "FAV24ReceiverPlanWitness2039": {
+      "object": "h3-dot-fa-lead/FAV24ReceiverPlanWitness2039.olean",
+      "source": "h3-dot-fa-lead/FAV24ReceiverPlanWitness2039.lean",
+      "object_sha256": "8bd1601451afd1b060d3b46cd71c9a9fa2382f856d0f986e587497a79b34c2f3",
+      "source_sha256": "7e04f8456b77a01ce08a7125f730af407df63b8e6e9bdc9c710c748231aff44a",
+      "bytes": 576368,
+      "source_imports": [
+        "FAV24RawSeatChain2039",
+        "FAV24SeatLifts2039"
+      ]
+    },
+    "FAV24SeatLifts2039": {
+      "object": "h3-dot-fa-lead/FAV24SeatLifts2039.olean",
+      "source": "h3-dot-fa-lead/FAV24SeatLifts2039.lean",
+      "object_sha256": "8ea8cb633d474bb3ada7c167fd804f959107f67e40360eeb0db6159a43f651dd",
+      "source_sha256": "d42aaa5f070af9825f84ebca2a59990053be9fc67d88e52f81091ea4497fec61",
+      "bytes": 68432,
+      "source_imports": [
+        "FAV24InitialReceiver2039",
+        "PacketReceiver"
+      ]
+    },
+    "FAV24GeneralTransferPlan2039": {
+      "object": "h3-dot-fa-lead/FAV24GeneralTransferPlan2039.olean",
+      "source": "h3-dot-fa-lead/FAV24GeneralTransferPlan2039.lean",
+      "object_sha256": "fa4a17fcd6a8d9512cfbb91b1d2ecddfc109f9ff64dd8b38640ffdbf453933e3",
+      "source_sha256": "22eb838aeee856e16b794c627e89a2f0f21bd4e600322a4290ab72287ed6c454",
+      "bytes": 767144,
+      "source_imports": [
+        "FAV24GeneralPhysicalChart2039"
+      ]
+    },
+    "FAV24GeneralPhysicalChart2039": {
+      "object": "h3-dot-fa-lead/FAV24GeneralPhysicalChart2039.olean",
+      "source": "h3-dot-fa-lead/FAV24GeneralPhysicalChart2039.lean",
+      "object_sha256": "7381c777c03f9249ab467f8d5a9b7e158a926b64c72a48fe122b987caec7df3b",
+      "source_sha256": "bd7db34952e9a72982c9b616cd3cb367c49cfd4eda959e6d6d92ad6c7b817ec6",
+      "bytes": 676096,
+      "source_imports": [
+        "FAV24PhysicalRecipe2039",
+        "FAV24CommonGrid2039"
+      ]
+    },
+    "FAV24CommonGrid2039": {
+      "object": "h3-dot-fa-lead/FAV24CommonGrid2039.olean",
+      "source": "h3-dot-fa-lead/FAV24CommonGrid2039.lean",
+      "object_sha256": "2d53efc26c2fb7a1c44f4d581dfe15d1c99138900ca878068d634248e20a62f8",
+      "source_sha256": "ab68cdd261fd518250fb5facaee2d847269e8f2945dbc9aa5705b0f90bbcaa07",
+      "bytes": 160432,
+      "source_imports": [
+        "FAV24PhysicalPolynomial2039",
+        "FAV24ActualCofactorGridDiag2039"
+      ]
+    },
+    "FAV24ActualCofactorGridDiag2039": {
+      "object": "h3-dot-fa-lead/FAV24ActualCofactorGridDiag2039.olean",
+      "source": "h3-dot-fa-lead/FAV24ActualCofactorGridDiag2039.lean",
+      "object_sha256": "ed171c37a88ec4297b0dc6869a50c1dac5cd87fa1ac5576dd617bedf3600c640",
+      "source_sha256": "3af8b25cf2d421bd090a4cf78a47ec09aad23ede26004ea4a4b94120a43fc2a6",
+      "bytes": 62416,
+      "source_imports": [
+        "FAV24PacketLeadingDiag2039",
+        "FAV24CofactorPhysical2039"
+      ]
+    },
+    "FAV24PacketLeadingDiag2039": {
+      "object": "h3-dot-fa-lead/FAV24PacketLeadingDiag2039.olean",
+      "source": "h3-dot-fa-lead/FAV24PacketLeadingDiag2039.lean",
+      "object_sha256": "e109b10a3dba4544e27d055d1c3a125db7601768016ac7ac76e7c5d5097f81c8",
+      "source_sha256": "7ae4bb56b8a3516c8d2de797806da769591c792cd9f25cdfa5dc39448a91cfe1",
+      "bytes": 163464,
+      "source_imports": [
+        "FAV24ActualCofactorGrid2039"
+      ]
+    },
+    "FAV24PhysicalRecipe2039": {
+      "object": "h3-dot-fa-lead/FAV24PhysicalRecipe2039.olean",
+      "source": "h3-dot-fa-lead/FAV24PhysicalRecipe2039.lean",
+      "object_sha256": "35d6733a1aada124660a06b15a68911eb054cf67a675aa1f58bf72d100568e98",
+      "source_sha256": "070f8afdc9ed41b8fe4852a6af45320a81ae9659d75665213ca871ccf428cf3f",
+      "bytes": 198528,
+      "source_imports": [
+        "FAV24ActualLeadBoxes2039",
+        "FAV24LocalCofactor2039"
+      ]
+    },
+    "FAV24LocalCofactor2039": {
+      "object": "h3-dot-fa-lead/FAV24LocalCofactor2039.olean",
+      "source": "h3-dot-fa-lead/FAV24LocalCofactor2039.lean",
+      "object_sha256": "16fc15d077729a02c1ba96ff4adf175a483208692158997daa067005c45bd7e5",
+      "source_sha256": "e6c7bdde2219f576758aafe70c66947af74af863fc8830abeb2bbce079b77823",
+      "bytes": 157824,
+      "source_imports": [
+        "FAV24CofactorKernelMatch2039",
+        "FAV24CommonGrid2039"
+      ]
+    },
+    "FAV24CofactorKernelMatch2039": {
+      "object": "h3-dot-fa-lead/FAV24CofactorKernelMatch2039.olean",
+      "source": "h3-dot-fa-lead/FAV24CofactorKernelMatch2039.lean",
+      "object_sha256": "988c84f2a44d0db3146b2587827bb728f9361095bf2ada654bc51c4e606d2ef7",
+      "source_sha256": "99476c89f453fabb9bbd4aa83ddb18c4bfd4287ebc24c5363fc566f78427d4b7",
+      "bytes": 182872,
+      "source_imports": [
+        "FAV24SlotRecipes2039"
+      ]
+    },
+    "FAV24ActualLeadBoxes2039": {
+      "object": "h3-dot-fa-lead/FAV24ActualLeadBoxes2039.olean",
+      "source": "h3-dot-fa-lead/FAV24ActualLeadBoxes2039.lean",
+      "object_sha256": "b4c8bee4aa621dcf705d8735f6f6545cd19bb50c31abd38fedea52638fb42641",
+      "source_sha256": "a857a227d297fe07298350f26c6299eff8b82447eb934fcc17c91c2e145a5943",
+      "bytes": 210952,
+      "source_imports": [
+        "FAV24BaselineBoxes2039",
+        "FAV24CommonGrid2039",
+        "FAV24SlotRecipes2039"
+      ]
+    },
+    "FAV24SymbolicTransferV32039": {
+      "object": "h3-dot-fa-lead/FAV24SymbolicTransferV32039.olean",
+      "source": "h3-dot-fa-lead/FAV24SymbolicTransferV32039.lean",
+      "object_sha256": "ce0de057c987b2223411a63d9b965d596061a3765b2753547d99fa0ca9c81bd8",
+      "source_sha256": "0fad09d5865af1c4adb2dbbb3be7b87451d90f6fb79dc1576b8c55ccaaa67993",
+      "bytes": 382704,
+      "source_imports": [
+        "FAV24SymbolicChart2039",
+        "FAV24GeneralTransferPlan2039"
+      ]
+    },
+    "FAV24SymbolicChart2039": {
+      "object": "h3-dot-fa-lead/FAV24SymbolicChart2039.olean",
+      "source": "h3-dot-fa-lead/FAV24SymbolicChart2039.lean",
+      "object_sha256": "16fd44734cade536eb83347b3d509d7aea10e6481997960a2a79b56d42ca7d30",
+      "source_sha256": "7a8620abd9d1a8e26def9a80e28c96bded3d8fc4b76cb6902cd8a8f11f58ce57",
+      "bytes": 152368,
+      "source_imports": [
+        "FAV24SymbolicGlobalCoefficient2039"
+      ]
+    },
+    "FAV24SymbolicGlobalCoefficient2039": {
+      "object": "h3-dot-fa-lead/FAV24SymbolicGlobalCoefficient2039.olean",
+      "source": "h3-dot-fa-lead/FAV24SymbolicGlobalCoefficient2039.lean",
+      "object_sha256": "f87418e309e4e003f20bdf387a403b74fd847b50d179439d491599866f3c4d96",
+      "source_sha256": "06633b5dca10b2e1bb773a522044459b18717143ace4f6d9b67abacdb130936a",
+      "bytes": 388896,
+      "source_imports": [
+        "FAV24SymbolicLocalCoefficient2039",
+        "FAV24GeneralPhysicalChart2039"
+      ]
+    },
+    "FAV24SymbolicLocalCoefficient2039": {
+      "object": "h3-dot-fa-lead/FAV24SymbolicLocalCoefficient2039.olean",
+      "source": "h3-dot-fa-lead/FAV24SymbolicLocalCoefficient2039.lean",
+      "object_sha256": "7721792604e1651995a07a21dff326d5061cabaf80469f94bd18fa0de7032ae7",
+      "source_sha256": "aae2237cb17cd6bde5dcd9fdf909009d8551e630ea817631d5f84b571e3a8529",
+      "bytes": 364568,
+      "source_imports": [
+        "FAV24SymbolicRates2039"
+      ]
+    },
+    "FAV24SymbolicRates2039": {
+      "object": "h3-dot-fa-lead/FAV24SymbolicRates2039.olean",
+      "source": "h3-dot-fa-lead/FAV24SymbolicRates2039.lean",
+      "object_sha256": "e409cf91d06d91ee3d5b256da8fe35cc526b64ae4b8dedc305e78998d114da17",
+      "source_sha256": "1b223ccad05c78b10895e43885fc70585fbed5d72754b91df4cff8142e2ca058",
+      "bytes": 330176,
+      "source_imports": [
+        "FAV24SymbolicChartData2039",
+        "FAV24UniformPacketRates2039"
+      ]
+    },
+    "FAV24UniformPacketRates2039": {
+      "object": "h3-dot-fa-lead/FAV24UniformPacketRates2039.olean",
+      "source": "h3-dot-fa-lead/FAV24UniformPacketRates2039.lean",
+      "object_sha256": "c5627357531adbf9ac14c0494b3d26e3acc4f01d28d64d3199ca530ab010ffff",
+      "source_sha256": "cfb0288c11364b4024b4fabeef795b8edfab00c2559e47031d7585d422ecf5c2",
+      "bytes": 233160,
+      "source_imports": [
+        "FAV24UniformLocalMain2039",
+        "FAV24UniformLocalTail2039"
+      ]
+    },
+    "FAV24UniformLocalTail2039": {
+      "object": "h3-dot-fa-lead/FAV24UniformLocalTail2039.olean",
+      "source": "h3-dot-fa-lead/FAV24UniformLocalTail2039.lean",
+      "object_sha256": "3ec148f5f764a5c0d509e89c035fefeba2b42c2fa1b0ecf9b166a659c167fb70",
+      "source_sha256": "8479faf44b9a7fc20930955a4e1e76320ad877e41ef648a8a546d3d1112f127d",
+      "bytes": 559448,
+      "source_imports": [
+        "FAV24UniformLocalMain2039"
+      ]
+    },
+    "FAV24UniformLocalMain2039": {
+      "object": "h3-dot-fa-lead/FAV24UniformLocalMain2039.olean",
+      "source": "h3-dot-fa-lead/FAV24UniformLocalMain2039.lean",
+      "object_sha256": "672e092a9847503a4c0824ebce0f642e190227fca99ac18f1747e092426fc033",
+      "source_sha256": "2cae8d690904baa6efd5d1bb02c504b08e16ef614d6dbe6bed89e4172f3b380c",
+      "bytes": 263120,
+      "source_imports": [
+        "FAV24PacketOrders2039"
+      ]
+    },
+    "FAV24SymbolicChartData2039": {
+      "object": "h3-dot-fa-lead/FAV24SymbolicChartData2039.olean",
+      "source": "h3-dot-fa-lead/FAV24SymbolicChartData2039.lean",
+      "object_sha256": "a60331d0b9514c62a7a4a45ed2baceffd2a5356ec1da3d82599f7d7a5e2fadf2",
+      "source_sha256": "d85d7c9fad46150ebdef4072385c72e4f67530796a110ee307cae72603f5217c",
+      "bytes": 501888,
+      "source_imports": [
+        "FAV24SymbolicPacketPartition2039",
+        "FAV24CommonGrid2039"
+      ]
+    }
+  },
+  "original_reachable_modules": {
+    "PacketLimit": {
+      "object": "h3-dot-base-recovery/base/old/parent/PacketLimit.olean",
+      "object_sha256": "3c03004e4a4587653fb4f0e18716498e761f78af1b7cac0303dc4cd7fc8dbf33",
+      "bytes": 189248,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+        "Mathlib.Analysis.Complex.Basic"
+      ]
+    },
+    "ProjectedTangent": {
+      "object": "h3-dot-base-recovery/base/old/parent/ProjectedTangent.olean",
+      "object_sha256": "fa2ef00ea68268c95f2366ef468510e5bd49ebf71b074645307241137d962a20",
+      "bytes": 327112,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "ProjectedLift",
+        "ModularLift",
+        "Target",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    "Target": {
+      "object": "h3-dot-base-recovery/base/old/parent/Target.olean",
+      "object_sha256": "cd8f49b7c670720a7ada739bb769c6f6ddec1083e559914d3f3ca3e7abc73a12",
+      "bytes": 93520,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "Coverage",
+        "GridBase",
+        "Mathlib.Algebra.Order.Floor.Div"
+      ]
+    },
+    "GridBase": {
+      "object": "h3-dot-base-recovery/base/old/parent/GridBase.olean",
+      "object_sha256": "7c75bd33d8ce38144d0c01e30db03a1d229ed1872ad37072c54f0af8a12a39a8",
+      "bytes": 474296,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "Mathlib.Combinatorics.Nullstellensatz",
+        "Mathlib.Algebra.MvPolynomial.Funext",
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    "Coverage": {
+      "object": "h3-dot-base-recovery/base/old/parent/Coverage.olean",
+      "object_sha256": "1934c9ab8dcd0b4fa7c88afd2a62e5d1e4cef8ecc0598c2abd399ef13410445c",
+      "bytes": 308040,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "Lean.Elab.Tactic.Omega"
+      ]
+    },
+    "ModularLift": {
+      "object": "h3-dot-base-recovery/base/old/parent/ModularLift.olean",
+      "object_sha256": "f9d80b6df528f2d608268619e0c22c7f1306e27b16558fd0f685b2d0645d49b8",
+      "bytes": 120048,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "Mathlib.Data.ZMod.Basic",
+        "Mathlib.Algebra.Field.ZMod",
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse"
+      ]
+    },
+    "ProjectedLift": {
+      "object": "h3-dot-base-recovery/base/old/parent/ProjectedLift.olean",
+      "object_sha256": "e1a89799c03f3b2c6b02fe5411e8c4dd7112d0d4094c400ba16505baaaea3876",
+      "bytes": 174232,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "Mathlib.LinearAlgebra.Quotient.Basic",
+        "Mathlib.LinearAlgebra.Prod"
+      ]
+    },
+    "ContactOpen": {
+      "object": "h3-dot-base-recovery/base/old/parent/ContactOpen.olean",
+      "object_sha256": "8fff6d48ccdb6a4b70850a2a76ad7b73a63947f59299464537d200a32dc8ca64",
+      "bytes": 188896,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "Mathlib.Algebra.MvPolynomial.Funext",
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+        "Mathlib.Data.Complex.Basic"
+      ]
+    },
+    "Repeat": {
+      "object": "h3-dot-base-recovery/base/old/parent/Repeat.olean",
+      "object_sha256": "6fe95dd64ec1fe9f01f3e1c818b9708782b63c91618e71c19db0daffaac8ca0c",
+      "bytes": 89064,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "Combine"
+      ]
+    },
+    "Combine": {
+      "object": "h3-dot-base-recovery/base/old/parent/Combine.olean",
+      "object_sha256": "61fead97e03b253024cb42e245bcd128fd691b558cb2e447a3543760712df218",
+      "bytes": 126224,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "PhysicalGaleRaw2135"
+      ]
+    },
+    "PhysicalGaleRaw2135": {
+      "object": "h3-dot-base-recovery/base/old/parent/PhysicalGaleRaw2135.olean",
+      "object_sha256": "12484add6e5e632891c956ea6a04f3d458e0ce4a9fc25208c98f8c8773a4e47f",
+      "bytes": 277552,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "PhysicalGaleLift2135",
+        "GaleUniformPeriod2258"
+      ]
+    },
+    "GaleUniformPeriod2258": {
+      "object": "h3-dot-base-recovery/base/old/parent/GaleUniformPeriod2258.olean",
+      "object_sha256": "11a84c86c3fd5ca1404e73d547ee1f02a89e630d2c13675cb80e6a69b12ffc68",
+      "bytes": 115128,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "GalePeriodTransport2258",
+        "PaperGaleCompleteRows1920"
+      ]
+    },
+    "PaperGaleCompleteRows1920": {
+      "object": "h3-dot-base-recovery/base/old/parent/PaperGaleCompleteRows1920.olean",
+      "object_sha256": "853fae6e9948a8efa8eb1a65fc968d73a8da9e9e89c0286ea53709c69f3ab11e",
+      "bytes": 174856,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "PaperGaleFullRows1920"
+      ]
+    },
+    "PaperGaleFullRows1920": {
+      "object": "h3-dot-base-recovery/base/old/parent/PaperGaleFullRows1920.olean",
+      "object_sha256": "190f6c2f7f6abb32094cab47eeb49a2fa36aeedee31741f8299abb63506464ff",
+      "bytes": 163024,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "GaleOwners",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas"
+      ]
+    },
+    "GaleOwners": {
+      "object": "h3-dot-base-recovery/base/old/parent/GaleOwners.olean",
+      "object_sha256": "27701c91420c9175ce7bc5a43a6ad01ca0b8038fac287faa7ed9684d9cb2edc5",
+      "bytes": 123136,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "GaleCells",
+        "NodalDual"
+      ]
+    },
+    "NodalDual": {
+      "object": "h3-dot-base-recovery/base/old/parent/NodalDual.olean",
+      "object_sha256": "7941f5de15ccf8ff5f1b1ff21592a1dbd4fc51da6b1f5fee47e243a4d7345f53",
+      "bytes": 235168,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "NodalGeneric",
+        "ProjectedTangent"
+      ]
+    },
+    "NodalGeneric": {
+      "object": "h3-dot-base-recovery/base/old/parent/NodalGeneric.olean",
+      "object_sha256": "6e9209a7e63ba6bc75afc2b6dfe85751a8a7144872094864b5f1ae62e57e0860",
+      "bytes": 508856,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "ContactColumns",
+        "Mathlib.Logic.Equiv.Fintype"
+      ]
+    },
+    "ContactColumns": {
+      "object": "h3-dot-base-recovery/base/old/parent/ContactColumns.olean",
+      "object_sha256": "b6b08ae2dbc38d4a28740692c554e3afa795edd850b19753528ec94335ff1f5a",
+      "bytes": 213088,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "ContactOpen"
+      ]
+    },
+    "GaleCells": {
+      "object": "h3-dot-base-recovery/base/old/parent/GaleCells.olean",
+      "object_sha256": "0ab54dc2394781bdf7863e373b7351daebacab1b1e12df3be0a291455f84dc65",
+      "bytes": 427944,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "NodalGeneric"
+      ]
+    },
+    "GalePeriodTransport2258": {
+      "object": "h3-dot-base-recovery/base/old/parent/GalePeriodTransport2258.olean",
+      "object_sha256": "a91e487218b029ca285c96b61f66d316eeeaf86ffdd431aa34bee174ea7a0509",
+      "bytes": 80576,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "GaleBlocks",
+        "OddSecondOverlap1000"
+      ]
+    },
+    "OddSecondOverlap1000": {
+      "object": "h3-dot-base-recovery/base/old/parent/OddSecondOverlap1000.olean",
+      "object_sha256": "02ee94bba1362a00dd7f17ff2237d2f64b2e6f55282a03b86f8bd4fb24f6f65c",
+      "bytes": 992224,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "OverlapWitness",
+        "SwapCapacity",
+        "OddSecondTarget1000",
+        "OddSecondCard1000",
+        "DirectAxes"
+      ]
+    },
+    "DirectAxes": {
+      "object": "h3-dot-base-recovery/base/old/parent/DirectAxes.olean",
+      "object_sha256": "fb49616f05df10a0b79b345b8c060084c3fcf788445271b247e299c304e6bac6",
+      "bytes": 148464,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "NodalWitness"
+      ]
+    },
+    "NodalWitness": {
+      "object": "h3-dot-base-recovery/base/old/parent/NodalWitness.olean",
+      "object_sha256": "6d200f501d4c1b789abfc2e38ff29894dcdd48aed2458c22624e78135f017529",
+      "bytes": 200440,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "NodalIndependent",
+        "NodalGeneric"
+      ]
+    },
+    "NodalIndependent": {
+      "object": "h3-dot-base-recovery/base/old/parent/NodalIndependent.olean",
+      "object_sha256": "6baa38f27091b3eb3d281b9395d7ce71bc4a9e4864f950468dfc3295daa5db28",
+      "bytes": 107232,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "NodalContact"
+      ]
+    },
+    "NodalContact": {
+      "object": "h3-dot-base-recovery/base/old/parent/NodalContact.olean",
+      "object_sha256": "858d920f9ca8b45efc1e129f7d148c1c1792d1661700d0724f234838ee21ad25",
+      "bytes": 489200,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "Mathlib.LinearAlgebra.Vandermonde",
+        "Mathlib.Logic.Equiv.Fin.Rotate",
+        "Mathlib.Data.Complex.Basic",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    "OddSecondCard1000": {
+      "object": "h3-dot-base-recovery/base/old/parent/OddSecondCard1000.olean",
+      "object_sha256": "07facb81874caf7ecf9db406271fe425b77879f64ce2e810352d7fa2a64cf081",
+      "bytes": 83960,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "FourActual"
+      ]
+    },
+    "FourActual": {
+      "object": "h3-dot-base-recovery/base/old/parent/FourActual.olean",
+      "object_sha256": "9617e116c97c90f8aee4c57bfe4cefddb8372d6e1b12e77a986758b4d9934054",
+      "bytes": 692568,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "NodalGeneric",
+        "Mathlib.Tactic.LinearCombination"
+      ]
+    },
+    "OddSecondTarget1000": {
+      "object": "h3-dot-base-recovery/base/old/parent/OddSecondTarget1000.olean",
+      "object_sha256": "0972b2c6904e4a2643237b6f0325523c9b5cca14d090e11aa2f5b8706f3e2715",
+      "bytes": 730176,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "OddSlots",
+        "Target"
+      ]
+    },
+    "OddSlots": {
+      "object": "h3-dot-base-recovery/base/old/parent/OddSlots.olean",
+      "object_sha256": "1f4b95140aeea85549afb5986fe02ce2ee74f7b01a947b95109bfe073f284f7c",
+      "bytes": 355784,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "GaleBlocks",
+        "GaleRestrict",
+        "Mathlib.Data.Fintype.Sigma"
+      ]
+    },
+    "GaleRestrict": {
+      "object": "h3-dot-base-recovery/base/old/parent/GaleRestrict.olean",
+      "object_sha256": "1599738fde6d6bad6e6408d05c20d9c7edb9bb09156649679bdf6ed091655da8",
+      "bytes": 89968,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "GaleCells",
+        "Mathlib.Logic.Equiv.Fintype"
+      ]
+    },
+    "GaleBlocks": {
+      "object": "h3-dot-base-recovery/base/old/parent/GaleBlocks.olean",
+      "object_sha256": "dc8b99b971daea706fee305e69358e4a892dc44735c661b6d2b89969716810cf",
+      "bytes": 77296,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "GaleCells",
+        "GaleOwners"
+      ]
+    },
+    "SwapCapacity": {
+      "object": "h3-dot-base-recovery/base/old/parent/SwapCapacity.olean",
+      "object_sha256": "e6768eeb3dc0e0da32ea263342c20f5d3cc26eac7f931b13a8606bb15e74d0b5",
+      "bytes": 1297328,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "FourCounts"
+      ]
+    },
+    "FourCounts": {
+      "object": "h3-dot-base-recovery/base/old/parent/FourCounts.olean",
+      "object_sha256": "d461326c1731a1e55d0fa73eb0870ede4bc09e36b3fe7735abc6661b925e1e7b",
+      "bytes": 2019544,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "Mathlib.Data.Fintype.EquivFin",
+        "Mathlib.Data.Fintype.Prod",
+        "Mathlib.Data.Fintype.Sigma",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Tactic.FinCases",
+        "Lean.Elab.Tactic.Omega"
+      ]
+    },
+    "OverlapWitness": {
+      "object": "h3-dot-base-recovery/base/old/parent/OverlapWitness.olean",
+      "object_sha256": "77f4d1dc506a6e0b37b3fe0ebd8dff4aaa2b8762c35cff44a81e4442756c1940",
+      "bytes": 576000,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "ReadProbes",
+        "GaleCells"
+      ]
+    },
+    "ReadProbes": {
+      "object": "h3-dot-base-recovery/base/old/parent/ReadProbes.olean",
+      "object_sha256": "d1bbe4613a4e443a9a3e05147a4cbb0c15a2b848f0061c98936c11bb8fe7276c",
+      "bytes": 464744,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "SwapModel",
+        "DoubleReadout"
+      ]
+    },
+    "DoubleReadout": {
+      "object": "h3-dot-base-recovery/base/old/parent/DoubleReadout.olean",
+      "object_sha256": "12c93e29e6370c33b06ef0b439d033af37442845510f39b25fcbd970d14d64fe",
+      "bytes": 617640,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "FourExtra"
+      ]
+    },
+    "FourExtra": {
+      "object": "h3-dot-base-recovery/base/old/parent/FourExtra.olean",
+      "object_sha256": "a49137696513ac143015da107510f4bd9fd0358aa30c1f88514b18d727a04067",
+      "bytes": 307176,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "FourActual",
+        "Mathlib.Tactic.FinCases"
+      ]
+    },
+    "SwapModel": {
+      "object": "h3-dot-base-recovery/base/old/parent/SwapModel.olean",
+      "object_sha256": "80bbb4efd615980dde3ffcdd7b8427eef73f7844396fc4e4e57874a4dae25b69",
+      "bytes": 443344,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "SwapIso",
+        "FourBuild"
+      ]
+    },
+    "FourBuild": {
+      "object": "h3-dot-base-recovery/base/old/parent/FourBuild.olean",
+      "object_sha256": "3cf4bba794304d03826255aeaaca1ec7d0f21d03978486263efa2dd0f18c5a28",
+      "bytes": 623328,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "FourExtra",
+        "FourChosen",
+        "Mathlib.Tactic.NormNum"
+      ]
+    },
+    "FourChosen": {
+      "object": "h3-dot-base-recovery/base/old/parent/FourChosen.olean",
+      "object_sha256": "793475f4399d0e0b68ff3dbef64f34aca3d8db2e278f393ac16349e8c2ffc6c2",
+      "bytes": 353544,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "FourCauchy"
+      ]
+    },
+    "FourCauchy": {
+      "object": "h3-dot-base-recovery/base/old/parent/FourCauchy.olean",
+      "object_sha256": "213e12428abdb75fd4a1fc1d6516a7bdb28b38060f5c7e0c7d778d68440855af",
+      "bytes": 153600,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "FourRoute",
+        "CauchyPlus",
+        "ContactColumns"
+      ]
+    },
+    "CauchyPlus": {
+      "object": "h3-dot-base-recovery/base/old/parent/CauchyPlus.olean",
+      "object_sha256": "b462d3740020683b9ccb789202a3fccbd937e451d1a7cfbd2d549de773cf272d",
+      "bytes": 203392,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "PencilCauchy",
+        "Mathlib.Tactic.FieldSimp"
+      ]
+    },
+    "PencilCauchy": {
+      "object": "h3-dot-base-recovery/base/old/parent/PencilCauchy.olean",
+      "object_sha256": "1e213a6c3af8d59cf3cc60216ed98eaa98a4185fe6e5c52a1daa85b519a5b2ab",
+      "bytes": 152768,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "Mathlib.Algebra.Polynomial.Roots",
+        "Mathlib.Data.Complex.Basic",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    "FourRoute": {
+      "object": "h3-dot-base-recovery/base/old/parent/FourRoute.olean",
+      "object_sha256": "b1946225ca75791a657dc756a8e8c3014841ef03d5eae5e240c043fa72f16e6a",
+      "bytes": 312472,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "FourCounts",
+        "Mathlib.Logic.Equiv.Fintype",
+        "Mathlib.Data.Fintype.Card"
+      ]
+    },
+    "SwapIso": {
+      "object": "h3-dot-base-recovery/base/old/parent/SwapIso.olean",
+      "object_sha256": "56d0be938ca85ec89a36bc25fa8fe02ed13640d464b619a7e5084f68a403e2c4",
+      "bytes": 234632,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "SwapChart",
+        "SwitchLinear",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Basic"
+      ]
+    },
+    "SwitchLinear": {
+      "object": "h3-dot-base-recovery/base/old/parent/SwitchLinear.olean",
+      "object_sha256": "ba9b8c7faf2641699aea5f40186511f1b532366a2e13c237592695645ecbeabf",
+      "bytes": 258480,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Basic",
+        "Mathlib.LinearAlgebra.Pi",
+        "Mathlib.Data.Complex.Basic",
+        "Mathlib.Tactic.FinCases"
+      ]
+    },
+    "SwapChart": {
+      "object": "h3-dot-base-recovery/base/old/parent/SwapChart.olean",
+      "object_sha256": "39d6842bbd022072d45b0b9640d4229e1bad3e87d09f66f1bbf2e07aee54098f",
+      "bytes": 461032,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "SwapBasis",
+        "FourChosen"
+      ]
+    },
+    "SwapBasis": {
+      "object": "h3-dot-base-recovery/base/old/parent/SwapBasis.olean",
+      "object_sha256": "8c04c9d2c72153c0f9e073129ce91272c1224b1720ecad1d043f4f846c309811",
+      "bytes": 359080,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "FourRoute"
+      ]
+    },
+    "PhysicalGaleLift2135": {
+      "object": "h3-dot-base-recovery/base/old/parent/PhysicalGaleLift2135.olean",
+      "object_sha256": "aca2ca9468826d249f0e832256d24a2a8b4665330fb94016e7a245405633fc56",
+      "bytes": 422200,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "GaleCells",
+        "ModularLift",
+        "Mathlib.LinearAlgebra.Basis.VectorSpace"
+      ]
+    },
+    "PacketReceiver": {
+      "object": "h3-dot-base-recovery/base/old/parent/PacketReceiver.olean",
+      "object_sha256": "2b8941732ecd7471e93759e3b93d7c153f028988a3ccda8c8106f36275b7650c",
+      "bytes": 239688,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "PacketCharges"
+      ]
+    },
+    "PacketCharges": {
+      "object": "h3-dot-base-recovery/base/old/parent/PacketCharges.olean",
+      "object_sha256": "631c92240647c4742a7daa77a6f1755b01041fed8e5a9f545d9be118a798db26",
+      "bytes": 233928,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "PacketTarget"
+      ]
+    },
+    "PacketTarget": {
+      "object": "h3-dot-base-recovery/base/old/parent/PacketTarget.olean",
+      "object_sha256": "50b6ea2c0a702a8dbe8409400c34598a3ab3a30481757c5807458f5207f66fd6",
+      "bytes": 153264,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "PacketTransfer",
+        "Target"
+      ]
+    },
+    "PacketTransfer": {
+      "object": "h3-dot-base-recovery/base/old/parent/PacketTransfer.olean",
+      "object_sha256": "68ae60143aadfd39eb031aeef3cc595dea83f0c0dcf9fda4d5d868e2ebcf1551",
+      "bytes": 418720,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "PacketRows"
+      ]
+    },
+    "PacketRows": {
+      "object": "h3-dot-base-recovery/base/old/parent/PacketRows.olean",
+      "object_sha256": "cc56fb175f6562d51e3352b3289f33065d45eb88c1e75a8130b7e0f83908de73",
+      "bytes": 441000,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "PacketLimit",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    "PacketQuotient": {
+      "object": "h3-dot-base-recovery/base/old/parent/PacketQuotient.olean",
+      "object_sha256": "6ea7f6e3e7d92aa54915db4fb64a86a06689b6090fa95e8ca85a44c4cd4b8710",
+      "bytes": 411232,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "PacketSpark"
+      ]
+    },
+    "PacketSpark": {
+      "object": "h3-dot-base-recovery/base/old/parent/PacketSpark.olean",
+      "object_sha256": "4ce58146e08f89600a8fc194bd80ce4cfb5306de763a96a593ca3a08fd4421d2",
+      "bytes": 207552,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "PacketFibre"
+      ]
+    },
+    "PacketFibre": {
+      "object": "h3-dot-base-recovery/base/old/parent/PacketFibre.olean",
+      "object_sha256": "4ff58cd3872502b61228d6396b3900a6c1a80a5438752750212c6de382d8e44c",
+      "bytes": 331576,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "PacketCondition",
+        "Mathlib.Algebra.MvPolynomial.Monad"
+      ]
+    },
+    "PacketCondition": {
+      "object": "h3-dot-base-recovery/base/old/parent/PacketCondition.olean",
+      "object_sha256": "3e63bec2287c48281d98df3a2a52b1b8862a396bdd6d46247070f3f033d95dd2",
+      "bytes": 77240,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "PacketSlots"
+      ]
+    },
+    "PacketSlots": {
+      "object": "h3-dot-base-recovery/base/old/parent/PacketSlots.olean",
+      "object_sha256": "ae099892a0c7cbd3c2b469790d0be665c6ab2d1cf12bd900c1ef3bebb6196e77",
+      "bytes": 335632,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "PacketCharts",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas"
+      ]
+    },
+    "PacketCharts": {
+      "object": "h3-dot-base-recovery/base/old/parent/PacketCharts.olean",
+      "object_sha256": "ac8782117d458beb7953a69a612fc2913e35b1aa2eb502f3055f9531ca1d5884",
+      "bytes": 153968,
+      "actual_header_imports": [
+        "Init",
+        "Init",
+        "GridBase"
+      ]
+    }
+  },
+  "standard_direct_names": [
+    "Init",
+    "Lean.Elab.Tactic.Omega",
+    "Mathlib.Algebra.BigOperators.Fin",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Lemmas",
+    "Mathlib.Algebra.Field.ZMod",
+    "Mathlib.Algebra.MvPolynomial.Funext",
+    "Mathlib.Algebra.MvPolynomial.Monad",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Algebra.Order.Floor.Div",
+    "Mathlib.Algebra.Polynomial.Roots",
+    "Mathlib.Analysis.Complex.Basic",
+    "Mathlib.Combinatorics.Nullstellensatz",
+    "Mathlib.Data.Complex.Basic",
+    "Mathlib.Data.Fintype.Card",
+    "Mathlib.Data.Fintype.EquivFin",
+    "Mathlib.Data.Fintype.Pi",
+    "Mathlib.Data.Fintype.Prod",
+    "Mathlib.Data.Fintype.Sigma",
+    "Mathlib.Data.Matrix.ColumnRowPartitioned",
+    "Mathlib.Data.ZMod.Basic",
+    "Mathlib.LinearAlgebra.Basis.VectorSpace",
+    "Mathlib.LinearAlgebra.FiniteDimensional.Basic",
+    "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+    "Mathlib.LinearAlgebra.Matrix.Adjugate",
+    "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+    "Mathlib.LinearAlgebra.Pi",
+    "Mathlib.LinearAlgebra.Prod",
+    "Mathlib.LinearAlgebra.Quotient.Basic",
+    "Mathlib.LinearAlgebra.Vandermonde",
+    "Mathlib.Logic.Equiv.Fin.Rotate",
+    "Mathlib.Logic.Equiv.Fintype",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.FinCases",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.LinearCombination",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Ring"
+  ],
+  "local_count": 67,
+  "original_count": 60,
+  "total_provider_count": 127,
+  "provider_bytes": 44403056,
+  "accepted_F_object": "h3-dot-integration-verified/selected-finite-core-2039-v1/SelectedActualFiniteCore2039.olean",
+  "accepted_F_sha256": "3b491adc368b20f6ec6eb5bfbfc85b4bb49083de6dd2fea32236776effde060f",
+  "accepted_terminal_stages": [
+    {
+      "label": "DP-A",
+      "stage_dir": "h3-dot-integration-verified/selected-DP29-stage-A2039-v1",
+      "manifest": "DP-STAGE-A-ACCEPTED.sha256",
+      "manifest_sha256": "cfaa75ee8c8bb998f1a3e81ef06d5b544524b26d68ea1f7f9875b02d73ffeb34",
+      "object": "SelectedActualDP29StageA2039.olean",
+      "expected": "DP-stage-A-expected-new.txt",
+      "generated": "DP-stage-A-generated-extras.txt",
+      "actual_own_names": 2621,
+      "actual_object_sha256": "b434b29282d73706adbbb983e18db2eb8a3ae19ac678f7ed50c582dad674ca0b",
+      "object_sha256": "b434b29282d73706adbbb983e18db2eb8a3ae19ac678f7ed50c582dad674ca0b",
+      "own_names": 2621
+    },
+    {
+      "label": "DP-B",
+      "stage_dir": "h3-dot-integration-verified/selected-DP29-stage-B2039-v1",
+      "manifest": "DP-STAGE-B-ACCEPTED.sha256",
+      "manifest_sha256": "dd3ea3689c1fea9cb97690b9574eb75fea42174e45e800ad1c37c62cf723c9ed",
+      "object": "SelectedActualDP29StageB2039.olean",
+      "expected": "DP-stage-B-expected-new.txt",
+      "generated": "DP-stage-B-generated-extras.txt",
+      "actual_own_names": 7,
+      "actual_object_sha256": "0edf9a9be2ba8f87943a7e47d635966c203c9f606f9e2d422da936bb09b1dcdd",
+      "object_sha256": "0edf9a9be2ba8f87943a7e47d635966c203c9f606f9e2d422da936bb09b1dcdd",
+      "own_names": 7
+    },
+    {
+      "label": "DP-C",
+      "stage_dir": "h3-dot-integration-verified/selected-DP29-stage-C2039-v1",
+      "manifest": "DP-STAGE-C-ACCEPTED.sha256",
+      "manifest_sha256": "5ab66a30d0908310ba01bfd8f1c546926fa0c0f9fd32c3b08986aa07dbb1b7d3",
+      "object": "SelectedActualDP29Core2039.olean",
+      "expected": "DP-stage-C-expected-new.txt",
+      "generated": "DP-stage-C-generated-extras.txt",
+      "actual_own_names": 12,
+      "actual_object_sha256": "53de8eeef17da2993747bae5716b97457a435b53321735fef4f0aeb8fe2bd0c1",
+      "object_sha256": "53de8eeef17da2993747bae5716b97457a435b53321735fef4f0aeb8fe2bd0c1",
+      "own_names": 12
+    },
+    {
+      "label": "support57",
+      "stage_dir": "h3-dot-integration-verified/fa1335-rate-support57-2039-v1",
+      "manifest": "FA1335-SUPPORT57-ACCEPTED.sha256",
+      "manifest_sha256": "1d2b632d9d579a1c5b3fc4e86efb6c03542442161132f11957d2bd68966c3501",
+      "object": "SelectedActualFA1335RateSupport2039.olean",
+      "expected": "FA1335-diagnostic-support-expected-new.txt",
+      "generated": "FA1335-diagnostic-support-generated-extras.txt",
+      "source_manifest": "FA1335-SUPPORT57-SOURCE.sha256",
+      "source_expected": "h3-dot-fa-graft2039/FA1335-diagnostic-support-expected-new.txt",
+      "source_expected_sha256": "24d2084969cb4cb240d68080da2424c99c58a5118f5881aa2f319bee4b4b6c70",
+      "source_generated": "h3-dot-fa-graft2039/FA1335-diagnostic-support-generated-extras.txt",
+      "source_generated_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual_own_names": 57,
+      "actual_object_sha256": "f5fd04f502def27eca6b4fd1d11a729861931c613fea0fe967f31f3ad25caddd",
+      "object_sha256": "f5fd04f502def27eca6b4fd1d11a729861931c613fea0fe967f31f3ad25caddd",
+      "own_names": 57
+    },
+    {
+      "label": "Packet64",
+      "stage_dir": "h3-dot-integration-verified/fa1335-generic-packet-core-2039-v1",
+      "manifest": "FA1335-GENERIC-PACKET-ACCEPTED-v2.sha256",
+      "manifest_sha256": "497b1dff7dec3c55bd4aeec676fd4aeb813ad8fe202a38fe307ea8b976fb800c",
+      "object": "SelectedActualFA1335GenericPacketCore2039.olean",
+      "expected": "expected-new.txt",
+      "generated": "generated-extras.txt",
+      "actual_own_names": 65,
+      "actual_object_sha256": "5f596f251fefab8908216795964a7a8576238a0456200a0f80a87d9f3cca13af",
+      "object_sha256": "5f596f251fefab8908216795964a7a8576238a0456200a0f80a87d9f3cca13af",
+      "own_names": 65
+    },
+    {
+      "label": "GenericA",
+      "stage_dir": "h3-dot-integration-verified/fa1335-generic-geometry-A-2039-v1",
+      "manifest": "FA1335-GENERIC-GEOMETRY-ACCEPTED.sha256",
+      "manifest_sha256": "a48722802d3e83c9ee5dd610e73ef9f0e92a398b513a4e92af742f2c250ae230",
+      "object": "SelectedActualFA1335GenericGeometryA2039.olean",
+      "expected": "expected-new.txt",
+      "generated": "generated-extras.txt",
+      "actual_own_names": 67,
+      "actual_object_sha256": "510639e9d060e78b6784afc1166b64cd98ec24d39b5dda9290fdb8635ef2919e",
+      "object_sha256": "510639e9d060e78b6784afc1166b64cd98ec24d39b5dda9290fdb8635ef2919e",
+      "own_names": 67
+    },
+    {
+      "label": "GenericB",
+      "stage_dir": "h3-dot-integration-verified/fa1335-generic-geometry-B-2039-v1",
+      "manifest": "FA1335-GENERIC-GEOMETRY-ACCEPTED.sha256",
+      "manifest_sha256": "5ce1da271091abb6be7fd3d77fb593a53af65bb8b921bfa2c73f647af94a6978",
+      "object": "SelectedActualFA1335GenericGeometryB2039.olean",
+      "expected": "expected-new.txt",
+      "generated": "generated-extras.txt",
+      "actual_own_names": 63,
+      "actual_object_sha256": "8b1876c215d13d52ff3b19c656b28c16a53c60fddfab8fa4be305ddd2efc606f",
+      "object_sha256": "8b1876c215d13d52ff3b19c656b28c16a53c60fddfab8fa4be305ddd2efc606f",
+      "own_names": 63
+    },
+    {
+      "label": "GenericC",
+      "stage_dir": "h3-dot-integration-verified/fa1335-generic-geometry-C-2039-v1",
+      "manifest": "FA1335-GENERIC-GEOMETRY-ACCEPTED.sha256",
+      "manifest_sha256": "dc25353ef4719c42a9ff1754fbb1852a1dbca7ee8202a59d5d83a9a3a9dfd4a5",
+      "object": "SelectedActualFA1335GenericGeometryC2039.olean",
+      "expected": "expected-new.txt",
+      "generated": "generated-extras.txt",
+      "actual_own_names": 41,
+      "actual_object_sha256": "fea8ef5cd6a911c3d33e12212c5a05853a0cfa2a767d6b131ba7a056d60351b4",
+      "object_sha256": "fea8ef5cd6a911c3d33e12212c5a05853a0cfa2a767d6b131ba7a056d60351b4",
+      "own_names": 41
+    }
+  ],
+  "accepted_terminal_names": 2933
+}

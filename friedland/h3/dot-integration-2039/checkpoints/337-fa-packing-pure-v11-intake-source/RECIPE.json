@@ -1,0 +1,239 @@
+{
+  "status": "Actual original V11 packing conditional GridSpan + actual ScalarV2 pure check_sound + actual single all_valid on exact original first row; bounded source/header inventory only, no selected raw replay. Final raw/row physical GridSpan producer still pending.",
+  "roots": [
+    {
+      "root_module": "FAV24ReceiverPackingV112039",
+      "root_fqn": "RectangularH3.FA2039S.OwnerSystem2039.grid_of_receiver_packings",
+      "root_object": "h3-dot-fa-lead/FAV24ReceiverPackingV112039.olean",
+      "root_object_sha256": "f02ab55b1f254bf35eb79091916ca877f1d781bafaec080154da563e7febf30f",
+      "root_source": "h3-dot-fa-lead/FAV24ReceiverPackingV112039.lean",
+      "root_source_sha256": "905672e1f1e3d9aea02c68c0f43d8e8ad3eabb8f58fc2e534c9765a92b241593",
+      "actual_root_status": "strict0_K0_exact_type0_no_declarations_in_type_audit",
+      "root_evidence": {
+        "h3-dot-fa-lead/FAV24ReceiverPackingV112039.PASS": "5c01595e6eac580b9310e561903804deb34be475f3540a9c1be2f8e598564a3e",
+        "h3-dot-fa-lead/FAV24ReceiverPackingV112039.lean": "905672e1f1e3d9aea02c68c0f43d8e8ad3eabb8f58fc2e534c9765a92b241593",
+        "h3-dot-fa-lead/FAV24ReceiverPackingV112039.olean": "f02ab55b1f254bf35eb79091916ca877f1d781bafaec080154da563e7febf30f",
+        "h3-dot-fa-lead/FAV24ReceiverPackingV112039.strict.log": "bf431b2c99c48ab8bb598fdf2b93a0e059468d00ba08ef965066cb0ba10ce866",
+        "h3-dot-fa-lead/FAV24ReceiverPackingV112039.strict.stats": "8486793824941a6dac3f4d6062b394819c7621ee0ce979cfd5fdea3282d56bdd",
+        "h3-dot-fa-lead/FAV24ReceiverPackingV112039.K.log": "b50cc7b7a726d7f1a0475144ee32043309de420e55ac7d3d91f310c9ff8bfb36",
+        "h3-dot-fa-lead/FAV24ReceiverPackingV112039.K.stats": "3df15045cc496f70f6ecaf6435b3e9e3ceb8ba1e0600b543f45a088bfe022a75",
+        "h3-dot-fa-lead/CheckFAV24ReceiverPackingV112039.PASS": "00acbed2de8b08f451c8933c69f33496df74ca1ad038e65eadd2fe641cf05f2c",
+        "h3-dot-fa-lead/CheckFAV24ReceiverPackingV112039.lean": "9e077f72df6d6b5b339a4af65c3e783c796d75b2342fae5bcb52b77aa75ac65d",
+        "h3-dot-fa-lead/CheckFAV24ReceiverPackingV112039.stats": "6edff71a535a23ccf6f90ebf6928f8da795439aa557f75383913bebd7f2fdb63",
+        "h3-dot-fa-lead/CheckFAV24ReceiverPackingV112039.log": "1f82e4ad166f2076f44f10df610be8a3e482399efd93ec23e7311ba589cc9298"
+      },
+      "root_type_exact": "\u2200 {a b r : \u2115} {D : OwnerSystem2039 a b r} (c : \u2115) (A : (g : Fin a) \u2192 D.ReceiverPacking c g), RectangularH3.GridSpan a b c r"
+    },
+    {
+      "root_module": "FAV24ScalarPacketTableV22039",
+      "root_fqn": "RectangularH3.FA2039S.ScalarPacketTable2039.Row.check_sound",
+      "root_object": "h3-dot-fa-lead/FAV24ScalarPacketTableV22039.olean",
+      "root_object_sha256": "3a9260137bd6229acbfeb7775fe0bf9226e5042772e1630427232818b16f84fa",
+      "root_source": "h3-dot-fa-lead/FAV24ScalarPacketTableV22039.lean",
+      "root_source_sha256": "2170958574b8904f514483286b55cbe26ca0327d44411df9256e5673b5602a57",
+      "actual_root_status": "strict0_K0_exact_type0_no_declarations_in_type_audit",
+      "root_evidence": {
+        "h3-dot-fa-lead/FAV24ScalarPacketTableV22039.PASS": "5285e3e2c7bb361d1828d79c4c25d28d02c45eadeea77a93eced703f03f41005",
+        "h3-dot-fa-lead/FAV24ScalarPacketTableV22039.lean": "2170958574b8904f514483286b55cbe26ca0327d44411df9256e5673b5602a57",
+        "h3-dot-fa-lead/FAV24ScalarPacketTableV22039.olean": "3a9260137bd6229acbfeb7775fe0bf9226e5042772e1630427232818b16f84fa",
+        "h3-dot-fa-lead/FAV24ScalarPacketTableV22039.strict.log": "36d6dcf6693f2f3d0fe972a7eb920ff52eb3c027ee57cc346efc3baaf537436d",
+        "h3-dot-fa-lead/FAV24ScalarPacketTableV22039.strict.stats": "9daf00ca451517a11bc9b969039e4ce3c038317d92da1e67c194fef38cd64cd4",
+        "h3-dot-fa-lead/FAV24ScalarPacketTableV22039.K.log": "57cec87bdb2e14a1fb4be4656e65ac5850fe8a9d047b801fbda5dff7bb2b90ea",
+        "h3-dot-fa-lead/FAV24ScalarPacketTableV22039.K.stats": "db46edb0beaa9c1f639c4eded46f928f6e32c7e84627b67d3e2329dcc014ec18",
+        "h3-dot-fa-lead/CheckFAV24ScalarPacketTableV22039.PASS": "f4b9c12916b690c524834d987e217709d47246af1d2adfc1a24e141e22dd992e",
+        "h3-dot-fa-lead/CheckFAV24ScalarPacketTableV22039.lean": "42d4ea4b25ec45a215e6b2a286c01c9d42a4b5e67578612e413ddbdbbd93aace",
+        "h3-dot-fa-lead/CheckFAV24ScalarPacketTableV22039.stats": "daa8baa70eee29268e564af68cb585c63321a6ed231a7e40649602e6c7822c45",
+        "h3-dot-fa-lead/CheckFAV24ScalarPacketTableV22039.log": "803183a53544cfecc2621d47d9c7831f2b407710f323ef3686bd154de6c2c0cc"
+      },
+      "root_type_exact": "\u2200 (T : Array Donor) (F : Row), Row.check T F = true \u2192 Row.valid T F"
+    },
+    {
+      "root_module": "FAScalarBool1451Rows0000N001V22039",
+      "root_fqn": "FAScalarBool1451Rows0000N0012039.all_valid",
+      "root_object": "h3-dot-fa-lead/FAScalarBool1451Rows0000N001V22039.olean",
+      "root_object_sha256": "97a6060de498a72442823655666eba89a51b389a087a1ca515cceef2c357c103",
+      "root_source": "h3-dot-fa-lead/FAScalarBool1451Rows0000N001V22039.lean",
+      "root_source_sha256": "c7b8d1a6c03821d80cd4a30f2fbfd1fc84542db5a40e18a21ee1a9b34a980f8f",
+      "actual_root_status": "strict0_K0_exact_type0_no_declarations_in_type_audit",
+      "root_evidence": {
+        "h3-dot-fa-lead/FAScalarBool1451Rows0000N001V22039.PASS": "42075a405510a61305dba6bf02193cf334629fda7ed606e554afcc3dbc85ad9f",
+        "h3-dot-fa-lead/FAScalarBool1451Rows0000N001V22039.lean": "c7b8d1a6c03821d80cd4a30f2fbfd1fc84542db5a40e18a21ee1a9b34a980f8f",
+        "h3-dot-fa-lead/FAScalarBool1451Rows0000N001V22039.olean": "97a6060de498a72442823655666eba89a51b389a087a1ca515cceef2c357c103",
+        "h3-dot-fa-lead/FAScalarBool1451Rows0000N001V22039.strict.log": "32dcac0a2de81ac19aa398fa02b97c9ad3edc93ee08b764be91b792f5d197865",
+        "h3-dot-fa-lead/FAScalarBool1451Rows0000N001V22039.strict.stats": "a04e8713a7eaaac2b8790af1c8c5c64ec72b95979815108bf350cb596612e4ee",
+        "h3-dot-fa-lead/FAScalarBool1451Rows0000N001V22039.K.log": "03ea940e924bd56903015c8f1f71092ce8e24374811ffc46a505f148ddeb806d",
+        "h3-dot-fa-lead/FAScalarBool1451Rows0000N001V22039.K.stats": "864d0511ccb5de3de443f3214f60b6226597267eb76e251780def4573639d8de",
+        "h3-dot-fa-lead/CheckFAScalarBool1451Rows0000N001V22039.PASS": "d5c9c7a165995f4a6235f31183443bfd735fcf7a7315919e00ab0ae2382bc873",
+        "h3-dot-fa-lead/CheckFAScalarBool1451Rows0000N001V22039.lean": "0d0514781d53ec1ad299c6349bb1984c70cefc23c5a72f83882106e2add8a47b",
+        "h3-dot-fa-lead/CheckFAScalarBool1451Rows0000N001V22039.stats": "feb9efbbb1e04d3b27fddb38271ad854399e5815229af5896d0f37e5da88ab0d",
+        "h3-dot-fa-lead/CheckFAScalarBool1451Rows0000N001V22039.log": "dbddeaf96131613edc58ca9b639456f9495e6871305dabf5e7fa40a73ecb93f1"
+      },
+      "root_type_exact": "\u2200 (i : Fin 1), RectangularH3.FA2039S.ScalarPacketTable2039.Row.valid FAScalarBool1451Rows0000N0012039.donors FAScalarBool1451Rows0000N0012039.rows[\u2191i]!"
+    }
+  ],
+  "future_expected_roots_NOT_ACCEPTED": [
+    "RectangularH3.FA2039S.ScalarPacketTable2039.grid_of_scalar_row",
+    "RectangularH3.FA2039S.ScalarPacketTable2039.GroupTable.grid_of_group_row",
+    "RectangularH3.FA2039S.ScalarPacketTable2039.Row.check_sound",
+    "RectangularH3.FA2039S.ScalarPacketTable2039.GroupTable.Row.check_sound"
+  ],
+  "F_object": "h3-dot-integration-verified/selected-finite-core-2039-v1/SelectedActualFiniteCore2039.olean",
+  "F_object_sha256": "3b491adc368b20f6ec6eb5bfbfc85b4bb49083de6dd2fea32236776effde060f",
+  "accepted_terminal_stages": [
+    {
+      "label": "DP-A",
+      "stage_dir": "h3-dot-integration-verified/selected-DP29-stage-A2039-v1",
+      "manifest": "DP-STAGE-A-ACCEPTED.sha256",
+      "manifest_sha256": "cfaa75ee8c8bb998f1a3e81ef06d5b544524b26d68ea1f7f9875b02d73ffeb34",
+      "object": "SelectedActualDP29StageA2039.olean",
+      "expected": "DP-stage-A-expected-new.txt",
+      "generated": "DP-stage-A-generated-extras.txt",
+      "actual_own_names": 2621,
+      "actual_object_sha256": "b434b29282d73706adbbb983e18db2eb8a3ae19ac678f7ed50c582dad674ca0b"
+    },
+    {
+      "label": "DP-B",
+      "stage_dir": "h3-dot-integration-verified/selected-DP29-stage-B2039-v1",
+      "manifest": "DP-STAGE-B-ACCEPTED.sha256",
+      "manifest_sha256": "dd3ea3689c1fea9cb97690b9574eb75fea42174e45e800ad1c37c62cf723c9ed",
+      "object": "SelectedActualDP29StageB2039.olean",
+      "expected": "DP-stage-B-expected-new.txt",
+      "generated": "DP-stage-B-generated-extras.txt",
+      "actual_own_names": 7,
+      "actual_object_sha256": "0edf9a9be2ba8f87943a7e47d635966c203c9f606f9e2d422da936bb09b1dcdd"
+    },
+    {
+      "label": "DP-C",
+      "stage_dir": "h3-dot-integration-verified/selected-DP29-stage-C2039-v1",
+      "manifest": "DP-STAGE-C-ACCEPTED.sha256",
+      "manifest_sha256": "5ab66a30d0908310ba01bfd8f1c546926fa0c0f9fd32c3b08986aa07dbb1b7d3",
+      "object": "SelectedActualDP29Core2039.olean",
+      "expected": "DP-stage-C-expected-new.txt",
+      "generated": "DP-stage-C-generated-extras.txt",
+      "actual_own_names": 12,
+      "actual_object_sha256": "53de8eeef17da2993747bae5716b97457a435b53321735fef4f0aeb8fe2bd0c1"
+    },
+    {
+      "label": "support57",
+      "stage_dir": "h3-dot-integration-verified/fa1335-rate-support57-2039-v1",
+      "manifest": "FA1335-SUPPORT57-ACCEPTED.sha256",
+      "manifest_sha256": "1d2b632d9d579a1c5b3fc4e86efb6c03542442161132f11957d2bd68966c3501",
+      "object": "SelectedActualFA1335RateSupport2039.olean",
+      "expected": "FA1335-diagnostic-support-expected-new.txt",
+      "generated": "FA1335-diagnostic-support-generated-extras.txt",
+      "source_manifest": "FA1335-SUPPORT57-SOURCE.sha256",
+      "source_expected": "h3-dot-fa-graft2039/FA1335-diagnostic-support-expected-new.txt",
+      "source_expected_sha256": "24d2084969cb4cb240d68080da2424c99c58a5118f5881aa2f319bee4b4b6c70",
+      "source_generated": "h3-dot-fa-graft2039/FA1335-diagnostic-support-generated-extras.txt",
+      "source_generated_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual_own_names": 57,
+      "actual_object_sha256": "f5fd04f502def27eca6b4fd1d11a729861931c613fea0fe967f31f3ad25caddd"
+    },
+    {
+      "label": "Packet64",
+      "stage_dir": "h3-dot-integration-verified/fa1335-generic-packet-core-2039-v1",
+      "manifest": "FA1335-GENERIC-PACKET-ACCEPTED-v2.sha256",
+      "manifest_sha256": "497b1dff7dec3c55bd4aeec676fd4aeb813ad8fe202a38fe307ea8b976fb800c",
+      "object": "SelectedActualFA1335GenericPacketCore2039.olean",
+      "expected": "expected-new.txt",
+      "generated": "generated-extras.txt",
+      "actual_own_names": 65,
+      "actual_object_sha256": "5f596f251fefab8908216795964a7a8576238a0456200a0f80a87d9f3cca13af"
+    },
+    {
+      "label": "GenericA",
+      "stage_dir": "h3-dot-integration-verified/fa1335-generic-geometry-A-2039-v1",
+      "manifest": "FA1335-GENERIC-GEOMETRY-ACCEPTED.sha256",
+      "manifest_sha256": "a48722802d3e83c9ee5dd610e73ef9f0e92a398b513a4e92af742f2c250ae230",
+      "object": "SelectedActualFA1335GenericGeometryA2039.olean",
+      "expected": "expected-new.txt",
+      "generated": "generated-extras.txt",
+      "actual_own_names": 67,
+      "actual_object_sha256": "510639e9d060e78b6784afc1166b64cd98ec24d39b5dda9290fdb8635ef2919e"
+    },
+    {
+      "label": "GenericB",
+      "stage_dir": "h3-dot-integration-verified/fa1335-generic-geometry-B-2039-v1",
+      "manifest": "FA1335-GENERIC-GEOMETRY-ACCEPTED.sha256",
+      "manifest_sha256": "5ce1da271091abb6be7fd3d77fb593a53af65bb8b921bfa2c73f647af94a6978",
+      "object": "SelectedActualFA1335GenericGeometryB2039.olean",
+      "expected": "expected-new.txt",
+      "generated": "generated-extras.txt",
+      "actual_own_names": 63,
+      "actual_object_sha256": "8b1876c215d13d52ff3b19c656b28c16a53c60fddfab8fa4be305ddd2efc606f"
+    },
+    {
+      "label": "GenericC",
+      "stage_dir": "h3-dot-integration-verified/fa1335-generic-geometry-C-2039-v1",
+      "manifest": "FA1335-GENERIC-GEOMETRY-ACCEPTED.sha256",
+      "manifest_sha256": "dc25353ef4719c42a9ff1754fbb1852a1dbca7ee8202a59d5d83a9a3a9dfd4a5",
+      "object": "SelectedActualFA1335GenericGeometryC2039.olean",
+      "expected": "expected-new.txt",
+      "generated": "generated-extras.txt",
+      "actual_own_names": 41,
+      "actual_object_sha256": "fea8ef5cd6a911c3d33e12212c5a05853a0cfa2a767d6b131ba7a056d60351b4"
+    }
+  ],
+  "actual_terminal_name_union_excluding_F": 2933,
+  "max_provider_bytes": 100000000,
+  "uniform_raw_tool": "prepare_uniform_selected_graft2039-v2.py; add exact root records only after actual proof acceptance, then separate permission for raw census/actual imports. No need include rate sibling objects because uniform selected generic C does not import them. Support57 incidental original concrete defs already imported and therefore exact terminals if ever reached.",
+  "immutable_module_maps": [
+    {
+      "path": "h3-dot-fa-lead/FA-UniformV3-immutable-source-DAG.json",
+      "sha256": "42ca6070a37b6c711116e6fd9f038e165731f1d9f28391c362cc3a859634ce51"
+    },
+    {
+      "path": "h3-dot-fa-lead/FA-UniformV4-immutable-source-DAG.json",
+      "sha256": "308b6aaf0d68eae662668eaafc51287ad203f1f7e916af6e97bc7665dab1dd9a"
+    },
+    {
+      "path": "h3-dot-fa-lead/FA-UniformV5-immutable-source-DAG.json",
+      "sha256": "79a1aa4c2d16b9d95ccbc27f0e5f696c80ec95f2839b982ad746857cb4efbd3b"
+    },
+    {
+      "path": "h3-dot-fa-lead/FA-UniformV6-immutable-source-DAG.json",
+      "sha256": "9e5805f33877d1aa1124503889d28a70c39b82b37339502bda5831070f64a61f"
+    },
+    {
+      "path": "h3-dot-fa-lead/FA-UniformV7-immutable-source-DAG.json",
+      "sha256": "9a6b13fd73330740ea97d6e02cd42108f97bbe723e12899dfb5c6cf47e13103f"
+    },
+    {
+      "path": "h3-dot-fa-lead/FA-UniformV8-immutable-source-DAG.json",
+      "sha256": "55830ba94c3ec064e860d2894890baaaaba9c705fcaa368d257159453b6724c2"
+    },
+    {
+      "path": "h3-dot-fa-lead/FA-UniformV9-immutable-source-DAG.json",
+      "sha256": "f3fa67a0beae716fe7ccb48b80c3897ef830c835274a11ce7859573b143cfd9a"
+    },
+    {
+      "path": "h3-dot-fa-lead/FA-UniformV10-and-ScalarV2-immutable-source-DAG.json",
+      "sha256": "48659000a29ff1ec032c14cf5394e8c349251ebd58484dbb8d8d3c9602eec420"
+    },
+    {
+      "path": "h3-dot-fa-lead/FA-UniformV11-immutable-source-DAG.json",
+      "sha256": "cde1f78626e9e1ecf43ea4e24778064d9b286a3c5d2a41aee3c824b257d634e5"
+    }
+  ],
+  "prior_landmark_recipe_sha256": "832c36be247f919d902994efa525cd84122b3b198eed594999487f220898884f",
+  "downstream_actual_landmark_NOT_GRIDSPAN": {
+    "module": "FAV24ReceiverPackingDataV102039",
+    "object_sha256": "d2a74aa0a5a9d45e30bb935139fd6175acb4f6f57a5b15e45056c30e5fa7fbcc",
+    "source_sha256": "2bbaf723d5803f81c4401cf594723deade228c8630d87d1cfabb0eeba7deb766",
+    "pass_sha256": "334c25f5dadc55686c96239c79d44c01ab482ff1cb030967cb1443ae5c25b342",
+    "type_pass_sha256": "c2e9bca9dac3961943ec1bddd5b21a0b2a8a7b034d6f6b76670b57487a9855ad",
+    "status": "actual original geometry data fields only; not added as selected root"
+  },
+  "prior_paid_landmark_recipe_sha256": "fac067b82e36d8eb2b35354a056d323c2be6ac35b7c080355b3fafed8b834430",
+  "actual_first_pure_row_intake_manifest": {
+    "path": "h3-dot-dp-coverage2039/fa-selected-roster-intake-source2039-v1/actual-one-row-v2-intake-source/FAScalarBool1451Rows0000N001V22039.manifest.json",
+    "sha256": "063b905deb98ddec46663133325e07d35078c3823438cf0434d8ece7baf6a6ca",
+    "original_proof_namespace": "FAScalarBool1451Rows0000N0012039",
+    "actual_original_row_not_true_guard_claim": [
+      13,
+      13,
+      35,
+      101
+    ]
+  }
+}
