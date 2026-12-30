@@ -1,0 +1,18 @@
+FACombo.R5.blockEquiv : (q d : ℕ) → 0 < d → Fin q × Fin d ≃ Fin (q * d)
+'FACombo.R5.blockEquiv' depends on axioms: [propext, Quot.sound]
+@FACombo.R5.inj_of_flatBlock : ∀ {K : Type u_1} [inst : Field K] {k L q d : ℕ} (hL : 0 < L) (hd : 0 < d)
+  (A : Matrix (Fin k × Fin L) (Fin q × Fin d) K),
+  Function.Injective (FACombo.R5.flatBlock hL hd A).mulVec → Function.Injective A.mulVec
+'FACombo.R5.inj_of_flatBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FACombo.R5.reducedFlatOutside2039 : ∀ {K : Type u_1} [inst : Field K] {k L q d : ℕ} {N : Type u_2} [inst_1 : Fintype N]
+  {E T : ℕ} (F : Matrix N (Fin E) K) (B : Fin q → Matrix (Fin E) (Fin d) K) (A : Fin k → Matrix (Fin L) N K)
+  (γ : Matrix (Fin k) (Fin q) K) (hL : 0 < L) (hd : 0 < d) (S : FACombo.R5.BandedStageData) (rowBlock : Fin T → Fin k)
+  (left right : Fin T → ℕ),
+  (∀ (s : Fin T) (v : Fin (S.origCount s)), ((FACombo.R5.blockEquiv k L hL).symm (S.original s v)).1 = rowBlock s) →
+    (∀ (s : Fin T), S.lo s = left s * d) →
+      (∀ (s : Fin T), S.lo s + S.len s = right s * d) →
+        (∀ (s : Fin T) (j : Fin q), γ (rowBlock s) j ≠ 0 → left s ≤ ↑j ∧ ↑j < right s) →
+          ∀ (s : Fin T) (v : Fin (S.origCount s)),
+            ∀ z ∉ Set.range ⇑(S.window s),
+              FACombo.R5.flatBlock hL hd (FACombo.R5.reducedCoupling F B A γ) (S.original s v) z = 0
+'FACombo.R5.reducedFlatOutside2039' depends on axioms: [propext, Classical.choice, Quot.sound]
