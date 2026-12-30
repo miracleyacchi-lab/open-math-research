@@ -1,0 +1,19 @@
+import FBV4DistinctPair1AuxCoords2039
+#check @RectangularH3.FBOriginalV24.dp1TailAxesDisjoint2039
+#print axioms RectangularH3.FBOriginalV24.dp1TailAxesDisjoint2039
+#check @RectangularH3.FBOriginalV24.dp1QAxisSlot2039
+#print axioms RectangularH3.FBOriginalV24.dp1QAxisSlot2039
+#check @RectangularH3.FBOriginalV24.dp1AuxGroupSum2039
+#print axioms RectangularH3.FBOriginalV24.dp1AuxGroupSum2039
+#check @RectangularH3.FBOriginalV24.dp1AuxGroupTailSum2039
+#print axioms RectangularH3.FBOriginalV24.dp1AuxGroupTailSum2039
+#check @RectangularH3.FBOriginalV24.dp1AuxGroupMarkSum2039
+#print axioms RectangularH3.FBOriginalV24.dp1AuxGroupMarkSum2039
+#check @RectangularH3.FBOriginalV24.dp1AuxYMark2039
+#print axioms RectangularH3.FBOriginalV24.dp1AuxYMark2039
+#check @RectangularH3.FBOriginalV24.dp1AuxYOrd2039
+#print axioms RectangularH3.FBOriginalV24.dp1AuxYOrd2039
+#check @RectangularH3.FBOriginalV24.dp1ReceiverMarkSum2039
+#print axioms RectangularH3.FBOriginalV24.dp1ReceiverMarkSum2039
+#check @RectangularH3.FBOriginalV24.dp1ReceiverCard2039
+#print axioms RectangularH3.FBOriginalV24.dp1ReceiverCard2039
