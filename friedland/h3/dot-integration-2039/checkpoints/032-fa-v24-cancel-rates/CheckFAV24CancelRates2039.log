@@ -1,0 +1,68 @@
+@cyclicCancelOfOwner2039 : ∀ {a b c r : ℕ} {Q : Type u_1} {P : Type u_2} [inst : Fintype Q] (owner : Fin r → Fin a)
+  (next : Fin a → Fin a) (l u : Q → Fin r),
+  (∀ (q : Q), owner (l q) = owner (u q)) →
+    ∀ (s : Fin r → ℂ) (v : Fin r → Fin a → ℂ) (y : Fin r → Fin b → ℂ) (z : Fin r → Fin c → ℂ) (e : P → Fin r)
+      (W : Matrix Q P ℂ) (G : Matrix (Fin r) P ℂ),
+      (∀ (q : Q) (p : P), W q p ≠ 0 → u q = e p) →
+        (∀ (t : Fin r) (p : P), G t p ≠ 0 → owner t = next (owner (e p))) →
+          (∀ (p : P) (j : Fin b), ∑ q, W q p * y (l q) j = ∑ t, G t p * y t j) →
+            baseTangentFA2039 owner next s v y z * cancelCoeff2039 e G z + div0 owner next l u y z * W = 0
+@exists_cyclicCancelOfQuotient2039 : ∀ {a b c r : ℕ} {Q : Type u_1} {P : Type u_2} [inst : Fintype Q]
+  (owner : Fin r → Fin a) (next : Fin a → Fin a) (l u : Q → Fin r),
+  (∀ (q : Q), owner (l q) = owner (u q)) →
+    ∀ (s : Fin r → ℂ) (v : Fin r → Fin a → ℂ) (y : Fin r → Fin b → ℂ) (z : Fin r → Fin c → ℂ) (e : P → Fin r)
+      (W : Matrix Q P ℂ),
+      (∀ (q : Q) (p : P), W q p ≠ 0 → u q = e p) →
+        ∀ (n : P → ℕ) (mark : (p : P) → Fin (n p) ↪ Fin r),
+          (∀ (p : P) (t : Fin (n p)), owner ((mark p) t) = next (owner (e p))) →
+            ∀ (F : (p : P) → Matrix (Fin b) (Fin (b - n p)) ℂ),
+              (∀ (p : P), RectangularH3.Packet.QuotientSplit (fun t j => y ((mark p) t) j) (F p)) →
+                (∀ (p : P), Matrix.vecMul (fun j => ∑ q, W q p * y (l q) j) (F p) = 0) →
+                  ∃ B, baseTangentFA2039 owner next s v y z * B + div0 owner next l u y z * W = 0
+laterMainVanishing2039 : ∀ (N P q k j j' u : ℕ),
+  j ≤ k →
+    j' ≤ k →
+      u ≤ k →
+        j < j' →
+          min (mainVel2039 N q j) (mainVel2039 N q u) + min (mainSlope2039 N P q k j') (mainSlope2039 N P q k u) <
+            min (mainSlope2039 N P q k j) (mainSlope2039 N P q k u) + min (mainVel2039 N q j') (mainVel2039 N q u)
+tailVanishingAtMain2039 : ∀ (N P q k j u h : ℕ),
+  k < N →
+    q < P →
+      j ≤ k →
+        u ≤ k →
+          1 ≤ h →
+            h ≤ q →
+              min (mainVel2039 N q j) (mainVel2039 N q u) + min (tailSlope2039 N P q h) (mainSlope2039 N P q k u) <
+                min (mainSlope2039 N P q k j) (mainSlope2039 N P q k u) + min (tailVel2039 N h) (mainVel2039 N q u)
+mixedPairMin2039 : ∀ (N P q k j h : ℕ),
+  0 < N →
+    0 < P →
+      1 ≤ h →
+        h ≤ q →
+          min (mainVel2039 N q j) (tailVel2039 N h) = tailVel2039 N h ∧
+            min (mainSlope2039 N P q k j) (tailSlope2039 N P q h) = tailSlope2039 N P q h
+laterEarlierTailVanishing2039 : ∀ (N P q j j' h : ℕ),
+  0 < N →
+    j < j' →
+      j' ≤ h →
+        h ≤ q →
+          min (tailVel2039 N j) (tailVel2039 N h) + min (tailSlope2039 N P q j') (tailSlope2039 N P q h) <
+            min (tailSlope2039 N P q j) (tailSlope2039 N P q h) + min (tailVel2039 N j') (tailVel2039 N h)
+laterTerminalVanishing2039 : ∀ (N P q h j : ℕ),
+  0 < N →
+    0 < P →
+      h < j →
+        j ≤ q →
+          tailVel2039 N h + min (tailSlope2039 N P q j) (tailSlope2039 N P q h) <
+            tailSlope2039 N P q h + min (tailVel2039 N j) (tailVel2039 N h)
+@cross_group_slopes_separate2039 : ∀ {G : ℕ},
+  0 < G → ∀ (β₁ β₂ : ℕ) (c₁ c₂ : ℂ), c₁ ≠ c₂ → ∀ᶠ (t : ℂ) in nhdsWithin 0 {0}ᶜ, c₁ + t ^ (G + β₁) ≠ c₂ + t ^ (G + β₂)
+'RectangularH3.FA2039S.cyclicCancelOfOwner2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.exists_cyclicCancelOfQuotient2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.laterMainVanishing2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.tailVanishingAtMain2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.mixedPairMin2039' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FA2039S.laterEarlierTailVanishing2039' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FA2039S.laterTerminalVanishing2039' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FA2039S.cross_group_slopes_separate2039' depends on axioms: [propext, Classical.choice, Quot.sound]
