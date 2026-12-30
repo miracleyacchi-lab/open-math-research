@@ -650,3 +650,6 @@ FINAL central fixed W grouped-private E≤k no-half both criticals under origina
 
 ### 0429
 FINAL independent central actual fixed W E≤k full slot both criticals under literal graph reserve/holes/upper lm≥hk, removes actual axis order and virtual projection margins, all ALT raw corrections checked; E=k reserve/small q/p+q≠M−1 remain. New narrow equal macros tiny-HIGH shared-row canonical source and prescribed-coordinate full rectangle dependency candidate; if audited with previous tiny-low and positive forest, whole (2,d,n,n) d→∞,d=o(n) could close, not yet accepted. H3 paused.
+
+### 0430
+Actual fixed W E≈k reserve seam graph/all-HH columns local pole-isolated detector candidate (shared product T0 compatibility explicit open), and symbolic actual integer-density packet local row motion min(C|J|,P−1) candidate for arbitrary fixed W/P/Q, no global packet rank. Neither is promoted beyond literal source custody. H3 paused.

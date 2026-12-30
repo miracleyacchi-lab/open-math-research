@@ -1,0 +1,88 @@
+# Candidate reserve-seam repair by all-HH columns and actual pole-isolated multi-owner detectors
+
+This extends the independently reviewed grouped/private-batch strict aspect theorem and the proposed no-axis/no-projection-margin placement theorem to the remaining angular reserve seam E≈k (or slightly E>k). The seam issue is a shortage of no-HH high cols for the bounded reserve rows, not a known defect. We introduce finitely many all-HH columns, free enough no-HH cols, and prove genuine joint transverse rank at their multiple HH owners by actual root-pole isolation. Full candidate remains subject to independent audit, especially the changed graph and multi-owner blocks.
+
+## 1. Literal counts and strengthened finite-forbidden row margin
+
+Use physical nodal curve H_M(κ), actual W tangent C=w−1, p,q,h,l,k,m,r and E=r−lp−mq as before, with p+q=M−1,p,q≥max(3,C+1). Have the actual lower/upper critical r; require lm≥hk for the angular orientation discussion (strict actual rank sign itself need not be this curve-only sign). No-LL coordinate degrees.
+
+Use the grouped private batches of the no-half extension: e=qC special low rows in C blocks of q; each block p private high cols with q LH neighbors and ONE HH owner, J_s=p C private high cols. ALT cols count V_s=pC² with q private HL rows each of HL degree1 and p HH owners, I_s=q V_s. Special ALT/substitute slots per earlier grouped theorem. Ordinary high rows outside I_s have ordinary HL total q(m−V_s), allocated HL-only, at most two mixed, and ordinary HH-only as before. All these counts exact.
+
+Allow E−k to be positive but bounded by a fixed constant (or k−E small nonnegative). Choose a fixed positive number T of extra special ALL-HH high cols, each of actual degree q+1 entirely HH (no LH). We will need enough vertices/edges for all the literal construction below.
+
+Assign q+1 DISTINCT ordinary HH-only rows to each all-HH high col, one edge per such row into that special col, and use different rows for all T such cols. Those exceptional rows have p further HH owners in ordinary high cols. Similarly the J_s private high cols each have their one HH owner in a distinct ordinary HH-only row as before, all these row sets disjoint. Every private high row has p HH owners in ordinary high cols. At most two ordinary mixed rows' HH owners all in ordinary high cols. All remaining HH-only rows are ordinary packing rows. Let h0 be their count and
+
+    E_exc = p I_s + (p+1)[J_s+(q+1)T] + E_mix,
+    E=(p+1)h0+E_exc.
+
+Require the number of available ordinary HH-only rows ≥J_s+(q+1)T. Give every HH incidence outside private or all-HH high cols its own distinct ordinary high col. Thus all ordinary high cols HH degree ≤1. Literal capacity required:
+
+    0 ≤ E−J_s−(q+1)T ≤ k−J_s−T.
+
+The number of ordinary high cols WITHOUT HH is now
+
+    k−E+q T.
+
+This is q additional no-HH cols per concentrated all-HH special col. The remaining ordinary LH counts are q or q+1, as before; all-HH cols have no LH and are excluded from LH graph. Every all-HH col and its exceptional HH-only adjacent rows attach to the ordinary LH graph via each such row's p remaining ordinary HH edges. Private HH and special HL rows connect as before. No LL owner edges. Ordinary HL mixed row safe-low-col assignments retained.
+
+The critical reserve count does NOT grow with T by an amount proportional to C(q+1)T. All all-HH exceptional rows will reuse the SAME reserve palette of q+1 full low rows (one palette position for each owner of each special all-HH col). Their other ordinary HH neighbors also use that row. Thus total reserve bound is independent of T, namely ordinary packing R + grouped substitute rows ed + special private-high-col selected rows C J_s + at most two mixed ordinary rows + this fixed q+1 palette (overlap allowed). Denote a fixed upper bound by N_res. Choose T to ensure k−E+qT≥p N_res, possible for bounded E−k while T remains fixed. Assign each reserve ordinary low row all p LH neighbors to distinct ordinary no-HH cols as before. The ordinary LH graph on remaining nonreserve rows and ordinary high cols can be made connected by near-uniform cyclic realization and two-switch if literal positive degree/capacity/edge≥vertex−1 gates hold; include all-HH cols only via HH edges, not as isolated LH vertices. Ordinary HL connected by the prior construction. With E,k,h,l,m linear large and T fixed, all special capacities and connectivity inequalities must still be checked (in the intended strict central regime they have positive linear margins).
+
+Use the previous literal packing and bounded-hole arithmetic with the new h0 and E_exc. In particular distribute ordinary packing holes into at most q−1 per bounded low col to consume them as substitute measurements (or retain the earlier strict projection margins variant). Require H_gap≤(q−1)V_s, and exact full rectangle+partial rank margin as before. The total number of exceptional independent/dummy detector measurement slots now N_need=ed+C E_exc is still a fixed constant depending on W and the chosen T.
+
+For the all-HH detector placement below, require the exact finite-forbidden row projection capability of the earlier lemma: in any full nonpacked low row of the residual rectangle+partial after hole consumption, projection onto its coordinates outside any prescribed bounded set of low cols has capacity at least all remaining bounded required measurements (or its residual dimension, whichever smaller). This follows from its source high-col split when B−h tends to infinity, with the literal width/rounding overheads; orientation-free virtual expected-rank theorem supplies sub-block ranks. This additional margin is needed to choose target low-cols pairwise distinct across the finitely many all-HH and their ordinary-exception neighbors. We do not infer it for equal-width seam with bounded width gap; the fixed-gap theorem handles that separate situation. On a strict seam ratio ρ=p/q>1 with a≤b, m−h is linear positive, so the gate is automatic for sufficiently large widths.
+
+## 2. Virtual placement and actual primary/private strips
+
+Follow the grouped-hole theorem: base strips U0,V0, ordinary HH packing supports, then select a basis of hole-coordinate evaluations, incorporate as substitute slots and kill every hole coordinate. Choose all ALT groups and q substitute slots per alt col (with a full dominant row), then all special private high-col/high-row and ordinary mixed exceptional detector slots as in the no-margin extension. The changed counts still permit those finite selections, using the exact generic row/col projection capacities (here strict finite-forbidden row margin available additionally). The actual grouped LH/HL detector strips and ordinary HH packing matrices remain exactly the previous ones, and their true multiscale elimination proof is unchanged. Special private/ordinary mixed repairs from the earlier candidate are likewise unchanged: none of those marks lies in an all-HH high col and no ordinary repaired HH owner shares a high row with an all-HH exceptional owner. All all-HH exceptional high rows are distinct HH-only rows.
+
+Choose q+1 FULL reserve low rows t_1,…,t_(q+1) (may avoid other reserve sets for convenience). In every special all-HH col j label its q+1 owners by positions g=1,…,q+1; owner e at position g belongs to its own HH-only high row i, and will use reserve row t_g. This repeated palette is identical across all T special cols. Each such exceptional HH-only row has p other ordinary HH owners, which also use t_g.
+
+For EACH of these exceptional owners (both all-HH special owners and their p ordinary neighbors), choose C independent coordinate evaluations in its assigned fixed reserve row t_g, in fresh low cols globally distinct over all these finite owners and outside V0, ALT and previously required bounded exclusions. Row projection with finite forbidden cols supplies those slots; selections made adaptively on the already partially constrained virtual residual, until true lower needs all C per owner or upper residual zero. Fill subsequent dummy slots as in earlier upper rule. Because each owner uses one fixed reserve row, and all selected target col sets globally distinct, no identical selected coordinate repeats; row palette reuse across different cols is harmless. The chosen exceptional target col sets V_e all size C and disjoint.
+
+The graph is constructed after these coordinate choices as above; in particular reserve rows t_g have no HH-containing high-col neighbors. The target low cols can be chosen ordinary (outside ALT, V0); their actual owner rows have HL incidences and hence are NOT any of the all-HH adjacent HH-only high rows. This independence is useful for the pole-isolation witness.
+
+## 3. True multi-owner detector for one all-HH column by actual pole isolation
+
+Take one all-HH high col j with q+1 actual owners e_i in distinct HH-only rows i, root τ_i. Its q+1 marks are all actual W labels of the same shared nodal curve. Assign each row i its one reserve palette row u_i as above, distinct within this high col. Choose one generic ineffective X interpolation polynomial U_i toward u_i. Denote E_i=P_(u_i), and write
+
+    R_i(z)=U_i(z)−X_(e_i,u_i) E_i(z).
+
+This is in H_p(E_i(0)) with root τ_i. It is generically degree p with p−1 additional simple nonzero roots, which may be chosen generically for the local rank proof as in previous HH detector lemma. Subspace map U_i→R_i is surjective. This same U_i will serve the other p ordinary HH owners of row i.
+
+Choose ineffective Y motion of high col j toward every target low col v in the union of the V_(e_i). Let D_v root polynomial of its q actual low-col marks, ω_i,v=γ/(H_(u_i)K_v). Its genuine ineffective interpolation polynomial V_j,v satisfies V(t_f)=Y_(f,v) D_v(t_f) at all q+1 actual high-col roots. Thus
+
+    Y_(e_i,v)=V(τ_i)/D_v(τ_i).
+
+At owner e_i the exact physical mixed transverse polynomial per LL coefficient c_(u_i,v) is the already proved ineffective formula
+
+    (z−ω_i,v) R_i(z) [ V(z)−Y_(e_i,v) D_v(z) ].             (1)
+
+No artificial motion of W labels involved; true W transverse vectors are evaluated on this polynomial.
+
+For each target v ALLOCATED to owner e_i, choose D_v so that one of its roots tends to τ_i, while all other roots nonzero distinct and avoid every τ_f in high col j. This is a legitimate local rank-open specialization of actual curve parameters of the q low-col marks. The low-col owner graph rows have HL marks, while all q+1 high-col owners here are HH-only rows; thus none of these same parameters is a row-i high-col owner label. The low row u_i has only LH marks, distinct from low-col owner marks. Hence D_v variation is independent of the relevant owner and R_i data in this local witness.
+
+Choose an unscaled V in H_q(D_v(0)) with V(τ_i)≠0 (possible generically), and replace all this target col's actual interpolation motion polynomial by
+
+    V_scaled = D_v(τ_i) · V.
+
+It is still ineffective. For finite distinct roots all Y velocities are finite and genuine; explicitly at owner e_i the Y_scaled equals V(τ_i), at any other owner e_f it tends to zero. Since V_scaled tends to the zero polynomial, the bracket in (1) tends, at e_i, to −V(τ_i)D_0(z), where D_0 is the limiting polynomial with simple root τ_i. At every other owner e_f it tends to zero. Thus that particular target column's physical HH transverse detector coefficients at all OTHER owners of the same all-HH col vanish in this simultaneous limit, WITHOUT requiring arbitrary user-supplied W vectors or independent phantom B velocities. All those coefficients use the same actual shared V polynomial.
+
+At the target owner the limiting polynomial is a nonzero scalar times
+
+    (z−ω_i,v^0) R_i(z) D_0(z).
+
+As D_0 varies through monic degree-q polynomials with root τ_i, its product K_v varies and ω=γ/(H_(u_i)K_v) accordingly. Products (z−ω)D_0 span the entire nodal degree-(q+1) space with constant/top coefficient (−1)^(q+1)γ/H_(u_i), vanishing at τ_i: conversely a generic polynomial of this space has q+1 simple nonzero roots including τ_i; choose any other root as ω, then the remaining D_0 gives the stated product identity. Multiplying by R_i yields exactly the H_M divisor subspace of polynomials divisible by R_i(z)(z−τ_i), of dimension q. As usual choose the p−1 other roots of R_i generically by freely prescribing H_(u_i); their genuine curve labels add independent directions modulo the owner's full true W tangent. The divisor constraints include value+curve derivative at τ_i and those p−1 labels. Their common annihilator therefore evaluates on the C true transverse directions with rank min(C,q)=C. This is genuine physical tangent rank, not arbitrary derivative replacement.
+
+Choose the C distinct target cols V_(e_i) to give C independent such limiting vectors for e_i. All target low cols for this all-HH column are disjoint across owners, so their D variations independent. In the simultaneous limit the detector matrix across all q+1 owners and their chosen cells is block diagonal by allocated owner (the other-owner entries vanish as shown). Each block has rank C, proving nonzero total minor. Return to finite sufficiently close distinct curve parameters; nonzero actual detector minor persists. Intersect with other local detector ranks and generic vertex product/pivot opens as usual; no requirement to keep the special pole parameters in final common configuration. This proves true simultaneous multi-owner block rank, not just each owner's nonempty open. Its leading support in z-variable depends only on the q+1 assigned reserve rows and all their target cols. At finite parameters there can be other-owner coefficients, but we have now witnessed a genuine block rank rather than exact coordinate selectors; see next section for the needed final joint step.
+
+## 4. Joint selector limit and precise condition on simultaneous rank
+
+We can retain the above pole parameter as a further small scale after the ordinary detector scales. To get actual coordinate SELECTORS in the limit simultaneously with T0 and other exceptional detectors, we need be careful: the pole isolation specializes edge labels, which also changes the normalized vertex-product T0, old detector pivot minors and the virtual chosen independent coordinates. The previous nonempty-open intersection gives simultaneous actual block rank, but by itself does NOT ensure that T0 restricted to the same selected coordinate subset retains expected rank in the exact pole limit. Thus we cannot simply claim a coordinate-selector limit with unchanged T0 by combining arbitrary generic T0 and pole-label specializations. 
+
+One safe partial use: if we select distinct fresh target cols for ALL all-HH owners, and choose their ineffective Y blocks so only their shared high col has support there, the detector rows have supports in the corresponding finite palette rows times these target cols. The pole lemma proves actual full rank on the assigned coordinates generically. Any further target-specific effects on unassigned palette coordinates still need to be shown independent of T0 on the residual, or removed via an exact structural rank argument. In contrast the prior private/ordinary one-HH-col graph had literal coordinate support for each owner after dominant-row/col scales, so no such gap existed.
+
+Possible remedy is to choose auxiliary genuinely pure W curve parameters approaching required roots at constant vertex products (use extra independent low-col factors to maintain their product and corresponding high-row products by cycle moves); then T0 remains fixed at the required virtual witness despite pole limits. But that must be proved with the actual graph-edge sum/product constraints and nondegenerate remaining local pivots. Another remedy is to show that the selected independent measurement determinant remains nonzero under those simultaneous constrained pole substitutions. Neither is established here.
+
+The other ordinary HH neighbors of these exceptional rows have unique high cols and use the same assigned palette row, fresh distinct cols, as in the earlier ordinary HH detector proof. Their local rank and old strip cleanup are valid: reserve palette rows have no HH-containing neighbors, all these rows are HH-only (so no HL strip motion) and their ordinary high cols have Y_LH support V0. But including the all-HH multi-owner block into the final compatibility-independent detector matrix is the outstanding step above.
+
+Accordingly the present manuscript proves the graph reserve-seam construction, the virtual slot capacity, and genuine local simultaneous full multi-owner detector rank at an all-HH column. It is NOT YET a full seam theorem. The independently accepted no-axis/no-margin grouped theorem for graphs with enough no-HH reserve cols stands. Its angular application: if both critical profiles have lm≥hk, either E≤k or E≤h; if E>k with excess A=E−k>0 then B=h−E satisfies q(lm−hk)=l B−h A≥0, hence after physical exchange the reserve margin grows with A. Therefore only bounded lack of reserve in either orientation is the natural seam target here. At a comparable fixed ratio with p>q and seam a/b→q/p, the finite-forbidden row margin m−h grows as needed; if p=q and both reserve differences bounded then b−a bounded (h−k=p(b−a)), and the earlier fixed-gap theorem applies. These reductions do not close the outstanding simultaneous pole/compatibility condition.
