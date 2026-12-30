@@ -363,3 +363,7 @@ All actual four-factor ranks for d>=5,c<=3ab/4 and d>=40,c<=ab/(1+12/d), a>=162,
 - 0638 fb1b56074439b39606ad5e97e3ee172018e97481 18/18 exact; 0639
 ### 0639 — Inner mixed bridge at 2S−1 and 2S above; cube tree physical routing partial
 True arbitrary active mixed ranks under physical retained gate at stated widths, no ordinary-to-mixed assumption. Tree exact simultaneous edge velocity differences via path integration, but joint actual endpoint/midpoint target rank remains unproved. No universal AOP/Lean.
+
+- 0639 42e94b08e6758678e593a62ba3ec08479758a7c3 18/18 exact; 0640
+### 0640 — Uniform growing physical ratio inclusive2 via inner mixed; sharper integer gate candidate
+Actual bounded physical axes, 1<=x/M<=2 incl moving/exact upper, retained A′ and ≥2 further W00→∞. Product tuning x=o(P_nonbin) allows growing x in resource gate. Separate V7 positive-integer stack arithmetic and fail-closed code retained as candidate threshold, no numeric global B claim. No Lean.
