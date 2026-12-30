@@ -1,0 +1,19 @@
+import FBV4DistinctPair1PolyRankV2_2039
+#check RectangularH3.FBOriginalV24.dp1RankTailBound2039
+#print axioms RectangularH3.FBOriginalV24.dp1RankTailBound2039
+#check RectangularH3.FBOriginalV24.dp1RankIndexUnique2039
+#print axioms RectangularH3.FBOriginalV24.dp1RankIndexUnique2039
+#check RectangularH3.FBOriginalV24.dp1RankAFreeEntry2039
+#print axioms RectangularH3.FBOriginalV24.dp1RankAFreeEntry2039
+#check RectangularH3.FBOriginalV24.dp1PolyAFreeWitness2039
+#print axioms RectangularH3.FBOriginalV24.dp1PolyAFreeWitness2039
+#check RectangularH3.FBOriginalV24.dp1GammaSeatValid2039
+#print axioms RectangularH3.FBOriginalV24.dp1GammaSeatValid2039
+#check RectangularH3.FBOriginalV24.dp1GammaIndexUnique2039
+#print axioms RectangularH3.FBOriginalV24.dp1GammaIndexUnique2039
+#check RectangularH3.FBOriginalV24.dp1GammaEntry2039
+#print axioms RectangularH3.FBOriginalV24.dp1GammaEntry2039
+#check RectangularH3.FBOriginalV24.dp1PolyGammaWitness2039
+#print axioms RectangularH3.FBOriginalV24.dp1PolyGammaWitness2039
+#check RectangularH3.FBOriginalV24.dp1CommonRank2039
+#print axioms RectangularH3.FBOriginalV24.dp1CommonRank2039
