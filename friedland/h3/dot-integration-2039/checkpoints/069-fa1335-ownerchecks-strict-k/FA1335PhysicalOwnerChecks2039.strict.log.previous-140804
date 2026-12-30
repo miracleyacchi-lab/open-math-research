@@ -1,0 +1,48 @@
+FA1335PhysicalOwnerChecks2039.lean:6:45: error: Application type mismatch: The argument
+  src p i = true
+has type
+  Prop
+of sort `Type` but is expected to have type
+  Type ?u.8
+of sort `Type (?u.8 + 1)` in the application
+  OrderHom (src p i = true)
+FA1335PhysicalOwnerChecks2039.lean:6:59: error: Function expected at
+  wner
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  (basis p i)
+
+Hint: The identifier `wner` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+FA1335PhysicalOwnerChecks2039.lean:7:45: error: Application type mismatch: The argument
+  src p i = false
+has type
+  Prop
+of sort `Type` but is expected to have type
+  Type ?u.8
+of sort `Type (?u.8 + 1)` in the application
+  OrderHom (src p i = false)
+FA1335PhysicalOwnerChecks2039.lean:7:60: error: Function expected at
+  wner
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  (basis p i)
+
+Hint: The identifier `wner` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+FA1335PhysicalOwnerChecks2039.lean:16:4: error: declaration uses `sorry`
+FA1335PhysicalOwnerChecks2039.lean:20:79: error: declaration uses `sorry`
+FA1335PhysicalOwnerChecks2039.lean:20:8: error: declaration uses `sorry`
+FA1335PhysicalOwnerChecks2039.lean:21:80: error: declaration uses `sorry`
+FA1335PhysicalOwnerChecks2039.lean:21:8: error: declaration uses `sorry`
+'RectangularH3.FAActual13352039.sourceOwner' depends on axioms: [propext]
+'RectangularH3.FAActual13352039.complementSame' does not depend on any axioms
+'RectangularH3.FAActual13352039.complementNext' does not depend on any axioms
+'RectangularH3.FAActual13352039.slopesDistinct' depends on axioms: [propext]
+'RectangularH3.FAActual13352039.velocitiesDistinct' depends on axioms: [propext]
+'RectangularH3.FAActual13352039.sourceNotEval' depends on axioms: [propext]
+'RectangularH3.FAActual13352039.sgnNonzero' does not depend on any axioms
+'RectangularH3.FAActual13352039.l_qs' depends on axioms: [propext, sorryAx]
+'RectangularH3.FAActual13352039.u_qs' depends on axioms: [propext, sorryAx]
