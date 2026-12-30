@@ -1,0 +1,4 @@
+import FAV24ScalarDirectTableBridgeV142039
+open RectangularH3 RectangularH3.FA2039S RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable
+#check @grid_of_direct_row
+#print axioms grid_of_direct_row

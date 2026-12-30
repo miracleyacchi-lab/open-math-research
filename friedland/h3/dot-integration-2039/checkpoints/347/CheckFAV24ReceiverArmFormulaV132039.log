@@ -1,0 +1,6 @@
+@OwnerSystem2039.groupArmFormula : ∀ {a b r : ℕ} (D : OwnerSystem2039 a b r) (g : Fin a) (h : D.Group)
+  (u : Fin (D.groupSize h)),
+  D.groupArms g h u =
+    (if D.sendA h.fst h.snd = g then D.d h.fst - D.groupSendB h u else 0) +
+      if D.sendB h.fst h.snd = g then D.groupSendB h u else 0
+'RectangularH3.FA2039S.OwnerSystem2039.groupArmFormula' depends on axioms: [propext, Classical.choice, Quot.sound]

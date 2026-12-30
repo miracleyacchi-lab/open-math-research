@@ -1,0 +1,81 @@
+FAV24OwnerRawPlanV132039.lean:103:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  P.rawArms ?g ?h ?u
+in the target expression
+  0 < P.rawArms g (P.system.group p.fst) j
+
+a b r : ℕ
+P : RawOwnerPlan2039 a b r
+g : Fin a
+p : P.system.Transfer
+h : P.system.dest p = g
+j : Fin (P.system.localK p.fst + P.system.localQ p.fst) := P.system.localPos p.fst
+⊢ 0 < P.rawArms g (P.system.group p.fst) j
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    P.system.group p.fst
+  has type
+    P.system.Group
+  but is expected to have type
+    P.Group
+  in the application
+    P.rawArms g (P.system.group p.fst)
+FAV24OwnerRawPlanV132039.lean:157:30: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  P.system.groupArms ?g ?h ?u
+in the target expression
+  P.system.groupArms g (↑h) u ≤ U.maxArm
+
+a b r : ℕ
+P : RawOwnerPlan2039 a b r
+c : ℕ
+g : Fin a
+U : P.RawReceiverGate c g
+h : P.system.ActivePacket (P.active g)
+u : Fin (P.system.groupSize ↑h)
+⊢ P.system.groupArms g (↑h) u ≤ U.maxArm
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    h
+  has type
+    P.system.Group
+  but is expected to have type
+    P.Group
+  in the application
+    P.active g h
+FAV24OwnerRawPlanV132039.lean:161:4: error: Type mismatch
+  U.paid
+has type
+  ∑ h, ∑ u, (1 + P.rawArms g (↑h) u) + (P.ell c g - 1) * U.maxArm ≤ P.K g * P.ell c g
+but is expected to have type
+  ∑ h, ∑ u, (1 + P.system.groupArms g (↑h) u) + (c - (P.system.M g + P.system.M ↑((P.pathEquiv g) 0)) - 1) * U.maxArm ≤
+    (b - P.system.M g) * (c - (P.system.M g + P.system.M ↑((P.pathEquiv g) 0)))
+FAV24OwnerRawPlanV132039.lean:164:4: error: `simp` made no progress
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    P.active g
+  has type
+    P.Group → Bool
+  but is expected to have type
+    P.system.Group → Bool
+  in the application
+    P.system.ActivePacket (P.active g)
+FAV24OwnerRawPlanV132039.lean:160:43: error: This simp argument is unused:
+  P.rawArms_actual
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [OwnerSystem2039.groupWeight]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.FA2039S.RawOwnerPlan2039.grid_of_raw_owner_plan' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FA2039S.RawOwnerPlan2039.grid_of_numeric_plan' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
