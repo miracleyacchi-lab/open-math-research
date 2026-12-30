@@ -375,3 +375,7 @@ One genuine extra corner mark fills actual M residual after exact old image inte
 - 0641 d07d280cdda71e1f9f697144de2a8c229fe25921 20/20 exact; 0642
 ### 0642 — Arbitrary length actual cube path incidence, wider long aspect
 All ranks actual sorted (d,a,b,c), a>=162, d>=40 and c<=ab/(1+9/d), or d>=64 and c<=ab/(1+8/d). True path degree codim accounting removes enhanced flatten-rank elimination, actual edge routing. No whole aspect or all-order AOP/Lean.
+
+- 0642 69560c73500767764709e15103006e98aca1c951 16/16 exact; 0643
+### 0643 — Fully active passive physical axes remove active-product limitation
+Actual h>=5 donor axes, arbitrary fully-active passive axes via Gray receiver graph, true sink modular quotas with baseline labels and physical moves. Bounded small dimensions, enough nonbinary factors, growing x=o(W) under D=o b, all appended widths. No artificial grouping, comparable x or universal AOP/Lean.
