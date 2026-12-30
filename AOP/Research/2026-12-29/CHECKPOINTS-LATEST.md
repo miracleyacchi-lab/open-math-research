@@ -186,3 +186,7 @@ e44cb0a183ae433784459f02fd4cc131934e124c
 - 0524 4f896c90ae4b4cafff3e16e1cd4bc49fc053a9a5 16/16 exact; 0525 
 ### 0525 — FINAL simplified two-scale fractional packet all p,q≥1,g≥2 under both-sign literal baseline gates, proper local projection FULL (subsumes previous restricted scalar proofs). LANDMARK FINAL all bounded negative half f<0 true floor for n≥3 smaller-n ρ>2 incl s>g and arbitrary tight Δ, genuine degree2 spare high-literal full incidence. Independent math scope PASS; n2/n1/opposite orientation/universal remain.
 
+
+- 0525 579106f58915d5a5f717991e410effbac22dbbce 18/18 exact; 0526 
+### 0526 — FINAL complete integer-density packet with actual shared row/col pool labels from occupied LL edges; scalar grid maximum rank without any permutation symmetry; finite marked-duplicate witness opposite motion correction. Independently audited PASS. Need genuine exceptional seed and arithmetic for full nonnormalized formats; no universal or Lean.
+
