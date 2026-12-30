@@ -1,0 +1,15 @@
+@FACombo.R5.BandedStageData.pivotRead_eq : ∀ {K : Type u_1} [inst : Field K] {m n T : ℕ}
+  (S : FACombo.R5.BandedStageData) (i j : Fin n), S.pivotRead i j = S.U i j
+'FACombo.R5.BandedStageData.pivotRead_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FACombo.R5.BandedStageData.packedInput_eq : ∀ {K : Type u_1} [inst : Field K] {m n T : ℕ}
+  (S : FACombo.R5.BandedStageData) (A : Matrix (Fin m) (Fin n) K) (t : Fin T)
+  (raw : Matrix (Fin (S.origCount t)) (Fin (S.len t)) K),
+  (∀ (i : Fin (S.origCount t)) (j : Fin (S.len t)), raw i j = A (S.original t i) ((S.window t) j)) →
+    S.packedInput t raw = (S.localInput A t).submatrix (⇑(S.inputEquiv t).symm) id
+'FACombo.R5.BandedStageData.packedInput_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FACombo.R5.BandedStageData.product_of_packed : ∀ {K : Type u_1} [inst : Field K] {m n T : ℕ}
+  (S : FACombo.R5.BandedStageData) (A : Matrix (Fin m) (Fin n) K) (t : Fin T)
+  (raw : Matrix (Fin (S.origCount t)) (Fin (S.len t)) K),
+  (∀ (i : Fin (S.origCount t)) (j : Fin (S.len t)), raw i j = A (S.original t i) ((S.window t) j)) →
+    S.packedCoef t * S.packedInput t raw = S.localU t → S.coef t * S.localInput A t = S.localU t
+'FACombo.R5.BandedStageData.product_of_packed' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,37 @@
+@FACombo.R5.rawStageTable2039 : {a b r q k p n0 W0 out E d L T : ℕ} →
+  [inst : Fact (Nat.Prime p)] →
+    {marks : Fin q ⊕ Fin k ↪ Fin r} →
+      {x : FACombo.ZRows r a} →
+        {y : FACombo.ZRows r b} →
+          {radial : FACombo.R5.RestrictedRadialChart (FACombo.R5.castX x) (FACombo.R5.castY y)} →
+            {R : Matrix (Fin W0) (Fin E) (ZMod p)} →
+              FACombo.R5.OwnerArmTable2039 radial R (FACombo.R5.sharedMarks marks) (FACombo.R5.dedicatedMarks marks) →
+                FACombo.ZRows k q →
+                  0 < L →
+                    0 < d →
+                      (S : FACombo.R5.BandedStageData) →
+                        (Fin T → Fin k) →
+                          (left right : Fin T → ℕ) →
+                            (∀ (s : Fin T), S.lo s = left s * d) →
+                              (∀ (s : Fin T), S.lo s + S.len s = right s * d) →
+                                (∀ (s : Fin T), right s ≤ q) →
+                                  (t : Fin T) → Matrix (Fin (S.origCount t)) (Fin (S.len t)) (ZMod p)
+'FACombo.R5.rawStageTable2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FACombo.R5.part_of_actual_packed_tables2039 : ∀ {a b r q k p n0 W0 out E d L T : ℕ} [inst : Fact (Nat.Prime p)]
+  {marks : Fin q ⊕ Fin k ↪ Fin r} {x : FACombo.ZRows r a} {y : FACombo.ZRows r b}
+  {radial : FACombo.R5.RestrictedRadialChart (FACombo.R5.castX x) (FACombo.R5.castY y)}
+  {R : Matrix (Fin W0) (Fin E) (ZMod p)}
+  (A : FACombo.R5.OwnerArmTable2039 radial R (FACombo.R5.sharedMarks marks) (FACombo.R5.dedicatedMarks marks))
+  (G : FACombo.ZRows k q) (hL : 0 < L) (hd : 0 < d) (S : FACombo.R5.BandedStageData) (rowBlock : Fin T → Fin k)
+  (left right : Fin T → ℕ) (loRead : ∀ (s : Fin T), S.lo s = left s * d)
+  (hiRead : ∀ (s : Fin T), S.lo s + S.len s = right s * d) (rightBound : ∀ (s : Fin T), right s ≤ q),
+  radial.W = R →
+    (∀ (s : Fin T) (v : Fin (S.origCount s)), ((FACombo.R5.blockEquiv k L hL).symm (S.original s v)).1 = rowBlock s) →
+      (∀ (s : Fin T) (j : Fin q), FACombo.R5.gamma G (rowBlock s) j ≠ 0 → left s ≤ ↑j ∧ ↑j < right s) →
+        (∀ (t : Fin T),
+            S.packedCoef t *
+                S.packedInput t
+                  (FACombo.R5.rawStageTable2039 A G hL hd S rowBlock left right loRead hiRead rightBound t) =
+              S.localU t) →
+          FACombo.Part a b r (q + k) k
+'FACombo.R5.part_of_actual_packed_tables2039' depends on axioms: [propext, Classical.choice, Quot.sound]
