@@ -1,0 +1,16 @@
+@fillActualOutsideSeats2039 : ∀ {O : Type u_1} {R : Type u_2} [inst : Fintype O] [inst_1 : Fintype R] {e K arms : ℕ}
+  (pin : R ↪ O) (load : Fin e → ℕ),
+  (∀ (s : Fin e), load s ≤ K) →
+    ∑ s, load s = Fintype.card R + arms →
+      K * e ≤ Fintype.card O + arms → ∃ fill, ∀ (j : (s : Fin e) × Fin (K - load s)) (i : R), fill j ≠ pin i
+'RectangularH3.FA2039S.fillActualOutsideSeats2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+@actualBalancedPlacement2039 : ∀ {O : Type u_1} {R : Type u_2} [inst : Fintype O] [inst_1 : Fintype R]
+  {n e K d arms : ℕ} (pin : R ↪ O) (w : Fin n → Fin e → ℕ),
+  (∀ (i : Fin n) (s t : Fin e), w i s ≤ w i t + d + 1) →
+    ∑ i, ∑ s, w i s = Fintype.card R + arms →
+      ∑ i, ∑ s, w i s + (e - 1) * d ≤ K * e →
+        K * e ≤ Fintype.card O + arms →
+          ∃ pi,
+            have load := fun s => ∑ i, w i ((pi i) s);
+            (∀ (s : Fin e), load s ≤ K) ∧ ∃ fill, ∀ (j : (s : Fin e) × Fin (K - load s)) (i : R), fill j ≠ pin i
+'RectangularH3.FA2039S.actualBalancedPlacement2039' depends on axioms: [propext, Classical.choice, Quot.sound]
