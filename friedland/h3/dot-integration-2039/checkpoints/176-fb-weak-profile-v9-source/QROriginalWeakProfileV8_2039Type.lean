@@ -1,0 +1,5 @@
+import QROriginalWeakProfileV8_2039
+#check RectangularH3.PaperPencil.qrOriginalOrbit_B2_2039
+#check RectangularH3.PaperPencil.qrOriginalOrbit_B2_nativeIdentity2039
+#print axioms RectangularH3.PaperPencil.qrOriginalOrbit_B2_2039
+#print axioms RectangularH3.PaperPencil.qrOriginalOrbit_B2_nativeIdentity2039
