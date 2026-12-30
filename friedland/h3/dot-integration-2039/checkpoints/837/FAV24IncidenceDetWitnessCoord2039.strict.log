@@ -1,0 +1,83 @@
+FAV24IncidenceDetWitnessCoord2039.lean:39:5: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    (let p := _a;
+      if hs : p.fst = i then if k = D.source (Fin.cast ⋯ p.snd) then 1 else 0
+      else if hg : p.fst ∈ P.full i then if k = (D.own ⟨p.fst, hg⟩) p.snd then 1 else 0 else 0) =
+      if k = D.source h then 1 else 0
+Error: Application type mismatch: The argument
+  hs
+has type
+  p.fst = i
+but is expected to have type
+  (P.labels.symm (P.labels ⟨i, h⟩)).fst = i
+in the application
+  incDetY._proof_1 P (P.labels ⟨i, h⟩) hs
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+a b r : ℕ
+P : IncPlan a b r
+i : Fin a
+j : Fin (P.M i)
+D : IncDetCoord P i j
+h : Fin (P.M i)
+k : Fin b
+⊢ (let p := P.labels.symm (P.labels ⟨i, h⟩);
+    if hs : p.fst = i then if k = D.source (Fin.cast ⋯ p.snd) then 1 else 0
+    else if hg : p.fst ∈ P.full i then if k = (D.own ⟨p.fst, hg⟩) p.snd then 1 else 0 else 0) =
+    if k = D.source h then 1 else 0
+FAV24IncidenceDetWitnessCoord2039.lean:50:5: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    (let p := _a;
+      if hs : p.fst = i then if k = D.source (Fin.cast ⋯ p.snd) then 1 else 0
+      else if hg : p.fst ∈ P.full i then if k = (D.own ⟨p.fst, hg⟩) p.snd then 1 else 0 else 0) =
+      if k = (D.own g) u then 1 else 0
+Error: Application type mismatch: The argument
+  hs
+has type
+  p.fst = i
+but is expected to have type
+  (P.labels.symm (P.labels ⟨↑g, u⟩)).fst = i
+in the application
+  incDetY._proof_1 P (P.labels ⟨↑g, u⟩) hs
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+a b r : ℕ
+P : IncPlan a b r
+i : Fin a
+j : Fin (P.M i)
+D : IncDetCoord P i j
+g : IncDFull P i
+u : Fin (P.M ↑g)
+k : Fin b
+hn : ↑g ≠ i
+⊢ (let p := P.labels.symm (P.labels ⟨↑g, u⟩);
+    if hs : p.fst = i then if k = D.source (Fin.cast ⋯ p.snd) then 1 else 0
+    else if hg : p.fst ∈ P.full i then if k = (D.own ⟨p.fst, hg⟩) p.snd then 1 else 0 else 0) =
+    if k = (D.own g) u then 1 else 0
+FAV24IncidenceDetWitnessCoord2039.lean:57:41: error: unexpected token '('; expected ')', ',' or ':'
+FAV24IncidenceDetWitnessCoord2039.lean:123:88: error: unsolved goals
+a b r : ℕ
+P : IncPlan a b r
+i : Fin a
+j : Fin (P.M i)
+D : IncDetCoord P i j
+x : IncRows P i → ℂ
+g : IncDFull P i
+k : Fin b
+A : Matrix (IncRows P i) (IncRows P i) ℂ := incLocalA P (incDetY P D) i j
+hgroup :
+  ∑ h, ∑ v, A ⟨g, k⟩ ((P.piv i) (Sum.inr ⟨h, v⟩)) * x ((P.piv i) (Sum.inr ⟨h, v⟩)) =
+    ∑ v, A ⟨g, k⟩ ((P.piv i) (Sum.inr ⟨g, v⟩)) * x ((P.piv i) (Sum.inr ⟨g, v⟩))
+⊢ (∑ x_1, if k = D.source ↑((P.split i j) (Sum.inl x_1)) then x ((P.piv i) (Sum.inl x_1)) else 0) =
+    ∑ t, (if k = D.source ↑((P.split i j) (Sum.inl t)) then 1 else 0) * x ((P.piv i) (Sum.inl t))
+FAV24IncidenceDetWitnessCoord2039.lean:225:50: error: unexpected token '('; expected ')', ',' or ':'
+'RectangularH3.FA2039S.incDetCoord_exists' does not depend on any axioms
+'RectangularH3.FA2039S.incDetRow' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.incDetCoord_nonzero' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.incDetWitness_coord' does not depend on any axioms
