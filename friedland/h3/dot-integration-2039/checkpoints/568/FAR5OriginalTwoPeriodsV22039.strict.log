@@ -1,0 +1,32 @@
+FAR5OriginalTwoPeriodsV22039.lean:17:4: error: Tactic `subst` failed: did not find equation for eliminating 'z'
+
+case inr.inr
+main : Part 13 21 192 81 49
+last : Part 13 21 192 30 19
+z : ℕ × ℕ
+h : z = (30, 19) ∨ z ∈ []
+⊢ Part 13 21 192 z.1 z.2
+FAR5OriginalTwoPeriodsV22039.lean:11:27: error: This simp argument is unused:
+  List.mem_singleton
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.mem_cons] at hz
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FAR5OriginalTwoPeriodsV22039.lean:39:4: error: Tactic `subst` failed: did not find equation for eliminating 'z'
+
+case inr.inr.inr.inr.inr.inr
+main : Part 13 21 207 33 17
+last : Part 13 21 207 9 5
+z : ℕ × ℕ
+h : z = (9, 5) ∨ z ∈ []
+⊢ Part 13 21 207 z.1 z.2
+FAR5OriginalTwoPeriodsV22039.lean:25:27: error: This simp argument is unused:
+  List.mem_singleton
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.mem_cons] at hz
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'FACombo.R5.grid_r192_2039' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FACombo.R5.grid_r207_2039' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
