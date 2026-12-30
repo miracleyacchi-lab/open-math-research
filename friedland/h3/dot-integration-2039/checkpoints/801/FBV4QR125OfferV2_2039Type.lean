@@ -1,0 +1,3 @@
+import FBV4QR125OfferV2_2039
+#check @RectangularH3.FBOriginalV24.v4_qr_row125_original_offer_of_pair1
+#print axioms RectangularH3.FBOriginalV24.v4_qr_row125_original_offer_of_pair1
