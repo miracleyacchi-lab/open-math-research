@@ -1,11 +1,11 @@
 {
-  "schema": "h3-dot-2039-unified-restore-index-v5",
-  "created_at": "2026-12-30T14:40:30Z",
-  "status": "Custody index: original selected F and DP29 exact three-stage soundness, both unchanged leaf trims, exact existing guard encoding and post-DP finite coverage bridge accepted. FA actual full 258 rate strict/type/K and actual complex coefficients accepted; FB exact original strong49 same-peak wrapper and packed quotient checked. Actual receiver geometry, global all-q, complete coverage and whole F still open; no final H3.",
+  "schema": "h3-dot-2039-unified-restore-index-v6",
+  "created_at": "2026-12-30T15:03:00Z",
+  "status": "Custody index: exact F/DPSound both-leaf trim and executable original DP endpoints, finite direct grid/width+old keep/done conditional coverage, original Hall check and deterministic Hall consumer, actual physical FA 258 rate/complex/local coordinates/receiver indices/recipes, original same-peak strong49 high/low and selected flexible original 218 declarations accepted. Whole FA/FB unconditional geometric coverage NOT complete. Full offline final reconstruction NOT performed.",
   "repo": "miracleyacchi-lab/open-math-research",
   "branch": "research/h3-dot-integration-2039",
-  "pinned_head": "c7343b2172e1fb42e71e2cee12b282b6e7cf9cc0",
-  "checkpoint_tree_sha": "39ccf95884d78c5e24a605cd60e908447bddb1fa",
+  "pinned_head": "dbfba0c7ffb5c6b140f2333d827d74d37cdd1c4c",
+  "checkpoint_tree_sha": "e4e62120b61a206df82c1b509105e6307382100f",
   "checkpoint_root": "friedland/h3/dot-integration-2039/checkpoints",
   "toolchain": "Lean 4.33.1",
   "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
@@ -1930,6 +1930,181 @@
       "library_file_id": "libfile_fde3_f-a8cf178097dc81918292f864a375f588_d793ecd50af08191a0a41d7e23b43661",
       "pointer": "100-fb-packed-quotient-exact/ARCHIVE.txt",
       "git_archive_path": "100-fb-packed-quotient-exact/FB-PackedQuotient-Verified-and-Separate-Source-2039.zip"
+    },
+    {
+      "name": "H3_Dot_UnifiedRestoreIndex2039-v5.zip",
+      "sha256": "8328dc54715c4fb0f20b7de77af1f900dc158220e9d08970752113e9204c982f",
+      "library_file_id": "libfile_fde3_f-f877735a4a808191b67bc080f73392ca_d793ecd50af08191a0a41d7e23b43661",
+      "pointer": "101-unified-restore-index-v5/ARCHIVE.txt",
+      "git_archive_path": "101-unified-restore-index-v5/H3_Dot_UnifiedRestoreIndex2039-v5.zip"
+    },
+    {
+      "name": "H3_Dot_FA1335_ActualLocalBasis_1440UTC.zip",
+      "sha256": "45880299bf69a0682d8a369503afb4d6a82534290c5dac1bc059d5ccc4acb697",
+      "library_file_id": "libfile_fde3_f-de5107e3d2e481919af702b3a4b54a00_d793ecd50af08191a0a41d7e23b43661",
+      "pointer": "102-fa1335-actual-local-basis/ARCHIVE.txt",
+      "git_archive_path": "102-fa1335-actual-local-basis/H3_Dot_FA1335_ActualLocalBasis_1440UTC.zip"
+    },
+    {
+      "name": "H3_Dot_FinitePostDPExecutableCoreAccepted2039.zip",
+      "sha256": "8fe112f444d25af917ce4f8d8de54ad5b7947af53f59098d8fcb6bf99b24bf6c",
+      "library_file_id": "libfile_fde3_f-c2597fc3e8388191ba6f55a158fbc0af_d793ecd50af08191a0a41d7e23b43661",
+      "pointer": "103-finite-executable-core-exact/ARCHIVE.txt",
+      "git_archive_path": "103-finite-executable-core-exact/H3_Dot_FinitePostDPExecutableCoreAccepted2039.zip"
+    },
+    {
+      "name": "H3_Dot_ExactRawPhysicalCharts2039.zip",
+      "sha256": "f30a72f7960dcf1f310620ddf74f121f1ff9d2cd2db9d08ab45a376f1b30e83e",
+      "library_file_id": "libfile_fde3_f-ec7e332962d88191b597fce8c9a5c170_d793ecd50af08191a0a41d7e23b43661",
+      "pointer": "104-actual-raw-physical-chart-metadata/ARCHIVE.txt",
+      "git_archive_path": "104-actual-raw-physical-chart-metadata/H3_Dot_ExactRawPhysicalCharts2039.zip"
+    },
+    {
+      "name": "H3_Dot_FA_UniformPhysicalChartTransfer_SOURCE_ONLY_1442UTC.zip",
+      "sha256": "420e095a643f049942cccfc2be3ad21031739a13fa20b6b9aea26218999a2049",
+      "library_file_id": "libfile_fde3_f-8cb917e181208191a26f65bef48098b0_d793ecd50af08191a0a41d7e23b43661",
+      "pointer": "105-fa-uniform-chart-transfer-source-only/ARCHIVE.txt",
+      "git_archive_path": "105-fa-uniform-chart-transfer-source-only/H3_Dot_FA_UniformPhysicalChartTransfer_SOURCE_ONLY_1442UTC.zip"
+    },
+    {
+      "name": "QRLow49-V4-Actual-Accepted2039.zip",
+      "sha256": "7f4eacc7b7d84790e50b18b258b03e0417abb1bc28d7c02ebc4834ae09e7da69",
+      "library_file_id": "libfile_fde3_f-f8e4c37450308191b3149ce7b5041c9f_d793ecd50af08191a0a41d7e23b43661",
+      "pointer": "106-qr-low49-actual-exact-peak/ARCHIVE.txt",
+      "git_archive_path": null
+    },
+    {
+      "name": "H3_Dot_FA_UniformSymbolicReceiver_SOURCE_ONLY_1445UTC.zip",
+      "sha256": "bce89d9e0d68f63e6be3a4ae580aa0f042e7a3480f1a2a27c00e51c8a6010c1a",
+      "library_file_id": "libfile_fde3_f-f909cc2a25f8819191c8c2eadfee965d_d793ecd50af08191a0a41d7e23b43661",
+      "pointer": "107-fa-uniform-symbolic-receiver-source/ARCHIVE.txt",
+      "git_archive_path": "107-fa-uniform-symbolic-receiver-source/H3_Dot_FA_UniformSymbolicReceiver_SOURCE_ONLY_1445UTC.zip"
+    },
+    {
+      "name": "FB-PhysicalChart-StructuralAddenda-SourceOnly-2039.zip",
+      "sha256": "bcd437a6d99e3bfcb6ccd07f6bbc5345777e9d8cd2582c5ecdacb92ec7650c32",
+      "library_file_id": "libfile_fde3_f-1cd325857d248191820921e9964899c0_d793ecd50af08191a0a41d7e23b43661",
+      "pointer": "108-fb-physical-chart-structural-source-addenda/ARCHIVE.txt",
+      "git_archive_path": "108-fb-physical-chart-structural-source-addenda/FB-PhysicalChart-StructuralAddenda-SourceOnly-2039.zip"
+    },
+    {
+      "name": "H3_Dot_FA1335_ReceiverIndices_1449UTC.zip",
+      "sha256": "3fdcbfacd313aa379638a857ebe648074b7af9fa30123851563375899579c433",
+      "library_file_id": "libfile_fde3_f-f15b28d2ca2c8191ada5b60464505a59_d793ecd50af08191a0a41d7e23b43661",
+      "pointer": "109-fa1335-actual-receiver-indices/ARCHIVE.txt",
+      "git_archive_path": null
+    },
+    {
+      "name": "H3_Dot_FA1335_ReceiverRecipeLintCorrection_SOURCE_ONLY_1449UTC.zip",
+      "sha256": "8777a41f6056d6d9a0c2155cbc157ff3851edb1aa46dac601d9da9f56c524545",
+      "library_file_id": "libfile_fde3_f-bcc79e92e76c8191bda1cf89bf27bbf3_d793ecd50af08191a0a41d7e23b43661",
+      "pointer": "110-fa-receiver-recipes-lint-source-correction/ARCHIVE.txt",
+      "git_archive_path": "110-fa-receiver-recipes-lint-source-correction/H3_Dot_FA1335_ReceiverRecipeLintCorrection_SOURCE_ONLY_1449UTC.zip"
+    },
+    {
+      "name": "H3_Dot_FBBalancedRowCounts2039.zip",
+      "sha256": "3e20cb6b024a1c17ce1728c54b6e972c9b1021ad5ccd3dda620e73d9b0e3869a",
+      "library_file_id": "libfile_fde3_f-ae99597423a0819199b7d36756206a08_d793ecd50af08191a0a41d7e23b43661",
+      "pointer": "111-fb-balanced-row-counts-exact/ARCHIVE.txt",
+      "git_archive_path": "111-fb-balanced-row-counts-exact/H3_Dot_FBBalancedRowCounts2039.zip"
+    },
+    {
+      "name": "FB-PackedInverse57-Verified-2039.zip",
+      "sha256": "1ccc1507bdb633bab582084083b35537a993fc39d777b33abf745bfee153864f",
+      "library_file_id": "libfile_fde3_f-a6d71824dd0481919bfe78d9d35f5e5c_d793ecd50af08191a0a41d7e23b43661",
+      "pointer": "112-fb-packed-original-inverse57/ARCHIVE.txt",
+      "git_archive_path": "112-fb-packed-original-inverse57/FB-PackedInverse57-Verified-2039.zip"
+    },
+    {
+      "name": "H3_Dot_FlexibleV4Selected2039_v3_source_delta.zip",
+      "sha256": "ae13c2814ddbad6203292448fec2d4b3e18d002789175b888d9e7617387e46a3",
+      "library_file_id": "libfile_fde3_f-2523e709936481918d8f63c442aa1371_d793ecd50af08191a0a41d7e23b43661",
+      "pointer": "113-flexible-v4-exact-instance-delta-source/ARCHIVE.txt",
+      "git_archive_path": "113-flexible-v4-exact-instance-delta-source/H3_Dot_FlexibleV4Selected2039_v3_source_delta.zip"
+    },
+    {
+      "name": "H3_Dot_FBAutoHallChanged_SOURCE_V3_CANDIDATE2039.zip",
+      "sha256": "16f6cbb52e8d3be4c7a3ab4e390554a7ce4ec993eb2af84788aef598c821778a",
+      "library_file_id": "libfile_fde3_f-40aee3544ce0819199d20cc2e136952e_d793ecd50af08191a0a41d7e23b43661",
+      "pointer": "114-fb-auto-hall-v3-source-only/ARCHIVE.txt",
+      "git_archive_path": "114-fb-auto-hall-v3-source-only/H3_Dot_FBAutoHallChanged_SOURCE_V3_CANDIDATE2039.zip"
+    },
+    {
+      "name": "H3_Dot_FinitePostDPRowRosterAndFastBandsSource2039.zip",
+      "sha256": "e765b79baf60a7410a91d7c4a52d41e32515d5feb9b66ff6136294f27f653456",
+      "library_file_id": "libfile_fde3_f-f150c86d18148191955ddc472683895a_d793ecd50af08191a0a41d7e23b43661",
+      "pointer": "115-finite-proof-roster-source-only/ARCHIVE.txt",
+      "git_archive_path": "115-finite-proof-roster-source-only/H3_Dot_FinitePostDPRowRosterAndFastBandsSource2039.zip"
+    },
+    {
+      "name": "H3_Dot_FinitePostDPWidthDirectGridAccepted2039.zip",
+      "sha256": "5aed2b293650c9c063cc128f3a0c4a8b383ab392aaef73b0e35c2564b43d2329",
+      "library_file_id": "libfile_fde3_f-fc81b6e6d8a881919cf394011aca47ae_d793ecd50af08191a0a41d7e23b43661",
+      "pointer": "116-finite-exact-width-direct-grid-bridge/ARCHIVE.txt",
+      "git_archive_path": "116-finite-exact-width-direct-grid-bridge/H3_Dot_FinitePostDPWidthDirectGridAccepted2039.zip"
+    },
+    {
+      "name": "H3_Dot_FinitePostDPPositiveTwoPilotAccepted2039.zip",
+      "sha256": "fcf9f9f2a885508830cc7d9ab04056539d956edae6c034ff988b317a41cce9a3",
+      "library_file_id": "libfile_fde3_f-64650259882081919ae504d29758a2f5_d793ecd50af08191a0a41d7e23b43661",
+      "pointer": "117-finite-dp-exact-two-positive-pilot/ARCHIVE.txt",
+      "git_archive_path": "117-finite-dp-exact-two-positive-pilot/H3_Dot_FinitePostDPPositiveTwoPilotAccepted2039.zip"
+    },
+    {
+      "name": "H3_Dot_FA_OriginalPaddedSeatBalanceFill_SOURCE_ONLY_1452UTC.zip",
+      "sha256": "d5ab08d0b410db656916e34cfc4dd4f962ef5f72538d306c5f6881cf76493ef9",
+      "library_file_id": "libfile_fde3_f-9f15f4ec4e2481919f381460a59ebe8c_d793ecd50af08191a0a41d7e23b43661",
+      "pointer": "118-fa-original-padded-seat-balance-source/ARCHIVE.txt",
+      "git_archive_path": "118-fa-original-padded-seat-balance-source/H3_Dot_FA_OriginalPaddedSeatBalanceFill_SOURCE_ONLY_1452UTC.zip"
+    },
+    {
+      "name": "H3_Dot_ExactRawPhysicalLambdaCharts2039.zip",
+      "sha256": "bac89c50931179fb66ab0c6396baaa242e06e87ef53e8b07036df984e7e38932",
+      "library_file_id": "libfile_fde3_f-94f134edba708191bc0f6ccc66d45d03_d793ecd50af08191a0a41d7e23b43661",
+      "pointer": "119-actual-raw-lambda-chart-source-metadata/ARCHIVE.txt",
+      "git_archive_path": "119-actual-raw-lambda-chart-source-metadata/H3_Dot_ExactRawPhysicalLambdaCharts2039.zip"
+    },
+    {
+      "name": "H3_Dot_FA1335_ActualReceiverRecipes_1456UTC.zip",
+      "sha256": "a8522ccfeaa51264298e4e02959591b86506c68c1501b747b43c3ffba93e77ac",
+      "library_file_id": "libfile_fde3_f-c0d000e08b848191b9cbdd46e2298d24_d793ecd50af08191a0a41d7e23b43661",
+      "pointer": "120-fa1335-actual-receiver-recipes/ARCHIVE.txt",
+      "git_archive_path": "120-fa1335-actual-receiver-recipes/H3_Dot_FA1335_ActualReceiverRecipes_1456UTC.zip"
+    },
+    {
+      "name": "H3_Dot_FA1335_FinalReceiverSource_SOURCE_ONLY_1456UTC.zip",
+      "sha256": "d3d536c2e3152e1aab137eec000c22be2bf6df529e6a859be0abfdd0c7dcec55",
+      "library_file_id": "libfile_fde3_f-43c1933c7e448191a07d2a1648862934_d793ecd50af08191a0a41d7e23b43661",
+      "pointer": "121-fa1335-final-receiver-source-only/ARCHIVE.txt",
+      "git_archive_path": "121-fa1335-final-receiver-source-only/H3_Dot_FA1335_FinalReceiverSource_SOURCE_ONLY_1456UTC.zip"
+    },
+    {
+      "name": "H3_Dot_FBBalancedLiteralHall2039.zip",
+      "sha256": "d1aa274d583930730206fcf13db89a3dd871863ccc87dd3de566335191eab6de",
+      "library_file_id": "libfile_fde3_f-04eae2357c8c8191bd2f3f3b3958c6f3_d793ecd50af08191a0a41d7e23b43661",
+      "pointer": "122-fb-exact-literal-auto-hall/ARCHIVE.txt",
+      "git_archive_path": "122-fb-exact-literal-auto-hall/H3_Dot_FBBalancedLiteralHall2039.zip"
+    },
+    {
+      "name": "H3_Dot_FBAutoDone1161_2039.zip",
+      "sha256": "c5077e9c6088f855c5463f7ccd6a10757323876675bbd10c631ee33cc22d7990",
+      "library_file_id": "libfile_fde3_f-4ce015c9b0608191b76626906d0872c9_d793ecd50af08191a0a41d7e23b43661",
+      "pointer": "123-fb-exact-auto-hall-done1161/ARCHIVE.txt",
+      "git_archive_path": "123-fb-exact-auto-hall-done1161/H3_Dot_FBAutoDone1161_2039.zip"
+    },
+    {
+      "name": "H3_Dot_FinitePostDPOldKeepDone1161Accepted2039.zip",
+      "sha256": "e28755bd54cf7feae1c39b9907068d2203b21d245f9bd7305ad9f5f7ecc67e29",
+      "library_file_id": "libfile_fde3_f-d026477702888191a0e40e06dc6b6b20_d793ecd50af08191a0a41d7e23b43661",
+      "pointer": "124-finite-exact-old-keep-done1161/ARCHIVE.txt",
+      "git_archive_path": "124-finite-exact-old-keep-done1161/H3_Dot_FinitePostDPOldKeepDone1161Accepted2039.zip"
+    },
+    {
+      "name": "H3_Dot_FlexibleV4Selected2039_accepted.zip",
+      "sha256": "80f1e095e898ec1849b9c61d79689eee5267147642aca553d5137c00e408c822",
+      "library_file_id": "libfile_fde3_f-511a99a7d1108191ac2056f0e8ccd7b9_d793ecd50af08191a0a41d7e23b43661",
+      "pointer": "125-flexible-v4-actual-selected-core-accepted/ARCHIVE.txt",
+      "git_archive_path": null
     }
   ],
   "pointers": {
@@ -2027,7 +2202,32 @@
     "097-finite-shards-old-guard-source-only/ARCHIVE.txt": "H3_Dot_FinitePostDPOptionalShardOldSource2039.zip SHA256 d6db8da9ef0644bc7296396f75b68e696b0cd6bd102174a8c73446264c9a2509; Library ID libfile_fde3_f-64f47166fc3081918b596790ca13961a_d793ecd50af08191a0a41d7e23b43661. Source-only; Optional unverified exact old rate/tail/FC985 exclusion, deterministic lookup proposal, width shard metadata and exact dispatcher; no old candidate count/true residual claim.\n",
     "098-low49-v2-v3-fail-changed-v4/ARCHIVE.txt": "QRLow49-FailedV2V3-ChangedV4-SOURCE-ONLY.zip SHA256 14f30390b18ed3088797fd7b2bdc2d67e83b2c74ed610776e0f3c8aca2e53521; Library ID libfile_fde3_f-104c2dae937c819188903ca983151fc8_d793ecd50af08191a0a41d7e23b43661. Source/failure custody only; Prior selected namespace and local proof failures V2/V3, precise changed source V4, no accepted low49 proof.\n",
     "099-fb-balanced-hall-literal-v2-source/ARCHIVE.txt": "H3_Dot_FBBalancedHallLiteral_SOURCE_V2_CANDIDATE2039.zip SHA256 8abda96e4eb6c8d3e2d999b563c417bdb1faa3303f04372851dac0a9ca1c1ca8; Library ID libfile_fde3_f-19ace5020a78819180e1f3e4af8bd25b_d793ecd50af08191a0a41d7e23b43661. Source/failure custody only; Changed unverified literal HallRows positive certificate source, previous mass failure preserved; no accepted theorem or candidate counts.\n",
-    "100-fb-packed-quotient-exact/ARCHIVE.txt": "FB-PackedQuotient-Verified-and-Separate-Source-2039.zip SHA256 2eb8e1bd07132aaa204c8f0adb7896ff4e2c5f25307bfbf3ca3378a0398b0620; Library ID libfile_fde3_f-a8cf178097dc81918292f864a375f588_d793ecd50af08191a0a41d7e23b43661. Actual compiled object(s) included; Actual FBRadixPackedQuotient strict/type/K standard3 accepted; failed spread and V2 source corrections separate, generator+ledger original matrix hashes, no new fixed pair proof.\n"
+    "100-fb-packed-quotient-exact/ARCHIVE.txt": "FB-PackedQuotient-Verified-and-Separate-Source-2039.zip SHA256 2eb8e1bd07132aaa204c8f0adb7896ff4e2c5f25307bfbf3ca3378a0398b0620; Library ID libfile_fde3_f-a8cf178097dc81918292f864a375f588_d793ecd50af08191a0a41d7e23b43661. Actual compiled object(s) included; Actual FBRadixPackedQuotient strict/type/K standard3 accepted; failed spread and V2 source corrections separate, generator+ledger original matrix hashes, no new fixed pair proof.\n",
+    "101-unified-restore-index-v5/ARCHIVE.txt": "H3_Dot_UnifiedRestoreIndex2039-v5.zip SHA256 8328dc54715c4fb0f20b7de77af1f900dc158220e9d08970752113e9204c982f; Library ID libfile_fde3_f-f877735a4a808191b67bc080f73392ca_d793ecd50af08191a0a41d7e23b43661. Index 100 checkpoints, 96 archive pointers, 1936 Git blob hashes; separate actual complex archive extraction 21/21 SHA, 38 prior actual Library rematerialization exact SHA readbacks. Full offline final theorem reconstruction not performed.\n",
+    "102-fa1335-actual-local-basis/ARCHIVE.txt": "H3_Dot_FA1335_ActualLocalBasis_1440UTC.zip SHA256 45880299bf69a0682d8a369503afb4d6a82534290c5dac1bc059d5ccc4acb697; Library ID libfile_fde3_f-de5107e3d2e481919af702b3a4b54a00_d793ecd50af08191a0a41d7e23b43661. Actual compiled object(s) included; Actual strict/type/K local raw/table17 theorems, 101 true eval equivalences and 258 exact selected/complementary labels, symbolic companion failed local issues and corrected source separate. No receiver rank or full GridSpan.\n",
+    "103-finite-executable-core-exact/ARCHIVE.txt": "H3_Dot_FinitePostDPExecutableCoreAccepted2039.zip SHA256 8fe112f444d25af917ce4f8d8de54ad5b7947af53f59098d8fcb6bf99b24bf6c; Library ID libfile_fde3_f-c2597fc3e8388191ba6f55a158fbc0af_d793ecd50af08191a0a41d7e23b43661. Actual compiled object(s) included; Actual V7 original L/Upper/rank endpoints/DP pure equality and width partition dispatcher strict/type/K, all standard3/empty; no giant table eval, no complete coverage proof.\n",
+    "104-actual-raw-physical-chart-metadata/ARCHIVE.txt": "H3_Dot_ExactRawPhysicalCharts2039.zip SHA256 f30a72f7960dcf1f310620ddf74f121f1ff9d2cd2db9d08ab45a376f1b30e83e; Library ID libfile_fde3_f-ec7e332962d88191b597fce8c9a5c170_d793ecd50af08191a0a41d7e23b43661. Source-only; Exact pinned original Actual683 raw declaration types and chart/peak metadata, no new proof/replay.\n",
+    "105-fa-uniform-chart-transfer-source-only/ARCHIVE.txt": "H3_Dot_FA_UniformPhysicalChartTransfer_SOURCE_ONLY_1442UTC.zip SHA256 420e095a643f049942cccfc2be3ad21031739a13fa20b6b9aea26218999a2049; Library ID libfile_fde3_f-8cb917e181208191a26f65bef48098b0_d793ecd50af08191a0a41d7e23b43661. Source-only; Unverified uniform actual physical chart/transfer constructors from original packet partitions, no accepted universal geometry.\n",
+    "106-qr-low49-actual-exact-peak/ARCHIVE.txt": "QRLow49-V4-Actual-Accepted2039.zip SHA256 7f4eacc7b7d84790e50b18b258b03e0417abb1bc28d7c02ebc4834ae09e7da69; Library ID libfile_fde3_f-f8e4c37450308191b3149ce7b5041c9f_d793ecd50af08191a0a41d7e23b43661. Actual compiled object(s) included; Actual low live-H loss49 and same mx peak wrapper V4 strict/type/K all0 standard3, prior failures separate. Original raw peak and true physical H_j assumptions retained. Conditional, no strong50/B1/B2 or whole FA closure. Full Library ZIP1508687B.\n",
+    "107-fa-uniform-symbolic-receiver-source/ARCHIVE.txt": "H3_Dot_FA_UniformSymbolicReceiver_SOURCE_ONLY_1445UTC.zip SHA256 bce89d9e0d68f63e6be3a4ae580aa0f042e7a3480f1a2a27c00e51c8a6010c1a; Library ID libfile_fde3_f-f909cc2a25f8819191c8c2eadfee965d_d793ecd50af08191a0a41d7e23b43661. Source-only; Unverified generic exact SeatPlan finite arithmetic→physical chart/reverse receiver rows→GridSpan source. No compiled object or universal proof.\n",
+    "108-fb-physical-chart-structural-source-addenda/ARCHIVE.txt": "FB-PhysicalChart-StructuralAddenda-SourceOnly-2039.zip SHA256 bcd437a6d99e3bfcb6ccd07f6bbc5345777e9d8cd2582c5ecdacb92ec7650c32; Library ID libfile_fde3_f-1cd325857d248191820921e9964899c0_d793ecd50af08191a0a41d7e23b43661. Source-only; Source-only actual physical rational chart and structural marked/singleton math, exact four inverse regeneration instructions, no universal proof. Includes 7 actual Library readback logs and safe duplicate local cache cleanup.\n",
+    "109-fa1335-actual-receiver-indices/ARCHIVE.txt": "H3_Dot_FA1335_ReceiverIndices_1449UTC.zip SHA256 3fdcbfacd313aa379638a857ebe648074b7af9fa30123851563375899579c433; Library ID libfile_fde3_f-f15b28d2ca2c8191ada5b60464505a59_d793ecd50af08191a0a41d7e23b43661. Actual compiled object(s) included; Five actual accepted local companion, raw receiver, literal bounds, receiver counts/path and transfer indices strict/K/type; exact true 13 receivers and original witness JSON/generator. Full ZIP3140698B. No final receiver rank/GridSpan.\n",
+    "110-fa-receiver-recipes-lint-source-correction/ARCHIVE.txt": "H3_Dot_FA1335_ReceiverRecipeLintCorrection_SOURCE_ONLY_1449UTC.zip SHA256 8777a41f6056d6d9a0c2155cbc157ff3851edb1aa46dac601d9da9f56c524545; Library ID libfile_fde3_f-bcc79e92e76c8191bda1cf89bf27bbf3_d793ecd50af08191a0a41d7e23b43661. Source-only; Prior recipe strict unused x/y lint-only failure and changed source; no K or accepted recipe theorem.\n",
+    "111-fb-balanced-row-counts-exact/ARCHIVE.txt": "H3_Dot_FBBalancedRowCounts2039.zip SHA256 3e20cb6b024a1c17ce1728c54b6e972c9b1021ad5ccd3dda620e73d9b0e3869a; Library ID libfile_fde3_f-ae99597423a0819199b7d36756206a08_d793ecd50af08191a0a41d7e23b43661. Actual compiled object(s) included; Exact balanced q/p row-count arithmetic strict/type/K pass standard3/subset2; actual Hall Boolean checker pending; not full coverage.\n",
+    "112-fb-packed-original-inverse57/ARCHIVE.txt": "FB-PackedInverse57-Verified-2039.zip SHA256 1ccc1507bdb633bab582084083b35537a993fc39d777b33abf745bfee153864f; Library ID libfile_fde3_f-a6d71824dd0481919bfe78d9d35f5e5c_d793ecd50af08191a0a41d7e23b43661. Actual compiled object(s) included; Packed generic V2 row checker and exact original shared n57 A0 inverse Iinverse strict/type/K standard3; prior byte matrix SHA and generator, no new rank search. Supports original pairs0/1 only after actual quotient/whole geometric glue.\n",
+    "113-flexible-v4-exact-instance-delta-source/ARCHIVE.txt": "H3_Dot_FlexibleV4Selected2039_v3_source_delta.zip SHA256 ae13c2814ddbad6203292448fec2d4b3e18d002789175b888d9e7617387e46a3; Library ID libfile_fde3_f-2523e709936481918d8f63c442aa1371_d793ecd50af08191a0a41d7e23b43661. Source-only; Three actual original instance type/value identity checked metadata; revised selected219/32 plan and source, later actual chosen218 mismatch must fail closed. No accepted core.\n",
+    "114-fb-auto-hall-v3-source-only/ARCHIVE.txt": "H3_Dot_FBAutoHallChanged_SOURCE_V3_CANDIDATE2039.zip SHA256 16f6cbb52e8d3be4c7a3ab4e390554a7ce4ec993eb2af84788aef598c821778a; Library ID libfile_fde3_f-40aee3544ce0819199d20cc2e136952e_d793ecd50af08191a0a41d7e23b43661. Source-only; Changed exact same Boolean Decidable instance, prior checker failure, accepted balanced counts not rerun; no actual new F-level check.\n",
+    "115-finite-proof-roster-source-only/ARCHIVE.txt": "H3_Dot_FinitePostDPRowRosterAndFastBandsSource2039.zip SHA256 e765b79baf60a7410a91d7c4a52d41e32515d5feb9b66ff6136294f27f653456; Library ID libfile_fde3_f-f150c86d18148191955ddc472683895a_d793ecd50af08191a0a41d7e23b43661. Source-only; Unverified direct GridSpan proof roster, pending FA1335 literal row consumer, optional short circuit band, no actual new proof/check.\n",
+    "116-finite-exact-width-direct-grid-bridge/ARCHIVE.txt": "H3_Dot_FinitePostDPWidthDirectGridAccepted2039.zip SHA256 5aed2b293650c9c063cc128f3a0c4a8b383ab392aaef73b0e35c2564b43d2329; Library ID libfile_fde3_f-fc81b6e6d8a881919cf394011aca47ae_d793ecd50af08191a0a41d7e23b43661. Actual compiled object(s) included; Actual pure width metadata and original guard preserving direct grid conditional finite1275 theorem strict/type/K pass, no full actual shard list or coverage proof.\n",
+    "117-finite-dp-exact-two-positive-pilot/ARCHIVE.txt": "H3_Dot_FinitePostDPPositiveTwoPilotAccepted2039.zip SHA256 fcf9f9f2a885508830cc7d9ab04056539d956edae6c034ff988b317a41cce9a3; Library ID libfile_fde3_f-64650259882081919ae504d29758a2f5_d793ecd50af08191a0a41d7e23b43661. Actual compiled object(s) included; FA (13,16,r132,c46), FB (25,25,r405,c88) actual DP paid/GridSpan expected and post-DP nonmembership, exact strict/K/type. No true pre-DP membership, count or full coverage.\n",
+    "118-fa-original-padded-seat-balance-source/ARCHIVE.txt": "H3_Dot_FA_OriginalPaddedSeatBalanceFill_SOURCE_ONLY_1452UTC.zip SHA256 d5ab08d0b410db656916e34cfc4dd4f962ef5f72538d306c5f6881cf76493ef9; Library ID libfile_fde3_f-9f15f4ec4e2481919f381460a59ebe8c_d793ecd50af08191a0a41d7e23b43661. Source-only; Source-only precise V24 padded seat row spread/load and signed subset filling arithmetic, no actual theorem accepted.\n",
+    "119-actual-raw-lambda-chart-source-metadata/ARCHIVE.txt": "H3_Dot_ExactRawPhysicalLambdaCharts2039.zip SHA256 bac89c50931179fb66ab0c6396baaa242e06e87ef53e8b07036df984e7e38932; Library ID libfile_fde3_f-94f134edba708191bc0f6ccc66d45d03_d793ecd50af08191a0a41d7e23b43661. Source-only; Nine exact pinned Actual683 raw chart λ/subset rank declaration types, metadata only, no proof replay.\n",
+    "120-fa1335-actual-receiver-recipes/ARCHIVE.txt": "H3_Dot_FA1335_ActualReceiverRecipes_1456UTC.zip SHA256 a8522ccfeaa51264298e4e02959591b86506c68c1501b747b43c3ffba93e77ac; Library ID libfile_fde3_f-c0d000e08b848191b9cbdd46e2298d24_d793ecd50af08191a0a41d7e23b43661. Actual compiled object(s) included; 12 true receiver recipe, mask/pivot compatible local theorems exact strict/type/K standard3. LabelMaps next failed coercion source corrected separately in package; no final grid.\n",
+    "121-fa1335-final-receiver-source-only/ARCHIVE.txt": "H3_Dot_FA1335_FinalReceiverSource_SOURCE_ONLY_1456UTC.zip SHA256 d3d536c2e3152e1aab137eec000c22be2bf6df529e6a859be0abfdd0c7dcec55; Library ID libfile_fde3_f-43c1933c7e448191a07d2a1648862934_d793ecd50af08191a0a41d7e23b43661. Source-only; Unverified concrete final receiver/GridSpan proof DAG before label map correction, same original data; no actual accepted rank.\n",
+    "122-fb-exact-literal-auto-hall/ARCHIVE.txt": "H3_Dot_FBBalancedLiteralHall2039.zip SHA256 d1aa274d583930730206fcf13db89a3dd871863ccc87dd3de566335191eab6de; Library ID libfile_fde3_f-04eae2357c8c8191bd2f3f3b3958c6f3_d793ecd50af08191a0a41d7e23b43661. Actual compiled object(s) included; Actual deterministic exact literal HallRows checker strict/type/K standard3, arithmetic rowCount reused, previous fails separate, no whole old coverage.\n",
+    "123-fb-exact-auto-hall-done1161/ARCHIVE.txt": "H3_Dot_FBAutoDone1161_2039.zip SHA256 c5077e9c6088f855c5463f7ccd6a10757323876675bbd10c631ee33cc22d7990; Library ID libfile_fde3_f-4ce015c9b0608191b76626906d0872c9_d793ecd50af08191a0a41d7e23b43661. Actual compiled object(s) included; Actual original F selected autoHallRowsCheck_done1161_b strict/type/K standard3, all original numeric/scanV conditions, old positive guard only; no new true residual count.\n",
+    "124-finite-exact-old-keep-done1161/ARCHIVE.txt": "H3_Dot_FinitePostDPOldKeepDone1161Accepted2039.zip SHA256 e28755bd54cf7feae1c39b9907068d2203b21d245f9bd7305ad9f5f7ecc67e29; Library ID libfile_fde3_f-d026477702888191a0e40e06dc6b6b20_d793ecd50af08191a0a41d7e23b43661. Actual compiled object(s) included; Actual keep necessity and done1161 exact old exclusion implications for FA/FB with original gates, strict/type/K std3. Exact rate equality axiom-free. No table or new coverage.\n",
+    "125-flexible-v4-actual-selected-core-accepted/ARCHIVE.txt": "H3_Dot_FlexibleV4Selected2039_accepted.zip SHA256 80f1e095e898ec1849b9c61d79689eee5267147642aca553d5137c00e408c822; Library ID libfile_fde3_f-511a99a7d1108191ac2056f0e8ccd7b9_d793ecd50af08191a0a41d7e23b43661. Actual compiled object(s) included; 218 exact chosen and normalized original declarations, 32 actual roots, 1185 external present, Matrix.col.eq_1 original actual imported identity, strict/K/type/K std3/empty accepted, object SHA dce15fcf58d5c0eb951e5be2338307e86afa55590fc9af4a996ec3d0c7b26124. Full ZIP5537333B, prior failure and exact diagnostic preserved. No actual all-q or FB full proof.\n"
   },
   "git_blobs": [
     {
@@ -11709,6 +11909,2496 @@
       "path": "100-fb-packed-quotient-exact/gen_fb_four_packed_inverse.py",
       "sha": "3176e9189b45de13e6540aeb1022be176d917fb6",
       "size": 4480
+    },
+    {
+      "path": "101-unified-restore-index-v5/ARCHIVE.txt",
+      "sha": "c6a894c63a9bae347077a5485d5027f200c08416",
+      "size": 444
+    },
+    {
+      "path": "101-unified-restore-index-v5/H3-DOT-2039-RESTORE-INDEX-v5.json",
+      "sha": "4af4581b07472291e1d95b8737d090338d3c1164",
+      "size": 481918
+    },
+    {
+      "path": "101-unified-restore-index-v5/H3_Dot_UnifiedRestoreIndex2039-v5.zip",
+      "sha": "f3e8761420ba9c43f1e5d5f924e8417e3b4c957b",
+      "size": 118865
+    },
+    {
+      "path": "101-unified-restore-index-v5/LIBRARY-READBACK-2253.log",
+      "sha": "d6c2715a139c887e040b8a292abd2d25317e8677",
+      "size": 114
+    },
+    {
+      "path": "101-unified-restore-index-v5/LIBRARY-READBACK-2253.sha256",
+      "sha": "e34a588d541152c718f35fbc6d3c7c5b718d576e",
+      "size": 300
+    },
+    {
+      "path": "101-unified-restore-index-v5/LIBRARY-READBACK-2258.log",
+      "sha": "6999776e6d36edbf3d6865dd210562d502c31090",
+      "size": 207
+    },
+    {
+      "path": "101-unified-restore-index-v5/LIBRARY-READBACK-2258.sha256",
+      "sha": "69c72a93d8d23e74652d385effd046a9545473e9",
+      "size": 517
+    },
+    {
+      "path": "101-unified-restore-index-v5/LIBRARY-READBACK-2303.log",
+      "sha": "1b07f3df9adc1de9bddb538bf586ec3ffd5226a8",
+      "size": 258
+    },
+    {
+      "path": "101-unified-restore-index-v5/LIBRARY-READBACK-2303.sha256",
+      "sha": "0d13526dc257e4e84557aeafacd02ef4d46faa9b",
+      "size": 568
+    },
+    {
+      "path": "101-unified-restore-index-v5/LIBRARY-READBACK-2308.log",
+      "sha": "cfd5482cb90f0b8048574c5246b602634f58fca0",
+      "size": 184
+    },
+    {
+      "path": "101-unified-restore-index-v5/LIBRARY-READBACK-2308.sha256",
+      "sha": "78507cfa2420b5b036f58270a5bb3846772d9629",
+      "size": 432
+    },
+    {
+      "path": "101-unified-restore-index-v5/LIBRARY-READBACK-2310.log",
+      "sha": "4e6f9dc5cc03b9123f1e7c39f9cce31216cd3e04",
+      "size": 94
+    },
+    {
+      "path": "101-unified-restore-index-v5/LIBRARY-READBACK-2310.sha256",
+      "sha": "7c59ce261a8191bf3393ed3b18303d98d7dbbde4",
+      "size": 218
+    },
+    {
+      "path": "101-unified-restore-index-v5/LIBRARY-READBACK-2317.log",
+      "sha": "06683cf30a6e99a6c17bff89d272999b7a105ed2",
+      "size": 346
+    },
+    {
+      "path": "101-unified-restore-index-v5/LIBRARY-READBACK-2317.sha256",
+      "sha": "ec3464d9a5c13ea186b8b70ce3a67334cdfd4d2c",
+      "size": 780
+    },
+    {
+      "path": "101-unified-restore-index-v5/LIBRARY-READBACK-2324.log",
+      "sha": "6d1f46fa130b4fe6724228f302a79ac16a755324",
+      "size": 359
+    },
+    {
+      "path": "101-unified-restore-index-v5/LIBRARY-READBACK-2324.sha256",
+      "sha": "264b383d49bbb1c4d4a9c2eef4375804993a3b1e",
+      "size": 793
+    },
+    {
+      "path": "101-unified-restore-index-v5/LIBRARY-READBACK-2330.log",
+      "sha": "42deaa5811f2a7c07459ea8c9e8de623c78af82a",
+      "size": 233
+    },
+    {
+      "path": "101-unified-restore-index-v5/LIBRARY-READBACK-2330.sha256",
+      "sha": "bc2eb0ad72b1d084b1ceca02de99f8450d77dd32",
+      "size": 543
+    },
+    {
+      "path": "101-unified-restore-index-v5/README.txt",
+      "sha": "f79ab97229ddc0e0dd0fdf379631cd19e89a6783",
+      "size": 1680
+    },
+    {
+      "path": "101-unified-restore-index-v5/SHA256SUMS",
+      "sha": "f48097beb097a7065f1f18cba38cabe6f51492aa",
+      "size": 1950
+    },
+    {
+      "path": "101-unified-restore-index-v5/restore-complex-check.log",
+      "sha": "eded0c700ef31ba3ade2bfe1e95f7336b98c39f4",
+      "size": 191
+    },
+    {
+      "path": "101-unified-restore-index-v5/restore-complex-inner.log",
+      "sha": "63007d4f405050df1a34c9c006e299233232dc8e",
+      "size": 816
+    },
+    {
+      "path": "101-unified-restore-index-v5/verify_restore_archives.py",
+      "sha": "d0215894927d83ea226dc1e58372dace938c768f",
+      "size": 2317
+    },
+    {
+      "path": "102-fa1335-actual-local-basis/ARCHIVE.txt",
+      "sha": "7e82031945e13a768c2a2538d3be2397810cc2a4",
+      "size": 471
+    },
+    {
+      "path": "102-fa1335-actual-local-basis/CheckFA1335LocalPhysicalTable2039.PASS",
+      "sha": "252638a01afb86155622979f84b5fa375e65a565",
+      "size": 315
+    },
+    {
+      "path": "102-fa1335-actual-local-basis/CheckFA1335LocalPhysicalTable2039.lean",
+      "sha": "37b2201479355f9057b80974acfcbaed0e6bb0a1",
+      "size": 902
+    },
+    {
+      "path": "102-fa1335-actual-local-basis/CheckFA1335LocalPhysicalTable2039.log",
+      "sha": "e19adabc4633df48bc1e2677b57d6e029dd53d5f",
+      "size": 3127
+    },
+    {
+      "path": "102-fa1335-actual-local-basis/CheckFA1335LocalPhysicalTable2039.stats",
+      "sha": "016299042be25145c7fcfaea0a65afd408c84f1b",
+      "size": 92
+    },
+    {
+      "path": "102-fa1335-actual-local-basis/FA1335LocalPhysicalData2039.lean",
+      "sha": "448c5a98b7eec2823a4497f449185ae999290e15",
+      "size": 3253
+    },
+    {
+      "path": "102-fa1335-actual-local-basis/FA1335LocalPhysicalData2039.pre-case-repair.lean.txt",
+      "sha": "ecba9c3c386cf0a38e47fde3bf10ddeff7f39a27",
+      "size": 3234
+    },
+    {
+      "path": "102-fa1335-actual-local-basis/FA1335LocalPhysicalData2039.strict.log",
+      "sha": "1d6a15c73112ee4cc768c0b69c66275955cb35dd",
+      "size": 1887
+    },
+    {
+      "path": "102-fa1335-actual-local-basis/FA1335LocalPhysicalData2039.strict.stats",
+      "sha": "fa4c7276eecf0c3bcd68d10ce52036bbc24b03df",
+      "size": 93
+    },
+    {
+      "path": "102-fa1335-actual-local-basis/FA1335LocalPhysicalTable2039.K.log",
+      "sha": "49ee0962cffa6ca6b8141bdd530ab3b8ee4281ba",
+      "size": 39
+    },
+    {
+      "path": "102-fa1335-actual-local-basis/FA1335LocalPhysicalTable2039.K.stats",
+      "sha": "70e2f1d660a4685a52895ed48a33812e4179534f",
+      "size": 100
+    },
+    {
+      "path": "102-fa1335-actual-local-basis/FA1335LocalPhysicalTable2039.PASS",
+      "sha": "f43f9a7a6a7f1ae3e65da7eeecfd0f1cb4c8b8a3",
+      "size": 619
+    },
+    {
+      "path": "102-fa1335-actual-local-basis/FA1335LocalPhysicalTable2039.lean",
+      "sha": "ef43882b49e5c6ad2ac9fee7b8c5d48132ee0232",
+      "size": 3274
+    },
+    {
+      "path": "102-fa1335-actual-local-basis/FA1335LocalPhysicalTable2039.strict.log",
+      "sha": "bbd87a8c5d53e24a6e182bdce7bf6b0bc8937b54",
+      "size": 1137
+    },
+    {
+      "path": "102-fa1335-actual-local-basis/FA1335LocalPhysicalTable2039.strict.stats",
+      "sha": "a5d30a4b48d4c2bb2458d5ead0ee905285ce4ac2",
+      "size": 186
+    },
+    {
+      "path": "102-fa1335-actual-local-basis/FA1335LocalRawData2039.K.log",
+      "sha": "6ec27a45d9d08f3ad150372e3cdd4688c15dfd50",
+      "size": 33
+    },
+    {
+      "path": "102-fa1335-actual-local-basis/FA1335LocalRawData2039.K.stats",
+      "sha": "053c1e94b162d1973cf484c850e0dbc5a61b9aff",
+      "size": 99
+    },
+    {
+      "path": "102-fa1335-actual-local-basis/FA1335LocalRawData2039.PASS",
+      "sha": "90dccc1320b794172be8d00d66b5bc240074e58a",
+      "size": 583
+    },
+    {
+      "path": "102-fa1335-actual-local-basis/FA1335LocalRawData2039.lean",
+      "sha": "18b0c5b62e6efdb531f65672070191d6a94b116f",
+      "size": 9361
+    },
+    {
+      "path": "102-fa1335-actual-local-basis/FA1335LocalRawData2039.strict.log",
+      "sha": "7e6eb73f29030e637df31d1f5a62dc738e87a539",
+      "size": 277
+    },
+    {
+      "path": "102-fa1335-actual-local-basis/FA1335LocalRawData2039.strict.stats",
+      "sha": "98ea5f408acf0aaa64183e7891fe8bf1d60b7bf6",
+      "size": 92
+    },
+    {
+      "path": "102-fa1335-actual-local-basis/H3_Dot_FA1335_ActualLocalBasis_1440UTC.zip",
+      "sha": "27c0048c8dfa79acd472781b67c6466bceceb582",
+      "size": 403814
+    },
+    {
+      "path": "102-fa1335-actual-local-basis/SHA256SUMS",
+      "sha": "f6b83d893477cff05231bfaf151f5a8c4c1b1ddf",
+      "size": 2322
+    },
+    {
+      "path": "102-fa1335-actual-local-basis/STATUS.md",
+      "sha": "ad0a66b43988582aa0bbe2a601842cb229fec2b0",
+      "size": 529
+    },
+    {
+      "path": "103-finite-executable-core-exact/ARCHIVE.txt",
+      "sha": "2954c9def8bcfd5f12a0a93e489706aa9b9f60c5",
+      "size": 427
+    },
+    {
+      "path": "103-finite-executable-core-exact/CUSTODY.json",
+      "sha": "a1df1dd484a7b379d5c57a225823b36a1d3e91d8",
+      "size": 1867
+    },
+    {
+      "path": "103-finite-executable-core-exact/H3_Dot_FinitePostDPExecutableCoreAccepted2039.zip",
+      "sha": "044b139615bcf1f153bfbc825a2d9acc6736139c",
+      "size": 62060
+    },
+    {
+      "path": "103-finite-executable-core-exact/MANIFEST.sha256",
+      "sha": "9f5e2bfad91dd97d54a37c483d6542c06c25491a",
+      "size": 2749
+    },
+    {
+      "path": "103-finite-executable-core-exact/accepted__EXECUTABLE-CORE-V7-SOURCE.sha256",
+      "sha": "4ac3dbedf2970901508b818ccbc5635916592fb9",
+      "size": 456
+    },
+    {
+      "path": "103-finite-executable-core-exact/accepted__FINITE-POST-DP-EXECUTABLE-CORE-ACCEPTED.sha256",
+      "sha": "3f4c9c856f5a72e375fad2e23282317bedaf8690",
+      "size": 1715
+    },
+    {
+      "path": "103-finite-executable-core-exact/accepted__FinitePostDPExecutableBridge2039.ACCEPTED.sha256",
+      "sha": "17495a29f0bbeec52967364f174e75a05801f83c",
+      "size": 547
+    },
+    {
+      "path": "103-finite-executable-core-exact/accepted__FinitePostDPExecutableBridge2039.independent.kernel",
+      "sha": "9face4b1ca5ab12acf6aa96c6a11b6c0a3421c54",
+      "size": 239
+    },
+    {
+      "path": "103-finite-executable-core-exact/accepted__FinitePostDPExecutableBridge2039.lean",
+      "sha": "4748841066523c420bc95b591dcdfccc5eadc2f3",
+      "size": 8750
+    },
+    {
+      "path": "103-finite-executable-core-exact/accepted__FinitePostDPExecutableBridge2039.status.txt",
+      "sha": "6e846808f64f7e271d0231cd6ea327bebc928135",
+      "size": 23
+    },
+    {
+      "path": "103-finite-executable-core-exact/accepted__FinitePostDPExecutableBridge2039.strict.log",
+      "sha": "af797e2c03073821e6390a0b32e4b2d8d0be5983",
+      "size": 2249
+    },
+    {
+      "path": "103-finite-executable-core-exact/accepted__FinitePostDPExecutableTypeAudit2039.ACCEPTED.sha256",
+      "sha": "62f3115aba4962de00648a31035a01b420d9daf9",
+      "size": 562
+    },
+    {
+      "path": "103-finite-executable-core-exact/accepted__FinitePostDPExecutableTypeAudit2039.independent.kernel",
+      "sha": "1192a40aae6b3314ec6e140dcdec0f740e186b9d",
+      "size": 245
+    },
+    {
+      "path": "103-finite-executable-core-exact/accepted__FinitePostDPExecutableTypeAudit2039.lean",
+      "sha": "d75472a1f8c1b2c8bb61c3d5b2f7b4e285881625",
+      "size": 1990
+    },
+    {
+      "path": "103-finite-executable-core-exact/accepted__FinitePostDPExecutableTypeAudit2039.status.txt",
+      "sha": "6e846808f64f7e271d0231cd6ea327bebc928135",
+      "size": 23
+    },
+    {
+      "path": "103-finite-executable-core-exact/accepted__FinitePostDPExecutableTypeAudit2039.strict.log",
+      "sha": "07ab89df673f143b3579d26dfc7a6542c6509406",
+      "size": 8398
+    },
+    {
+      "path": "103-finite-executable-core-exact/accepted__RawEndpointAudit2039.log",
+      "sha": "c5bf7b84b481e840827d08aed5e1802710f3744c",
+      "size": 1911
+    },
+    {
+      "path": "103-finite-executable-core-exact/accepted__accepted-parents.relative.sha256",
+      "sha": "dd65a3bd6816e1ab364cc2450343cb7e35374876",
+      "size": 497
+    },
+    {
+      "path": "103-finite-executable-core-exact/accepted__resource-gate.txt",
+      "sha": "8d257bad0c094cf5fd97a560588b431101382196",
+      "size": 44
+    },
+    {
+      "path": "103-finite-executable-core-exact/source__EXECUTABLE-CORE-V7-SOURCE.sha256",
+      "sha": "4ac3dbedf2970901508b818ccbc5635916592fb9",
+      "size": 456
+    },
+    {
+      "path": "103-finite-executable-core-exact/source__FinitePostDPExecutableBridge2039-v7-bool-explicit.lean",
+      "sha": "4748841066523c420bc95b591dcdfccc5eadc2f3",
+      "size": 8750
+    },
+    {
+      "path": "103-finite-executable-core-exact/source__FinitePostDPExecutableTypeAudit2039-v3-priority-core.lean",
+      "sha": "d75472a1f8c1b2c8bb61c3d5b2f7b4e285881625",
+      "size": 1990
+    },
+    {
+      "path": "103-finite-executable-core-exact/source__RawEndpointAudit2039.lean",
+      "sha": "62e92904de8316519cbb38b291d67cdc0a97fdd9",
+      "size": 977
+    },
+    {
+      "path": "103-finite-executable-core-exact/source__RawEndpointAudit2039.log",
+      "sha": "c5bf7b84b481e840827d08aed5e1802710f3744c",
+      "size": 1911
+    },
+    {
+      "path": "103-finite-executable-core-exact/source__replay_finite_executable_core-v7-bool-explicit2039.sh",
+      "sha": "eeae8e4e399d786cb2bcd74330ff617459a2768a",
+      "size": 6322
+    },
+    {
+      "path": "104-actual-raw-physical-chart-metadata/ARCHIVE.txt",
+      "sha": "9b0a91f9e506e13132cc0c664416b4af63d895e6",
+      "size": 317
+    },
+    {
+      "path": "104-actual-raw-physical-chart-metadata/H3_Dot_ExactRawPhysicalCharts2039.zip",
+      "sha": "ae43c8b532fb115637122d1db7f0c8a04a7561c0",
+      "size": 8857
+    },
+    {
+      "path": "104-actual-raw-physical-chart-metadata/PHYSICAL-CHART-RAW-READ.txt",
+      "sha": "3204216117706dff8c6fa32c93764a0b002409f8",
+      "size": 446
+    },
+    {
+      "path": "104-actual-raw-physical-chart-metadata/RawJoinedTargets.lean",
+      "sha": "c4b165cf71ea180357656d4cee17b6b275aac86b",
+      "size": 596
+    },
+    {
+      "path": "104-actual-raw-physical-chart-metadata/ReadPendingChartTypesOnly.sh",
+      "sha": "412eaafdbc104dad07b85940a2fcfea39da216a6",
+      "size": 1101
+    },
+    {
+      "path": "104-actual-raw-physical-chart-metadata/SHA256SUMS",
+      "sha": "18693d0c8ef8fa1be25424f5ee3a301407267582",
+      "size": 376
+    },
+    {
+      "path": "105-fa-uniform-chart-transfer-source-only/ARCHIVE.txt",
+      "sha": "d8a744686b31ecef7e0050b4685d3bf971a25dfd",
+      "size": 370
+    },
+    {
+      "path": "105-fa-uniform-chart-transfer-source-only/FAV24GenericSeatPartition2039.lean",
+      "sha": "8babcce61b860ed9673a3b16637b3c5972c5bc90",
+      "size": 2691
+    },
+    {
+      "path": "105-fa-uniform-chart-transfer-source-only/FAV24SymbolicChart2039.lean",
+      "sha": "668a709a8c0c859cb96e3010832429fef9e4e6c5",
+      "size": 3021
+    },
+    {
+      "path": "105-fa-uniform-chart-transfer-source-only/FAV24SymbolicChartData2039.lean",
+      "sha": "896b06739a781072753b991659fffa4b0ef989e4",
+      "size": 11017
+    },
+    {
+      "path": "105-fa-uniform-chart-transfer-source-only/FAV24SymbolicGlobalCoefficient2039.lean",
+      "sha": "351dc11661cc2deb164c5104612fcb6317e262f0",
+      "size": 7020
+    },
+    {
+      "path": "105-fa-uniform-chart-transfer-source-only/FAV24SymbolicLocalCoefficient2039.lean",
+      "sha": "448eabb96e92e4856e8d97f6b3491c1a3b89dd4f",
+      "size": 6191
+    },
+    {
+      "path": "105-fa-uniform-chart-transfer-source-only/FAV24SymbolicPacketPartition2039.lean",
+      "sha": "472f0b8848453b0c830da901e682c46dcb5237ee",
+      "size": 7487
+    },
+    {
+      "path": "105-fa-uniform-chart-transfer-source-only/FAV24SymbolicRates2039.lean",
+      "sha": "c5dc3bb8d6a62484e5fe81d8ee6b4e8a568adee2",
+      "size": 6919
+    },
+    {
+      "path": "105-fa-uniform-chart-transfer-source-only/FAV24SymbolicTransfer2039.lean",
+      "sha": "6e7b88602e88e15e19df0596b47f59fe059e1883",
+      "size": 6917
+    },
+    {
+      "path": "105-fa-uniform-chart-transfer-source-only/FAV24UniformLocalMain2039.lean",
+      "sha": "e3a7359f3d6036a8780359c57d9627ba54d98551",
+      "size": 3937
+    },
+    {
+      "path": "105-fa-uniform-chart-transfer-source-only/FAV24UniformLocalTail2039.lean",
+      "sha": "93b4a7a30602222ef72d17d14c7bb603f3e35352",
+      "size": 6870
+    },
+    {
+      "path": "105-fa-uniform-chart-transfer-source-only/FAV24UniformPacketRates2039.lean",
+      "sha": "5d069d5e9f6e91b8596c91e40f321d531d97f4c6",
+      "size": 3431
+    },
+    {
+      "path": "105-fa-uniform-chart-transfer-source-only/H3_Dot_FA_UniformPhysicalChartTransfer_SOURCE_ONLY_1442UTC.zip",
+      "sha": "ee3137af00c85a7e818149490cc8d5c32df137cd",
+      "size": 22809
+    },
+    {
+      "path": "105-fa-uniform-chart-transfer-source-only/SHA256SUMS",
+      "sha": "346e11f3d1a813408497a66dbc6f2f24ac9dfa51",
+      "size": 1168
+    },
+    {
+      "path": "105-fa-uniform-chart-transfer-source-only/STATUS.md",
+      "sha": "0fdac7dd51739afb83b22e54ecdd90e5bc3d1448",
+      "size": 719
+    },
+    {
+      "path": "106-qr-low49-actual-exact-peak/ARCHIVE.txt",
+      "sha": "82f2aea4a951a4fbe93b37d61404d3704da5920b",
+      "size": 485
+    },
+    {
+      "path": "106-qr-low49-actual-exact-peak/FA-QR-596-literal-gates-summary.json",
+      "sha": "e16cc98026f60afbbd260480267a7517122e18ee",
+      "size": 114
+    },
+    {
+      "path": "106-qr-low49-actual-exact-peak/QR-596-BANKFREE-WEAK49-LIVE-LOWER.md",
+      "sha": "b1c6d6f05d4af7926f0684c11e154b631b1adc43",
+      "size": 7158
+    },
+    {
+      "path": "106-qr-low49-actual-exact-peak/QR596-B3-REDUNDANCY-ADDENDUM.md",
+      "sha": "1898c50eae051ea944741dd68e2558d9bdd90671",
+      "size": 1804
+    },
+    {
+      "path": "106-qr-low49-actual-exact-peak/QRLiveLoss49AtActualPeakV4_2039.checksums",
+      "sha": "01339279e48420fb03bf563d2e6b3e10a26b0485",
+      "size": 645
+    },
+    {
+      "path": "106-qr-low49-actual-exact-peak/QRLiveLoss49AtActualPeakV4_2039.kernel.exit",
+      "sha": "9200c2a7b292d47e4d2ba23a1c10b8bb334331c9",
+      "size": 7
+    },
+    {
+      "path": "106-qr-low49-actual-exact-peak/QRLiveLoss49AtActualPeakV4_2039.kernel.log",
+      "sha": "5294c5f5910461a06b66edd1a26ecc75d0b15780",
+      "size": 237
+    },
+    {
+      "path": "106-qr-low49-actual-exact-peak/QRLiveLoss49AtActualPeakV4_2039.lean",
+      "sha": "64b068c6e67f0237ae1f49f68daaf2ff2e5af744",
+      "size": 7134
+    },
+    {
+      "path": "106-qr-low49-actual-exact-peak/QRLiveLoss49AtActualPeakV4_2039.strict.exit",
+      "sha": "9200c2a7b292d47e4d2ba23a1c10b8bb334331c9",
+      "size": 7
+    },
+    {
+      "path": "106-qr-low49-actual-exact-peak/QRLiveLoss49AtActualPeakV4_2039.strict.log",
+      "sha": "f9124a5e96986374bbfb4bb05285e0dd25fe93d7",
+      "size": 530
+    },
+    {
+      "path": "106-qr-low49-actual-exact-peak/QRLoss49FromOriginalMxV4_2039.checksums",
+      "sha": "fcf66121991c9a5bde27dc5fb54b08a594ccb15c",
+      "size": 633
+    },
+    {
+      "path": "106-qr-low49-actual-exact-peak/QRLoss49FromOriginalMxV4_2039.kernel.exit",
+      "sha": "9200c2a7b292d47e4d2ba23a1c10b8bb334331c9",
+      "size": 7
+    },
+    {
+      "path": "106-qr-low49-actual-exact-peak/QRLoss49FromOriginalMxV4_2039.kernel.log",
+      "sha": "10c2fce3f0d23f3c549f91cfc09959dc628c04e2",
+      "size": 233
+    },
+    {
+      "path": "106-qr-low49-actual-exact-peak/QRLoss49FromOriginalMxV4_2039.lean",
+      "sha": "8f4e1946dc6685e5abd092df097adfe0a304d899",
+      "size": 3183
+    },
+    {
+      "path": "106-qr-low49-actual-exact-peak/QRLoss49FromOriginalMxV4_2039.strict.exit",
+      "sha": "9200c2a7b292d47e4d2ba23a1c10b8bb334331c9",
+      "size": 7
+    },
+    {
+      "path": "106-qr-low49-actual-exact-peak/QRLoss49FromOriginalMxV4_2039.strict.log",
+      "sha": "9a55370dbacaf04054b3f5c36a96ed356b886a8c",
+      "size": 524
+    },
+    {
+      "path": "106-qr-low49-actual-exact-peak/QRLow49-V4-ACCEPTED.sha256",
+      "sha": "22365cceb19443536d27439824d29bcae1381708",
+      "size": 391
+    },
+    {
+      "path": "106-qr-low49-actual-exact-peak/QRLow49Types2039.checksums",
+      "sha": "63d99cefc41782de5e32f37c61b26fd24ff66449",
+      "size": 493
+    },
+    {
+      "path": "106-qr-low49-actual-exact-peak/QRLow49Types2039.lean",
+      "sha": "614189602ed93574f54e6ed9b897dcebda2ff5c5",
+      "size": 295
+    },
+    {
+      "path": "106-qr-low49-actual-exact-peak/README.md",
+      "sha": "5428bc082609ded9593fd9fb5abd33fb300fbd45",
+      "size": 445
+    },
+    {
+      "path": "106-qr-low49-actual-exact-peak/SHA256SUMS",
+      "sha": "1f268cb5d955c789a74f1fcbbd8004a17658d0c2",
+      "size": 2655
+    },
+    {
+      "path": "106-qr-low49-actual-exact-peak/resource-gate.txt",
+      "sha": "c9ddcf7c48badb353f8d15e7b370aec3f616163a",
+      "size": 43
+    },
+    {
+      "path": "106-qr-low49-actual-exact-peak/run_qr_low49_replayV4_2039.sh",
+      "sha": "262767b73729c63276b71ed24b0aa5b3d8636019",
+      "size": 3749
+    },
+    {
+      "path": "106-qr-low49-actual-exact-peak/type.exit",
+      "sha": "9200c2a7b292d47e4d2ba23a1c10b8bb334331c9",
+      "size": 7
+    },
+    {
+      "path": "106-qr-low49-actual-exact-peak/type.kernel.exit",
+      "sha": "9200c2a7b292d47e4d2ba23a1c10b8bb334331c9",
+      "size": 7
+    },
+    {
+      "path": "106-qr-low49-actual-exact-peak/type.kernel.log",
+      "sha": "9d1603b55f83194b807bece6195f6f80b9d06da1",
+      "size": 207
+    },
+    {
+      "path": "106-qr-low49-actual-exact-peak/type.log",
+      "sha": "9b8fd6f3e1557c2c183bd3be74a4e19a79bca64c",
+      "size": 5614
+    },
+    {
+      "path": "107-fa-uniform-symbolic-receiver-source/ARCHIVE.txt",
+      "sha": "02b10e42e50411b540f69f70e486734ac22e92f1",
+      "size": 386
+    },
+    {
+      "path": "107-fa-uniform-symbolic-receiver-source/FAV24SymbolicReceiver2039.lean",
+      "sha": "93fe4f5b05429df266230e79464c1eafd52e1c99",
+      "size": 6705
+    },
+    {
+      "path": "107-fa-uniform-symbolic-receiver-source/H3_Dot_FA_UniformSymbolicReceiver_SOURCE_ONLY_1445UTC.zip",
+      "sha": "1178a2fe9564c4bac7e8e51bf9bd08c86b153743",
+      "size": 3259
+    },
+    {
+      "path": "107-fa-uniform-symbolic-receiver-source/SHA256SUMS",
+      "sha": "e872f02da8b4c832160cb20a1ae8a92f45d103ab",
+      "size": 173
+    },
+    {
+      "path": "107-fa-uniform-symbolic-receiver-source/STATUS.md",
+      "sha": "a28a89ad30e403a9b004472861781de9b9aa5f6b",
+      "size": 434
+    },
+    {
+      "path": "108-fb-physical-chart-structural-source-addenda/ARCHIVE.txt",
+      "sha": "715c72b4c70f8ed0191c79c1620d59d75bac9a0b",
+      "size": 461
+    },
+    {
+      "path": "108-fb-physical-chart-structural-source-addenda/FB-FOUR-PACKED-REGENERATION-2039.txt",
+      "sha": "c565b9cda3a669beaf836ff67629919afd52570a",
+      "size": 3496
+    },
+    {
+      "path": "108-fb-physical-chart-structural-source-addenda/FB-FourPackedInverse-SourceOnly-Ledger.json",
+      "sha": "12890facee3e459a79b647c207e03143877e3216",
+      "size": 13751
+    },
+    {
+      "path": "108-fb-physical-chart-structural-source-addenda/FB-PhysicalChart-StructuralAddenda-SourceOnly-2039.zip",
+      "sha": "cb960daf8f0af82da29f7786e977d78008820c08",
+      "size": 26179
+    },
+    {
+      "path": "108-fb-physical-chart-structural-source-addenda/FB-PhysicalChart-StructuralAddenda-SourceOnly-SHA256.json",
+      "sha": "d040bdfb1e2b7ab2763f37aa672bc4dbc24f65b4",
+      "size": 1958
+    },
+    {
+      "path": "108-fb-physical-chart-structural-source-addenda/FBFullPrivateExtensionV2.lean",
+      "sha": "41911f022a65836169cd220a8e1f299f420060c2",
+      "size": 2626
+    },
+    {
+      "path": "108-fb-physical-chart-structural-source-addenda/FBGlobalSlopeAssemblyV2.lean",
+      "sha": "f899760f9dd8aa9c84782a4b852469de893e649d",
+      "size": 4286
+    },
+    {
+      "path": "108-fb-physical-chart-structural-source-addenda/FBLocalLabelEmbedding.lean",
+      "sha": "fa1fe69699684ad4f15d708a1728bbbcc09a9a82",
+      "size": 1743
+    },
+    {
+      "path": "108-fb-physical-chart-structural-source-addenda/FBMarkedSingletonPartitions.lean",
+      "sha": "7dd6c31abceef0fd2ba1abaaef9927ae57031113",
+      "size": 4487
+    },
+    {
+      "path": "108-fb-physical-chart-structural-source-addenda/FBPhysicalDirectionSumV2.lean",
+      "sha": "ba551e8db683db18ee2f42e0b427ad23eb3514b2",
+      "size": 4421
+    },
+    {
+      "path": "108-fb-physical-chart-structural-source-addenda/FBPhysicalDirectionSupportV2.lean",
+      "sha": "594c182e45e3178349dd6ccecea952619df5e646",
+      "size": 5714
+    },
+    {
+      "path": "108-fb-physical-chart-structural-source-addenda/FBPhysicalDirectionValueV2.lean",
+      "sha": "5ca2e630759b46160fca4c246c0ef23c611815c5",
+      "size": 3206
+    },
+    {
+      "path": "108-fb-physical-chart-structural-source-addenda/FBRecordDensityFromFrame.lean",
+      "sha": "26a80720090cef4722c4108095c8ec3295fc03d6",
+      "size": 3622
+    },
+    {
+      "path": "108-fb-physical-chart-structural-source-addenda/LIBRARY-READBACK-2344.log",
+      "sha": "448357e3a4669bbe981b1fc84a23ff2f053c1ceb",
+      "size": 351
+    },
+    {
+      "path": "108-fb-physical-chart-structural-source-addenda/LIBRARY-READBACK-2344.sha256",
+      "sha": "d11fa89c3a2a156a3bf2b842d8bfc4eedad6fefe",
+      "size": 785
+    },
+    {
+      "path": "108-fb-physical-chart-structural-source-addenda/LOCAL-DUPLICATE-CUSTODY-CLEANUP-2346.txt",
+      "sha": "e443e90cfa24b449611ec938d76b6625f327bcf8",
+      "size": 1022
+    },
+    {
+      "path": "108-fb-physical-chart-structural-source-addenda/V24-MARKED-SENDER-SINGLETON-ACTUAL-TRANSFER.md",
+      "sha": "2730de429e1588f1c5adc3de0036b634e657bfa1",
+      "size": 8438
+    },
+    {
+      "path": "108-fb-physical-chart-structural-source-addenda/V24-MARKED-SINGLETON-PARTITION-ADDENDUM.md",
+      "sha": "e7533356f171b4d01eb364712e96db5403d13d37",
+      "size": 2245
+    },
+    {
+      "path": "108-fb-physical-chart-structural-source-addenda/gen_fb_four_packed_inverse.py",
+      "sha": "3176e9189b45de13e6540aeb1022be176d917fb6",
+      "size": 4480
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/ARCHIVE.txt",
+      "sha": "fd3abbd34d8ea7505ed70c18f205b92355ae1803",
+      "size": 481
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/CheckFA1335LocalPhysicalData2039.PASS",
+      "sha": "024b7370cf3d15dba5f5cc216c6b08000dfce362",
+      "size": 312
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/CheckFA1335LocalPhysicalData2039.lean",
+      "sha": "9e620d5edc157cd4c252163f219b29ccf08122df",
+      "size": 485
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/CheckFA1335LocalPhysicalData2039.log",
+      "sha": "ce34bd780b24a4b27cb26170f0554d9425b3fa07",
+      "size": 1687
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/CheckFA1335LocalPhysicalData2039.stats",
+      "sha": "241eaefccaf34b1a3918b34d08cf09b93ffd980f",
+      "size": 92
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/CheckFA1335ReceiverRowsData2039.PASS",
+      "sha": "1f0dbaa48241f3a806c5a24338bd9ffddfe99486",
+      "size": 309
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/CheckFA1335ReceiverRowsData2039.lean",
+      "sha": "a6fe49caffce88d3499a858c874df32dce0def87",
+      "size": 494
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/CheckFA1335ReceiverRowsData2039.log",
+      "sha": "250f1980ffee2f3d18792234388f0c77d903b0c4",
+      "size": 2370
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/CheckFA1335ReceiverRowsData2039.stats",
+      "sha": "f123ce268b1e406c4d6f7f269e9958bbaa1c4462",
+      "size": 91
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/CheckFA1335ReceiverRowsLiteral2039.PASS",
+      "sha": "3a03f6013d0797dab9ff0eee0247939256059ce5",
+      "size": 318
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/CheckFA1335ReceiverRowsLiteral2039.lean",
+      "sha": "5dff32a33ec9894bd837bae6e72a1018d2cd739b",
+      "size": 227
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/CheckFA1335ReceiverRowsLiteral2039.log",
+      "sha": "d14edd60828b8b535710e257d0a4253beb6bb1bd",
+      "size": 759
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/CheckFA1335ReceiverRowsLiteral2039.stats",
+      "sha": "c33b1f2763d7bb3508317b48011317023aedae09",
+      "size": 92
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/CheckFA1335ReceiverTransferIndices2039.PASS",
+      "sha": "0734715a1d285ae39015a832b699205f224d270c",
+      "size": 330
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/CheckFA1335ReceiverTransferIndices2039.lean",
+      "sha": "7526394aac4d3bbbbeaa7eb8bae6c4ddddc5095e",
+      "size": 393
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/CheckFA1335ReceiverTransferIndices2039.log",
+      "sha": "d76cd0dd03c021684090127d590f3a613a31e73a",
+      "size": 2117
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/CheckFA1335ReceiverTransferIndices2039.stats",
+      "sha": "74f8ba5a050aa7940e8d2e71015441a0e94d2e86",
+      "size": 92
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/FA1335LocalPhysicalData2039.K.log",
+      "sha": "c4cc2789d06f2d7facc4dced8980667d4a3c2d5d",
+      "size": 38
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/FA1335LocalPhysicalData2039.K.stats",
+      "sha": "c92f63a1469d84d6eb3641ff3763835aa065c481",
+      "size": 99
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/FA1335LocalPhysicalData2039.PASS",
+      "sha": "7632e3dd9a4dd62d5e84a785c19e81db2632d9c9",
+      "size": 613
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/FA1335LocalPhysicalData2039.lean",
+      "sha": "448c5a98b7eec2823a4497f449185ae999290e15",
+      "size": 3253
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/FA1335LocalPhysicalData2039.strict.log",
+      "sha": "9df80fcde0599419b17d0cd4e123196de74d903e",
+      "size": 903
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/FA1335LocalPhysicalData2039.strict.stats",
+      "sha": "43bb641cc94bbcd46b88a1971d971bddd423c2a8",
+      "size": 184
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/FA1335ReceiverRawRows2039.K.log",
+      "sha": "6018fee5e4e548be180c342ec9ba3b79e30bfd77",
+      "size": 36
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/FA1335ReceiverRawRows2039.K.stats",
+      "sha": "6ebf5eda4d0cd83755809434d9d35be7b07f226d",
+      "size": 99
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/FA1335ReceiverRawRows2039.PASS",
+      "sha": "4ed526c5de91ae02abed4668f4d4576c018f7b09",
+      "size": 601
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/FA1335ReceiverRawRows2039.strict.log",
+      "sha": "246fe9a89430ecdc2d53d11d9c8a0fee5dd80a60",
+      "size": 562
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/FA1335ReceiverRawRows2039.strict.stats",
+      "sha": "10b165939bee8a6ecaea8aef8b37ffe624d0ba5e",
+      "size": 93
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/FA1335ReceiverRowsData2039.K.log",
+      "sha": "db06e86e48772a0e6c79afc24ed4a8edcf3cff5c",
+      "size": 37
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/FA1335ReceiverRowsData2039.K.stats",
+      "sha": "c85d5b37795c00418344635a91f14d1a4af2f8df",
+      "size": 100
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/FA1335ReceiverRowsData2039.PASS",
+      "sha": "feea4632946de8ea15777b4eef69926646331be8",
+      "size": 607
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/FA1335ReceiverRowsData2039.lean",
+      "sha": "662b9001f43d6781bb9d8293e8de2e4ac4a61aa3",
+      "size": 1417
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/FA1335ReceiverRowsData2039.strict.log",
+      "sha": "ce2d16c6e8b5be4d1aaa52aeceff2b077e5994c3",
+      "size": 797
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/FA1335ReceiverRowsData2039.strict.stats",
+      "sha": "18682b789ef1b25639c663ed8c163a269700667e",
+      "size": 93
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/FA1335ReceiverRowsLiteral2039.K.log",
+      "sha": "5997b6af46ba0f462bc7812474238db93f335a6b",
+      "size": 40
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/FA1335ReceiverRowsLiteral2039.K.stats",
+      "sha": "89c5743970278f44194bad16b00e20b75f18063b",
+      "size": 100
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/FA1335ReceiverRowsLiteral2039.PASS",
+      "sha": "f5db91544e19a1a82c7c05731e3cd311f5b20f54",
+      "size": 625
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/FA1335ReceiverRowsLiteral2039.lean",
+      "sha": "9e59fb00338b8a3d5f448ab03f777ea11a70b284",
+      "size": 1137
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/FA1335ReceiverRowsLiteral2039.strict.log",
+      "sha": "156c72f9b4fac27fefc8dc8000e899b978a14d73",
+      "size": 244
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/FA1335ReceiverRowsLiteral2039.strict.stats",
+      "sha": "bd1e62b077602fb460c9782e52f027a7f777e308",
+      "size": 93
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/FA1335ReceiverTransferIndices2039.K.log",
+      "sha": "59ab96986205e113c1612c20dedbb0be7c5fa423",
+      "size": 44
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/FA1335ReceiverTransferIndices2039.K.stats",
+      "sha": "768f26a9446ec734ff050d749acd7632a613e969",
+      "size": 100
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/FA1335ReceiverTransferIndices2039.PASS",
+      "sha": "f5b7166e814bfd87536b420690daecc7a81cbf19",
+      "size": 649
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/FA1335ReceiverTransferIndices2039.lean",
+      "sha": "bd6c536a13b1005522d8b89cf20d3063be6d578c",
+      "size": 1692
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/FA1335ReceiverTransferIndices2039.strict.log",
+      "sha": "298d74bb57972d829317bbe1ea47ca40c12709a2",
+      "size": 599
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/FA1335ReceiverTransferIndices2039.strict.stats",
+      "sha": "c26aec4f8e5ce54c600f4e5b11238acad3831219",
+      "size": 93
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/SHA256SUMS",
+      "sha": "22134d3b48b907b8f30dc0ed45bd048a0a3cdbff",
+      "size": 5653
+    },
+    {
+      "path": "109-fa1335-actual-receiver-indices/STATUS.md",
+      "sha": "bb8e199c406ba1d28bd9a7069d0f8dc062a44ce8",
+      "size": 1778
+    },
+    {
+      "path": "110-fa-receiver-recipes-lint-source-correction/ARCHIVE.txt",
+      "sha": "575d803813f3981454acb05102326693a61473e0",
+      "size": 348
+    },
+    {
+      "path": "110-fa-receiver-recipes-lint-source-correction/FA1335ActualReceiver2039.lean",
+      "sha": "d8c398d7d5891036ba92c13daf20c63dfa7a51e1",
+      "size": 8232
+    },
+    {
+      "path": "110-fa-receiver-recipes-lint-source-correction/FA1335ReceiverMarks2039.lean",
+      "sha": "a56f8be9d92bc78ab328afe429498a409d888c76",
+      "size": 6542
+    },
+    {
+      "path": "110-fa-receiver-recipes-lint-source-correction/FA1335ReceiverRowsRecipes2039.strict.log",
+      "sha": "30a91f306308610080df3133d0c5270e43936d74",
+      "size": 1129
+    },
+    {
+      "path": "110-fa-receiver-recipes-lint-source-correction/FA1335ReceiverRowsRecipes2039.strict.stats",
+      "sha": "533f09af90c16d9fe95a2dcc6d4fe7493598773f",
+      "size": 92
+    },
+    {
+      "path": "110-fa-receiver-recipes-lint-source-correction/H3_Dot_FA1335_ReceiverRecipeLintCorrection_SOURCE_ONLY_1449UTC.zip",
+      "sha": "e42345c71574690597809547ea9c3b04d864fb67",
+      "size": 13469
+    },
+    {
+      "path": "110-fa-receiver-recipes-lint-source-correction/SHA256SUMS",
+      "sha": "81799fba0cba53d7be7bc5503ad6e13c11401bfd",
+      "size": 708
+    },
+    {
+      "path": "110-fa-receiver-recipes-lint-source-correction/STATUS.md",
+      "sha": "a898f336c42341f34d6f6d9789e193dcc0775950",
+      "size": 347
+    },
+    {
+      "path": "111-fb-balanced-row-counts-exact/ARCHIVE.txt",
+      "sha": "dcf4a8e30d55e0a3b446b510efbfbc2da875c09a",
+      "size": 371
+    },
+    {
+      "path": "111-fb-balanced-row-counts-exact/BALANCED-ROW-COUNTS-FINAL-PASS.txt",
+      "sha": "d9b7bcd89cb914353d2c9f219787bedce9e7a456",
+      "size": 665
+    },
+    {
+      "path": "111-fb-balanced-row-counts-exact/FBBalancedRowCounts.attempt1.lean.txt",
+      "sha": "c3c86ddbb26da7b0106eb0af721878010764d0d9",
+      "size": 5855
+    },
+    {
+      "path": "111-fb-balanced-row-counts-exact/FBBalancedRowCounts.attempt1.log",
+      "sha": "89704dbf3862b3c72c882297b9b9ec613b9e5994",
+      "size": 1336
+    },
+    {
+      "path": "111-fb-balanced-row-counts-exact/FBBalancedRowCounts.attempt1.stats",
+      "sha": "cc22d5bdf9ad76806522f2d2a6029236b96bd8b6",
+      "size": 406
+    },
+    {
+      "path": "111-fb-balanced-row-counts-exact/FBBalancedRowCounts.kernel.log",
+      "sha": "402498cd23f1b02034d7ef351b7da7a9a73d63c0",
+      "size": 30
+    },
+    {
+      "path": "111-fb-balanced-row-counts-exact/FBBalancedRowCounts.kernel.stats",
+      "sha": "10ef587d25f03f91f78868d2285d90461d86b34e",
+      "size": 151
+    },
+    {
+      "path": "111-fb-balanced-row-counts-exact/FBBalancedRowCounts.lean",
+      "sha": "181d22e334e215a895e08ebcd0f021a1b762392b",
+      "size": 6098
+    },
+    {
+      "path": "111-fb-balanced-row-counts-exact/FBBalancedRowCounts.strict.log",
+      "sha": "35571b0819ec53d238fceb52dcb338b4a8d4acf3",
+      "size": 800
+    },
+    {
+      "path": "111-fb-balanced-row-counts-exact/FBBalancedRowCounts.strict.stats",
+      "sha": "1332e04c5762bf7fec43879762725bee2e1cd161",
+      "size": 406
+    },
+    {
+      "path": "111-fb-balanced-row-counts-exact/FBBalancedRowCountsType.lean",
+      "sha": "d64aa783d03faeb9c85baae0a58366d6df90ab27",
+      "size": 1661
+    },
+    {
+      "path": "111-fb-balanced-row-counts-exact/FBBalancedRowCountsType.type.log",
+      "sha": "d3c592f382e5e5b4fa827113dea7ec21a01a04a8",
+      "size": 1905
+    },
+    {
+      "path": "111-fb-balanced-row-counts-exact/FBBalancedRowCountsType.type.stats",
+      "sha": "9a11b0134c49a3c45dd22db358d72e0ad73a8c6b",
+      "size": 374
+    },
+    {
+      "path": "111-fb-balanced-row-counts-exact/H3_Dot_FBBalancedRowCounts2039.zip",
+      "sha": "a81c491724d79bfeb0911b295071b5338ee83512",
+      "size": 127753
+    },
+    {
+      "path": "111-fb-balanced-row-counts-exact/RunBalancedHallAndActualBatch.py",
+      "sha": "9d7f105dddd21646df98cc78e4ad61cd28475197",
+      "size": 4433
+    },
+    {
+      "path": "111-fb-balanced-row-counts-exact/SHA256SUMS",
+      "sha": "bf7e47ac4b787204f972a8f04e82df27ac5f831d",
+      "size": 1374
+    },
+    {
+      "path": "112-fb-packed-original-inverse57/ARCHIVE.txt",
+      "sha": "1ff1aeffa0ed642269cf8f2035dd3aec8f1ef378",
+      "size": 477
+    },
+    {
+      "path": "112-fb-packed-original-inverse57/FB-FOUR-PACKED-REGENERATION-2039.txt",
+      "sha": "c565b9cda3a669beaf836ff67629919afd52570a",
+      "size": 3496
+    },
+    {
+      "path": "112-fb-packed-original-inverse57/FB-FourPackedInverse-SourceOnly-Ledger.json",
+      "sha": "12890facee3e459a79b647c207e03143877e3216",
+      "size": 13751
+    },
+    {
+      "path": "112-fb-packed-original-inverse57/FB-PackedInverse57-Verified-2039-SHA256.json",
+      "sha": "9c897127393da00064b7f7ac2dca237ff67f43da",
+      "size": 4550
+    },
+    {
+      "path": "112-fb-packed-original-inverse57/FB-PackedInverse57-Verified-2039.zip",
+      "sha": "845b0182a7e9ea1df2c3ca2010d4a1ae273528d7",
+      "size": 274037
+    },
+    {
+      "path": "112-fb-packed-original-inverse57/FBInvPackedae1cf18e40bfd7b4442e.kernel.log",
+      "sha": "59dcca15dba21998835de4a6cc05b83794f68c09",
+      "size": 42
+    },
+    {
+      "path": "112-fb-packed-original-inverse57/FBInvPackedae1cf18e40bfd7b4442e.kernel.stats",
+      "sha": "1b8da2cc4918312172f89680dc44f7d205e52b0a",
+      "size": 103
+    },
+    {
+      "path": "112-fb-packed-original-inverse57/FBInvPackedae1cf18e40bfd7b4442e.strict.log",
+      "sha": "64d2480ebe0966d134a6bf1806e3c8efb9efbd72",
+      "size": 131
+    },
+    {
+      "path": "112-fb-packed-original-inverse57/FBInvPackedae1cf18e40bfd7b4442e.strict.stats",
+      "sha": "d1abbed119cb312707af0b58dcc626eb495016ef",
+      "size": 370
+    },
+    {
+      "path": "112-fb-packed-original-inverse57/FBInvPackedae1cf18e40bfd7b4442e.type.log",
+      "sha": "a26458cc005e6c29864f8509014dec1577934ebf",
+      "size": 389
+    },
+    {
+      "path": "112-fb-packed-original-inverse57/FBInvPackedae1cf18e40bfd7b4442e.type.stats",
+      "sha": "0311619e4c2887428a74c1bfb3280f10177a78b9",
+      "size": 327
+    },
+    {
+      "path": "112-fb-packed-original-inverse57/FBInvPackedae1cf18e40bfd7b4442eType.lean",
+      "sha": "4e5bdca68eed7f072543e171d72f6ccd4768a6fe",
+      "size": 197
+    },
+    {
+      "path": "112-fb-packed-original-inverse57/FBPackedInverseRowsV2.kernel.log",
+      "sha": "3808c4f52b2200d03f8cb4e9cde2c9d15a0b5dc4",
+      "size": 32
+    },
+    {
+      "path": "112-fb-packed-original-inverse57/FBPackedInverseRowsV2.kernel.stats",
+      "sha": "9edf3568f199c08fd6e711b2c53576bd1a17b28a",
+      "size": 93
+    },
+    {
+      "path": "112-fb-packed-original-inverse57/FBPackedInverseRowsV2.lean",
+      "sha": "071a5dcb4fd3f5f266dced26687a0d0fff083ab0",
+      "size": 1579
+    },
+    {
+      "path": "112-fb-packed-original-inverse57/FBPackedInverseRowsV2.strict.log",
+      "sha": "0ca573645df4d6c6252bbaf5629158d48ca312e0",
+      "size": 116
+    },
+    {
+      "path": "112-fb-packed-original-inverse57/FBPackedInverseRowsV2.strict.stats",
+      "sha": "ff764ccc9c59029a63de9c656029819f883fbbca",
+      "size": 350
+    },
+    {
+      "path": "112-fb-packed-original-inverse57/FBPackedInverseRowsV2.type.log",
+      "sha": "0a28e531608d37bf7f3604fa38dfb9c699652d24",
+      "size": 1056
+    },
+    {
+      "path": "112-fb-packed-original-inverse57/FBPackedInverseRowsV2.type.stats",
+      "sha": "9b8ca64802f00c0e411cb13b4b9bb0f9c1f3c521",
+      "size": 317
+    },
+    {
+      "path": "112-fb-packed-original-inverse57/FBPackedInverseRowsV2Type.lean",
+      "sha": "d1c22961490407a5ac1d89ad63cfc623c380500d",
+      "size": 161
+    },
+    {
+      "path": "112-fb-packed-original-inverse57/FBSpreadPackedDigitsV2.kernel.log",
+      "sha": "705587c39c4248e2f922fe1b9f4b3e8958006543",
+      "size": 33
+    },
+    {
+      "path": "112-fb-packed-original-inverse57/FBSpreadPackedDigitsV2.kernel.stats",
+      "sha": "428f53d40b8d91b4e760e8e566c46fffb465951e",
+      "size": 94
+    },
+    {
+      "path": "112-fb-packed-original-inverse57/FBSpreadPackedDigitsV2.lean",
+      "sha": "130be7640806b1eaaa282ddaa79ae7bd380b254c",
+      "size": 1877
+    },
+    {
+      "path": "112-fb-packed-original-inverse57/FBSpreadPackedDigitsV2.strict.log",
+      "sha": "ebc4d86ba23451c136db9777c98b8d8290002b67",
+      "size": 219
+    },
+    {
+      "path": "112-fb-packed-original-inverse57/FBSpreadPackedDigitsV2.strict.stats",
+      "sha": "ca775fdf753a716ef13d4479daab43bd15d06c32",
+      "size": 352
+    },
+    {
+      "path": "112-fb-packed-original-inverse57/FBSpreadPackedDigitsV2.type.log",
+      "sha": "5c7fec32f0d0a70c20fe85ec631e2873a275ab2d",
+      "size": 637
+    },
+    {
+      "path": "112-fb-packed-original-inverse57/FBSpreadPackedDigitsV2.type.stats",
+      "sha": "13c3aa8d1745f68d82ff4c3bfe7f0ca07868fddf",
+      "size": 318
+    },
+    {
+      "path": "112-fb-packed-original-inverse57/FBSpreadPackedDigitsV2Type.lean",
+      "sha": "4e2cde646bdbe4531624c305d766060447589cf4",
+      "size": 268
+    },
+    {
+      "path": "112-fb-packed-original-inverse57/LIBRARY-READBACK-2348.log",
+      "sha": "d87f7c4e805dbec5042c243c5083edee1b2ccb10",
+      "size": 121
+    },
+    {
+      "path": "112-fb-packed-original-inverse57/LIBRARY-READBACK-2348.sha256",
+      "sha": "9183bdb27f93cbc4da789285a2558c4d69cc01ea",
+      "size": 245
+    },
+    {
+      "path": "112-fb-packed-original-inverse57/gen_fb_four_packed_inverse.py",
+      "sha": "3176e9189b45de13e6540aeb1022be176d917fb6",
+      "size": 4480
+    },
+    {
+      "path": "112-fb-packed-original-inverse57/run_fb_small_exact_v3.py",
+      "sha": "34b8c8ed26d9b0ee73b0aa0df3996f72cf2928d7",
+      "size": 1937
+    },
+    {
+      "path": "113-flexible-v4-exact-instance-delta-source/ARCHIVE.txt",
+      "sha": "f6004178cb1f4b7a2170c279b7058d3ec25a6e11",
+      "size": 406
+    },
+    {
+      "path": "113-flexible-v4-exact-instance-delta-source/BuildSelectedFlexibleV42039.lean",
+      "sha": "121040ae317bf2c4ef9771e543c1536b20d18fd1",
+      "size": 12722
+    },
+    {
+      "path": "113-flexible-v4-exact-instance-delta-source/FiniteV4GeometryFromOrbit2039V3.lean",
+      "sha": "5bb6d86f2ffbc71cbfb29014b63df590d795f7be",
+      "size": 4550
+    },
+    {
+      "path": "113-flexible-v4-exact-instance-delta-source/H3_Dot_FlexibleV4Selected2039_v3_source_delta.zip",
+      "sha": "8cbe1da3212222ae0d186dc5d5687af65db4a086",
+      "size": 35613
+    },
+    {
+      "path": "113-flexible-v4-exact-instance-delta-source/MANIFEST.sha256",
+      "sha": "408ded19243589c2ce880eb9a347aec093cfae90",
+      "size": 1347
+    },
+    {
+      "path": "113-flexible-v4-exact-instance-delta-source/RawFlexibleInstanceCompare2039.lean",
+      "sha": "1006c437927d862c2d86c1ba2776251e798d4331",
+      "size": 1372
+    },
+    {
+      "path": "113-flexible-v4-exact-instance-delta-source/SelectedFlexibleV4TypeAuditV2_2039.lean",
+      "sha": "e81283cdaf380fb0bb676f569e83a32038a380be",
+      "size": 4192
+    },
+    {
+      "path": "113-flexible-v4-exact-instance-delta-source/replay_FlexibleV42039V3.sh",
+      "sha": "59aad7fc580952d68218350083095d2717445fd1",
+      "size": 6060
+    },
+    {
+      "path": "113-flexible-v4-exact-instance-delta-source/selected-flexible-v4-v3-base-names.txt",
+      "sha": "20048b23db3ae6e0e576d0f13ba7ec55dc225345",
+      "size": 4993
+    },
+    {
+      "path": "113-flexible-v4-exact-instance-delta-source/selected-flexible-v4-v3-external-names.txt",
+      "sha": "324da59019bdf5247252474d31c1dd80b011ef34",
+      "size": 24390
+    },
+    {
+      "path": "113-flexible-v4-exact-instance-delta-source/selected-flexible-v4-v3-instance-comparison.log",
+      "sha": "fd6b7ab0c83c90c00ef0e817f183c4b2ad97d4f2",
+      "size": 2896
+    },
+    {
+      "path": "113-flexible-v4-exact-instance-delta-source/selected-flexible-v4-v3-providers-seal.tsv",
+      "sha": "462c0450f9693fca50d30ce4f2147f3540d63700",
+      "size": 2566
+    },
+    {
+      "path": "113-flexible-v4-exact-instance-delta-source/selected-flexible-v4-v3-providers.txt",
+      "sha": "c5cdc88cd9bca01e5c6b8c3c71f6723874f69add",
+      "size": 1132
+    },
+    {
+      "path": "113-flexible-v4-exact-instance-delta-source/selected-flexible-v4-v3-roots.txt",
+      "sha": "69550e06b98eac8c6068b2ff8f916b12fb8718ec",
+      "size": 1724
+    },
+    {
+      "path": "113-flexible-v4-exact-instance-delta-source/selected-flexible-v4-v3-selected-names.txt",
+      "sha": "617627d1571b5da2e7b2284042f9626793a47eb3",
+      "size": 12730
+    },
+    {
+      "path": "114-fb-auto-hall-v3-source-only/ARCHIVE.txt",
+      "sha": "28d8c18beeeb995dd2050ec4351032790ca87647",
+      "size": 367
+    },
+    {
+      "path": "114-fb-auto-hall-v3-source-only/BALANCED-HALL-COVERAGE-CANDIDATE.txt",
+      "sha": "9da13f4d7b0a7a49d8b83b6861fe1ee91a80e32d",
+      "size": 6440
+    },
+    {
+      "path": "114-fb-auto-hall-v3-source-only/BALANCED-ROW-COUNTS-FINAL-PASS.txt",
+      "sha": "d9b7bcd89cb914353d2c9f219787bedce9e7a456",
+      "size": 665
+    },
+    {
+      "path": "114-fb-auto-hall-v3-source-only/FBAutoDone1161.lean",
+      "sha": "d4ee624272d8a0f584b6173a77dcbe4f9871b750",
+      "size": 2795
+    },
+    {
+      "path": "114-fb-auto-hall-v3-source-only/FBAutoDone1161Type.lean",
+      "sha": "ae99e672fd4638b5744389074626807de24cfb02",
+      "size": 1068
+    },
+    {
+      "path": "114-fb-auto-hall-v3-source-only/FBAutoHallRows.attempt1.lean.txt",
+      "sha": "79c08cb2a0a454b02def7e925a9c0c617ea96922",
+      "size": 3994
+    },
+    {
+      "path": "114-fb-auto-hall-v3-source-only/FBAutoHallRows.attempt1.strict.log",
+      "sha": "8f9c47a7350517c08e4e333c636676fad4d8ba76",
+      "size": 1028
+    },
+    {
+      "path": "114-fb-auto-hall-v3-source-only/FBAutoHallRows.attempt1.strict.stats",
+      "sha": "a0e5546d1863ebe696666c1b11d060dd0fe072af",
+      "size": 396
+    },
+    {
+      "path": "114-fb-auto-hall-v3-source-only/FBAutoHallRows.lean",
+      "sha": "9232985b4a3484639bc58abbd731a4bbb66267b2",
+      "size": 4276
+    },
+    {
+      "path": "114-fb-auto-hall-v3-source-only/FBAutoHallRowsType.attempt1.lean.txt",
+      "sha": "dab2695eb538dac2e75638db0e1d3d63c2c254b1",
+      "size": 835
+    },
+    {
+      "path": "114-fb-auto-hall-v3-source-only/FBAutoHallRowsType.lean",
+      "sha": "253d19f6ce9fcc4fc94efd222c3344dbe610bfe8",
+      "size": 995
+    },
+    {
+      "path": "114-fb-auto-hall-v3-source-only/H3_Dot_FBAutoHallChanged_SOURCE_V3_CANDIDATE2039.zip",
+      "sha": "f3dcd3fb155f331d6d66293d9807a07f696f95ef",
+      "size": 16107
+    },
+    {
+      "path": "114-fb-auto-hall-v3-source-only/RunAutoHallRowsChangedBatch.py",
+      "sha": "bb2ab9ac5cd8a45c3c95ff6f3fb73c57d00caaa0",
+      "size": 4497
+    },
+    {
+      "path": "114-fb-auto-hall-v3-source-only/SHA256SUMS",
+      "sha": "812eca6f7fb6047abff72dc7f0ed78395dcb434e",
+      "size": 1153
+    },
+    {
+      "path": "114-fb-auto-hall-v3-source-only/SealBalancedHallAccepted.py",
+      "sha": "9deb5b8885321c5a026c3b462de24f4ac3f45ba4",
+      "size": 3448
+    },
+    {
+      "path": "115-finite-proof-roster-source-only/ARCHIVE.txt",
+      "sha": "b010b26202a9ae5c1d2a6fc4294dd54688c5b183",
+      "size": 368
+    },
+    {
+      "path": "115-finite-proof-roster-source-only/CUSTODY.json",
+      "sha": "9aea952674db641af90577fcbbf028f5a194427b",
+      "size": 1209
+    },
+    {
+      "path": "115-finite-proof-roster-source-only/H3_Dot_FinitePostDPRowRosterAndFastBandsSource2039.zip",
+      "sha": "694001cb3d095d03f230ac0ff5acb0b04087fb05",
+      "size": 4774
+    },
+    {
+      "path": "115-finite-proof-roster-source-only/MANIFEST.sha256",
+      "sha": "47e7368b6b8d0924d433038e0ea68d5e0c86e0fc",
+      "size": 525
+    },
+    {
+      "path": "115-finite-proof-roster-source-only/source-only__FinitePostDPFA1335Row2039.lean",
+      "sha": "d88534246a8ff034af589f3defb033d46ea751b1",
+      "size": 1084
+    },
+    {
+      "path": "115-finite-proof-roster-source-only/source-only__FinitePostDPFastBandCheck2039.lean",
+      "sha": "edb92adf186f3dc7205425b63e1415c0810accd6",
+      "size": 1574
+    },
+    {
+      "path": "115-finite-proof-roster-source-only/source-only__FinitePostDPFastShardCheck2039.lean",
+      "sha": "49cb5a329645c5868ea4aa537dec34c3e43b1771",
+      "size": 1881
+    },
+    {
+      "path": "115-finite-proof-roster-source-only/source-only__FinitePostDPGridRoster2039.lean",
+      "sha": "6530f8cf90b0b9a026f2cb9fd0e78da9586e0190",
+      "size": 2633
+    },
+    {
+      "path": "116-finite-exact-width-direct-grid-bridge/ARCHIVE.txt",
+      "sha": "9f5cb3e2cc1950944b539e32956a7fd443fc7332",
+      "size": 418
+    },
+    {
+      "path": "116-finite-exact-width-direct-grid-bridge/CUSTODY.json",
+      "sha": "0bb7e4a06e25f012efbde422a1179877af1cf4ba",
+      "size": 1350
+    },
+    {
+      "path": "116-finite-exact-width-direct-grid-bridge/H3_Dot_FinitePostDPWidthDirectGridAccepted2039.zip",
+      "sha": "b6e3570fddaf6d1ab11aec455646e5cacf1c9cea",
+      "size": 117778
+    },
+    {
+      "path": "116-finite-exact-width-direct-grid-bridge/MANIFEST.sha256",
+      "sha": "553211cc62d133513e0a2a88232722f043fdf017",
+      "size": 3237
+    },
+    {
+      "path": "116-finite-exact-width-direct-grid-bridge/accepted__FINITE-POST-DP-WIDTH-ACCEPTED.sha256",
+      "sha": "21ccfae3bd449fc3e6d79e8cf72f4dfe121a4649",
+      "size": 2275
+    },
+    {
+      "path": "116-finite-exact-width-direct-grid-bridge/accepted__FinitePostDPDirectGridShards2039.ACCEPTED.sha256",
+      "sha": "9cb194f0dee407b4996125f20161ceffb0d864ca",
+      "size": 547
+    },
+    {
+      "path": "116-finite-exact-width-direct-grid-bridge/accepted__FinitePostDPDirectGridShards2039.independent.kernel",
+      "sha": "10b830ebd87d13435dba45e7ae522fa6ebfb9a22",
+      "size": 239
+    },
+    {
+      "path": "116-finite-exact-width-direct-grid-bridge/accepted__FinitePostDPDirectGridShards2039.lean",
+      "sha": "ef8c03ad9514f4e20c3e41d10a32ff284ee39a42",
+      "size": 5830
+    },
+    {
+      "path": "116-finite-exact-width-direct-grid-bridge/accepted__FinitePostDPDirectGridShards2039.status.txt",
+      "sha": "6e846808f64f7e271d0231cd6ea327bebc928135",
+      "size": 23
+    },
+    {
+      "path": "116-finite-exact-width-direct-grid-bridge/accepted__FinitePostDPDirectGridShards2039.strict.log",
+      "sha": "704e4fce157fbdd4944228f52a4d9db259ed668f",
+      "size": 1074
+    },
+    {
+      "path": "116-finite-exact-width-direct-grid-bridge/accepted__FinitePostDPDirectGridTypeAudit2039.ACCEPTED.sha256",
+      "sha": "3bafc71238d52d3ec7e14ec8760cd0b5bb292fda",
+      "size": 562
+    },
+    {
+      "path": "116-finite-exact-width-direct-grid-bridge/accepted__FinitePostDPDirectGridTypeAudit2039.independent.kernel",
+      "sha": "6855442cec0f653e074f0865cf0b5f25d08b25cd",
+      "size": 245
+    },
+    {
+      "path": "116-finite-exact-width-direct-grid-bridge/accepted__FinitePostDPDirectGridTypeAudit2039.lean",
+      "sha": "101e15b422974fbbea16800f507f035de9fd7006",
+      "size": 1128
+    },
+    {
+      "path": "116-finite-exact-width-direct-grid-bridge/accepted__FinitePostDPDirectGridTypeAudit2039.status.txt",
+      "sha": "6e846808f64f7e271d0231cd6ea327bebc928135",
+      "size": 23
+    },
+    {
+      "path": "116-finite-exact-width-direct-grid-bridge/accepted__FinitePostDPDirectGridTypeAudit2039.strict.log",
+      "sha": "0e11c714a923cbe8b15932e1944d333566a12463",
+      "size": 7739
+    },
+    {
+      "path": "116-finite-exact-width-direct-grid-bridge/accepted__FinitePostDPWidthShardData2039.ACCEPTED.sha256",
+      "sha": "0fd977cb7ad68908162b97417f4355b427f748fa",
+      "size": 537
+    },
+    {
+      "path": "116-finite-exact-width-direct-grid-bridge/accepted__FinitePostDPWidthShardData2039.independent.kernel",
+      "sha": "3b5787aea8309d015bc513143445d22c48bf9b66",
+      "size": 232
+    },
+    {
+      "path": "116-finite-exact-width-direct-grid-bridge/accepted__FinitePostDPWidthShardData2039.lean",
+      "sha": "ee7baa789e1cb2c742f79196af8bc291bccd4b5c",
+      "size": 2969
+    },
+    {
+      "path": "116-finite-exact-width-direct-grid-bridge/accepted__FinitePostDPWidthShardData2039.status.txt",
+      "sha": "6e846808f64f7e271d0231cd6ea327bebc928135",
+      "size": 23
+    },
+    {
+      "path": "116-finite-exact-width-direct-grid-bridge/accepted__FinitePostDPWidthShardData2039.strict.log",
+      "sha": "4f05c9bd6bf4598337804a534102aae2b3da3a7b",
+      "size": 409
+    },
+    {
+      "path": "116-finite-exact-width-direct-grid-bridge/accepted__WIDTH-GRID-PILOT-V2-SOURCE.sha256",
+      "sha": "708ff1b2cc8a780531c3ba888d763ce40b7b1320",
+      "size": 864
+    },
+    {
+      "path": "116-finite-exact-width-direct-grid-bridge/accepted__accepted-parents.relative.sha256",
+      "sha": "8e46b8f27a9cf3210d27100c0c6ad87e4af2306e",
+      "size": 668
+    },
+    {
+      "path": "116-finite-exact-width-direct-grid-bridge/accepted__resource-gate.txt",
+      "sha": "b4d0f441f391b8e76fd944efe33a904a6db73579",
+      "size": 44
+    },
+    {
+      "path": "116-finite-exact-width-direct-grid-bridge/source__FinitePostDPDirectGridShards2039.lean",
+      "sha": "ef8c03ad9514f4e20c3e41d10a32ff284ee39a42",
+      "size": 5830
+    },
+    {
+      "path": "116-finite-exact-width-direct-grid-bridge/source__FinitePostDPDirectGridTypeAudit2039.lean",
+      "sha": "101e15b422974fbbea16800f507f035de9fd7006",
+      "size": 1128
+    },
+    {
+      "path": "116-finite-exact-width-direct-grid-bridge/source__FinitePostDPWidthShardData2039-v2-explicit-source.lean",
+      "sha": "ee7baa789e1cb2c742f79196af8bc291bccd4b5c",
+      "size": 2969
+    },
+    {
+      "path": "116-finite-exact-width-direct-grid-bridge/source__WIDTH-GRID-PILOT-V2-SOURCE.sha256",
+      "sha": "708ff1b2cc8a780531c3ba888d763ce40b7b1320",
+      "size": 864
+    },
+    {
+      "path": "116-finite-exact-width-direct-grid-bridge/source__replay_finite_width_grid_pilot2039-v2-custody.sh",
+      "sha": "2281d35681d628637f572dee4a0e6e3de9f185e4",
+      "size": 6880
+    },
+    {
+      "path": "117-finite-dp-exact-two-positive-pilot/ARCHIVE.txt",
+      "sha": "73bb138a77a053dd09a12a30ff1b97b3061a6809",
+      "size": 427
+    },
+    {
+      "path": "117-finite-dp-exact-two-positive-pilot/CUSTODY.json",
+      "sha": "4de9ab62b84d9a73140dba1aee260c57f3282e13",
+      "size": 1269
+    },
+    {
+      "path": "117-finite-dp-exact-two-positive-pilot/H3_Dot_FinitePostDPPositiveTwoPilotAccepted2039.zip",
+      "sha": "5a71ac3f78c94271cb94b173845bd6afbd01dc4d",
+      "size": 33805
+    },
+    {
+      "path": "117-finite-dp-exact-two-positive-pilot/MANIFEST.sha256",
+      "sha": "1d20855cc0d62196222b37b0e0bad60398dcda0b",
+      "size": 3487
+    },
+    {
+      "path": "117-finite-dp-exact-two-positive-pilot/accepted__DPPositiveTwoSource2039.json",
+      "sha": "dfec1a0e5dfb80d18cd100471f5cb4d16a9efa16",
+      "size": 567
+    },
+    {
+      "path": "117-finite-dp-exact-two-positive-pilot/accepted__FINITE-POST-DP-PILOT-ACCEPTED.sha256",
+      "sha": "5cfb6f754717a0c06e18671065d91ae75a8f7130",
+      "size": 2424
+    },
+    {
+      "path": "117-finite-dp-exact-two-positive-pilot/accepted__FinitePostDPPositiveRecheck2039.ACCEPTED.sha256",
+      "sha": "31c40e3c28b5631538d40e6f58ab2c403cf88f12",
+      "size": 542
+    },
+    {
+      "path": "117-finite-dp-exact-two-positive-pilot/accepted__FinitePostDPPositiveRecheck2039.independent.kernel",
+      "sha": "7265a29fbcc0e4cb03b0552661df930be0b39ca5",
+      "size": 237
+    },
+    {
+      "path": "117-finite-dp-exact-two-positive-pilot/accepted__FinitePostDPPositiveRecheck2039.lean",
+      "sha": "4d21c943fcdab5269cf4297b4d378e94ea2c7aa3",
+      "size": 2723
+    },
+    {
+      "path": "117-finite-dp-exact-two-positive-pilot/accepted__FinitePostDPPositiveRecheck2039.status.txt",
+      "sha": "6e846808f64f7e271d0231cd6ea327bebc928135",
+      "size": 23
+    },
+    {
+      "path": "117-finite-dp-exact-two-positive-pilot/accepted__FinitePostDPPositiveRecheck2039.strict.log",
+      "sha": "8c1838bf3ac4dbcb64526d1f5a224dd0b25e375d",
+      "size": 1450
+    },
+    {
+      "path": "117-finite-dp-exact-two-positive-pilot/accepted__FinitePostDPPositiveRecheckTypeAudit2039.ACCEPTED.sha256",
+      "sha": "31eede634263a1639cb65a31a9283be2adda1c4c",
+      "size": 587
+    },
+    {
+      "path": "117-finite-dp-exact-two-positive-pilot/accepted__FinitePostDPPositiveRecheckTypeAudit2039.independent.kernel",
+      "sha": "27c8a4ad9e8af7067895a162b39ead2cb12bd92f",
+      "size": 255
+    },
+    {
+      "path": "117-finite-dp-exact-two-positive-pilot/accepted__FinitePostDPPositiveRecheckTypeAudit2039.lean",
+      "sha": "532996186e4a562a3f38f6a8c041a593c274c50d",
+      "size": 1435
+    },
+    {
+      "path": "117-finite-dp-exact-two-positive-pilot/accepted__FinitePostDPPositiveRecheckTypeAudit2039.status.txt",
+      "sha": "6e846808f64f7e271d0231cd6ea327bebc928135",
+      "size": 23
+    },
+    {
+      "path": "117-finite-dp-exact-two-positive-pilot/accepted__FinitePostDPPositiveRecheckTypeAudit2039.strict.log",
+      "sha": "8d5ab0953af59ca945bd310dbffdb213a59cd07b",
+      "size": 2830
+    },
+    {
+      "path": "117-finite-dp-exact-two-positive-pilot/accepted__FinitePostDPPurePositiveRecheck2039.ACCEPTED.sha256",
+      "sha": "5f0299f0b8ee08510edc88b81d0245b0486352ea",
+      "size": 562
+    },
+    {
+      "path": "117-finite-dp-exact-two-positive-pilot/accepted__FinitePostDPPurePositiveRecheck2039.independent.kernel",
+      "sha": "3cf6cf124c56249373b426527b63998600bde255",
+      "size": 242
+    },
+    {
+      "path": "117-finite-dp-exact-two-positive-pilot/accepted__FinitePostDPPurePositiveRecheck2039.lean",
+      "sha": "f393d91f45a2e8ef5fd7482a78cfdb006012d921",
+      "size": 1126
+    },
+    {
+      "path": "117-finite-dp-exact-two-positive-pilot/accepted__FinitePostDPPurePositiveRecheck2039.status.txt",
+      "sha": "6e846808f64f7e271d0231cd6ea327bebc928135",
+      "size": 23
+    },
+    {
+      "path": "117-finite-dp-exact-two-positive-pilot/accepted__FinitePostDPPurePositiveRecheck2039.strict.log",
+      "sha": "333b8abb28c7b55bab275ac7fd5952f0d683c909",
+      "size": 779
+    },
+    {
+      "path": "117-finite-dp-exact-two-positive-pilot/accepted__WIDTH-GRID-PILOT-V2-SOURCE.sha256",
+      "sha": "708ff1b2cc8a780531c3ba888d763ce40b7b1320",
+      "size": 864
+    },
+    {
+      "path": "117-finite-dp-exact-two-positive-pilot/accepted__accepted-parents.relative.sha256",
+      "sha": "8e46b8f27a9cf3210d27100c0c6ad87e4af2306e",
+      "size": 668
+    },
+    {
+      "path": "117-finite-dp-exact-two-positive-pilot/accepted__resource-gate.txt",
+      "sha": "f1c40ebb86d39fcbae667ed4d6bf6ed54cf19ef4",
+      "size": 44
+    },
+    {
+      "path": "117-finite-dp-exact-two-positive-pilot/source__DPPositiveTwoSource2039.json",
+      "sha": "dfec1a0e5dfb80d18cd100471f5cb4d16a9efa16",
+      "size": 567
+    },
+    {
+      "path": "117-finite-dp-exact-two-positive-pilot/source__FinitePostDPPositiveRecheck2039.lean",
+      "sha": "4d21c943fcdab5269cf4297b4d378e94ea2c7aa3",
+      "size": 2723
+    },
+    {
+      "path": "117-finite-dp-exact-two-positive-pilot/source__FinitePostDPPositiveRecheckTypeAudit2039.lean",
+      "sha": "532996186e4a562a3f38f6a8c041a593c274c50d",
+      "size": 1435
+    },
+    {
+      "path": "117-finite-dp-exact-two-positive-pilot/source__FinitePostDPPurePositiveRecheck2039.lean",
+      "sha": "f393d91f45a2e8ef5fd7482a78cfdb006012d921",
+      "size": 1126
+    },
+    {
+      "path": "117-finite-dp-exact-two-positive-pilot/source__WIDTH-GRID-PILOT-V2-SOURCE.sha256",
+      "sha": "708ff1b2cc8a780531c3ba888d763ce40b7b1320",
+      "size": 864
+    },
+    {
+      "path": "117-finite-dp-exact-two-positive-pilot/source__replay_finite_width_grid_pilot2039-v2-custody.sh",
+      "sha": "2281d35681d628637f572dee4a0e6e3de9f185e4",
+      "size": 6880
+    },
+    {
+      "path": "118-fa-original-padded-seat-balance-source/ARCHIVE.txt",
+      "sha": "445ef435d5717c53d7b7c16550255da07a2ac6eb",
+      "size": 361
+    },
+    {
+      "path": "118-fa-original-padded-seat-balance-source/FAV24SeatBalance2039.lean",
+      "sha": "ac7543cf83ae9840bca391bb2b349defc348427b",
+      "size": 9098
+    },
+    {
+      "path": "118-fa-original-padded-seat-balance-source/FAV24SeatFill2039.lean",
+      "sha": "20f94d7793b5151964f908a6695704573d6607f2",
+      "size": 3268
+    },
+    {
+      "path": "118-fa-original-padded-seat-balance-source/H3_Dot_FA_OriginalPaddedSeatBalanceFill_SOURCE_ONLY_1452UTC.zip",
+      "sha": "ddc4b03c611a66ab65b4fc75c36261ed5f4bce1a",
+      "size": 4952
+    },
+    {
+      "path": "118-fa-original-padded-seat-balance-source/SHA256SUMS",
+      "sha": "0d592c65d7eae8c6e2fc7400b7e7e9e2bdd51a01",
+      "size": 257
+    },
+    {
+      "path": "118-fa-original-padded-seat-balance-source/STATUS.md",
+      "sha": "de84f4b40abbcf474b31041cf67c0654dc98aa9a",
+      "size": 500
+    },
+    {
+      "path": "119-actual-raw-lambda-chart-source-metadata/ARCHIVE.txt",
+      "sha": "1a006be389249e5734df72a9ca9675f5e3e13d1c",
+      "size": 327
+    },
+    {
+      "path": "119-actual-raw-lambda-chart-source-metadata/H3_Dot_ExactRawPhysicalLambdaCharts2039.zip",
+      "sha": "acb76acc0fdc3f3f9cbfdd0d45e36ef29a23b289",
+      "size": 9363
+    },
+    {
+      "path": "119-actual-raw-lambda-chart-source-metadata/PHYSICAL-LAMBDA-CHART-RAW-READ.txt",
+      "sha": "37947cb8ce6f2d981ff28906ff831943c860d741",
+      "size": 475
+    },
+    {
+      "path": "119-actual-raw-lambda-chart-source-metadata/RawJoinedTargets.lean",
+      "sha": "c4b165cf71ea180357656d4cee17b6b275aac86b",
+      "size": 596
+    },
+    {
+      "path": "119-actual-raw-lambda-chart-source-metadata/RawPhysicalLambdaSpecializationAndChartExistence.log",
+      "sha": "53ace0b1c532635ded79e7924458a2cb878aaf97",
+      "size": 204294
+    },
+    {
+      "path": "119-actual-raw-lambda-chart-source-metadata/ReadPendingLambdaChartTypes.sh",
+      "sha": "4901d8c535cbe2e8b3b6608cf326ebe477f3cccf",
+      "size": 1150
+    },
+    {
+      "path": "119-actual-raw-lambda-chart-source-metadata/SHA256SUMS",
+      "sha": "deef82912fd572c67b0ee12eaba3f3599f13830b",
+      "size": 405
+    },
+    {
+      "path": "120-fa1335-actual-receiver-recipes/ARCHIVE.txt",
+      "sha": "9634e0f2fc58d20d3c9b98a9687a194995328002",
+      "size": 429
+    },
+    {
+      "path": "120-fa1335-actual-receiver-recipes/CheckFA1335ReceiverLabelMaps2039.lean",
+      "sha": "711c1c39f512c3e3d8ea7894bd0c263fb55fe066",
+      "size": 325
+    },
+    {
+      "path": "120-fa1335-actual-receiver-recipes/CheckFA1335ReceiverMarks2039.lean",
+      "sha": "a529cf419d5fcf42786bfc761bc6978683470f7e",
+      "size": 469
+    },
+    {
+      "path": "120-fa1335-actual-receiver-recipes/CheckFA1335ReceiverRowsRecipes2039.PASS",
+      "sha": "01a1195ab69df810bb4567df8de012286050bab4",
+      "size": 318
+    },
+    {
+      "path": "120-fa1335-actual-receiver-recipes/CheckFA1335ReceiverRowsRecipes2039.lean",
+      "sha": "6f97d3307c8521a4212e762c85311e5185e6fb83",
+      "size": 677
+    },
+    {
+      "path": "120-fa1335-actual-receiver-recipes/CheckFA1335ReceiverRowsRecipes2039.log",
+      "sha": "ba252d546a8255dc19092f5895a428e6e5a72caa",
+      "size": 3535
+    },
+    {
+      "path": "120-fa1335-actual-receiver-recipes/CheckFA1335ReceiverRowsRecipes2039.stats",
+      "sha": "b51356986ef6e4bef399ab533d6cb44f10743219",
+      "size": 92
+    },
+    {
+      "path": "120-fa1335-actual-receiver-recipes/FA1335ReceiverLabelMaps2039.lean",
+      "sha": "6cf5375d80ecba3bb8c9255c4b444e921bb5896d",
+      "size": 4945
+    },
+    {
+      "path": "120-fa1335-actual-receiver-recipes/FA1335ReceiverLabelMaps2039.pre-sum-exposure.lean.txt",
+      "sha": "89909c94361d2aa9d110f76ea23671e91f0c53db",
+      "size": 4801
+    },
+    {
+      "path": "120-fa1335-actual-receiver-recipes/FA1335ReceiverLabelMaps2039.strict.log",
+      "sha": "a328aafcdbbce0d462a1474fc33059b398bb8176",
+      "size": 2020
+    },
+    {
+      "path": "120-fa1335-actual-receiver-recipes/FA1335ReceiverLabelMaps2039.strict.stats",
+      "sha": "ec2996b19ddb7eb57cdaac45d7a46855fa89ed4c",
+      "size": 92
+    },
+    {
+      "path": "120-fa1335-actual-receiver-recipes/FA1335ReceiverMarks2039.lean",
+      "sha": "f4ce262fe5e19a703d7c44b23b757b4a41a83f62",
+      "size": 2419
+    },
+    {
+      "path": "120-fa1335-actual-receiver-recipes/FA1335ReceiverRowsRecipes2039.K.log",
+      "sha": "72a48572c7df62da291101e169be1b679ba057c9",
+      "size": 40
+    },
+    {
+      "path": "120-fa1335-actual-receiver-recipes/FA1335ReceiverRowsRecipes2039.K.stats",
+      "sha": "b4e54ea6b6ecbf691e46d2819bd598063364ad19",
+      "size": 100
+    },
+    {
+      "path": "120-fa1335-actual-receiver-recipes/FA1335ReceiverRowsRecipes2039.PASS",
+      "sha": "4045a6e4b2ca203f5f8e35e7137ec301e436db62",
+      "size": 625
+    },
+    {
+      "path": "120-fa1335-actual-receiver-recipes/FA1335ReceiverRowsRecipes2039.lean",
+      "sha": "1a76c921dba3cbc1321846e134c0ea7e9e7bc99b",
+      "size": 57105
+    },
+    {
+      "path": "120-fa1335-actual-receiver-recipes/FA1335ReceiverRowsRecipes2039.strict.log",
+      "sha": "207e2bf7a7e20de9c163771eb5597e598c82037a",
+      "size": 453
+    },
+    {
+      "path": "120-fa1335-actual-receiver-recipes/FA1335ReceiverRowsRecipes2039.strict.stats",
+      "sha": "0a2c4c3095174f327abf966aab91813a4f1a6965",
+      "size": 185
+    },
+    {
+      "path": "120-fa1335-actual-receiver-recipes/H3_Dot_FA1335_ActualReceiverRecipes_1456UTC.zip",
+      "sha": "369b7d964577a8b90496fb68c5cdb96b2ad71b8e",
+      "size": 680398
+    },
+    {
+      "path": "120-fa1335-actual-receiver-recipes/SHA256SUMS",
+      "sha": "d5a36e7a01213886563a45dae568caa79f4619a5",
+      "size": 1956
+    },
+    {
+      "path": "120-fa1335-actual-receiver-recipes/STATUS.md",
+      "sha": "0d26a82cf67645ade12546ddacdc2d47de43b897",
+      "size": 498
+    },
+    {
+      "path": "121-fa1335-final-receiver-source-only/ARCHIVE.txt",
+      "sha": "2e1a500107e5d78e83ad742eaf1a0f36fb81d9a6",
+      "size": 365
+    },
+    {
+      "path": "121-fa1335-final-receiver-source-only/CheckFA1335ActualGrid2039.lean",
+      "sha": "99359fc4764b02ac67525d80c3d316afc5ac8585",
+      "size": 130
+    },
+    {
+      "path": "121-fa1335-final-receiver-source-only/CheckFA1335ActualReceiver2039.lean",
+      "sha": "330d066d6fdd7b6da3833096aa83d895ed596196",
+      "size": 370
+    },
+    {
+      "path": "121-fa1335-final-receiver-source-only/CheckFA1335OrdinaryLabels2039.lean",
+      "sha": "329ad21437589c996905e82d45f66b2b891396cc",
+      "size": 118
+    },
+    {
+      "path": "121-fa1335-final-receiver-source-only/CheckFA1335ReceiverLabelMaps2039.lean",
+      "sha": "711c1c39f512c3e3d8ea7894bd0c263fb55fe066",
+      "size": 325
+    },
+    {
+      "path": "121-fa1335-final-receiver-source-only/CheckFA1335ReceiverMarks2039.lean",
+      "sha": "a529cf419d5fcf42786bfc761bc6978683470f7e",
+      "size": 469
+    },
+    {
+      "path": "121-fa1335-final-receiver-source-only/CheckFA1335RecipeMatch2039.lean",
+      "sha": "636fc58d69558ede9f5346688650f99bc7a33649",
+      "size": 253
+    },
+    {
+      "path": "121-fa1335-final-receiver-source-only/CheckFA1335TransferTransport2039.lean",
+      "sha": "a0269727a0ce241c03607bfc9f064ccee200d7e4",
+      "size": 359
+    },
+    {
+      "path": "121-fa1335-final-receiver-source-only/FA-UniformSeatPlan-RemainingConstruction-1454UTC.md",
+      "sha": "0845a2529aaa15ce48367808e89efa0ff4139cf0",
+      "size": 5593
+    },
+    {
+      "path": "121-fa1335-final-receiver-source-only/FA1335ActualGrid2039.lean",
+      "sha": "4e7e98d764918241fb777ba87d0133dc4ec25ff7",
+      "size": 1310
+    },
+    {
+      "path": "121-fa1335-final-receiver-source-only/FA1335ActualReceiver2039.lean",
+      "sha": "b9f844058f758118ed90560d12040d169b0f9224",
+      "size": 8106
+    },
+    {
+      "path": "121-fa1335-final-receiver-source-only/FA1335OrdinaryLabels2039.lean",
+      "sha": "ba6ef923345350f3ebf6441010e157e403c47d55",
+      "size": 454
+    },
+    {
+      "path": "121-fa1335-final-receiver-source-only/FA1335ReceiverLabelMaps2039.lean",
+      "sha": "89909c94361d2aa9d110f76ea23671e91f0c53db",
+      "size": 4801
+    },
+    {
+      "path": "121-fa1335-final-receiver-source-only/FA1335ReceiverMarks2039.lean",
+      "sha": "f4ce262fe5e19a703d7c44b23b757b4a41a83f62",
+      "size": 2419
+    },
+    {
+      "path": "121-fa1335-final-receiver-source-only/FA1335RecipeMatch2039.lean",
+      "sha": "b03870175d26fcd8fa0c2c6ea6bb344261ebb1a5",
+      "size": 2412
+    },
+    {
+      "path": "121-fa1335-final-receiver-source-only/FA1335TransferTransport2039.lean",
+      "sha": "9aa515c8017ddf212f20f969ad94d3f9d8636883",
+      "size": 3241
+    },
+    {
+      "path": "121-fa1335-final-receiver-source-only/H3_Dot_FA1335_FinalReceiverSource_SOURCE_ONLY_1456UTC.zip",
+      "sha": "a2f25f37fedc147c53a835c23e446569ec35fa20",
+      "size": 15189
+    },
+    {
+      "path": "121-fa1335-final-receiver-source-only/SHA256SUMS",
+      "sha": "b91cd1b6a849bb73b1115721bf1ccbdc90f38bf0",
+      "size": 1569
+    },
+    {
+      "path": "121-fa1335-final-receiver-source-only/STATUS.md",
+      "sha": "5fd08ca3d764cd34831ae0988e6b9c887e52e508",
+      "size": 501
+    },
+    {
+      "path": "122-fb-exact-literal-auto-hall/ARCHIVE.txt",
+      "sha": "7d56dd7674258e1350515f473381b1156fde3a82",
+      "size": 392
+    },
+    {
+      "path": "122-fb-exact-literal-auto-hall/BALANCED-HALL-COVERAGE-CANDIDATE.txt",
+      "sha": "2aac6cfc60e792f037f8bdff8270442749bb87b5",
+      "size": 7616
+    },
+    {
+      "path": "122-fb-exact-literal-auto-hall/BALANCED-LITERAL-HALL-FINAL-PASS.txt",
+      "sha": "e9b7fbb36c09a28c18913c1baceb8c2c1661aa53",
+      "size": 1157
+    },
+    {
+      "path": "122-fb-exact-literal-auto-hall/BALANCED-ROW-COUNTS-FINAL-PASS.txt",
+      "sha": "d9b7bcd89cb914353d2c9f219787bedce9e7a456",
+      "size": 665
+    },
+    {
+      "path": "122-fb-exact-literal-auto-hall/FBAutoHallRows-scoreProof-source.lean.txt",
+      "sha": "7ef792459b392d90027dba366f207101e135fa5a",
+      "size": 6246
+    },
+    {
+      "path": "122-fb-exact-literal-auto-hall/FBAutoHallRows.attempt1.lean.txt",
+      "sha": "79c08cb2a0a454b02def7e925a9c0c617ea96922",
+      "size": 3994
+    },
+    {
+      "path": "122-fb-exact-literal-auto-hall/FBAutoHallRows.attempt1.strict.log",
+      "sha": "8f9c47a7350517c08e4e333c636676fad4d8ba76",
+      "size": 1028
+    },
+    {
+      "path": "122-fb-exact-literal-auto-hall/FBAutoHallRows.attempt1.strict.stats",
+      "sha": "a0e5546d1863ebe696666c1b11d060dd0fe072af",
+      "size": 396
+    },
+    {
+      "path": "122-fb-exact-literal-auto-hall/FBAutoHallRows.attempt2.lean.txt",
+      "sha": "9232985b4a3484639bc58abbd731a4bbb66267b2",
+      "size": 4276
+    },
+    {
+      "path": "122-fb-exact-literal-auto-hall/FBAutoHallRows.attempt2.strict.log",
+      "sha": "7cf6090709ef862728a5fa5ecb48337b247b186c",
+      "size": 790
+    },
+    {
+      "path": "122-fb-exact-literal-auto-hall/FBAutoHallRows.attempt2.strict.stats",
+      "sha": "18a7f8c05b3ce371c2a594492a95281e19fd6f64",
+      "size": 396
+    },
+    {
+      "path": "122-fb-exact-literal-auto-hall/FBAutoHallRows.kernel.log",
+      "sha": "6928a49e1559047d915e00347957580c9f1da641",
+      "size": 25
+    },
+    {
+      "path": "122-fb-exact-literal-auto-hall/FBAutoHallRows.kernel.stats",
+      "sha": "378f02f5aa173731394250af7203ea8c7193aece",
+      "size": 146
+    },
+    {
+      "path": "122-fb-exact-literal-auto-hall/FBAutoHallRows.lean",
+      "sha": "29a3b98d2e8501de0526f4a95d96a78ef1adbb2b",
+      "size": 4257
+    },
+    {
+      "path": "122-fb-exact-literal-auto-hall/FBAutoHallRows.strict.log",
+      "sha": "1d6649109ea46c8d769a467d9c8fe00319f4a6ec",
+      "size": 452
+    },
+    {
+      "path": "122-fb-exact-literal-auto-hall/FBAutoHallRows.strict.stats",
+      "sha": "4e5e6f9e1a182b322b02eac7783eb09c1749c023",
+      "size": 396
+    },
+    {
+      "path": "122-fb-exact-literal-auto-hall/FBAutoHallRowsType-scoreProof-source.lean.txt",
+      "sha": "2b1e47c650a4ccd4f1b75c08542b990b17c64aa2",
+      "size": 1626
+    },
+    {
+      "path": "122-fb-exact-literal-auto-hall/FBAutoHallRowsType.attempt1.lean.txt",
+      "sha": "dab2695eb538dac2e75638db0e1d3d63c2c254b1",
+      "size": 835
+    },
+    {
+      "path": "122-fb-exact-literal-auto-hall/FBAutoHallRowsType.lean",
+      "sha": "253d19f6ce9fcc4fc94efd222c3344dbe610bfe8",
+      "size": 995
+    },
+    {
+      "path": "122-fb-exact-literal-auto-hall/FBAutoHallRowsType.type.log",
+      "sha": "891be712f8274b2af73abbfd9d399b7fa7aa8d47",
+      "size": 1013
+    },
+    {
+      "path": "122-fb-exact-literal-auto-hall/FBAutoHallRowsType.type.stats",
+      "sha": "a18c4a47bc31ab4e72fdc3626bd8600c3dd383db",
+      "size": 369
+    },
+    {
+      "path": "122-fb-exact-literal-auto-hall/H3_Dot_FBBalancedLiteralHall2039.zip",
+      "sha": "4f1bd84756c35a8eeee00cfb4a78c36e9cabb459",
+      "size": 100056
+    },
+    {
+      "path": "122-fb-exact-literal-auto-hall/RunAutoHallRowsChangedBatch-V3.py.txt",
+      "sha": "bb2ab9ac5cd8a45c3c95ff6f3fb73c57d00caaa0",
+      "size": 4497
+    },
+    {
+      "path": "122-fb-exact-literal-auto-hall/RunAutoHallRowsChangedBatch.py",
+      "sha": "299c8bacd67daa26a6aec72f797513f2cfe65f44",
+      "size": 4607
+    },
+    {
+      "path": "122-fb-exact-literal-auto-hall/RunBalancedHallAndActualBatch.py",
+      "sha": "9d7f105dddd21646df98cc78e4ad61cd28475197",
+      "size": 4433
+    },
+    {
+      "path": "122-fb-exact-literal-auto-hall/RunBalancedHallSmallBatch.py",
+      "sha": "b5ea3c9f23b4c62c1e8f1a3a9745506758e838f7",
+      "size": 2761
+    },
+    {
+      "path": "122-fb-exact-literal-auto-hall/SHA256SUMS",
+      "sha": "35d23ead115bd52a584b7c6f65f853e249a25692",
+      "size": 2550
+    },
+    {
+      "path": "122-fb-exact-literal-auto-hall/SealBalancedHallAccepted.py",
+      "sha": "598577026261ab40d9cd6cea4f0d58c4b541d35f",
+      "size": 3599
+    },
+    {
+      "path": "123-fb-exact-auto-hall-done1161/ARCHIVE.txt",
+      "sha": "2187ed6c9f1884a92973b44d9dfc5eac718838c8",
+      "size": 406
+    },
+    {
+      "path": "123-fb-exact-auto-hall-done1161/AUTO-DONE1161-FINAL-PASS.txt",
+      "sha": "2383752ccfa5260f0343ff1c511768d944915cee",
+      "size": 1113
+    },
+    {
+      "path": "123-fb-exact-auto-hall-done1161/AutoDone1161-accepted-input-sha256.txt",
+      "sha": "3c764ce545346fe41e6441d8f2d733cac20992ca",
+      "size": 374
+    },
+    {
+      "path": "123-fb-exact-auto-hall-done1161/BALANCED-HALL-COVERAGE-CANDIDATE.txt",
+      "sha": "2aac6cfc60e792f037f8bdff8270442749bb87b5",
+      "size": 7616
+    },
+    {
+      "path": "123-fb-exact-auto-hall-done1161/FBAutoDone1161.kernel.log",
+      "sha": "6538cc8e03421fefd13932570d83fecf136798a3",
+      "size": 25
+    },
+    {
+      "path": "123-fb-exact-auto-hall-done1161/FBAutoDone1161.kernel.stats",
+      "sha": "de35b06e90c60438061e34e68f8b1fd64fb1d289",
+      "size": 146
+    },
+    {
+      "path": "123-fb-exact-auto-hall-done1161/FBAutoDone1161.lean",
+      "sha": "d4ee624272d8a0f584b6173a77dcbe4f9871b750",
+      "size": 2795
+    },
+    {
+      "path": "123-fb-exact-auto-hall-done1161/FBAutoDone1161.strict.log",
+      "sha": "0fb58187e45dceddb095aa76c0c61b3f0dddcdb0",
+      "size": 234
+    },
+    {
+      "path": "123-fb-exact-auto-hall-done1161/FBAutoDone1161.strict.stats",
+      "sha": "c6e2ec3ecfe4ab82c9a20690cbb67c7c2ab424fe",
+      "size": 396
+    },
+    {
+      "path": "123-fb-exact-auto-hall-done1161/FBAutoDone1161Type.lean",
+      "sha": "ae99e672fd4638b5744389074626807de24cfb02",
+      "size": 1068
+    },
+    {
+      "path": "123-fb-exact-auto-hall-done1161/FBAutoDone1161Type.type.log",
+      "sha": "71e705b6ab1b51f0fcd26a10b06a917717fbf2be",
+      "size": 1796
+    },
+    {
+      "path": "123-fb-exact-auto-hall-done1161/FBAutoDone1161Type.type.stats",
+      "sha": "cc3bf598809acd245e64aec8df8f393f27b759a5",
+      "size": 370
+    },
+    {
+      "path": "123-fb-exact-auto-hall-done1161/H3_Dot_FBAutoDone1161_2039.zip",
+      "sha": "d260ec563d6cac7d21ebae9cd481094282534d92",
+      "size": 81917
+    },
+    {
+      "path": "123-fb-exact-auto-hall-done1161/RunAutoDone1161.py",
+      "sha": "a187baa0fccfc34574d12d1431f678e3cf7342aa",
+      "size": 3267
+    },
+    {
+      "path": "123-fb-exact-auto-hall-done1161/RunAutoHallRowsChangedBatch.py",
+      "sha": "299c8bacd67daa26a6aec72f797513f2cfe65f44",
+      "size": 4607
+    },
+    {
+      "path": "123-fb-exact-auto-hall-done1161/RunBalancedHallAndActualBatch.py",
+      "sha": "9d7f105dddd21646df98cc78e4ad61cd28475197",
+      "size": 4433
+    },
+    {
+      "path": "123-fb-exact-auto-hall-done1161/SHA256SUMS",
+      "sha": "1fac8bbdccb0081d693c935d09fc9ffff0463252",
+      "size": 1503
+    },
+    {
+      "path": "123-fb-exact-auto-hall-done1161/SealBalancedHallAccepted.py",
+      "sha": "598577026261ab40d9cd6cea4f0d58c4b541d35f",
+      "size": 3599
+    },
+    {
+      "path": "124-finite-exact-old-keep-done1161/ARCHIVE.txt",
+      "sha": "fbc7b428b9fd97a5638369cdec3ff292079682c8",
+      "size": 430
+    },
+    {
+      "path": "124-finite-exact-old-keep-done1161/CUSTODY.json",
+      "sha": "1737d60a893012187538bae9f1c746008decbccb",
+      "size": 1434
+    },
+    {
+      "path": "124-finite-exact-old-keep-done1161/H3_Dot_FinitePostDPOldKeepDone1161Accepted2039.zip",
+      "sha": "7f476cc7b589a37f935d264e4c356c87855c21a9",
+      "size": 85505
+    },
+    {
+      "path": "124-finite-exact-old-keep-done1161/MANIFEST.sha256",
+      "sha": "d9cefb883f6815a546f29dc74c466975a57f8dea",
+      "size": 3207
+    },
+    {
+      "path": "124-finite-exact-old-keep-done1161/accepted__FINITE-POST-DP-OLD-KEEP-DONE1161-ACCEPTED.sha256",
+      "sha": "82dd7e24e9647cb41094b6cb704ead194ce1a3e4",
+      "size": 2249
+    },
+    {
+      "path": "124-finite-exact-old-keep-done1161/accepted__FinitePostDPDone1161Consumer2039.ACCEPTED.sha256",
+      "sha": "8733fb3203dc7189a9ff8652e9d03f6be9330a69",
+      "size": 547
+    },
+    {
+      "path": "124-finite-exact-old-keep-done1161/accepted__FinitePostDPDone1161Consumer2039.independent.kernel",
+      "sha": "c6f2974327c48c657eefc2cb4dc5ee3917848564",
+      "size": 239
+    },
+    {
+      "path": "124-finite-exact-old-keep-done1161/accepted__FinitePostDPDone1161Consumer2039.lean",
+      "sha": "37bf3047bce95cdb890721dd35f64c361ed13dec",
+      "size": 2066
+    },
+    {
+      "path": "124-finite-exact-old-keep-done1161/accepted__FinitePostDPDone1161Consumer2039.status.txt",
+      "sha": "6e846808f64f7e271d0231cd6ea327bebc928135",
+      "size": 23
+    },
+    {
+      "path": "124-finite-exact-old-keep-done1161/accepted__FinitePostDPDone1161Consumer2039.strict.log",
+      "sha": "00875887e562e2c373a73e3a9346bb2128b0c12b",
+      "size": 918
+    },
+    {
+      "path": "124-finite-exact-old-keep-done1161/accepted__FinitePostDPOldArithmetic2039.ACCEPTED.sha256",
+      "sha": "11bfb6438b742c4be32dbd05db82a7adda9fa6e3",
+      "size": 532
+    },
+    {
+      "path": "124-finite-exact-old-keep-done1161/accepted__FinitePostDPOldArithmetic2039.independent.kernel",
+      "sha": "48eab8eba551aebff3309fa44cf3d6e133045e57",
+      "size": 233
+    },
+    {
+      "path": "124-finite-exact-old-keep-done1161/accepted__FinitePostDPOldArithmetic2039.lean",
+      "sha": "32967c2e0a193bce4bb349d96be9394e076e8494",
+      "size": 3853
+    },
+    {
+      "path": "124-finite-exact-old-keep-done1161/accepted__FinitePostDPOldArithmetic2039.status.txt",
+      "sha": "6e846808f64f7e271d0231cd6ea327bebc928135",
+      "size": 23
+    },
+    {
+      "path": "124-finite-exact-old-keep-done1161/accepted__FinitePostDPOldArithmetic2039.strict.log",
+      "sha": "654c70aef84e84d95ac38b127f2090abcc37a4b8",
+      "size": 1131
+    },
+    {
+      "path": "124-finite-exact-old-keep-done1161/accepted__FinitePostDPOldKeepTypeAudit2039.ACCEPTED.sha256",
+      "sha": "e21a9ab5be6726c7a125053891cb206876f6efdc",
+      "size": 547
+    },
+    {
+      "path": "124-finite-exact-old-keep-done1161/accepted__FinitePostDPOldKeepTypeAudit2039.independent.kernel",
+      "sha": "d41b2957c754e15e294f64c7c449079ca6592cb6",
+      "size": 239
+    },
+    {
+      "path": "124-finite-exact-old-keep-done1161/accepted__FinitePostDPOldKeepTypeAudit2039.lean",
+      "sha": "d3c5602fcef9c6240faa795b8a31f93cd49073a9",
+      "size": 1553
+    },
+    {
+      "path": "124-finite-exact-old-keep-done1161/accepted__FinitePostDPOldKeepTypeAudit2039.status.txt",
+      "sha": "6e846808f64f7e271d0231cd6ea327bebc928135",
+      "size": 23
+    },
+    {
+      "path": "124-finite-exact-old-keep-done1161/accepted__FinitePostDPOldKeepTypeAudit2039.strict.log",
+      "sha": "c0bad34240888776ed7260b283309c34ea6b680d",
+      "size": 5264
+    },
+    {
+      "path": "124-finite-exact-old-keep-done1161/accepted__OLD-KEEP-DONE1161-SOURCE.sha256",
+      "sha": "f9abd0cfbd907e32cc85fb4c76330b8847ff8ebc",
+      "size": 433
+    },
+    {
+      "path": "124-finite-exact-old-keep-done1161/accepted__accepted-parents.relative.sha256",
+      "sha": "8e46b8f27a9cf3210d27100c0c6ad87e4af2306e",
+      "size": 668
+    },
+    {
+      "path": "124-finite-exact-old-keep-done1161/accepted__resource-gate.txt",
+      "sha": "add68ccdec7c452dcc3d75b462a2f0e517860fc9",
+      "size": 44
+    },
+    {
+      "path": "124-finite-exact-old-keep-done1161/source__FinitePostDPDone1161Consumer2039.lean",
+      "sha": "37bf3047bce95cdb890721dd35f64c361ed13dec",
+      "size": 2066
+    },
+    {
+      "path": "124-finite-exact-old-keep-done1161/source__FinitePostDPOldArithmetic2039-v3-core-dependent.lean",
+      "sha": "32967c2e0a193bce4bb349d96be9394e076e8494",
+      "size": 3853
+    },
+    {
+      "path": "124-finite-exact-old-keep-done1161/source__FinitePostDPOldKeepTypeAudit2039.lean",
+      "sha": "d3c5602fcef9c6240faa795b8a31f93cd49073a9",
+      "size": 1553
+    },
+    {
+      "path": "124-finite-exact-old-keep-done1161/source__OLD-KEEP-DONE1161-SOURCE.sha256",
+      "sha": "f9abd0cfbd907e32cc85fb4c76330b8847ff8ebc",
+      "size": 433
+    },
+    {
+      "path": "124-finite-exact-old-keep-done1161/source__replay_finite_old_keep_done1161_2039.sh",
+      "sha": "8668f2f353f3ab77bd85c5b4fde903d1ef95adba",
+      "size": 6356
+    },
+    {
+      "path": "125-flexible-v4-actual-selected-core-accepted/ARCHIVE.txt",
+      "sha": "b9ca4eb735e5f939d73c50b0ba2b2a76a1b0e953",
+      "size": 603
+    },
+    {
+      "path": "125-flexible-v4-actual-selected-core-accepted/BuildSelectedFlexibleV4V2_2039.lean",
+      "sha": "12a7710f511d97a01979eeaefd1c3cf7f1e91575",
+      "size": 13596
+    },
+    {
+      "path": "125-flexible-v4-actual-selected-core-accepted/FLEXIBLE-V4-SELECTED-ACCEPTED.sha256",
+      "sha": "34d524ebba0cefd229487ea8cff2f9558cda680b",
+      "size": 1742
+    },
+    {
+      "path": "125-flexible-v4-actual-selected-core-accepted/MANIFEST.sha256",
+      "sha": "48e60d2ee5ee19030e6e6c7a09514ae9c8816771",
+      "size": 2878
+    },
+    {
+      "path": "125-flexible-v4-actual-selected-core-accepted/SelectedFlexibleV4TypeAuditV2_2039.lean",
+      "sha": "e81283cdaf380fb0bb676f569e83a32038a380be",
+      "size": 4192
+    },
+    {
+      "path": "125-flexible-v4-actual-selected-core-accepted/actual-imported-alias-diagnostic__DIAGNOSTIC-ONLY.sha256",
+      "sha": "b7dbba12a57ec44d798c49587dd3200230bd7040",
+      "size": 943
+    },
+    {
+      "path": "125-flexible-v4-actual-selected-core-accepted/actual-imported-alias-diagnostic__diagnostic.log",
+      "sha": "bc5bc5b58157af9798ee1fec6d7dcc17aafa9fff",
+      "size": 16862
+    },
+    {
+      "path": "125-flexible-v4-actual-selected-core-accepted/actual-imported-alias-diagnostic__status.txt",
+      "sha": "523c3f9e612fbb23636a632332fb7b9d040bc81e",
+      "size": 42
+    },
+    {
+      "path": "125-flexible-v4-actual-selected-core-accepted/import-core.txt",
+      "sha": "27df8a8467bc5e2ff887794b947affc0102db5c5",
+      "size": 31
+    },
+    {
+      "path": "125-flexible-v4-actual-selected-core-accepted/prior-failed-preflight__FLEXIBLE-V4-SELECTED-PREFLIGHT-FAILED.sha256",
+      "sha": "147c0f5672edf37c2f519726666ee8e50ee0563d",
+      "size": 1246
+    },
+    {
+      "path": "125-flexible-v4-actual-selected-core-accepted/prior-failed-preflight__selected.status.txt",
+      "sha": "4556a30b7f95c2f1ca0bf1105cb70c52545b59fd",
+      "size": 83
+    },
+    {
+      "path": "125-flexible-v4-actual-selected-core-accepted/prior-failed-preflight__selected.strict.log",
+      "sha": "af36997dbfe5f86727ef9810587b67cfe9a0b418",
+      "size": 816
+    },
+    {
+      "path": "125-flexible-v4-actual-selected-core-accepted/provider-sha-recheck.log",
+      "sha": "138900503a40cec43487b971091bac6eb2780c81",
+      "size": 1264
+    },
+    {
+      "path": "125-flexible-v4-actual-selected-core-accepted/providers.txt",
+      "sha": "c5cdc88cd9bca01e5c6b8c3c71f6723874f69add",
+      "size": 1132
+    },
+    {
+      "path": "125-flexible-v4-actual-selected-core-accepted/resource-gate.txt",
+      "sha": "6d188e5cf356b0ff478e62077b32ac911f744834",
+      "size": 76
+    },
+    {
+      "path": "125-flexible-v4-actual-selected-core-accepted/selected-flexible-v4-v4-base-names.txt",
+      "sha": "20048b23db3ae6e0e576d0f13ba7ec55dc225345",
+      "size": 4993
+    },
+    {
+      "path": "125-flexible-v4-actual-selected-core-accepted/selected-flexible-v4-v4-external-names.txt",
+      "sha": "96ef13db3a871aa10158112636339c13126fd7ee",
+      "size": 24406
+    },
+    {
+      "path": "125-flexible-v4-actual-selected-core-accepted/selected-flexible-v4-v4-providers-seal.tsv",
+      "sha": "462c0450f9693fca50d30ce4f2147f3540d63700",
+      "size": 2566
+    },
+    {
+      "path": "125-flexible-v4-actual-selected-core-accepted/selected-flexible-v4-v4-roots.txt",
+      "sha": "69550e06b98eac8c6068b2ff8f916b12fb8718ec",
+      "size": 1724
+    },
+    {
+      "path": "125-flexible-v4-actual-selected-core-accepted/selected-flexible-v4-v4-selected-names.txt",
+      "sha": "0dbf754ff19ca32691810d2eef17b6b850317076",
+      "size": 12714
+    },
+    {
+      "path": "125-flexible-v4-actual-selected-core-accepted/selected.import-audit.kernel",
+      "sha": "12a3f5deb8160c1285f84668b4ceed3ef255cfd2",
+      "size": 243
+    },
+    {
+      "path": "125-flexible-v4-actual-selected-core-accepted/selected.independent.kernel",
+      "sha": "1e5bfa9ef84020ec52a7668722a097765ab12793",
+      "size": 240
+    },
+    {
+      "path": "125-flexible-v4-actual-selected-core-accepted/selected.status.txt",
+      "sha": "1fa23c7764f8cd863f68a8a808549934ca583436",
+      "size": 65
+    },
+    {
+      "path": "125-flexible-v4-actual-selected-core-accepted/source-custody__replay_FlexibleV42039V4.sh",
+      "sha": "7ec67e19f10c55f6de37c3d2779996e33c57d6e9",
+      "size": 6170
+    },
+    {
+      "path": "125-flexible-v4-actual-selected-core-accepted/source-custody__run_monitored.py",
+      "sha": "6fbbc17b8a896d690392e9fdb4ebc8ae0b782945",
+      "size": 1553
+    },
+    {
+      "path": "125-flexible-v4-actual-selected-core-accepted/source-custody__selected-flexible-v4-v3-instance-comparison.log",
+      "sha": "fd6b7ab0c83c90c00ef0e817f183c4b2ad97d4f2",
+      "size": 2896
     }
   ],
   "verified_replay_route": {
@@ -11732,7 +14422,20 @@
     "strong49_wrapper": "087-strong49-exact-same-peak-wrapper",
     "actual_complex": "094-fa1335-actual-complex-coefficient-bridge",
     "pure_exec_arith": "092-finite-executable-core-pure-pass-bridge-blocked",
-    "fb_packed_quotient": "100-fb-packed-quotient-exact"
+    "fb_packed_quotient": "100-fb-packed-quotient-exact",
+    "actual_local_basis": "102-fa1335-actual-local-basis",
+    "executable_exact": "103-finite-executable-core-exact",
+    "low49_peak": "106-qr-low49-actual-exact-peak",
+    "actual_receiver_indices": "109-fa1335-actual-receiver-indices",
+    "balanced_counts": "111-fb-balanced-row-counts-exact",
+    "packed_inverse57": "112-fb-packed-original-inverse57",
+    "exact_width_direct": "116-finite-exact-width-direct-grid-bridge",
+    "two_positive_pilot": "117-finite-dp-exact-two-positive-pilot",
+    "actual_recipes": "120-fa1335-actual-receiver-recipes",
+    "literal_hall": "122-fb-exact-literal-auto-hall",
+    "auto_done1161": "123-fb-exact-auto-hall-done1161",
+    "old_keep": "124-finite-exact-old-keep-done1161",
+    "actual_flexible_core": "125-flexible-v4-actual-selected-core-accepted"
   },
-  "notes": "Earlier failed/candidate archive records retain explicit status. 38 actual Library archive rematerializations verified SHA bytewise (33 prior+5); isolated reconstruction previous indexes; latest actual local FA table accepted in worktree after snapshot, pending separate custody. No complete offline restore."
+  "notes": "47 actual Library remote SHA readbacks before snapshot, prior isolated extraction tests. Actual source-only and failed archives retain explicit scope. User's final target not proved; U2 Claude separate."
 }
