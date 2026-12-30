@@ -1,0 +1,21 @@
+FAV24ReceiverArmFormulaV122039.lean:95:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i, ?f ↑i
+in the target expression
+  (∑ w, if (if f ↑w = true then D.sendB i j else D.sendA i j) = g then 1 else 0) =
+    ∑ w ∈ Finset.range (D.d i), if (if f w = true then D.sendB i j else D.sendA i j) = g then 1 else 0
+
+a b r : ℕ
+D : OwnerSystem2039 a b r
+g i : Fin a
+j : Fin (D.ng i)
+u : Fin ((D.partitions i).k j + (D.partitions i).q j)
+f : ℕ → Bool :=
+  fun w =>
+    (D.bits i j).testBit (if ↑u < (D.partitions i).k j then min w ↑u else D.d i + min w (↑u - (D.partitions i).k j))
+ho : D.owner (D.groupMark i j u) = i
+⊢ (∑ w, if (if f ↑w = true then D.sendB i j else D.sendA i j) = g then 1 else 0) =
+    ∑ w ∈ Finset.range (D.d i), if (if f w = true then D.sendB i j else D.sendA i j) = g then 1 else 0
+'RectangularH3.FA2039S.OwnerSystem2039.groupArmFormula' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

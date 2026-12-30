@@ -1,0 +1,5 @@
+import FAScalarBool809Rows0000N001V22039
+#check @FAScalarBool809Rows0000N0012039.all_checked
+#print axioms FAScalarBool809Rows0000N0012039.all_checked
+#check @FAScalarBool809Rows0000N0012039.all_valid
+#print axioms FAScalarBool809Rows0000N0012039.all_valid

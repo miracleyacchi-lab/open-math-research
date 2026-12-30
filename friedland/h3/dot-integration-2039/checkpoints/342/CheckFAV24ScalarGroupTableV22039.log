@@ -1,0 +1,9 @@
+Row.valid : Array Donor → RectangularH3.FA2039S.ScalarPacketTable2039.Row → Prop
+'RectangularH3.FA2039S.ScalarPacketTable2039.GroupTable.Row.valid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Row.check_sound : ∀ (T : Array Donor) (F : RectangularH3.FA2039S.ScalarPacketTable2039.Row),
+  Row.check T F = true → Row.valid T F
+'RectangularH3.FA2039S.ScalarPacketTable2039.GroupTable.Row.check_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
