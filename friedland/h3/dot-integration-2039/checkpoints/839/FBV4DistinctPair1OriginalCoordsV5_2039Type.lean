@@ -1,0 +1,7 @@
+import FBV4DistinctPair1OriginalCoordsV5_2039
+#check RectangularH3.FBOriginalV24.dp1OrigFreeRead2039
+#print axioms RectangularH3.FBOriginalV24.dp1OrigFreeRead2039
+#check RectangularH3.FBOriginalV24.dp1OrigRadMarkRead2039
+#print axioms RectangularH3.FBOriginalV24.dp1OrigRadMarkRead2039
+#check RectangularH3.FBOriginalV24.dp1OrigRadRead2039
+#print axioms RectangularH3.FBOriginalV24.dp1OrigRadRead2039
