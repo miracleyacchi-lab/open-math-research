@@ -1,0 +1,40 @@
+{
+  "status": "source-only explicit theorem type correction, original product data/proof body byte unchanged; radial pilot required actual accepted; corrected module not yet verified",
+  "inputSHA": "6b1c9d2e1717893ed25e90d7b4f2e5da016ca14314fa3d3f2a66d204fa32d026",
+  "pilotSourceSHA": "abfce48b6305bcf6578338f8a6cdc3eb78e21fb5253726361dd83360526918d4",
+  "modules": {
+    "R5Packedr207_owner000Projected2039.lean": {
+      "oldSHA": "4b864d680233f71e44012c9f9b9f601c96a589321654e969f84f4c33cc4875ee",
+      "newSHA": "ed6dbbae30e0bc48e9db4059865bbb385b115bec20e0f0cb159915c6b6fbc691",
+      "oldLine": "theorem data_sound := data.sound 32 66 132 1000003 data_valid",
+      "newLine": "theorem data_sound : data.L 32 132 1000003 * data.R 66 132 1000003 = data.result 32 66 1000003 := data.sound 32 66 132 1000003 data_valid",
+      "shape": [
+        32,
+        132,
+        66
+      ]
+    },
+    "R5Packedr207_owner000RREF2039.lean": {
+      "oldSHA": "fe8ef07c87d2f441e368ea6c4bb4450bb9b61f09654b4c2347b8f12a6d932cf6",
+      "newSHA": "84835eb738e3e89d381494b1fe3a4b94eabc28b048badfcd17dee17d57ff5b62",
+      "oldLine": "theorem data_sound := data.sound 32 66 32 1000003 data_valid",
+      "newLine": "theorem data_sound : data.L 32 32 1000003 * data.R 66 32 1000003 = data.result 32 66 1000003 := data.sound 32 66 32 1000003 data_valid",
+      "shape": [
+        32,
+        32,
+        66
+      ]
+    },
+    "R5Packedr207_owner000DedicatedPaperA2039.lean": {
+      "oldSHA": "f5e295cfeb26e6dc2986f8c691f721c4031d9a5e3fc795fbe7d5ff7bbb8e1232",
+      "newSHA": "e11b36d3e62f3baa1722579ae49a5fdf6658809b2a96a03bc1905a746293d0ba",
+      "oldLine": "theorem data_sound := data.sound 32 66 32 1000003 data_valid",
+      "newLine": "theorem data_sound : data.L 32 32 1000003 * data.R 66 32 1000003 = data.result 32 66 1000003 := data.sound 32 66 32 1000003 data_valid",
+      "shape": [
+        32,
+        32,
+        66
+      ]
+    }
+  }
+}

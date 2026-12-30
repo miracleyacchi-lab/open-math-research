@@ -1,0 +1,11 @@
+{
+  "status": "SOURCE ONLY correction one theorem explicit type, exact unchanged array literals and data_valid proof, no regeneration. V2 pilot parser error, no accepted literal proof.",
+  "prior": "R5-r207-PackedDataSourceV7-2039/R5Packedr207_radialRREF2039.lean",
+  "priorSHA": "c3a8b4b09feda1d83625ea1cf43fc978174ead8d98da4e24553cda658ff9419d",
+  "new": "R5-r207-RadialProductSourceV3-2039/R5Packedr207_radialRREF2039.lean",
+  "newSHA": "abfce48b6305bcf6578338f8a6cdc3eb78e21fb5253726361dd83360526918d4",
+  "oldText": "theorem data_sound := data.sound 66 132 66 1000003 data_valid",
+  "newText": "theorem data_sound : data.L 66 66 1000003 * data.R 132 66 1000003 = data.result 66 132 1000003 := data.sound 66 132 66 1000003 data_valid",
+  "runner": "verify-r207-packed-radial-pilot-v3-2039.sh",
+  "runnerSHA": "00a7c73f8a6587415f8efc4035311723f3a0fa92abc6cb5115e740faf761e750"
+}
