@@ -1,0 +1,127 @@
+{
+  "asOfJST": "2026-12-30T13:13:00+09:00",
+  "status": "partial mathematical research, no universal AOP theorem or Lean kernel acceptance",
+  "repo": "miracleyacchi-lab/open-math-research",
+  "branch": "research/aop-global-20261229",
+  "prefix": "AOP/Research/2026-12-29/",
+  "proofs": [
+    {
+      "id": "general_unbalanced",
+      "checkpoint": "0385",
+      "scope": "actual core N,S; last d>=N-S; affine tangent rank r d + r min(S,N-r) for r<=min(N,d), ambient for r>=min(N,d)",
+      "verification": "independent mathematical",
+      "open": "balanced general shapes"
+    },
+    {
+      "id": "grouped_high",
+      "checkpoint": "0334",
+      "scope": "actual m>=3, d>=3, X=N/(S+d)>=1.5S and G=X(d-1)/(S+1)>=S+3+1/d",
+      "verification": "independent mathematical",
+      "open": "outside numeric gates"
+    },
+    {
+      "id": "reservoir",
+      "checkpoint": "0341",
+      "scope": "actual subset I of base; E_R>=C_B(1+ceil(log_B S)+8), C_B=40 for B=2 or >=16,80 otherwise",
+      "verification": "independent mathematical",
+      "open": "outside effective-count gate"
+    },
+    {
+      "id": "base_no_macro",
+      "checkpoint": "0419,0422",
+      "scope": "chosen actual base S→∞, max projective factor=o(S); ANY appended width",
+      "verification": "root and independent arithmetic + prior reservoir",
+      "open": "base with macroscopic factors"
+    },
+    {
+      "id": "three_macro_full",
+      "checkpoint": "0419",
+      "scope": "full total degree T→∞, >=3 actual vector axes each >=epsilon T; arbitrary extra dims/count",
+      "verification": "independent mathematical",
+      "open": "fewer than three full macros"
+    },
+    {
+      "id": "two_comparable_growth",
+      "checkpoint": "0412,0413,0420",
+      "scope": "two largest b≤c≤C b, b→∞, remaining product W→∞; excludes exactly (2,a0,b,c) with a0→∞",
+      "verification": "independent components + root arithmetic compactness",
+      "open": "fixed W, exact exception, unbounded c/b"
+    },
+    {
+      "id": "lone_binary_comparable",
+      "checkpoint": "0418",
+      "scope": "(2,a,b,c), all 3 macro axes ≥epsilon total, arbitrary varying integer ratios, eventually",
+      "verification": "independent mathematical forest both signs",
+      "open": "slender/near-submacro and unbounded aspect"
+    },
+    {
+      "id": "lone_binary_narrow_near_square",
+      "checkpoint": "0436",
+      "scope": "(2,d,a,b), a≤b,d→∞,d=o(a),d-(b-a)→∞",
+      "verification": "dual independent mathematical",
+      "open": "bounded spare or materially unequal"
+    },
+    {
+      "id": "lone_binary_material_skew_interior",
+      "checkpoint": "0437,0438",
+      "scope": "actual material unequal comparable macros, small growing d/log b→∞, literal κ,σ both Θ(b), actual bank gates",
+      "verification": "independent mathematical",
+      "open": "endpoint capacities, ultra-slow d, other profile gates"
+    },
+    {
+      "id": "extreme_relative_seed",
+      "checkpoint": "0423,0427",
+      "scope": "ρ=c/b→∞, actual a0≥(1+epsilon)ρ, D=o(c), choose distinct nonbinary last or 2 binary; Wc/ρ→∞ or exact bounded K gates",
+      "verification": "independent + root algebra",
+      "open": "no actual seed, lone binary, small K nonperiod"
+    },
+    {
+      "id": "extreme_perfect_period",
+      "checkpoint": "0425",
+      "scope": "actual Y growing W,D,W-D→∞, CRT fixed q/S=u/v>2, b≫D, exact perfect appended d",
+      "verification": "root independent arithmetic + low-degree quotient",
+      "open": "adjacent nonperfect arbitrary periods"
+    },
+    {
+      "id": "fixed_core_nodal",
+      "checkpoint": "0380,0392,0405,0421,0428,0429,0434",
+      "scope": "actual connected degree graph p+q=M−1; full curve-only always literal gate; full transverse both signs proven in strict central and extended literal reserve/holes gates",
+      "verification": "independent mathematical",
+      "open": "small p/q, E=k exceptional graph margins beyond current twin, integer density p+q=M−2, fixed W arbitrary aspect"
+    },
+    {
+      "id": "fixed_core_integer_packets",
+      "checkpoint": "0424,0435",
+      "scope": "exact GF families (2,2,2,5t,3t) t>=2; (2,2,3,7t,5t) t>=3. Universal complete packet actual P+Q=M,P,Q≥C+1,C≥2",
+      "verification": "root exact GF1009 8/8+mathematical lift; universal packet independent",
+      "open": "general noncomplete exception actual LL transfer"
+    },
+    {
+      "id": "min3_square",
+      "checkpoint": "0375",
+      "scope": "3×b×b all ranks incl known odd/b4 exceptions",
+      "verification": "independent actual math and finite GF base",
+      "open": "rectangular"
+    },
+    {
+      "id": "min3_mixed",
+      "checkpoint": "0387,0396,0401,0403,0409,0410,0424,0432",
+      "scope": "true literal+W proofs under precise periodic/no-gcd/3-pole/general N≥2 and N1 spare β gates (includes some perfect) and exact S=0",
+      "verification": "independent mathematical, literal budgets",
+      "open": "remaining N1 small k, reciprocal/integer seams, near β→1, full fixed first-axis3"
+    },
+    {
+      "id": "three_factor_7_to160",
+      "checkpoint": "0432,0437",
+      "scope": "conservative accepted dispatch; true existing fixed-a short floor b>a(a−2)^2/2; earlier 4/5/6 exact full, ≥161 actual lower and inherited paper ceiling",
+      "verification": "source-specific actual math; paper ceiling explicitly separate",
+      "open": "strict c>L central nonperfect lower; finite square/short, exact earlier dispatch not exhaustive"
+    }
+  ],
+  "rules": [
+    "All listed growth statements are eventual along stated sequences, no numeric threshold unless explicit.",
+    "No local rank implies global exterior span without actual common-parameter proof.",
+    "No H3 Lean restart, H3 branch unchanged.",
+    "No official submission/PR. Completion report TXT only after universal proof per user."
+  ]
+}

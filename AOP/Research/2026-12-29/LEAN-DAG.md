@@ -677,3 +677,6 @@ FINAL independent actual material skew shared common pair banks for literal κ=P
 
 ### 0438
 FINAL independent actual material skew pair banks binary denominations, true shared physical labels and finite color assignment, d/log b→∞ and actual interior κ,σ=Θ(b) under literal comparable unequal macro gates; no fixed exact ratio needed. Endpoints/slow d and other shapes remain. Near-square written audit refreshed exact compactness source reference (no changed conclusion). H3 paused.
+
+### 0439
+Machine-readable theorem scope/index snapshot (accepted vs candidate, actual dependencies and open conditions). New central fixed W integrated all central noninteger profile arithmetic source candidate with p+q=M−1,p,q≥max(3,C+1), min(h,l,k,m)→∞; independent audit pending. No whole fixed W claim. H3 paused.
