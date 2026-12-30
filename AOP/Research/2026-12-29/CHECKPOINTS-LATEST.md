@@ -74,3 +74,7 @@ e44cb0a183ae433784459f02fd4cc131934e124c
 - 0496 799227f8e94946ffad20f4f5c19328db20f4b270 32/32 exact; 0497 
 ### 0497 — FINAL actual retained physical core W/b→∞,D=o(b), fixed k≥2, all signed integer residues q=kS±s nearest 1≤s≤S−s, arbitrary reduced period, all appended widths fixed p. Actual truncated coordinate grid and Hamming coloring, true small base-locus pure section with ≤9 forms, negative common banks and positive full blocks/variable supports independently audited; with prior near-boundary all bounded q/S at/above S individually. No W=O(b), growing k, universal AOP or Lean.
 
+
+- 0497 4923259e1b20caebc5972906bae82ff9cfb9afbf 16/16 exact; 0498 
+### 0498 LANDMARK — FINAL both-negative integer affine offsets r=tb−s=Ac−s', a=t+A,t,A≥2: conditional actual finite-seed multigrid recurrence for M=ts+As'−AtP≥0; **unconditional eventual true floor independence for every strict M>0** via genuine old radial conormal separation and third physical defect-descent tilt, independently audited. No numerical seed needed; explicit conservative residue threshold. Zero leading M=0 and small widths remain, upper PAPER separate. No universal AOP or Lean.
+
