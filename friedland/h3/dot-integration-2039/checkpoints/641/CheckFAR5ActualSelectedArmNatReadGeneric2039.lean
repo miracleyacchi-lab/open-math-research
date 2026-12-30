@@ -1,0 +1,4 @@
+import FAR5ActualSelectedArmNatReadGeneric2039
+open FACombo.R5
+#check active_selected_armNat_read2039
+#print axioms active_selected_armNat_read2039
