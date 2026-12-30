@@ -1,0 +1,15 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4800 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o FinitePostDPEnumeration2039.olean FinitePostDPEnumeration2039.lean
+'RectangularH3.DotFiniteNarrow2039.dpWitnessHit_sound2039' depends on axioms: [propext]
+'RectangularH3.DotFiniteNarrow2039.fb_width_postDP2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.mem_residualRowsA2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.mem_residualRowsB2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.guardedCoverA_of_residualRows2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.guardedCoverB_of_residualRows2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.finite1275_of_residualRows2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+monitored_exit=0 elapsed_s=5.611 peak_rss_kib=3504656 proc_sample_kib=3484832 rusage_peak_kib=3504656 user_s=2.950 system_s=1.836

@@ -1,0 +1,71 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4800 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o FinitePostDPEnumerationTypeAudit.olean FinitePostDPEnumerationTypeAudit.lean
+@RectangularH3.DotFiniteCoverage2039.mem_numericRows2039 : ∀ {aLo aHi rCap a b r : ℕ} {bCap : ℕ → ℕ},
+  aLo ≤ a →
+    a ≤ aHi →
+      a ≤ b →
+        b ≤ bCap a →
+          r ≤ rCap →
+            a * b < 2 * r →
+              3 * b < a * b - r →
+                { a := a, b := b, r := r } ∈ RectangularH3.DotFiniteCoverage2039.numericRows2039 aLo aHi bCap rCap
+@RectangularH3.DotFiniteCoverage2039.numericRows_bounds2039 : ∀ {aLo aHi rCap : ℕ} {bCap : ℕ → ℕ}
+  {x : RectangularH3.DotFiniteCoverage2039.RankRow2039},
+  x ∈ RectangularH3.DotFiniteCoverage2039.numericRows2039 aLo aHi bCap rCap →
+    aLo ≤ x.a ∧ x.a ≤ aHi ∧ x.a ≤ x.b ∧ x.b ≤ bCap x.a ∧ x.r ≤ rCap ∧ x.a * x.b < 2 * x.r ∧ 3 * x.b < x.a * x.b - x.r
+RectangularH3.DotFiniteNarrow2039.dpWitnessHit_sound2039 : ∀
+  (wit : RectangularH3.DotFiniteNarrow2039.DPWitnessLookup2039) (x : RectangularH3.DotFiniteCoverage2039.RankRow2039),
+  RectangularH3.DotFiniteNarrow2039.dpWitnessHit2039 wit x = true →
+    RectangularH3.Reduction980.paidFB_DP29 x.a x.b (RectangularH3.Backwards107.smallRankHigh0225 x.a x.b x.r)
+RectangularH3.DotFiniteNarrow2039.mem_residualRowsA2039 : ∀
+  (wit : RectangularH3.DotFiniteNarrow2039.DPWitnessLookup2039) {a b r : ℕ},
+  RectangularH3.DotFiniteNarrow2039.PostDPFA2039 a b r →
+    RectangularH3.Backwards107.literalFiniteWindow0031 a b r →
+      { a := a, b := b, r := r } ∈ RectangularH3.DotFiniteNarrow2039.residualRowsA2039 wit
+RectangularH3.DotFiniteNarrow2039.mem_residualRowsB2039 : ∀
+  (wit : RectangularH3.DotFiniteNarrow2039.DPWitnessLookup2039) {a b r : ℕ},
+  RectangularH3.DotFiniteNarrow2039.PostDPFB2039 a b r →
+    RectangularH3.Backwards107.literalFiniteWindow0031 a b r →
+      { a := a, b := b, r := r } ∈ RectangularH3.DotFiniteNarrow2039.residualRowsB2039 wit
+@RectangularH3.DotFiniteNarrow2039.coversRows_of_partition2039 : ∀ {B P : RectangularH3.Backwards107.Scope}
+  {rows excluded paid : List RectangularH3.DotFiniteCoverage2039.RankRow2039},
+  (∀ x ∈ rows, x ∈ excluded ∨ x ∈ paid) →
+    (∀ x ∈ excluded, ¬RectangularH3.DotFiniteNarrow2039.ExactRowGuard2039 B x) →
+      (∀ x ∈ paid, P x.a x.b (RectangularH3.Backwards107.smallRankHigh0225 x.a x.b x.r)) →
+        ∀ x ∈ rows, RectangularH3.DotFiniteNarrow2039.ExactRowCover2039 B P x
+RectangularH3.DotFiniteNarrow2039.guardedCoverA_of_residualRows2039 : ∀
+  (wit : RectangularH3.DotFiniteNarrow2039.DPWitnessLookup2039) (P : RectangularH3.Backwards107.Scope),
+  (∀ x ∈ RectangularH3.DotFiniteNarrow2039.residualRowsA2039 wit,
+      RectangularH3.DotFiniteNarrow2039.ExactRowCover2039 RectangularH3.DotFiniteNarrow2039.PostDPFA2039 P x) →
+    RectangularH3.DotFiniteNarrow2039.GuardedCover2039 RectangularH3.DotFiniteNarrow2039.PostDPFA2039 P
+RectangularH3.DotFiniteNarrow2039.guardedCoverB_of_residualRows2039 : ∀
+  (wit : RectangularH3.DotFiniteNarrow2039.DPWitnessLookup2039) (P : RectangularH3.Backwards107.Scope),
+  (∀ x ∈ RectangularH3.DotFiniteNarrow2039.residualRowsB2039 wit,
+      RectangularH3.DotFiniteNarrow2039.ExactRowCover2039 RectangularH3.DotFiniteNarrow2039.PostDPFB2039 P x) →
+    RectangularH3.DotFiniteNarrow2039.GuardedCover2039 RectangularH3.DotFiniteNarrow2039.PostDPFB2039 P
+RectangularH3.DotFiniteNarrow2039.finite1275_of_residualRows2039 : ∀
+  (witA witB : RectangularH3.DotFiniteNarrow2039.DPWitnessLookup2039) (PA PB : RectangularH3.Backwards107.Scope),
+  RectangularH3.Reduction980.valid1160 PA →
+    RectangularH3.Reduction980.valid1160 PB →
+      (∀ x ∈ RectangularH3.DotFiniteNarrow2039.residualRowsA2039 witA,
+          RectangularH3.DotFiniteNarrow2039.ExactRowCover2039 RectangularH3.DotFiniteNarrow2039.PostDPFA2039 PA x) →
+        (∀ x ∈ RectangularH3.DotFiniteNarrow2039.residualRowsB2039 witB,
+            RectangularH3.DotFiniteNarrow2039.ExactRowCover2039 RectangularH3.DotFiniteNarrow2039.PostDPFB2039 PB x) →
+          RectangularH3.Reduction980.finite1275
+'RectangularH3.DotFiniteCoverage2039.mem_numericRows2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.DotFiniteCoverage2039.numericRows_bounds2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.dpWitnessHit_sound2039' depends on axioms: [propext]
+'RectangularH3.DotFiniteNarrow2039.mem_residualRowsA2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.mem_residualRowsB2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.coversRows_of_partition2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.guardedCoverA_of_residualRows2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.guardedCoverB_of_residualRows2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.finite1275_of_residualRows2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+monitored_exit=0 elapsed_s=3.810 peak_rss_kib=3479792 proc_sample_kib=3466992 rusage_peak_kib=3479792 user_s=2.372 system_s=1.335

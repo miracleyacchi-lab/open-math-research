@@ -1,0 +1,19 @@
+import FinitePostDPEnumeration2039
+#check @RectangularH3.DotFiniteCoverage2039.mem_numericRows2039
+#check @RectangularH3.DotFiniteCoverage2039.numericRows_bounds2039
+#check @RectangularH3.DotFiniteNarrow2039.dpWitnessHit_sound2039
+#check @RectangularH3.DotFiniteNarrow2039.mem_residualRowsA2039
+#check @RectangularH3.DotFiniteNarrow2039.mem_residualRowsB2039
+#check @RectangularH3.DotFiniteNarrow2039.coversRows_of_partition2039
+#check @RectangularH3.DotFiniteNarrow2039.guardedCoverA_of_residualRows2039
+#check @RectangularH3.DotFiniteNarrow2039.guardedCoverB_of_residualRows2039
+#check @RectangularH3.DotFiniteNarrow2039.finite1275_of_residualRows2039
+#print axioms RectangularH3.DotFiniteCoverage2039.mem_numericRows2039
+#print axioms RectangularH3.DotFiniteCoverage2039.numericRows_bounds2039
+#print axioms RectangularH3.DotFiniteNarrow2039.dpWitnessHit_sound2039
+#print axioms RectangularH3.DotFiniteNarrow2039.mem_residualRowsA2039
+#print axioms RectangularH3.DotFiniteNarrow2039.mem_residualRowsB2039
+#print axioms RectangularH3.DotFiniteNarrow2039.coversRows_of_partition2039
+#print axioms RectangularH3.DotFiniteNarrow2039.guardedCoverA_of_residualRows2039
+#print axioms RectangularH3.DotFiniteNarrow2039.guardedCoverB_of_residualRows2039
+#print axioms RectangularH3.DotFiniteNarrow2039.finite1275_of_residualRows2039
