@@ -525,3 +525,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0431 58f1931b9f4edd101d51f377d3834d8228b37321 14/14 exact; 0432 FINAL min3 N1 no-slack actual joint rank, exact fixed W seam candidate.
 
 - 0432 8ec9f599bdfabfaa08f49b1875a1ab89bfe3dcee 18/18 exact; 0433 FINAL narrow equal macro tiny-high actual audit.
+
+- 0433 1f7babb1fb09f238202d3530d82bef2b5d94743e 16/16 exact; 0434 FINAL central reserve seam twin product proof and new skew/packet candidates.
