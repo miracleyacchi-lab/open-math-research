@@ -1,0 +1,29 @@
+@castRecipe_cancel2039 : ∀ {n k d n' k' d' : ℕ} (hn : n = n') (hk : k = k') (hd : d = d')
+  (R : RectangularH3.FA2039S.SlotRecipe2039 n k d), castRecipe2039 ⋯ ⋯ ⋯ (castRecipe2039 hn hk hd R) = R
+@castRecipe_pivot2039 : ∀ {n k d n' k' d' : ℕ} (hn : n = n') (hk : k = k') (hd : d = d')
+  (R : RectangularH3.FA2039S.SlotRecipe2039 n k d), (castRecipe2039 hn hk hd R).pivot = Fin.cast hn R.pivot
+@actualTransferBoxReindexed : ∀ {n s d : ℕ} (p : Fin ntr) (hn : n = pm p) (hs : s = ps p) (hd : d = pd p)
+  (Y : Fin r → Fin b → ℂ) (Z : Fin r → Fin c → ℂ) (U : Matrix (Fin n) (Fin b) ℂ) (V : Matrix (Fin s) (Fin b) ℂ)
+  (F : Matrix (Fin b) (Fin (b - s)) ℂ),
+  (∀ (i : Fin n), U i = sourceRows p Y (Fin.cast hn i)) →
+    (∀ (i : Fin s), V i = nextRows p Y (Fin.cast hs i)) →
+      RectangularH3.Packet.QuotientSplit V F →
+        Function.Surjective V.mulVec →
+          RectangularH3.Packet.Spark (U * F) →
+            ∀ (recipe : RectangularH3.FA2039S.SlotRecipe2039 n (b - s) d),
+              castRecipe2039 hn ⋯ hd recipe = trueRecipe p →
+                RectangularH3.Packet.box (RectangularH3.Packet.axis (dest p))
+                    (Matrix.vecMul (RectangularH3.FA2039S.SlotRecipe2039.row (U * F) recipe) U) (Z (evalMark p)) ∈
+                  (actualT Y Z).mulVecLin.range
+@transferRecipe_congr_cast2039 : ∀ {n k d n' k' d' : ℕ} (hn : n = n') (hk : k = k') (hd : d = d')
+  (e : Fin k ⊕ Fin d ≃ Fin n) (e' : Fin k' ⊕ Fin d' ≃ Fin n') (j : Fin d) (j' : Fin d') (kind : Bool)
+  (mask : Fin n → Bool) (mask' : Fin n' → Bool),
+  (∀ (x : Fin k ⊕ Fin d), Fin.cast hn (e x) = e' (Sum.map (Fin.cast hk) (Fin.cast hd) x)) →
+    Fin.cast hd j = j' →
+      (∀ (x : Fin n), mask x = mask' (Fin.cast hn x)) →
+        castRecipe2039 hn hk hd (RectangularH3.FA2039S.transferRecipe2039 e j kind mask) =
+          RectangularH3.FA2039S.transferRecipe2039 e' j' kind mask'
+'RectangularH3.FAActual13352039.castRecipe_cancel2039' does not depend on any axioms
+'RectangularH3.FAActual13352039.castRecipe_pivot2039' depends on axioms: [Quot.sound]
+'RectangularH3.FAActual13352039.actualTransferBoxReindexed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FAActual13352039.transferRecipe_congr_cast2039' depends on axioms: [Quot.sound]

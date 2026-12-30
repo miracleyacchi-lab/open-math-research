@@ -1,0 +1,24 @@
+markInjective : ∀ (p : Fin ntr), Function.Injective (mark p)
+mask_singleton : ∀ (p : Fin ntr) (j : Fin (pm p)),
+  kind p = false → physMask p j = decide (j = (localEquiv p) (Sum.inr (localSel p)))
+actualLeadSelect_eq : ∀ (p : Fin ntr) (q : Pair),
+  RectangularH3.FA2039S.cofactorIndexSupport2039 src q0 qs q p →
+    ∀ (i : Fin a),
+      actualL i q p =
+        if i = dest p then
+          RectangularH3.FA2039S.physicalLeadSelect2039 (localPair p) (localEquiv p) (localSel p) (kind p) (physMask p)
+            (↑(sgn p)) q
+        else 0
+actualTransferBox : ∀ (p : Fin ntr) (Y : Fin r → Fin b → ℂ) (Z : Fin r → Fin c → ℂ) (F : Matrix (Fin b) (Fin (pk p)) ℂ),
+  RectangularH3.Packet.QuotientSplit (nextRows p Y) F →
+    Function.Surjective (nextRows p Y).mulVec →
+      RectangularH3.Packet.Spark (sourceRows p Y * F) →
+        RectangularH3.Packet.box (RectangularH3.Packet.axis (dest p))
+            (Matrix.vecMul (RectangularH3.FA2039S.SlotRecipe2039.row (sourceRows p Y * F) (trueRecipe p))
+              (sourceRows p Y))
+            (Z (evalMark p)) ∈
+          (actualT Y Z).mulVecLin.range
+'RectangularH3.FAActual13352039.markInjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FAActual13352039.mask_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FAActual13352039.actualLeadSelect_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FAActual13352039.actualTransferBox' depends on axioms: [propext, Classical.choice, Quot.sound]
