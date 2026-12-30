@@ -645,3 +645,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0728 80638ae46cba71c8a6f761451958ae675e86f83e 16/16 exact; 0729
 ### 0729 — LANDMARK wider compatible eventual affine C−2 UPPER through u=P−1+t,1≤t≤P−2,v≥0, D=M,H=Q−1,L=P−1; actual direct primary surplus and standalone LL rank. No larger t/lower or universal AOP.
+
+- 0729 324cf8081265fbceaa3393e46b102b44567cd964 16/16 exact; 0730
+### 0730 — V24 candidate exact arithmetic compiler consumes accepted sparse seam/singleton/greedy bridge/all nonextreme multi-defect refinements, retains mandatory V23 correction. No numerical global cutoff.

@@ -1,3 +1,3 @@
-# Checkpoint 0729
+# Checkpoint 0730
 
-### 0729 — LANDMARK wider compatible eventual affine C−2 UPPER through u=P−1+t,1≤t≤P−2,v≥0, D=M,H=Q−1,L=P−1; actual direct primary surplus and standalone LL rank. No larger t/lower or universal AOP.
+### 0730 — V24 candidate exact arithmetic compiler consumes accepted sparse seam/singleton/greedy bridge/all nonextreme multi-defect refinements, retains mandatory V23 correction. No numerical global cutoff.

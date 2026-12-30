@@ -1,0 +1,3 @@
+# Root audit 0730 — candidate only
+
+V24 retains corrected both-endpoints V23, explicitly fail-closed alternative per-deletion shift check, conservative strict interval tests and correlated nonempty intersections, branch-specific typed/roundedBig E count gate (other branches retain E≥F), singleton capacity and exact greedy bridge allowance, all nonextreme selected-Z multi step. Code/source archived as candidate; one reported a7 scalar smoke only, no numerical global B or full independent compiler validation, no local independent external Lean or full AOP. V20–22 numeric outputs continue SUPERSEDED.

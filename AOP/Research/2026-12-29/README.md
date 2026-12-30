@@ -496,3 +496,5 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 ### 0728 — LANDMARK all nonextreme protected M0 incl A2 multi-defect descent min(e,D,C0), balanced min(e,D); selected relation subspace and actual finite protected pool, single-grid widths, removes small-e gate. No extreme multi or numeric cutoff.
 
 ### 0729 — LANDMARK wider compatible eventual affine C−2 UPPER through u=P−1+t,1≤t≤P−2,v≥0, D=M,H=Q−1,L=P−1; actual direct primary surplus and standalone LL rank. No larger t/lower or universal AOP.
+
+### 0730 — V24 candidate exact arithmetic compiler consumes accepted sparse seam/singleton/greedy bridge/all nonextreme multi-defect refinements, retains mandatory V23 correction. No numerical global cutoff.
