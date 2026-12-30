@@ -1,0 +1,30 @@
+{
+  "scope": "Exact unrun original r192 pure radial chunks only (never recheck chunk000/data/cells/prime).\nFour explicit 3/3/3/4-chunk slots, independent, <=90s each. A separate final\nsymbolic valid aggregator is permitted only with all four actual manifest SHA pins.\nNo product/rank generation, chart, owner or grid proof. Stop-first per slot.\n",
+  "phase": "valid",
+  "source_bundle_manifest_sha256": "789bafa0f3e460f00ddf48ec454e96ed3db4eb9371846cf822d7faae2f1787ba",
+  "packed_actual_manifest_sha256": "f42d6fc6c6cf4ce9ededbd7a449f2c34ce2b90b6f025bd8e3f4938aeded6514a",
+  "runner_source_manifest_sha256": "12be0bb0cbc9f9e707b76ce359136fc6f45e2c7059009e37c0ff6850eda7a916",
+  "primecell_actual_manifest": "886aef72f675f6f9ef66edb8c9189a7142e9d7245785b26d5a8503bc2f98697d",
+  "first_six_actual_manifest": "0c6fc31de3706f0963af945db23bbbb70b63a508c6637f2f046570b0d3eb6adb",
+  "prior_batch_manifest_pins": {
+    "b1": "65f65a6f61c24b42ac759415862e93344d408ecf9199665f252c2f8b68a3f004",
+    "b2": "0d643575ea7bb854176f0a354965ced10c8856413ce050c3f3ae6907dc55f0e6",
+    "b3": "2965af46aee3d08f34f13079705da25d7d5e57928c583bc2e449d5f9cec30195",
+    "b4": "6f1bfe7a22b2e8788e480219fdf1208d498362d1c9e9db9a19cc9950451ff43d"
+  },
+  "modules": [
+    "R5ActualR192PureRadialChunkValid"
+  ],
+  "source_files": {
+    "R5ActualR192PureRadialChunkValid.lean": "5f24657948bab0fd366e0270381fb70b72d4e54972e428e3c634ba264b539248",
+    "CheckR5ActualR192PureRadialChunkValid.lean": "5a2f210f7b0fa516b7fa0de2f023010aac55eb59e48c58a3ff907922cd6923e4"
+  },
+  "standard_math_pins": {
+    "Mathlib/Data/Fin/Tuple/Basic.olean": "ab089904241177a41e2df606ff155f67619bd177ec076552491b6ec5e939df4d"
+  },
+  "omega_pin": "280aa742e537120eb8e2f436fdc8417e2482b173262df6f88bddfbaea87c770c",
+  "cap_mib": 3350,
+  "total_timeout_s": 90,
+  "mem_available_kib": 9247544,
+  "free_disk_bytes": 1760092160
+}

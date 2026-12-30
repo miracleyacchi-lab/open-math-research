@@ -1,0 +1,15 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M3350 -DwarningAsError=true -Ddebug.skipKernelTC=false -o CheckR5ActualR192PureRadialChunkValid.olean CheckR5ActualR192PureRadialChunkValid.lean
+FACombo.R5.R5ActualR1922039.radialRowWidth : ∀ (i : Fin 81),
+  FACombo.R5.R5ActualR1922039.radialRightPack[↑i]! < 1009 ^ 162
+FACombo.R5.R5ActualR1922039.radialRowPhysical : ∀ (i : Fin 81),
+  FACombo.R5.R5ActualR1922039.pureEncode192 1009 162 (FACombo.R5.R5ActualR1922039.radialNat i) =
+    FACombo.R5.R5ActualR1922039.radialRightPack[↑i]!
+FACombo.R5.R5ActualR1922039.radialPivotNat : ∀ (i j : Fin 81), FACombo.R5.R5ActualR1922039.rawPivot i j
+FACombo.R5.R5ActualR1922039.radialKernelPivotNat : ∀ (i j : Fin 81), FACombo.R5.R5ActualR1922039.rawKernelPivot i j
+FACombo.R5.R5ActualR1922039.radialKernelFreeNat : ∀ (i j : Fin 81), FACombo.R5.R5ActualR1922039.rawKernelFree i j
+'FACombo.R5.R5ActualR1922039.radialRowWidth' depends on axioms: [propext, Quot.sound]
+'FACombo.R5.R5ActualR1922039.radialRowPhysical' depends on axioms: [propext, Quot.sound]
+'FACombo.R5.R5ActualR1922039.radialPivotNat' depends on axioms: [propext, Quot.sound]
+'FACombo.R5.R5ActualR1922039.radialKernelPivotNat' depends on axioms: [propext, Quot.sound]
+'FACombo.R5.R5ActualR1922039.radialKernelFreeNat' depends on axioms: [propext, Quot.sound]
+monitored_exit=0 elapsed_s=1.404 peak_rss_kib=1513020 proc_sample_kib=1504868 rusage_peak_kib=1513020 user_s=0.850 system_s=0.426
