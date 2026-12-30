@@ -1,0 +1,27 @@
+FBBalancedRowCounts.lean:15:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i, ?f ↑i
+in the target expression
+  (∑ i, if ↑i < S % n then 1 else 0) = S % n
+
+n S : ℕ
+hn : 0 < n
+⊢ (∑ i, if ↑i < S % n then 1 else 0) = S % n
+FBBalancedRowCounts.lean:66:6: error(lean.unknownIdentifier): Unknown constant `Fin.sum_univ_succ`
+FBBalancedRowCounts.lean:65:43: error: unsolved goals
+n S head : ℕ
+hn : 0 < n
+⊢ ∑ i, balancedRest n S head i = head + S
+'RectangularH3.DotFBWeighted.balancedSpread_sum' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.DotFBWeighted.balancedSpread_le' depends on axioms: [propext, Quot.sound]
+'RectangularH3.DotFBWeighted.balancedSpread_pos' depends on axioms: [propext, Quot.sound]
+'RectangularH3.DotFBWeighted.balancedSpread_ge' depends on axioms: [propext, Quot.sound]
+'RectangularH3.DotFBWeighted.balancedRest_sum' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.DotFBWeighted.rowCeil_le_from_mul' depends on axioms: [propext, Quot.sound]
+'RectangularH3.DotFBWeighted.balancedHeightRows_spec' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.DotFBWeighted.balancedPaymentRows_spec' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
