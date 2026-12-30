@@ -1,0 +1,65 @@
+{
+  "status": "ACTUAL accepted selected original stage002 exact strict/K/type/typeK/raw identity; no final scalar/group or paid row/width closure yet.",
+  "accepted_manifest_sha256": "03d418b6fb350d642a3a38aaae7e855d3b2a52cd20cc3ebd7c0bc0a323680205",
+  "strict_K_partial_sha256": "c2598995a7847ebf0db2687508a47c3768a679115d0e53c414c9560d92ebf9c4",
+  "preflight_manifest_sha256": "94b64f164819d1e5006423b6a576bec8d0c528a3557cfee6c99802d07b9c1b7d",
+  "previous_stage001_accepted_manifest_sha256": "77aad2b4b991e0b502ea67c08aaed6a6dd40d6e779158765d28547f872472954",
+  "objects": {
+    "SelectedActualFAUniformStage0022039.olean": {
+      "sha256": "1918a451c6e33b290a1a746c98c10298f3fe7e6fee59bc709b516807197c719b",
+      "bytes": 1525640
+    },
+    "SelectedActualFAUniformStage0022039ExactTypeAudit.olean": {
+      "sha256": "9cc637bfc201159609d6a0cb4b066e2badfbe59c739fa5c309257d83de238d83",
+      "bytes": 185312
+    }
+  },
+  "measurements": {
+    "actual-import-preflight.log": {
+      "s": 5.623,
+      "peak_kib": 3641780
+    },
+    "selected.strict.log": {
+      "s": 9.849,
+      "peak_kib": 3714492
+    },
+    "selected.independent.kernel": {
+      "s": 5.25,
+      "peak_kib": 3103616
+    },
+    "selected.type.log": {
+      "s": 10.226,
+      "peak_kib": 3709400
+    },
+    "selected.type.kernel": {
+      "s": 5.064,
+      "peak_kib": 3104276
+    },
+    "selected.raw-identity.log": {
+      "s": 0.802,
+      "peak_kib": 558712
+    }
+  },
+  "stage_plan_sha256": "d30dcd569d2e98d2cd428b512236bac626a2948c96e581ad5ebb2f8729640a0c",
+  "raw_graph_sha256": "bd388576474b703f4ac415dd7faf4ce59b14ad978b1cdef50638f081de5d4082",
+  "source_tool_pins": {
+    "h3-dot-fa-graft2039/BuildSelectedFA1335Diagnostic2039.lean": "8c49a54388fcd9f9791e5c2b3ae18b29521bf97634e245ecce116ddae7e38ead",
+    "h3-dot-fa-graft2039/uniform-selected-stage-type-audit-source2039-v1/BuildUniformSelectedExactTypeAudit2039.lean": "e911d88a12dcd2d316af4e90d7fe1b298cb9d8f24bda7c76df37dfd53df4a369",
+    "h3-dot-fa-graft2039/uniform-selected-stage-type-audit-source2039-v1/PreflightUniformSelectedStage2039.lean": "36e28cfa02d8d51ae2511063208ef87d2723f70c908bc78e0670b019b04a163d",
+    "h3-dot-fa-graft2039/RawFA1335DPTerminalsIdentity2039-v2.lean": "2b3e2a5c6332739ebd9122a21ac7be05c1317a5d82eef2d2c33944415f797a15",
+    "h3-dot-integration-candidates/run_monitored.py": "30aad2a20a07c50fd460ac54a813f2ef009b88c08e1e6b0d9a74c8a65de47a66"
+  },
+  "original_selected": 198,
+  "generated": 2,
+  "own_names_exact": 200,
+  "type_audit_roots": 53,
+  "aliases": 48,
+  "literal_nonrec_raw_identity": 198,
+  "mismatches": 0,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "scope": "Stage2 of five exact six-root dependency graft, old accepted source/objects retained. External751 present, new absent200, base264 present. No new pure roster eval or selected final GridSpan. Restore exact accepted stage2 with Stage1 plus pinned F/DP/support/Packet/A/B/C and std; do not replay for custody."
+}
