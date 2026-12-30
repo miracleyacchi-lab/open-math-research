@@ -513,3 +513,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0684 15402e6e132e3e4c65f501839e34ce84a10b40ae 22/22 exact; 0685
 ### 0685 — Actual growing selected axis bounded deficit ratios with D=O(b), exact q near S/2S; improved only-G-cycle A2 Hall via total residual cap; mandatory adjacent offset placement clarification. Exact scope only.
+
+- 0685 b65363418826250ff8677fe3a2ff4ac0315ec027 20/20 exact; 0686
+### 0686 — Fixed retained large product (or separate gcd≥32 even small W≥4) concentrated macro growing deficit; full local moving central even shift odd m even K family; actual grouped balanced list smaller exact G. No broader unproved scopes.

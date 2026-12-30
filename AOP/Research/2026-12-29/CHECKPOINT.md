@@ -1,3 +1,3 @@
-# Checkpoint 0685
+# Checkpoint 0686
 
-### 0685 — Actual growing selected axis bounded deficit ratios with D=O(b), exact q near S/2S; improved only-G-cycle A2 Hall via total residual cap; mandatory adjacent offset placement clarification. Exact scope only.
+### 0686 — Fixed retained large product (or separate gcd≥32 even small W≥4) concentrated macro growing deficit; full local moving central even shift odd m even K family; actual grouped balanced list smaller exact G. No broader unproved scopes.
