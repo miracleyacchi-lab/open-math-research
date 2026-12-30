@@ -1,0 +1,6 @@
+import FAR5LiteralBandedStageDataV22039
+open FACombo.R5
+#check LiteralBandedStageData2039.stageData
+#print axioms LiteralBandedStageData2039.stageData
+#check LiteralBandedStageData2039.packedCoef_read
+#print axioms LiteralBandedStageData2039.packedCoef_read

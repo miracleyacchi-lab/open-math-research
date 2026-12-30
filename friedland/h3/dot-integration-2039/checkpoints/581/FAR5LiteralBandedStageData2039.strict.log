@@ -1,0 +1,41 @@
+FAR5LiteralBandedStageData2039.lean:77:4: error: Type mismatch
+  congrArg (fun z => ↑z) (h.diagonal t j)
+has type
+  ↑((D.productData T t).rem[↑j]! / p ^ (D.pivots.f T (D.newCount T) t j - D.left T t) % p) = ↑1
+but is expected to have type
+  (D.productData T t).result (D.newCount T t) (D.width T t) p j
+      ⟨↑((D.pivots.equiv T n (D.newCount T) ⋯) ⟨t, j⟩) - D.left T t, ⋯⟩ =
+    1
+FAR5LiteralBandedStageData2039.lean:80:4: error: Type mismatch
+  congrArg (fun z => ↑z) (h.zeroLeft t j v hv)
+has type
+  ↑((D.productData T t).rem[↑j]! / p ^ ↑v % p) = ↑0
+but is expected to have type
+  (D.productData T t).result (D.newCount T t) (D.width T t) p j v = 0
+FAR5LiteralBandedStageData2039.lean:88:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?e ((Equiv.symm ?e) ?x)
+in the target expression
+  (D.productData T t).L (D.newCount T t) (D.origCount T t + D.priorCount T t) p i
+      (finSumFinEquiv (finSumFinEquiv.symm j)) =
+    (D.productData T t).L (D.newCount T t) (D.origCount T t + D.priorCount T t) p i j
+
+D : LiteralBandedStageData2039
+T m n p : ℕ
+inst✝ : Fact (Nat.Prime p)
+h : D.Valid T m n p
+t : Fin T
+i : Fin ((D.stageData T m n p h).newCount t)
+j : Fin ((D.stageData T m n p h).origCount t + (D.stageData T m n p h).priorCount t)
+⊢ (D.productData T t).L (D.newCount T t) (D.origCount T t + D.priorCount T t) p i
+      (finSumFinEquiv (finSumFinEquiv.symm j)) =
+    (D.productData T t).L (D.newCount T t) (D.origCount T t + D.priorCount T t) p i j
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  function expected
+    (D.productData T t).L (D.newCount T t) (D.origCount T t + D.priorCount T t) p i
+'FACombo.R5.LiteralBandedStageData2039.stageData' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FACombo.R5.LiteralBandedStageData2039.packedCoef_read' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
