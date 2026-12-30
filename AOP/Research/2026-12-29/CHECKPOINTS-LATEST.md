@@ -633,3 +633,7 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0465 f83f2b4cac2f3d9b048f508a34278cf66154c218 26/26 exact SHA11/11; 0466 
 ### 0466 — FINAL independent root PASS n2,A≥4 full compact nearhalf λ∈(1,β3) via actual degree-one dense donor relation/expanding physical poles, true linked raw incidence, both literal adjacent. Combined prior all-L >1.5 yields entire compact λ>1 here. Exact half/integer and A≤3 not included. σ1 generic physical sections, intermediate nondivisible weighted Shearer, expanded low-q cycle and even-only nested arithmetic frozen CANDIDATES pending audit; no universal closure.
 
+
+- 0466 da6e77337c117aa879e83d56d5c0ee0a8019c1fb 24/24 exact; 0467 
+### 0467 — FINAL independent root PASS intermediate material tiny-low no divisibility, d≪σ≪d², σd≪b, weighted exact uniform cell marginals over b+o(b) literal targets, algebraic Shearer and true shared bank ranks. FINAL scalar low σ=1 q=kS+1 fixed k≥3, arbitrary physical retained Y≥2,W→∞,D=o(b), no actual growing axis or W/b hypothesis, actual generic hyperplane sections with base locus dim≤3 and growing physical reserve. Both fixed-p all widths. Core append induction/linked endpoint bridge candidates frozen, no universal theorem.
+
