@@ -1,0 +1,1 @@
+Actual strict/K/type/typeK/standard3 PASS four theorem types: true old stage fullEq, induction pivotKills, upper triangular unit certificate zero and Function.Injective. No literal data or actual original Part yet.

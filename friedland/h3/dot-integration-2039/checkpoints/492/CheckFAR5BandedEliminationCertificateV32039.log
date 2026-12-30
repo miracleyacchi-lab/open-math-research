@@ -1,0 +1,14 @@
+@FACombo.R5.BandedPivotCertificate.fullEq : ∀ {K : Type u_1} [inst : Field K] {m n : ℕ} {A : Matrix (Fin m) (Fin n) K}
+  (C : FACombo.R5.BandedPivotCertificate A) (i j : Fin n),
+  C.U i j = ∑ v, C.originalCoeff i v * A (C.original i v) j + ∑ v, C.earlierCoeff i v * C.U (C.earlier i v) j
+'FACombo.R5.BandedPivotCertificate.fullEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FACombo.R5.BandedPivotCertificate.pivotKills : ∀ {K : Type u_1} [inst : Field K] {m n : ℕ}
+  {A : Matrix (Fin m) (Fin n) K} (C : FACombo.R5.BandedPivotCertificate A) (x : Fin n → K),
+  A.mulVec x = 0 → ∀ (i : Fin n), C.U.mulVec x i = 0
+'FACombo.R5.BandedPivotCertificate.pivotKills' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FACombo.R5.BandedPivotCertificate.zero : ∀ {K : Type u_1} [inst : Field K] {m n : ℕ} {A : Matrix (Fin m) (Fin n) K}
+  (C : FACombo.R5.BandedPivotCertificate A) (x : Fin n → K), A.mulVec x = 0 → x = 0
+'FACombo.R5.BandedPivotCertificate.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FACombo.R5.BandedPivotCertificate.injective : ∀ {K : Type u_1} [inst : Field K] {m n : ℕ}
+  {A : Matrix (Fin m) (Fin n) K} (C : FACombo.R5.BandedPivotCertificate A), Function.Injective A.mulVec
+'FACombo.R5.BandedPivotCertificate.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
