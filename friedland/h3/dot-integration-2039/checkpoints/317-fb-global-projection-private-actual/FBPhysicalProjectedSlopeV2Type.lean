@@ -1,0 +1,4 @@
+import FBPhysicalProjectedSlopeV2
+open RectangularH3.FBOriginalV24
+#check @actual_physical_record_slope
+#print axioms actual_physical_record_slope

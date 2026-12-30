@@ -1,0 +1,17 @@
+@RectangularH3.FBOriginalV24.privateInc_transpose_mul : ∀ {K : Type u_1} {R : Type u_2} {P : Type u_3} {O : Type u_4}
+  [inst : CommRing K] [inst_1 : Fintype R] [inst_2 : DecidableEq R] (priv : P ↪ R) (rad : Matrix R O K),
+  (RectangularH3.FBOriginalV24.privateInc priv).transpose * rad = rad.submatrix (⇑priv) id
+@RectangularH3.FBOriginalV24.private_extension_value : ∀ {K : Type u_1} {C : Type u_2} {R : Type u_3} {P : Type u_4}
+  [inst : CommRing K] [inst_1 : Fintype P] [inst_2 : DecidableEq R] (priv : P ↪ R) (V : Matrix C P K) (c : C) (p : P),
+  (-(V * (RectangularH3.FBOriginalV24.privateInc priv).transpose)) c (priv p) = -V c p
+@RectangularH3.FBOriginalV24.shared_extension_zero : ∀ {K : Type u_1} {C : Type u_2} {R : Type u_3} {P : Type u_4}
+  [inst : CommRing K] [inst_1 : Fintype P] [inst_2 : DecidableEq R] (priv : P ↪ R) (V : Matrix C P K) (c : C) (r : R),
+  (∀ (p : P), priv p ≠ r) → (-(V * (RectangularH3.FBOriginalV24.privateInc priv).transpose)) c r = 0
+@RectangularH3.FBOriginalV24.private_correction_exact : ∀ {K : Type u_1} {C : Type u_2} {E : Type u_3} {R : Type u_4}
+  {P : Type u_5} {O : Type u_6} [inst : CommRing K] [inst_1 : Fintype C] [inst_2 : Fintype R] [inst_3 : Fintype P]
+  [inst_4 : DecidableEq R] (priv : P ↪ R) (V : Matrix C P K) (F0 : Matrix E C K) (rad : Matrix R O K),
+  -(F0 * -(V * (RectangularH3.FBOriginalV24.privateInc priv).transpose)) * rad = F0 * V * rad.submatrix (⇑priv) id
+'RectangularH3.FBOriginalV24.privateInc_transpose_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.private_extension_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.shared_extension_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.private_correction_exact' depends on axioms: [propext, Classical.choice, Quot.sound]

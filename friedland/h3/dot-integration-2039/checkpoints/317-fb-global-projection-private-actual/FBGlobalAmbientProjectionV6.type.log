@@ -1,0 +1,15 @@
+@global_actual_projection : ∀ {K : Type u_1} {A : Type u_2} {B : Type u_3} {O : Type u_4} {R : Type u_5} {F : Type u_6}
+  {P : Type u_7} {E : Type u_8} [inst : Field K] [inst_1 : Fintype A] [inst_2 : Fintype B] [inst_3 : Fintype O]
+  [inst_4 : Fintype R] [inst_5 : Fintype F] [inst_6 : Fintype P] [inst_7 : DecidableEq A] [inst_8 : DecidableEq B]
+  [inst_9 : DecidableEq O] (X : O → A → K) (Y : O → B → K) (Xr : R → A → K) (Yr : R → B → K) (freeCell : F → A × B)
+  (privateCell : P → A × B) (ownerA : P → A) (ownerB : P → B) (F0 : Matrix E (A × B) K),
+  F0 * (ambientRadial Xr Yr).transpose = 0 →
+    Function.Surjective F0.mulVec →
+      Function.Surjective (ambientPhysicalMatrix X Y Xr Yr freeCell privateCell ownerA ownerB).mulVec →
+        ∀ (T : Matrix E O K),
+          ∃ Gfree l,
+            Gfree * (ambientFree X Y freeCell).transpose + F0 * (ambientOrdDerivative X Y l).transpose +
+                F0 * (ambientPrivateDerivative ownerA ownerB l).transpose *
+                  (ambientPrivateProduct X Y privateCell).transpose =
+              T
+'RectangularH3.FBOriginalV24.global_actual_projection' depends on axioms: [propext, Classical.choice, Quot.sound]

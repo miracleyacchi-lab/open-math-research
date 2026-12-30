@@ -1,0 +1,9 @@
+import FBFullPrivateExtensionV3
+#check @RectangularH3.FBOriginalV24.privateInc_transpose_mul
+#check @RectangularH3.FBOriginalV24.private_extension_value
+#check @RectangularH3.FBOriginalV24.shared_extension_zero
+#check @RectangularH3.FBOriginalV24.private_correction_exact
+#print axioms RectangularH3.FBOriginalV24.privateInc_transpose_mul
+#print axioms RectangularH3.FBOriginalV24.private_extension_value
+#print axioms RectangularH3.FBOriginalV24.shared_extension_zero
+#print axioms RectangularH3.FBOriginalV24.private_correction_exact
