@@ -1,0 +1,1 @@
+Actual strict/K/type/typeK/std3 PASS true shared arm chart cover on actual common radial chart, exact original Compress rad/arm/blend to physical matrix reads, no unused nonmixed proof, no literal data or actual Part yet.

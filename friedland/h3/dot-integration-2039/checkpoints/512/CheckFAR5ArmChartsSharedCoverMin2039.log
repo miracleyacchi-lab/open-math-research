@@ -1,0 +1,5 @@
+@FACombo.R5.ArmCharts.sharedCover : ∀ {K : Type u_1} [inst : Field K] {a b r q k E d L : ℕ} {X : Fin r → Fin a → K}
+  {Y : Fin r → Fin b → K} {F : Matrix (FACombo.R5.Cell a b) (Fin E) K} {shared : Fin q ↪ Fin r}
+  {dedicated : Fin k ↪ Fin r} (C : FACombo.R5.ArmCharts F shared dedicated) (j : Fin q) (f : FACombo.R5.Cell a b → K),
+  (∃ w, F.mulVec w = f) → (FACombo.R5.armRows X Y (shared j)).mulVec f = 0 → ∃ z, (F * C.B j).mulVec z = f
+'FACombo.R5.ArmCharts.sharedCover' depends on axioms: [propext, Classical.choice, Quot.sound]

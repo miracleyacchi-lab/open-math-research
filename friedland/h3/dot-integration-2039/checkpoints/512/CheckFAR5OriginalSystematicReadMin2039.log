@@ -1,0 +1,12 @@
+@FACombo.R5.radRead : ∀ {a b r p : ℕ} [inst : Fact (Nat.Prime p)] (x : FACombo.ZRows r a) (y : FACombo.ZRows r b)
+  (f : FACombo.Mat a b p),
+  FACombo.rad x y f → (FACombo.R5.radialRows (FACombo.R5.castX x) (FACombo.R5.castY y)).mulVec (FACombo.R5.flat f) = 0
+'FACombo.R5.radRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FACombo.R5.armRead : ∀ {a b r p : ℕ} [inst : Fact (Nat.Prime p)] (x : FACombo.ZRows r a) (y : FACombo.ZRows r b)
+  (t : Fin r) (f : FACombo.Mat a b p),
+  FACombo.arm x y t f → (FACombo.R5.armRows (FACombo.R5.castX x) (FACombo.R5.castY y) t).mulVec (FACombo.R5.flat f) = 0
+'FACombo.R5.armRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FACombo.R5.blendRead : ∀ {a b q k p : ℕ} [inst : Fact (Nat.Prime p)] (W : FACombo.ZRows k q)
+  (f : Fin q → FACombo.Mat a b p) (i : Fin k),
+  ∑ j, FACombo.R5.gamma W i j • FACombo.R5.flat (f j) = FACombo.R5.flat (FACombo.blend W f i)
+'FACombo.R5.blendRead' depends on axioms: [propext, Classical.choice, Quot.sound]
