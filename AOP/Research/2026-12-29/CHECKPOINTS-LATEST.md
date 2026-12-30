@@ -653,3 +653,7 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0470 ad44086891247806300a9c46b71cca4b8d8d1441 20/20 exact; 0471 
 ### 0471 — FINAL all C6 normalized density seams exact all t≥L: 254 dimension pairs, 508 signs, 492 whole and 16 private partial arithmetic certificates (not tangent rank scan); root checker and independent signed inequalities/Hall replay all, D≥6. FINAL nested partial conditional structural theorem, even-only constructive arithmetic sufficient gate, fixed core append induction with exact divisible slopes and strict true base L/partition gates; no universal feasibility or arbitrary C/D<C. No official submission.
 
+
+- 0471 86907a200daccc0881fe608824a5b00a8a101d9d 32/32 exact; 0472 
+### 0472 — FINAL independent root PASS conditional upper-only potential whole-group HH occupancy ceil(l/B)+ceil(m/A)≤C with allowed LL slots, no scalar private baseline; lower not inferred. PARTIAL actual normalized nodal virtual Cauchy rank with prescribed K_v in original h≤l,m≤k orientation; no physical graph rank or reverse adjacent inference. A2 floor independent secondary audit preserved. A2 linked projected eval/low-root, low-q reserve seam/linear opposite-angle sources frozen candidates pending audit.
+
