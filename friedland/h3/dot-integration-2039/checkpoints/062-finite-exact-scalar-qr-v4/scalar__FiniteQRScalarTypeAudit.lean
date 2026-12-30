@@ -1,0 +1,5 @@
+import FiniteQRScalar2039
+#check @RectangularH3.DotFiniteNarrow2039.reject_qr_record2039
+#check @RectangularH3.DotFiniteNarrow2039.grid_of_qr_scalar2039
+#print axioms RectangularH3.DotFiniteNarrow2039.reject_qr_record2039
+#print axioms RectangularH3.DotFiniteNarrow2039.grid_of_qr_scalar2039

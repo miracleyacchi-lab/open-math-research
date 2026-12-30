@@ -1,0 +1,5 @@
+import FiniteScalarCuts9852039V2
+#check @RectangularH3.DotFiniteNarrow2039.reject_scalarCuts9852039
+#check @RectangularH3.DotFiniteNarrow2039.grid_of_scalarCuts9852039
+#print axioms RectangularH3.DotFiniteNarrow2039.reject_scalarCuts9852039
+#print axioms RectangularH3.DotFiniteNarrow2039.grid_of_scalarCuts9852039

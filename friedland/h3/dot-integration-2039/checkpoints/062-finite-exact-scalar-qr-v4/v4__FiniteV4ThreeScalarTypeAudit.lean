@@ -1,0 +1,15 @@
+import FiniteV4ThreeScalar2039
+#check @RectangularH3.DotFiniteNarrow2039.screen5_of_fin2039
+#check RectangularH3.DotFiniteNarrow2039.v4_scalar_25_125_2039
+#check RectangularH3.DotFiniteNarrow2039.v4_scalar_25_124_2039
+#check RectangularH3.DotFiniteNarrow2039.v4_scalar_27_154_2039
+#check RectangularH3.DotFiniteNarrow2039.v4_grid_25_125_2039
+#check RectangularH3.DotFiniteNarrow2039.v4_grid_25_124_2039
+#check RectangularH3.DotFiniteNarrow2039.v4_grid_27_154_2039
+#print axioms RectangularH3.DotFiniteNarrow2039.screen5_of_fin2039
+#print axioms RectangularH3.DotFiniteNarrow2039.v4_scalar_25_125_2039
+#print axioms RectangularH3.DotFiniteNarrow2039.v4_scalar_25_124_2039
+#print axioms RectangularH3.DotFiniteNarrow2039.v4_scalar_27_154_2039
+#print axioms RectangularH3.DotFiniteNarrow2039.v4_grid_25_125_2039
+#print axioms RectangularH3.DotFiniteNarrow2039.v4_grid_25_124_2039
+#print axioms RectangularH3.DotFiniteNarrow2039.v4_grid_27_154_2039
