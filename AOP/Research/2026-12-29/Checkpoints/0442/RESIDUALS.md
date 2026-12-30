@@ -1,0 +1,11 @@
+# AOP research — compact live continuation 0442
+
+The complete chronological README.md, RESIDUALS.md, LEAN-DAG.md and CHECKPOINTS-LATEST.md are preserved in immutable checkpoint 0441, commit 85bcb5f7db8ed26e7965ba87789c7778eaa156f9 (all prior custody verified). Live summaries compacted only to avoid large-blob connector limits; NO earlier history/source deleted. See AOP-MASTER-SCOPE-ACCEPTED-AND-RESIDUAL-20261230-1234.md, deltas 1244/1306 and AOP-STRUCTURED-THEOREM-INDEX-20261230-1313.json for readable scope/dependency index. Exact sources and checkpoint hashes retained. H3 Lean remains paused.
+
+## Highest current residuals
+- Fixed W low p/q, integer p+q=M−2 exceptional noncomplete packet, bounded degree-count seams; central noninteger counts accepted.
+- Lone binary material skew tiny-low, ultra-slow small d and other skew gates, after interior/tiny-high. Comparable-largest W growth near-square narrow accepted.
+- Extreme no-seed or K≤1 and nonperfect arbitrary residues; exact 0442 below. Low-degree pure quotient local proof does not grant global connector span.
+- Three-factor min3 small k/seams and fixed min7–160 central true lower; pinned prior paper ceiling separate, no Lean kernel claim.
+### 0442 LANDMARK
+FINAL root independent full actual extreme four (a,u,b,c), a,u→∞, a,u≤b≤c,c/b→∞, ub/c→fixed K>1 finite, all ranks eventual. Joint j-low physical matrix-rank incidence, genuine pure common-section spanning, uniform bad-event and defect cones, grouped actual coker-bundle differential. Removes K>1.5 requirement, consumes prior min161 TRUE floor only. No K≤1, bounded a, or retained multifactor extension. The original large RESIDUALS.md blob failed before commit; remote verified 0441 unchanged. Compact current ledgers against immutable past, no duplicate commit. No universal AOP or Lean claim.

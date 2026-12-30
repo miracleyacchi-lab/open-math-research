@@ -541,3 +541,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0439 7c2ddaa6cf30197a96ed3731c28e78ecfb132727 16/16 exact; 0440 FINAL all central noninteger fixed core actual both criticals.
 
 - 0440 bbc5002c74f624aa0674586b2ddf09a9606a6fc0 18/18 exact; 0441 FINAL material skew tiny-HIGH actual shared bank proof.
+
+- 0441 85bcb5f7db8ed26e7965ba87789c7778eaa156f9 14/14 exact; 0442 compact live ledgers (complete prior immutable, no source deleted), root independent extreme K>1 theorem.

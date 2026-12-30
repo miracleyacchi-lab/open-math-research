@@ -1,4 +1,3 @@
-# Checkpoint 0441
-
-### 0441
-FINAL independent material skew actual tiny-HIGH κ=o(b), σ~b, d/log(κ+1)→∞ incl bounded κ. Multiplexed high-owned genuine shared pair banks, exact eligibility of all pooled B coordinates, true rank of owner/foreign labels, one actual scalar per whole piece. Does not close tiny-LOW, other slow phase or arbitrary comparable sole growth exception.
+# Checkpoint 0442
+### 0442 LANDMARK
+FINAL root independent full actual extreme four (a,u,b,c), a,u→∞, a,u≤b≤c,c/b→∞, ub/c→fixed K>1 finite, all ranks eventual. Joint j-low physical matrix-rank incidence, genuine pure common-section spanning, uniform bad-event and defect cones, grouped actual coker-bundle differential. Removes K>1.5 requirement, consumes prior min161 TRUE floor only. No K≤1, bounded a, or retained multifactor extension. The original large RESIDUALS.md blob failed before commit; remote verified 0441 unchanged. Compact current ledgers against immutable past, no duplicate commit. No universal AOP or Lean claim.
