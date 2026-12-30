@@ -1,0 +1,24 @@
+monitored_command=lean -j1 -M2500 -o QRSharedAdjugateV2_2039.olean QRSharedAdjugateV2_2039.lean
+QRSharedAdjugateV2_2039.lean:34:53: error: unsolved goals
+K : Type u_1
+I : Type u_2
+J : Type u_3
+S : Type u_4
+inst✝⁴ : CommRing K
+inst✝³ : Fintype I
+inst✝² : Fintype J
+inst✝¹ : DecidableEq I
+K' : Type u_5
+inst✝ : CommRing K'
+f : K →+* K'
+P : Matrix I I K
+Y : Matrix J S K
+i : J
+j : S
+⊢ (f.mapMatrix P).det * f (Y i j) = (P.map ⇑f).det * f (Y i j)
+QRSharedAdjugateV2_2039.lean:50:2: error: No goals to be solved
+'FAHall2039.sharedRowChart_ann2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FAHall2039.sharedRowChart_cover2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FAHall2039.sharedRowChart_evalFree2039' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FAHall2039.sharedRowChart_evalPivot2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=1 elapsed_s=3.206 peak_rss_kib=2169448 proc_sample_kib=2169264 rusage_peak_kib=2169448 user_s=2.235 system_s=0.890
