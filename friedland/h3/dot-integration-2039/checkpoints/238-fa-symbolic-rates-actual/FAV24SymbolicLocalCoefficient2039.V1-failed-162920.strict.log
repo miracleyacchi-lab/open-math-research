@@ -1,0 +1,35 @@
+FAV24SymbolicLocalCoefficient2039.lean:58:6: error: Type mismatch: After simplification, term
+  support
+ has type
+  (j =
+      if h : ↑u < (D.partitions i).k g then mainPick2039 ⋯ ⟨↑u, h⟩ w
+      else tailPick2039 ⋯ ⋯ ⟨↑u - (D.partitions i).k g, ⋯⟩ w) ∨
+    ∀ (w' : Fin (D.d i)),
+      j ≠
+        if h : ↑u < (D.partitions i).k g then mainPick2039 ⋯ ⟨↑u, h⟩ w'
+        else tailPick2039 ⋯ ⋯ ⟨↑u - (D.partitions i).k g, ⋯⟩ w'
+but is expected to have type
+  j = mainPick2039 ⋯ u0 w ∨ ∀ (w' : Fin (D.d i)), j ≠ mainPick2039 ⋯ u0 w'
+FAV24SymbolicLocalCoefficient2039.lean:88:6: error: Type mismatch: After simplification, term
+  support
+ has type
+  (j =
+      if h : ↑u < (D.partitions i).k g then mainPick2039 ⋯ ⟨↑u, h⟩ w
+      else tailPick2039 ⋯ ⋯ ⟨↑u - (D.partitions i).k g, ⋯⟩ w) ∨
+    ∀ (w' : Fin (D.d i)),
+      j ≠
+        if h : ↑u < (D.partitions i).k g then mainPick2039 ⋯ ⟨↑u, h⟩ w'
+        else tailPick2039 ⋯ ⋯ ⟨↑u - (D.partitions i).k g, ⋯⟩ w'
+but is expected to have type
+  j = tailPick2039 ⋯ ⋯ h w ∨ ∀ (w' : Fin (D.d i)), j ≠ tailPick2039 ⋯ ⋯ h w'
+FAV24SymbolicLocalCoefficient2039.lean:136:79: error: This simp argument is unused:
+  hj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.FA2039S.OwnerSystem2039.local_coefficient2039' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

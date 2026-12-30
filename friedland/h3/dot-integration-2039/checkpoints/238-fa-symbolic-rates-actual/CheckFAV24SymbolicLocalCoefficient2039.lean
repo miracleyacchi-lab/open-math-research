@@ -1,0 +1,4 @@
+import FAV24SymbolicLocalCoefficient2039
+open RectangularH3.FA2039S
+#check @OwnerSystem2039.local_coefficient2039
+#print axioms OwnerSystem2039.local_coefficient2039

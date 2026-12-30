@@ -1,0 +1,15 @@
+@OwnerSystem2039.localMainDest : ∀ {a b r : ℕ} (D : OwnerSystem2039 a b r) (i : Fin a) (g : Fin (D.ng i))
+  (u : Fin ((D.partitions i).k g)) (w : Fin (D.d i)),
+  D.localDir i g (min ↑(mainPick2039 ⋯ u w) ↑u) = D.localDest i g ((Fin.castLEEmb ⋯) u) w
+'RectangularH3.FA2039S.OwnerSystem2039.localMainDest' depends on axioms: [propext, Quot.sound]
+@OwnerSystem2039.localEarlierTailDest : ∀ {a b r : ℕ} (D : OwnerSystem2039 a b r) (i : Fin a) (g : Fin (D.ng i))
+  (h : Fin ((D.partitions i).q g)) (w : Fin (D.d i)),
+  ↑w < ↑h → D.localDir i g ↑(tailPick2039 ⋯ ⋯ h w) = D.localDest i g ⟨(D.partitions i).k g + ↑h, ⋯⟩ w
+'RectangularH3.FA2039S.OwnerSystem2039.localEarlierTailDest' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OwnerSystem2039.localTerminalDest : ∀ {a b r : ℕ} (D : OwnerSystem2039 a b r) (i : Fin a) (g : Fin (D.ng i))
+  (h : Fin ((D.partitions i).q g)) (w : Fin (D.d i)),
+  ↑h ≤ ↑w → D.localDir i g ((D.partitions i).k g + ↑h) = D.localDest i g ⟨(D.partitions i).k g + ↑h, ⋯⟩ w
+'RectangularH3.FA2039S.OwnerSystem2039.localTerminalDest' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OwnerSystem2039.commonRates : ∀ {a b r : ℕ} (D : OwnerSystem2039 a b r),
+  ∃ N P, 0 < N ∧ 0 < P ∧ (∀ (u : Fin r), D.localK u < N) ∧ ∀ (u : Fin r), D.localQ u < P
+'RectangularH3.FA2039S.OwnerSystem2039.commonRates' depends on axioms: [propext, Classical.choice, Quot.sound]
