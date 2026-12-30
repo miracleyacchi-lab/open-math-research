@@ -1,0 +1,25 @@
+ActualFrameChart : (K : Type u_1) → Type u_2 → Type u_3 → Type u_4 → [Field K] → Type (max (max (max u_1 u_2) u_3) u_4)
+@ActualFrameChart.M : {K : Type u_1} →
+  {I : Type u_2} →
+    {N : Type u_3} → {J : Type u_4} → [inst : Field K] → ActualFrameChart K I N J → Matrix N N (Polynomial K)
+@ActualFrameChart.H : {K : Type u_1} →
+  {I : Type u_2} →
+    {N : Type u_3} →
+      {J : Type u_4} → [inst : Field K] → [Fintype N] → ActualFrameChart K I N J → Matrix I N (Polynomial K)
+@ActualFrameChart.P : {K : Type u_1} →
+  {I : Type u_2} →
+    {N : Type u_3} → {J : Type u_4} → [inst : Field K] → ActualFrameChart K I N J → Matrix N J (Polynomial K)
+@ActualFrameChart.den : {K : Type u_1} →
+  {I : Type u_2} →
+    {N : Type u_3} →
+      {J : Type u_4} → [inst : Field K] → [Fintype N] → [DecidableEq N] → ActualFrameChart K I N J → Polynomial K
+@ActualFrameChart.numerator : {K : Type u_1} →
+  {I : Type u_2} →
+    {N : Type u_3} →
+      {J : Type u_4} →
+        [inst : Field K] → [Fintype N] → [DecidableEq N] → ActualFrameChart K I N J → Matrix I J (Polynomial K)
+'RectangularH3.FBOriginalV24.ActualFrameChart.M' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.ActualFrameChart.H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.ActualFrameChart.P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.ActualFrameChart.den' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.ActualFrameChart.numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
