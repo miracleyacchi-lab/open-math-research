@@ -401,3 +401,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0370 f49a9f4f13bb0c4619b428d3e3cb5ecc4535b5f2 16/16 readback. 0371 independently audited linear-width and arbitrary finite joint ranks, λ2 candidate.
 
 - 0371 05fd2d04ec5bf956b8bb9e9669be0e67a794167f 22/22 readback. 0372 independent λ2 exact seam and neighborhood, no continuity.
+
+- 0372 da3cd2d0d7f7d3db0b33f666f848307b49591494 exact readback pending already verified before next if cell absent. 0373 independent HHLL local/companion proof, new major candidate sources.

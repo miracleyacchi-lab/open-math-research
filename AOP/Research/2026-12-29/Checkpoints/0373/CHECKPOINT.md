@@ -1,0 +1,3 @@
+# Checkpoint 0373
+
+11:28 JST 0373: FINAL independent actual HHLL physical restricted empty-group second-order Cauchy block rank Σ min, not global owner grid; FINAL actual companion raw-pole freedom and limited selected X/Y row dominance, no all-X or new interval. New geometry general-left-density low chunks removes a≥2n under exact k-base/literal/Rado gates candidate, all_factors full arbitrary FIXED local width arbitrary g residues template-free special diagonal candidate, four true many-low matrix-pencil star candidate, certificate product-Cauchy Fourier torus all rectangles abstract compatible empty subgrid rank candidate. All independent audits queued. No full AOP or H3 Lean. User last11:23.
