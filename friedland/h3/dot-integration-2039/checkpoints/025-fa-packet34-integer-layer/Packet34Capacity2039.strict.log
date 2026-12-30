@@ -1,0 +1,10 @@
+FAHall2039.wholeOK_mem {d ell : ℕ} {A : List ℕ} (ok : wholeOK d ell A) {x : ℕ} (mem : x ∈ A) : d + 1 ≤ x ∧ x ≤ ell
+FAHall2039.packet34_payments {d M ellA ellB y : ℕ} {A B : List ℕ} {p q mask : ℕ}
+  (ok : Packet34PlanOK d M ellA ellB y A B p q mask) :
+  payA d A p q mask + payB d B p q mask = d * M ∧ payB d B p q mask = y
+FAHall2039.packet34_capacity {d M ellA ellB ellA' ellB' y : ℕ} {A B : List ℕ} {p q mask : ℕ} (ha : ellA ≤ ellA')
+  (hb : ellB ≤ ellB') (ok : Packet34PlanOK d M ellA ellB y A B p q mask) : Packet34PlanOK d M ellA' ellB' y A B p q mask
+'FAHall2039.wholeOK_mem' depends on axioms: [propext, Quot.sound]
+'FAHall2039.packet34_payments' depends on axioms: [propext, Quot.sound]
+'FAHall2039.wholeOK_le' depends on axioms: [propext, Quot.sound]
+'FAHall2039.packet34_capacity' depends on axioms: [propext, Quot.sound]
