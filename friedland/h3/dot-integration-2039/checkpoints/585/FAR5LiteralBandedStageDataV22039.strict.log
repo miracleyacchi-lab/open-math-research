@@ -1,0 +1,15 @@
+FAR5LiteralBandedStageDataV22039.lean:77:4: error: 'change' tactic failed, pattern
+  ↑(D.productData T t).rem[↑j]! / ↑p ^ (D.pivots.f T (D.newCount T) t j - D.left T t) % ↑p = 1
+is not definitionally equal to target
+  (D.productData T t).result (D.newCount T t) (D.width T t) p j
+      ⟨↑((D.pivots.equiv T n (D.newCount T) ⋯) ⟨t, j⟩) - D.left T t, ⋯⟩ =
+    1
+FAR5LiteralBandedStageDataV22039.lean:82:4: error: 'change' tactic failed, pattern
+  ↑(D.productData T t).rem[↑j]! / ↑p ^ ↑v % ↑p = 0
+is not definitionally equal to target
+  (D.productData T t).result (D.newCount T t) (D.width T t) p j v = 0
+'FACombo.R5.LiteralBandedStageData2039.stageData' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FACombo.R5.LiteralBandedStageData2039.packedCoef_read' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
