@@ -1,0 +1,100 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o SelectedDP29StageBTypeAudit.olean SelectedDP29StageBTypeAudit.lean
+@RectangularH3.X2.x2_actual_starless_j_full_original_alli_allg0933 : ∀ {a b R : ℕ} {B Q T : Fin a → Type} {J₀ J : Type}
+  [inst : (u : Fin a) → Fintype (B u)] [inst_1 : (u : Fin a) → Fintype (Q u)] [inst_2 : (u : Fin a) → Fintype (T u)]
+  [inst_3 : (u : Fin a) → DecidableEq (B u)] [inst_4 : (u : Fin a) → DecidableEq (Q u)]
+  [inst_5 : (u : Fin a) → DecidableEq (T u)] [Fintype J₀] [DecidableEq J₀] [inst_8 : Fintype J] [DecidableEq J],
+  7 ≤ a →
+    ∀ (G : Equiv.Perm (Fin a)) (idx : Fin 6 ↪ Fin a),
+      (finRotate a) (idx 0) = idx 1 →
+        (Equiv.trans G (finRotate a)) (idx 0) = idx 3 →
+          (finRotate a) (idx 1) = idx 2 →
+            (Equiv.trans G (finRotate a)) (idx 1) = idx 4 →
+              (finRotate a) (idx 3) = idx 4 →
+                (Equiv.trans G (finRotate a)) (idx 3) = idx 5 →
+                  G (idx 1) = idx 3 →
+                    ∀ (p : Fin a),
+                      (finRotate a) p = idx 3 →
+                        idx 3 ≠ p →
+                          idx 1 ≠ p →
+                            idx 0 ≠ p →
+                              ∀ [IsEmpty (T (idx 0))] (star : (u : Fin a) → Option (Q u ⊕ T u)),
+                                star (idx 0) = none →
+                                  (∀ (u : Fin a), u ≠ (finRotate a) u) →
+                                    (∀ (u : Fin a), u ≠ (Equiv.trans G (finRotate a)) u) →
+                                      (∀ (u : Fin a), (finRotate a) u ≠ (Equiv.trans G (finRotate a)) u) →
+                                        ∀ (y : Fin a → ℕ) (δ σ : ℕ),
+                                          have i := idx 1;
+                                          have j := idx 0;
+                                          have g := idx 3;
+                                          have next := finRotate a;
+                                          have out := Equiv.trans G next;
+                                          have d := fun u =>
+                                            RectangularH3.EarlyTransport46.balancedOwner100 a R u +
+                                                RectangularH3.EarlyTransport46.balancedOwner100 a R (next u) -
+                                              b;
+                                          have o := fun u =>
+                                            RectangularH3.EarlyTransport46.balancedOwner100 a R u +
+                                                RectangularH3.EarlyTransport46.balancedOwner100 a R (out u) -
+                                              b;
+                                          have q := fun u => y u / d u;
+                                          have rem := fun u => y u % d u;
+                                          have eps := fun u => if rem u = 0 then 0 else 1;
+                                          have r := fun u => if rem u = 0 then d u else rem u;
+                                          have pc := fun u =>
+                                            RectangularH3.EarlyTransport46.balancedOwner100 a R u - q u - eps u;
+                                          let W := fun u => Fin (d u - r u) ⊕ Fin (r u);
+                                          have WP := fun u => Fin (d u - r u);
+                                          have WC := fun u => Fin (r u);
+                                          ⋯
+@RectangularH3.X2.x2_actual_short_starless_i_physical0853 : ∀ {a b R : ℕ} {B Q T OC EC : Fin a → Type}
+  {IZ I J₀ J : Type} [inst : (u : Fin a) → Fintype (B u)] [inst_1 : (u : Fin a) → Fintype (Q u)]
+  [inst_2 : (u : Fin a) → Fintype (T u)] [inst_3 : (u : Fin a) → DecidableEq (B u)]
+  [inst_4 : (u : Fin a) → DecidableEq (Q u)] [inst_5 : (u : Fin a) → DecidableEq (T u)]
+  [inst_6 : (u : Fin a) → Fintype (OC u)] [(u : Fin a) → Fintype (EC u)] [inst_8 : Fintype IZ] [Fintype I]
+  [inst_10 : Fintype J₀] [DecidableEq J₀] [inst_12 : Fintype J],
+  0 < a →
+    ∀ (G : Equiv.Perm (Fin a)) (idx : Fin 6 ↪ Fin a),
+      (finRotate a) (idx 0) = idx 1 →
+        (Equiv.trans G (finRotate a)) (idx 0) = idx 3 →
+          (finRotate a) (idx 1) = idx 2 →
+            (Equiv.trans G (finRotate a)) (idx 1) = idx 4 →
+              (finRotate a) (idx 3) = idx 4 →
+                (Equiv.trans G (finRotate a)) (idx 3) = idx 5 →
+                  ∀ (p : Fin a),
+                    (finRotate a) p = idx 3 →
+                      idx 3 ≠ p →
+                        idx 1 ≠ p →
+                          idx 0 ≠ p →
+                            (∀ (u : Fin a),
+                                2 ≤
+                                  RectangularH3.EarlyTransport46.balancedOwner100 a R u +
+                                      RectangularH3.EarlyTransport46.balancedOwner100 a R ((finRotate a) u) -
+                                    b) →
+                              (∀ (u : Fin a),
+                                  RectangularH3.EarlyTransport46.balancedOwner100 a R u +
+                                        RectangularH3.EarlyTransport46.balancedOwner100 a R ((finRotate a) u) -
+                                      b <
+                                    b -
+                                      RectangularH3.EarlyTransport46.balancedOwner100 a R
+                                        ((Equiv.trans G (finRotate a)) u)) →
+                                ∀ (d r : Fin a → ℕ) (m : ℕ),
+                                  r (idx 1) ≤ d (idx 1) →
+                                    r (idx 0) ≤ d (idx 0) →
+                                      r (idx 3) = d (idx 3) →
+                                        ∀ [Subsingleton (T (idx 0))],
+                                          r (idx 1) = d (idx 1) →
+                                            ∀ [IsEmpty (T (idx 1))] (starJ : T (idx 0))
+                                              (star : (u : Fin a) → Option (Q u ⊕ T u)),
+                                              star (idx 1) = none →
+                                                star (idx 0) = some (Sum.inr starJ) →
+                                                  star (idx 3) = none →
+                                                    ∀ (Ui Ug : Submodule ℂ (Fin b → ℂ)) (P : (Fin b → ℂ) →ₗ[ℂ] IZ → ℂ),
+                                                      P.ker = Ug →
+                                                        Fintype.card ⋯ =
+                                                            RectangularH3.EarlyTransport46.balancedOwner100 a R ⋯ →
+                                                          ⋯ = ⋯ → ⋯ → ⋯
+'RectangularH3.X2.x2_actual_starless_j_full_original_alli_allg0933' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.X2.x2_actual_short_starless_i_physical0853' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=0 elapsed_s=4.537 peak_rss_kib=3490560 proc_sample_kib=3481124 rusage_peak_kib=3490560 user_s=3.003 system_s=1.461
