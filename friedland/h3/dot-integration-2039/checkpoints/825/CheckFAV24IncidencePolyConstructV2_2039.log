@@ -1,0 +1,11 @@
+@incPolyReadT : ∀ {a b c r : ℕ} (P : IncPlan a b r) (u : IncVar b c r → ℂ),
+  (incPolyT P).map ⇑(MvPolynomial.eval u) = incIdeal P (incYEval u) (incZEval u)
+'RectangularH3.FA2039S.incPolyReadT' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incPolyReadDet : ∀ {a b c r : ℕ} (P : IncPlan a b r) (u : IncVar b c r → ℂ) (i : Fin a) (j : Fin (P.M i)),
+  (MvPolynomial.eval u) (incPolyDet P i j) = (incLocalA P (incYEval u) i j).det
+'RectangularH3.FA2039S.incPolyReadDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+@grid_of_incidence_local : ∀ {a b c r : ℕ} (P : IncPlan a b r),
+  (∀ (i : Fin a) (j : Fin (P.M i)), ∃ Y, (incLocalA P Y i j).det ≠ 0) →
+    (∀ (g : Fin a), ∃ Y Z, Function.Surjective (receiverBlock2039 (incIdeal P Y Z) (incIdealTag P) g).mulVec) →
+      RectangularH3.GridSpan a b c r
+'RectangularH3.FA2039S.grid_of_incidence_local' depends on axioms: [propext, Classical.choice, Quot.sound]
