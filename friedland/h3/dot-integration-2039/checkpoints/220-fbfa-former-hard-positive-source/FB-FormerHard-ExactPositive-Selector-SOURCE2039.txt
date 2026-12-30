@@ -1,0 +1,72 @@
+Parent approved exact lightweight hard positive selector SOURCE only.
+Target oldSound for actual PostDPFA/FB, not separate H3 geometry, not a scan.
+
+Original raw names recovered and selected F-v9:
+ RectangularH3.Backwards107.CurrentP71.hard and .pencil
+ RectangularH3.ShortPencil.Wide.{Gate,slots,OddGate2320,MixedThreeGate2342}.
+Original source-value provider for hard/pencil/Odd/Mixed is actual
+ h3-dot-base-recovery/base/cache/objects/Actual683.olean
+ SHA9b63ccd3510feefc7151cf2f102554bbf31bfeb43f23de439f74d2ddf237e70e.
+Gate and slots provider:
+ h3-dot-base-recovery/base/old/parent/PencilWideGate.olean
+ SHA2535aac77cba0c0a0289dfa0a964dbdff0a01263f8a8b7f406370b07cc12bf67.
+Original separate ActualHardThreePhysical.olean SHAbe1a53e8b382d7e1ba6ccb4a6aaf992ba364d3d229e48cdf1a74db35ba58fe28;
+PencilOddGate2320.olean SHAf53aea8d5ff3d5983b555a415fdc380d33bb1037864c5eea7e466459cc9e2f43;
+PencilMatchingGate2342.olean SHA544e0e1e0d96e2314f6740bee7df216795943bc23b9c60e4c87fc6c320a8deb0.
+Exact prior RawFBMergedExact.jsonl.gz SHA842e9da5d8307e820fa75fd7b63ef2dda136bba23e294f38fbadd643381effda.
+selected-decl-F-v9.log SHAc02c7cc37dd0a174d15763869e851858fbb885053cff270f7cde33feaf1586c7 lines1301-1306.
+No new raw Lean run; reviewed existing frozen AST only.
+
+Pure source FBFormerHardNumeric2039.lean SHA8468154dd56ec02a64d3013ab2f6f27fda9981fe65d7b8f598e9c792251a9e10.
+Actual bridge FBFormerHardBridge2039.lean SHA1d5eb298db64c7541e1fb2540870674b7fcc7422b5d6598d9533e5d2f74ec195.
+No accepted new objects. Previous HardFinite.lean in cert lane has heavy
+original import; new source only uses selected F exact original definitions.
+Minimal DAG:
+ accepted FinitePostDPExecutableArithmetic2039 -> FormerHardNumeric
+ accepted FinitePostDPEnumeration2039 -> prior FBPostDPOldScopeProjection2039 (STILL SOURCE)
+ accepted FinitePostDPExecutableBridge2039 + accepted above two -> FormerHardBridge.
+Actual bridge theorem
+ RectangularH3.DotFiniteNarrow2039.formerHard_oldSound2039 {B : Scope} :
+   ∀ x, FormerHardNumeric.hit2039 x=true → ¬ExactRowGuard2039 B x
+applies directly to PostDPFA/B and no redefinitions. Same exact rank
+r at cH from literalFiniteWindow0031. No new cut, no old geometry.
+Explicit actual theorem proof unpacks each positive original Gate, Odd,
+Mixed witness and chooses literal Or constructor in CurrentP71.hard.
+Only one-sided theorem is proposed; false remains unresolved.
+
+Mathematical justification for cheap proposals (not a kernel completeness claim):
+Consider ordered a≤b, positive L=a+b−2, original r≥0 and E=max(0,ab−r).
+All current three axis permutations have L>0. Every odd/mixed feasible
+t has t odd,3≤t≤a and 2ab≤2r+tL, hence t≥ceil(2E/L).
+Choose t0=minimal odd t≥max(3,ceil(2E/L)), via t+(t+1)%2.
+Then t0≤any t witness. All budget terms nondecreasing in t.
+For odd, valid c/2*t+u≤r,u≤a; choose u0=min(a,r−floor(c/2)*t0).
+Then u0≥u,≤a,≤r; its rank room holds because floor(c/2)*t0≤r.
+Matrix test (a−u)(b−u)≤r−u is monotone while u increases to min(a,r).
+For d=u0−u≥0,
+ (a−u)(b−u)−(a−u0)(b−u0)=d[(a−u0)+(b−u0)+d]≥d
+ (if d=0 exact, if d≥1 obvious).
+The RHS decreases by exactly d; thus test survives at u0.
+For mixed, choose u0=ceil(E/L) ≤ any feasible u. Then
+ ab≤r+u0 L, 2u0≤a, and floor((c−3)/2)*t0+3u0≤r.
+Thus deterministic proposal is mathematically lossless for odd/mixed
+on these positive L gates. But actual source does not depend on this
+completeness: each proposed pair passes the entire literal Boolean
+explicitly. No new arithmetic enumeration and no proof counts.
+R3 former hard modular/wide/odd/mixed planning exclusions can use this
+direct O(1) Boolean oldSound once actual checks accepted; FA old
+exhaustive pencil witnesses mathematically same on current positive L,
+not a formally proven all-row count. Complete width .all remains necessary.
+Do not run Lean until parent-approved shared lock; no full project import.
+
+Low28 proof-path update (not this lane's proof):
+Proof38 actual source h3-dot-base-recovery/sources38/PaperPackage38/Low28Pair.lean
+ SHAa75b120e9e53044c859e9c9ba7fccef5c82f2eb8664c258138d93ea65ef4aa57:
+  RectangularH3.V24Central.pairGrid28 (ok : pairScope28 a b c)
+    : GridSpan a b c (expected a b c).
+Low28Bank.lean SHA0f333b9d2c36873ec3b3f563f9277768d560a1cf6f1a00389e128e3239f8fc4d:
+  lowGrid (covered : lowScope28 a b c) : GridSpan ...
+FB lead source Low28PairSelected2039.lean SHA02ce9c790d0df882f0b40d6987d2b84630da1e8e4f0bf12d031dc98029da50d1,
+ imports Low28TwoSelected2039. Source-only selected adapter, no accepted
+ object observed. Original exact gate and physical proof available;
+ actual selected replay still necessary and separate. No new replay.
