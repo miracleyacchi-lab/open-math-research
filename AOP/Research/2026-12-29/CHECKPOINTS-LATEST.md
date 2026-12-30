@@ -10,3 +10,7 @@ e44cb0a183ae433784459f02fd4cc131934e124c
 - 0480 3699a5a7c7c20f9e580fc6c8a5af1432caa9b973 24/24 exact; 0481 
 ### 0481 — All fixed negative residues k=2, profiled paired bank proof independently checked; combining earlier results all fixed k≥2 and s≥1 for q=kS±s under the physical asymptotic scope (not growing s or general AOP). Ultraslow perfect illustrative exact-divisibility families and uniform scheduling conditional method limit audited; mandatory repaired dense column count clarification retained. Mathematical proofs only, no Lean acceptance.
 
+
+- 0481 7aa3f186f57c31f0ec4b1e1fc6aa7c2476aa16d4 24/24 exact; 0482 
+### 0482 — Actual punctured scalar maximal rank, long migrated chain and bidirectional relay with mandatory endpoint order independently checked as conditional rank theorem (literal endpoint/relay/LL feasibility still necessary). Growing positive residues s³=o(D), fixed k≥2 physical core and D=o(b), all appended widths, independently checked quantitative scope extension. No universal AOP or Lean proof.
+
