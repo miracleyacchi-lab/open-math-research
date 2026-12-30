@@ -1,0 +1,11 @@
+@v4_selected_into_full_ambient : ∀ {K : Type u_1} {N : Type u_2} {U : Type u_3} {D : Type u_4} {P : Type u_5}
+  {H : Type u_6} {HS : Type u_7} [inst : Field K] [inst_1 : Fintype N] [inst_2 : Fintype U] [inst_3 : Fintype D]
+  [inst_4 : Fintype P] [inst_5 : Fintype H] [inst_6 : Fintype HS] [inst_7 : DecidableEq N] [inst_8 : DecidableEq D]
+  (A : Matrix N U K) (B : Matrix P D K) (C : H → Matrix N D K) (A0 : Matrix N U K) (B0 : Matrix P D K)
+  (C0 : HS → Matrix N D K) (labels : HS → H),
+  A0 = A →
+    B0 = B →
+      (∀ (h : HS), C0 h = C (labels h)) →
+        (∀ (R : Matrix N D K), ∃ X Y l, A0 * X + Y * B0 + ∑ h, l h • C0 h = R) →
+          Function.Surjective (augmentMatrix A B C).mulVec
+'RectangularH3.FBOriginalV24.v4_selected_into_full_ambient' depends on axioms: [propext, Classical.choice, Quot.sound]

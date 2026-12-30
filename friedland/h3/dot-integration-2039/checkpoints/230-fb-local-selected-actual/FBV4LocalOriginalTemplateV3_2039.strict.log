@@ -1,0 +1,140 @@
+FBV4LocalOriginalTemplateV3_2039.lean:71:26: error: Variable name `q` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _q
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+FBV4LocalOriginalTemplateV3_2039.lean:82:103: error: don't know how to synthesize implicit argument `α`
+  @Eq (?m.27 p X Y RX RY sameX l l' b b') (Y l b) (RY l' b')
+context:
+p : Fin 19
+X : {ℂ : Sort ?u.10} → LOsrc p → LA p → ℂ
+Y : {ℂ : Sort ?u.55} → LOsrc p → LBsrc p → ℂ
+RX : {ℂ : Sort ?u.10} → LOdst p → LA p → ℂ
+RY : {ℂ : Sort ?u.55} → LOdst p → LBdst p → ℂ
+sameX : ∀ (l : LOsrc p) (l' : LOdst p), ↑l = ↑l' → v4lsame p = true → X l = RX l'
+l : LOsrc p
+l' : LOdst p
+b : LBsrc p
+b' : LBdst p
+⊢ Sort ?u.55
+FBV4LocalOriginalTemplateV3_2039.lean:82:109: error: don't know how to synthesize implicit argument `ℂ`
+  @RY (?m.27 p X Y RX RY sameX l l' b b') l' b'
+context:
+p : Fin 19
+X : {ℂ : Sort ?u.10} → LOsrc p → LA p → ℂ
+Y : {ℂ : Sort ?u.55} → LOsrc p → LBsrc p → ℂ
+RX : {ℂ : Sort ?u.10} → LOdst p → LA p → ℂ
+RY : {ℂ : Sort ?u.55} → LOdst p → LBdst p → ℂ
+sameX : ∀ (l : LOsrc p) (l' : LOdst p), ↑l = ↑l' → v4lsame p = true → X l = RX l'
+l : LOsrc p
+l' : LOdst p
+b : LBsrc p
+b' : LBdst p
+⊢ Sort ?u.55
+FBV4LocalOriginalTemplateV3_2039.lean:82:103: error: don't know how to synthesize implicit argument `ℂ`
+  @Y (?m.27 p X Y RX RY sameX l l' b b') l b
+context:
+p : Fin 19
+X : {ℂ : Sort ?u.10} → LOsrc p → LA p → ℂ
+Y : {ℂ : Sort ?u.55} → LOsrc p → LBsrc p → ℂ
+RX : {ℂ : Sort ?u.10} → LOdst p → LA p → ℂ
+RY : {ℂ : Sort ?u.55} → LOdst p → LBdst p → ℂ
+sameX : ∀ (l : LOsrc p) (l' : LOdst p), ↑l = ↑l' → v4lsame p = true → X l = RX l'
+l : LOsrc p
+l' : LOdst p
+b : LBsrc p
+b' : LBdst p
+⊢ Sort ?u.55
+FBV4LocalOriginalTemplateV3_2039.lean:81:65: error: don't know how to synthesize implicit argument `α`
+  @Eq (LA p → ?m.26 p X Y RX RY l l') (X l) (RX l')
+context:
+p : Fin 19
+X : {ℂ : Sort ?u.10} → LOsrc p → LA p → ℂ
+Y : {ℂ : Sort ?u.55} → LOsrc p → LBsrc p → ℂ
+RX : {ℂ : Sort ?u.10} → LOdst p → LA p → ℂ
+RY : {ℂ : Sort ?u.55} → LOdst p → LBdst p → ℂ
+l : LOsrc p
+l' : LOdst p
+⊢ Sort ?u.10
+FBV4LocalOriginalTemplateV3_2039.lean:81:69: error: don't know how to synthesize implicit argument `ℂ`
+  @RX (?m.26 p X Y RX RY l l') l'
+context:
+p : Fin 19
+X : {ℂ : Sort ?u.10} → LOsrc p → LA p → ℂ
+Y : {ℂ : Sort ?u.55} → LOsrc p → LBsrc p → ℂ
+RX : {ℂ : Sort ?u.10} → LOdst p → LA p → ℂ
+RY : {ℂ : Sort ?u.55} → LOdst p → LBdst p → ℂ
+l : LOsrc p
+l' : LOdst p
+⊢ Sort ?u.10
+FBV4LocalOriginalTemplateV3_2039.lean:81:65: error: don't know how to synthesize implicit argument `ℂ`
+  @X (?m.26 p X Y RX RY l l') l
+context:
+p : Fin 19
+X : {ℂ : Sort ?u.10} → LOsrc p → LA p → ℂ
+Y : {ℂ : Sort ?u.55} → LOsrc p → LBsrc p → ℂ
+RX : {ℂ : Sort ?u.10} → LOdst p → LA p → ℂ
+RY : {ℂ : Sort ?u.55} → LOdst p → LBdst p → ℂ
+l : LOsrc p
+l' : LOdst p
+⊢ Sort ?u.10
+FBV4LocalOriginalTemplateV3_2039.lean:84:27: error: Function expected at
+  V4LocalFactors
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  p
+
+Hint: The identifier `V4LocalFactors` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+FBV4LocalOriginalTemplateV3_2039.lean:89:27: error: Function expected at
+  V4LocalFactors
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  p
+
+Hint: The identifier `V4LocalFactors` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+FBV4LocalOriginalTemplateV3_2039.lean:91:48: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℂ 1
+numerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is
+  ℂ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FBV4LocalOriginalTemplateV3_2039.lean:91:55: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℂ 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  ℂ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FBV4LocalOriginalTemplateV3_2039.lean:97:30: error: Function expected at
+  V4LocalFactors
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  p
+
+Hint: The identifier `V4LocalFactors` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+FBV4LocalOriginalTemplateV3_2039.lean:98:106: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℂ 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  ℂ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FBV4LocalOriginalTemplateV3_2039.lean:104:23: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℂ 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  ℂ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FBV4LocalOriginalTemplateV3_2039.lean:115:6: error(lean.unknownIdentifier): Unknown identifier `V4LocalFactors`
+'RectangularH3.FBOriginalV24.v4l_shape_gates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4localFreeA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4localCorr' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

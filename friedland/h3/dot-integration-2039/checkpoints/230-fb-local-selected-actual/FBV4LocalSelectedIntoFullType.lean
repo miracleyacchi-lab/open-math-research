@@ -1,0 +1,4 @@
+import FBV4LocalSelectedIntoFull
+open RectangularH3.FBOriginalV24
+#check @v4_selected_into_full_ambient
+#print axioms v4_selected_into_full_ambient
