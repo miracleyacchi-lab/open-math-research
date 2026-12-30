@@ -1,0 +1,59 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o QRFixedKey14PhysicalVReadV2_2039.olean QRFixedKey14PhysicalVReadV2_2039.lean
+QRFixedKey14PhysicalVReadV2_2039.lean:9:152: error: failed to synthesize
+  Decidable (∀ (h : Fin 8) (j : Fin 24), ↑(Vnat j ⟨↑h + 0, ⋯⟩) = qrIntegerV factors (pick ⟨↑h + 0, ⋯⟩) j)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+QRFixedKey14PhysicalVReadV2_2039.lean:10:152: error: failed to synthesize
+  Decidable (∀ (h : Fin 8) (j : Fin 24), ↑(Vnat j ⟨↑h + 8, ⋯⟩) = qrIntegerV factors (pick ⟨↑h + 8, ⋯⟩) j)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+QRFixedKey14PhysicalVReadV2_2039.lean:11:155: error: failed to synthesize
+  Decidable (∀ (h : Fin 8) (j : Fin 24), ↑(Vnat j ⟨↑h + 16, ⋯⟩) = qrIntegerV factors (pick ⟨↑h + 16, ⋯⟩) j)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+QRFixedKey14PhysicalVReadV2_2039.lean:12:155: error: failed to synthesize
+  Decidable (∀ (h : Fin 8) (j : Fin 24), ↑(Vnat j ⟨↑h + 24, ⋯⟩) = qrIntegerV factors (pick ⟨↑h + 24, ⋯⟩) j)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+QRFixedKey14PhysicalVReadV2_2039.lean:13:155: error: failed to synthesize
+  Decidable (∀ (h : Fin 8) (j : Fin 24), ↑(Vnat j ⟨↑h + 32, ⋯⟩) = qrIntegerV factors (pick ⟨↑h + 32, ⋯⟩) j)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+QRFixedKey14PhysicalVReadV2_2039.lean:14:155: error: failed to synthesize
+  Decidable (∀ (h : Fin 8) (j : Fin 24), ↑(Vnat j ⟨↑h + 40, ⋯⟩) = qrIntegerV factors (pick ⟨↑h + 40, ⋯⟩) j)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+QRFixedKey14PhysicalVReadV2_2039.lean:15:155: error: failed to synthesize
+  Decidable (∀ (h : Fin 8) (j : Fin 24), ↑(Vnat j ⟨↑h + 48, ⋯⟩) = qrIntegerV factors (pick ⟨↑h + 48, ⋯⟩) j)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+QRFixedKey14PhysicalVReadV2_2039.lean:16:155: error: failed to synthesize
+  Decidable (∀ (h : Fin 8) (j : Fin 24), ↑(Vnat j ⟨↑h + 56, ⋯⟩) = qrIntegerV factors (pick ⟨↑h + 56, ⋯⟩) j)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+QRFixedKey14PhysicalVReadV2_2039.lean:17:155: error: failed to synthesize
+  Decidable (∀ (h : Fin 8) (j : Fin 24), ↑(Vnat j ⟨↑h + 64, ⋯⟩) = qrIntegerV factors (pick ⟨↑h + 64, ⋯⟩) j)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+QRFixedKey14PhysicalVReadV2_2039.lean:18:155: error: failed to synthesize
+  Decidable (∀ (h : Fin 8) (j : Fin 24), ↑(Vnat j ⟨↑h + 72, ⋯⟩) = qrIntegerV factors (pick ⟨↑h + 72, ⋯⟩) j)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+QRFixedKey14PhysicalVReadV2_2039.lean:19:155: error: failed to synthesize
+  Decidable (∀ (h : Fin 8) (j : Fin 24), ↑(Vnat j ⟨↑h + 80, ⋯⟩) = qrIntegerV factors (pick ⟨↑h + 80, ⋯⟩) j)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+QRFixedKey14PhysicalVReadV2_2039.lean:20:155: error: failed to synthesize
+  Decidable (∀ (h : Fin 8) (j : Fin 24), ↑(Vnat j ⟨↑h + 88, ⋯⟩) = qrIntegerV factors (pick ⟨↑h + 88, ⋯⟩) j)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+QRFixedKey14PhysicalVReadV2_2039.lean:21:155: error: failed to synthesize
+  Decidable (∀ (h : Fin 8) (j : Fin 24), ↑(Vnat j ⟨↑h + 96, ⋯⟩) = qrIntegerV factors (pick ⟨↑h + 96, ⋯⟩) j)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+QRFixedKey14PhysicalVReadV2_2039.lean:22:158: error: failed to synthesize
+  Decidable (∀ (h : Fin 8) (j : Fin 24), ↑(Vnat j ⟨↑h + 104, ⋯⟩) = qrIntegerV factors (pick ⟨↑h + 104, ⋯⟩) j)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+'RectangularH3.FAOriginalQR2039.FixedKey14.physicalVRead' depends on axioms: [propext, sorryAx, Quot.sound]
+monitored_exit=1 elapsed_s=4.420 peak_rss_kib=2348320 proc_sample_kib=2348320 rusage_peak_kib=2348320 user_s=3.279 system_s=0.996
