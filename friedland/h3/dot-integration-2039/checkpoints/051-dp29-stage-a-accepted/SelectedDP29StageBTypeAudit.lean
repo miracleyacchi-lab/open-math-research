@@ -1,0 +1,5 @@
+import SelectedActualDP29StageB2039
+#check @RectangularH3.X2.x2_actual_starless_j_full_original_alli_allg0933
+#check @RectangularH3.X2.x2_actual_short_starless_i_physical0853
+#print axioms RectangularH3.X2.x2_actual_starless_j_full_original_alli_allg0933
+#print axioms RectangularH3.X2.x2_actual_short_starless_i_physical0853
