@@ -1,0 +1,7 @@
+@FACombo.Binary.fa_eq_fastEq : ∀ {a b r q k : ℕ},
+  0 < a →
+    0 < b →
+      0 < r →
+        ∀ (X Y W : ℕ → ℕ) (z : ℕ),
+          FACombo.Binary.fa_fastEq a b r q k X Y W z = FACombo.Binary.equations a b r q k X Y W z
+'FACombo.Binary.fa_eq_fastEq' depends on axioms: [propext, Classical.choice, Quot.sound]
