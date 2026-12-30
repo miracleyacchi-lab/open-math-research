@@ -1,0 +1,23 @@
+FAV24IncidenceAssemblyAV2_2039.lean:72:3: error: Type mismatch
+  incMulVecUnit ((incBase P Y Z).fromCols (incSpecialCols P Y Z)) (Sum.inl (Sum.inl ar))
+has type
+  ((incBase P Y Z).fromCols (incSpecialCols P Y Z) *ᵥ fun p =>
+      @ite ℂ (p = Sum.inl (Sum.inl ar)) (Classical.propDecidable (p = Sum.inl (Sum.inl ar))) 1 0) =
+    fun i => (incBase P Y Z).fromCols (incSpecialCols P Y Z) i (Sum.inl (Sum.inl ar))
+but is expected to have type
+  ((incBase P Y Z).fromCols (incSpecialCols P Y Z) *ᵥ fun p =>
+      @ite ℂ (p = Sum.inl (Sum.inl ar)) (instDecidableEqSum p (Sum.inl (Sum.inl ar))) 1 0) =
+    fun i => incIdeal P Y Z i (Sum.inl (Sum.inl ar))
+FAV24IncidenceAssemblyAV2_2039.lean:80:3: error: Type mismatch
+  incMulVecUnit ((incBase P Y Z).fromCols (incSpecialCols P Y Z)) (Sum.inr sp)
+has type
+  ((incBase P Y Z).fromCols (incSpecialCols P Y Z) *ᵥ fun p =>
+      @ite ℂ (p = Sum.inr sp) (Classical.propDecidable (p = Sum.inr sp)) 1 0) =
+    fun i => (incBase P Y Z).fromCols (incSpecialCols P Y Z) i (Sum.inr sp)
+but is expected to have type
+  ((incBase P Y Z).fromCols (incSpecialCols P Y Z) *ᵥ fun p =>
+      @ite ℂ (p = Sum.inr sp) (instDecidableEqSum p (Sum.inr sp)) 1 0) =
+    fun i => incIdeal P Y Z i (Sum.inr sp)
+'RectangularH3.FA2039S.incKernelMatrix_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.incPureLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.incAugSurj' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

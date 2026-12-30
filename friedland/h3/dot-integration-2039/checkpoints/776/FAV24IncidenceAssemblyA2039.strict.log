@@ -1,0 +1,63 @@
+FAV24IncidenceAssemblyA2039.lean:7:45: error: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+FAV24IncidenceAssemblyA2039.lean:8:45: error: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+FAV24IncidenceAssemblyA2039.lean:72:7: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?A *ᵥ fun p => if p = ?q then 1 else 0
+in the target expression
+  ((incBase P Y Z).fromCols (incSpecialCols P Y Z) *ᵥ fun p => if p = Sum.inl (Sum.inl ar) then 1 else 0) = fun i =>
+    incIdeal P Y Z i (Sum.inl (Sum.inl ar))
+
+case inl.inl
+a b c r : ℕ
+P : IncPlan a b r
+Y : Fin r → Fin b → ℂ
+Z : Fin r → Fin c → ℂ
+hn : ∀ (i : Fin a) (j : Fin (P.M i)), (incLocalA P Y i j).det ≠ 0
+fill : Function.Surjective (incIdeal P Y Z).mulVec
+ar : ArmIndex a b c r
+⊢ ((incBase P Y Z).fromCols (incSpecialCols P Y Z) *ᵥ fun p => if p = Sum.inl (Sum.inl ar) then 1 else 0) = fun i =>
+    incIdeal P Y Z i (Sum.inl (Sum.inl ar))
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  function expected
+    incIdeal P Y Z i
+FAV24IncidenceAssemblyA2039.lean:76:3: error: Type mismatch: After simplification, term
+  hv
+ has type
+  incBase P Y Z *ᵥ v = fun t => incLocalF P Z i j t q
+but is expected to have type
+  (incBase P Y Z *ᵥ v + incSpecialCols P Y Z *ᵥ fun x => 0) = fun i_1 => incLocalF P Z i j i_1 q
+FAV24IncidenceAssemblyA2039.lean:78:7: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?A *ᵥ fun p => if p = ?q then 1 else 0
+in the target expression
+  ((incBase P Y Z).fromCols (incSpecialCols P Y Z) *ᵥ fun p => if p = Sum.inr sp then 1 else 0) = fun i =>
+    incIdeal P Y Z i (Sum.inr sp)
+
+case inr
+a b c r : ℕ
+P : IncPlan a b r
+Y : Fin r → Fin b → ℂ
+Z : Fin r → Fin c → ℂ
+hn : ∀ (i : Fin a) (j : Fin (P.M i)), (incLocalA P Y i j).det ≠ 0
+fill : Function.Surjective (incIdeal P Y Z).mulVec
+sp : IncK P
+⊢ ((incBase P Y Z).fromCols (incSpecialCols P Y Z) *ᵥ fun p => if p = Sum.inr sp then 1 else 0) = fun i =>
+    incIdeal P Y Z i (Sum.inr sp)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  function expected
+    incIdeal P Y Z i
+'RectangularH3.FA2039S.incKernelMatrix_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.incPureLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.incAugSurj' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
