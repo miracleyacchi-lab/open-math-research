@@ -1,0 +1,4 @@
+# H3 scope: actual FA/FB 2039
+No proof or closure is claimed by this archive: all edited sources/runner here remain unexecuted.
+The split native arm/cycle theorem consumes accepted exact original native joint supply V10, terminal arm, original same-peak low49 and actual full/low50. It is independent of the pending B2 chart and numeric rejection. The final assembly consumes the split plus the genuine original B2 theorem, and the grid directly consumes accepted actual orbit profile transport. Final assembly requires pending actual B2 and numeric theorem objects; adapt imports only after they pass actual strict/type/independent K. No U2 work, no FA/FB closure, no official F replacement.
+Runner requires explicit parent slot, exact accepted dependency manifests, shared lock and disk/RAM gate; do not run before current FA/literature/certificate priority.

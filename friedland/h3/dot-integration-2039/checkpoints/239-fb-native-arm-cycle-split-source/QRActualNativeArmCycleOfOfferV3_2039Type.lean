@@ -1,0 +1,3 @@
+import QRActualNativeArmCycleOfOfferV3_2039
+#check @RectangularH3.DotFiniteNarrow2039.qrActualNativeArmCycleOfOffer2039
+#print axioms RectangularH3.DotFiniteNarrow2039.qrActualNativeArmCycleOfOffer2039
