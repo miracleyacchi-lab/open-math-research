@@ -1,0 +1,16 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4800 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o FinitePostDPPositiveRecheck2039.olean FinitePostDPPositiveRecheck2039.lean
+'RectangularH3.DotFiniteNarrow2039.sampleFA_actualFast2039' depends on axioms: [Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.sampleFA_actualHigh2039' does not depend on any axioms
+'RectangularH3.DotFiniteNarrow2039.sampleFA_actualPaid2039' depends on axioms: [Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.sampleFA_actualGrid2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.sampleFA_excludedPostDP2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.sampleFB_actualFast2039' depends on axioms: [Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.sampleFB_actualHigh2039' does not depend on any axioms
+'RectangularH3.DotFiniteNarrow2039.sampleFB_actualPaid2039' depends on axioms: [Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.sampleFB_actualGrid2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.sampleFB_excludedPostDP2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+monitored_exit=0 elapsed_s=3.620 peak_rss_kib=3509676 proc_sample_kib=3491172 rusage_peak_kib=3509676 user_s=2.055 system_s=1.379

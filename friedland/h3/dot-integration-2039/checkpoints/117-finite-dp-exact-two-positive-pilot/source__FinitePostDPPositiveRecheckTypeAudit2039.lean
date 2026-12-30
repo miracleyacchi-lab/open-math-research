@@ -1,0 +1,21 @@
+import FinitePostDPPositiveRecheck2039
+#check @RectangularH3.DotFiniteCoverage2039.sampleFA_pureFast2039
+#check @RectangularH3.DotFiniteCoverage2039.sampleFB_pureFast2039
+#check @RectangularH3.DotFiniteNarrow2039.sampleFA_actualHigh2039
+#check @RectangularH3.DotFiniteNarrow2039.sampleFB_actualHigh2039
+#check @RectangularH3.DotFiniteNarrow2039.sampleFA_actualPaid2039
+#check @RectangularH3.DotFiniteNarrow2039.sampleFB_actualPaid2039
+#check @RectangularH3.DotFiniteNarrow2039.sampleFA_actualGrid2039
+#check @RectangularH3.DotFiniteNarrow2039.sampleFB_actualGrid2039
+#check @RectangularH3.DotFiniteNarrow2039.sampleFA_excludedPostDP2039
+#check @RectangularH3.DotFiniteNarrow2039.sampleFB_excludedPostDP2039
+#print axioms RectangularH3.DotFiniteCoverage2039.sampleFA_pureFast2039
+#print axioms RectangularH3.DotFiniteCoverage2039.sampleFB_pureFast2039
+#print axioms RectangularH3.DotFiniteNarrow2039.sampleFA_actualHigh2039
+#print axioms RectangularH3.DotFiniteNarrow2039.sampleFB_actualHigh2039
+#print axioms RectangularH3.DotFiniteNarrow2039.sampleFA_actualPaid2039
+#print axioms RectangularH3.DotFiniteNarrow2039.sampleFB_actualPaid2039
+#print axioms RectangularH3.DotFiniteNarrow2039.sampleFA_actualGrid2039
+#print axioms RectangularH3.DotFiniteNarrow2039.sampleFB_actualGrid2039
+#print axioms RectangularH3.DotFiniteNarrow2039.sampleFA_excludedPostDP2039
+#print axioms RectangularH3.DotFiniteNarrow2039.sampleFB_excludedPostDP2039
