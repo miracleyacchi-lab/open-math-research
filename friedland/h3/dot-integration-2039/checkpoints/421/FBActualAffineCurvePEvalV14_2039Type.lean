@@ -1,0 +1,4 @@
+import FBActualAffineCurvePEvalV14_2039
+open RectangularH3.PaperPencil
+#check @FBActualCurveData.chart_P_eval
+#print axioms FBActualCurveData.chart_P_eval

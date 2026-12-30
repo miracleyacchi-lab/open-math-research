@@ -1,0 +1,4 @@
+import FBActualAffineCurveGuardV14_2039
+open RectangularH3.PaperPencil
+#check @FBActualCurveData.chart_guard_zero
+#print axioms FBActualCurveData.chart_guard_zero
