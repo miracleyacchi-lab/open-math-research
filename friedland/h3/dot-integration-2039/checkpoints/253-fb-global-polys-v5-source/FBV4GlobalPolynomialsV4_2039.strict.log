@@ -1,0 +1,134 @@
+FBV4GlobalPolynomialsV4_2039.lean:22:48: error(lean.unknownIdentifier): Unknown identifier `ℂ`
+FBV4GlobalPolynomialsV4_2039.lean:54:95: error: unsolved goals
+c : Fin 3
+i : MK
+⊢ (Sum.elim (⇑{ toFun := fun i => ⟨(v4markBlock c) i, ⟨0, ⋯⟩⟩, inj' := ⋯ }) Subtype.val
+        (((Equiv.refl MK).sumCongr (v4unmarkedB c)) (Sum.inl i))).fst =
+    (v4markBlock c) i
+FBV4GlobalPolynomialsV4_2039.lean:57:60: error: Type mismatch
+  blockXPoly
+has type
+  ?m.4 → ?m.5 → MvPolynomial (BlockFactorVars ?m.4 ?m.5 ?m.6) ?m.3
+but is expected to have type
+  V4Ordinary c → V4A c → V4Pol c
+FBV4GlobalPolynomialsV4_2039.lean:58:60: error: Type mismatch
+  blockYPoly (v4blockO c) (v4blockB c)
+has type
+  V4Ordinary c → V4B c → MvPolynomial (BlockFactorVars (V4Ordinary c) ?m.5 (V4B c)) ?m.3
+but is expected to have type
+  V4Ordinary c → V4B c → V4Pol c
+FBV4GlobalPolynomialsV4_2039.lean:61:12: error: Type mismatch
+  C (if a = (v4axisA c) (Sum.inl i) then 1 else 0)
+has type
+  MvPolynomial ?m.11 ?m.23
+but is expected to have type
+  V4Pol c
+FBV4GlobalPolynomialsV4_2039.lean:65:12: error: Type mismatch
+  C (if b = (v4axisB c) (Sum.inl i) then 1 else 0)
+has type
+  MvPolynomial ?m.11 ?m.23
+but is expected to have type
+  V4Pol c
+FBV4GlobalPolynomialsV4_2039.lean:69:45: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (V4Pol c) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  V4Pol c
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FBV4GlobalPolynomialsV4_2039.lean:69:73: error(lean.unknownIdentifier): Unknown identifier `ℂ`
+FBV4GlobalPolynomialsV4_2039.lean:72:48: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (V4Pol c) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  V4Pol c
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FBV4GlobalPolynomialsV4_2039.lean:75:2: error: unsolved goals
+case inl
+c : Fin 3
+l : V4Rad c
+b : V4B c
+he : v4blockB c b ≠ v4blockRad c l
+i : MK
+h : (v4labelEquiv c).symm l = Sum.inl i
+hne : b ≠ (v4axisB c) (Sum.inl i)
+⊢ sorry () = 0
+FBV4GlobalPolynomialsV4_2039.lean:82:17: error(lean.unknownIdentifier): Unknown identifier `v4Y_supported`
+FBV4GlobalPolynomialsV4_2039.lean:81:2: error: unsolved goals
+case inr
+c : Fin 3
+l : V4Rad c
+b : V4B c
+he : v4blockB c b ≠ v4blockRad c l
+o : V4Ordinary c
+h : (v4labelEquiv c).symm l = Sum.inr o
+hne : v4blockB c b ≠ v4blockO c o
+⊢ v4Y c o b = 0
+FBV4GlobalPolynomialsV4_2039.lean:80:10: error: declaration uses `sorry`
+FBV4GlobalPolynomialsV4_2039.lean:80:17: error: This simp argument is unused:
+  hne
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [v4Yr, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FBV4GlobalPolynomialsV4_2039.lean:88:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  CommRing (V4Pol c)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FBV4GlobalPolynomialsV4_2039.lean:93:48: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  CommRing (V4Pol c)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FBV4GlobalPolynomialsV4_2039.lean:95:38: error: don't know how to synthesize implicit argument `A`
+  @ambientRowTag (?m.14 c) (V4B c) (V4Ordinary c) (V4BlockIndex c) (v4blockO c) (v4blockB c)
+context:
+c : Fin 3
+⊢ Type u_1
+FBV4GlobalPolynomialsV4_2039.lean:95:18: error(lean.inferDefTypeFailed): Failed to infer type of definition `v4RowTag`
+FBV4GlobalPolynomialsV4_2039.lean:108:109: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  CommSemiring ℂ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FBV4GlobalPolynomialsV4_2039.lean:109:72: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  CommSemiring ℂ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FBV4GlobalPolynomialsV4_2039.lean:110:65: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  CommSemiring ℂ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FBV4GlobalPolynomialsV4_2039.lean:111:55: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  CommSemiring ℂ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FBV4GlobalPolynomialsV4_2039.lean:108:78: error: Function expected at
+  v4RowTag
+but this term has type
+  ?m.2
+
+Note: Expected a function because this term is being applied to the argument
+  c
+
+Hint: The identifier `v4RowTag` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+FBV4GlobalPolynomialsV4_2039.lean:113:17: error: Function expected at
+  v4RowTag
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  c
+FBV4GlobalPolynomialsV4_2039.lean:113:69: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (V4Pol c) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  V4Pol c
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FBV4GlobalPolynomialsV4_2039.lean:114:59: error(lean.unknownIdentifier): Unknown identifier `v4Y_supported`
+FBV4GlobalPolynomialsV4_2039.lean:114:77: error(lean.unknownIdentifier): Unknown identifier `v4Yr_supported`
+'RectangularH3.FBOriginalV24.v4axisB_mark_block' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+FBV4GlobalPolynomialsV4_2039.lean:120:14: error(lean.unknownIdentifier): Unknown constant `v4Y_supported`
+FBV4GlobalPolynomialsV4_2039.lean:121:14: error(lean.unknownIdentifier): Unknown constant `v4Yr_supported`
+FBV4GlobalPolynomialsV4_2039.lean:122:14: error(lean.unknownIdentifier): Unknown constant `v4CommonPhysical_from_pair_slices`
