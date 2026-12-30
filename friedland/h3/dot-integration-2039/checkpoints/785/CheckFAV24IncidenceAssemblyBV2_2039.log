@@ -1,0 +1,16 @@
+@incPairRead : ∀ {a b c r : ℕ} (P : IncPlan a b r) (Y : Fin r → Fin b → ℂ) (Z : Fin r → Fin c → ℂ) (θ : ℂ)
+  (t : RectangularH3.TensorIndex a b c) (q : IncQ P),
+  (div0 (incOwner P) P.next (incL P) (incU P) Y Z + div1 (incOwner P) P.next (incL P) (incU P) (incS P) (incV P θ) Y Z)
+      t q =
+    incFullPairs P Y Z t q + θ * incSpecialPairs P Y Z t q
+'RectangularH3.FA2039S.incPairRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incLeadingEq : ∀ {a b c r : ℕ} (P : IncPlan a b r) (Y : Fin r → Fin b → ℂ) (Z : Fin r → Fin c → ℂ) (θ : ℂ),
+  incBase P Y Z + θ • incPerturb P Y Z =
+    (RectangularH3.tangentMatrix (chartX (incOwner P) P.next (incS P) (incV P θ) 0 1) Y Z).fromCols
+      (div0 (incOwner P) P.next (incL P) (incU P) Y Z +
+        1 • div1 (incOwner P) P.next (incL P) (incU P) (incS P) (incV P θ) Y Z)
+'RectangularH3.FA2039S.incLeadingEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@grid_of_incidence_common : ∀ {a b c r : ℕ} (P : IncPlan a b r) (Y : Fin r → Fin b → ℂ) (Z : Fin r → Fin c → ℂ),
+  (∀ (i : Fin a) (j : Fin (P.M i)), (incLocalA P Y i j).det ≠ 0) →
+    Function.Surjective (incIdeal P Y Z).mulVec → RectangularH3.GridSpan a b c r
+'RectangularH3.FA2039S.grid_of_incidence_common' depends on axioms: [propext, Classical.choice, Quot.sound]
