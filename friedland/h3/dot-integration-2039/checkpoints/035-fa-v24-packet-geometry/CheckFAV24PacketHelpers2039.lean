@@ -1,0 +1,22 @@
+import PacketFibre
+import PacketQuotient
+import PacketSlots
+import FAV24PacketLeading2039
+open RectangularH3
+#check @Packet.active_step
+#check @Packet.slot_witness
+#check @Packet.simultaneous_slots
+#check @Packet.fresh_rows
+#check @Packet.conditioned_slots
+#check @Packet.strong_conditioned_slots
+#check @Packet.raw_chart
+#check @Packet.far_chart
+#check @Packet.Chart.pull
+#check @Packet.simultaneous_ranks
+#check @Packet.raw_rank_chart
+#check @Packet.kernel_assignment
+#check @Packet.fresh_spark
+#check @Packet.spark_chart
+#check @Packet.Spark
+#check @FA2039S.packetLeading2039
+#print axioms FA2039S.packetLeading2039

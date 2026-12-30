@@ -1,0 +1,93 @@
+@Packet.active_step : ∀ {b m k s : ℕ} {ι : Type u_1} [Fintype ι] {p n : ι → ℕ}
+  (B : (i : ι) → Matrix (Fin (p i)) (Fin k) ℂ)
+  (A : Matrix (Fin m) (Fin (b - s)) ℂ → (i : ι) → Matrix (Fin (n i)) (Fin m) ℂ),
+  (∀ (i : ι), Function.Surjective (B i).mulVec) →
+    (∀ (Z : Matrix (Fin m) (Fin (b - s)) ℂ), Packet.Spark Z → ∀ (i : ι), Function.Surjective (A Z i).mulVec) →
+      (∀ (i : ι), p i + n i ≤ k) →
+        m ≤ b →
+          ∀ (U : Matrix (Fin s) (Fin b) ℂ) (Q : Matrix (Fin b) (Fin k) ℂ),
+            Function.Surjective U.mulVec →
+              Packet.farRank (U * Q) →
+                k ≤ s →
+                  ∃ F Y,
+                    Packet.QuotientSplit U F ∧
+                      Packet.Spark (Y * F) ∧
+                        Function.Surjective Y.mulVec ∧
+                          Packet.farRank (Y * Q) ∧
+                            ∀ (i : ι), Function.Surjective (Packet.stackRows (B i) (A (Y * F) i * (Y * Q))).mulVec
+@Packet.slot_witness : ∀ {k m p n : ℕ} (B : Matrix (Fin p) (Fin k) ℂ) (A : Matrix (Fin n) (Fin m) ℂ),
+  Function.Surjective B.mulVec →
+    Function.Surjective A.mulVec → p + n ≤ k → ∃ Y, Function.Surjective (Packet.stackRows B (A * Y)).mulVec
+@Packet.simultaneous_slots : ∀ {k m : ℕ} {ι : Type u_1} [Fintype ι] {p n : ι → ℕ}
+  (B : (i : ι) → Matrix (Fin (p i)) (Fin k) ℂ) (A : (i : ι) → Matrix (Fin (n i)) (Fin m) ℂ),
+  (∀ (i : ι), Function.Surjective (B i).mulVec) →
+    (∀ (i : ι), Function.Surjective (A i).mulVec) →
+      (∀ (i : ι), p i + n i ≤ k) → ∃ Y, ∀ (i : ι), Function.Surjective (Packet.stackRows (B i) (A i * Y)).mulVec
+@Packet.fresh_rows : ∀ {k p n : ℕ} (B : Matrix (Fin p) (Fin k) ℂ),
+  Function.Surjective B.mulVec → p + n ≤ k → ∃ D, Function.Surjective (Packet.stackRows B D).mulVec
+@Packet.conditioned_slots : ∀ {b m s k kf : ℕ} {ι : Type u_1} [Fintype ι] {p n : ι → ℕ}
+  (B : (i : ι) → Matrix (Fin (p i)) (Fin k) ℂ) (A : (i : ι) → Matrix (Fin (n i)) (Fin m) ℂ),
+  (∀ (i : ι), Function.Surjective (B i).mulVec) →
+    (∀ (i : ι), Function.Surjective (A i).mulVec) →
+      (∀ (i : ι), p i + n i ≤ k) →
+        ∀ (Y₀ : Matrix (Fin m) (Fin b) ℂ) (U : Matrix (Fin s) (Fin b) ℂ) (F : Matrix (Fin b) (Fin kf) ℂ)
+          (Q : Matrix (Fin b) (Fin k) ℂ),
+          U * F = 0 →
+            (∃ L, L * (U * Q) = 1) →
+              ∃ Y, Y * F = Y₀ * F ∧ ∀ (i : ι), Function.Surjective (Packet.stackRows (B i) (A i * (Y * Q))).mulVec
+@Packet.strong_conditioned_slots : ∀ {b m s k kf : ℕ} {ι : Type u_1} [Fintype ι] {p n : ι → ℕ}
+  (B : (i : ι) → Matrix (Fin (p i)) (Fin k) ℂ) (A : (i : ι) → Matrix (Fin (n i)) (Fin m) ℂ),
+  (∀ (i : ι), Function.Surjective (B i).mulVec) →
+    (∀ (i : ι), Function.Surjective (A i).mulVec) →
+      (∀ (i : ι), p i + n i ≤ k) →
+        ∀ (Y₀ : Matrix (Fin m) (Fin b) ℂ),
+          Function.Surjective Y₀.mulVec →
+            ∀ (U : Matrix (Fin s) (Fin b) ℂ) (F : Matrix (Fin b) (Fin kf) ℂ) (Q : Matrix (Fin b) (Fin k) ℂ),
+              U * F = 0 →
+                (∃ L, L * (U * Q) = 1) →
+                  ∃ Y,
+                    Y * F = Y₀ * F ∧
+                      Function.Surjective Y.mulVec ∧
+                        Packet.farRank (Y * Q) ∧
+                          ∀ (i : ι), Function.Surjective (Packet.stackRows (B i) (A i * (Y * Q))).mulVec
+@Packet.raw_chart : ∀ {b m s : ℕ} (Y₀ : Matrix (Fin m) (Fin b) ℂ) (U : Matrix (Fin s) (Fin b) ℂ),
+  Function.Surjective Y₀.mulVec → Packet.Chart fun t => Function.Surjective (Packet.atFibre Y₀ U t).mulVec
+Packet.far_chart : ∀ (m k : ℕ), Packet.Chart fun y => Packet.farRank (Packet.middleMatrix y)
+@Packet.Chart.pull : ∀ {σ : Type u_1} {τ : Type u_2} {A : (σ → ℂ) → Prop},
+  Packet.Chart A →
+    ∀ (g : σ → MvPolynomial τ ℂ) (f : (τ → ℂ) → σ → ℂ),
+      (∀ (t : τ → ℂ) (i : σ), (MvPolynomial.eval t) (g i) = f t i) →
+        Function.Surjective f → Packet.Chart fun t => A (f t)
+@Packet.simultaneous_ranks : ∀ {σ : Type u_1} {ι : Type u_2} [Fintype ι] {I : ι → Type u_3} {J : ι → Type u_4}
+  [(i : ι) → Fintype (I i)] [inst : (i : ι) → Fintype (J i)] (M : (i : ι) → Matrix (I i) (J i) (MvPolynomial σ ℂ)),
+  (∀ (i : ι), ∃ x, Function.Surjective ((M i).map ⇑(MvPolynomial.eval x)).mulVec) →
+    ∃ x, ∀ (i : ι), Function.Surjective ((M i).map ⇑(MvPolynomial.eval x)).mulVec
+@Packet.raw_rank_chart : ∀ {b m : ℕ}, m ≤ b → Packet.Chart fun y => Function.Surjective (Packet.middleMatrix y).mulVec
+@Packet.kernel_assignment : ∀ {m k d : ℕ} (Y : Matrix (Fin m) (Fin k) ℂ),
+  Packet.Spark Y →
+    ∀ (e : Fin k ⊕ Fin d ≃ Fin m) (w : Fin d → ℂ), ∃! u, Matrix.vecMul u Y = 0 ∧ u ∘ ⇑(Packet.outPart e) = w
+@Packet.fresh_spark : ∀ {b m k : ℕ} (F : Matrix (Fin b) (Fin k) ℂ),
+  m ≤ b → (∃ L, L * F = 1) → ∃ Y, Function.Surjective Y.mulVec ∧ Packet.Spark (Y * F)
+Packet.spark_chart : ∀ (m k : ℕ), Packet.Chart fun y => Packet.Spark (Packet.middleMatrix y)
+@Packet.Spark : {m k : ℕ} → Matrix (Fin m) (Fin k) ℂ → Prop
+@FA2039S.packetLeading2039 : ∀ {a b c r : ℕ} {Q : Type u_1} {P : Type u_2} {H : Type u_3} [inst : Fintype Q]
+  [inst_1 : DecidableEq H] (G : ℕ),
+  0 < G →
+    ∀ (owner : Fin r → Fin a) (next : Fin a → Fin a) (l u : Q → Fin r) (group : Fin r → H) (center : H → ℂ),
+      Function.Injective center →
+        ∀ (α β : Fin r → ℕ) (A B : P → ℕ) (v : Fin r → Fin a → ℂ) (y : Fin r → Fin b → ℂ) (z : Fin r → Fin c → ℂ)
+          (W : Matrix Q P ℂ),
+          (∀ (q : Q), l q ≠ u q → group (l q) = group (u q) → β (l q) ≠ β (u q)) →
+            (∀ (q : Q) (p : P),
+                W q p ≠ 0 → group (l q) = group (u q) → A p + min (β (l q)) (β (u q)) ≤ B p + min (α (l q)) (α (u q))) →
+              (∀ (q : Q) (p : P), W q p ≠ 0 → group (l q) ≠ group (u q) → A p < B p + G + min (α (l q)) (α (u q))) →
+                ∀ (p : P),
+                  Filter.Tendsto
+                    (fun t i =>
+                      t ^ B p / t ^ A p *
+                        (FA2039S.div1 owner next l u (FA2039S.packetSlope2039 G group center β t)
+                              (FA2039S.packetVel2039 G α v t) y z *
+                            W)
+                          i p)
+                    (nhdsWithin 0 {0}ᶜ) (nhds fun i => FA2039S.packetLead2039 owner next l u group α β A B v y z W i p)
+'RectangularH3.FA2039S.packetLeading2039' depends on axioms: [propext, Classical.choice, Quot.sound]

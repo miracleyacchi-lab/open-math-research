@@ -1,0 +1,70 @@
+@packetLeading2039 : ∀ {a b c r : ℕ} {Q : Type u_1} {P : Type u_2} {H : Type u_3} [inst : Fintype Q]
+  [inst_1 : DecidableEq H] (G : ℕ),
+  0 < G →
+    ∀ (owner : Fin r → Fin a) (next : Fin a → Fin a) (l u : Q → Fin r) (group : Fin r → H) (center : H → ℂ),
+      Function.Injective center →
+        ∀ (α β : Fin r → ℕ) (A B : P → ℕ) (v : Fin r → Fin a → ℂ) (y : Fin r → Fin b → ℂ) (z : Fin r → Fin c → ℂ)
+          (W : Matrix Q P ℂ),
+          (∀ (q : Q), l q ≠ u q → group (l q) = group (u q) → β (l q) ≠ β (u q)) →
+            (∀ (q : Q) (p : P),
+                W q p ≠ 0 → group (l q) = group (u q) → A p + min (β (l q)) (β (u q)) ≤ B p + min (α (l q)) (α (u q))) →
+              (∀ (q : Q) (p : P), W q p ≠ 0 → group (l q) ≠ group (u q) → A p < B p + G + min (α (l q)) (α (u q))) →
+                ∀ (p : P),
+                  Filter.Tendsto
+                    (fun t i =>
+                      t ^ B p / t ^ A p *
+                        (div1 owner next l u (packetSlope2039 G group center β t) (packetVel2039 G α v t) y z * W) i p)
+                    (nhdsWithin 0 {0}ᶜ) (nhds fun i => packetLead2039 owner next l u group α β A B v y z W i p)
+@packetCofactorMass2039 : ∀ {R : Type u_1} [inst : CommRing R] {r b : ℕ} (Y : Fin r → Fin b → R) (m : Fin b → Fin r)
+  (s : Fin r) (k : Fin b), ∑ i, packetCofactor2039 Y m s i * Y (m i) k = (packetBasis2039 Y m).det * Y s k
+@packetCofactorSplit2039 : ∀ {R : Type u_1} [inst : CommRing R] {r b : ℕ} (Y : Fin r → Fin b → R) (m : Fin b → Fin r)
+  (s : Fin r) (src : Fin b → Bool) (k : Fin b),
+  ((packetBasis2039 Y m).det * Y s k - ∑ i, if src i = true then packetCofactor2039 Y m s i * Y (m i) k else 0) =
+    ∑ i, if src i = true then 0 else packetCofactor2039 Y m s i * Y (m i) k
+@packetCofactorMap2039 : ∀ {R : Type u_1} [inst : CommRing R] {r b : ℕ} {S : Type u_2} [inst_1 : CommRing S]
+  (f : R →+* S) (Y : Fin r → Fin b → R) (m : Fin b → Fin r) (s : Fin r),
+  (fun i => f (packetCofactor2039 Y m s i)) = packetCofactor2039 (fun i j => f (Y i j)) m s
+@cofactorW2039_selected : ∀ {b r : ℕ} {Q : Type u_1} {P : Type u_2} [inst : DecidableEq Q] {R : Type u_3}
+  [inst_1 : CommRing R] (Y : Fin r → Fin b → R) (s : P → Fin r) (m : P → Fin b → Fin r) (src : P → Fin b → Bool)
+  (q0 : P → Q) (qs : P → Fin b → Q) (p : P),
+  (∀ (i : Fin b), src p i = true → q0 p ≠ qs p i) →
+    cofactorW2039 Y s m src q0 qs (q0 p) p = (packetBasis2039 Y (m p)).det
+@cofactorWGMass2039 : ∀ {b r : ℕ} {Q : Type u_1} {P : Type u_2} [inst : Fintype Q] [inst_1 : DecidableEq Q]
+  {R : Type u_3} [inst_2 : CommRing R] (Y : Fin r → Fin b → R) (s : P → Fin r) (m : P → Fin b → Fin r)
+  (src : P → Fin b → Bool) (q0 : P → Q) (qs : P → Fin b → Q) (l : Q → Fin r),
+  (∀ (p : P), l (q0 p) = s p) →
+    (∀ (p : P) (i : Fin b), src p i = true → l (qs p i) = m p i) →
+      ∀ (p : P) (k : Fin b),
+        ∑ q, cofactorW2039 Y s m src q0 qs q p * Y (l q) k = ∑ t, cofactorG2039 Y s m src t p * Y t k
+@cofactorCyclicCancel2039 : ∀ {a b c r : ℕ} {Q : Type u_1} {P : Type u_2} [inst : Fintype Q] [inst_1 : DecidableEq Q]
+  (owner : Fin r → Fin a) (next : Fin a → Fin a) (l u : Q → Fin r),
+  (∀ (q : Q), owner (l q) = owner (u q)) →
+    ∀ (Y : Fin r → Fin b → ℂ) (Z : Fin r → Fin c → ℂ) (s e : P → Fin r) (m : P → Fin b → Fin r) (src : P → Fin b → Bool)
+      (q0 : P → Q) (qs : P → Fin b → Q),
+      (∀ (p : P), l (q0 p) = s p) →
+        (∀ (p : P) (i : Fin b), src p i = true → l (qs p i) = m p i) →
+          (∀ (p : P), u (q0 p) = e p) →
+            (∀ (p : P) (i : Fin b), src p i = true → u (qs p i) = e p) →
+              (∀ (p : P) (i : Fin b), src p i = false → owner (m p i) = next (owner (e p))) →
+                ∀ (slope : Fin r → ℂ) (vel : Fin r → Fin a → ℂ),
+                  baseTangentFA2039 owner next slope vel Y Z * cancelCoeff2039 e (cofactorG2039 Y s m src) Z +
+                      div0 owner next l u Y Z * cofactorW2039 Y s m src q0 qs =
+                    0
+@surj_of_receiver_blocks2039 : ∀ {R : Type u_1} [inst : CommRing R] {G : Type u_2} {I : Type u_3} {J : Type u_4}
+  [inst_1 : Fintype J] [inst_2 : DecidableEq G] (T : Matrix (G × I) J R) (tag : J → G),
+  (∀ (g : G) (i : I) (j : J), tag j ≠ g → T (g, i) j = 0) →
+    (∀ (g : G), Function.Surjective (receiverBlock2039 T tag g).mulVec) → Function.Surjective T.mulVec
+@receiver_common_open2039 : ∀ {G : Type u_1} {I : Type u_2} {J : Type u_3} [inst : Fintype J] [inst_1 : DecidableEq G]
+  {V : Type u_4} [Fintype G] [Fintype I] (T : Matrix (G × I) J (MvPolynomial V ℂ)) (tag : J → G),
+  (∀ (g : G) (i : I) (j : J), tag j ≠ g → T (g, i) j = 0) →
+    (∀ (g : G), ∃ w, Function.Surjective (receiverBlock2039 (T.map ⇑(MvPolynomial.eval w)) tag g).mulVec) →
+      ∃ w, Function.Surjective (T.map ⇑(MvPolynomial.eval w)).mulVec
+'RectangularH3.FA2039S.packetLeading2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.packetCofactorMass2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.packetCofactorSplit2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.packetCofactorMap2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.cofactorW2039_selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.cofactorWGMass2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.cofactorCyclicCancel2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.surj_of_receiver_blocks2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.receiver_common_open2039' depends on axioms: [propext, Classical.choice, Quot.sound]
