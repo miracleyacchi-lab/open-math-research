@@ -1,0 +1,20 @@
+# Narrow last axis with positive residue: exact nested forest adaptation
+
+Status: candidate downstream corollary of the audited actual nested Euclidean forest and new near-saturation full rectangle projection lemma. It is not all narrow-axis coverage; endpoint and denominator≤4 limits require separate treatment.
+
+Consider (2,d,n,n) with d→∞, d=o(n), choose actual last dimension d, base S=2n−1, N=2n². Let r be either actual adjacent critical integer of 2n² d/(2n+d−1), p=r, k=floor(r/d), h=k+1, H=r−kd, L=d−H. If H=0, ordinary uniform grouping exact provided local true k-tangent independence (k≤n); henceforth mixed H,L>0. Let q=N−r. If q≤k S or q≥h S, each local slice has same abundance sign, and actual simple quotient ranks supply exactly expected global rank (true k,h≤n). Assume mixed kS<q<hS and put κ=hS−q, σ=q−kS. We have k,h∼n and n−k∼d/2→∞. The exact signed room
+  Hκ−Lσ = −(N d−r(S+d))
+has absolute value≤S+d=O(n).
+
+Suppose along a subsequence κ/S→θ∈(0,1). Then H,L both Θ(d): from H+L=d and preserved room we have H/d→1−θ and L/d→θ (since dividing by dS error O(1/d)). Assume a finite strict Euclidean sequence on (θ,1−θ) ending with two positive limiting capacities, high capacity c_lim<1/4 (strict). As in Section 6 of AOP-LoneBinary-NestedEuclideanForest-ActualTerminalExteriorSpan.md, the same integer stage sequence is valid for all large actual dimensions. At each stage surviving capacities positive Θ(n), and numbers nodes positive Θ(d); their ratio matches opposite capacity ratio asymptotically because signed room O(n) versus total Θ(d n). Every strict step leaves positive proportions of both counts/capacities. Terminal local collections and all B_H,B_L,P_H,P_L in that exact forest theorem are therefore bounded CONSTANT integers (depending on the fixed limiting sequence only).
+
+Crucial modification of its numerical witness: choose R0 a sufficiently large FIXED positive integer (not sqrt(S)). The maximum per-high column reserve C_i is sum over its bounded forest bins ceil(allocation/R0), plus at most c_* terminal free coordinates. Sum allocations≤κ≤S, so
+  C≤S/R0+O(1)+c_*.
+Choose 1/R0+c_lim<1/4 with strict margin. Consequently C< n/2−ε n for some ε>0 and all large n. R=B_H R0 is constant. Check literal owner/one-sided gates from the forest:
+  p≥P_H h+P_L k+P_Hκ+κ since p∼dn≫n;
+  R0+C≤h, C≤a'=n−R, k+2C+1≤2n since h,k∼n and C<n/2−ε n;
+  k≤min(a',n), B_H≤2(a'−k) since a'−k∼d/2→∞;
+  B_H C≤2a'n−k(a'+n) because left O(n), right ∼d n.
+Every other high-complement parameter count holds. Instead of the forest's old common-spare C0≥J²(h+κ) gate, use AOP-LoneBinary-NearSaturation-FullRectangleProjection.md: h≥2(n−h) eventually. Each actual other high rectangle separately projects onto all V/T_H in the same constrained owner/private-label product, and the literal distinct actual label count gives the penultimate complement ranks there. This is the only replaced geometric gate. All the forest's actual low rank and physical zero-bin witnesses, recursive true pivots and terminal exterior spans continue unchanged. Therefore the full expected rank at this actual adjacent integer follows eventually along the subsequence.
+
+As in the prior Euclidean arithmetic, every irrational θ/(1−θ) admits a finite strict sequence with high remainder <1/4. For θ=p0/(p0+q0) in lowest positive terms, if p0+q0≥5 the positive gcd limiting capacity 1/(p0+q0)<1/4 can be obtained by strict nonzero remainders and final t−1 subtraction when needed. Thus all interior limiting residues except θ∈{1/2,1/3,2/3,1/4,3/4} are covered, plus any additional limits satisfying an independently accepted tiny remainder gate. No assertion here about θ→0,1 or those five exceptional rational values, or about a uniform finite threshold independent of limiting ratio. Both actual critical integers must be covered to claim all ranks. This theorem handles narrow d with no condition on d²/n, as long as the stated positive interior residue gate holds.

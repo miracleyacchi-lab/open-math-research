@@ -509,3 +509,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0423 a13fd9dd8bc4d71035b2318def7054a62110a2b9 16/16 exact; 0424 FINAL literal repaired 8/8 packet witnesses and exact symbolic infinite families, min3 N1 slack proof.
 
 - 0424 aab38b37a0c98ff64d93864361965f41ede7580f 28/28 exact; 0425 independent exact CRT perfect extreme family and new full target candidates.
+
+- 0425 c0cfe94440b4b013f276e5321bb02b977f0dfa4d 22/22 exact; 0426 new narrow positive residue and tiny-low actual candidate sources.

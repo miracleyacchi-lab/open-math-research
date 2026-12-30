@@ -702,3 +702,6 @@ FINAL root independent exact GF1009 repaired no-low-low eight packet/exception w
 
 ### 0425
 Root independent exact extreme near-unbalanced perfect rational q/S=u/v>2 CRT family, arbitrary genuine growing Y with W,D,W−D→∞, Hamming-star local capacity + exact period, all ranks of perfect d. No adjacent q±1 inference. New broadened central fixed W E≤k no-half grouped batch and all N1 spare β target aggregate/no-slack actual candidates awaiting audits. H3 paused, universal AOP not proved.
+
+### 0426
+Exact source candidates narrow actual last d=o(n), equal macros (2,d,n,n): positive residue finite forest and improved literal row occupancy threshold 1/2, actual growing tiny-low row bank using common fixed binary kernel lines and no low B spare deletion. Independent audits pending. No full intermediate d regime or unequal macros yet. H3 paused.
