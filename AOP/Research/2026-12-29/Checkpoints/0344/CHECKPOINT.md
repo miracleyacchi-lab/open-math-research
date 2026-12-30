@@ -1,0 +1,3 @@
+# Checkpoint 0344
+
+10:09 JST 0344: Root independent exact balanced directional GF1009 seed rank27/det689 plus all 56 A3 finite physical template replays pass, sources/logs preserved. Triangle-removal obstruction independently derived for precisely three physical coordinate-tree perfect channels, not general AOP. Half-density one-donor cycle, flexible bounded deletion sources are candidate pending full audit. New noncoordinate product pure quotient fractional connector and small constant-density square escape are active work, not yet accepted; do not extrapolate local rank templates to global formats.
