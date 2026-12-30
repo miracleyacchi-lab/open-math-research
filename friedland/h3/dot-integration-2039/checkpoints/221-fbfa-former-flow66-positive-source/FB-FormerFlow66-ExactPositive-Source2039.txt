@@ -1,0 +1,59 @@
+Parent-approved original Flow66 scalar old guard proof, SOURCE ONLY.
+No new scan, Lean check, rank test, or new cut.
+
+Source authority frozen raw AST RawFBMergedExact.jsonl.gz
+ SHA842e9da5d8307e820fa75fd7b63ef2dda136bba23e294f38fbadd643381effda,
+ exact selected F-v9 log SHAc02c7cc37dd0a174d15763869e851858fbb885053cff270f7cde33feaf1586c7
+ lines103-111. Reviewed actual raw lambda expressions for
+ H3Flow66.Free, Single, Double, room, scale, light;
+ RectangularH3.Flow66.quota, gate, passes.
+Actual provider SHA:
+ h3-dot-base-recovery/base/old/parent/Chart66.olean dfde45d54a4012d691ca7992bf93a610f60f079f13477c72792992965c421107
+ h3-dot-base-recovery/base/old/parent/Room66.olean 20d3335b2c83b597f34818b85bc7ed42307f75f1715ae6928325d6150bed3145
+ h3-dot-base-recovery/base/old/parent/Slope66.olean 319b49b1a76ae56252450d6d52d428a060160da4e449cf28542ea7989e1c5333
+ h3-dot-base-recovery/base/prev/oldlink/Remainder269.olean 8087014122b293a96f3ed132665026c3738147ac61a42b3b1cd7281a35e9f369.
+Original quota uses generic Nat.instCeilDiv, not a rounded float.
+Pinned standard Mathlib.Algebra.Order.Floor.Div.olean
+ SHA f2098f18dc5806cfc9d97b6d8612318428a75083f223a7220cdd95b6ad853334.
+Existing Proof38 source V38Fast.lean and Fast37Sharp.lean use
+ Nat.ceilDiv_eq_add_pred_div. Pure quota explicit (2*r+c−1)/c.
+Actual quota equality is mandatory kernel gate. If rewrite needs a Nat
+normalization for c=0 or add-pred association, repair exact proof, never
+assume equality. No verification attempted.
+
+Source FBFormerFlowNumeric2039.lean
+ SHA74540bca87053556e774d58d2bca74c254292d9c7b3e242a9823ffee463ba7c2
+Source FBFormerFlowBridge2039.lean
+ SHA4c25c8253b783d9b6543fcd5477f16e25fb04dc9e7de5dcc8294f5f2eb0939b8
+Pure explicit original Prop definitions with decidable instances (Nat).
+gate includes EXACT six original alternatives:
+ Free(l,e,q)
+ Single(l,e,q,quota(...,1))
+ Double(l,e,q,quota(...,2))
+ Double(l,e,q−1,quota(...,2))
+ Double(l,e+1,q,quota(...,2))
+ Double(l,e+1,q−1,quota(...,2)).
+Each Double quota uses its own q or q−1. All arithmetic uses actual
+Nat subtraction/division, e=a*b-r,l=LNumeric,q=r/c. Orientation:
+ gate(a,b,c,r) ∨ gate(a,c,b,r) ∨ gate(b,c,a,r).
+All literal orig inequalities retained, including Free k+1<a and
+room double/single actual disjunction. No skipped e+1 or parity branch.
+Actual source tries equality of helpers, gate, passes after exact
+LNumeric_eq and original quota equality. Then
+ formerFlowHit_sound2039 (x) (h:hit x=true) :
+   Flow66.passes x.a x.b (smallRankHigh0225 x.a x.b x.r) x.r.
+This uses same original r along all permutations without recomputation,
+and exact cH via accepted rankHighNumeric_eq2039.
+Original Unified93.boxes contains Reduce66.unmetBox so actual guards
+forbid passes. OldSoundA/B consume previous source-only exact scope
+projection postFA/B_originalGuards2039; no geometry reconstruction.
+Minimal DAG:
+ accepted FinitePostDPExecutableArithmetic2039 -> FormerFlowNumeric
+ accepted FinitePostDPEnumeration2039 -> prior FBPostDPOldScopeProjection2039
+ accepted FinitePostDPExecutableBridge2039 + new above -> FormerFlowBridge.
+Original one-sided oldSound (even though pure equality draft could also
+yield Boolean semantic completeness). Need actual strict, type,
+allowed3/K before use. Root shared lock approved slot only.
+Planning old witness counts FA331, FB1007 are prior ledger, untouched.
+No inference from any candidate false/unknown, no new true residual count.
+No original Flow66 geometry or broad imports. No computations performed.
