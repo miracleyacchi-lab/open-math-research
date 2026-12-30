@@ -415,3 +415,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0376 ce9ff117f62d12d903c463f9ce34b7fc4a84b837 22/22 exact; 0377 independent true four many-low and top-residue transfers; anisotropic candidates.
 
 - 0377 7316e423a8803f5416b33781887a9031b87642b8 24/24; 0378 new t→∞ critical assembly and owner/nodal sources.
+
+- 0378 879fa4ae4e456ae228b63c8bfda15d18bf55e8b4 22/22 exact; 0379 FINAL any unbounded third constant-density band independent proof.

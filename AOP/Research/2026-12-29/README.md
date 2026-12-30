@@ -444,3 +444,6 @@ Four-factor lone-binary many-low star and top residue true local Pluecker/global
 
 ### 0378
 Independent audit reports anisotropic two actual macro axes + actual t≫√S, all fixed positive q/S² band all d, PASS; written audit to follow. Stronger t→∞ via sequential two connector and critical d± split D,D+1 exact sources frozen, root spot-check positive, independent full audit pending. Root small-local block-pair alternative (candidate), lone-binary true degree-two owner density g=eG may exceed min (candidate), and nodal true Hermite intermediates shared graph Cauchy transfer (candidate) saved. Nodal omission rank bound does not close occupied owner cells. No global proof, H3 paused.
+
+### 0379 landmark
+FINAL independent written PASS two actual macro dimensions ≥εS and any distinct actual third t→∞, no rate condition: all q in fixed positive S² band and every appended d, both critical signs, true original coordinates. Sequential at most two connector components per block and d± exact Euclid D,D+1 partition, audited physical center/router/mixer/Pluecker scales. Earlier t≫√S also independently archived. Subquadratic transition q t/S²→∞ source candidate awaiting audit. Min3 structured right stack source candidate (unrestricted easy signs and remaining 0/1 mixed seam, literal domain still). No global arbitrary-format theorem; H3 Lean remains paused.
