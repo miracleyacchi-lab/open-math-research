@@ -1,0 +1,19 @@
+import FAWidth13x21Certificate2039
+#check @RectangularH3.DotFiniteNarrow2039.AtWidth2039
+#check @RectangularH3.DotFiniteNarrow2039.oneWidthBand_of_slice2039
+#check @RectangularH3.DotFiniteNarrow2039.oneWidthShard2039
+#check @RectangularH3.DotFiniteNarrow2039.guardedCover_of_oneWidthChunk2039
+#check @RectangularH3.DotFiniteNarrow2039.box193_of_oneWidthGridChunk2039
+#check @RectangularH3.DotFiniteCoverage2039.DotWidth13x212039.dpLookup2039
+#check @RectangularH3.DotFiniteNarrow2039.DotWidth13x212039.chunkCheck2039
+#check @RectangularH3.DotFiniteNarrow2039.DotWidth13x212039.chunkShard2039
+#check @RectangularH3.DotFiniteNarrow2039.DotWidth13x212039.chunkGuardedCover2039
+#check @RectangularH3.DotFiniteNarrow2039.DotWidth13x212039.chunkBox1932039
+#print axioms RectangularH3.DotFiniteNarrow2039.oneWidthBand_of_slice2039
+#print axioms RectangularH3.DotFiniteNarrow2039.oneWidthShard2039
+#print axioms RectangularH3.DotFiniteNarrow2039.guardedCover_of_oneWidthChunk2039
+#print axioms RectangularH3.DotFiniteNarrow2039.box193_of_oneWidthGridChunk2039
+#print axioms RectangularH3.DotFiniteCoverage2039.DotWidth13x212039.dpLookup2039
+#print axioms RectangularH3.DotFiniteNarrow2039.DotWidth13x212039.chunkShard2039
+#print axioms RectangularH3.DotFiniteNarrow2039.DotWidth13x212039.chunkGuardedCover2039
+#print axioms RectangularH3.DotFiniteNarrow2039.DotWidth13x212039.chunkBox1932039
