@@ -1,0 +1,28 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M3350 -DwarningAsError=true -Ddebug.skipKernelTC=false -o R5ActualR192Radial2039.olean R5ActualR192Radial2039.lean
+R5ActualR192Radial2039.lean:1:0: error: unknown module prefix 'R5ActualR207PureCellBackwardFromForward2039'
+
+No directory 'R5ActualR207PureCellBackwardFromForward2039' or file 'R5ActualR207PureCellBackwardFromForward2039.olean' in the search path entries:
+/workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa-r192-actual-physical-radial-join-2039-v1
+/workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa-r192-first-six-pure-radial-pilot-2039-v1
+/workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa-r192-prime-pure-cell-pilot-2039-v1
+/workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa-r192-remaining-pure-radial-b1-2039-v1
+/workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa-r192-remaining-pure-radial-b2-2039-v1
+/workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa-r192-remaining-pure-radial-b3-2039-v1
+/workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa-r192-remaining-pure-radial-b4-2039-v1
+/workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa-r192-remaining-pure-radial-valid-2039-v1
+/workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa-r192-radial-packed-pilot-2039-v1
+/workspace/scratch/2ad3bf610b58/h3-dot-fa-lead
+/workspace/scratch/2ad3bf610b58/h3-dot-fb-lead
+/workspace/scratch/2ad3bf610b58/h3-dot-fa-window
+/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/parent
+/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/math-full
+/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/math/.lake/build/lib/lean
+/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/math/.lake/packages/LeanSearchClient/.lake/build/lib/lean
+/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/math/.lake/packages/Qq/.lake/build/lib/lean
+/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/math/.lake/packages/aesop/.lake/build/lib/lean
+/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/math/.lake/packages/batteries/.lake/build/lib/lean
+/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/math/.lake/packages/importGraph/.lake/build/lib/lean
+/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/math/.lake/packages/plausible/.lake/build/lib/lean
+/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/math/.lake/packages/proofwidgets/.lake/build/lib/lean
+/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/lib/lean
+monitored_exit=1 elapsed_s=0.802 peak_rss_kib=517188 proc_sample_kib=451112 rusage_peak_kib=517188 user_s=0.195 system_s=0.506
