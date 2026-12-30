@@ -1,0 +1,17 @@
+@OwnerSystem2039.globalMain_iff_ownerMain : ∀ {a b r : ℕ} (D : OwnerSystem2039 a b r) (u : Fin r)
+  (z : Fin (D.M (D.owner u))),
+  D.group (D.mark (D.owner u) z) = D.group u ∧ ↑(D.localPos (D.mark (D.owner u) z)) < D.localK (D.mark (D.owner u) z) ↔
+    ∃ j, (D.partitions (D.owner u)).mark (D.groupPos u).fst ((Fin.castLEEmb ⋯) j) = z
+'RectangularH3.FA2039S.OwnerSystem2039.globalMain_iff_ownerMain' depends on axioms: [propext, Quot.sound]
+@OwnerSystem2039.maskOwner : ∀ {a b r : ℕ} (D : OwnerSystem2039 a b r) (p : D.Transfer) (z : Fin (D.M (D.owner p.fst))),
+  D.transferMask p (D.mark (D.owner p.fst) z) =
+    if D.transferKind p = true then (D.partitions (D.owner p.fst)).mask (D.groupPos p.fst).fst (D.localPos p.fst) z
+    else decide (z = (D.sourceEquiv p.fst) (Sum.inr p.snd))
+'RectangularH3.FA2039S.OwnerSystem2039.maskOwner' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OwnerSystem2039.transferPlan : {a b r : ℕ} →
+  (D : OwnerSystem2039 a b r) →
+    (c : ℕ) →
+      (p : D.Transfer) →
+        TransferRecipePlan2039 (D.physicalChart c) (D.dest p) p.fst (D.mark (D.owner p.fst))
+          (D.mark (D.next (D.owner p.fst))) (D.recipe p)
+'RectangularH3.FA2039S.OwnerSystem2039.transferPlan' depends on axioms: [propext, Classical.choice, Quot.sound]

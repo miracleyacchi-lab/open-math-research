@@ -1,0 +1,15 @@
+@OwnerSystem2039.receiverLabel_inj : ∀ {a b r : ℕ} (D : OwnerSystem2039 a b r) (g : Fin a) {t : ℕ}
+  (seq : Fin (t + 1) ≃ { i // i ≠ g }), Function.Injective (D.receiverLabelFn g seq)
+'RectangularH3.FA2039S.OwnerSystem2039.receiverLabel_inj' depends on axioms: [propext, Quot.sound]
+@OwnerSystem2039.receiverLabel_surj : ∀ {a b r : ℕ} (D : OwnerSystem2039 a b r) (g : Fin a) {t : ℕ}
+  (seq : Fin (t + 1) ≃ { i // i ≠ g }), Function.Surjective (D.receiverLabelFn g seq)
+'RectangularH3.FA2039S.OwnerSystem2039.receiverLabel_surj' depends on axioms: [Quot.sound]
+@OwnerSystem2039.SeatPlan.toPhysical : {a b r : ℕ} →
+  (D : OwnerSystem2039 a b r) →
+    {c : ℕ} → {g : Fin a} → {I : Type u_1} → D.SeatPlan c g I → PhysicalReceiverPlan2039 (D.physicalChart c) g I
+'RectangularH3.FA2039S.OwnerSystem2039.SeatPlan.toPhysical' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OwnerSystem2039.grid_of_symbolic_seats : ∀ {a b r : ℕ} (D : OwnerSystem2039 a b r) (c : ℕ) {I : Fin a → Type u_1}
+  (plans : (g : Fin a) → D.SeatPlan c g (I g)), RectangularH3.GridSpan a b c r
+'RectangularH3.FA2039S.OwnerSystem2039.grid_of_symbolic_seats' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
