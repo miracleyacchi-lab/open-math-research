@@ -1,0 +1,15 @@
+import FiniteV4LastThreeDirectPaid2039
+#check @RectangularH3.DotFiniteNarrow2039.v4LiteralPaidRecord2039
+#print axioms RectangularH3.DotFiniteNarrow2039.v4LiteralPaidRecord2039
+#check @RectangularH3.DotFiniteNarrow2039.v4LiteralRow125Cover2039
+#print axioms RectangularH3.DotFiniteNarrow2039.v4LiteralRow125Cover2039
+#check @RectangularH3.DotFiniteNarrow2039.v4LiteralRow124Cover2039
+#print axioms RectangularH3.DotFiniteNarrow2039.v4LiteralRow124Cover2039
+#check @RectangularH3.DotFiniteNarrow2039.v4LiteralRow154Cover2039
+#print axioms RectangularH3.DotFiniteNarrow2039.v4LiteralRow154Cover2039
+#check @RectangularH3.DotFiniteNarrow2039.v4LiteralRow125Paid2039
+#print axioms RectangularH3.DotFiniteNarrow2039.v4LiteralRow125Paid2039
+#check @RectangularH3.DotFiniteNarrow2039.v4LiteralRow124Paid2039
+#print axioms RectangularH3.DotFiniteNarrow2039.v4LiteralRow124Paid2039
+#check @RectangularH3.DotFiniteNarrow2039.v4LiteralRow154Paid2039
+#print axioms RectangularH3.DotFiniteNarrow2039.v4LiteralRow154Paid2039

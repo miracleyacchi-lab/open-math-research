@@ -1,0 +1,7 @@
+import QRNativeRoster596Data2039
+#check @FAHall2039.qrNativeRosterChunk00_2039
+#print axioms FAHall2039.qrNativeRosterChunk00_2039
+#check @FAHall2039.qrNativeRosterChunks5962039
+#print axioms FAHall2039.qrNativeRosterChunks5962039
+#check @FAHall2039.qrNativeRoster5962039
+#print axioms FAHall2039.qrNativeRoster5962039
