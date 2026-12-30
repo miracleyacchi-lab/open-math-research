@@ -241,3 +241,6 @@ Fixed m>=2, actual a>=m+1 (one spare), compact m<x<2m, exact modular same-sign a
 
 ### 0617 — Sharper odd-square actual cutoff and separately preserved compiler candidate
 Actual odd-square upper uses receiver tangent quotient, e.g. a7 b even>=72, odd>=85, exact perfect boundary. Candidate rational V6 compiler and source ledger saved separately, a=7 independent arithmetic smoke only (not accepted numerical global B or finite classification). No Lean.
+
+### 0618 — Explicit uniform high-degree M−2 adjacent rank size theorem
+Actual core ambient M, projective C+1,C>=2, literal p+q=M−2 and P,Q>=C+1, min macro axes>=100M^6. Exhaustive exact phase arithmetic and finite graph reserve counts, previous accepted geometric proofs and GF7 exceptions. Each adjacent rank separately under its literal gate; both imply all-rank, no claim other degree phases or general AOP/Lean.
