@@ -1,0 +1,65 @@
+FAV24ColoredProbeGeometryV72039.lean:139:37: error: unsolved goals
+a b r : ℕ
+D : OwnerSystem2039 a b r
+R : ColoredRouting2039 D
+x : Fin a
+p : D.Transfer
+i : Fin b
+⊢ (match ((finCongr ⋯).trans finSumFinEquiv.symm) i with
+    | Sum.inl val => true
+    | Sum.inr val => false) =
+    match ((finCongr ⋯).trans finSumFinEquiv.symm) i with
+    | Sum.inl val => true
+    | Sum.inr val => false
+FAV24ColoredProbeGeometryV72039.lean:144:41: error: unsolved goals
+a b r : ℕ
+D : OwnerSystem2039 a b r
+R : ColoredRouting2039 D
+x : Fin a
+p : D.Transfer
+i : Fin b
+⊢ Sum.elim
+      (fun j =>
+        D.labels
+          ⟨(D.labels.symm p.fst).fst,
+            ((D.partitions (D.labels.symm p.fst).fst).selectedEquiv ⋯
+                ((D.partitions (D.labels.symm p.fst).fst).coords.symm (D.labels.symm p.fst).snd).fst
+                ((D.partitions (D.labels.symm p.fst).fst).coords.symm (D.labels.symm p.fst).snd).snd)
+              (Sum.inl j)⟩)
+      ({ M := D.M, d := D.d, ng := D.ng, next := D.next, noFix := ⋯, labels := D.labels, partitions := D.partitions,
+            sizeEq := ⋯, nextBound := ⋯, sendA := fun i x_1 => R.alternate x i,
+            sendB := fun i g => if x ≠ i ∧ x ≠ D.next i then x else D.sendB i g, awayA := ⋯, awayB := ⋯,
+            bits := fun i g =>
+              colorIndicatorBits2039 (fun j => decide (R.color i g j = x)) (D.d i + (D.partitions i).q g) }.mark
+        (D.next (D.labels.symm p.fst).fst))
+      (((finCongr ⋯).trans finSumFinEquiv.symm) i) =
+    Sum.elim
+      (fun j =>
+        D.labels
+          ⟨(D.labels.symm p.fst).fst,
+            ((D.partitions (D.labels.symm p.fst).fst).selectedEquiv ⋯
+                ((D.partitions (D.labels.symm p.fst).fst).coords.symm (D.labels.symm p.fst).snd).fst
+                ((D.partitions (D.labels.symm p.fst).fst).coords.symm (D.labels.symm p.fst).snd).snd)
+              (Sum.inl j)⟩)
+      (D.mark (D.next (D.labels.symm p.fst).fst)) (((finCongr ⋯).trans finSumFinEquiv.symm) i)
+'RectangularH3.FA2039S.ColoredRouting2039.probeDest_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.ColoredRouting2039.probeVel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.ColoredRouting2039.probeSrc' depends on axioms: [propext, sorryAx, Quot.sound]
+'RectangularH3.FA2039S.ColoredRouting2039.probeBasis' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FA2039S.ColoredRouting2039.probeQ0' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FA2039S.ColoredRouting2039.probeQs' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.ColoredRouting2039.probeSupport' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FA2039S.ColoredRouting2039.physicalLead_eq' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FA2039S.ColoredRouting2039.chart_lead' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
