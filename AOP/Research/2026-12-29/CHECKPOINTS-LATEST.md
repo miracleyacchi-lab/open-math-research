@@ -397,3 +397,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0368 2344aa20b53fbf603d5f25828955444b2840518d 20/20 readback. 0369 independent below-two literal Rado, triple-joint carry; exact 3 macro coverage further.
 
 - 0369 0bd326f67de60d10b983f67fce855cd2116cba6d 28/28 readback. 0370 independent all balanced d≥3 exact3+finite nonbinary and conditional generic manyowner.
+
+- 0370 f49a9f4f13bb0c4619b428d3e3cb5ecc4535b5f2 16/16 readback. 0371 independently audited linear-width and arbitrary finite joint ranks, λ2 candidate.
