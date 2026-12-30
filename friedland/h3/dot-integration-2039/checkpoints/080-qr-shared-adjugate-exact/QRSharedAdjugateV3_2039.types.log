@@ -1,0 +1,19 @@
+monitored_command=lean -j1 -M2500 QRSharedAdjugateV3_2039Types.lean
+FAHall2039.sharedRowChart_ann2039.{u_1, u_2, u_3, u_4} {K : Type u_1} {I : Type u_2} {J : Type u_3} {S : Type u_4}
+  [CommRing K] [Fintype I] [Fintype J] [DecidableEq I] (P : Matrix I I K) (Q : Matrix I J K) (Y : Matrix J S K) :
+  P * -(P.adjugate * (Q * Y)) + Q * P.det • Y = 0
+FAHall2039.sharedRowChart_cover2039.{u_1, u_2, u_3, u_4} {K : Type u_1} {I : Type u_2} {J : Type u_3} {S : Type u_4}
+  [Field K] [Fintype I] [Fintype J] [DecidableEq I] (P : Matrix I I K) (Q : Matrix I J K) (A : Matrix I S K)
+  (X : Matrix J S K) (hp : P.det ≠ 0) (h : P * A + Q * X = 0) : ∃ Y, X = P.det • Y ∧ A = -(P.adjugate * (Q * Y))
+FAHall2039.sharedRowChart_evalFree2039.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {I : Type u_2} {J : Type u_3}
+  {S : Type u_4} [CommRing K] [Fintype I] [Fintype J] [DecidableEq I] {K' : Type u_5} [CommRing K'] (f : K →+* K')
+  (P : Matrix I I K) (Y : Matrix J S K) : (P.det • Y).map ⇑f = (P.map ⇑f).det • Y.map ⇑f
+FAHall2039.sharedRowChart_evalPivot2039.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {I : Type u_2} {J : Type u_3}
+  {S : Type u_4} [CommRing K] [Fintype I] [Fintype J] [DecidableEq I] {K' : Type u_5} [CommRing K'] (f : K →+* K')
+  (P : Matrix I I K) (Q : Matrix I J K) (Y : Matrix J S K) :
+  (-(P.adjugate * (Q * Y))).map ⇑f = -((P.map ⇑f).adjugate * (Q.map ⇑f * Y.map ⇑f))
+'FAHall2039.sharedRowChart_ann2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FAHall2039.sharedRowChart_cover2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FAHall2039.sharedRowChart_evalFree2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FAHall2039.sharedRowChart_evalPivot2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=0 elapsed_s=2.014 peak_rss_kib=2154960 proc_sample_kib=2154092 rusage_peak_kib=2154960 user_s=1.465 system_s=0.465

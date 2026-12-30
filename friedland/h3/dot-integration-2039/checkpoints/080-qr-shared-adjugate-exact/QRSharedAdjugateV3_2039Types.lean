@@ -1,0 +1,9 @@
+import QRSharedAdjugateV3_2039
+#check FAHall2039.sharedRowChart_ann2039
+#check FAHall2039.sharedRowChart_cover2039
+#check FAHall2039.sharedRowChart_evalFree2039
+#check FAHall2039.sharedRowChart_evalPivot2039
+#print axioms FAHall2039.sharedRowChart_ann2039
+#print axioms FAHall2039.sharedRowChart_cover2039
+#print axioms FAHall2039.sharedRowChart_evalFree2039
+#print axioms FAHall2039.sharedRowChart_evalPivot2039

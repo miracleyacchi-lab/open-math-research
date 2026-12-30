@@ -1,0 +1,12 @@
+monitored_command=lean -j1 -M2500 -o QRSharedAdjugateV3_2039.olean QRSharedAdjugateV3_2039.lean
+QRSharedAdjugateV3_2039.lean:32:0: warning: automatically included section variable(s) unused in theorem `FAHall2039.sharedRowChart_evalFree2039`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'FAHall2039.sharedRowChart_ann2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FAHall2039.sharedRowChart_cover2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FAHall2039.sharedRowChart_evalFree2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FAHall2039.sharedRowChart_evalPivot2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=0 elapsed_s=3.213 peak_rss_kib=2180832 proc_sample_kib=2169332 rusage_peak_kib=2180832 user_s=2.160 system_s=0.821
