@@ -1,0 +1,16 @@
+@RectangularH3.FBOriginalV24.receiverSelect_mulVec : ∀ {K : Type u_1} {C : Type u_2} {E : Type u_3} [inst : CommRing K]
+  [inst_1 : Fintype C] [inst_2 : DecidableEq C] (sel : E ↪ C) (x : C → K) (e : E),
+  (RectangularH3.FBOriginalV24.receiverSelect sel).mulVec x e = x (sel e)
+@RectangularH3.FBOriginalV24.receiverSelect_onto : ∀ {K : Type u_1} {C : Type u_2} {E : Type u_3} [inst : CommRing K]
+  [inst_1 : Fintype C] [inst_2 : DecidableEq C] (sel : E ↪ C),
+  Function.Surjective (RectangularH3.FBOriginalV24.receiverSelect sel).mulVec
+@RectangularH3.FBOriginalV24.receiver_coordinate_kernel : ∀ {K : Type u_1} {C : Type u_2} {E : Type u_3}
+  [inst : CommRing K] [inst_1 : Fintype C] [inst_2 : DecidableEq C] (sel : E ↪ C) (x : C → K),
+  (RectangularH3.FBOriginalV24.receiverSelect sel).mulVec x = 0 →
+    ∃ v, (RectangularH3.FBOriginalV24.receiverRadial sel).mulVec v = x
+@RectangularH3.FBOriginalV24.receiverCoordEquiv : {C : Type u_1} →
+  {E : Type u_2} → [Fintype E] → [DecidableEq C] → (sel : E ↪ C) → E ⊕ RectangularH3.FBOriginalV24.Unselected sel ≃ C
+'RectangularH3.FBOriginalV24.receiverSelect_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.receiverSelect_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.receiver_coordinate_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.receiverCoordEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
