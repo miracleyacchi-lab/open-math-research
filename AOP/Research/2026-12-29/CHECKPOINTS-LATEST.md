@@ -21,3 +21,7 @@ Full checkpoint index through 0553 preserved byte-for-byte at immutable commit e
 - 0558 5499fcaabc273c136321633f2c1d9c5586ec0ca8 16/16 exact; 0559 
 ### 0559 — LANDMARK FINAL strict scalar-overlap affine LOWER all high P,Q with H,L>0,S>0 via all-low hubs and individual one-hole ordinary packets, actual packet-local baseline leakage cancellation and reserved hub scalar targets. Independent math audit PASS; S=0 and upper scalar interface/low P remain.
 
+
+- 0559 0f2048fe2799586bac1296adb89026f719a4b217 16/16 exact; 0560 
+### 0560 — FINAL genuine binary-axis extreme reorientation both signs even p bands x∈(2,4)/(4,8), recursive actual binary pairs all p/gcd x>8 away powers-of-two endpoints under finite axis and W→∞ gates. Physical square count-general transitivity. Independent math audit PASS, odd p low x and endpoints remain.
+

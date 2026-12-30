@@ -73,3 +73,5 @@ Next: verify low P full exceptional and nonnormalized hub candidate; near-square
 ### 0558 — FINAL n1 half s=g−1 true floor, actual disjoint ordinary omissions and left-null target rows, genuine degree0 tied literal elimination; earlier-only triple invisibility ≤actual Δ, full rank on visible. Complements prior n1 charged and s≥g,d0≥0 scopes. Independent math audit PASS, z<h and universal remain.
 
 ### 0559 — LANDMARK FINAL strict scalar-overlap affine LOWER all high P,Q with H,L>0,S>0 via all-low hubs and individual one-hole ordinary packets, actual packet-local baseline leakage cancellation and reserved hub scalar targets. Independent math audit PASS; S=0 and upper scalar interface/low P remain.
+
+### 0560 — FINAL genuine binary-axis extreme reorientation both signs even p bands x∈(2,4)/(4,8), recursive actual binary pairs all p/gcd x>8 away powers-of-two endpoints under finite axis and W→∞ gates. Physical square count-general transitivity. Independent math audit PASS, odd p low x and endpoints remain.
