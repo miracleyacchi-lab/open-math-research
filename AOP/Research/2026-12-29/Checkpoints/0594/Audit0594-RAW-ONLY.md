@@ -1,0 +1,1 @@
+Custody only for two new finite affine degree-two packages: small core C2/3 106 reported ranks, refined large C≥4 lower and four exceptions. Raw, proof candidates, deterministic replay, literal manifests/checksums and gate arithmetic preserved. Independent root raw replay and proof/graph/append/finite gate arithmetic audit pending. No accepted closure from this raw checkpoint.

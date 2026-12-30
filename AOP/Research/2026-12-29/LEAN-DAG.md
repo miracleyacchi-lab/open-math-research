@@ -169,3 +169,6 @@ P2 affine m2C−1 lower C≥5,Q≥100,l≥ceil Q/2 actual graph. Arbitrary-a act
 
 ### 0593 — COMPLETE paper-level three-factor minimum vector dimension 3 classification
 All 116 finite actual normal/Gale determinants independently replayed and exact, source raw0588–0590, gate991037 independent BigInt0591, full per-case log with native optimized LU. Explicit B≥1000 and prior exact δ1–3/square/unbalanced scopes; all balanced strict rectangles expected, known defects retained. This closes the specific min3 mathematical classification, NOT the full AOP or Lean verification.
+
+### 0594 — degree-two affine finite raw packages C≥2 (candidate custody)
+Small C2/3 106 reported finite actual ranks and C≥4 refined arithmetic + four exceptional positive witnesses, source/raw/log/sha preserved pending independent mathematical and literal replay. No proof acceptance at this stage.
