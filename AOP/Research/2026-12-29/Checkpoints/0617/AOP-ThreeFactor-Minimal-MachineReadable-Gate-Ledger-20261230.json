@@ -1,0 +1,495 @@
+{
+  "schema": "aop-threefactor-gate-ledger-v1",
+  "status": "Geometry sources accepted where marked; arithmetic inequalities extracted and compiler candidate pending parent differential approval. Not a finite rank classification or Lean proof.",
+  "conventions": {
+    "dimensions": "vector dimensions, sorted a<=b<=c unless orientation stated",
+    "P": "a-2",
+    "L": "b+P",
+    "V": "a*b*c",
+    "D": "b+c+P",
+    "r": "floor(V/D), except explicit upper/pure fixed-r source",
+    "Delta": "V-r*D",
+    "Eold": "a*b-r",
+    "foldedQ": "Eold/L",
+    "fOld": "Eold-L",
+    "dOld": "Eold-b",
+    "tOld": "c-L",
+    "oriented": {
+      "n": "floor(r/b_or)",
+      "A": "a-n",
+      "d": "A-2",
+      "h": "r-n*b_or",
+      "z": "b_or-h",
+      "K": "A*c_or-r",
+      "f": "c_or-2*K",
+      "w": "c_or-K",
+      "g": "n*P",
+      "E": "K-g",
+      "F": "(n+1)*P",
+      "Q": "w+F",
+      "zA": "ceil(h*w/E)",
+      "e": "zA*E-h*w",
+      "t": "z-zA",
+      "d0": "z-h",
+      "Rstar": "K-n*(A-1)"
+    }
+  },
+  "upperDependencies": [
+    {
+      "id": "strict-paper-upper",
+      "status": "inherited mathematical PAPER proof, not freshly complete independent/Lean audit",
+      "domain": "4<=a<=b<c<=(a-1)*(b-1)",
+      "commit": "bc1d81d8fc7d682cf829aa767a37f898dbeffad2",
+      "file": "Friedland/Workstreams/RECT-H3/2026-12-16/complete-rectangular-h3/PROOF.md",
+      "blob": "c417bef05942554261e183926dcbf85f7bf0e59d"
+    },
+    {
+      "id": "even-square-paper-upper",
+      "status": "inherited mathematical PAPER, all even a>=8 widths",
+      "commit": "bc1d81d8fc7d682cf829aa767a37f898dbeffad2",
+      "file": "Friedland/Research/2026-12-07/all-even-square-closure/PROOF.md",
+      "blob": "5a81d4f1c6a49d73b5668778cf39a07e58fdc14a"
+    },
+    {
+      "id": "odd-square-upper",
+      "status": "independent actual proof",
+      "commit": "1d3fedf33c90244df22d709b888f8077fff8e423",
+      "checkpoint": "0168",
+      "sources": [
+        "AOP-2-General-Odd-Square-Even-Width-Special-Polynomial-Ceiling.md",
+        "AOP-2-General-Odd-Square-Odd-Width-Polynomial-Floor-And-Special-Ceiling.md",
+        "AOP-2-A7-Odd-Square-Odd-Width-Special-Cross-Corollary.md"
+      ],
+      "condition": "s=(a-1)/2; b>=s+1+2*a*(s+1)^2 and 2*b+P>a*P^2; receiver b0=s or s+1 of matching parity; >=a*b0^2 donors. a7 odd single exact GF1009 witness independently replayed."
+    },
+    {
+      "id": "unbalanced",
+      "status": "prior elementary exact tangent rank",
+      "condition": "c>=ab-L, rank R*(ab+c-R) for ab-L<R<min(c,ab), otherwise expected; inclusive balanced endpoint c=ab-L-1 prior exact all-rank",
+      "source": "AOP-ThreeFactor-Min4To160-Scope-ProvenDispatch-AndActualResiduals.md section 1"
+    }
+  ],
+  "completeMin": [
+    {
+      "a": 4,
+      "commits": [
+        "cc7c1dcf7465f20d50f6fc8f201cde1713d44bdc",
+        "5e76a55cc5dee780cd5fd180d4adc70b01466b27"
+      ],
+      "source": "PROOFS/FOUR_AXIS_SQUARE_AND_UPPER_BOUNDARY.md; AUDIT-20261230-0040.md",
+      "level": "full mathematical classification"
+    },
+    {
+      "a": 5,
+      "commits": [
+        "d4686031ddfe1cca14109cf7568912b318bff14f",
+        "90f96d0ff554bd72874fef96d50e90bb3615c653"
+      ],
+      "sha256": "d3840499b70060244b9cff117b9a138c5e9a04741b077d9511c9c68cbf97ec5e",
+      "level": "full mathematical"
+    },
+    {
+      "a": 6,
+      "commits": [
+        "5fc9cd377bce5291646402cc1a737cf41025f2b4",
+        "a683a103386d53d3f7f6aace52e7658134bd211e"
+      ],
+      "level": "full mathematical"
+    },
+    {
+      "a": "a>=161",
+      "source": "AOP-ThreeFactor-MinAxis161-Integrated-Classification-Paper-DAG-20261230.md",
+      "sha256": "b3e0e5aa492afc816263b8a00c7947d37a10c10f2136f25d69f39e95ac9a716d",
+      "level": "independent lower+inherited FORTYEIGHT PAPER strict upper"
+    }
+  ],
+  "directPruning": [
+    {
+      "id": "short",
+      "status": "accepted true floor sufficient",
+      "source": "AOP-ThresholdFree-ShortThird-PairedPlane-Reservoir-Leakage-V3-20261230.md",
+      "sha256": "4f3e9361ebdac99f61f0b146713e788e33d130967f8cd2692da51f2b1e937e25",
+      "auditCommit": "e6461a0d232220efea3eb68813139a342f2be6db",
+      "conditions": [
+        "0<=tau=L-c<=P",
+        "r=floor(a*(2*b-tau)/4)",
+        "or sufficient D>a*tau*(2*P-tau)"
+      ],
+      "scope": "includes c=b tau=P, lower only"
+    },
+    {
+      "id": "charged",
+      "source": "AOP-Arbitrary-MinAxis-Signed-Charged-High-Floor-b24a-20261230.md",
+      "auditCommit": "5b7d4f44528a1845f2f890ccc618dc26e6851b21",
+      "auditBlob": "818d98366da16dfacf3ee819144a5d12a2df2770",
+      "conditions": [
+        "a>=7",
+        "b>=24*a",
+        "b<c<(a-1)*(b-1)",
+        "fOld>=2",
+        "2*dOld<=b+P-2"
+      ]
+    },
+    {
+      "id": "high-f1",
+      "checkpoint": "0110",
+      "conditions": [
+        "a>=7",
+        "b>=5*(a-1)",
+        "r=(a-1)*(b-1)",
+        "c>=ceil(r*L/(L+1))"
+      ],
+      "scope": "literal fixed r"
+    },
+    {
+      "id": "wide",
+      "checkpoint": "0105/0106",
+      "auditCommit": "9be49c3d8b67abdd13312263b151df1b52055cf6",
+      "conditions": [
+        "a>=7",
+        "b>=400*a",
+        "tOld>=26",
+        "c<2*b"
+      ]
+    },
+    {
+      "id": "high-folded",
+      "checkpoint": "0116/0118",
+      "conditions": [
+        "a>=26",
+        "b>=a*a",
+        "Eold<=a*L/4"
+      ],
+      "scope": "exact earlier FOLDED branch gates retained; optional direct pruning"
+    },
+    {
+      "id": "early-hall",
+      "checkpoint": "0119",
+      "conditions": [
+        "a>=88",
+        "b>=a",
+        "10<=tOld",
+        "tOld^2<=a*b"
+      ],
+      "scope": "optional pruning"
+    },
+    {
+      "id": "primitive-filter",
+      "source": "AOP-Primitive-Bounded-Multidegree-Filter.md",
+      "commits": [
+        "eafe5f4096e77a48accf366e5955a9ec28f60356",
+        "b6c9ca34e9371b714357dc881f4e88d12a25fbb6"
+      ],
+      "conditions": [
+        "true ceiling at r+1 nonperfect",
+        "G=lcm(gcd(r,a),gcd(r,b),gcd(r,c))",
+        "no positive e with G|e, e+nu(e)+1<= (r+1)*D-V, nu(e) least j:j*(j+1)/2>=e, and for each x=a,b,c some 0<=u<=D-x with r*u==e mod x"
+      ],
+      "scope": "conditional actual upper, no rank scan"
+    }
+  ],
+  "integerTerminal": [
+    {
+      "id": "h0",
+      "source": "AOP-2-Arbitrary-FirstAxis-IntegerLeftDegree-CoefficientSpace-Actual-FullTransfer.md",
+      "conditions": [
+        "h=0",
+        "K>=g",
+        "b_or>=n",
+        "b_or,c_or<=r",
+        "c_or>=A*K if K>n*(d+1)"
+      ],
+      "scope": "exact coefficient theorem"
+    },
+    {
+      "id": "roundedBig",
+      "sources": [
+        "AOP-2-TypedBase-ExactRoundedRatio-Reduction-ApproachingIntegerDensity.md",
+        "AOP-2-N2-TypedPole-BaseLiteralFill-DenseResidual-RoundedIntegerSeam.md",
+        "AOP-2-GeneralLeftDensity-LowChunks-TypedAndRadoMultibase-NoHalfAxisGate.md"
+      ],
+      "checkpoints": "0468/0480",
+      "conditions": [
+        "n>=2,A>=2",
+        "h>0,E>= (n+1)*(d+1),z>ceil((n-1)/(d+1))",
+        "x=Q/E,y=z/h>=x",
+        "min(x,y)>=kstar+1",
+        "(x+2)*K<=A*f"
+      ],
+      "rule": "kstar=ceil(P/(d+1)), max(2,kstar) for n2; if x integer k=x-1 else k=floor(x) when y-floor(x)>=1, otherwise floor(x)-1. Residual both row favorable or both ratios in(1,2)."
+    },
+    {
+      "id": "bounded-h",
+      "sources": [
+        "AOP-2-BoundedIntegerApproach-InternalReserveBulkClusters-And-ColoredTail-ActualFloor.md",
+        "AOP-2-BoundedInteger-Tail-MultipleLiteralColors-DFReduced-ExactHall.md",
+        "AOP-2-BoundedInteger-ReserveFlow-AllTailPacketsExcluded-NoPREExpansion.md"
+      ],
+      "checkpoints": "0478 and latest root PASS both differential sources",
+      "conditions": [
+        "1<=h<=H0 fixed; K bounded; c_or>=2K; ratio n/A<n-1",
+        "exact planner new T0,Dded,Ntail,q, flow capacities and r-w>=(2d+2)K"
+      ],
+      "formula": "AOP-2-BoundedInteger-SharpTail-Flow-ExplicitUniformThreshold-Arithmetic.md",
+      "compiler": "boundedH(global V5, conditional audited arithmetic)"
+    },
+    {
+      "id": "both-negative-int",
+      "sources": [
+        "AOP-2-BothNegativeIntegerOffsets-ActualMultigridCornerExtension-FiniteSeedReduction.md",
+        "AOP-2-BothNegativeIntegerOffsets-StrictLeadingRoom-DefectDescent-SeedlessEventualFloor.md",
+        "AOP-2-ZeroLeadingIntegerOffsets-ProtectedColumn-OldCoreBilinearDefectDescent.md",
+        "AOP-2-ZeroLeadingExtremeIntegerOffsets-ActualDualOldTilt-MatchedCrossCollateral-AllT.md"
+      ],
+      "checkpoints": "0498/0505/0509 PASS",
+      "conditions": [
+        "r=t*b_or-s=A*c_or-s',s,s'>0,t,A>=2",
+        "M=t*s+A*s'-A*t*P>=0",
+        "compatible affine residue, exact Dgrid minimal and source base width j=1 or3",
+        "initial defect descends by>=1 per increment"
+      ],
+      "formula": "AOP-ThreeFactor-ExplicitSquare-And-IntegerTerminal-Threshold-Compiler.md",
+      "compiler": "bothNegativeBound(global V5, affine M in[0,a] exact eventual floor range, optional inherited PAPER defect bound)",
+      "status": "rank accepted; finite compressor differential pending"
+    }
+  ],
+  "halfTerminal": [
+    {
+      "id": "n3-positive-dual-arrow",
+      "source": [
+        "AOP-2-HalfNearSquare-PositiveBoundedF-SelectedLabelDominance-DualArrow-ActualLiteralShift.md",
+        "AOP-2-HalfNearSquare-DualArrow-ChainPacking-NoPerChainRoundingLoss-Addendum.md"
+      ],
+      "status": "root PASS both source+addendum",
+      "scope": "n>=3,A>=n+1, bounded f>0,d0>0,Delta linear; near-square odd special rho=1 q>=1",
+      "conditions": [
+        "K>Af,e0=d0>=2,h/e0>=3",
+        "e0*E>=(h+e0)*(C+F),C=g+f",
+        "(A-n)*(n+1)*(h-e0)>=C*e0"
+      ],
+      "compiler": "half compiler n>=3 positive branch"
+    },
+    {
+      "id": "n3-negative",
+      "sources": [
+        "AOP-2-HalfDensity-NegativeF-WeightedTripleRawTwoPole-RobustLowMomentRank-Candidate.md",
+        "AOP-2-HalfDensity-NegativeF-AllBoundedOffsets-ActualLiteralStrata-JointFullRank-Nge3-Candidate.md"
+      ],
+      "status": "parent PASS full second source; first only partial",
+      "scope": "n>=3,rho>2,f<0 bounded all d0",
+      "formula": "AOP-ThreeFactor-HalfTerminal-ExplicitFiniteGates-N3Negative-N1-N2Tiny-And-Positive.md section A; differential table §§A",
+      "compiler": "half compiler n>=3 negative"
+    },
+    {
+      "id": "clustered-f0-and-s<=g",
+      "sources": [
+        "AOP-2-HalfDensity-FZero-HeterogeneousLowReserve-Clustering-OnePole-Moment-ActualLiteral-Candidate.md",
+        "AOP-2-HalfDensity-NegativeF-SharedTripleShortBlocks-HeterogeneousReserve-OnePole-Candidate.md",
+        "AOP-2-HalfDensity-NegativeF-ClusterLocalMonomialRoots-FullN2Scope-Addendum.md",
+        "AOP-2-HalfDensity-NegativeF-SmallReserve-DonorSpecificLowHoles-TwoScale-Candidate.md",
+        "AOP-2-HalfDensity-NegativeF-AllReserveConsumed-Sg-Boundary-Addendum.md"
+      ],
+      "checkpoints": "0478/0484/0488/0489",
+      "conditions": [
+        "t>=3P,E>=F,h(n+1)>=3E (extra exact rate guard)",
+        "Dh=ceil(h*(g-s)/E),w>= (g-s)*(Dh+2) for large cluster",
+        "small Dh capacity g-s<=n*(A-n-1), exact Hall m0-2sDh>=2n+1 and (g-s)m0-sDh>=Dh*(g-s)*(Dh-1)",
+        "s=g Dh0 boundary no omissions"
+      ],
+      "compiler": "half compiler clustered"
+    },
+    {
+      "id": "n2-positive",
+      "sources": [
+        "AOP-2-HalfDensity-N2-AllPositiveBoundedF-TwoExpandingPoles-HermiteActualPseudoSpare-Candidate.md",
+        "AOP-2-HalfDensity-AllPositiveBoundedF-TwoPole-BaselineDualStrata-ActualMissingIncidence-Candidate.md"
+      ],
+      "checkpoints": "0514/0515",
+      "scope": "n2,A>=6,rho>2,bounded f>0",
+      "formula": "AOP-ThreeFactor-HalfTerminal-N2-Positive-Opposite-LargeRoom-ExplicitFiniteGates.md §1",
+      "compiler": "half compiler n2 positive"
+    },
+    {
+      "id": "n2-opposite",
+      "sources": [
+        "AOP-2-HalfDensity-N2-OppositeNegative-WeightedHermiteExpandingTwoPole-FullRank-Candidate.md",
+        "AOP-2-N2-TwoLabel-Literal-IndependentDomains-GenericAllCounts-MinRank-Lemma.md"
+      ],
+      "status": "root PASS",
+      "scope": "n2,rho>2,f<0,d0<0",
+      "formula": "AOP-ThreeFactor-HalfTerminal-N2-Positive-Opposite-LargeRoom-ExplicitFiniteGates.md §2",
+      "compiler": "half compiler n2 opposite"
+    },
+    {
+      "id": "n2-large-room",
+      "sources": [
+        "AOP-2-HalfDensity-NegativeF-InternalBadLiteral-SharedBottom-WeightedPrefixCapture-Candidate.md",
+        "AOP-2-HalfDensity-NegativeF-InternalBadLiteral-TwoBandCycle-AllPerDonorCapacity-Candidate.md"
+      ],
+      "commit": "75c66124f2c38198ecb13d7e071887b8f9e5ea04",
+      "conditions": [
+        "v=s-g>0,d0>0",
+        "v>=F or Delta>=d0*(v+1)",
+        "if v<F exact G=w-1>=F,h/G>2, conflict slot cap in finite gate note"
+      ],
+      "compiler": "half compiler n2 large-room"
+    },
+    {
+      "id": "n2-tiny-zero",
+      "sources": [
+        "AOP-2-HalfDensity-N2-BothNegative-TinyRoom-OnePole-InternalDualSource-Strata-FullRank-Candidate.md"
+      ],
+      "commit": "fb606911c085368242fc9757f66ae888173888af",
+      "checkpoint": "0537",
+      "scope": "d0>0,0<v<F,Delta<d0(v+1), or d0=0,v>F; v=F perfect prior ceiling",
+      "formula": "AOP-ThreeFactor-HalfTerminal-ExplicitFiniteGates-N3Negative-N1-N2Tiny-And-Positive.md §E and differential §C",
+      "compiler": "half compiler n2 tiny-room / zero other"
+    },
+    {
+      "id": "n1-direct-boundary-opposite",
+      "sources": [
+        "AOP-2-HalfDensity-N1-SMinusOne-DisjointOmissionDualRows-ActualTiedLiteral-Candidate.md",
+        "AOP-2-HalfDensity-N1-NegativeAtLeastG-DirectMomentElimination-LiteralLineStrata-Candidate.md",
+        "AOP-2-HalfDensity-N1-OppositeNegative-SelectedLabelDominance-ArrowCycleActualRank.md"
+      ],
+      "status": "root PASS all",
+      "scope": "n1,A>=6,rho>2; f>=4-a charged; s=g-1 exact omission; s>=g d0>=0 direct; d0<0 opposite arrow",
+      "formula": "finite gate note §D and differential table",
+      "compiler": "half compiler n1 branches"
+    }
+  ],
+  "compactInterior": [
+    {
+      "id": "raw3",
+      "sources": [
+        "AOP-2-ThreePole-StructuredRawRelations-FullNearHalf-And-DeterminantSlotScalars.md",
+        "AOP-2-CyclicLiteral-PathPrefixHall-D1-And-SmallReserve-ContinuousExtension.md",
+        "AOP-2-ThreePole-CollidingActiveChannel-PseudoSpare-N3-FullNearHalf.md",
+        "AOP-2-N2-ThreePole-DenseRelationDonorBasis-ExpandingPolePseudoSpare-FullNearHalf.md",
+        "AOP-2-A2-LinkedRaw-GenericHighKernelBundle-FixedIdealMoment-ActualLiteralCoupling.md"
+      ],
+      "checkpoints": "0452/0454/0455/0466/0474",
+      "conditions": [
+        "actual width3 active cone h<=zA-1,E<=w; h^2+zA^2<=3h*zA, h^2+(zA-1)^2<=3h*(zA-1), E^2+w^2<=3Ew",
+        "f>0, t>=P (n2 t>=2P), A2 t>P and grouped",
+        "raw Af>=2K full; K<=Af<2K requires H=2K-Af,3E-H>=w,ceil(load)<=2A-2; 0<Af<K needs (A-2)f>=3g,ceil(load)<=2A-3; special A2 own linked conditions"
+      ],
+      "compiler": "interval compiler raw3; exact conditional branches audited still pending"
+    },
+    {
+      "id": "full-width",
+      "sources": [
+        "AOP-2-NPole-CollidingActiveChannel-WidthN-ContinuousUpperComplements.md",
+        "AOP-2-PairedPolynomial-GlobalScalarERows-ActualQuotientGrassmannDominance-And-ManyPoles.md",
+        "AOP-2-PairedPolynomial-LiteralGrassmann-AllPoleCounts-ContinuousIntervals.md"
+      ],
+      "checkpoint": "0458",
+      "conditions": [
+        "3<=L<=n (L=n pseudo-spare; L<n genuine spare)",
+        "(L-1)*K<=A*f",
+        "active width L cones",
+        "t>=P,d>=1; A2 L<=n-1 grouped"
+      ],
+      "primary": "GLS arXiv:2212.09794 Proposition3.18 + pinned width3 formal source the-omega-institute/trureturing f5a925080b2b5ea21072ebddf2b08b5323cb09dc",
+      "compiler": "fullWidth"
+    },
+    {
+      "id": "n2-full-width",
+      "sources": [
+        "AOP-2-N2-ThreePole-DenseRelationDonorBasis-ExpandingPolePseudoSpare-FullNearHalf.md",
+        "AOP-2-N2-ArbitraryWidth-PairSupportQuotient-SparseDoubleCollision-AllLambdaAboveThreeHalves.md"
+      ],
+      "checkpoint": "0464/0466",
+      "conditions": [
+        "L>=3 full raw stack and cone",
+        "0<L*h-(zA-1)<3*h/2,zA>(L-2)*h",
+        "actual pair-support degree1 donor bases and double collisions, t>=2P safe"
+      ],
+      "compiler": "fullWidth n2 exact rooted source (finite gate audit still pending)",
+      "commit": "3336ab867d1ab72e947a5d0721571403f8e2ff73",
+      "audit": "AOP/Research/2026-12-29/Checkpoints/0464/AOP-N2-ArbitraryWidth-PairSupport-AllLambdaAboveThreeHalves-Independent-Root-Audit.md"
+    },
+    {
+      "id": "typed",
+      "sources": [
+        "AOP-2-GeneralLeftDensity-LowChunks-TypedAndRadoMultibase-NoHalfAxisGate.md",
+        "AOP-2-PairedPolynomial-TypedBaseRationalPoleBasis-UnboundedDonorRatio.md"
+      ],
+      "checkpoint": "0374/0458",
+      "conditions": [
+        "n>=3,k>=ceil(P/(d+1)),p=3",
+        "(k+2)K<=A*f",
+        "z0=z-kh>0,q0=Q-kE>0; width3 sorted cone pairs (h,z0),(E,q0)",
+        "E>=(n+1)(d+1),z>ceil((n-1)/(d+1))"
+      ],
+      "compiler": "typed"
+    },
+    {
+      "id": "A2-grouped",
+      "source": "AOP-2-A2-ConstantD0-Literal-GroupedBaseAndDisjointResidualRepair.md",
+      "checkpoint": "0468",
+      "conditions": [
+        "A=2,t>P",
+        "exact G residual inequalities",
+        "E>=Rbound+s0*Creq,h-G>=Creq,E/(s0*P)-G>=Creq"
+      ],
+      "formula": "compact interval compiler plan §5",
+      "compiler": "groupedGate"
+    },
+    {
+      "id": "A2-base",
+      "source": "AOP-2-A2-ConstantD0-Literal-GroupedBaseAndDisjointResidualRepair.md §6",
+      "conditions": [
+        "stack (n-1)K<=2f",
+        "one moment-only base donor per H",
+        "width n-1 residual cones (h,zA-h),(E,w-E), first-deletion",
+        "t>P grouped"
+      ],
+      "compiler": "a2Base"
+    },
+    {
+      "id": "A2-below",
+      "source": "AOP-2-GeneralLeftDensity-LowChunks-TypedAndRadoMultibase-NoHalfAxisGate.md §3",
+      "conditions": [
+        "k=n-1,p=3,stack",
+        "z0=z-kh<h,T=w-kE<E,positive",
+        "D=z0E-hT=hF+Delta>=0,E-T>=F",
+        "m0=ceil(D/(E-T))<z0,width3 cone (h-m0,z0-m0),(E,T)"
+      ],
+      "compiler": "a2Below"
+    },
+    {
+      "id": "A2-seam",
+      "sources": [
+        "AOP-2-GeneralLeftDensity-LowChunks-TypedAndRadoMultibase-NoHalfAxisGate.md §4",
+        "AOP-2-OneBase-Rado-RestrictedZeroThird-NearSquare-ExactLambdaTwoSeam.md"
+      ],
+      "conditions": [
+        "k=n-1,stack",
+        "E>=F,z0,T>0,D>=0,m0=ceil(D/E)<z0",
+        "min(E,T)>|E-T|,Lmin=min(h,z0-m0),Diff=|h-z0|+m0, Lmin-1>=(m0+1)Diff"
+      ],
+      "compiler": "a2Seam"
+    },
+    {
+      "id": "A2-above",
+      "sources": [
+        "AOP-2-GeneralLeftDensity-LowChunks-TypedAndRadoMultibase-NoHalfAxisGate.md §4",
+        "AOP-2-OneBase-LiteralQuotient-PureRows-ExplicitWidthThreeWitness-ContinuousLambdaTwoThree.md"
+      ],
+      "conditions": [
+        "k=n-1,stack,delta=F-k(n+1)(d+1)",
+        "kE<=Q-delta",
+        "h<z0<2h,E<q0<2E,q0-E>=3delta"
+      ],
+      "compiler": "a2Above"
+    }
+  ],
+  "executables": {
+    "half": "AOP-Half-Affine-Finite-Gate-Exact-Rational-Compiler-V2.js",
+    "interval": "AOP-ThreeFactor-Compact-Interior-Rational-Interval-Compiler-V3.js",
+    "global": "AOP-ThreeFactor-Global-Explicit-Candidate-B-Compiler-V5-IntegerOffsetOptimized.js",
+    "usage": "concatenate files in order, evaluate globalCandidate(a). BigInt rational arithmetic. Candidate arithmetic gates await complete root differential audit. DO NOT publish output as accepted finite classification."
+  },
+  "residual": "for each fixed min7..160 use certified eventual B_a only after all compilers audited. Conservative finite proof obligations sorted a<=b<B_a,b<=c<=(a-1)*(b-1), remove all actual accepted applicable gates and prior perfect/primitive filters; upper strict inherited paper. Exact gate-complement predicate is not a list of defective or truly unproved formats. min3 separate geometry lane."
+}

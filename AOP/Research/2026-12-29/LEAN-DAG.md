@@ -238,3 +238,6 @@ Complete actual upper given exact mixed slot allocation (pairs-only sufficient i
 
 ### 0616 — One-spare actual residual sign theorem, compact and moving upper
 Fixed m>=2, actual a>=m+1 (one spare), compact m<x<2m, exact modular same-sign and global actual-label Hall. Hence compact (2,2a−2) for fixed a plus moving 2m from below; supersedes 0611 larger spare gate and Galvin use. Above finite upper endpoint and x→∞ unresolved. No Lean.
+
+### 0617 — Sharper odd-square actual cutoff and separately preserved compiler candidate
+Actual odd-square upper uses receiver tangent quotient, e.g. a7 b even>=72, odd>=85, exact perfect boundary. Candidate rational V6 compiler and source ledger saved separately, a=7 independent arithmetic smoke only (not accepted numerical global B or finite classification). No Lean.
