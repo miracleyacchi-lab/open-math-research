@@ -1,0 +1,8 @@
+import QRGroupLeaderUnitV2_2039
+open RectangularH3.FBOriginalV24
+#check @qrActualAssignedOrdUnit2039
+#print axioms qrActualAssignedOrdUnit2039
+#check @qrActualLeaderColumn2039
+#print axioms qrActualLeaderColumn2039
+#check @qrActualLeaderLastUnit2039
+#print axioms qrActualLeaderLastUnit2039

@@ -1,0 +1,8 @@
+import QRDistinctGroupLocalWitnessV2_2039
+open RectangularH3.FAOriginalQR2039
+#check @qrLocalGroupTargetRead2039
+#print axioms qrLocalGroupTargetRead2039
+#check @qrLocalGroupCorrRead2039
+#print axioms qrLocalGroupCorrRead2039
+#check @qrDistinctGroupLocalWitness2039
+#print axioms qrDistinctGroupLocalWitness2039

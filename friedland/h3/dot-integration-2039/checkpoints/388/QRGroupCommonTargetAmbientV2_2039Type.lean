@@ -1,0 +1,6 @@
+import QRGroupCommonTargetAmbientV2_2039
+open RectangularH3.FBOriginalV24
+#check @qrTargetSpanEval2039
+#print axioms qrTargetSpanEval2039
+#check @qrGroupCommonTargetAmbient2039
+#print axioms qrGroupCommonTargetAmbient2039

@@ -1,0 +1,8 @@
+import QRGroupedActualSourceV2_2039
+open RectangularH3.FBOriginalV24
+#check @qrActualGroupFree_read2039
+#print axioms qrActualGroupFree_read2039
+#check @qrActualGroupPrivate_read2039
+#print axioms qrActualGroupPrivate_read2039
+#check @qrActualGroupOrdAssigned_read2039
+#print axioms qrActualGroupOrdAssigned_read2039

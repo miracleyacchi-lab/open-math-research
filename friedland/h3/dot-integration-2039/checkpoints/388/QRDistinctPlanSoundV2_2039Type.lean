@@ -1,0 +1,6 @@
+import QRDistinctPlanSoundV2_2039
+open RectangularH3.FAOriginalQR2039
+#check @qrGroupOutside_card2039
+#print axioms qrGroupOutside_card2039
+#check @qrDistinctPlanSound2039
+#print axioms qrDistinctPlanSound2039

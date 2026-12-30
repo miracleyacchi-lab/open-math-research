@@ -1,0 +1,8 @@
+import QRDistinctPlanEvidenceV3_2039
+open RectangularH3.FAOriginalQR2039
+#check @qrGroupPrivateEvidence2039
+#print axioms qrGroupPrivateEvidence2039
+#check @qrGroupEvidenceImpliesPlanOK2039
+#print axioms qrGroupEvidenceImpliesPlanOK2039
+#check @qrGroupEvidenceSound2039
+#print axioms qrGroupEvidenceSound2039

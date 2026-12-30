@@ -1,0 +1,118 @@
+{
+  "status": "Import-only source adaptation, no actual check",
+  "stages": [
+    {
+      "old": "QRDistinctGroupCorrection2039",
+      "module": "QRDistinctGroupCorrectionV2_2039",
+      "dependencies": {
+        "QRGroupedTargetLift2039": "QRGroupTargetProjV4_2039"
+      },
+      "theorems": [
+        "qrDistinctPrivDY_read2039",
+        "qrDistinctPrivDX_read2039",
+        "qrDistinctOrdDY_read2039",
+        "qrGroupCorrectionColumn_mem2039",
+        "qrDistinctPrivDY_unit2039",
+        "qrDistinctPrivDX_unit2039"
+      ],
+      "sha": "a72f9fcbd20f8a892255fea29117ef53de31e053155be9ca0fddcf8181c518ba",
+      "type_sha": "482b441b2b00ce323b4b1335a0d9962e8cdbc9ca0dc5c68828bcc34716b4dbb4"
+    },
+    {
+      "old": "QRGroupedActualSource2039",
+      "module": "QRGroupedActualSourceV2_2039",
+      "dependencies": {
+        "QRDistinctGroupCorrection2039": "QRDistinctGroupCorrectionV2_2039"
+      },
+      "theorems": [
+        "qrActualGroupFree_read2039",
+        "qrActualGroupPrivate_read2039",
+        "qrActualGroupOrdAssigned_read2039"
+      ],
+      "sha": "34ac113c5078f18119d414b173d5f49432bf2febc6b6e72c5959985edf12a315",
+      "type_sha": "bf8831e0bad9e323a6e2295271ee643c9ab20c87d3aecf1a969a715fcf7c2144"
+    },
+    {
+      "old": "QRGroupLeaderUnit2039",
+      "module": "QRGroupLeaderUnitV2_2039",
+      "dependencies": {
+        "QRGroupedActualSource2039": "QRGroupedActualSourceV2_2039"
+      },
+      "theorems": [
+        "qrActualAssignedOrdUnit2039",
+        "qrActualLeaderColumn2039",
+        "qrActualLeaderLastUnit2039"
+      ],
+      "sha": "14e64bd83edf34d65459125959e9318ee6369e10c4c92ad03dfd44110dae1b5b",
+      "type_sha": "a400ff7c27c77342e2676339ce057973838b4b5df2e280f0ecd2f8c35f3b0438"
+    },
+    {
+      "old": "QRGroupAvailableUnit2039",
+      "module": "QRGroupAvailableUnitV2_2039",
+      "dependencies": {
+        "QRGroupLeaderUnit2039": "QRGroupLeaderUnitV2_2039"
+      },
+      "theorems": [
+        "qrGroupAvailableUnit2039"
+      ],
+      "sha": "9afc28a00621a0456b2eacadae38dcbefb160a413c9401bf2b27a373ba006c15",
+      "type_sha": "bd14edd72b99e9b0d886f0bbeef44cdade43df33c96e1084b7fe1c09360062fe"
+    },
+    {
+      "old": "QRGroupCommonTargetAmbient2039",
+      "module": "QRGroupCommonTargetAmbientV2_2039",
+      "dependencies": {
+        "QRGroupedTargetLiftV3_2039": "QRGroupTargetProjV4_2039"
+      },
+      "theorems": [
+        "qrTargetSpanEval2039",
+        "qrGroupCommonTargetAmbient2039"
+      ],
+      "sha": "c5fc659c477a99ae3e796d2a8ad7c4e5dceb60feac2fcfa51326e103effce787",
+      "type_sha": "904fd3c1681227c0f9a72aa4f05f4d94871a64929984e328154e58476a618ee9"
+    },
+    {
+      "old": "QRDistinctGroupLocalWitness2039",
+      "module": "QRDistinctGroupLocalWitnessV2_2039",
+      "dependencies": {
+        "QRGroupCommonTargetAmbient2039": "QRGroupCommonTargetAmbientV2_2039",
+        "QRGroupedActualSource2039": "QRGroupedActualSourceV2_2039"
+      },
+      "theorems": [
+        "qrLocalGroupTargetRead2039",
+        "qrLocalGroupCorrRead2039",
+        "qrDistinctGroupLocalWitness2039"
+      ],
+      "sha": "abed88ff7b9269d691e268dd16afa4874de441432f98182a3f9d6edab71771d1",
+      "type_sha": "51b6dbb354f36ab6a7f7e1aa85d609efe08e84be8f2e4335c3dcf99f32160789"
+    },
+    {
+      "old": "QRDistinctPlanSound2039",
+      "module": "QRDistinctPlanSoundV2_2039",
+      "dependencies": {
+        "QRDistinctGroupLocalWitness2039": "QRDistinctGroupLocalWitnessV2_2039",
+        "QRGroupAvailableUnit2039": "QRGroupAvailableUnitV2_2039"
+      },
+      "theorems": [
+        "qrGroupOutside_card2039",
+        "qrDistinctPlanSound2039"
+      ],
+      "sha": "8428147d3bedf00eecc32098058ffe55e9f6b1ee55f0ca49b633df5265ca9245",
+      "type_sha": "821c9f61663fb9e16b55131b4939e8c6cc3324cdabc10deaa0961b3a6fbfc241"
+    },
+    {
+      "old": "QRDistinctPlanEvidenceV2_2039",
+      "module": "QRDistinctPlanEvidenceV3_2039",
+      "dependencies": {
+        "QRDistinctPlanSound2039": "QRDistinctPlanSoundV2_2039"
+      },
+      "theorems": [
+        "qrGroupPrivateEvidence2039",
+        "qrGroupEvidenceImpliesPlanOK2039",
+        "qrGroupEvidenceSound2039"
+      ],
+      "sha": "6292d900335663c9c55648de4e9b253ea186853850dcb8c146865d5bb2658bde",
+      "type_sha": "6e5068c83356f0645c251d9b678958881d5f6d4d6f94165cfd54b446abc39630"
+    }
+  ]
+}
