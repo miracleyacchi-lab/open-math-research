@@ -468,3 +468,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0669 d3ad54dd3171061690e6763c77636f5449d46161 22/22 exact; 0670
 ### 0670 — LANDMARK all viable specified low-P higher-hidden c=C−1 upper scalar overlap via actual asymmetric all-edge spares and global second-order; first intrinsic layer κ=0 actual exclusive cycle lower; growing selected macro axis linear deficit band with strict θ<2λ/(1+λ) corollary. No C−2 higher-hidden, u≥P−1 or whole AOP.
+
+- 0670 ee4907dda276d1c232e09d8477f516080ee41937 20/20 exact; 0671
+### 0671 — Zero-leading nonextreme protected stars one fewer actual corner block when A mod t∈{0,1}, all prior physical/dependency gates retained. No zero-leading faster descent or global cutoff.
