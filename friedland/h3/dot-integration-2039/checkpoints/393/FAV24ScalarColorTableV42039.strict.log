@@ -1,0 +1,68 @@
+FAV24ScalarColorTableV42039.lean:81:8: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => ↑⟨_a, ⋯⟩ = ↑i + j - a
+Error: Application type mismatch: The argument
+  shift._proof_1 i j
+has type
+  (↑i + j) % a < a
+but is expected to have type
+  _a < a
+in the application
+  ⟨_a, ⋯⟩
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+case isFalse
+a : ℕ
+i : Fin a
+j : ℕ
+hj : j < a
+h✝ : ¬↑i + j < a
+⊢ ↑⟨(↑i + j) % a, ⋯⟩ = ↑i + j - a
+FAV24ScalarColorTableV42039.lean:97:12: error: Tactic `split` failed: Could not split an `if` or `match` expression in the goal
+
+Hint: Use `set_option trace.split.failure true` to display additional diagnostic information
+
+case isTrue
+a : ℕ
+ha : 2 ≤ a
+i : Fin a
+h✝ : ↑i + 1 < a
+⊢ ↑i + 1 = ↑⟨↑i + 1, ⋯⟩
+FAV24ScalarColorTableV42039.lean:97:12: error: Tactic `split` failed: Could not split an `if` or `match` expression in the goal
+
+Hint: Use `set_option trace.split.failure true` to display additional diagnostic information
+
+case isFalse
+a : ℕ
+ha : 2 ≤ a
+i : Fin a
+h✝ : ¬↑i + 1 < a
+⊢ ↑i + 1 - a = ↑⟨0, ⋯⟩
+FAV24ScalarColorTableV42039.lean:135:41: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  f ≥ 0
+  0 ≤ e ≤ 2
+  d ≥ 0
+  c ≥ 0
+  c - d ≥ 1
+  b ≥ 2
+  a ≥ 4
+  a - b ≥ 3
+  a - b - f ≤ 0
+where
+ a := ↑F.a
+ b := ↑F.s
+ c := ↑(packet T F i g).color.size
+ d := ↑j
+ e := ↑(packet T F i g).color[↑⟨j, hj⟩]!
+ f := ↑(packet T F i g).color[j]!
+'RectangularH3.FA2039S.ScalarPacketTable2039.ColorTable.shiftRead2039' depends on axioms: [propext, sorryAx]
+'RectangularH3.FA2039S.ScalarPacketTable2039.ColorTable.alternateAway2039' depends on axioms: [propext,
+ sorryAx,
+ Quot.sound]
+'RectangularH3.FA2039S.ScalarPacketTable2039.ColorTable.Row.colorAway' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

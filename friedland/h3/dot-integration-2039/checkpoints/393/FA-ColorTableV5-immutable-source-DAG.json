@@ -1,0 +1,44 @@
+{
+  "status": "ColorBitsV3 strict/K/type actual PASS, ScalarColorTableV4 failed dependent mod rewrite/duplicate split/Fin-val index. V5 changes only these proof bodies, reuses exact V3 bits, unchanged ColorProbeV4 and ReceiverProbeV18. All new sources unverified, no actual row arithmetic evaluation.",
+  "modules": [
+    {
+      "old": "FAV24ScalarColorTableV42039.lean",
+      "oldSHA": "d87af93ffb969053cde7a9f8ac7719f34da664c2d1ec7898c578ec27a5b21a09",
+      "new": "FAV24ScalarColorTableV52039.lean",
+      "newSHA": "bc2bee9a6e5ad26a3c4e12af649051da7347388256b0577686528696bddeaf84",
+      "imports": [
+        "import FAV24ScalarPacketTableV22039",
+        "import FAV24ColorBitsV32039"
+      ]
+    },
+    {
+      "old": "FAV24ScalarColorCheckV42039.lean",
+      "oldSHA": "81eb886ba22e7d4e6c5d841c17f7714472a8e39e2c2bbc1d6a26f68a5f523d6c",
+      "new": "FAV24ScalarColorCheckV52039.lean",
+      "newSHA": "8c4f15c29ab7d4aa9081d170ba151da8dc85654600a981f62102e2d8d1cd50fe",
+      "imports": [
+        "import FAV24ScalarColorTableV52039"
+      ]
+    },
+    {
+      "old": "FAV24ScalarColorTableBridgeV192039.lean",
+      "oldSHA": "441cc7ea49bf1bc0fd7b9e961ecb571f986f3ac2697735a575d9cdb889cf122e",
+      "new": "FAV24ScalarColorTableBridgeV202039.lean",
+      "newSHA": "d9f63de2bdff863f66a791754d6496b78ac4bb0253c2acac1c356efd7d766b94",
+      "imports": [
+        "import FAV24ScalarColorTableV52039",
+        "import FAV24ScalarPacketTableBridgeV162039",
+        "import FAV24ColoredReceiverProbeV182039"
+      ]
+    },
+    {
+      "old": "FAScalarBool6Rows0000N001V42039.lean",
+      "oldSHA": "2b97a58fec1650c4f10f40db3866a030b19c7584919745084f39c4f676911760",
+      "new": "FAScalarBool6Rows0000N001V52039.lean",
+      "newSHA": "646a0d1bc26ff65ba9ebb14c29cef62ee9d87f047b3d14868249fc515e9513a8",
+      "imports": [
+        "import FAV24ScalarColorCheckV52039"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+colorIndicatorBits_read2039 : ∀ (v : ℕ → Bool) (n j : ℕ),
+  (colorIndicatorBits2039 v n).testBit j = if j < n then v j else false
+'RectangularH3.FA2039S.colorIndicatorBits_read2039' depends on axioms: [propext, Classical.choice, Quot.sound]
