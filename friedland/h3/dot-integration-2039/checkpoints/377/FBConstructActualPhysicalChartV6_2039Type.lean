@@ -1,0 +1,6 @@
+import FBConstructActualPhysicalChartV6_2039
+open RectangularH3.PaperPencil
+#check @FBActualCurveData.physical
+#print axioms FBActualCurveData.physical
+#check @fbActualOrbit_of_affineData2039
+#print axioms fbActualOrbit_of_affineData2039

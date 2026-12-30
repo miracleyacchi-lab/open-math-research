@@ -1,0 +1,1 @@
+Source-only exact split of original affine chart construction after actual MemV10. Polynomial expressions have explicit types as actual ChartDefsV5; affine coefficient evaluations and actual original physical chart kept in separate modules. ProducerV11 pending density; no actual proof acceptance or rank test.
