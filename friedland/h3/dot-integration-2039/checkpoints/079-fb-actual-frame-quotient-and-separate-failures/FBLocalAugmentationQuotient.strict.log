@@ -1,0 +1,11 @@
+FBLocalAugmentationQuotient.lean:31:4: error: Type mismatch: After simplification, term
+  h
+ has type
+  ∑ x, F e x * v n x = R n e
+but is expected to have type
+  ((fun n d => v n d) * Fᵀ) n e = R n e
+'RectangularH3.FBOriginalV24.augmented_to_actual_receiver_quotient' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FBOriginalV24.augmented_enlarge_corrections' depends on axioms: [propext, Classical.choice, Quot.sound]

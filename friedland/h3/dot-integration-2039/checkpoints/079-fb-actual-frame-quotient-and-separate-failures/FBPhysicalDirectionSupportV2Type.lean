@@ -1,0 +1,7 @@
+import FBPhysicalDirectionSupportV2
+#check @RectangularH3.FBOriginalV24.physSource_supported
+#check @RectangularH3.FBOriginalV24.physTarget_supported
+#check @RectangularH3.FBOriginalV24.physical_corrections_supported
+#print axioms RectangularH3.FBOriginalV24.physSource_supported
+#print axioms RectangularH3.FBOriginalV24.physTarget_supported
+#print axioms RectangularH3.FBOriginalV24.physical_corrections_supported

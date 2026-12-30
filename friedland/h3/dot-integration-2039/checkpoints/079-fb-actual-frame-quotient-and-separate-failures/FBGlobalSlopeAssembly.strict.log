@@ -1,0 +1,53 @@
+FBGlobalSlopeAssembly.lean:15:76: error: unexpected token 'omit'; expected 'lemma'
+FBGlobalSlopeAssembly.lean:39:5: error: unexpected token 'local'; expected '_' or identifier
+FBGlobalSlopeAssembly.lean:39:10: error: unexpected token ':'; expected 'add_aesop_rules', 'binder_predicate', 'builtin_cbv_simproc', 'builtin_dsimproc', 'builtin_simproc', 'cbv_simproc', 'def_eval_config_item', 'dsimproc', 'elab', 'elab_rules', 'grind_pattern', 'infix', 'infixl', 'infixr', 'instance', 'macro', 'macro_rules', 'notation', 'notation3', 'postfix', 'prefix', 'simproc', 'syntax' or 'unif_hint'
+FBGlobalSlopeAssembly.lean:43:27: error: unexpected token 'let'; expected 'add_aesop_rules', 'binder_predicate', 'builtin_cbv_simproc', 'builtin_dsimproc', 'builtin_simproc', 'cbv_simproc', 'def_eval_config_item', 'dsimproc', 'elab', 'elab_rules', 'grind_pattern', 'infix', 'infixl', 'infixr', 'instance', 'macro', 'macro_rules', 'notation', 'notation3', 'postfix', 'prefix', 'simproc', 'syntax' or 'unif_hint'
+FBGlobalSlopeAssembly.lean:63:75: error: unexpected token 'omit'; expected 'lemma'
+FBGlobalSlopeAssembly.lean:84:60: error: unsolved goals
+K : Type u_1
+O : Type u_4
+E : Type u_5
+inst✝³ : CommRing K
+M : Type u_7
+R : Type u_8
+F : Type u_9
+inst✝² : Fintype M
+inst✝¹ : Fintype R
+inst✝ : Fintype F
+rad radD : Matrix (M ⊕ R ⊕ F) O K
+F0 : Matrix E (M ⊕ R ⊕ F) K
+W : Matrix (M ⊕ R ⊕ F) R K
+s : Matrix E R K
+free : Matrix E F K
+res :
+  free * rad.submatrix (fun i => Sum.inr (Sum.inr i)) id + F0 * radD -
+      F0 * W * rad.submatrix (fun i => Sum.inr (Sum.inl i)) id =
+    -(s * rad.submatrix (fun i => Sum.inr (Sum.inl i)) id)
+G : Matrix E (M ⊕ R ⊕ F) K :=
+  fun e => Sum.elim (fun x => 0) (Sum.elim (fun r => s e r - (F0 * W) e r) fun f => free e f)
+e : E
+o : O
+⊢ ((fun e =>
+          Sum.elim (fun x => 0)
+            (Sum.elim
+              (fun r =>
+                s e r -
+                  (∑ a₁, F0 e (Sum.inl a₁) * W (Sum.inl a₁) r +
+                    (∑ a₁, F0 e (Sum.inr (Sum.inl a₁)) * W (Sum.inr (Sum.inl a₁)) r +
+                      ∑ a₂, F0 e (Sum.inr (Sum.inr a₂)) * W (Sum.inr (Sum.inr a₂)) r)))
+              fun f => free e f)) *
+        rad)
+      e o =
+    ∑ j,
+        (s e j -
+            (∑ a₁, F0 e (Sum.inl a₁) * W (Sum.inl a₁) j +
+              (∑ a₁, F0 e (Sum.inr (Sum.inl a₁)) * W (Sum.inr (Sum.inl a₁)) j +
+                ∑ a₂, F0 e (Sum.inr (Sum.inr a₂)) * W (Sum.inr (Sum.inr a₂)) j))) *
+          rad (Sum.inr (Sum.inl j)) o +
+      ∑ j, free e j * rad (Sum.inr (Sum.inr j)) o
+'RectangularH3.FBOriginalV24.physical_outer_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+FBGlobalSlopeAssembly.lean:95:14: error(lean.unknownIdentifier): Unknown constant `combine_physical_pair_solutions`
+'RectangularH3.FBOriginalV24.assemble_actual_quotient_slope' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

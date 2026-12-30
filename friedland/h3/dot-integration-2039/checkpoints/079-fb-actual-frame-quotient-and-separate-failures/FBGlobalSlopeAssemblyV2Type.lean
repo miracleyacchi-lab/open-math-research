@@ -1,0 +1,7 @@
+import FBGlobalSlopeAssemblyV2
+#check @RectangularH3.FBOriginalV24.physical_outer_supported
+#check @RectangularH3.FBOriginalV24.combine_physical_pair_solutions
+#check @RectangularH3.FBOriginalV24.assemble_actual_quotient_slope
+#print axioms RectangularH3.FBOriginalV24.physical_outer_supported
+#print axioms RectangularH3.FBOriginalV24.combine_physical_pair_solutions
+#print axioms RectangularH3.FBOriginalV24.assemble_actual_quotient_slope

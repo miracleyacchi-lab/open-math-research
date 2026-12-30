@@ -1,0 +1,3 @@
+import FBActualFrameQuotient
+#check @RectangularH3.FBOriginalV24.actual_frame_quotient
+#print axioms RectangularH3.FBOriginalV24.actual_frame_quotient

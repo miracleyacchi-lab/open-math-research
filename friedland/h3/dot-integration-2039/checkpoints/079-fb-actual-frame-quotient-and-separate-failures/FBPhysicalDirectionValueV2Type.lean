@@ -1,0 +1,5 @@
+import FBPhysicalDirectionValueV2
+#check @RectangularH3.FBOriginalV24.physOrdinaryDerivative_eval
+#check @RectangularH3.FBOriginalV24.physPrivateDerivative_eval
+#print axioms RectangularH3.FBOriginalV24.physOrdinaryDerivative_eval
+#print axioms RectangularH3.FBOriginalV24.physPrivateDerivative_eval

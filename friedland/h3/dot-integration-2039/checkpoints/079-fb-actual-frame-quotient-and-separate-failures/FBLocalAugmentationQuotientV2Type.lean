@@ -1,0 +1,5 @@
+import FBLocalAugmentationQuotientV2
+#check @RectangularH3.FBOriginalV24.augmented_to_actual_receiver_quotient
+#check @RectangularH3.FBOriginalV24.augmented_enlarge_corrections
+#print axioms RectangularH3.FBOriginalV24.augmented_to_actual_receiver_quotient
+#print axioms RectangularH3.FBOriginalV24.augmented_enlarge_corrections

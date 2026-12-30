@@ -1,0 +1,3 @@
+import FBPhysicalDirectionSumV2
+#check @RectangularH3.FBOriginalV24.physical_direction_value
+#print axioms RectangularH3.FBOriginalV24.physical_direction_value
