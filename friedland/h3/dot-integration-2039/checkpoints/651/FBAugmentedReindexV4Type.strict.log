@@ -1,0 +1,19 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o FBAugmentedReindexV4Type.olean FBAugmentedReindexV4Type.lean
+@RectangularH3.FBOriginalV24.product_reindex_actual : ∀ {K : Type u_1} {N : Type u_2} {U : Type u_3} {D : Type u_4}
+  {N' : Type u_5} {U' : Type u_6} {D' : Type u_7} [inst : CommRing K] [inst_1 : Fintype U] [inst_2 : Fintype U']
+  (r : N' ≃ N) (m : U' ≃ U) (c : D' ≃ D) (A : Matrix N U K) (B : Matrix U D K),
+  A.submatrix ⇑r ⇑m * B.submatrix ⇑m ⇑c = (A * B).submatrix ⇑r ⇑c
+@RectangularH3.FBOriginalV24.augmented_reindex_actual : ∀ {K : Type u_1} {N : Type u_2} {U : Type u_3} {P : Type u_4}
+  {D : Type u_5} {H : Type u_6} {N' : Type u_7} {U' : Type u_8} {P' : Type u_9} {D' : Type u_10} {H' : Type u_11}
+  [inst : CommRing K] [inst_1 : Fintype U] [inst_2 : Fintype P] [inst_3 : Fintype H] [inst_4 : Fintype U']
+  [inst_5 : Fintype P'] [inst_6 : Fintype H'] (n : N' ≃ N) (u : U' ≃ U) (p : P' ≃ P) (d : D' ≃ D) (h : H' ≃ H)
+  (A : Matrix N U K) (B : Matrix P D K) (C : H → Matrix N D K),
+  (∀ (R : Matrix N D K), ∃ X Y l, A * X + Y * B + ∑ i, l i • C i = R) →
+    ∀ (R : Matrix N' D' K),
+      ∃ X Y l, A.submatrix ⇑n ⇑u * X + Y * B.submatrix ⇑p ⇑d + ∑ i, l i • (C (h i)).submatrix ⇑n ⇑d = R
+@RectangularH3.FBOriginalV24.equiv_prescribed_label : ∀ {N : Type u_1} {N' : Type u_2} (e : N' ≃ N) (i : N') (v : N)
+  [DecidableEq N'], ∃ e', e' i = v
+'RectangularH3.FBOriginalV24.product_reindex_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.augmented_reindex_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.equiv_prescribed_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=0 elapsed_s=1.807 peak_rss_kib=2036628 proc_sample_kib=2021972 rusage_peak_kib=2036628 user_s=1.221 system_s=0.506
