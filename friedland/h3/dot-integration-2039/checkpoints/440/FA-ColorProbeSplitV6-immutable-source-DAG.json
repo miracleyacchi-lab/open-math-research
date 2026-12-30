@@ -1,0 +1,45 @@
+{
+  "status": "SOURCE ONLY V6. V5 strict failed actual support-defeq; no K/no acceptance. V6 explicit component-wise same physical source/q0/qs equality and actual support transport. No row checker evaluation. Pure original ColorTableV5, ColorCheckV5 accepted earlier.",
+  "modules": [
+    {
+      "module": "FAV24ColoredProbeGeometryV62039",
+      "SHA": "3c6a1e66232792f083da75407b6b16df5628ef6adf1e599a72c813d445a27757",
+      "imports": [
+        "import FAV24SymbolicChart2039",
+        "import FAV24ColorBitsV32039"
+      ]
+    },
+    {
+      "module": "FAV24ReceiverBlockLeadTransport2039",
+      "SHA": "b0fd4863aa666a782ef6c05fb22650b8207da6cbfc742fc31bc98f38e66d61d8",
+      "imports": [
+        "import FAV24GeneralPhysicalChart2039"
+      ]
+    },
+    {
+      "module": "FAV24ColoredProbeV62039",
+      "SHA": "f67cd4f5b6e3b9704f2b2c0b048fc17a84f45360039b000545147b28943ba297",
+      "imports": [
+        "import FAV24ColoredProbeGeometryV62039",
+        "import FAV24ReceiverBlockLeadTransport2039"
+      ]
+    },
+    {
+      "module": "FAV24ColoredReceiverProbeV202039",
+      "SHA": "792097f93a71328a37f1185cc9483a70cac1f6e7a26a0b9ef413df902bdb6745",
+      "imports": [
+        "import FAV24ColoredProbeV62039",
+        "import FAV24OwnerRawPlanV152039"
+      ]
+    },
+    {
+      "module": "FAV24ScalarColorTableBridgeV222039",
+      "SHA": "60272d4fdafb9f338ff4aede82a115efa2bc1410247c964fd1ab2b5b2fc08aa6",
+      "imports": [
+        "import FAV24ScalarColorTableV52039",
+        "import FAV24ScalarPacketTableBridgeV162039",
+        "import FAV24ColoredReceiverProbeV202039"
+      ]
+    }
+  ]
+}
