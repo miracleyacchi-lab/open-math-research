@@ -391,3 +391,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0365 d70e4522277681d444c481d63dd4a5f1ecce97ff 20/20 readback. 0366 independent actual signed residues all widths and top k1 beta.
 
 - 0366 0dcc5de837781ae561d325d195816692ad3bdd00 20/20 recovered exact, 8/8 SHA, no duplicate. 0367 full constant-density q source and combined d≥d0 candidate, companion/near integer arithmetic.
+
+- 0367 502ac22c0b88e263dbb3bc96ebe031846f077ce1 22/22 readback. 0368 FINAL all constant density q and all balanced last d≥d0 on three macro bases.
