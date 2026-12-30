@@ -487,3 +487,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0412 e4fba5ef7d516d2c4b8205deb6a3e0c8b8f991e8 20/20 exact; 0413 FINAL integrated unbounded small product except lone binary, master scope ledger.
 
 - 0413 a00b572774b44bcc30be4d9297cceb0b2f8668b9 18/18 exact; 0414 extreme relative seed and skew actual paired-radial candidate sources.
+
+- 0414 0fee547f6fdcaf4b4972fbc981083540339c870e 16/16 exact; 0415 FINAL tiny-high forest rank, central full lower candidate.
