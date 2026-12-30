@@ -1,0 +1,5 @@
+import QRLoss49FromOriginalMxV4_2039
+#check RectangularH3.PaperPencil.qrLiveLoss49AtActualPeak2039
+#check RectangularH3.PaperPencil.qrLoss49FromOriginalMx2039
+#print axioms RectangularH3.PaperPencil.qrLiveLoss49AtActualPeak2039
+#print axioms RectangularH3.PaperPencil.qrLoss49FromOriginalMx2039
