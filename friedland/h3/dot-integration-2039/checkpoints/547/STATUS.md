@@ -1,0 +1,1 @@
+SOURCE ONLY exact API correction from already accepted FBRadixProduct: packNat_inj pos v w hv hw eq requires both explicit vectors. No proof logic change, no actual test. PackedRectLiteral import-only and generator import-only current module. Merge with current exact post-stage DAG before actual compact check. No extraction/data.
