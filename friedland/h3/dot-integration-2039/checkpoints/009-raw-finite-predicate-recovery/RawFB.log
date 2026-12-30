@@ -1,0 +1,328 @@
+DEF RectangularH3.Charge101.accepts
+TYPE Nat -> Nat -> Nat -> Nat -> Prop
+VALUE fun (a : Nat) (b : Nat) (c : Nat) (r : Nat) => Exists.{1} Nat (fun (β : Nat) => Or (RectangularH3.Cells96.Layout96.Gate101 β b c a r) (RectangularH3.Cells96.Layout96.Cap102 β b c a r))
+
+DEF RectangularH3.Checked43.patch
+TYPE Nat -> Nat -> Nat -> Prop
+VALUE fun (a : Nat) (b : Nat) (c : Nat) => Or (And (LE.le.{0} Nat instLENat (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 4 (instOfNatNat 4)) a) b) (RectangularH3.Checked43.lowFour a b c)) (Or (And (RectangularH3.Reflection43.Width a b) (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) c (OfNat.ofNat.{0} Nat 6 (instOfNatNat 6))) (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) (RectangularH3.L a b)))) (Or (And (LE.le.{0} Nat instLENat (OfNat.ofNat.{0} Nat 220 (instOfNatNat 220)) a) (And (LE.le.{0} Nat instLENat (OfNat.ofNat.{0} Nat 480 (instOfNatNat 480)) b) (And (LE.le.{0} Nat instLENat b (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) (HSub.hSub.{0, 0, 0} Nat Nat Nat (instHSub.{0} Nat instSubNat) c (RectangularH3.L a b)))) (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) c (OfNat.ofNat.{0} Nat 135 (instOfNatNat 135))) (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) (RectangularH3.L a b)))))) (And (LE.le.{0} Nat instLENat (OfNat.ofNat.{0} Nat 480 (instOfNatNat 480)) a) (And (LE.le.{0} Nat instLENat b (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) a)) (And (LE.le.{0} Nat instLENat c (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) (RectangularH3.L a b))) (Or (Eq.{1} Nat (HMod.hMod.{0, 0, 0} Nat Nat Nat (instHMod.{0} Nat Nat.instMod) (RectangularH3.L a b) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2))) (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1))) (Or (Eq.{1} Nat (HMod.hMod.{0, 0, 0} Nat Nat Nat (instHMod.{0} Nat Nat.instMod) (RectangularH3.deficit a b c) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2))) (OfNat.ofNat.{0} Nat 0 (instOfNatNat 0))) (LE.le.{0} Nat instLENat (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) c (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (RectangularH3.deficit a b c) (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)))) (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (RectangularH3.expected a b c) (RectangularH3.L a b))))))))))
+
+DEF RectangularH3.Checked49.A
+TYPE RectangularH3.Backwards107.Scope
+VALUE fun (a : Nat) (b : Nat) (r : Nat) => And (RectangularH3.Checked49.sub RectangularH3.Checked48.A a b r) (LE.le.{0} Nat instLENat r (OfNat.ofNat.{0} Nat 1020 (instOfNatNat 1020)))
+
+DEF RectangularH3.Checked47.adapt
+TYPE Nat -> Nat -> Nat -> Nat -> Prop
+VALUE fun (a : Nat) (b : Nat) (c : Nat) (r : Nat) => have l : Nat := RectangularH3.L a b; have E : Nat := HSub.hSub.{0, 0, 0} Nat Nat Nat (instHSub.{0} Nat instSubNat) (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) a b) r; have n : Nat := HDiv.hDiv.{0, 0, 0} Nat Nat Nat (instHDiv.{0} Nat Nat.instDiv) r c; have p : Nat := Min.min.{0} Nat instMinNat n (HSub.hSub.{0, 0, 0} Nat Nat Nat (instHSub.{0} Nat instSubNat) a (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) n (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1))))); And (LE.le.{0} Nat instLENat (OfNat.ofNat.{0} Nat 3 (instOfNatNat 3)) c) (And (LE.le.{0} Nat instLENat (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) a) (And (LE.le.{0} Nat instLENat a b) (And (LE.le.{0} Nat instLENat (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) n) (And (LE.le.{0} Nat instLENat (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) n (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)))) a) (And (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) l (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) n)) (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) p (HSub.hSub.{0, 0, 0} Nat Nat Nat (instHSub.{0} Nat instSubNat) p (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)))) (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)))) (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) c E) (RectangularH3.V24Central.losses l E n c (HMod.hMod.{0, 0, 0} Nat Nat Nat (instHMod.{0} Nat Nat.instMod) r c))) (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) r l)))))))
+
+DEF RectangularH3.Checked49.remove
+TYPE RectangularH3.Backwards107.Scope -> RectangularH3.Backwards107.Scope
+VALUE fun (P : RectangularH3.Backwards107.Scope) (a : Nat) (b : Nat) (c : Nat) => And (P a b c) (Not (RectangularH3.Checked49.paid a b c))
+
+DEF RectangularH3.Checked43.fourth46
+TYPE RectangularH3.Backwards107.Scope
+VALUE fun (a : Nat) (b : Nat) (c : Nat) => And (RectangularH3.Checked43.fourth a b c) (Not (RectangularH3.Checked43.extra a b c))
+
+DEF RectangularH3.Backwards107.YearEnd.Q193
+TYPE RectangularH3.Backwards107.Scope
+VALUE RectangularH3.Backwards107.HardPhysicalRankKeyP71 RectangularH3.Backwards107.YearEnd.W193 RectangularH3.Backwards107.CurrentP71.hard
+
+DEF RectangularH3.Checked48.tightFourth
+TYPE RectangularH3.Backwards107.Scope
+VALUE fun (a : Nat) (b : Nat) (c : Nat) => And (RectangularH3.Checked48.remainFourth a b c) (Not (RectangularH3.Checked48.bank a b c))
+
+DEF RectangularH3.Checked60.B
+TYPE RectangularH3.Backwards107.Scope
+VALUE fun (a : Nat) (b : Nat) (r : Nat) => And (RectangularH3.Checked58.B a b r) (LE.le.{0} Nat instLENat r (OfNat.ofNat.{0} Nat 5556 (instOfNatNat 5556)))
+
+DEF RectangularH3.Checked58.B
+TYPE RectangularH3.Backwards107.Scope
+VALUE fun (a : Nat) (b : Nat) (r : Nat) => And (RectangularH3.Checked52.B a b r) (LE.le.{0} Nat instLENat r (OfNat.ofNat.{0} Nat 5603 (instOfNatNat 5603)))
+
+DEF RectangularH3.Checked51.paid
+TYPE Nat -> Nat -> Nat -> Prop
+VALUE fun (a : Nat) (b : Nat) (c : Nat) => Exists.{1} Nat (fun (n : Nat) => And (Eq.{1} Nat b (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) n (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)))) (Exists.{1} Nat (fun (j : Nat) => Exists.{1} Nat (fun (d : Nat) => Exists.{1} Nat (fun (x : Nat) => Exists.{1} Nat (fun (p : Nat) => Exists.{1} Nat (fun (X : Nat) => Exists.{1} Nat (fun (Y : Nat) => Exists.{1} Nat (fun (u : Nat) => Exists.{1} Nat (fun (v : Nat) => Exists.{1} Nat (fun (s : Nat) => Exists.{1} Nat (fun (t : Nat) => Exists.{1} Nat (fun (W : Nat) => Exists.{1} Nat (fun (Nw : Nat) => RectangularH3.Bank29.Fan49.cert51 a n c (RectangularH3.expected a b c) j d x p X Y u v s t W Nw))))))))))))))
+
+DEF RectangularH3.Checked51.B
+TYPE RectangularH3.Backwards107.Scope
+VALUE fun (a : Nat) (b : Nat) (r : Nat) => And (RectangularH3.Checked51.sub RectangularH3.Checked49.B a b r) (LE.le.{0} Nat instLENat r (OfNat.ofNat.{0} Nat 5851 (instOfNatNat 5851)))
+
+DEF RectangularH3.Checked42.fourthFinal
+TYPE RectangularH3.Backwards107.Scope
+VALUE fun (a : Nat) (b : Nat) (c : Nat) => And (RectangularH3.Checked42.fourthPlus a b c) (And (Not (RectangularH3.Checked42.sharedPay a b c)) (And (Not (And (RectangularH3.V24Central.Width4 a b c) (LE.le.{0} Nat instLENat c (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (RectangularH3.L a b) (OfNat.ofNat.{0} Nat 27 (instOfNatNat 27)))))) (Not (And (LE.le.{0} Nat instLENat (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 200 (instOfNatNat 200)) (HSub.hSub.{0, 0, 0} Nat Nat Nat (instHSub.{0} Nat instSubNat) a (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)))) (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 9 (instOfNatNat 9)) b)) (And (LE.le.{0} Nat instLENat (OfNat.ofNat.{0} Nat 4000 (instOfNatNat 4000)) b) (LE.le.{0} Nat instLENat (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 5 (instOfNatNat 5)) (HSub.hSub.{0, 0, 0} Nat Nat Nat (instHSub.{0} Nat instSubNat) c (RectangularH3.L a b))) (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) b)))))))
+
+DEF RectangularH3.Checked47.paid49
+TYPE RectangularH3.Backwards107.Scope
+VALUE fun (a : Nat) (b : Nat) (r : Nat) => And (LE.le.{0} Nat instLENat (OfNat.ofNat.{0} Nat 33 (instOfNatNat 33)) a) (And (LE.le.{0} Nat instLENat (OfNat.ofNat.{0} Nat 470 (instOfNatNat 470)) b) (And (LE.le.{0} Nat instLENat (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 10 (instOfNatNat 10)) a) b) (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 3 (instOfNatNat 3)) (HSub.hSub.{0, 0, 0} Nat Nat Nat (instHSub.{0} Nat instSubNat) (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) (HDiv.hDiv.{0, 0, 0} Nat Nat Nat (instHDiv.{0} Nat Nat.instDiv) r a)) b)) (OfNat.ofNat.{0} Nat 32 (instOfNatNat 32))) b)))
+
+DEF RectangularH3.Checked59Root.front
+TYPE Nat -> Nat -> Nat -> Prop
+VALUE fun (a : Nat) (b : Nat) (c : Nat) => And (LE.le.{0} Nat instLENat (OfNat.ofNat.{0} Nat 220 (instOfNatNat 220)) a) (And (LE.le.{0} Nat instLENat a b) (And (LE.le.{0} Nat instLENat b (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) a)) (And (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (RectangularH3.L a b) (OfNat.ofNat.{0} Nat 5 (instOfNatNat 5))) c) (And (LE.le.{0} Nat instLENat c (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (RectangularH3.L a b) (OfNat.ofNat.{0} Nat 8 (instOfNatNat 8)))) (And ((Eq.{1} Nat c (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (RectangularH3.L a b) (OfNat.ofNat.{0} Nat 5 (instOfNatNat 5)))) -> (Or (And (Eq.{1} Nat (HMod.hMod.{0, 0, 0} Nat Nat Nat (instHMod.{0} Nat Nat.instMod) b (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2))) (OfNat.ofNat.{0} Nat 0 (instOfNatNat 0))) (LE.le.{0} Nat instLENat (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 9 (instOfNatNat 9)) a) (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 8 (instOfNatNat 8)) b))) (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 3 (instOfNatNat 3)) a) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2))) (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) b)))) (And ((Eq.{1} Nat c (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (RectangularH3.L a b) (OfNat.ofNat.{0} Nat 6 (instOfNatNat 6)))) -> (And (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) b (OfNat.ofNat.{0} Nat 6 (instOfNatNat 6))) (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) a)) (Or (Eq.{1} Nat (HMod.hMod.{0, 0, 0} Nat Nat Nat (instHMod.{0} Nat Nat.instMod) b (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2))) (OfNat.ofNat.{0} Nat 0 (instOfNatNat 0))) (LE.le.{0} Nat instLENat (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 7 (instOfNatNat 7)) a) (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 6 (instOfNatNat 6)) b))))) (And ((Eq.{1} Nat c (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (RectangularH3.L a b) (OfNat.ofNat.{0} Nat 7 (instOfNatNat 7)))) -> (Or (Eq.{1} Nat (HMod.hMod.{0, 0, 0} Nat Nat Nat (instHMod.{0} Nat Nat.instMod) b (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2))) (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1))) (Or (LT.lt.{0} Nat instLTNat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 3 (instOfNatNat 3)) b) (OfNat.ofNat.{0} Nat 8 (instOfNatNat 8))) (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 4 (instOfNatNat 4)) a)) (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 20 (instOfNatNat 20)) a) (OfNat.ofNat.{0} Nat 30 (instOfNatNat 30))) (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 13 (instOfNatNat 13)) b))))) ((Eq.{1} Nat c (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (RectangularH3.L a b) (OfNat.ofNat.{0} Nat 8 (instOfNatNat 8)))) -> (And (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) a (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2))) b) (Or (Eq.{1} Nat (HMod.hMod.{0, 0, 0} Nat Nat Nat (instHMod.{0} Nat Nat.instMod) b (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2))) (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1))) (And (LE.le.{0} Nat instLENat (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 5 (instOfNatNat 5)) a) (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 4 (instOfNatNat 4)) b)) (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 36 (instOfNatNat 36)) a) (OfNat.ofNat.{0} Nat 90 (instOfNatNat 90))) (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 29 (instOfNatNat 29)) b)))))))))))))
+
+DEF RectangularH3.Charge101.unmetBox
+TYPE RectangularH3.Backwards107.Scope -> RectangularH3.Backwards107.Scope
+VALUE fun (P : RectangularH3.Backwards107.Scope) (a : Nat) (b : Nat) (r : Nat) => And (P a b r) (Not (RectangularH3.Charge101.accepts a b (RectangularH3.Backwards107.smallRankHigh0225 a b r) r))
+
+DEF RectangularH3.Checked48.A
+TYPE RectangularH3.Backwards107.Scope
+VALUE fun (a : Nat) (b : Nat) (r : Nat) => And (RectangularH3.Checked48.narrow RectangularH3.Checked47.A a b r) (LE.le.{0} Nat instLENat r (OfNat.ofNat.{0} Nat 1032 (instOfNatNat 1032)))
+
+DEF RectangularH3.Unified93.fb
+TYPE RectangularH3.Backwards107.Scope
+VALUE RectangularH3.Unified93.boxes RectangularH3.Batch64.boxB
+
+DEF RectangularH3.Checked52.A
+TYPE RectangularH3.Backwards107.Scope
+VALUE fun (a : Nat) (b : Nat) (r : Nat) => And (RectangularH3.Checked52.sub RectangularH3.Checked51.A a b r) (LE.le.{0} Nat instLENat r (OfNat.ofNat.{0} Nat 1004 (instOfNatNat 1004)))
+
+DEF RectangularH3.Checked42.sharedPay
+TYPE Nat -> Nat -> Nat -> Prop
+VALUE fun (a : Nat) (b : Nat) (c : Nat) => Or (RectangularH3.V24Central.paidSmall40 a b c) (RectangularH3.H3Split28.Ready a b c)
+
+DEF RectangularH3.Checked41.finalFourth
+TYPE RectangularH3.Backwards107.Scope
+VALUE fun (a : Nat) (b : Nat) (c : Nat) => And (RectangularH3.Checked41.fourth a b c) (Not (RectangularH3.Checked41.center a b c))
+
+DEF RectangularH3.Backwards107.YearEnd.Box193
+TYPE (Nat -> Nat -> Nat -> Prop) -> Prop
+VALUE fun (B : Nat -> Nat -> Nat -> Prop) => forall (a : Nat) (b : Nat) (r : Nat), (B a b r) -> (RectangularH3.Backwards107.literalFiniteWindow0031 a b r) -> (RectangularH3.Backwards107.YearEnd.Q193 a b r) -> ((LE.le.{0} Nat instLENat (Nat.gcd a r) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2))) -> (Not (RectangularH3.Backwards107.mixedCollisionShortHit1225 a b (RectangularH3.Backwards107.smallRankHigh0225 a b r)))) -> (Not (RectangularH3.Backwards107.rosterOneMarkedHit0031 a b (RectangularH3.Backwards107.smallRankHigh0225 a b r))) -> (Not (RectangularH3.Backwards107.rosterEitherMarkedHit1007 a b (RectangularH3.Backwards107.smallRankHigh0225 a b r))) -> (Not (RectangularH3.Backwards107.rosterAnyMarkLongHit1019 a b (RectangularH3.Backwards107.smallRankHigh0225 a b r))) -> (RectangularH3.GridSpan a b (RectangularH3.Backwards107.smallRankHigh0225 a b r) r)
+
+DEF RectangularH3.Checked48.tightSecond
+TYPE RectangularH3.Backwards107.Scope
+VALUE fun (a : Nat) (b : Nat) (c : Nat) => And (RectangularH3.Checked48.remainSecond a b c) (Not (RectangularH3.Checked48.physical a b c))
+
+DEF RectangularH3.Checked47.B
+TYPE RectangularH3.Backwards107.Scope
+VALUE RectangularH3.Checked47.restrict (RectangularH3.Checked42.remainder (fun (a : Nat) (b : Nat) (r : Nat) => And (LE.le.{0} Nat instLENat (OfNat.ofNat.{0} Nat 25 (instOfNatNat 25)) a) (And (LE.le.{0} Nat instLENat a (OfNat.ofNat.{0} Nat 47 (instOfNatNat 47))) (And (LT.lt.{0} Nat instLTNat b (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 4 (instOfNatNat 4)) a)) (And (LE.le.{0} Nat instLENat b (OfNat.ofNat.{0} Nat 187 (instOfNatNat 187))) (LE.le.{0} Nat instLENat r (OfNat.ofNat.{0} Nat 8227 (instOfNatNat 8227)))))))) (OfNat.ofNat.{0} Nat 6275 (instOfNatNat 6275))
+
+DEF RectangularH3.Charge90.unmetBox
+TYPE RectangularH3.Backwards107.Scope -> RectangularH3.Backwards107.Scope
+VALUE fun (P : RectangularH3.Backwards107.Scope) (a : Nat) (b : Nat) (r : Nat) => And (P a b r) (Not (RectangularH3.Charge90.passes a b (RectangularH3.Backwards107.smallRankHigh0225 a b r) r))
+
+DEF RectangularH3.Checked41.second
+TYPE RectangularH3.Backwards107.Scope
+VALUE fun (a : Nat) (b : Nat) (c : Nat) => And (RectangularH3.Backwards107.YearEnd.W193 a b c) (RectangularH3.U2Sector40.residual40 a b c)
+
+DEF RectangularH3.Checked47.left2
+TYPE RectangularH3.Backwards107.Scope
+VALUE fun (a : Nat) (b : Nat) (c : Nat) => And (RectangularH3.Checked43.second a b c) (And (Not (RectangularH3.U2Sector40.unitCovered47 a b c)) (Not (RectangularH3.U2Sector40.dedicatedCovered47 a b c)))
+
+DEF RectangularH3.Checked43.fourth
+TYPE RectangularH3.Backwards107.Scope
+VALUE fun (a : Nat) (b : Nat) (c : Nat) => And (RectangularH3.Checked42.fourthFinal a b c) (And (LT.lt.{0} Nat instLTNat (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 3 (instOfNatNat 3)) (RectangularH3.L a b)) (HPow.hPow.{0, 0, 0} Nat Nat Nat (instHPow.{0, 0} Nat Nat (NPow.toPow.{0} Nat (Monoid.toNPow.{0} Nat Nat.instMonoid))) a (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)))) (Not (RectangularH3.Checked43.patch a b c)))
+
+DEF RectangularH3.Checked47.C
+TYPE RectangularH3.Backwards107.Scope
+VALUE RectangularH3.Checked47.restrict (RectangularH3.Checked42.remainder RectangularH3.Checked43.lastC47) (OfNat.ofNat.{0} Nat 20620 (instOfNatNat 20620))
+
+DEF RectangularH3.Checked47.left4
+TYPE RectangularH3.Backwards107.Scope
+VALUE fun (a : Nat) (b : Nat) (c : Nat) => And (RectangularH3.Checked43.fourth47 a b c) (Not (RectangularH3.Checked47.threeWays a b c))
+
+DEF RectangularH3.Checked43.lowFour
+TYPE Nat -> Nat -> Nat -> Prop
+VALUE fun (a : Nat) (b : Nat) (c : Nat) => Or (LE.le.{0} Nat instLENat c (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (RectangularH3.L a b) (OfNat.ofNat.{0} Nat 27 (instOfNatNat 27)))) (LT.lt.{0} Nat instLTNat (HSub.hSub.{0, 0, 0} Nat Nat Nat (instHSub.{0} Nat instSubNat) (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) (HDiv.hDiv.{0, 0, 0} Nat Nat Nat (instHDiv.{0} Nat Nat.instDiv) (RectangularH3.expected a b c) a)) b) (OfNat.ofNat.{0} Nat 14 (instOfNatNat 14)))
+
+DEF RectangularH3.Checked42.remainder
+TYPE RectangularH3.Backwards107.Scope -> RectangularH3.Backwards107.Scope
+VALUE fun (B : RectangularH3.Backwards107.Scope) (a : Nat) (b : Nat) (r : Nat) => And (B a b r) (Not (RectangularH3.Checked42.sharedPay a b (RectangularH3.Backwards107.smallRankHigh0225 a b r)))
+
+DEF RectangularH3.Checked43.second
+TYPE Nat -> Nat -> Nat -> Prop
+VALUE fun (a : Nat) (b : Nat) (c : Nat) => And (RectangularH3.Checked42.second a b c) ((RectangularH3.Checked43.inSquare a b c) -> (RectangularH3.U2Sector40.squareLeft43 a b c (HSub.hSub.{0, 0, 0} Nat Nat Nat (instHSub.{0} Nat instSubNat) (RectangularH3.deficit a b c) (RectangularH3.L a b))))
+
+DEF RectangularH3.Checked43.lastC
+TYPE RectangularH3.Backwards107.Scope
+VALUE fun (a : Nat) (b : Nat) (r : Nat) => And (RectangularH3.FrontC43.region a b r) (And (LE.le.{0} Nat instLENat b (OfNat.ofNat.{0} Nat 691 (instOfNatNat 691))) (And (LE.le.{0} Nat instLENat r (OfNat.ofNat.{0} Nat 32476 (instOfNatNat 32476))) (Not (RectangularH3.Checked43.fcPaid a b (RectangularH3.Backwards107.smallRankHigh0225 a b r)))))
+
+DEF RectangularH3.Checked41.fourth
+TYPE RectangularH3.Backwards107.Scope
+VALUE fun (a : Nat) (b : Nat) (c : Nat) => And (RectangularH3.Backwards107.YearEnd.W193 a b c) (Not (RectangularH3.HighBand41.region a b c))
+
+DEF RectangularH3.Checked49.B
+TYPE RectangularH3.Backwards107.Scope
+VALUE fun (a : Nat) (b : Nat) (r : Nat) => And (RectangularH3.Checked49.sub RectangularH3.Checked48.B a b r) (LE.le.{0} Nat instLENat r (OfNat.ofNat.{0} Nat 5885 (instOfNatNat 5885)))
+
+DEF RectangularH3.Checked48.remainFourth
+TYPE RectangularH3.Backwards107.Scope
+VALUE fun (a : Nat) (b : Nat) (c : Nat) => And (RectangularH3.Checked47.left4 a b c) (Not (RectangularH3.V24Central.freePaid48 a b c))
+
+DEF RectangularH3.Checked43.fcPaid
+TYPE RectangularH3.Backwards107.Scope
+VALUE fun (a : Nat) (b : Nat) (c : Nat) => Or (RectangularH3.FrontC43.paid a b c) (Or (RectangularH3.Checked43.patch a b c) (Or (LE.le.{0} Nat instLENat (OfNat.ofNat.{0} Nat 692 (instOfNatNat 692)) b) (And (RectangularH3.Reflection43.outer a b) (LE.le.{0} Nat instLENat (HPow.hPow.{0, 0, 0} Nat Nat Nat (instHPow.{0, 0} Nat Nat (NPow.toPow.{0} Nat (Monoid.toNPow.{0} Nat Nat.instMonoid))) a (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2))) (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 3 (instOfNatNat 3)) (RectangularH3.L a b))))))
+
+DEF RectangularH3.Checked52.B
+TYPE RectangularH3.Backwards107.Scope
+VALUE fun (a : Nat) (b : Nat) (r : Nat) => And (RectangularH3.Checked52.sub RectangularH3.Checked51.B a b r) (LE.le.{0} Nat instLENat r (OfNat.ofNat.{0} Nat 5618 (instOfNatNat 5618)))
+
+DEF RectangularH3.Checked48.narrow
+TYPE RectangularH3.Backwards107.Scope -> RectangularH3.Backwards107.Scope
+VALUE fun (X : RectangularH3.Backwards107.Scope) (a : Nat) (b : Nat) (r : Nat) => And (X a b r) (Not (RectangularH3.Checked48.physical a b (RectangularH3.Backwards107.smallRankHigh0225 a b r)))
+
+DEF RectangularH3.Checked48.B
+TYPE RectangularH3.Backwards107.Scope
+VALUE fun (a : Nat) (b : Nat) (r : Nat) => And (RectangularH3.Checked48.narrow RectangularH3.Checked47.B a b r) (LE.le.{0} Nat instLENat r (OfNat.ofNat.{0} Nat 6241 (instOfNatNat 6241)))
+
+DEF RectangularH3.Checked47.threeWays
+TYPE Nat -> Nat -> Nat -> Prop
+VALUE fun (a : Nat) (b : Nat) (c : Nat) => Or (RectangularH3.Checked47.adapt a b c (RectangularH3.expected a b c)) (Or (RectangularH3.Checked47.adapt a c b (RectangularH3.expected a b c)) (RectangularH3.Checked47.adapt b c a (RectangularH3.expected a b c)))
+
+DEF RectangularH3.Checked59Root.paid
+TYPE Nat -> Nat -> Nat -> Prop
+VALUE fun (a : Nat) (b : Nat) (c : Nat) => Or (Membership.mem.{0, 0} (Prod.{0, 0} Nat (Prod.{0, 0} Nat Nat)) (List.{0} (Prod.{0, 0} Nat (Prod.{0, 0} Nat Nat))) (List.instMembership.{0} (Prod.{0, 0} Nat (Prod.{0, 0} Nat Nat))) RectangularH3.Reduced40.cases49F (Prod.mk.{0, 0} Nat (Prod.{0, 0} Nat Nat) a (Prod.mk.{0, 0} Nat Nat b c))) (Or (RectangularH3.Checked59Root.extra a b c) (Or (RectangularH3.Checked51.paid a b c) (Or (RectangularH3.Checked52.paid a b c) (Or (RectangularH3.Checked59Root.front a b c) (Or (And (LE.le.{0} Nat instLENat (OfNat.ofNat.{0} Nat 27 (instOfNatNat 27)) a) (And (LE.le.{0} Nat instLENat (OfNat.ofNat.{0} Nat 440 (instOfNatNat 440)) b) (And (LE.le.{0} Nat instLENat (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 9 (instOfNatNat 9)) a) b) (And (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (RectangularH3.L a b) (OfNat.ofNat.{0} Nat 5 (instOfNatNat 5))) c) (And (LT.lt.{0} Nat instLTNat (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 3 (instOfNatNat 3)) b) (RectangularH3.deficit a b c)) (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 3 (instOfNatNat 3)) (HSub.hSub.{0, 0, 0} Nat Nat Nat (instHSub.{0} Nat instSubNat) (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) (HDiv.hDiv.{0, 0, 0} Nat Nat Nat (instHDiv.{0} Nat Nat.instDiv) (RectangularH3.expected a b c) a)) b)) (OfNat.ofNat.{0} Nat 32 (instOfNatNat 32))) b)))))) (Or (Exists.{1} Nat (fun (n : Nat) => Exists.{1} Nat (fun (j : Nat) => Exists.{1} Nat (fun (x : Nat) => Exists.{1} Nat (fun (W : Nat) => Exists.{1} Nat (fun (Nw : Nat) => And (Eq.{1} Nat b (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) n (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)))) (RectangularH3.Bank29.Fan49.bandTest55 a n c (RectangularH3.expected a b c) j x W Nw))))))) (Or (Exists.{1} Nat (fun (n : Nat) => Exists.{1} Nat (fun (j : Nat) => Exists.{1} Nat (fun (d : Nat) => Exists.{1} Nat (fun (x : Nat) => Exists.{1} Nat (fun (p : Nat) => Exists.{1} Nat (fun (X : Nat) => Exists.{1} Nat (fun (Y : Nat) => Exists.{1} Nat (fun (u : Nat) => Exists.{1} Nat (fun (v : Nat) => Exists.{1} Nat (fun (s : Nat) => Exists.{1} Nat (fun (t : Nat) => Exists.{1} Nat (fun (W : Nat) => Exists.{1} Nat (fun (Nw : Nat) => And (Eq.{1} Nat b (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) n (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)))) (RectangularH3.Bank29.Fan49.cert55 a n c (RectangularH3.expected a b c) j d x p X Y u v s t W Nw))))))))))))))) (Exists.{1} Nat (fun (n : Nat) => Exists.{1} Nat (fun (x : Nat) => Exists.{1} Nat (fun (W : Nat) => Exists.{1} Nat (fun (Nw : Nat) => And (Eq.{1} Nat a (OfNat.ofNat.{0} Nat 24 (instOfNatNat 24))) (And (Eq.{1} Nat b (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) n (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)))) (RectangularH3.Bank29.Fan49.test53 n c (RectangularH3.expected a b c) x W Nw))))))))))))))
+
+DEF RectangularH3.Checked52.paid
+TYPE Nat -> Nat -> Nat -> Prop
+VALUE fun (a : Nat) (b : Nat) (c : Nat) => Exists.{1} Nat (fun (n : Nat) => And (Eq.{1} Nat b (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) n (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)))) (Exists.{1} Nat (fun (j : Nat) => Exists.{1} Nat (fun (d : Nat) => Exists.{1} Nat (fun (x : Nat) => Exists.{1} Nat (fun (p : Nat) => Exists.{1} Nat (fun (X : Nat) => Exists.{1} Nat (fun (Y : Nat) => Exists.{1} Nat (fun (u : Nat) => Exists.{1} Nat (fun (v : Nat) => Exists.{1} Nat (fun (s : Nat) => Exists.{1} Nat (fun (t : Nat) => Exists.{1} Nat (fun (W : Nat) => Exists.{1} Nat (fun (Nw : Nat) => RectangularH3.Bank29.Fan49.cert52 a n c (RectangularH3.expected a b c) j d x p X Y u v s t W Nw))))))))))))))
+
+DEF RectangularH3.Checked47.C63
+TYPE RectangularH3.Backwards107.Scope
+VALUE fun (a : Nat) (b : Nat) (r : Nat) => And (RectangularH3.Checked47.C49 a b r) (And (LT.lt.{0} Nat instLTNat b (OfNat.ofNat.{0} Nat 440 (instOfNatNat 440))) (LE.le.{0} Nat instLENat r (OfNat.ofNat.{0} Nat 13070 (instOfNatNat 13070))))
+
+DEF RectangularH3.Checked41.finalSecond
+TYPE RectangularH3.Backwards107.Scope
+VALUE fun (a : Nat) (b : Nat) (c : Nat) => And (RectangularH3.Checked41.second a b c) (Not (RectangularH3.U2Sector40.edge a b c))
+
+DEF RectangularH3.Checked60.A
+TYPE RectangularH3.Backwards107.Scope
+VALUE fun (a : Nat) (b : Nat) (r : Nat) => And (RectangularH3.Checked57.A a b r) (LE.le.{0} Nat instLENat r (OfNat.ofNat.{0} Nat 931 (instOfNatNat 931)))
+
+DEF RectangularH3.Checked48.physical
+TYPE Nat -> Nat -> Nat -> Prop
+VALUE fun (a : Nat) (b : Nat) (c : Nat) => Or (RectangularH3.Checked48.bank a b c) (Or (RectangularH3.Checked47.threeWays a b c) (RectangularH3.V24Central.freeTest48 a b c))
+
+DEF RectangularH3.Checked59Root.extra
+TYPE Nat -> Nat -> Nat -> Prop
+VALUE fun (a : Nat) (b : Nat) (c : Nat) => have r : Nat := RectangularH3.expected a b c; And (Eq.{1} Nat c (RectangularH3.Backwards107.smallRankHigh0225 a b r)) (Or (And (Eq.{1} Nat a (OfNat.ofNat.{0} Nat 23 (instOfNatNat 23))) (And (Eq.{1} Nat b (OfNat.ofNat.{0} Nat 64 (instOfNatNat 64))) (And (LE.le.{0} Nat instLENat (OfNat.ofNat.{0} Nat 912 (instOfNatNat 912)) r) (LE.le.{0} Nat instLENat r (OfNat.ofNat.{0} Nat 942 (instOfNatNat 942)))))) (Or (And (Eq.{1} Nat a (OfNat.ofNat.{0} Nat 47 (instOfNatNat 47))) (And (Eq.{1} Nat b (OfNat.ofNat.{0} Nat 187 (instOfNatNat 187))) (And (LE.le.{0} Nat instLENat (OfNat.ofNat.{0} Nat 5470 (instOfNatNat 5470)) r) (LE.le.{0} Nat instLENat r (OfNat.ofNat.{0} Nat 5603 (instOfNatNat 5603)))))) (And (Eq.{1} Nat a (OfNat.ofNat.{0} Nat 47 (instOfNatNat 47))) (And (Eq.{1} Nat b (OfNat.ofNat.{0} Nat 186 (instOfNatNat 186))) (And (LE.le.{0} Nat instLENat (OfNat.ofNat.{0} Nat 5444 (instOfNatNat 5444)) r) (LE.le.{0} Nat instLENat r (OfNat.ofNat.{0} Nat 5572 (instOfNatNat 5572))))))))
+
+DEF RectangularH3.Checked43.fourth47
+TYPE RectangularH3.Backwards107.Scope
+VALUE fun (a : Nat) (b : Nat) (c : Nat) => And (RectangularH3.Checked43.fourth46 a b c) (And (Or (LT.lt.{0} Nat instLTNat (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 4 (instOfNatNat 4)) (RectangularH3.L a b)) (HPow.hPow.{0, 0, 0} Nat Nat Nat (instHPow.{0, 0} Nat Nat (NPow.toPow.{0} Nat (Monoid.toNPow.{0} Nat Nat.instMonoid))) a (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)))) (And (LE.le.{0} Nat instLENat a (OfNat.ofNat.{0} Nat 59 (instOfNatNat 59))) (LT.lt.{0} Nat instLTNat b (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 14 (instOfNatNat 14)) a) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)))))) (Not (RectangularH3.Endpoint47.Ready a b c)))
+
+DEF RectangularH3.Checked42.short37
+TYPE Nat -> Nat -> Nat -> Prop
+VALUE fun (a : Nat) (b : Nat) (c : Nat) => And (LE.le.{0} Nat instLENat (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 200 (instOfNatNat 200)) (HSub.hSub.{0, 0, 0} Nat Nat Nat (instHSub.{0} Nat instSubNat) a (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)))) (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 9 (instOfNatNat 9)) b)) (And (LE.le.{0} Nat instLENat (OfNat.ofNat.{0} Nat 1000 (instOfNatNat 1000)) b) (And (LE.le.{0} Nat instLENat (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 100 (instOfNatNat 100)) (HSub.hSub.{0, 0, 0} Nat Nat Nat (instHSub.{0} Nat instSubNat) c (RectangularH3.L a b))) (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 37 (instOfNatNat 37)) b)) (LE.le.{0} Nat instLENat (OfNat.ofNat.{0} Nat 14 (instOfNatNat 14)) (HSub.hSub.{0, 0, 0} Nat Nat Nat (instHSub.{0} Nat instSubNat) (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) (HDiv.hDiv.{0, 0, 0} Nat Nat Nat (instHDiv.{0} Nat Nat.instDiv) (RectangularH3.expected a b c) a)) b))))
+
+DEF RectangularH3.Checked48.middleTwo48
+TYPE Nat -> Nat -> Nat -> Prop
+VALUE fun (a : Nat) (b : Nat) (c : Nat) => And (LE.le.{0} Nat instLENat (OfNat.ofNat.{0} Nat 25 (instOfNatNat 25)) a) (And (LE.le.{0} Nat instLENat (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) a) b) (And (LT.lt.{0} Nat instLTNat b (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 4 (instOfNatNat 4)) a)) (And (LE.le.{0} Nat instLENat (OfNat.ofNat.{0} Nat 100 (instOfNatNat 100)) b) (And (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (RectangularH3.L a b) (OfNat.ofNat.{0} Nat 14 (instOfNatNat 14))) c) (And (Or (LE.le.{0} Nat instLENat (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 3 (instOfNatNat 3)) a) b) (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (RectangularH3.L a b) (OfNat.ofNat.{0} Nat 20 (instOfNatNat 20))) c)) (And (LT.lt.{0} Nat instLTNat (HSub.hSub.{0, 0, 0} Nat Nat Nat (instHSub.{0} Nat instSubNat) (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) (HDiv.hDiv.{0, 0, 0} Nat Nat Nat (instHDiv.{0} Nat Nat.instDiv) (RectangularH3.expected a b c) a)) b) (OfNat.ofNat.{0} Nat 14 (instOfNatNat 14))) (LE.le.{0} Nat instLENat (HSub.hSub.{0, 0, 0} Nat Nat Nat (instHSub.{0} Nat instSubNat) c (RectangularH3.L a b)) (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (HSub.hSub.{0, 0, 0} Nat Nat Nat (instHSub.{0} Nat instSubNat) (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) (HDiv.hDiv.{0, 0, 0} Nat Nat Nat (instHDiv.{0} Nat Nat.instDiv) (RectangularH3.expected a b c) a)) b) (OfNat.ofNat.{0} Nat 32 (instOfNatNat 32))))))))))
+
+DEF RectangularH3.Checked49.paid
+TYPE Nat -> Nat -> Nat -> Prop
+VALUE fun (a : Nat) (b : Nat) (c : Nat) => Exists.{1} Nat (fun (n : Nat) => And (Eq.{1} Nat b (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) n (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)))) (Exists.{1} Nat (fun (j : Nat) => Exists.{1} Nat (fun (d : Nat) => Exists.{1} Nat (fun (x : Nat) => Exists.{1} Nat (fun (p : Nat) => Exists.{1} Nat (fun (X : Nat) => Exists.{1} Nat (fun (Y : Nat) => Exists.{1} Nat (fun (u : Nat) => Exists.{1} Nat (fun (v : Nat) => Exists.{1} Nat (fun (s : Nat) => Exists.{1} Nat (fun (t : Nat) => RectangularH3.Bank29.Fan49.acceptsPartial a n c (RectangularH3.expected a b c) j d x p X Y u v s t))))))))))))
+
+DEF RectangularH3.Checked48.remainSecond
+TYPE RectangularH3.Backwards107.Scope
+VALUE fun (a : Nat) (b : Nat) (c : Nat) => And (RectangularH3.Checked47.left2 a b c) (Not (RectangularH3.U2Sector40.dualCovered48 a b c))
+
+DEF RectangularH3.Checked42.fourth
+TYPE RectangularH3.Backwards107.Scope
+VALUE fun (a : Nat) (b : Nat) (c : Nat) => And (RectangularH3.Checked41.finalFourth a b c) (Not (RectangularH3.Backwards107.YearEnd.ActualFourthQuadraticUpperRegionDec27 a b c))
+
+DEF RectangularH3.Checked43.inSquare
+TYPE Nat -> Nat -> Nat -> Prop
+VALUE fun (a : Nat) (b : Nat) (c : Nat) => have E : Nat := RectangularH3.deficit a b c; have d : Nat := HSub.hSub.{0, 0, 0} Nat Nat Nat (instHSub.{0} Nat instSubNat) E (RectangularH3.L a b); And (LE.le.{0} Nat instLENat (OfNat.ofNat.{0} Nat 5 (instOfNatNat 5)) a) (And (LE.le.{0} Nat instLENat (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) a a) d) (LE.le.{0} Nat instLENat (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) d (HSub.hSub.{0, 0, 0} Nat Nat Nat (instHSub.{0} Nat instSubNat) d (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)))) E))
+
+DEF RectangularH3.Checked41.center
+TYPE Nat -> Nat -> Nat -> Prop
+VALUE fun (a : Nat) (b : Nat) (c : Nat) => And (LE.le.{0} Nat instLENat (OfNat.ofNat.{0} Nat 100 (instOfNatNat 100)) a) (And (LE.le.{0} Nat instLENat (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 3 (instOfNatNat 3)) b) (HPow.hPow.{0, 0, 0} Nat Nat Nat (instHPow.{0, 0} Nat Nat (NPow.toPow.{0} Nat (Monoid.toNPow.{0} Nat Nat.instMonoid))) a (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)))) (And (LE.le.{0} Nat instLENat (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) (HSub.hSub.{0, 0, 0} Nat Nat Nat (instHSub.{0} Nat instSubNat) c (RectangularH3.L a b))) b) (LE.le.{0} Nat instLENat (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 102 (instOfNatNat 102)) b) (HPow.hPow.{0, 0, 0} Nat Nat Nat (instHPow.{0, 0} Nat Nat (NPow.toPow.{0} Nat (Monoid.toNPow.{0} Nat Nat.instMonoid))) (HSub.hSub.{0, 0, 0} Nat Nat Nat (instHSub.{0} Nat instSubNat) (HSub.hSub.{0, 0, 0} Nat Nat Nat (instHSub.{0} Nat instSubNat) c (RectangularH3.L a b)) (OfNat.ofNat.{0} Nat 9 (instOfNatNat 9))) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2))))))
+
+DEF RectangularH3.Checked42.fourthPlus
+TYPE RectangularH3.Backwards107.Scope
+VALUE fun (a : Nat) (b : Nat) (c : Nat) => And (RectangularH3.Checked42.fourth a b c) (And (Not (RectangularH3.Checked42.short37 a b c)) (Not (RectangularH3.Bank29.by89 a b c)))
+
+DEF RectangularH3.Checked59Root.sub
+TYPE RectangularH3.Backwards107.Scope -> RectangularH3.Backwards107.Scope
+VALUE fun (X : RectangularH3.Backwards107.Scope) (a : Nat) (b : Nat) (r : Nat) => And (X a b r) (Not (RectangularH3.Checked59Root.paid a b (RectangularH3.Backwards107.smallRankHigh0225 a b r)))
+
+DEF RectangularH3.Checked52.sub
+TYPE RectangularH3.Backwards107.Scope -> RectangularH3.Backwards107.Scope
+VALUE fun (X : RectangularH3.Backwards107.Scope) (a : Nat) (b : Nat) (r : Nat) => And (X a b r) (Not (RectangularH3.Checked52.paid a b (RectangularH3.Backwards107.smallRankHigh0225 a b r)))
+
+DEF RectangularH3.Reduce66.unmetBox
+TYPE RectangularH3.Backwards107.Scope -> RectangularH3.Backwards107.Scope
+VALUE fun (P : RectangularH3.Backwards107.Scope) (a : Nat) (b : Nat) (r : Nat) => And (P a b r) (Not (RectangularH3.Flow66.passes a b (RectangularH3.Backwards107.smallRankHigh0225 a b r) r))
+
+DEF RectangularH3.Checked47.restrict
+TYPE RectangularH3.Backwards107.Scope -> Nat -> RectangularH3.Backwards107.Scope
+VALUE fun (B : RectangularH3.Backwards107.Scope) (M : Nat) (a : Nat) (b : Nat) (r : Nat) => And (B a b r) (And (LE.le.{0} Nat instLENat r M) (Not (RectangularH3.Checked47.paid a b (RectangularH3.Backwards107.smallRankHigh0225 a b r))))
+
+DEF RectangularH3.Checked49.four
+TYPE RectangularH3.Backwards107.Scope
+VALUE RectangularH3.Checked49.remove RectangularH3.Checked48.tightFourth
+
+DEF RectangularH3.Checked47.A
+TYPE RectangularH3.Backwards107.Scope
+VALUE RectangularH3.Checked47.restrict (RectangularH3.Checked42.remainder (fun (a : Nat) (b : Nat) (r : Nat) => And (LE.le.{0} Nat instLENat (OfNat.ofNat.{0} Nat 13 (instOfNatNat 13)) a) (And (LE.le.{0} Nat instLENat a (OfNat.ofNat.{0} Nat 24 (instOfNatNat 24))) (And (LE.le.{0} Nat instLENat b (OfNat.ofNat.{0} Nat 64 (instOfNatNat 64))) (LE.le.{0} Nat instLENat r (OfNat.ofNat.{0} Nat 1343 (instOfNatNat 1343))))))) (OfNat.ofNat.{0} Nat 1045 (instOfNatNat 1045))
+
+DEF RectangularH3.Checked57.A
+TYPE RectangularH3.Backwards107.Scope
+VALUE fun (a : Nat) (b : Nat) (r : Nat) => And (RectangularH3.QuickChecked55.A a b r) (LE.le.{0} Nat instLENat r (OfNat.ofNat.{0} Nat 942 (instOfNatNat 942)))
+
+DEF RectangularH3.Checked49.two
+TYPE RectangularH3.Backwards107.Scope
+VALUE RectangularH3.Checked49.remove (fun (a : Nat) (b : Nat) (c : Nat) => And (RectangularH3.Checked48.tightSecond a b c) (Not (RectangularH3.U2Sector40.borderCovered49 a b c)))
+
+DEF RectangularH3.Checked51.sub
+TYPE RectangularH3.Backwards107.Scope -> RectangularH3.Backwards107.Scope
+VALUE fun (X : RectangularH3.Backwards107.Scope) (a : Nat) (b : Nat) (r : Nat) => And (X a b r) (Not (RectangularH3.Checked51.paid a b (RectangularH3.Backwards107.smallRankHigh0225 a b r)))
+
+DEF RectangularH3.Checked43.lastC47
+TYPE RectangularH3.Backwards107.Scope
+VALUE fun (a : Nat) (b : Nat) (r : Nat) => And (RectangularH3.Checked43.lastC a b r) (And (LE.le.{0} Nat instLENat b (OfNat.ofNat.{0} Nat 659 (instOfNatNat 659))) (And ((LE.le.{0} Nat instLENat (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 10 (instOfNatNat 10)) a) b) -> (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (RectangularH3.Backwards107.smallRankHigh0225 a b r) (OfNat.ofNat.{0} Nat 6 (instOfNatNat 6))) (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) (RectangularH3.L a b)))) (Not (RectangularH3.Endpoint47.Ready a b (RectangularH3.Backwards107.smallRankHigh0225 a b r)))))
+
+DEF RectangularH3.Checked42.second
+TYPE RectangularH3.Backwards107.Scope
+VALUE fun (a : Nat) (b : Nat) (c : Nat) => And (And (RectangularH3.Checked41.finalSecond a b c) (Not (RectangularH3.U2Sector40.rim42 a b c))) (RectangularH3.U2Sector40.thin42 a b c)
+
+DEF RectangularH3.Checked47.paid
+TYPE RectangularH3.Backwards107.Scope
+VALUE fun (a : Nat) (b : Nat) (c : Nat) => Or (RectangularH3.Endpoint47.Ready a b c) (RectangularH3.Checked43.extra a b c)
+
+DEF RectangularH3.Checked43.extra
+TYPE Nat -> Nat -> Nat -> Prop
+VALUE fun (a : Nat) (b : Nat) (c : Nat) => Or (And (LE.le.{0} Nat instLENat (OfNat.ofNat.{0} Nat 480 (instOfNatNat 480)) a) (And (LE.le.{0} Nat instLENat b (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 4 (instOfNatNat 4)) a)) (And (LE.le.{0} Nat instLENat c (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) (RectangularH3.L a b))) (RectangularH3.Spread46.parity a b c)))) (Or (RectangularH3.Spread46.Fits a b c (RectangularH3.deficit a b c)) (RectangularH3.Spread46.Fits a b c (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (RectangularH3.deficit a b c) (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)))))
+
+DEF RectangularH3.Checked47.C49
+TYPE RectangularH3.Backwards107.Scope
+VALUE fun (a : Nat) (b : Nat) (r : Nat) => And (RectangularH3.Checked47.Cfinal a b r) (And (LE.le.{0} Nat instLENat r (OfNat.ofNat.{0} Nat 14000 (instOfNatNat 14000))) (Not (RectangularH3.Checked47.paid49 a b r)))
+
+DEF RectangularH3.Checked48.fan
+TYPE Nat -> Nat -> Nat -> Prop
+VALUE fun (a : Nat) (b : Nat) (c : Nat) => Exists.{1} Nat (fun (n : Nat) => And (Eq.{1} Nat b (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) n (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)))) (Exists.{1} Nat (fun (j : Nat) => Exists.{1} Nat (fun (d : Nat) => Exists.{1} Nat (fun (x : Nat) => Exists.{1} Nat (fun (p : Nat) => Exists.{1} Nat (fun (X : Nat) => Exists.{1} Nat (fun (Y : Nat) => Exists.{1} Nat (fun (u : Nat) => Exists.{1} Nat (fun (v : Nat) => Exists.{1} Nat (fun (s : Nat) => Exists.{1} Nat (fun (t : Nat) => RectangularH3.Bank29.Fan49.accepts a n c (RectangularH3.expected a b c) j d x p X Y u v s t))))))))))))
+
+DEF RectangularH3.Checked49.sub
+TYPE RectangularH3.Backwards107.Scope -> RectangularH3.Backwards107.Scope
+VALUE fun (X : RectangularH3.Backwards107.Scope) (a : Nat) (b : Nat) (r : Nat) => And (X a b r) (Not (RectangularH3.Checked49.paid a b (RectangularH3.Backwards107.smallRankHigh0225 a b r)))
+
+DEF RectangularH3.Checked48.bank
+TYPE Nat -> Nat -> Nat -> Prop
+VALUE fun (a : Nat) (b : Nat) (c : Nat) => Or (RectangularH3.Bank29.by48 a b c) (Or (RectangularH3.Checked48.fan a b c) (Or (Exists.{1} Nat (fun (j : Nat) => RectangularH3.Bank29.Accept31 a b c j)) (Or (Exists.{1} Nat (fun (k : Nat) => Exists.{1} Nat (fun (s : Nat) => And (LE.le.{0} Nat instLENat (OfNat.ofNat.{0} Nat 7 (instOfNatNat 7)) a) (And (LT.lt.{0} Nat instLTNat k a) (And (RectangularH3.Endpoint47.Test a b c (RectangularH3.expected a b c) k s) (RectangularH3.Bank29.Feasible a b (RectangularH3.deficit a b c) (HSub.hSub.{0, 0, 0} Nat Nat Nat (instHSub.{0} Nat instSubNat) k (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1))))))))) (RectangularH3.Checked48.middleTwo48 a b c))))
+
+DEF RectangularH3.Checked47.Cfinal
+TYPE RectangularH3.Backwards107.Scope
+VALUE fun (a : Nat) (b : Nat) (r : Nat) => And (RectangularH3.Checked47.C a b r) (LE.le.{0} Nat instLENat r (OfNat.ofNat.{0} Nat 19891 (instOfNatNat 19891)))
+
+DEF RectangularH3.Checked59Root.highGap
+TYPE Nat -> Nat -> Nat -> Prop
+VALUE fun (a : Nat) (b : Nat) (c : Nat) => And (LE.le.{0} Nat instLENat (OfNat.ofNat.{0} Nat 220 (instOfNatNat 220)) a) (And (LE.le.{0} Nat instLENat (OfNat.ofNat.{0} Nat 700 (instOfNatNat 700)) b) (And (LE.le.{0} Nat instLENat a b) (And (LE.le.{0} Nat instLENat b (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 4 (instOfNatNat 4)) a)) (And (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (RectangularH3.L a b) (OfNat.ofNat.{0} Nat 10 (instOfNatNat 10))) c) (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) c (OfNat.ofNat.{0} Nat 135 (instOfNatNat 135))) (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) (RectangularH3.L a b)))))))
+
+DEF RectangularH3.Charge101.unmet
+TYPE RectangularH3.Backwards107.Scope -> RectangularH3.Backwards107.Scope
+VALUE fun (P : RectangularH3.Backwards107.Scope) (a : Nat) (b : Nat) (c : Nat) => And (P a b c) (Not (RectangularH3.Charge101.accepts a b c (RectangularH3.expected a b c)))
+
+DEF RectangularH3.Charge92.unmetBox
+TYPE RectangularH3.Backwards107.Scope -> RectangularH3.Backwards107.Scope
+VALUE fun (P : RectangularH3.Backwards107.Scope) (a : Nat) (b : Nat) (r : Nat) => And (P a b r) (Not (RectangularH3.Charge92.accepts a b (RectangularH3.Backwards107.smallRankHigh0225 a b r) r))
+
+DEF RectangularH3.Checked51.A
+TYPE RectangularH3.Backwards107.Scope
+VALUE fun (a : Nat) (b : Nat) (r : Nat) => And (RectangularH3.Checked51.sub RectangularH3.Checked49.A a b r) (LE.le.{0} Nat instLENat r (OfNat.ofNat.{0} Nat 1013 (instOfNatNat 1013)))
+
+DEF RectangularH3.Checked59Root.removed
+TYPE RectangularH3.Backwards107.Scope -> RectangularH3.Backwards107.Scope
+VALUE fun (P : RectangularH3.Backwards107.Scope) (a : Nat) (b : Nat) (c : Nat) => And (P a b c) (Not (RectangularH3.Checked59Root.paid a b c))
+
+DEF RectangularH3.Checked59Root.fourthScope
+TYPE RectangularH3.Backwards107.Scope -> RectangularH3.Backwards107.Scope
+VALUE fun (P : RectangularH3.Backwards107.Scope) (a : Nat) (b : Nat) (c : Nat) => And (RectangularH3.Checked59Root.removed P a b c) (Not (RectangularH3.Checked59Root.highGap a b c))
+
