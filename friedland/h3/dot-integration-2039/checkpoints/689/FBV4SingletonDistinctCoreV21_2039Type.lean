@@ -1,0 +1,3 @@
+import FBV4SingletonDistinctCoreV21_2039
+#check @RectangularH3.FBOriginalV24.v4_singleton_distinct_local
+#print axioms RectangularH3.FBOriginalV24.v4_singleton_distinct_local
