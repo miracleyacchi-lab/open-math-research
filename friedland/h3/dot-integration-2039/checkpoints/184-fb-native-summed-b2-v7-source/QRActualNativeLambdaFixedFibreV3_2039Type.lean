@@ -1,0 +1,5 @@
+import QRActualNativeLambdaFixedFibreV3_2039
+#check RectangularH3.PaperPencil.qrActualFramePivotInjective2039
+#check RectangularH3.PaperPencil.qrActualFixedFibreLambda2039
+#print axioms RectangularH3.PaperPencil.qrActualFramePivotInjective2039
+#print axioms RectangularH3.PaperPencil.qrActualFixedFibreLambda2039

@@ -1,0 +1,7 @@
+import QRPolynomialChartCount2039
+#check FAHall2039.densePolynomialChartCount2039
+#print axioms FAHall2039.densePolynomialChartCount2039
+#check FAHall2039.qrOverlapCardInEq2039
+#print axioms FAHall2039.qrOverlapCardInEq2039
+#check FAHall2039.qrDomainCardInEq2039
+#print axioms FAHall2039.qrDomainCardInEq2039
