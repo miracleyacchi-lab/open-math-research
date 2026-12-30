@@ -1,0 +1,17 @@
+FAV24ReceiverPackingDataV92039.lean:152:2: error: Type mismatch: After simplification, term
+  Eq.symm (Equiv.sum_comp A.groupAt fun h => D.groupSize ↑h)
+ has type
+  ∑ i, D.groupSize ↑i = ∑ i, D.groupSize ↑(A.groupAt i)
+but is expected to have type
+  ∑ h, D.groupSize ↑h = ∑ i, Fintype.card (Fin (D.groupSize ↑(A.groupAt i)))
+'RectangularH3.FA2039S.OwnerSystem2039.ReceiverPacking.coversActive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FA2039S.OwnerSystem2039.ReceiverPacking.reservedMass' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FA2039S.OwnerSystem2039.ReceiverPacking.balanced' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

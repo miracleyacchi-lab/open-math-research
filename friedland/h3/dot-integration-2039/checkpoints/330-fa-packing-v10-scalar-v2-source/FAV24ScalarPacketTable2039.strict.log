@@ -1,0 +1,218 @@
+FAV24ScalarPacketTable2039.lean:15:16: error: Function expected at
+  ng
+but this term has type
+  ?m.4
+
+Note: Expected a function because this term is being applied to the argument
+  i
+
+Hint: The identifier `ng` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+FAV24ScalarPacketTable2039.lean:16:24: error: Function expected at
+  ng
+but this term has type
+  ?m.13
+
+Note: Expected a function because this term is being applied to the argument
+  i
+
+Hint: The identifier `ng` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+FAV24ScalarPacketTable2039.lean:17:17: error: Function expected at
+  ng
+but this term has type
+  ?m.22
+
+Note: Expected a function because this term is being applied to the argument
+  i
+
+Hint: The identifier `ng` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+FAV24ScalarPacketTable2039.lean:19:39: error: Function expected at
+  OwnerData
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  a
+
+Hint: The identifier `OwnerData` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+FAV24ScalarPacketTable2039.lean:30:26: error: Function expected at
+  OwnerData
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  a
+
+Hint: The identifier `OwnerData` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+FAV24ScalarPacketTable2039.lean:31:9: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  OwnerData
+has type `x✝` which does not have the necessary form.
+FAV24ScalarPacketTable2039.lean:47:26: error: Function expected at
+  OwnerData
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  a
+FAV24ScalarPacketTable2039.lean:48:7: error: declaration uses `sorry`
+FAV24ScalarPacketTable2039.lean:49:31: error: typeclass instance problem is stuck
+  HAdd ?m.8 ?m.9 (?m.5 h)
+
+Note: Lean will not try to resolve this typeclass instance problem because the first and second type arguments to `HAdd` are metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+FAV24ScalarPacketTable2039.lean:50:4: error: declaration uses `sorry`
+FAV24ScalarPacketTable2039.lean:55:4: error: declaration uses `sorry`
+FAV24ScalarPacketTable2039.lean:58:4: error: declaration uses `sorry`
+FAV24ScalarPacketTable2039.lean:60:7: error: declaration uses `sorry`
+FAV24ScalarPacketTable2039.lean:61:4: error: declaration uses `sorry`
+FAV24ScalarPacketTable2039.lean:62:4: error: declaration uses `sorry`
+FAV24ScalarPacketTable2039.lean:70:21: error: typeclass instance problem is stuck
+  Fintype (?m.128 g h)
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Fintype` contains metavariables. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+FAV24ScalarPacketTable2039.lean:75:0: error: declaration uses `sorry`
+FAV24ScalarPacketTable2039.lean:86:6: error(lean.inferBinderTypeFailed): Failed to infer type of binder `bits`
+FAV24ScalarPacketTable2039.lean:86:4: error(lean.inferBinderTypeFailed): Failed to infer type of binder `q`
+FAV24ScalarPacketTable2039.lean:85:4: error(lean.inferBinderTypeFailed): Failed to infer type of binder `B`
+FAV24ScalarPacketTable2039.lean:84:4: error(lean.inferBinderTypeFailed): Failed to infer type of binder `M`
+FAV24ScalarPacketTable2039.lean:89:32: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  D
+has type `Donor` which does not have the necessary form.
+FAV24ScalarPacketTable2039.lean:89:41: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  D
+has type `Donor` which does not have the necessary form.
+FAV24ScalarPacketTable2039.lean:89:54: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  D
+has type `Donor` which does not have the necessary form.
+FAV24ScalarPacketTable2039.lean:90:33: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  D
+has type `Donor` which does not have the necessary form.
+FAV24ScalarPacketTable2039.lean:91:11: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  D
+has type `Donor` which does not have the necessary form.
+FAV24ScalarPacketTable2039.lean:91:25: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  D
+has type `Donor` which does not have the necessary form.
+FAV24ScalarPacketTable2039.lean:92:16: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  D
+has type `Donor` which does not have the necessary form.
+FAV24ScalarPacketTable2039.lean:92:25: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  D
+has type `Donor` which does not have the necessary form.
+FAV24ScalarPacketTable2039.lean:92:39: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  D
+has type `Donor` which does not have the necessary form.
+FAV24ScalarPacketTable2039.lean:92:49: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  D
+has type `Donor` which does not have the necessary form.
+FAV24ScalarPacketTable2039.lean:93:7: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  D
+has type `Donor` which does not have the necessary form.
+FAV24ScalarPacketTable2039.lean:93:11: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  D
+has type `Donor` which does not have the necessary form.
+FAV24ScalarPacketTable2039.lean:94:36: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  D
+has type `Donor` which does not have the necessary form.
+FAV24ScalarPacketTable2039.lean:95:11: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  D
+has type `Donor` which does not have the necessary form.
+FAV24ScalarPacketTable2039.lean:95:20: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  D
+has type `Donor` which does not have the necessary form.
+FAV24ScalarPacketTable2039.lean:95:41: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  D
+has type `Donor` which does not have the necessary form.
+FAV24ScalarPacketTable2039.lean:96:36: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  D
+has type `Donor` which does not have the necessary form.
+FAV24ScalarPacketTable2039.lean:97:11: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  D
+has type `Donor` which does not have the necessary form.
+FAV24ScalarPacketTable2039.lean:98:16: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  D
+has type `Donor` which does not have the necessary form.
+FAV24ScalarPacketTable2039.lean:98:25: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  D
+has type `Donor` which does not have the necessary form.
+FAV24ScalarPacketTable2039.lean:98:41: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  D
+has type `Donor` which does not have the necessary form.
+FAV24ScalarPacketTable2039.lean:99:7: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  D
+has type `Donor` which does not have the necessary form.
+FAV24ScalarPacketTable2039.lean:102:10: error(lean.inferBinderTypeFailed): Failed to infer type of binder `s`
+FAV24ScalarPacketTable2039.lean:102:8: error(lean.inferBinderTypeFailed): Failed to infer type of binder `r`
+FAV24ScalarPacketTable2039.lean:102:6: error(lean.inferBinderTypeFailed): Failed to infer type of binder `c`
+FAV24ScalarPacketTable2039.lean:102:4: error(lean.inferBinderTypeFailed): Failed to infer type of binder `b`
+FAV24ScalarPacketTable2039.lean:107:51: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  F
+has type `Row` which does not have the necessary form.
+FAV24ScalarPacketTable2039.lean:108:4: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  F
+has type `Row` which does not have the necessary form.
+FAV24ScalarPacketTable2039.lean:108:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Inhabited Donor
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FAV24ScalarPacketTable2039.lean:113:42: error: Function expected at
+  OwnerData
+but this term has type
+  ?m.3
+
+Note: Expected a function because this term is being applied to the argument
+  F.a
+
+Hint: The identifier `OwnerData` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+FAV24ScalarPacketTable2039.lean:124:2: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  F
+has type `Row` which does not have the necessary form.
+FAV24ScalarPacketTable2039.lean:124:20: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  F
+has type `Row` which does not have the necessary form.
+FAV24ScalarPacketTable2039.lean:124:26: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  F
+has type `Row` which does not have the necessary form.
+FAV24ScalarPacketTable2039.lean:124:40: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  F
+has type `Row` which does not have the necessary form.
+FAV24ScalarPacketTable2039.lean:125:10: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  F
+has type `Row` which does not have the necessary form.
+FAV24ScalarPacketTable2039.lean:125:14: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  F
+has type `Row` which does not have the necessary form.
+FAV24ScalarPacketTable2039.lean:126:7: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  F
+has type `Row` which does not have the necessary form.
+FAV24ScalarPacketTable2039.lean:126:23: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  F
+has type `Row` which does not have the necessary form.
+FAV24ScalarPacketTable2039.lean:127:3: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  F
+has type `Row` which does not have the necessary form.
+FAV24ScalarPacketTable2039.lean:127:23: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  F
+has type `Row` which does not have the necessary form.
+FAV24ScalarPacketTable2039.lean:129:50: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  F
+has type `Row` which does not have the necessary form.
+FAV24ScalarPacketTable2039.lean:130:9: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  Row
+has type `Sort ?u.5` which does not have the necessary form.
+FAV24ScalarPacketTable2039.lean:133:60: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  F
+has type `Row` which does not have the necessary form.
+FAV24ScalarPacketTable2039.lean:134:58: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  F
+has type `Row` which does not have the necessary form.
+FAV24ScalarPacketTable2039.lean:134:76: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  F
+has type `Row` which does not have the necessary form.
+'RectangularH3.FA2039S.ScalarPacketTable2039.OwnerData.ownerOK' depends on axioms: [sorryAx]
+'RectangularH3.FA2039S.ScalarPacketTable2039.OwnerData.seatsOK' depends on axioms: [sorryAx]
+'RectangularH3.FA2039S.ScalarPacketTable2039.Row.valid' depends on axioms: [sorryAx]
+'RectangularH3.FA2039S.ScalarPacketTable2039.Row.check_sound' does not depend on any axioms
+'RectangularH3.FA2039S.ScalarPacketTable2039.prev_reverse' depends on axioms: [propext, Quot.sound]
