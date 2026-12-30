@@ -1,0 +1,7 @@
+import QRNativeRosterGuardBridge2039
+#check @RectangularH3.DotFiniteNarrow2039.QRNativeGuardedGeometry2039
+#check @RectangularH3.DotFiniteNarrow2039.qrNativeKeyRankRow2039
+#check @RectangularH3.DotFiniteNarrow2039.qrNativeKeyCover_sound2039
+#print axioms RectangularH3.DotFiniteNarrow2039.qrNativeKeyCover_sound2039
+#check @RectangularH3.DotFiniteNarrow2039.qrNativeRosterCover_sound2039
+#print axioms RectangularH3.DotFiniteNarrow2039.qrNativeRosterCover_sound2039

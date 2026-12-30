@@ -1,0 +1,25 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4800 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o QRNativeRosterGuardBridge2039Type.olean QRNativeRosterGuardBridge2039Type.lean
+RectangularH3.DotFiniteNarrow2039.QRNativeGuardedGeometry2039 : RectangularH3.Backwards107.Scope →
+  FAHall2039.QRNativeRosterKey2039 → Prop
+RectangularH3.DotFiniteNarrow2039.qrNativeKeyRankRow2039 : FAHall2039.QRNativeRosterKey2039 →
+  RectangularH3.DotFiniteCoverage2039.RankRow2039
+@RectangularH3.DotFiniteNarrow2039.qrNativeKeyCover_sound2039 : ∀ {B : RectangularH3.Backwards107.Scope}
+  (z : FAHall2039.QRNativeRosterKey2039),
+  FAHall2039.qrNativeKeyOK2039 z = true →
+    RectangularH3.DotFiniteNarrow2039.QRNativeGuardedGeometry2039 B z →
+      RectangularH3.DotFiniteNarrow2039.ExactGridRowCover2039 B
+        (RectangularH3.DotFiniteNarrow2039.qrNativeKeyRankRow2039 z)
+'RectangularH3.DotFiniteNarrow2039.qrNativeKeyCover_sound2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RectangularH3.DotFiniteNarrow2039.qrNativeRosterCover_sound2039 : ∀ {B : RectangularH3.Backwards107.Scope}
+  (rows : List FAHall2039.QRNativeRosterKey2039),
+  rows.all FAHall2039.qrNativeKeyOK2039 = true →
+    (∀ z ∈ rows, RectangularH3.DotFiniteNarrow2039.QRNativeGuardedGeometry2039 B z) →
+      ∀ (x : RectangularH3.DotFiniteCoverage2039.RankRow2039),
+        FAHall2039.qrNativeRosterHit2039 rows x.a x.b x.r = true →
+          RectangularH3.DotFiniteNarrow2039.ExactGridRowCover2039 B x
+'RectangularH3.DotFiniteNarrow2039.qrNativeRosterCover_sound2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+monitored_exit=0 elapsed_s=3.206 peak_rss_kib=3506000 proc_sample_kib=3494652 rusage_peak_kib=3506000 user_s=1.973 system_s=1.057
