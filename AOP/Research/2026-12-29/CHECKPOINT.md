@@ -1,3 +1,3 @@
-# Checkpoint 0703
+# Checkpoint 0704
 
-### 0703 — Actual multiple distinct generic tail reserve labels per ordinary packet conditional allocation; V18/V19 candidate due exact smaller grids/packed Hall/conditional M0 defect bounds. No promoted numeric cutoff.
+### 0704 — LANDMARK full genuine compatible affine upper hidden boundary u=P−1,v=h≥1,C−1 ALL H>0 (H0 prior), via sparse actual mixed graph and dedicated complete-cycle surplus high/LL donors, two-step true Schur. No u>P−1 or other regimes.

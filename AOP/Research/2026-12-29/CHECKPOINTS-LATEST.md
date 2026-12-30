@@ -567,3 +567,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0702 2ba86ec7dd0a63b5e200631cb4961f10d6b92a2e 16/16 exact; 0703
 ### 0703 — Actual multiple distinct generic tail reserve labels per ordinary packet conditional allocation; V18/V19 candidate due exact smaller grids/packed Hall/conditional M0 defect bounds. No promoted numeric cutoff.
+
+- 0703 f75eacace693af61dea58088c3868013b914ef57 24/24 exact; 0704
+### 0704 — LANDMARK full genuine compatible affine upper hidden boundary u=P−1,v=h≥1,C−1 ALL H>0 (H0 prior), via sparse actual mixed graph and dedicated complete-cycle surplus high/LL donors, two-step true Schur. No u>P−1 or other regimes.
