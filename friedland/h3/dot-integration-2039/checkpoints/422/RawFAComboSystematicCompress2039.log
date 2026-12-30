@@ -1,0 +1,107 @@
+NAME FACombo.rad
+TYPE forall {a : Nat} {b : Nat} {r : Nat} {p : Nat}, (FACombo.ZRows r a) -> (FACombo.ZRows r b) -> (FACombo.Mat a b p) -> Prop
+DEF fun {a : Nat} {b : Nat} {r : Nat} {p : Nat} (x : FACombo.ZRows r a) (y : FACombo.ZRows r b) (f : FACombo.Mat a b p) => forall (u : Fin r), Eq.{1} (ZMod p) (Finset.sum.{0, 0} (Fin b) (ZMod p) (Semiring.toAddCommMonoid.{0} (ZMod p) (CommSemiring.toSemiring.{0} (ZMod p) (CommRing.toCommSemiring.{0} (ZMod p) (ZMod.commRing p)))) (Finset.univ.{0} (Fin b) (Fin.fintype b)) (fun (j : Fin b) => HMul.hMul.{0, 0, 0} (ZMod p) (ZMod p) (ZMod p) (instHMul.{0} (ZMod p) (Distrib.toMul.{0} (ZMod p) (instDistribOfSemiring.{0} (ZMod p) (CommSemiring.toSemiring.{0} (ZMod p) (CommRing.toCommSemiring.{0} (ZMod p) (ZMod.commRing p)))))) (Int.cast.{0} (ZMod p) (AddGroupWithOne.toIntCast.{0} (ZMod p) (Ring.toAddGroupWithOne.{0} (ZMod p) (CommRing.toRing.{0} (ZMod p) (ZMod.commRing p)))) (y u j)) (Finset.sum.{0, 0} (Fin a) (ZMod p) (Semiring.toAddCommMonoid.{0} (ZMod p) (CommSemiring.toSemiring.{0} (ZMod p) (CommRing.toCommSemiring.{0} (ZMod p) (ZMod.commRing p)))) (Finset.univ.{0} (Fin a) (Fin.fintype a)) (fun (i : Fin a) => HMul.hMul.{0, 0, 0} (ZMod p) (ZMod p) (ZMod p) (instHMul.{0} (ZMod p) (Distrib.toMul.{0} (ZMod p) (instDistribOfSemiring.{0} (ZMod p) (CommSemiring.toSemiring.{0} (ZMod p) (CommRing.toCommSemiring.{0} (ZMod p) (ZMod.commRing p)))))) (Int.cast.{0} (ZMod p) (AddGroupWithOne.toIntCast.{0} (ZMod p) (Ring.toAddGroupWithOne.{0} (ZMod p) (CommRing.toRing.{0} (ZMod p) (ZMod.commRing p)))) (x u i)) (f j i))))) (OfNat.ofNat.{0} (ZMod p) 0 (Zero.toOfNat0.{0} (ZMod p) (MulZeroClass.toZero.{0} (ZMod p) (instMulZeroClassOfSemiring.{0} (ZMod p) (CommSemiring.toSemiring.{0} (ZMod p) (CommRing.toCommSemiring.{0} (ZMod p) (ZMod.commRing p)))))))
+
+NAME FACombo.blend
+TYPE forall {a : Nat} {b : Nat} {k : Nat} {q : Nat} {p : Nat}, (FACombo.ZRows k q) -> ((Fin q) -> (FACombo.Mat a b p)) -> (Fin k) -> (FACombo.Mat a b p)
+DEF fun {a : Nat} {b : Nat} {k : Nat} {q : Nat} {p : Nat} (W : FACombo.ZRows k q) (f : (Fin q) -> (FACombo.Mat a b p)) (z : Fin k) (j : Fin b) (i : Fin a) => Finset.sum.{0, 0} (Fin q) (ZMod p) (Semiring.toAddCommMonoid.{0} (ZMod p) (CommSemiring.toSemiring.{0} (ZMod p) (CommRing.toCommSemiring.{0} (ZMod p) (ZMod.commRing p)))) (Finset.univ.{0} (Fin q) (Fin.fintype q)) (fun (t : Fin q) => HMul.hMul.{0, 0, 0} (ZMod p) (ZMod p) (ZMod p) (instHMul.{0} (ZMod p) (Distrib.toMul.{0} (ZMod p) (instDistribOfSemiring.{0} (ZMod p) (CommSemiring.toSemiring.{0} (ZMod p) (CommRing.toCommSemiring.{0} (ZMod p) (ZMod.commRing p)))))) (Int.cast.{0} (ZMod p) (AddGroupWithOne.toIntCast.{0} (ZMod p) (Ring.toAddGroupWithOne.{0} (ZMod p) (CommRing.toRing.{0} (ZMod p) (ZMod.commRing p)))) (W z t)) (f t j i))
+
+NAME FACombo.ZRows
+TYPE Nat -> Nat -> Type
+DEF fun (r : Nat) (a : Nat) => (Fin r) -> (Fin a) -> Int
+
+NAME FACombo.systematic
+TYPE forall {a : Nat} {b : Nat} {r : Nat} {k : Nat} {q : Nat} {p : Nat} [inst._@.Compress.2641619267._hygCtx._hyg.26 : Fact (Nat.Prime p)] (e : Function.Embedding.{1, 1} (Sum.{0, 0} (Fin q) (Fin k)) (Fin r)) (W : FACombo.ZRows k q) (x : FACombo.ZRows r a) (y : FACombo.ZRows r b), (forall (f : (Fin q) -> (FACombo.Mat a b p)), (forall (t : Fin q), FACombo.rad a b r p x y (f t)) -> (forall (t : Fin q), FACombo.arm a b r p x y (DFunLike.coe.{1, 1, 1} (Function.Embedding.{1, 1} (Sum.{0, 0} (Fin q) (Fin k)) (Fin r)) (Sum.{0, 0} (Fin q) (Fin k)) (fun (x._@.Mathlib.Data.FunLike.Basic.2582841819._hygCtx._hyg.11 : Sum.{0, 0} (Fin q) (Fin k)) => Fin r) (Function.instFunLikeEmbedding.{1, 1} (Sum.{0, 0} (Fin q) (Fin k)) (Fin r)) e (Sum.inl.{0, 0} (Fin q) (Fin k) t)) (f t)) -> (forall (z : Fin k), FACombo.arm a b r p x y (DFunLike.coe.{1, 1, 1} (Function.Embedding.{1, 1} (Sum.{0, 0} (Fin q) (Fin k)) (Fin r)) (Sum.{0, 0} (Fin q) (Fin k)) (fun (x._@.Mathlib.Data.FunLike.Basic.2582841819._hygCtx._hyg.11 : Sum.{0, 0} (Fin q) (Fin k)) => Fin r) (Function.instFunLikeEmbedding.{1, 1} (Sum.{0, 0} (Fin q) (Fin k)) (Fin r)) e (Sum.inr.{0, 0} (Fin q) (Fin k) z)) (FACombo.blend a b k q p W f z)) -> (forall (t : Fin q), Eq.{1} (FACombo.Mat a b p) (f t) (OfNat.ofNat.{0} (FACombo.Mat a b p) 0 (Zero.toOfNat0.{0} (FACombo.Mat a b p) (Pi.instZero.{0, 0} (Fin b) (fun (a._@._internal._hyg.0 : Fin b) => (Fin a) -> (ZMod p)) (fun (i : Fin b) => Pi.instZero.{0, 0} (Fin a) (fun (a._@._internal._hyg.0 : Fin a) => ZMod p) (fun (i : Fin a) => MulZeroClass.toZero.{0} (ZMod p) (instMulZeroClassOfSemiring.{0} (ZMod p) (DivisionSemiring.toSemiring.{0} (ZMod p) (Semifield.toDivisionSemiring.{0} (ZMod p) (Field.toSemifield.{0} (ZMod p) (ZMod.instField p inst._@.Compress.2641619267._hygCtx._hyg.26)))))))))))) -> (FACombo.Part a b r (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) q k) k)
+NON-DEF
+
+ROOT	FACombo.systematic
+DEP	Int.cast
+DEP	Eq.mpr
+DEP	FACombo.bank
+DEP	instFintypeSum
+DEP	Nat.Prime
+DEP	HMul.hMul
+DEP	Finset.univ
+DEP	ZMod.commRing
+DEP	congrArg
+DEP	CommSemiring.toSemiring
+DEP	Finset
+DEP	instDecidableEqSum
+DEP	AddMonoid.toAddZeroClass
+DEP	instDecidableEqFin
+DEP	FACombo.ZRows
+DEP	FACombo.blend
+DEP	Membership.mem
+DEP	Exists
+DEP	Field.toDivisionRing
+DEP	Fact
+DEP	AddZeroClass.toAddZero
+DEP	FACombo.Mat
+DEP	Sum.casesOn
+DEP	Sum
+DEP	id
+DEP	Pi.instZero
+DEP	DivisionRing.toRing
+DEP	Sum.inl
+DEP	AddGroupWithOne.toIntCast
+DEP	Complex.instIntCast
+DEP	Field.toSemifield
+DEP	ZMod
+DEP	Finset.sum_const_zero
+DEP	Fin.fintype
+DEP	MulZeroClass.mul_zero
+DEP	Function.Embedding
+DEP	instDistribOfSemiring
+DEP	AddZero.toZero
+DEP	funext
+DEP	instHAdd
+DEP	ZMod.instField
+DEP	CommRing.toCommSemiring
+DEP	Semifield.toDivisionSemiring
+DEP	RectangularH3.Gale.RawFieldDirect2135
+DEP	Finset.instSetLike
+DEP	Distrib.toMul
+DEP	HAdd.hAdd
+DEP	Equiv.toEmbedding
+DEP	Sum.inr
+DEP	Function.Embedding.trans
+DEP	Nat
+DEP	And.intro
+DEP	True
+DEP	eq_self
+DEP	finSumFinEquiv
+DEP	Exists.intro
+DEP	FACombo.arm
+DEP	FACombo.kernel
+DEP	DivisionSemiring.toSemiring
+DEP	RectangularH3.Gale.galeDirect_of_mod_physical2135
+DEP	of_eq_true
+DEP	instAddNat
+DEP	RectangularH3.Gale.GaleDirect
+DEP	Zero.toOfNat0
+DEP	Eq.refl
+DEP	congrFun'
+DEP	AddCommMonoid.toAddMonoid
+DEP	RectangularH3.Gale.mod_injective_of_raw_direct2135
+DEP	CommRing.toRing
+DEP	Complex
+DEP	Equiv.symm
+DEP	Function.instFunLikeEmbedding
+DEP	OfNat.ofNat
+DEP	Eq.symm
+DEP	Fin
+DEP	Eq
+DEP	DFunLike.coe
+DEP	Semiring.toAddCommMonoid
+DEP	Ring.toAddGroupWithOne
+DEP	SetLike.instMembership
+DEP	Finset.sum_congr
+DEP	Finset.sum
+DEP	Eq.trans
+DEP	MulZeroClass.toZero
+DEP	RectangularH3.Gale.gale_subset2258
+DEP	instMulZeroClassOfSemiring
+DEP	instHMul
+DEP	FACombo.rad
+DEP	FACombo.Part
+MATCHES 5
