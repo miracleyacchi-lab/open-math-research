@@ -1,0 +1,24 @@
+@OwnerSystem2039.sameGroupNorm : ∀ {a b r : ℕ} (D : OwnerSystem2039 a b r) (N P : ℕ),
+  (∀ (u : Fin r), D.localK u < N) →
+    (∀ (u : Fin r), D.localQ u < P) →
+      ∀ (p : D.Transfer) (q : D.Pair),
+        cofactorIndexSupport2039 D.src D.q0 D.qs q p →
+          D.group (D.l q) = D.group p.fst →
+            D.l q ≠ p.fst →
+              ∀ (x : Fin a),
+                D.scaleA N p + min (D.beta N P (D.l q)) (D.beta N P p.fst) ≤
+                    D.scaleB N P p + min (D.alpha N (D.l q)) (D.alpha N p.fst) ∧
+                  normLead2039 (D.alpha N (D.l q)) (D.alpha N p.fst) (D.beta N P (D.l q)) (D.beta N P p.fst)
+                      (D.scaleA N p) (D.scaleB N P p) (D.vel (D.l q) x) (D.vel p.fst x) =
+                    if x = D.dest p then if D.transferMask p (D.l q) = true then ↑(D.sign p) else 0 else 0
+'RectangularH3.FA2039S.OwnerSystem2039.sameGroupNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OwnerSystem2039.physicalLead_eq : ∀ {a b r : ℕ} (D : OwnerSystem2039 a b r) (N P : ℕ),
+  (∀ (u : Fin r), D.localK u < N) →
+    (∀ (u : Fin r), D.localQ u < P) →
+      ∀ (p : D.Transfer) (q : D.Pair),
+        cofactorIndexSupport2039 D.src D.q0 D.qs q p →
+          ∀ (x : Fin a),
+            packetLeadRow2039 D.owner D.next D.l D.u D.group (D.alpha N) (D.beta N P) (D.scaleA N) (D.scaleB N P) D.vel
+                x q p =
+              if x = D.dest p then if D.transferMask p (D.l q) = true then ↑(D.sign p) else 0 else 0
+'RectangularH3.FA2039S.OwnerSystem2039.physicalLead_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,9 @@
+@OwnerSystem2039.physicalChart : {a b r : ℕ} →
+  (D : OwnerSystem2039 a b r) → (c : ℕ) → PhysicalChart2039 a b c r D.Pair D.Transfer D.Group
+'RectangularH3.FA2039S.OwnerSystem2039.physicalChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OwnerSystem2039.physicalChart_lead : ∀ {a b r : ℕ} (D : OwnerSystem2039 a b r) (c : ℕ) (p : D.Transfer) (q : D.Pair),
+  cofactorIndexSupport2039 D.src D.q0 D.qs q p →
+    ∀ (i : Fin a),
+      (D.physicalChart c).lead i q p =
+        if i = D.dest p then if D.transferMask p (D.l q) = true then ↑(D.sign p) else 0 else 0
+'RectangularH3.FA2039S.OwnerSystem2039.physicalChart_lead' depends on axioms: [propext, Classical.choice, Quot.sound]

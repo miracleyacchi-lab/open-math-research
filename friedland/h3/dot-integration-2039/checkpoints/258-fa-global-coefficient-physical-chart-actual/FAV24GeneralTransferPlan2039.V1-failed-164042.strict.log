@@ -1,0 +1,80 @@
+FAV24GeneralTransferPlan2039.lean:72:31: error: Tactic `rfl` failed: The left-hand side
+  Y (Sum.elim (fun j => mark (D.e (Sum.inl j))) markNext (Sum.inl val✝)) j
+is not definitionally equal to the right-hand side
+  of (fun i j => Sum.elim (fun t => Y (mark (D.e (Sum.inl t))) j) (fun t => Y (markNext t) j) (D.basisIndex i)) i j
+
+case inl
+a b c r : ℕ
+Q : Type u_1
+P : Type u_2
+H : Type u_3
+inst✝³ : Fintype Q
+inst✝² : Fintype P
+inst✝¹ : DecidableEq Q
+inst✝ : DecidableEq H
+C : PhysicalChart2039 a b c r Q P H
+g : Fin a
+eval : Fin r
+n s d : ℕ
+mark : Fin n → Fin r
+markNext : Fin s → Fin r
+R : SlotRecipe2039 n (b - s) d
+D : TransferRecipePlan2039 C g eval mark markNext R
+Y : Fin r → Fin b → ℂ
+Z : Fin r → Fin c → ℂ
+F : Matrix (Fin b) (Fin (b - s)) ℂ
+quot : Packet.QuotientSplit (of fun i j => Y (markNext i) j) F
+Ur : Function.Surjective (of fun i j => Y (markNext i) j).mulVec
+spark : Packet.Spark ((of fun i j => Y (mark i) j) * F)
+kills : ∀ (i : Fin b), C.src D.p i = false → Y (C.basis D.p i) ᵥ* F = 0
+hu :
+  IsUnit
+    (of fun i j =>
+      Sum.elim (fun t => of (fun i j => Y (mark i) j) (D.e (Sum.inl t)) j)
+        (fun t => of (fun i j => Y (markNext i) j) t j) (D.basisIndex i))
+i j : Fin b
+val✝ : Fin (b - s)
+⊢ Y (Sum.elim (fun j => mark (D.e (Sum.inl j))) markNext (Sum.inl val✝)) j =
+    of (fun i j => Sum.elim (fun t => Y (mark (D.e (Sum.inl t))) j) (fun t => Y (markNext t) j) (D.basisIndex i)) i j
+FAV24GeneralTransferPlan2039.lean:72:31: error: Tactic `rfl` failed: The left-hand side
+  Y (Sum.elim (fun j => mark (D.e (Sum.inl j))) markNext (Sum.inr val✝)) j
+is not definitionally equal to the right-hand side
+  of (fun i j => Sum.elim (fun t => Y (mark (D.e (Sum.inl t))) j) (fun t => Y (markNext t) j) (D.basisIndex i)) i j
+
+case inr
+a b c r : ℕ
+Q : Type u_1
+P : Type u_2
+H : Type u_3
+inst✝³ : Fintype Q
+inst✝² : Fintype P
+inst✝¹ : DecidableEq Q
+inst✝ : DecidableEq H
+C : PhysicalChart2039 a b c r Q P H
+g : Fin a
+eval : Fin r
+n s d : ℕ
+mark : Fin n → Fin r
+markNext : Fin s → Fin r
+R : SlotRecipe2039 n (b - s) d
+D : TransferRecipePlan2039 C g eval mark markNext R
+Y : Fin r → Fin b → ℂ
+Z : Fin r → Fin c → ℂ
+F : Matrix (Fin b) (Fin (b - s)) ℂ
+quot : Packet.QuotientSplit (of fun i j => Y (markNext i) j) F
+Ur : Function.Surjective (of fun i j => Y (markNext i) j).mulVec
+spark : Packet.Spark ((of fun i j => Y (mark i) j) * F)
+kills : ∀ (i : Fin b), C.src D.p i = false → Y (C.basis D.p i) ᵥ* F = 0
+hu :
+  IsUnit
+    (of fun i j =>
+      Sum.elim (fun t => of (fun i j => Y (mark i) j) (D.e (Sum.inl t)) j)
+        (fun t => of (fun i j => Y (markNext i) j) t j) (D.basisIndex i))
+i j : Fin b
+val✝ : Fin s
+⊢ Y (Sum.elim (fun j => mark (D.e (Sum.inl j))) markNext (Sum.inr val✝)) j =
+    of (fun i j => Sum.elim (fun t => Y (mark (D.e (Sum.inl t))) j) (fun t => Y (markNext t) j) (D.basisIndex i)) i j
+'RectangularH3.FA2039S.TransferRecipePlan2039.physical_box' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
