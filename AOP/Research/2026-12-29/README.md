@@ -319,3 +319,6 @@ Actual h>=5 donor axes, arbitrary fully-active passive axes via Gray receiver gr
 
 ### 0644 — Overlapping low role paths extend long aspect; isolated own equal-gap rank
 All actual four-factor ranks d>=40,c<=ab/(1+6/d),a>=162 sorted, true ordinary partial derivative rank preloading and actual path role overlap. Separate genuine own equal-gap packet k=2eg expected rank; unequal-gap and global joint S remain. No universal AOP or Lean.
+
+### 0645 — C=P+1 scalar upper P>=4 and passive ratio2 finite six nonbinary
+Literal paired parity actual upper, P3 separate; actual passive Gray full ratio1..2 with retained inner A′, six bounded nonbinary plus growing binary factors cover growing x=o(W). No whole AOP or Lean.
