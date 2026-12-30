@@ -600,3 +600,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0713 5b51b32cc84b70cb42fbc4200038027a1de78df0 16/16 exact; 0714
 ### 0714 — Method-only exact limitations: single-pole Cauchy transformed short space constant; AD/RC packet surplus arithmetic not actual coupled rank. No new rank theorem or defect claim.
+
+- 0714 59885d24607fea01c009e998e34cdf74ced74240 18/18 exact; 0715
+### 0715 — Extreme M=0 single-grid actual width via local inverse-support invariance (accepted D≥3); M−3 one-C arbitrary R count x≥2,t≥2x+1 both criticals via Latin guards, genuine pure extension and finite-near normalized donor proof. No y≥2, multi-step extreme, full AOP or Lean.

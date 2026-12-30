@@ -1,3 +1,3 @@
-# Checkpoint 0714
+# Checkpoint 0715
 
-### 0714 — Method-only exact limitations: single-pole Cauchy transformed short space constant; AD/RC packet surplus arithmetic not actual coupled rank. No new rank theorem or defect claim.
+### 0715 — Extreme M=0 single-grid actual width via local inverse-support invariance (accepted D≥3); M−3 one-C arbitrary R count x≥2,t≥2x+1 both criticals via Latin guards, genuine pure extension and finite-near normalized donor proof. No y≥2, multi-step extreme, full AOP or Lean.
