@@ -1,0 +1,3 @@
+@RawOwnerData2039.grid_of_raw_data : ∀ {a b r : ℕ} (D : RawOwnerData2039 a b r) (c : ℕ) (maxArm : Fin a → ℕ)
+  (owner : D.ownerOK), (D.toPlan owner).numericOK c maxArm → GridSpan a b c r
+'RectangularH3.FA2039S.RawOwnerData2039.grid_of_raw_data' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,47 @@
+{
+  "status": "Source-only alternative final scalar bridge to avoid known semireducible alias simp transport: exact same original seat proposition with one predecessor variable, congrArg on actual predecessor identity. Same raw/physical groups, all gates unchanged. RawV15 candidate retained, bridgeV15 source retained; only scalar bridge and dependents new V16, no check or acceptance.",
+  "modules": [
+    {
+      "old": "FAV24ScalarPacketTableBridgeV152039.lean",
+      "oldSHA": "596494f8cca9573808ed13ad465f798447fa742c1ba57ba633fccccba7cd9021",
+      "new": "FAV24ScalarPacketTableBridgeV162039.lean",
+      "newSHA": "7739dd5fd8c83e56357786c445cf5fd26b0797dc9f040a47b387b3437ed2639d",
+      "imports": [
+        "import FAV24ScalarPacketTableV22039",
+        "import FAV24RawOwnerDataV152039"
+      ]
+    },
+    {
+      "old": "FAV24ScalarGroupTableBridgeV152039.lean",
+      "oldSHA": "1f868bc9af1e3a8f7a9d336b5f18eeebc587439ef5f01dc3b5a90b5673ff681e",
+      "new": "FAV24ScalarGroupTableBridgeV162039.lean",
+      "newSHA": "8bdbf8c57b1cba801e9e581ff19a6cf0214a318acc147b56e032e823331f5680",
+      "imports": [
+        "import FAV24ScalarGroupTableV22039",
+        "import FAV24ScalarPacketTableBridgeV162039"
+      ]
+    },
+    {
+      "old": "FAV24ScalarDirectTableBridgeV152039.lean",
+      "oldSHA": "6e6ba9021e05476cb66c446fbf87317d8095376ba6a0ce9a40f100a6438cdb10",
+      "new": "FAV24ScalarDirectTableBridgeV162039.lean",
+      "newSHA": "bea9d1735451f8a561012246d15b8b9b6c0a830b92b08dd3d240326c93245cfc",
+      "imports": [
+        "import FAV24ScalarDirectTableV22039",
+        "import FAV24ScalarPacketTableBridgeV162039",
+        "import FAV24DirectSeatPlanV152039"
+      ]
+    },
+    {
+      "old": "FAV24ScalarColorTableBridgeV152039.lean",
+      "oldSHA": "c7a48e37d8d7d9a6af5068326b85b9a86ce8a55987242ea85e0009261d31e452",
+      "new": "FAV24ScalarColorTableBridgeV162039.lean",
+      "newSHA": "14a53c81339c84a3ff738ff93bfedcdecadb58f04ada6759728b5d355dfc9b7c",
+      "imports": [
+        "import FAV24ScalarColorTableV22039",
+        "import FAV24ScalarPacketTableBridgeV162039",
+        "import FAV24ColoredReceiverProbeV152039"
+      ]
+    }
+  ]
+}

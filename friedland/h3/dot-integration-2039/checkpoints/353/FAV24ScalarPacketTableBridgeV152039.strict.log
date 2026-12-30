@@ -1,0 +1,33 @@
+FAV24ScalarPacketTableBridgeV152039.lean:32:2: error: Type mismatch: After simplification, term
+  seat g
+ has type
+  And (D.M g + D.M (prev g) ≤ c)
+    ((∀ (i : Fin a), D.K g ≤ D.M i) ∧
+      (∀ (h : D.Active g), D.groupSize ↑h ≤ D.ell c g) ∧
+        (∀ (h : D.Active g) (u : Fin (D.groupSize ↑h)), D.arms g (↑h) u ≤ maxArm g) ∧
+          ∑ h, ∑ u, (1 + D.arms g (↑h) u) + (D.ell c g - 1) * maxArm g ≤ D.K g * D.ell c g ∧
+            D.K g * D.ell c g ≤ r - D.M g - D.M (prev g) + ∑ h, ∑ u, D.arms g (↑h) u)
+but is expected to have type
+  And ((D.toRaw.toPlan ⋯).M g + (D.toRaw.toPlan ⋯).M (prev g) ≤ c)
+    ((∀ (i : Fin a), (D.toRaw.toPlan ⋯).K g ≤ (D.toRaw.toPlan ⋯).M i) ∧
+      (∀ (h_1 : (D.toRaw.toPlan ⋯).Active g),
+          (D.toRaw.toPlan ⋯).groupSize ↑h_1 ≤ c - ((D.toRaw.toPlan ⋯).M g + (D.toRaw.toPlan ⋯).M (prev g))) ∧
+        (∀ (h_1 : (D.toRaw.toPlan ⋯).Active g) (u : Fin ((D.toRaw.toPlan ⋯).groupSize ↑h_1)),
+            (D.toRaw.toPlan ⋯).rawArms g (↑h_1) u ≤ maxArm g) ∧
+          ∑ h_1, ∑ u, (1 + (D.toRaw.toPlan ⋯).rawArms g (↑h_1) u) +
+                (c - ((D.toRaw.toPlan ⋯).M g + (D.toRaw.toPlan ⋯).M (prev g)) - 1) * maxArm g ≤
+              (D.toRaw.toPlan ⋯).K g * (c - ((D.toRaw.toPlan ⋯).M g + (D.toRaw.toPlan ⋯).M (prev g))) ∧
+            (D.toRaw.toPlan ⋯).K g * (c - ((D.toRaw.toPlan ⋯).M g + (D.toRaw.toPlan ⋯).M (prev g))) ≤
+              r - (D.toRaw.toPlan ⋯).M g - (D.toRaw.toPlan ⋯).M (prev g) +
+                ∑ h_1, ∑ u, (D.toRaw.toPlan ⋯).rawArms g (↑h_1) u)
+'RectangularH3.FA2039S.ScalarPacketTable2039.OwnerData.toRawPrev' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FA2039S.ScalarPacketTable2039.OwnerData.toRawSeats' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FA2039S.ScalarPacketTable2039.grid_of_scalar_row' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

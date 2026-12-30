@@ -1,0 +1,23 @@
+@RawOwnerPlan2039.grid_of_raw_owner_plan : ∀ {a b r : ℕ} (P : RawOwnerPlan2039 a b r) (c : ℕ)
+  (ok : (g : Fin a) → P.RawReceiverGate c g), GridSpan a b c r
+'RectangularH3.FA2039S.RawOwnerPlan2039.grid_of_raw_owner_plan' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RawOwnerPlan2039.grid_of_numeric_plan : ∀ {a b r : ℕ} (P : RawOwnerPlan2039 a b r) (c : ℕ) (maxArm : Fin a → ℕ),
+  P.numericOK c maxArm → GridSpan a b c r
+'RectangularH3.FA2039S.RawOwnerPlan2039.grid_of_numeric_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RawOwnerPlan2039.activeSentMass : ∀ {a b r : ℕ} (P : RawOwnerPlan2039 a b r) (g : Fin a),
+  ∑ h, ∑ u, P.system.groupArms g (↑h) u = ∑ h, ∑ u, P.rawArms g (↑h) u
+'RectangularH3.FA2039S.RawOwnerPlan2039.activeSentMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RawOwnerPlan2039.activeWeightMass : ∀ {a b r : ℕ} (P : RawOwnerPlan2039 a b r) (g : Fin a),
+  ∑ h, ∑ u, P.system.groupWeight g (↑h) u = ∑ h, ∑ u, (1 + P.rawArms g (↑h) u)
+'RectangularH3.FA2039S.RawOwnerPlan2039.activeWeightMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RawOwnerPlan2039.actualCap : ∀ {a b r : ℕ} (P : RawOwnerPlan2039 a b r) {g : Fin a} {m : ℕ},
+  (∀ (h : P.Active g) (u : Fin (P.groupSize ↑h)), P.rawArms g (↑h) u ≤ m) →
+    ∀ (h : P.system.ActivePacket (P.active g)) (u : Fin (P.system.groupSize ↑h)), P.system.groupArms g (↑h) u ≤ m
+'RectangularH3.FA2039S.RawOwnerPlan2039.actualCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RawOwnerPlan2039.actualEnough : ∀ {a b r : ℕ} (P : RawOwnerPlan2039 a b r) (c : ℕ) (g : Fin a),
+  P.K g * P.ell c g ≤ r - P.M g - P.M (P.prev g) + ∑ x, ∑ u, P.rawArms g (↑x) u →
+    P.K g * P.ell c g ≤
+      Fintype.card (P.system.OutsideMark g ↑((P.pathEquiv g) 0)) + ∑ x, ∑ u, P.system.groupArms g (↑x) u
+'RectangularH3.FA2039S.RawOwnerPlan2039.actualEnough' depends on axioms: [propext, Classical.choice, Quot.sound]
