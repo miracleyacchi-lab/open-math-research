@@ -384,3 +384,5 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 ### 0672 — LANDMARK full specified viable low-P affine upper c=C−2 higher hidden via actual asymmetric spares and global second-order. Both c=C−1/C−2 upper now covered for u≤P−2 under exact gates, hidden orientation u≥P−1 remains.
 
 ### 0673 — All protected nonextreme zero-leading deficient star remainders now take D≥ceil(A/t)+1 (or earlier smaller gate), exact actual source allocation under prior physical dependencies. No extreme/no faster zero-leading decrement.
+
+### 0674 — Actual specialized moving-central lower own residual image exactly coordinate W0 on one extra probe; explicit limitation: same-physical-tuple relative exterior rank not established, not nonperfect closure.

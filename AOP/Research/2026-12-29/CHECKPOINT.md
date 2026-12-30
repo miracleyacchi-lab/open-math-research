@@ -1,3 +1,3 @@
-# Checkpoint 0673
+# Checkpoint 0674
 
-### 0673 — All protected nonextreme zero-leading deficient star remainders now take D≥ceil(A/t)+1 (or earlier smaller gate), exact actual source allocation under prior physical dependencies. No extreme/no faster zero-leading decrement.
+### 0674 — Actual specialized moving-central lower own residual image exactly coordinate W0 on one extra probe; explicit limitation: same-physical-tuple relative exterior rank not established, not nonperfect closure.

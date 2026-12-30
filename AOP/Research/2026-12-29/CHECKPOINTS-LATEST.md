@@ -477,3 +477,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0672 3b786af74109cd9027e204fee676eba24e893419 16/16 exact; 0673
 ### 0673 — All protected nonextreme zero-leading deficient star remainders now take D≥ceil(A/t)+1 (or earlier smaller gate), exact actual source allocation under prior physical dependencies. No extreme/no faster zero-leading decrement.
+
+- 0673 4c4537134e1c4eab78b7b8c4129cf9b73bb2bd0c 18/18 exact; 0674
+### 0674 — Actual specialized moving-central lower own residual image exactly coordinate W0 on one extra probe; explicit limitation: same-physical-tuple relative exterior rank not established, not nonperfect closure.
