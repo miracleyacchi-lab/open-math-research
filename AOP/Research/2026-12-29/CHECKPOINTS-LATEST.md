@@ -371,3 +371,7 @@ Actual bounded physical axes, 1<=x/M<=2 incl moving/exact upper, retained A′ a
 - 0640 c8e25b343156733c3494ea665dd68ece4bb161f2 22/22 exact; 0641
 ### 0641 — M−3 one-each both criticals and grouped literal Hall sharpening
 One genuine extra corner mark fills actual M residual after exact old image intersection, true r+1 full; x=y=1 M−3 all ranks. Separate actual grouped boundary Hall reduces finite cycles; exact gate improvement, compiler candidate numeric cutoff not accepted. No Lean.
+
+- 0641 d07d280cdda71e1f9f697144de2a8c229fe25921 20/20 exact; 0642
+### 0642 — Arbitrary length actual cube path incidence, wider long aspect
+All ranks actual sorted (d,a,b,c), a>=162, d>=40 and c<=ab/(1+9/d), or d>=64 and c<=ab/(1+8/d). True path degree codim accounting removes enhanced flatten-rank elimination, actual edge routing. No whole aspect or all-order AOP/Lean.
