@@ -1,0 +1,14 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o QRW13SmallBankFamilyV4_2039.olean QRW13SmallBankFamilyV4_2039.lean
+'RectangularH3.FAOriginalQR2039.W13SmallBankFamily2039.entriesKeys' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FAOriginalQR2039.W13SmallBankFamily2039.sameKeys' depends on axioms: [propext]
+'RectangularH3.FAOriginalQR2039.W13SmallBankFamily2039.distinctKeys' depends on axioms: [propext]
+'RectangularH3.FAOriginalQR2039.W13SmallBankFamily2039.countOK' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FAOriginalQR2039.W13SmallBankFamily2039.keyCoverage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FAOriginalQR2039.W13SmallBankFamily2039.orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=0 elapsed_s=10.817 peak_rss_kib=3586008 proc_sample_kib=3585248 rusage_peak_kib=3586008 user_s=4.500 system_s=2.452
