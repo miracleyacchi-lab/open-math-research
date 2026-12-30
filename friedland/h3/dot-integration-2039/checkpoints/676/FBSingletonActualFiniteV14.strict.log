@@ -1,0 +1,71 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o FBSingletonActualFiniteV14.olean FBSingletonActualFiniteV14.lean
+FBSingletonActualFiniteV14.lean:69:6: error: No goals to be solved
+FBSingletonActualFiniteV14.lean:83:64: error: unsolved goals
+K : Type u_1
+inst✝ : Field K
+a k N d T m g : ℕ
+k2 : 2 ≤ k
+ka : k ≤ a
+hd : 0 < d
+hT : 0 < T
+hfit : d * T ≤ N
+hfree : N - d = a - k
+_tfree : T - 1 ≤ a - k
+hg : g ≤ T * m
+hp : 0 < a * m - g
+owner : Fin a
+ho : ↑owner < k
+bFixed : Option (Fin m)
+g0 : Fin d := ⟨0, hd⟩
+J : Type := Fin (T - 1)
+Z : Type := Fin (N - d * T)
+Rows : Type := GroupSourceRows (Fin d) J Z
+Tail : Type := GroupTailRows (Fin d) J Z g0
+cardRows : Fintype.card (GroupSourceRows (Fin d) (Fin (T - 1)) (Fin (N - d * T))) = N
+cardTail : Fintype.card (GroupTailRows (Fin d) (Fin (T - 1)) (Fin (N - d * T)) g0) = a - k
+eo : Fintype.card (Fin N) = Fintype.card Rows
+eN : Fin N ≃ Rows := Fintype.equivOfCardEq eo
+tail : GroupTailRows (Fin d) (Fin (T - 1)) (Fin (N - d * T)) g0 ↪ Fin a := singletonTailActual g0 ka cardTail
+eU : Fin (a - k) ≃ Tail := (Fintype.equivOfCardEq ⋯).symm
+ownerK : Fin k := ⟨↑owner, ho⟩
+marker : Fin a
+hm : ↑marker < k
+hdiff : ↑marker ≠ ↑ownerK
+diff : marker ≠ owner
+notTail : ∀ (f : Tail), tail f ≠ marker
+sel : Fin g ↪ (Fin (T - 1) ⊕ Unit) × Fin m := singletonSelActual hT hg
+rs : Fin g ↪ Fin a × Fin m := singletonReceiverSelection g0 tail marker notTail sel
+x✝ : Fintype (Unselected rs) := Fintype.ofFinite (Unselected rs)
+avoid : ∀ (b : Fin m) (e : Fin g), rs e ≠ (owner, b)
+cRad : Fintype.card (Unselected rs) = a * m - g
+eP0 : Fin (a * m - g) ≃ Unselected rs := Fintype.equivOfCardEq ⋯
+last : Fin (a * m - g) := ⟨a * m - g - 1, ⋯⟩
+eP : Fin (a * m - g) ≃ Unselected rs
+eMark : ∀ (b : Fin m), bFixed = some b → ↑(eP last) = (owner, b)
+X0 : GroupSourceRows (Fin d) (Fin (T - 1)) (Fin (N - d * T)) → Fin a → K := singletonSourceX g0 tail marker
+X : Fin N → Fin a → K := fun o => X0 (eN o)
+rad : Fin (a * m - g) → Fin a × Fin m := fun p => ↑(eP p)
+radInj : Function.Injective rad
+aug :
+  have rs := singletonReceiverSelection g0 tail marker notTail sel;
+  have X := singletonSourceX g0 tail marker;
+  have A0 := fun l f => X l (tail f) * 1;
+  have Rb := (receiverRadial rs)ᵀ;
+  ∀ (R : Matrix (GroupSourceRows (Fin d) (Fin (T - 1)) (Fin (N - d * T))) (Fin a × Fin m) K),
+    ∃ V Y l, A0 * V + Y * Rb + ∑ p, l p • singletonOrdinaryB X p = R
+A0 : Matrix Rows Tail K := fun l f => X0 l (tail f) * 1
+Rb : Matrix (Unselected rs) (Fin a × Fin m) K := (receiverRadial rs)ᵀ
+C : Rows × Fin m → Matrix Rows (Fin a × Fin m) K := singletonOrdinaryB X0
+eD : Fin a × Fin m ≃ Fin a × Fin m := Equiv.refl (Fin a × Fin m)
+eH : Fin N × Fin m ≃ Rows × Fin m := eN.prodCongr (Equiv.refl (Fin m))
+onto :
+  ∀ (R : Matrix (Fin N) (Fin a × Fin m) K),
+    ∃ X Y l, A0.submatrix ⇑eN ⇑eU * X + Y * Rb.submatrix ⇑eP ⇑eD + ∑ i, l i • (C (eH i)).submatrix ⇑eN ⇑eD = R
+f : Fin (a - k)
+⊢ { toFun := fun i => ⟨k + ↑i, ⋯⟩, inj' := ⋯ } f = ⟨k + ↑f, ⋯⟩
+FBSingletonActualFiniteV14.lean:89:4: error: No goals to be solved
+'RectangularH3.FBOriginalV24.singleton_distinct_finite_ambient' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+monitored_exit=1 elapsed_s=2.605 peak_rss_kib=2068016 proc_sample_kib=2068016 rusage_peak_kib=2068016 user_s=1.989 system_s=0.606

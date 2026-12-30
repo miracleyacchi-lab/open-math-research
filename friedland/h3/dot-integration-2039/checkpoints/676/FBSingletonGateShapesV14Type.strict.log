@@ -1,0 +1,31 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o FBSingletonGateShapesV14Type.olean FBSingletonGateShapesV14Type.lean
+@RectangularH3.FBOriginalV24.singleton_group_cardinalities : ∀ {d T N a k : ℕ},
+  0 < d →
+    0 < T →
+      d * T ≤ N →
+        N - d = a - k →
+          ∀ (g0 : Fin d),
+            Fintype.card (RectangularH3.FBOriginalV24.GroupSourceRows (Fin d) (Fin (T - 1)) (Fin (N - d * T))) = N ∧
+              Fintype.card (RectangularH3.FBOriginalV24.GroupTailRows (Fin d) (Fin (T - 1)) (Fin (N - d * T)) g0) =
+                a - k
+@RectangularH3.FBOriginalV24.singletonTailActual_ge : ∀ {d T N a k : ℕ} (g0 : Fin d) (ka : k ≤ a)
+  (eq : Fintype.card (RectangularH3.FBOriginalV24.GroupTailRows (Fin d) (Fin (T - 1)) (Fin (N - d * T)) g0) = a - k)
+  (f : RectangularH3.FBOriginalV24.GroupTailRows (Fin d) (Fin (T - 1)) (Fin (N - d * T)) g0),
+  k ≤ ↑((RectangularH3.FBOriginalV24.singletonTailActual g0 ka eq) f)
+@RectangularH3.FBOriginalV24.singletonOtherMarker : ∀ {a k : ℕ},
+  2 ≤ k → k ≤ a → ∀ (owner : Fin k), ∃ marker, ↑marker < k ∧ ↑marker ≠ ↑owner
+@RectangularH3.FBOriginalV24.singletonReceiverFixedAvoided : ∀ {d T N a k m g : ℕ} (g0 : Fin d) (ka : k ≤ a)
+  (eq : Fintype.card (RectangularH3.FBOriginalV24.GroupTailRows (Fin d) (Fin (T - 1)) (Fin (N - d * T)) g0) = a - k)
+  (hT : 0 < T) (hg : g ≤ T * m) (marker : Fin a) (hm : ↑marker < k) (owner : Fin a),
+  ↑owner < k →
+    marker ≠ owner →
+      ∀ (b0 : Fin m),
+        let tail := RectangularH3.FBOriginalV24.singletonTailActual g0 ka eq;
+        have ht := ⋯;
+        have sel := RectangularH3.FBOriginalV24.singletonSelActual hT hg;
+        ∀ (e : Fin g), (RectangularH3.FBOriginalV24.singletonReceiverSelection g0 tail marker ht sel) e ≠ (owner, b0)
+'RectangularH3.FBOriginalV24.singleton_group_cardinalities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.singletonTailActual_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.singletonOtherMarker' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FBOriginalV24.singletonReceiverFixedAvoided' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=0 elapsed_s=1.806 peak_rss_kib=2045620 proc_sample_kib=2029724 rusage_peak_kib=2045620 user_s=1.119 system_s=0.622
