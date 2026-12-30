@@ -1,0 +1,19 @@
+FBV4GlobalMarkBlockBasicV3_2039.lean:37:48: error: unsolved goals
+c : Fin 3
+z : V4BlockIndex c
+h : (v4block c z).marked = 1
+⊢ ↑z < 6
+FBV4GlobalMarkBlockBasicV3_2039.lean:38:34: error: This simp argument is unused:
+  (v4MarkOfBlock c z h).isLt
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [v4BlockMark, v4MarkOfBlock]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.FBOriginalV24.v4BlockMark' depends on axioms: [propext]
+'RectangularH3.FBOriginalV24.v4mark_block_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4mark_of_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4BCell_mark_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4MarkOfBlock' depends on axioms: [propext]
+'RectangularH3.FBOriginalV24.v4markOfBlock_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4markOfBlock_read' depends on axioms: [propext, sorryAx]

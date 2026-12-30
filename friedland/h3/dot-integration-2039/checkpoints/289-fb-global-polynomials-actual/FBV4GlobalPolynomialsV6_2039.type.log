@@ -1,0 +1,16 @@
+v4axisB_mark_block : ∀ (c : Fin 3) (i : Fin 6), v4blockB c ((v4axisB c) (Sum.inl i)) = (v4markBlock c) i
+v4Y_supported : ∀ (c : Fin 3) (o : V4Ordinary c) (b : V4B c), v4blockB c b ≠ v4blockO c o → v4Y c o b = 0
+v4Yr_supported : ∀ (c : Fin 3) (l : V4Rad c) (b : V4B c), v4blockB c b ≠ v4blockRad c l → v4Yr c l b = 0
+v4CommonPhysical_from_pair_slices : ∀ (c : Fin 3),
+  (∀ (i : V4BlockIndex c × V4BlockIndex c),
+      ∃ u, Function.Surjective (((v4PhysicalMatrix c).submatrix (fun r => ↑r) id).map ⇑(MvPolynomial.eval u)).mulVec) →
+    (∃ u, Function.Surjective ((v4TrueRadialMatrix c).map ⇑(MvPolynomial.eval u)).mulVec) →
+      ∃ u,
+        Function.Surjective ((v4PhysicalMatrix c).map ⇑(MvPolynomial.eval u)).mulVec ∧
+          Function.Surjective ((v4TrueRadialMatrix c).map ⇑(MvPolynomial.eval u)).mulVec
+'RectangularH3.FBOriginalV24.v4axisB_mark_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4Y_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4Yr_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4CommonPhysical_from_pair_slices' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
