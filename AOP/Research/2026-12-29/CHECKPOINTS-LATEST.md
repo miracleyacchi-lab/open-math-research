@@ -242,3 +242,7 @@ e44cb0a183ae433784459f02fd4cc131934e124c
 - 0538 2c4afe6de257f8f4ef4f26fb11cdbf997cacb58f 18/18 exact; 0539 
 ### 0539 — LANDMARK FINAL min3 BOTH criticals eventually compact sorted aspect (7/5,2) including 7/5 by overlap, actual arbitrary bounded base poles plus residual relay, generalized raw/Gale and rounding reserve. Combined 0536 all compact (5/4,2); endpoint5/4 and2 separate. FINAL low short P complete HH scalar hyperplanes under explicit u/v gates, mixed/LL not closed. Independent math audits PASS.
 
+
+- 0539 7991757fc399e1f8512ace7341ff780701cf7982 18/18 exact; 0540 
+### 0540 — FINAL general finite mixed-kernel capacity-flow upper for color-feasible nonnormalized profiles; direct+multiple borrowed true directions, exact per-target line separation and actual two-switch Schur. Automatic when L,U≥2,D_l,D_m≥1. Not all color feasibility or arbitrary affine offsets. Independent math audit PASS.
+
