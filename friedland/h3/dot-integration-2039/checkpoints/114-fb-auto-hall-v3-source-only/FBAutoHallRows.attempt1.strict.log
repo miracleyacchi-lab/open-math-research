@@ -1,0 +1,16 @@
+FBAutoHallRows.lean:31:0: error: automatically included section variable(s) unused in theorem `RectangularH3.DotFBWeighted.finiteBalancedHallTest_iff`:
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FBAutoHallRows.lean:80:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (autoHallRowsTest a n E j)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+'RectangularH3.DotFBWeighted.finiteBalancedHallTest_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.DotFBWeighted.autoHallRowsTest_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.DotFBWeighted.autoHallRowsCheck_sound' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
