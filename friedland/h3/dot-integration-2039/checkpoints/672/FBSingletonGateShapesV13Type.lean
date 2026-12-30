@@ -1,0 +1,9 @@
+import FBSingletonGateShapesV13
+#check @RectangularH3.FBOriginalV24.singleton_group_cardinalities
+#check @RectangularH3.FBOriginalV24.singletonTailActual_ge
+#check @RectangularH3.FBOriginalV24.singletonOtherMarker
+#check @RectangularH3.FBOriginalV24.singletonReceiverFixedAvoided
+#print axioms RectangularH3.FBOriginalV24.singleton_group_cardinalities
+#print axioms RectangularH3.FBOriginalV24.singletonTailActual_ge
+#print axioms RectangularH3.FBOriginalV24.singletonOtherMarker
+#print axioms RectangularH3.FBOriginalV24.singletonReceiverFixedAvoided
