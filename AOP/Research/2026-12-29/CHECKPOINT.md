@@ -1,4 +1,4 @@
-# Checkpoint 0430
+# Checkpoint 0431
 
-### 0430
-Actual fixed W E≈k reserve seam graph/all-HH columns local pole-isolated detector candidate (shared product T0 compatibility explicit open), and symbolic actual integer-density packet local row motion min(C|J|,P−1) candidate for arbitrary fixed W/P/Q, no global packet rank. Neither is promoted beyond literal source custody. H3 paused.
+### 0431
+Mandatory N1 no-slack generic finite pole exact active/inactive block separation addendum candidate: inactive square W1 at first pole only, active tall chain sizes sum m_A not all m, preserves exact ideal physical projection at generic finite poles; literal spare aggregate and full-collision p<k source previously frozen, full independent audit pending. No promotion yet. H3 paused.
