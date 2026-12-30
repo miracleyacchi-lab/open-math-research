@@ -1,0 +1,14 @@
+# Full protected non-extreme D reduction: close the final remainder
+
+30 December 2026. Exact final extension of AOP-ZeroLeadingProtectedStars-ExactGeneralRemainder-GridReduction.md. This covers its sole remaining r0=t-1 with large ell/t, and hence gives D>=ceil(A/t)+1 for EVERY protected non-extreme deficient M=0 case. Same actual physics and geometric gates; no extreme case or faster defect decrement.
+
+As in earlier notes, let ell=B0-s'>0, ell<=(t-1)(A-1), A=t q0+r0, u=A ell/t integer. In case r0=t-1, K=ell/t integer, because t divides r0 ell and gcd(t,t-1)=1. Choose t-1 unprotected star weights
+      ell_j=K+e_j,   e_j>=0 integers,   sum_j e_j=K,
+      e_j<=A-1-K.
+This is feasible: K<=A-1 and (t-1)(A-1-K)>=K by ell<= (t-1)(A-1). Protected j0 has weight zero. Retain earlier cyclic source-row residue selection with these actual weights.
+
+Allocate q0 whole stars of each j to each of t bins. Concatenate in the SAME unprotected j order the leftover r0 cycles, one remaining source star per j in each cycle. Cycle length ell=tK, residual bin length C=(t-1)K. Each bin boundary is a multiple of K in the full leftover word. Number j=1,...,t-1. In one cycle the actual j-th star is interval [s_j,s_j+ell_j) of integer edge indices, s_j=(j-1)K+E_(j-1), E_j=sum_{i<=j}e_i, 0<=E_j<=K. Its end is jK+E_j. Thus this interval contains at most one STRICTLY INTERNAL multiple of K, namely jK (when that point is internal): the start is at least (j-1)K and the end at most (j+1)K. 
+
+Suppose a residual bin [x,x+C) met a positive number of edges of the same j-th star in two consecutive cycles. Translating cycle origins by multiples of ell (and thus K), first star interval is [s,s+ell_j), next [s+ell,s+ell+ell_j). Necessarily x<s+ell_j and x+C>s+ell, hence s+K<x<s+ell_j. Therefore BOTH x-K and x are strictly internal to the first star. They are distinct multiples of K since x is a bin boundary. Contradiction. Nonconsecutive cycles cannot both meet a bin of length C<ell. Hence each leftover bin has at most one star piece of any j, all integers. Add q0 whole stars, at most q0+1=ceil(A/t) pieces per (source j,destination bin). This is exactly the earlier actual star transfer requirement with D-1 distinct nonzero offsets; use D>=ceil(A/t)+1.
+
+Together with the previous r0<=t-2 proof (and r0=0 trivial), this closes ALL remainders. The same prior actual formula(5), protected source un-tilted, per-target ordinary/mixed independent output freedom, and old-core bilinear descent apply. Preserve A=2 row-intersection gate, original exact smaller-D schedule if available, and D+2 common coefficient pool width gates. No global numerical B_a or zero-leading multiple defect decrement.
