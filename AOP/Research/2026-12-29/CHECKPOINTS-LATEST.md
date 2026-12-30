@@ -447,3 +447,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0662 25673af9e919bf129f1f1d867e688849c9bb6b07 18/18 exact; 0663
 ### 0663 — Positive half f actual pair pooling for general n≥3,A≥n+1 with exact R-dimensional common/exclusive bundles and at most 3(R−1) additional rounding per pair. Original physical gates and no global cutoff remain.
+
+- 0663 cb376437c6f5fd10ef77d0cc057bc6b6e17605b1 16/16 exact; 0664
+### 0664 — Mandatory clarification for earlier switched scalar-spare HH upper proofs: specialize foreign-private repair variables only; designated FREE variables remain generic. Exact proof scope unchanged, direct C−2 rank unaffected.

@@ -1,3 +1,3 @@
-# Checkpoint 0663
+# Checkpoint 0664
 
-### 0663 — Positive half f actual pair pooling for general n≥3,A≥n+1 with exact R-dimensional common/exclusive bundles and at most 3(R−1) additional rounding per pair. Original physical gates and no global cutoff remain.
+### 0664 — Mandatory clarification for earlier switched scalar-spare HH upper proofs: specialize foreign-private repair variables only; designated FREE variables remain generic. Exact proof scope unchanged, direct C−2 rank unaffected.
