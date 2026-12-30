@@ -1,0 +1,10 @@
+import FBV4Row125DispatchOnly2039
+import FBV4SameMarkedStructural0V8_2039
+import FBV4Pair02LocalBridgeV14_2039
+import FBV4SingletonDistinctPairsV24_2039
+import FBV4SingletonSameLocalV6_2039
+namespace RectangularH3.FBOriginalV24
+theorem v4_row125_local_of_pair1 (h1:V4LocalWitness 1):∀i j:V4BlockIndex 0,V4LocalWitness (v4pairDispatch 0 i j):=
+  v4_row125_local SM25Local.actual_same_pair h1 V4Pair02LocalBridge.actual_pair02_local v4_local_pair3_distinct v4_local_pair4_same
+#print axioms v4_row125_local_of_pair1
+end RectangularH3.FBOriginalV24

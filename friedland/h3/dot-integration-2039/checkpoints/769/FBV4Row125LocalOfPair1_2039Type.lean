@@ -1,0 +1,3 @@
+import FBV4Row125LocalOfPair1_2039
+#check @RectangularH3.FBOriginalV24.v4_row125_local_of_pair1
+#print axioms RectangularH3.FBOriginalV24.v4_row125_local_of_pair1
