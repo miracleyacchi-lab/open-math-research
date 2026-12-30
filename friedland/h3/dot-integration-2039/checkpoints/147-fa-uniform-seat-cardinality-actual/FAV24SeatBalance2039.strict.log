@@ -1,0 +1,49 @@
+FAV24SeatBalance2039.lean:22:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FAV24SeatBalance2039.lean:35:4: error: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+FAV24SeatBalance2039.lean:125:26: error: Application type mismatch: The argument
+  fun s => ↑(w i s)
+has type
+  Fin e → ℤ
+but is expected to have type
+  Finset (Fin e)
+in the application
+  Equiv.Perm.sum_comp (pi i) fun s => ↑(w i s)
+FAV24SeatBalance2039.lean:155:53: error(lean.invalidField): Invalid field `mp`: The environment does not contain `Function.mp`, so it is not possible to project the field `mp` from an expression
+  mul_le_mul_left ?m.423
+of type
+  ∀ (a : ?m.417), ?m.421 * a ≤ ?m.422 * a
+FAV24SeatBalance2039.lean:155:46: error: Application type mismatch: The argument
+  epos'
+has type
+  0 < ↑e
+but is expected to have type
+  ?m.421 ≤ ?m.422
+in the application
+  mul_le_mul_left epos'
+FAV24SeatBalance2039.lean:179:26: error: Application type mismatch: The argument
+  fun s => ↑(w i s)
+has type
+  Fin e → ℤ
+but is expected to have type
+  Finset (Fin e)
+in the application
+  Equiv.Perm.sum_comp (pi i) fun s => ↑(w i s)
+'RectangularH3.FA2039S.balancePacketSeats2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.packetSeatsCapacity2039' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.packetSeatsCapacityStrict2039' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

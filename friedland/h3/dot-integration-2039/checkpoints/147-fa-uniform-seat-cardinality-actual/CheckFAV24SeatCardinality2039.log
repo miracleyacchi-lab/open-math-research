@@ -1,0 +1,16 @@
+@ownerFiberCard2039 : ∀ {I : Type u_1} [inst : Fintype I] {n : ℕ} (f : I → Fin n),
+  ∑ i, Fintype.card { x // f x = i } = Fintype.card I
+'RectangularH3.FA2039S.ownerFiberCard2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+@tokenSeatCard2039 : ∀ {I : Type u_1} [inst : Fintype I] {e : ℕ} (seat : I → Fin e) (w : I → ℕ) (s : Fin e),
+  Fintype.card { z // seat z.fst = s } = ∑ i, w ↑i
+'RectangularH3.FA2039S.tokenSeatCard2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+@seatPrefix_zero2039 : ∀ {t e : ℕ} (n : Fin t → Fin e → ℕ) (s : Fin e), seatPrefix2039 n 0 s = 0
+'RectangularH3.FA2039S.seatPrefix_zero2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+@seatPrefix_last2039 : ∀ {t e : ℕ} (n : Fin t → Fin e → ℕ) (s : Fin e), seatPrefix2039 n (Fin.last t) s = ∑ i, n i s
+'RectangularH3.FA2039S.seatPrefix_last2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+@seatPrefix_next2039 : ∀ {t e : ℕ} (n : Fin t → Fin e → ℕ) (j : Fin t) (s : Fin e),
+  seatPrefix2039 n j.castSucc s + n j s = seatPrefix2039 n j.succ s
+'RectangularH3.FA2039S.seatPrefix_next2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+@seatPrefix_cap2039 : ∀ {t e K : ℕ} (n : Fin t → Fin e → ℕ),
+  (∀ (s : Fin e), ∑ i, n i s = K) → ∀ (j : Fin (t + 1)) (s : Fin e), seatPrefix2039 n j s ≤ K
+'RectangularH3.FA2039S.seatPrefix_cap2039' depends on axioms: [propext, Classical.choice, Quot.sound]

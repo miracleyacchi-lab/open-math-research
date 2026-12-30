@@ -1,0 +1,76 @@
+FAV24SeatCardinality2039.lean:66:41: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 0
+  c ≥ 0
+  c - d ≥ 0
+  b ≥ 0
+  b - c ≤ -1
+  b - d ≥ 0
+  a ≥ 0
+  a - b ≥ 1
+  a - c ≤ -1
+where
+ a := ↑↑j
+ b := ↑↑i
+ c := ↑t
+ d := ↑↑j.succ
+FAV24SeatCardinality2039.lean:66:6: error: unsolved goals
+case pos
+t e : ℕ
+n : Fin t → Fin e → ℕ
+j : Fin t
+s : Fin e
+i : Fin t
+hi : ¬i = j
+hv : ↑i ≠ ↑j
+hlt : ↑i < ↑j
+h1 : ↑i < ↑j.succ
+h0 : ↑i < ↑j.castSucc
+⊢ (if i ≤ j then n i s else 0) = if i < j then n i s else 0
+FAV24SeatCardinality2039.lean:69:6: error: unsolved goals
+case neg
+t e : ℕ
+n : Fin t → Fin e → ℕ
+j : Fin t
+s : Fin e
+i : Fin t
+hi : ¬i = j
+hv : ↑i ≠ ↑j
+hlt : ¬↑i < ↑j
+h1 : ¬↑i < ↑j.succ
+h0 : ¬↑i < ↑j.castSucc
+⊢ (if i ≤ j then n i s else 0) = if i < j then n i s else 0
+FAV24SeatCardinality2039.lean:68:14: error: This simp argument is unused:
+  h1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h0, hi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FAV24SeatCardinality2039.lean:68:17: error: This simp argument is unused:
+  h0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h1, hi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FAV24SeatCardinality2039.lean:73:14: error: This simp argument is unused:
+  h1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h0, hi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FAV24SeatCardinality2039.lean:73:17: error: This simp argument is unused:
+  h0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h1, hi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.FA2039S.ownerFiberCard2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.tokenSeatCard2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.seatPrefix_zero2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.seatPrefix_last2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.seatPrefix_next2039' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.seatPrefix_cap2039' depends on axioms: [propext, Classical.choice, Quot.sound]
