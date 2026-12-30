@@ -1,0 +1,7 @@
+import FBSingletonActualAugmentV4
+#check @RectangularH3.FBOriginalV24.singletonSourceX_selected
+#check @RectangularH3.FBOriginalV24.singletonOrdinaryB_projected
+#check @RectangularH3.FBOriginalV24.singleton_actual_distinct_augmentation
+#print axioms RectangularH3.FBOriginalV24.singletonSourceX_selected
+#print axioms RectangularH3.FBOriginalV24.singletonOrdinaryB_projected
+#print axioms RectangularH3.FBOriginalV24.singleton_actual_distinct_augmentation
