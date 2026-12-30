@@ -417,3 +417,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0652 f9c5d64c0351a3bfd17cd2c42c46b37ec62efab3 18/18 exact; 0653
 ### 0653 — Isolated own residual arbitrary-q nondivisor cyclic load balancing, including a genuine small nondivisible owner class under exact sufficient width gates; V8 integer and V3 half cutoff arithmetic with original physical dependencies preserved. No joint-S closure, numerical global B or Lean claim.
+
+- 0653 71fa719bd511ce5d6158c2c8aed11c79a2e7df6b 24/24 exact; 0654
+### 0654 — Actual arbitrary passive-axis binary motif, growing critical occupancy at extreme aspect for all bounded small physical factor counts, and affine low-P C−2 upper corner all C=P/P+1 via true switched spares under exact gates. No bounded-x/comparable aspect, other h or complete AOP/Lean claim.

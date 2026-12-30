@@ -347,3 +347,5 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 ### 0652 — Complete original three-core balanced four-factor region for d≥40,a≥162 (actual K23 small residues); growing pure binary physical selected-axis regime via ordinary duplicate parity graph. Mathematical proofs under exact gates, not Lean; larger-aspect four-factor, remaining low parameters and x comparable W remain.
 
 ### 0653 — Isolated own residual arbitrary-q nondivisor cyclic load balancing, including a genuine small nondivisible owner class under exact sufficient width gates; V8 integer and V3 half cutoff arithmetic with original physical dependencies preserved. No joint-S closure, numerical global B or Lean claim.
+
+### 0654 — Actual arbitrary passive-axis binary motif, growing critical occupancy at extreme aspect for all bounded small physical factor counts, and affine low-P C−2 upper corner all C=P/P+1 via true switched spares under exact gates. No bounded-x/comparable aspect, other h or complete AOP/Lean claim.
