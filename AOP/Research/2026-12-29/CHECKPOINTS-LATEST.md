@@ -699,3 +699,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0746 a5ec3f4eabe966a19820a54f7f058b9753beba86 20/20 exact; 0747
 ### 0747 — Accepted pooled boundary balanced-run exact uniform sufficient capacity and V25 candidate compiler (adaptive δ, actual gates, corrected V23 retained). No validated numeric global B/full AOP.
+
+- 0747 b72a5405972e77a2a8a9a7b47a2a7e17b431ddee 20/20 exact; 0748
+### 0748 — LANDMARK actual active A2 rank3 margin extends to q_i<2S1, growing x varying four axes high aspect c≥(2+ε)mb; minimal C=c=p0+1 reserve extreme actual scaling removes final width/remainder gate under seed. No smaller C/compact varying m/universal AOP.

@@ -535,3 +535,5 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 ### 0746 — LANDMARK varying retained m high aspect growing x c≥(8/3+ε)mb under exact linear margin; reserve-only final eval solves both extreme gates all u≥1,c≥p0+2; h0 hidden upper C=P boundary. All exact scopes, no full AOP/Lean.
 
 ### 0747 — Accepted pooled boundary balanced-run exact uniform sufficient capacity and V25 candidate compiler (adaptive δ, actual gates, corrected V23 retained). No validated numeric global B/full AOP.
+
+### 0748 — LANDMARK actual active A2 rank3 margin extends to q_i<2S1, growing x varying four axes high aspect c≥(2+ε)mb; minimal C=c=p0+1 reserve extreme actual scaling removes final width/remainder gate under seed. No smaller C/compact varying m/universal AOP.

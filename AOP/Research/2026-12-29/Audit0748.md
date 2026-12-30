@@ -1,0 +1,5 @@
+# Root independent mathematical audit 0748
+
+PASS LANDMARK actual active A2 rank3 up to strict q_i/S1<2, from true weighted normal independence (2ℓ+1)h≤ℓq excludes ANY 2D pencil meeting >2ℓ normal spaces. Pair direct rows and hypothetical rank≤2 force rank1 own maps in same pencil, at most T; own last surplus eliminates it or actual reserved pure fiber evaluations inject on each L_j, generic quadratic point evaluations force enough killed rank2 M_z and contradiction. True selected physical one-factor derivative via Grassmann differential. Prior linear parity/reserve/actual greedy gives growing x with 2x/a<α,1<α+2x/S1<2 and x<b fixed margins, ordinary high aspect c≥(2+ε)mb, no compact varying m or other regions yet.
+
+PASS minimal c=p0+1 reserve-only extreme C scaling: actual own+z basis in each word, common ζ coefficients nonzero and λ0≠1, finite hyperplane avoidance. Nonzero actual owner projection scales preserve constraints; full k groups sum0, two nonempty graph groups sums λ0 and1−λ0 yield exact F(ζ), onto. Thus any u≥1,c≥p0+1 under original lower true all-q and A_base≥0, no f/P gate. No c≤p0 claim/full AOP/Lean.
