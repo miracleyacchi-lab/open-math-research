@@ -1,0 +1,29 @@
+FAR5PackedRectangularProductsV22039.lean:24:55: error: Application type mismatch: The argument
+  i
+has type
+  Fin k
+but is expected to have type
+  Fin m
+in the application
+  ARow i
+FAR5PackedRectangularProductsV22039.lean:25:57: error: Application type mismatch: The argument
+  i
+has type
+  Fin n
+but is expected to have type
+  Fin k
+in the application
+  CRow i
+FAR5PackedRectangularProductsV22039.lean:26:59: error: Application type mismatch: The argument
+  i
+has type
+  Fin n
+but is expected to have type
+  Fin m
+in the application
+  RRow i
+FAR5PackedRectangularProductsV22039.lean:24:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul (Matrix (Fin k) (Fin k) (ZMod p)) (Matrix (Fin n) (Fin n) (ZMod p)) ?m.84
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+'FACombo.R5.compact_rect_product2039' does not depend on any axioms
