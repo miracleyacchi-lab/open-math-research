@@ -1,0 +1,44 @@
+# Actual δ<η heterogeneous carry theorem using JOINT two-A2 primary
+Status: exact downstream mathematical candidate, conditional on independent acceptance of AOP-AllFactors-LoneBinary-TwoA2-JointPrimary-TwoPlaneProjection.md and AOP-AllFactors-LoneBinary-StrictAspect-MidLowPhase-ActualArmRado.md. No arbitrary three-source joint rank. Unlike simply bundling in pairs, this proves weaker gates and handles odd source count; genuinely new aspect progression in §5. No extra templates beyond two exact joint projection 6×6 witnesses.
+
+## 1. Gates and fixed physical maps
+Take actual A2 surplus high blocks count s, and deficit A_f blocks count d with f∈{2,3,4}. Same exact width/owner allocation as heterogeneous note: a=2s+fd, r=t_s s+t_d d, t_s=ceil(2x),t_d=floor(fx), x=(2bc−r)/(B−1), B=b+c. Positive strict rooms δ=t_s(B−1)−2(2bc−r), η=f(2bc−r)−t_d(B−1). Counts/rooms Θ(n) fixed positive aspect a largest,b≤c. Strict 4k<min(b,c) margin for actual TWO-A2 projection; strict f k<min true from f≤4. Assume
+    0<δ<η≤2δ,    Q≤B−2,    Q−2δ≥ceil((η−δ)/(f−1))−1,
+where p=h_d−p0 with p0=f−1 retained true opposite-high simple labels, Q=η+p. Last implies Q≥2δ. Require deficit parity gcd(B−3,f)|t_d, choose h_d large fixed offset in that congruence, all surplus κ_s≥B−2 by exact row0 balance as earlier. Deficit primary full prefix κ_d/f shared surplus-low labels; target variable A_f vectors only, all BC fixed. Source pair A2 common omitted pool L≤k²/4, true source pair projection theorem. All actual altered mixed ranks valid.
+
+For each target deficit low l, fixed prequotient Q_l dimension Q includes its own low tangents, same-row true full fibers, entire deficit primary prefix and p0 retained opposite-high simple columns. Its p remaining opposite high labels have fixed BC positions, vary ONLY A_f vectors (source primary independent of this variation). V_J full-fiber span of any subset of variable labels satisfies dim min(Q,f|J|) by true mixed capacity. For each source h, fixed one own mark j, true arm K_h→T_j onto (κ_s≥B−2; delete own B/C arms retaining full A2 fiber). Target T_j→Q_l along fixed generic y_lh∈A_f onto by replacing same foreign full fiber at p_j with true own full tangent (Q≤B−2, p0 retained). Composite L_lh onto. Physical source own A motion into target contributes exactly this block after all residual projections, independently by pair. All data fixed under future target A-only variations.
+
+Choose SINGLE common source-primary velocity vector satisfying finite tests for every individual h and every pair h,g, target l,subset J: maps L_lh modulo V_J onto Z=Q_l/V_J, and for pair sum L_lh+L_lg. Actual joint primary theorem on fixed kernel of sum gives residual combined rank min(dimZ,2δ) (if dimZ≤δ single-source max already suffices), shared velocities not assumed independent. Empty J gives each W_h=L_lh(K'_h) dimδ, every pair W_h⊕W_g direct since Q≥2δ. For ALL variable-label subsets J exact simultaneous intersections
+    dim(W_h∩V_J)=max(0,δ+dimV_J−Q),
+    dim((W_h+W_g)∩V_J)=max(0,2δ+dimV_J−Q).
+These are literal fixed original data relations; no general plane inference. Restrict residual K'_h and chosen partial source U by injective L_lh.
+
+## 2. Three exact single-target Rado operations, conditional on fixed carry
+Let current carry U⊂W_h, u≤δ, and next full fresh source W_g (dimδ). Both fixed under THIS target's actual variable A_f vectors; earlier target conditions can correlate U arbitrarily. Variable simple reps independently generic in actual full-fiber spaces V_j (BC fixed), target residual quotient Q/S dimη. Use linear Rado proved in mid-low main note: to inject subspace T dim t≤η, require rank V_J mod T≥|J| for all J; to map onto η when t≥η require rank mod T +p−|J|≥Q−t. Target A choices for separate finitely many needed ranks intersect generic opens.
+
+(i) Any single carry U injects into residual target: rank V_J/U≥min(dimV_J,Q−δ)≥j=|J| because j≤p=Q−η<Q−δ. In particular a full single source injects; no need source dimension≥η.
+
+(ii) For current U ⊕ fresh W_g (direct actual sum) dim u+δ, rank V_J modulo it at least
+    max( min(dimV_J,Q−2δ), min(dimV_J,Q−δ)−u ).
+First from full paired intersection, second from full fresh source intersection then removing U. If j≤Q−2δ, lower ≥j. Otherwise gate gives (f−1)j≥η−δ. If f j≤Q−δ second lower=f j−u; if f j≥Q−δ second lower=Q−δ−u.
+- If u+δ≥η, required rank ≥j+η−u−δ. Small j gives since u+δ≥η. For f j≤Q−δ get (f−1)j≥η−δ. For f j≥Q−δ use j≤p=Q−η. Thus onto η.
+- If u+δ<η, u<η−δ, required rank≥j. Small j automatic. Other f j≤Q−δ use (f−1)j≥η−δ>u. For f j≥Q−δ, rank Q−δ−u>Q−η=p≥j. Thus combined INJECTS. Equality gives square rank.
+
+(iii) For TWO fresh full sources W_g,W_z, joint direct sum dim2δ≥η, exact full paired intersection gives rank V_J mod sum=min(dimVJ,Q−2δ). Then rank+p−j≥Q−2δ: if f j smaller, p+(f−1)j≥Q−2δ since p≥Q−2δ; else immediate. Thus pair maps ONTO η under true generic A reps. This holds simultaneously with injectivity of (current U + first fresh W_g) from (ii). No rank of triple images assumed; onto of pair suffices.
+
+## 3. Actual sequential carry, at most THREE source edges per target
+Order residual sources, each dimδ, targets dimη. Maintain kernel of past target rows as graph over a single partial current source U plus remaining fresh sources (earlier eliminated coordinates determined linearly). All future physical edges from eliminated sources zero. Start fresh full source as current. Process next target using actual motion maps from source j arms:
+- If no fresh next source, current injects by (i), all source residual kernel killed; unused target rows harmless.
+- If u+δ≥η with one fresh g, activate current and g. By (i),(ii), current injects and combined onto η for actual generic target A choices. Eliminate current, restrict new fresh to kernel of quotient by current image, dimension δ−(η−u). Previous eliminated coordinates determined by this new partial. Zero dimension advance.
+- If u+δ<η and no second fresh source, activate current+fresh1, their map injects by (ii), all residual kernel killed.
+- If u+δ<η and two fresh g,z exist, activate exactly current+g+z. By (ii) current+g inject, by (iii) g+z onto η, simultaneously under true generic A choices. Thus total onto η, eliminate current+g uniquely for z satisfying quotient condition, new partial subspace of z dimension δ−(η−(u+δ)), nonnegative since η≤2δ. No other source touched. This uses genuine pair ranks only, NO claim triple transversality.
+
+At each target its variable actual A_f coords are disjoint and unused elsewhere (all BC fixed in source primary). Past carry fixed conditional current A vectors, exact §2 applies. Sequential construction gives nonempty open full global residual rank min(sδ,dη) in jointly available true A variables and physical direction matrices; intersect prior actual rank conditions (deficit parity-free full prefix, all original local ranks) on generic fixed BC. Both signs. Standard actual first-order primary then secondary Schur gain closes expected tangent rank.
+
+## 4. Differences from earlier bundle theorem
+This does not require s even and does not need stronger Q−2δ≥ceil(η/(f−1))−1 associated with arbitrary partial subspaces of paired bundle. Uses SINGLE carry only, actual full pair intersection and one full fresh block enough. Source e2 and target f heterogeneous counts literal. Uniform f2 phase may give no extra scope (gate comparable to old simple high phase), but f3 below explicit new progression. No parity-odd deficit last-line repair claimed.
+
+## 5. Explicit new both-critical aspect progression
+Take (2,a,b,c)=(2,25n/2,n,n), n≡32 or148 mod174, sufficiently large. Then n even (integer a), n not multiple3, D0=A+U+V=29/2, strict merged4k/n≈8/29<1. Critical x=r/a+O(1/n)=4n/29+8/841+O(1/n). Since n≡3 mod29, frac x→α=12/29+8/841=356/841, strictly .4<α<3/7. Let m=floor x. Surplus width2 t_s=2m+1; deficit width3 t_d=3m+1. Determinant 2t_d−3t_s=−1, so both adjacent integer r give INTEGER width counts
+    s=3r−a t_d,        d=a t_s−2r.
+These are Θ(n)>0 because r/a≈x, s/a→3α−1>0,d/a→1−2α>0. Exact 2s+3d=a and t_s s+t_d d=r. Deficit parity gcd(B−3,3)=1 since n not multiple3, choose h_d congruence. In units B, limiting δ=1−2α=129/841, η=3α−1=227/841, p≈3k/B=3/29=87/841, Q≈314/841<1. δ<η<2δ. Q−2δ≈56/841 > (η−δ)/2=49/841, strict fixed margin. All integer gates therefore eventually at both criticals; same m as interior. This is genuine new all-rank progression conditional on audits. Old A2 high/middle phase requires δ/B<2ρ or4ρ (58/841 or116/841), fails; uniform A3 phase η/B≈227/841 below its mid-low threshold; uniform A4 phase frac4x≈583/841 is outside its high and mid-low gates. Earlier heterogeneous single A4 bundle stronger Q−2δ≥η/2 fails. No blanket inference other aspect progressions.
