@@ -1,0 +1,54 @@
+# Actual relative transfer between neighboring integer radial densities via width-three bridge
+
+30 December 2026 JST. Exact local mixed-geometry theorem using a newly verified public primary Lean source for the width-three bridge rank problem. It provides a genuine continuous-ratio RELATIVE transfer (not just rational motif) on a large shared C-coordinate packet. The remaining global pure/old-room/source-component simultaneous construction is NOT automatic. No blanket affine interval claimed here.
+
+## 1. Primary source and exact imported statement
+
+Public repository the-omega-institute/trureturing at immutable commit
+    f5a925080b2b5ea21072ebddf2b08b5323cb09dc
+files:
+- https://github.com/the-omega-institute/trureturing/blob/f5a925080b2b5ea21072ebddf2b08b5323cb09dc/D5/S3/Quantum/TensorNetworks/BridgeGraph/QuantumMaxFlowMinCut.lean
+- https://github.com/the-omega-institute/trureturing/blob/f5a925080b2b5ea21072ebddf2b08b5323cb09dc/D5/S3/Quantum/TensorNetworks/BridgeGraph/QuantumMaxFlowBound.lean
+- Corresponding public blueprint https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Quantum/TensorNetworks/BridgeGraph/QuantumMaxFlowMinCut.html .
+
+Actual source readback: namespace D5.S3.Quantum.TensorNetworks.BridgeGraph.QuantumMaxFlowBound defines flow of M:Fin3→Matrix(Fin a)(Fin b) C and N:Fin3→Matrix(Fin d)(Fin c) C as sum of their three Kronecker products, shape (a d)×(b c). attainable ranks are exactly existential ranks of such matrices, QMaxFlow supremum; QMaxFlow_attained proves actual matrices attain it. MinCut=min(3ac,min(ad,bc)). QuantumMaxFlowMinCut.claim/result (lines near 616–637 of source view) assumes positive sorted integer a≤b,c≤d and a²+b²≤3ab,c²+d²≤3cd, concludes QMaxFlow=QMinCut=min(ad,bc). The blueprint reports standard3 machine-checked. Actual result applies via base_witness, castling_proved, widthTwo_proved; source header notes separate information-escape audit unfinished. I have read the exact pinned Lean statement, not locally re-run its Lean build/axiom check. Consume as an EXISTING external formal theorem with this provenance, not claim proof newly independently kernel verified by our lane. Related original research Fulvio Gesmundo, Vladimir Lysikov, Vincent Steffan, Quantum max-flow in the bridge graph, Transformation Groups 2025, DOI 10.1007/s00031-024-09863-2 (arXiv:2212.09794v2). Its original conjectural symmetric width3 statement is resolved by above later source; do not attribute later proof to original authors.
+
+Thus if two opposite-oriented rectangular matrix shapes have larger/smaller ratios ≤(3+√5)/2, three independent Kronecker terms can attain smaller outer dimension. For same-oriented shapes one product alone suffices. This exact dimensions/rank result is all we use.
+
+## 2. Relative mixed setup: literal pure exterior labels
+
+Fix W=C^a with k≥3, a−k≥4. Let source B_s dim s, target B_t dim t. Choose old radial independent pure products (inside W⊗B):
+source r_s=(k+1)s, target r_t=k t.
+Let shared new C coordinate direction D dim m, and choose integer 0<d'<m. We require α=(a−k)m−d' actual SHARED outside pure W,D labels, independent as pure vectors, whose span call O⊂W⊗D. Each pair's new mixed packet includes outside radial B_i fibers B_i⊗O and own C-arm old radial S_i⊗D (S_i span of its own r_i old pure W,B marks). Define Q=(W⊗D)/O. The true source local relation kernel can be identified with ker(S_s⊗D→B_s⊗Q), because outside labels independent and any sum of own radial C arms in B_s⊗O canceled by a UNIQUE tuple of their outside B-arm variables. Target local cokernel = coker(S_t⊗D→B_t⊗Q). If own radial products are independent and each mark b_i tilted from B_s into z_i∈B_t, the derivative of an actual source relation in target cokernel is precisely
+    Σ_i class(w_i⊗z_i⊗g_i),
+where g_i∈D are its own C-arm slots. Outside B-arm variables themselves need no derivative; perturb only inside b. The same formula in target quotient follows trivially by expanding C-arm along b_i+ε z_i. We will construct full source and independent target packet, and transfer rank min(s(m−d'),t d'), using ACTUAL O spanned by α pure vectors (not generic quotient assumed without proof).
+
+Split W=U⊕E⊕K0, dimU=k,dimE=4,dimK0=a−k−4. Choose arbitrary generic surjective Φ:E⊗D→D' with dim D'=d'. Write Φ_0,...,Φ_3:D→D' in an E basis. Let
+    O=(K0⊗D)⊕ker Φ.
+Then dim O=α and Q≅U⊗D⊕D'. This O is indeed span of α independent pure vectors when m−d'≥3. Proof: generic Φ_w:D→D' for EACH nonzero w∈E has full row rank. For any fixed [w]∈P³ rank-drop codim m−d'+1≥4, so incidence over 3-dim projective parameter has projection proper. If scalar linear form F on E⊗D kills all w⊗ker Φ_w, then at every w≠0, F_w∈row-span Φ_w; the unique row coefficients depend rationally and are regular on every pivot chart, homogeneous degree0, hence globally regular on projective P³ and constant. This shows annihilator of those pure vectors equals row space Φ; hence their span exactly ker Φ. Select a pure basis thereof (finite basis greedy), and add standard pure basis of K0⊗D. All actual outside labels are pure and linearly independent. Φ generic full-rank-all-w is a nonempty Zariski open in arbitrary matrix tuples, so may intersect other polynomial matrix rank opens.
+
+## 3. Actual old radial witness and reduction to free three Kronecker terms
+
+Choose U basis u_1,...,u_k and E basis e0,e1,e2,e3. For each source B coordinate i use k+1 actual W labels
+    u_1+e1, u_2+e2, u_3+e3,
+    u_j for 4≤j≤k,
+    (Σ_{j=1}^k u_j)+(e0+e1+e2+e3),
+all paired with that same B_s basis b_i. These products independent: U projection rank k, unique U relation (last minus sum first k) E component exactly e0 nonzero. Thus old radial source span S_s pure basis r_s=(k+1)s. Target S_t choose pure coordinate basis U⊗B_t, dimension k t. These are allowable SPECIAL old radial products; we do not claim they already yield independent/full pure tangent seeds at old Cbase.
+
+In Q=U⊗D⊕D', source radial map S_s⊗D→B_s⊗Q first projects onto all U⊗B_s⊗D. On its U kernel, exactly s copies of D with E relation e0, remaining map is each Φ_0. For generic Φ_0 onto, source radial map full row and relation kernel ≅B_s⊗kerΦ_0, dim s(m−d'). Target radial map simply U⊗B_t⊗D injection, coker B_t⊗D' dim t d'.
+
+Cross B tilt shifts individual source radial mark b_i by independently arbitrary z_{ij}∈B_t for its k+1 labels. A source relation coordinate g_i∈kerΦ_0 uses last mark coefficient +g_i and first k marks coefficient −g_i. In target quotient all U parts vanish. The cross image is
+    Σ_{i=1}^s Σ_{h=0}^3 z'_{ih}⊗Φ_h(g_i),
+where effective z' for E coefficients can be prescribed arbitrarily independently (the source label E parts span all four E axes, and their relation coefficients are ±1). In fact e0 coefficient is last z, e1..e3 last z minus first three respective z, so explicit inversion. Channel0 vanishes on kerΦ_0. Thus exact true cross derivative is three terms
+    Σ_{h=1}^3 Z_h ⊗ Ψ_h : B_s⊗kerΦ_0 → B_t⊗D',
+where Z_h∈Mat(t,s) arbitrary and Ψ_h=Φ_h restricted to kerΦ_0 arbitrary d'×(m−d') independently (fix onto Φ_0, extend any three restrictions freely). The generic pure-span requirement for Φ from §2 is a nonempty open in same full coefficient space, so intersects the nonzero bridge rank open; no replacement by abstract arbitrary maps without actual outside labels.
+
+If t≥s and m−d'≥d', set imported bridge dimensions (a,b,c,d)=(d',m−d',s,t), swapping Kronecker factors. If t≤s and m−d'≤d', set (a,b,c,d)=(t,s,m−d',d'). Under respective both ratios ≤(3+√5)/2 imported result gives cross rank min(s(m−d'),t d'). If both factors Z,Ψ expand or both shrink, one term gives injection/surjection with no bridge theorem needed. Therefore for θ=d'/m in [(5−√5)/10,(5+√5)/10]≈[.276393,.723607], and width ratio t/s in [(3−√5)/2,(3+√5)/2], the maximal cross rank holds. Equivalently impose exact cone inequalities (m−d')²+(d')²≤3d'(m−d'), and s²+t²≤3st. This is an actual RELATIVE rank interval, including denominator-unbounded m,d' in the cone.
+
+The radial/outer-label/cross parameter rank conditions used here are nonempty opens on actual original pure radial tuples, actual α independent outside pure labels and cross z. Even though the convenient special S_s,S_t,O need not form true old tangent seeds, their true projected source full, target independent and cross rank properties survive generic changes: local ranks fixed, kernels/cokernels on rational charts, cross derivative computed from original radial basis. Thus they can intersect old pure/mixed local rank opens IF those are simultaneously independently established for the same block decomposition and finite Cbase/exterior label assignment. We do NOT claim exact old seed rank at these special S.
+
+## 4. Precise global obstruction not yet solved
+
+For global pure parent b,c with fixed integer density k and k+1 old seed blocks, desired fractional density k+θ requires total source width B_s=R−k b≈θb, target B_t=(1−θ)b. Common exterior new D packet of each local pair can be chosen with actual outside labels after reserving a finite old Cbase if only finitely many fixed-width local blocks involved: their own marks lie in base, other marks free outside; base mixed signs must be checked separately by actual projected packet seed and finite labels. This local theorem can transfer min of each such pair's source/target capacities. However to assert global all-rank semigroup, need ALL components' old and new signs, and joint transfer of source relation spaces to all deficient blocks without assuming independent arbitrary cross subspaces.
+
+In exact perfect global shape, total source/target relation dimensions are equal but generally their ratios θ have unbounded denominators. Disjoint bounded-width pair components cannot saturate arbitrary total ratios: if θ≠1/2 and widths equal, each pair leaves surplus on one side, and leftover components cannot magically share relative maps. Grouping MANY source/target blocks into a single aggregate to match denominator needs actual common exterior labels O from OUTSIDE the entire participating group and a compatible old base mixed rank; if grouping all b blocks no such outside labels remain, so previous local proof cannot be called verbatim. Pairwise maximal rank-open does not prove network maximum when one pair consumes a subspace needed by another. A real next obligation is prove source/target subspace-relative cross rank or multi-block actual graph transfer with generic common exterior quotient, or a genuine bounded component/old base induction that handles every residue. No arbitrary affine interval claimed from this note. It is an exact geometric reduction of relative mixed transfer to verified width-three bridge rank on a continuous cone, independent of denominator, and a precise description of its remaining consumption problem.
