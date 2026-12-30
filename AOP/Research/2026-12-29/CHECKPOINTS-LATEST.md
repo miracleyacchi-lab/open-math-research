@@ -243,3 +243,7 @@ Actual a>=3, retained Y0>=2 factors W0→∞, D=o(b), arbitrary growing a and p=
 - 0608 6a1bc21838210119bd9728a05dce0352caf89182 18/18 exact; 0609
 ### 0609 — LANDMARK all arbitrary middle widths mixed local theorem
 All symbolic own-core motifs k<=m<=2k−1 via true grouped rank and complement flow, with 0601 exact final packets and 0603 symbolic cross. Therefore every k>=2, k<=p<=min(a,C), arbitrary q, true local mixed expected rank. No finite library, no global parent/other p regime or Lean claim. Independent exact symbolic audit; 6124 arithmetic sanity cases no errors.
+
+- 0609 74182f59a47bbe7dbdac031b76ac5d3810fc01f6 18/18 exact; 0610
+### 0610 — Low-P affine u0 upper and strict observable scalar lower
+Upper u=0 all remainders (C>=4,3<=P<=C), mixed-block separation and true bounded hub/reserve repair. Lower u+v=C−1,H,L>0,S>0,u<=P−2 via actual all-low hubs and independent mixed/HH injections. Exact predecessor pins. S0 and other u>0 upper remain. No Lean.
