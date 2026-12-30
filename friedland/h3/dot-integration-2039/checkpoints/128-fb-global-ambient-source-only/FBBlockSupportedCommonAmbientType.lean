@@ -1,0 +1,6 @@
+import FBBlockSupportedCommonAmbient
+open RectangularH3.FBOriginalV24
+#check @supported_ambient_from_slices
+#check @common_supported_ambient_with_radial
+#print axioms supported_ambient_from_slices
+#print axioms common_supported_ambient_with_radial

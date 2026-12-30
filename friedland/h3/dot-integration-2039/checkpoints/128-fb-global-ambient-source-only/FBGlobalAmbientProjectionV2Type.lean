@@ -1,0 +1,4 @@
+import FBGlobalAmbientProjectionV2
+open RectangularH3.FBOriginalV24
+#check @global_actual_projection
+#print axioms global_actual_projection

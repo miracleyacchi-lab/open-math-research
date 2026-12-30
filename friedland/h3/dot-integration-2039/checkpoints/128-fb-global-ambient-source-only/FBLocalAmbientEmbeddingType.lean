@@ -1,0 +1,6 @@
+import FBLocalAmbientEmbedding
+open RectangularH3.FBOriginalV24
+#check @ambient_slice_onto_of_local
+#check @local_augment_entry_read
+#print axioms ambient_slice_onto_of_local
+#print axioms local_augment_entry_read

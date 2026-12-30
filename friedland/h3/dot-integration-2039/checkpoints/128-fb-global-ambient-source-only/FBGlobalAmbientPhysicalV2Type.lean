@@ -1,0 +1,6 @@
+import FBGlobalAmbientPhysicalV2
+open RectangularH3.FBOriginalV24
+#check @ambientPhysicalMatrix_supported
+#check @ambientPhysicalMatrix_map
+#print axioms ambientPhysicalMatrix_supported
+#print axioms ambientPhysicalMatrix_map
