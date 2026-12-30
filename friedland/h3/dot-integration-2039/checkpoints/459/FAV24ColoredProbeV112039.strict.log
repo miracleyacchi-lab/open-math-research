@@ -1,0 +1,55 @@
+FAV24ColoredProbeV112039.lean:38:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fun p => (R.probe x).source p
+in the target expression
+  receiverBlock2039 (physicalMatrix2039 D.owner D.next D.l D.u Y Z (R.chart c).lead D.source D.basis D.src D.q0 D.qs)
+      (physicalColumnOwner2039 D.owner D.next D.l R.dest) x =
+    receiverBlock2039
+      (physicalMatrix2039 D.owner D.next D.l D.u Y Z ((R.probe x).physicalChart c).lead (R.probe x).source
+        (R.probe x).basis (R.probe x).src (R.probe x).q0 (R.probe x).qs)
+      (physicalColumnOwner2039 D.owner D.next D.l (R.probe x).dest) x
+
+a b r : ℕ
+D : OwnerSystem2039 a b r
+R : ColoredRouting2039 D
+c : ℕ
+x : Fin a
+Y : Fin r → Fin b → ℂ
+Z : Fin r → Fin c → ℂ
+hs : (fun p => (R.probe x).source p) = D.source
+hb : (fun p i => (R.probe x).basis p i) = D.basis
+hsrc : (fun p i => (R.probe x).src p i) = D.src
+hq0 :
+  (fun p =>
+      have this := (R.probe x).q0 p;
+      this) =
+    D.q0
+hqs :
+  (fun p i =>
+      have this := (R.probe x).qs p i;
+      this) =
+    D.qs
+⊢ receiverBlock2039 (physicalMatrix2039 D.owner D.next D.l D.u Y Z (R.chart c).lead D.source D.basis D.src D.q0 D.qs)
+      (physicalColumnOwner2039 D.owner D.next D.l R.dest) x =
+    receiverBlock2039
+      (physicalMatrix2039 D.owner D.next D.l D.u Y Z ((R.probe x).physicalChart c).lead (R.probe x).source
+        (R.probe x).basis (R.probe x).src (R.probe x).q0 (R.probe x).qs)
+      (physicalColumnOwner2039 D.owner D.next D.l (R.probe x).dest) x
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    ((R.probe x).physicalChart c).lead
+  has type
+    Fin a → (R.probe x).Pair → (R.probe x).Transfer → ℂ
+  but is expected to have type
+    Fin a → D.Pair → (R.probe x).Transfer → ℂ
+  in the application
+    physicalMatrix2039 D.owner D.next D.l D.u Y Z ((R.probe x).physicalChart c).lead
+'RectangularH3.FA2039S.ColoredRouting2039.receiverBlock_probe' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FA2039S.ColoredRouting2039.grid_of_probe_fills' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
