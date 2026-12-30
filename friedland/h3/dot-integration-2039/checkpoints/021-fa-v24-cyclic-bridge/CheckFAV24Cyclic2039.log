@@ -1,0 +1,45 @@
+@RectangularH3.FA2039S.divided_actual2039 : ∀ {a b c r : ℕ} {Q : Type u_1} (owner : Fin r → Fin a)
+  (next : Fin a → Fin a),
+  (∀ (i : Fin a), next i ≠ i) →
+    ∀ (l u : Q → Fin r),
+      (∀ (q : Q), owner (l q) = owner (u q)) →
+        ∀ (s : Fin r → ℂ),
+          (∀ (q : Q), l q ≠ u q → s (l q) ≠ s (u q)) →
+            ∀ (v : Fin r → Fin a → ℂ) (y : Fin r → Fin b → ℂ) (z : Fin r → Fin c → ℂ) (δ θ : ℂ),
+              δ ≠ 0 →
+                RectangularH3.tangentMatrix (RectangularH3.FA2039S.chartX owner next s v δ θ) y z *
+                    RectangularH3.FA2039S.divCoeff owner next l u s y z δ =
+                  RectangularH3.FA2039S.div0 owner next l u y z + θ • RectangularH3.FA2039S.div1 owner next l u s v y z
+@RectangularH3.FA2039S.grid_of_divided2039 : ∀ {a b c r : ℕ} {Q : Type u_1} [inst : Fintype Q] (owner : Fin r → Fin a)
+  (next : Fin a → Fin a),
+  (∀ (i : Fin a), next i ≠ i) →
+    ∀ (l u : Q → Fin r),
+      (∀ (q : Q), owner (l q) = owner (u q)) →
+        ∀ (s : Fin r → ℂ),
+          (∀ (q : Q), l q ≠ u q → s (l q) ≠ s (u q)) →
+            ∀ (v : Fin r → Fin a → ℂ) (y : Fin r → Fin b → ℂ) (z : Fin r → Fin c → ℂ) (θ : ℂ),
+              Function.Surjective
+                  ((RectangularH3.tangentMatrix (RectangularH3.FA2039S.chartX owner next s v 0 θ) y z).fromCols
+                      (RectangularH3.FA2039S.div0 owner next l u y z +
+                        θ • RectangularH3.FA2039S.div1 owner next l u s v y z)).mulVec →
+                RectangularH3.GridSpan a b c r
+@RectangularH3.FA2039S.grid_of_cyclicKernel2039 : ∀ {a b c r : ℕ} {Q : Type u_1} {P : Type u_2} [inst : Fintype Q]
+  [inst_1 : Fintype P] (owner : Fin r → Fin a) (next : Fin a → Fin a),
+  (∀ (i : Fin a), next i ≠ i) →
+    ∀ (l u : Q → Fin r),
+      (∀ (q : Q), owner (l q) = owner (u q)) →
+        ∀ (s : Fin r → ℂ),
+          (∀ (q : Q), l q ≠ u q → s (l q) ≠ s (u q)) →
+            ∀ (v : Fin r → Fin a → ℂ) (y : Fin r → Fin b → ℂ) (z : Fin r → Fin c → ℂ)
+              (B : Matrix (RectangularH3.ArmIndex a b c r) P ℂ) (W : Matrix Q P ℂ),
+              RectangularH3.FA2039S.baseTangentFA2039 owner next s v y z * B +
+                    RectangularH3.FA2039S.div0 owner next l u y z * W =
+                  0 →
+                Function.Surjective
+                    (((RectangularH3.FA2039S.baseTangentFA2039 owner next s v y z).fromCols
+                            (RectangularH3.FA2039S.div0 owner next l u y z)).fromCols
+                        (RectangularH3.FA2039S.div1 owner next l u s v y z * W)).mulVec →
+                  RectangularH3.GridSpan a b c r
+'RectangularH3.FA2039S.divided_actual2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.grid_of_divided2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.grid_of_cyclicKernel2039' depends on axioms: [propext, Classical.choice, Quot.sound]
