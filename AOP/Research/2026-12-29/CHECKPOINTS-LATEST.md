@@ -50,3 +50,8 @@ Full checkpoint index through 0553 preserved byte-for-byte at immutable commit e
 ### 0566 — normalized low-short-degree complete and primitive extension, conditional actual exterior-free binary collision
 Both true adjacent ranks (and all ranks by monotonicity) eventual for normalized fixed primitive rays C≥4,3≤P≤C, Q≥C+2 and previously accepted symmetric high P. Full mixed-block structural separation, joint observable top-up, mandatory binary Taylor quotient correction. Binary collision conditional on local gates only. P1/P2, arbitrary affine/nondivisible M and universal AOP remain open; no Lean certification.
 
+
+- 0566 2c7f87d7a6909f2a3e1809b7159a1bd1b0ead93e 22/22 exact; 0567 
+### 0567 — actual all-cubic near-square reserve, unconditional binary cubic product, short-degree two lower
+Both true critical min3 ranks for B≥1000,3≤C−B≤B/100 via actual F-derivative; removes the prior moving √B gate. Actual binary axis all ranks if core N≥(3L+1)(L+1)(L+2), no core-proof assumption. Exact normalized P=2 lower when M>4C, λ=2C, finite t gate. These are mathematical scoped proofs, not universal AOP or Lean.
+
