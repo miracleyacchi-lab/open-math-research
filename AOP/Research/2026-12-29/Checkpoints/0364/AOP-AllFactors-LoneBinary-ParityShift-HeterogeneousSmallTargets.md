@@ -1,0 +1,16 @@
+# Actual parity-shift construction with O(1) heterogeneous small deficit targets
+Status: exact example-level parity repair using multi-own-arm enlargement and existing supplied j2/j3 carry theorem, conditional their independent audits. This repairs parity within A4 deficit width method, NOT claimed to enlarge already proved pure all-rank scope (uniform A3 high phase covers this example). Demonstrates legitimate integer both-critical repair without assuming arbitrary last partial line.
+
+Take b=5n,c=6n,a=(230/9)n, n positive odd multiple9 with 540 n≡79 mod329 (possible CRT since gcd(540,329)=1 and gcd(18,329)=1; choose odd multiple9 in appropriate class). Then D0=A+U+V=329/9; strict merged six-source owner condition 6k/n≈1620/329<5. At either critical x=(2bc−r)/(B−1)=r/a+O(1/n)=540n/329+4860/108241+O(1/n). Thus frac x→α=(79·329+4860)/108241=30851/108241≈.28502, in (.25,2/7). Set m=floor x. True surplus A2 block owners t_s=2m+1; normal deficit A4 block owners t4=4m (ONE less than floor4x=4m+1), ensuring parity-free since B=11n odd, gcd(B−3,4) even and t4 divisible4 (original floor incompatible). Add k3∈{0,1,2,3} exceptional A3 deficit blocks with t3=3m (floor3x, divisible3). Exact counts:
+    s=r−ma, choose k3 with 3 k3≡a−2s mod4,
+    d4=(a−2s−3k3)/4.
+Then 2s+4d4+3k3=a, t_s s+t4 d4+t3 k3=r exactly both adjacent integer ranks. s,d4=Θ(n)>0, k3 fixed ≤3. No extra parity in a. All deficit κ mod respective f solvable, choose high offsets and exact R0 sum as heterogeneous earlier, κ_s enough multiarm. For the two deficit widths common ordered primary prefix sizes κ_d/f integer (constant per width). Use nested τ powers so actual row1 primary image LIMIT equals entire required full prefix at each target, regardless varying sizes; no partial last line. True rank and later secondary full minors persist small τ.
+
+Rooms normalized B:
+    δ=1−2α=46539/108241≈.42998,
+    η4'=4α≈1.1401 (parity shift upward room >B),
+    η3=3α≈.8551.
+    p4≈4ρ=1080/3619≈.29843, p3≈3ρ=810/3619≈.22382.
+Main f4 targets have 2δ<η4'<3δ, Q4=η4'+p4≈1.4385, Q4−3δ≈.148 > (η4'−2δ)/3≈.0934. True j3 joint-source carry gate. Small f3 targets have δ<η3<2δ, Q3≈1.0789, Q3−2δ≈.219 > (η3−δ)/2≈.2126. True j2 carry gate. Q both >B but two own arms per source suffice (multi-arm gate removal). Choose fixed high offsets large to ensure κ_s≥2(B−2), exact mixed capacity. All actual source primary joint tests for both target types simultaneously. Process the ≤3 small A3 targets FIRST with j2 carry; then main A4 targets with j3 carry, any single partial source carried over (both interval algorithms permit arbitrary current single source residual U). True A-only target variation remains independent; full prefix limit parity-free, existing physical rank gain. Thus exact maximal residual matrix both signs and both criticals. No joint rank for >3 needed.
+
+This shows variable true small target widths repair modular exact allocation and target parity within method, with multiple source own arms removing Q≤B cap. Does not resolve original fixed unshifted odd last prefix geometry, nor imply global parity/fractional phase coverage. This example also satisfies older A3 strict high phase (θ3≈.855>1−3ρ) so not counted as new pure theorem, only genuine reusable structural correction.

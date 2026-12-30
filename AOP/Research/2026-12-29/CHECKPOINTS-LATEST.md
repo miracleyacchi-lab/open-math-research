@@ -383,3 +383,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0361 28bc5e64dcb37b834a41ab40a321bff4be78d798 34/34 readback. 0362 independent joint two-A2, exact triple finite replay, broad typed-pole source candidate.
 
 - 0362 c2ac0a84980eb72800a2e440e634281d8a265a7c 22/22 readback. 0363 independent full unbounded upper λ integer interval, parity-free whole balanced dense aspect, joint A2 carry.
+
+- 0363 ca1da5ab2adb9a504370a34e5dc08a5ca3e0dcc3 28/28 readback. 0364 actual growing-h independent all-width and root all integer S density-one theorem.
