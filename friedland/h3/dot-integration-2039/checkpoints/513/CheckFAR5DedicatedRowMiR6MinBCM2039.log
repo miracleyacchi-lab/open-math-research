@@ -1,0 +1,17 @@
+@FACombo.R5.ArmCharts.zero_with_mix : ∀ {K : Type u_1} [inst : Field K] {a b r q k E d L : ℕ} {X : Fin r → Fin a → K}
+  {Y : Fin r → Fin b → K} {F : Matrix (FACombo.R5.Cell a b) (Fin E) K} {shared : Fin q ↪ Fin r}
+  {dedicated : Fin k ↪ Fin r} (C : FACombo.R5.ArmCharts F shared dedicated) (M : Fin k → Matrix (Fin L) (Fin L) K)
+  (γ : Matrix (Fin k) (Fin q) K) (f : Fin q → FACombo.R5.Cell a b → K),
+  (∀ (j : Fin q), ∃ w, F.mulVec w = f j) →
+    (∀ (j : Fin q), (FACombo.R5.armRows X Y (shared j)).mulVec (f j) = 0) →
+      (∀ (i : Fin k), (FACombo.R5.armRows X Y (dedicated i)).mulVec (∑ j, γ i j • f j) = 0) →
+        Function.Injective (FACombo.R5.reducedCoupling F C.B (C.mixedA M) γ).mulVec → ∀ (j : Fin q), f j = 0
+'FACombo.R5.ArmCharts.zero_with_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FACombo.R5.part_of_reduced_original_mixed : ∀ {a b r q k p n0 W0 out E d L : ℕ} [inst : Fact (Nat.Prime p)]
+  (marks : Fin q ⊕ Fin k ↪ Fin r) (W : FACombo.ZRows k q) (x : FACombo.ZRows r a) (y : FACombo.ZRows r b)
+  (radial : FACombo.R5.RestrictedRadialChart (FACombo.R5.castX x) (FACombo.R5.castY y))
+  (arms : FACombo.R5.ArmCharts radial.F (FACombo.R5.sharedMarks marks) (FACombo.R5.dedicatedMarks marks))
+  (M : Fin k → Matrix (Fin L) (Fin L) (ZMod p)),
+  Function.Injective (FACombo.R5.reducedCoupling radial.F arms.B (arms.mixedA M) (FACombo.R5.gamma W)).mulVec →
+    FACombo.Part a b r (q + k) k
+'FACombo.R5.part_of_reduced_original_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]

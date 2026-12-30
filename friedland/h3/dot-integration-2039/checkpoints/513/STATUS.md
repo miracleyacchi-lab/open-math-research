@@ -1,0 +1,1 @@
+Actual strict/K/type/typeK/std3 PASS zero_with_mix and part_of_reduced_original_mixed, real original Compress.systematic Part from actual finite reduced coupling injectivity, literal common charts and actual dedicated row mixtures. No literal data or specific original Part/GridSpan yet.
