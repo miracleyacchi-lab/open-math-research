@@ -615,3 +615,6 @@ FINAL independent true min3 all-target literal programming via rotating triangul
 
 ### 0396
 FINAL independent true min3 all-G nonperiodic mixed rank removes gcd gates without extra poles, modewise torus active determinant and actual all-row target/bin programming. Applies both signs under exact prior dimensions, target rotation degree, left response and pole budgets, not general min3 all. Large-seed two binary actual four-cell uniform lower recursion corollary candidate. H3 paused.
+
+### 0397
+FINAL independent two comparable large axes with actual seed a0≥ceil2048(C+1)^2, distinct actual nonbinary small last, total small projective degree o(b), arbitrary remaining small factors: true whole all-rank classification via lower recursion and exact partition P. Seed may be fixed; no need W/b growing. Two-binary extra corollary audit pending. Nodal HH-only bounded residual actual detector source candidate (fixed W constant gap exact gates) saved. H3 paused, no universal AOP.
