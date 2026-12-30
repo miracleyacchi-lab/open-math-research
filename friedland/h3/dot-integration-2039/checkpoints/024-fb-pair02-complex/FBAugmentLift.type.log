@@ -1,0 +1,19 @@
+RectangularH3.FBOriginalV24.augmentMatrix_map.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {R : Type u_1} {K : Type u_2}
+  {N : Type u_3} {U : Type u_4} {D : Type u_5} {P : Type u_6} {H : Type u_7} [CommRing R] [CommRing K] [DecidableEq N]
+  [DecidableEq D] (f : R →+* K) (A : Matrix N U R) (B : Matrix P D R) (C : H → Matrix N D R) :
+  (augmentMatrix A B C).map ⇑f = augmentMatrix (A.map ⇑f) (B.map ⇑f) fun h => (C h).map ⇑f
+RectangularH3.FBOriginalV24.augmentFormula_lift_int.{u_3, u_4, u_5, u_6, u_7, u_8} {N : Type u_3} {U : Type u_4}
+  {D : Type u_5} {P : Type u_6} {H : Type u_7} [DecidableEq N] [DecidableEq D] [Fintype N] [Fintype U] [Fintype D]
+  [Fintype P] [Fintype H] {p : ℕ} [Nontrivial (ZMod p)] {F : Type u_8} [Field F] [CharZero F] (A : Matrix N U ℤ)
+  (B : Matrix P D ℤ) (C : H → Matrix N D ℤ)
+  (onto :
+    ∀ (R : Matrix N D (ZMod p)),
+      ∃ X Y l,
+        A.map ⇑(Int.castRingHom (ZMod p)) * X + Y * B.map ⇑(Int.castRingHom (ZMod p)) +
+            ∑ i, l i • (C i).map ⇑(Int.castRingHom (ZMod p)) =
+          R)
+  (R : Matrix N D F) :
+  ∃ X Y l,
+    A.map ⇑(Int.castRingHom F) * X + Y * B.map ⇑(Int.castRingHom F) + ∑ i, l i • (C i).map ⇑(Int.castRingHom F) = R
+'RectangularH3.FBOriginalV24.augmentMatrix_map' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FBOriginalV24.augmentFormula_lift_int' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,20 @@
+RectangularH3.FBOriginalV24.augmentMatrix_apply.{u_1, u_2, u_3, u_4, u_5, u_6} {K : Type u_1} {N : Type u_2}
+  {U : Type u_3} {D : Type u_4} {P : Type u_5} {H : Type u_6} [CommRing K] [Fintype N] [Fintype U] [Fintype D]
+  [Fintype P] [Fintype H] [DecidableEq N] [DecidableEq D] (A : Matrix N U K) (B : Matrix P D K) (C : H → Matrix N D K)
+  (X : Matrix U D K) (Y : Matrix N P K) (l : H → K) (n : N) (d : D) :
+  (augmentMatrix A B C).mulVec (augmentInput X Y l) (n, d) = (A * X + Y * B + ∑ i, l i • C i) n d
+RectangularH3.FBOriginalV24.augmentMatrix_surjective.{u_1, u_2, u_3, u_4, u_5, u_6} {K : Type u_1} {N : Type u_2}
+  {U : Type u_3} {D : Type u_4} {P : Type u_5} {H : Type u_6} [CommRing K] [Fintype N] [Fintype U] [Fintype D]
+  [Fintype P] [Fintype H] [DecidableEq N] [DecidableEq D] (A : Matrix N U K) (B : Matrix P D K) (C : H → Matrix N D K)
+  (onto : ∀ (R : Matrix N D K), ∃ X Y l, A * X + Y * B + ∑ i, l i • C i = R) :
+  Function.Surjective (augmentMatrix A B C).mulVec
+RectangularH3.FBOriginalV24.augmentMatrix_formula_of_surjective.{u_1, u_2, u_3, u_4, u_5, u_6} {K : Type u_1}
+  {N : Type u_2} {U : Type u_3} {D : Type u_4} {P : Type u_5} {H : Type u_6} [CommRing K] [Fintype N] [Fintype U]
+  [Fintype D] [Fintype P] [Fintype H] [DecidableEq N] [DecidableEq D] (A : Matrix N U K) (B : Matrix P D K)
+  (C : H → Matrix N D K) (onto : Function.Surjective (augmentMatrix A B C).mulVec) (R : Matrix N D K) :
+  ∃ X Y l, A * X + Y * B + ∑ i, l i • C i = R
+'RectangularH3.FBOriginalV24.augmentMatrix_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.augmentMatrix_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.augmentMatrix_formula_of_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

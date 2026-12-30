@@ -1,0 +1,8 @@
+import FBAugmentMatrix
+open RectangularH3.FBOriginalV24
+#check augmentMatrix_apply
+#check augmentMatrix_surjective
+#check augmentMatrix_formula_of_surjective
+#print axioms augmentMatrix_apply
+#print axioms augmentMatrix_surjective
+#print axioms augmentMatrix_formula_of_surjective

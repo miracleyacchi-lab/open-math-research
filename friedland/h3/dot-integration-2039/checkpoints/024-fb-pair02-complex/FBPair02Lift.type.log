@@ -1,0 +1,18 @@
+RectangularH3.FBOriginalV24.FBPair02Lift.Amod :
+  Aint.map ⇑(Int.castRingHom RectangularH3.FBOriginalV24.FBPair02KernelV2.K) =
+    RectangularH3.FBOriginalV24.FBPair02KernelV2.A0
+RectangularH3.FBOriginalV24.FBPair02Lift.Bmod :
+  Bint.map ⇑(Int.castRingHom RectangularH3.FBOriginalV24.FBPair02KernelV2.K) =
+    RectangularH3.FBOriginalV24.FBPair02KernelV2.BT.transpose
+RectangularH3.FBOriginalV24.FBPair02Lift.Cmod (i : Fin 70) :
+  (Cint i).map ⇑(Int.castRingHom RectangularH3.FBOriginalV24.FBPair02KernelV2.K) =
+    RectangularH3.FBOriginalV24.FBPair02Local.Corr i
+RectangularH3.FBOriginalV24.FBPair02Lift.pair02Complex (R : Matrix (Fin 71) (Fin 25) ℂ) :
+  ∃ Xfree Yrad l,
+    Aint.map ⇑(Int.castRingHom ℂ) * Xfree + Yrad * Bint.map ⇑(Int.castRingHom ℂ) +
+        ∑ i, l i • (Cint i).map ⇑(Int.castRingHom ℂ) =
+      R
+'RectangularH3.FBOriginalV24.FBPair02Lift.Amod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.FBPair02Lift.Bmod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.FBPair02Lift.Cmod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.FBPair02Lift.pair02Complex' depends on axioms: [propext, Classical.choice, Quot.sound]
