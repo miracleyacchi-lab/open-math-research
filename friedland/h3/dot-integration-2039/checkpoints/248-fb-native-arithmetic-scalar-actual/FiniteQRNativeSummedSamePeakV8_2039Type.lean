@@ -1,0 +1,6 @@
+import FiniteQRNativeSummedSamePeakV8_2039
+#check @RectangularH3.DotFiniteNarrow2039.QRNativeSummedSamePeakOutput2039
+#check @RectangularH3.DotFiniteNarrow2039.reject_qr_native_summed_same_peak2039
+#print axioms RectangularH3.DotFiniteNarrow2039.reject_qr_native_summed_same_peak2039
+#check @RectangularH3.DotFiniteNarrow2039.grid_of_qr_native_summed_same_peak2039
+#print axioms RectangularH3.DotFiniteNarrow2039.grid_of_qr_native_summed_same_peak2039

@@ -1,0 +1,83 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M3350 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o QRNativeCycleSummedArithmeticV3_2039Type.olean QRNativeCycleSummedArithmeticV3_2039Type.lean
+@FAHall2039.qrQuadVertexPositive2039 : ∀ {A B C : ℤ} {lo hi v : ℕ},
+  LE.le.{0} 0 A →
+    Eq.{1} (FAHall2039.vertexOK2039 (FAHall2039.qrQuad2039 A B C) lo hi v) true →
+      ∀ (i : ℕ), LE.le.{0} lo i → LE.le.{0} i hi → LT.lt.{0} 0 (FAHall2039.qrQuad2039 A B C i)
+'FAHall2039.qrQuadVertexPositive2039' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@FAHall2039.qrBranchOnePositive2039 : ∀ {l E c r t k w lo hi : ℕ} {pos summed : Bool},
+  Eq.{1} (FAHall2039.qrBranchOneOK2039 l E c r t k w lo hi pos summed) true →
+    ∀ (g : ℕ), LE.le.{0} lo g → LE.le.{0} g hi → LT.lt.{0} 0 (FAHall2039.qrBranchFace2039 l E c r t k w pos summed g)
+'FAHall2039.qrBranchOnePositive2039' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@FAHall2039.qrBranchBothPositive2039 : ∀ {l E c r t k w lo hi : ℕ} {pos : Bool},
+  Eq.{1} (FAHall2039.qrBranchBothOK2039 l E c r t k w lo hi pos) true →
+    ∀ (g : ℕ),
+      LE.le.{0} lo g → LE.le.{0} g hi → ∃ summed, LT.lt.{0} 0 (FAHall2039.qrBranchFace2039 l E c r t k w pos summed g)
+'FAHall2039.qrBranchBothPositive2039' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@FAHall2039.qrBranchCost2039 : ∀ {c r w g : ℕ},
+  LT.lt.{0} 0 c →
+    LE.le.{0} c r →
+      Eq.{1} (↑(FAHall2039.qCost r c w g))
+        (ite.{1} (LE.le.{0} g (FAHall2039.qrBranchCut2039 c r w))
+          (HSub.hSub.{0, 0, 0} (↑(HAdd.hAdd.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} r c) w)))
+            (HMul.hMul.{0, 0, 0} ↑c ↑g))
+          0)
+'FAHall2039.qrBranchCost2039' depends on axioms: [propext, Quot.sound.{u}]
+@FAHall2039.qrBranchNecessaryNonpos2039 : ∀ {l E c r t k w g D : ℕ} {pos summed : Bool},
+  LE.le.{0} 2 t →
+    LE.le.{0} (HAdd.hAdd.{0, 0, 0} w g) E →
+      LE.le.{0} (HAdd.hAdd.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} r w))
+          (HAdd.hAdd.{0, 0, 0} D (HMul.hMul.{0, 0, 0} c (HAdd.hAdd.{0, 0, 0} w g))) →
+        Eq.{1} (↑(FAHall2039.qCost r c w g))
+            (ite.{1} (Eq.{1} pos true)
+              (HSub.hSub.{0, 0, 0} (↑(HAdd.hAdd.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} r c) w)))
+                (HMul.hMul.{0, 0, 0} ↑c ↑g))
+              0) →
+          LE.le.{0}
+              (HAdd.hAdd.{0, 0, 0} D
+                (HMul.hMul.{0, 0, 0}
+                  (HMul.hMul.{0, 0, 0} k
+                    (HSub.hSub.{0, 0, 0} (HSub.hSub.{0, 0, 0} l w) (FAHall2039.nativeCycleLoss2039 k w)))
+                  g))
+              (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} w g) (HSub.hSub.{0, 0, 0} E (HAdd.hAdd.{0, 0, 0} w g))) →
+            LE.le.{0} (HAdd.hAdd.{0, 0, 0} D (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} k (HSub.hSub.{0, 0, 0} l w)) g))
+                (HAdd.hAdd.{0, 0, 0}
+                  (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} w g) (HSub.hSub.{0, 0, 0} E (HAdd.hAdd.{0, 0, 0} w g)))
+                  (FAHall2039.summedOverlapCap2039 k t g)) →
+              LE.le.{0} (FAHall2039.qrBranchFace2039 l E c r t k w pos summed g) 0
+'FAHall2039.qrBranchNecessaryNonpos2039' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@FAHall2039.qrNativeCycleSummedReject2039 : ∀ {b l E c r t k w g D : ℕ},
+  LT.lt.{0} l c →
+    LE.le.{0} c r →
+      LE.le.{0} 2 t →
+        LT.lt.{0} 0 w →
+          LT.lt.{0} w l →
+            LT.lt.{0} 0 g →
+              LE.le.{0} (HAdd.hAdd.{0, 0, 0} w g) E →
+                LE.le.{0} (HAdd.hAdd.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} r w))
+                    (HAdd.hAdd.{0, 0, 0} D (HMul.hMul.{0, 0, 0} c (HAdd.hAdd.{0, 0, 0} w g))) →
+                  LE.le.{0} g (HSub.hSub.{0, 0, 0} E l) →
+                    LE.le.{0} g (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} t 1) w) →
+                      LE.le.{0}
+                          (HAdd.hAdd.{0, 0, 0} (↑D)
+                            (HMul.hMul.{0, 0, 0} (↑g)
+                              (HSub.hSub.{0, 0, 0} (HSub.hSub.{0, 0, 0} ↑l ↑w)
+                                ↑(FAHall2039.qrNativeDelta2039 b (HSub.hSub.{0, 0, 0} l w) t))))
+                          (HMul.hMul.{0, 0, 0} (↑w) (HSub.hSub.{0, 0, 0} (↑E) (HAdd.hAdd.{0, 0, 0} ↑w ↑g))) →
+                        LE.le.{0}
+                            (HAdd.hAdd.{0, 0, 0} D
+                              (HMul.hMul.{0, 0, 0}
+                                (HMul.hMul.{0, 0, 0} k
+                                  (HSub.hSub.{0, 0, 0} (HSub.hSub.{0, 0, 0} l w) (FAHall2039.nativeCycleLoss2039 k w)))
+                                g))
+                            (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} w g)
+                              (HSub.hSub.{0, 0, 0} E (HAdd.hAdd.{0, 0, 0} w g))) →
+                          LE.le.{0}
+                              (HAdd.hAdd.{0, 0, 0} D
+                                (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} k (HSub.hSub.{0, 0, 0} l w)) g))
+                              (HAdd.hAdd.{0, 0, 0}
+                                (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} w g)
+                                  (HSub.hSub.{0, 0, 0} E (HAdd.hAdd.{0, 0, 0} w g)))
+                                (FAHall2039.summedOverlapCap2039 k t g)) →
+                            Eq.{1} (FAHall2039.qrNativeCycleSummedScan2039 b l E c r t k) true → False
+'FAHall2039.qrNativeCycleSummedReject2039' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+monitored_exit=0 elapsed_s=1.806 peak_rss_kib=1870792 proc_sample_kib=1860784 rusage_peak_kib=1870792 user_s=1.236 system_s=0.506
