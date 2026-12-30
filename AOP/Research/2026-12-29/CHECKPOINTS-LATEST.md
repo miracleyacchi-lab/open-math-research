@@ -417,3 +417,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0377 7316e423a8803f5416b33781887a9031b87642b8 24/24; 0378 new t→∞ critical assembly and owner/nodal sources.
 
 - 0378 879fa4ae4e456ae228b63c8bfda15d18bf55e8b4 22/22 exact; 0379 FINAL any unbounded third constant-density band independent proof.
+
+- 0379 521f446e680b815e650ae1487f318af0258d2085 20/20 exact; 0380 full actual curve-only nodal all occupied independent proof, transverse remains.

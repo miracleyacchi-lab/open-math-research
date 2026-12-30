@@ -1,0 +1,92 @@
+# Lone binary low residue: actual generic companion quotient, sharp clustered defect strata and global primal motion
+
+Status 2026-12-30 JST: mathematical proof candidate for independent audit. This is a different low-residue route from the top local exterior-span theorem. The key actual geometry is that a projection of the pure Segre onto a κ-dimensional intermediate quotient is dominant, so its remaining genuine pure radials induce a GENERIC Grassmann quotient of the κ companion basis. No generic block assumption. It closes a second full congruence class of equal lone-binary aspects in combination with the prior top theorem.
+
+## 1. Notation and literal gates
+
+V=U⊗A⊗B, dim U=2, dim A=a, dim B=b, N=2ab, S=a+b−1. There are p actual pure radial marks, q=N−p=kS+σ=hS−κ with h=k+1, 0<σ<S, κ=S−σ. This theorem treats κ≥σ. A designated high last slot has h actual tangent owners, a low slot k. Assume h≤min(a,b). Let positive integers s_1,...,s_g (cluster sizes) sum to κ; set R=max s_j and C=g. Require
+  R+C≤h,  a'=a−R≥k+1,
+  k+2C+2≤2b,
+  (k+1)(a'+b)+h−R≤2a'b,
+  p−(κ−σ)≥h+k+κ.                                       (actual local gates)
+In particular there are κ distinct private radial labels outside this local high/low owner collection, and another κ−σ free radial labels (possibly zero) for the final quotient. These are chosen solely for a local pair witness, not prescribed globally; after transfer to the unrestricted full parameter tuple the intrinsic rank loci do not depend on those labels.
+
+For 0≤r<σ define
+  D_r = max_{0≤t≤g} [ S_t − (σ−r) max(0,t−r) ],
+where S_t is the sum of the t largest s_j, S_0=0 (so D_r≥0). This is an explicit integer, not a generic-rank heuristic. On an unrestricted generic actual full p-mark tuple, for each high/low pair the actual high relation space K, dim κ, and actual low cokernel C_l, dim σ, have the following intrinsic uniform defect bound:
+  dim { x∈K : rank(λ ↦ actual transfer B(λ)x into C_l)≤r } ≤ D_r.    (★)
+If D_r=0 this cone has no nonzero point, since it is homogeneous. In projectivization the bound is D_r−1 (negative means empty). The motion parameters λ are the actual individual high-owner last-coordinate variations toward this low.
+
+For a global last specialization with A_act=kd+H, 0<H<d, L=d−H, A_act≤p, assume the same local gates and
+  H D_r ≤ L r  for every 0≤r<σ.                            (global gate)
+Then the actual mixed rank is min(Nd,pd+A_act S), BOTH signs. This is an exact conditional theorem. At H=0 or sign-compatible q ordinary grouping suffices subject to the true base tangent rank.
+
+## 2. Actual high diagonal and clustered transfer vectors
+
+Fix the h actual high marks u_i⊗e_i⊗f_i in independent A,B diagonal coordinate positions with distinct binary lines. The affine high tangent sum T_H is an internal direct sum of dimension h(a+b), by the diagonal matrix-pencil cell proof: each own diagonal full binary U, every off-diagonal high×high cell two independent binary arm lines, cells with exactly one high coordinate one line, no support otherwise. Its true individual reduced tangent spaces after quotienting own radials have dimension S.
+
+Choose disjoint high index sets I_R,I_C of sizes R,C. In each column j∈I_C choose s_j distinct row indices in I_R. Such κ directed off-diagonal cells e=(i,j) are all distinct. For each select literal pure x_e=(u_i+u_j)⊗e_i⊗f_j and companion y_e=u_j⊗e_i⊗f_j. Both actual independent in the cell. The κ x will be the κ private actual radial labels; all y are auxiliary vectors, not actual extra radial marks. The unique affine high component decomposition of x_e is the two actual arm vectors u_i and u_j in that cell. If the high motion assigns weight 0 to every row endpoint and weight λ_j to column endpoint j, transfer vector modulo all radials is λ_j y_e. Thus after any final low quotient, for a relation coordinate vector x=(x_e) partitioned into clusters x_j, the restricted motion map into C_l has columns Y_j x_j, where Y_j is the companion projection matrix for its cluster. The full actual motion space contains these restricted moves. All companion rank statements below are about actual projected vectors, not independently chosen matrix entries.
+
+## 3. Actual low rank witness retaining all companion directions (one-sided row reserve)
+
+To obtain a generic companion quotient, first retain both x_e and y_e, independent in all κ cells. Let A' be the coordinate complement of I_R in A, dimension a'. Unlike a two-sided rectangle reserve, the low marks are specialized only in U⊗A'⊗FULL B, with no restriction on their B coordinates.
+
+The low tangents then split into genuine inner k affine tangents of the matrix-pencil base (2,a',b) and a separate external row block for each i∈I_R, whose projection is the same span of k actual pure U⊗B products. Inner tangents independent since k≤min(a',b) (literal diagonal binary proof), dimension k(a'+b), and each row pure span independent. The high radials with indices outside I_R lie in the inner ambient. They are independent modulo the low inner tangents on a nonempty open: choose those high pure radial vectors generically with independent A',B coordinate projection, then independent additions to k genuine low inner tangents by the stated room; normalize their A',B coordinates to their fixed distinct high diagonals by GL(A')×GL(B). This shows a nonempty open for generic fixed high binary lines and the actual inner low marks. The same proof works with k+1 true low inner marks because of the stronger actual room bound (k+1)(a'+b)+h−R≤2a'b.
+
+In each reserved row there is only its own high radix diagonal line (column in I_R, disjoint from I_C) and the retained cell planes span at most 2C dimensions in columns I_C. The k generic projected low simple U⊗B products add independently modulo this fixed span by k+2C+1≤2b: actual pure products span U⊗B, so choose them successively independent from the fixed span and each other. This is a nonempty open on the actual low inner mark product. Likewise with k+1 low marks using k+2C+2≤2b. Intersect these row-specific opens and the inner opens; this proves T_L+R_H+span(all x,y) independent for k actual low marks, and also such independence for their k+1 generic actual extension. All h high binary lines are chosen once generically so both nonempty open witnesses hold. The extra low mark z in the k+1 statement is an auxiliary true base point, not a new radial label.
+
+These statements are on the same fixed high diagonal + fixed x,y tuple with all low marks free in this witness product. In particular the true low tangent sum has dimension k(S+1), and the high radix span R_H dimension h.
+
+## 4. Generic actual quotient of the companion basis via dominance
+
+Put τ=κ−σ≥0. Keep τ of the remaining radial labels free for the FINAL quotient. Besides the h high and k low radial labels, and the κ private x labels, there are
+  j=p−τ−h−k−κ≥0
+preceding free pure radial labels. Choose them successively so the initial T_L+R_H+span(all x,y) remains independent with their additions. The total dimension then is
+  k(S+1)+h+2κ+j = kS+p−τ+κ = N.
+Thus quotienting V by the actual T_L, high radials, all private x and j preceding radials gives a κ-dimensional linear quotient V_pre in which the κ actual y form a basis. This is a genuine nonempty rank-open on the actual low + preceding point parameter product with the fixed high and all x,y.
+
+Simultaneously choose the auxiliary true pure z whose actual affine tangent projects SURJECTIVELY into V_pre. For this second independent rank witness start with k+1 genuine low inner tangents from §3, and retain R_H plus all private x (no need to retain y in THIS witness). They are independent; add the same j free pure projected vectors generically until they fill ambient V. Their total count with the extra tangent gives N−κ+(S+1)≥N. Thus the projected affine tangent rank at actual z is κ, another nonempty rank-open on the same product (including z). Intersect this open with the preceding y-basis open on an irreducible actual low, z and free preceding pure product. We have not required those special point choices to coincide a priori; their nonzero minors give the common open.
+
+The actual nonzero pure cone maps by a linear projection to V_pre. Its differential at z is onto because its actual affine tangent maps onto. Therefore this map is DOMINANT over C (e.g. full derivative rank implies maximal image dimension in characteristic zero). The τ final actual pure radial labels may consequently have generic images in V_pre; their independent span is a generic τ-plane. Quotient by these final radials. The true low cokernel dimension is κ−τ=σ, and the images of the κ companion basis vectors now form a GENERIC σ×κ matrix up to its common invertible row-basis choice. More precisely, varying the generic kernel τ-plane of the linear map from the actual companion coordinate basis realizes a dense open of the Grassmannian of such kernels; a row-basis-invariant generic condition on full rank σ×κ matrices thus holds for generic such quotients. If τ=0 this simply gives an invertible κ×κ companion matrix, row basis free. All p radial vectors remain independent, since additions were independent even modulo the true low tangent enlarged span.
+
+This construction proves the required nonempty open for any row-GL-invariant generic companion rank-stratum condition on the following special actual parameter product: high fixed diagonal and private x fixed in its high rectangle; all other actual pure marks free (the inner low restriction was only a witness for the rank condition). Independently the high penultimate complement rank is a nonempty open on this same product: omit the κ private x, choose all non-high other p−κ−h actual pure radials generically independent modulo T_H until they fill its complement, of dimension N−h(S+1)=p−κ−h. This is just the spanning property of actual pure points, irrespective of other tangent ownership. Intersect this with the generic companion property open. At this intersection the κ x truly encode the high kernel, via the high direct reduced sum in the penultimate quotient and the final κ independent radial projections. Their unique actual component decomposition agrees with the ambient off-diagonal two-component decomposition from §2. Dominance was only needed to construct a nonempty open; the high/low true rank conclusions are on common actual marks.
+
+## 5. Exact generic companion determinantal strata and lift to unrestricted actual tuples
+
+Let Y be a generic σ×κ complex matrix partitioned into its g column clusters; for x∈C^κ consider the σ×g matrix with columns Y_j x_j. Fix a NONZERO projective x whose active clusters are exactly I, |I|=t. Its coordinate parameter dimension is sum_{j∈I} s_j−1. For fixed such x, the maps from Y_j to Y_j x_j for active j are surjective independent linear maps onto C^σ, because each x_j≠0 and the column blocks of Y are disjoint. Thus the rank≤r condition on the t active output columns has determinantal codimension (σ−r)(t−r) if t>r and r<σ (the standard rank-r matrix locus dimension r(σ+t−r)), and codim 0 if t≤r. Incidence dimension with varying Y and projective x, followed by generic fiber dimension (nondominant projection gives empty), yields generic projective rank≤r locus dimension ≤sum_{I}s_j−1−(σ−r)max(0,t−r). Maximize over all I to obtain D_r−1. There are finitely many supports and r, so all bounds hold generically. These conditions are invariant under a common invertible row transform of Y. Their extension as nonempty open on a full rank chart follows also from upper semicontinuity for the closed projective rank-locus in the product with P^{κ−1}.
+
+By §4 an actual generic companion quotient witnesses all these bounds. For the full physical motion map, rank is at least the rank of the restricted independent cluster-weight moves in §2, so its bad-rank loci are contained in these restricted ones. The intrinsic rank-locus bounds are rational-open on the actual high penultimate/full low rank charts after choosing relation and cokernel bases; use a proper projective fiber dimension bound. Intersect with the actual high complement open as just described. Finally transfer to the unrestricted actual p-mark parameter space, in which the designated omitted-label relation basis is available at a generic true rank point, and the intrinsic rank condition is defined by actual high-owner motion columns. The nonempty witnessed opens yield the same generic bound (★) there. Relation basis changes preserve rank-locus dimension, so no global private-label assignment is needed. All prospective pairs can share one actual generic base tuple by label permutation and finite intersection of their unrestricted opens.
+
+## 6. Global maximum-rank primal kernel motion
+
+Use the actual unit-vector basis last specialization. Each high h_label (H of them) has true kernel K_h dimκ; each low l (L of them) true cokernel C_l dimσ. The first-order transfer matrix space M⊂Hom(U_tot,C_tot), U_tot=⊕ K_h, C_tot=⊕ C_l, consists of independent physical owner-motion blocks from each high to each low. All local bounds (★) hold on the same actual generic mark tuple. Suppose the maximum transfer rank generically is strictly smaller than min(Hκ,Lσ). On its maximal-rank open kernel dimension u>0 and dual cokernel dimension v>0. Symmetry of low owner groups on the actual mark×motion irreducible parameter product ensures nonzero dual-cokernel projection to every low is a simultaneous generic open (at least one low projection nonzero, permute and intersect). Fix a generic actual base tuple and maximum-rank motion point where these opens hold, so the same property persists in a neighborhood on the fixed-base linear transfer space.
+
+For every maximum-rank transfer matrix A0, every permissible matrix variation B∈M, every x∈ker A0, and every f in its dual cokernel, f B x=0. Differentiate the identically rank-maximal Schur complement after a constant pivot rank minor. In particular for every low l pick a dual cokernel vector with nonzero l projection; every component x_h of every kernel vector then gives rank of the actual map B_lh↦B_lh x_h into C_l at most σ−1. This uses independent physical blocks.
+
+On the smooth irreducible constant-rank kernel bundle over the fixed-base maximum-rank affine open choose generic (A0,x). Every high projection is either identically zero on this bundle or generically nonzero; call the latter active. For each active h let r_h be the minimum over lows l of rank(B_lh↦B_lh x_h). Choose the point generic so all these finitely many ranks are maximal on the bundle; each r_h≤σ−1. Since global gate at r=0 gives D_0=0, (★) makes r_h≥1 for an active h. Let r=max_h r_h (some active since u>0). In a neighborhood of this generic point the image of the bundle evaluation map x to U_tot lies in the product of the actual bad-rank cones of dimensions ≤D_{r_h}, by choosing a fixed low attaining r_h for each h; inactive high components are identically zero. The generic local rank values are constant. Thus image dimension ≤sum_h D_{r_h}≤sum_h (L/H)r_h≤L r. This is a bound on IMAGE dimension, not merely Zariski tangent spaces of possibly singular cones.
+
+On the other hand differentiate A0 x=0 in the genuine constant-rank kernel bundle: A0 δx=−B x for arbitrary independent B variations. Choose a high h0 attaining r, vary its blocks towards every low independently. Their Bx outputs occupy separate C_l summands, and each has rank at least r by the definition of r_h0. Hence these variations give span dimension ≥L r for A0 δx; arbitrary kernel fiber variations add u independent directions for δx. Differential rank of the smooth bundle evaluation map is ≥u+Lr; in characteristic zero this is bounded above by its local image dimension. Contradiction. Therefore first-order transfer has full required rank min(Hκ,Lσ), without independent-entry assumptions. Schur leading-minor transfer for the actual last-coordinate motion gives the expected mixed rank min(Nd,pd+A_act S).
+
+## 7. Concrete ordinary consequence: equal (2,n,n,n) with n divisible by 3
+
+Use one macroscopic last n, base (2,n,n), ordinary A_act=p=r where r is either actual adjacent integer floor or ceil of
+  x=2n^3/(3n−1)
+    = 2n²/3 + 2n/9 + 2/27 + 2/[27(3n−1)].
+For n divisible by 3 and sufficiently large n, k=floor(r/n)=2n/3, H=r−kn=2n/9+O(1), L=n−H, so L/H→7/2. Also
+  σ=2n²−r−k(2n−1)=4n/9+O(1),
+  κ=(2n−1)−σ=14n/9+O(1).
+Choose g=ceil(κ/3) balanced clusters of size 2 or 3 (for large κ this is possible, distributing the at most two missing entries in full triples among distinct clusters). Thus R=3,C=g≈14n/27. The local gates hold eventually:
+  R+C<h≈2n/3; a'=n−3≥k+1,
+  k+2C+2=(2/3+28/27)n+O(1)<2n,
+  (k+1)(a'+b)+h−R≈(4/3)n²<2(n−3)n,
+  p−(κ−σ)≈(2/3)n²≫h+k+κ=O(n).
+All counts are literal for each adjacent integer.
+
+For 0≤r_def≤σ−3 the defect bound D_{r_def}≤3r_def: S_t≤3t and σ−r_def≥3, so for t≤r_def direct and for t>r_def subtract at least 3(t−r_def). Since L/H→3.5, the global gate follows. For the remaining r_def=σ−1 or σ−2, every cluster size≥2, so the maximizing expression is nondecreasing in t (for t>r_def the decrement per cluster is ≤2), and
+  D_{r_def}=κ−(σ−r_def)(g−r_def).
+Now
+  (L/H) r_def−D_{r_def}
+    = (Lσ−Hκ)/H + (σ−r_def)(g−r_def−L/H).
+The first term is bounded O(1), since |Lσ−Hκ|=|2n³−r(3n−1)|≤3n−1 at either adjacent critical and H≈2n/9. The second term tends to +∞ since g−σ=(14/27−4/9)n+O(1)=2n/27+O(1). Hence all exact global gates for both actual adjacent ranks hold eventually, and every secant rank has expected dimension by the two adjacent ranks and monotonicity. This is an actual asymptotic theorem for n≡0 mod 3, not a numerical sweep.
+
+For comparison n≡1 mod3 has H/n→8/9, σ/n→16/9, κ/n→2/9, h/n→2/3. The separate top-private rectangle Rado full-local-Plücker source applies (κ proportional, C=κ, R bounded sufficient for B0, all spare-label/inner-room/Rado gates have strict asymptotic slack). Thus, subject to its independent acceptance, both congruence classes n=0,1 mod3 of equal lone-binary dimensions are eventual all-rank families. n≡2 mod3 has σ/n→10/9, κ/n→8/9, h/n→2/3, and is NOT inferred: both σ and κ exceed the number of high-owner scalar variables, so neither this low clustered theorem nor the independent-column top theorem automatically applies. General unequal aspects must retain the literal cluster/local/global gates. No full AOP or all lone-binary claim.

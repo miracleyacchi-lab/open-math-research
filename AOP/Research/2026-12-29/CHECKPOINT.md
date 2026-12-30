@@ -1,4 +1,4 @@
-# Checkpoint 0379
+# Checkpoint 0380
 
-### 0379 landmark
-FINAL independent written PASS two actual macro dimensions ≥εS and any distinct actual third t→∞, no rate condition: all q in fixed positive S² band and every appended d, both critical signs, true original coordinates. Sequential at most two connector components per block and d± exact Euclid D,D+1 partition, audited physical center/router/mixer/Pluecker scales. Earlier t≫√S also independently archived. Subquadratic transition q t/S²→∞ source candidate awaiting audit. Min3 structured right stack source candidate (unrestricted easy signs and remaining 0/1 mixed seam, literal domain still). No global arbitrary-format theorem; H3 Lean remains paused.
+### 0380 landmark
+FINAL independent actual shared physical nodal curve + full dual Hermite occupied conormal transfer, no source or target omissions for CURVE-ONLY tangent. Connected degree graph, p+q=M−1, all actual restricted rank min(Mab,r(a+b)), true original A/B and v′ directions; remaining rC physical W transverse directions not closed. Lone-binary low residue dominant companion and min3 weighted cycle resolvent source candidates pending audit. No global AOP proof; H3 Lean paused.
