@@ -1,0 +1,3 @@
+import FAScalar1451Rows0000N0012039
+#check @FAScalar1451Rows0000N0012039.all_valid
+#print axioms FAScalar1451Rows0000N0012039.all_valid
