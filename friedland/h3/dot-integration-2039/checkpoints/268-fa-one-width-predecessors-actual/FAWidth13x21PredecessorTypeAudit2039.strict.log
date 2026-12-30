@@ -1,0 +1,99 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4800 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o FAWidth13x21PredecessorTypeAudit2039.olean FAWidth13x21PredecessorTypeAudit2039.lean
+RectangularH3.DotFiniteNarrow2039.AtWidth2039 : RectangularH3.Backwards107.Scope →
+  ℕ → ℕ → RectangularH3.Backwards107.Scope
+RectangularH3.DotFiniteNarrow2039.oneWidthBand_of_slice2039 : ∀
+  (keep oldCheck paidCheck : RectangularH3.DotFiniteCoverage2039.RankRow2039 → Bool)
+  (wit : RectangularH3.DotFiniteCoverage2039.ExecutableDPWitness2039) (rCap a b : ℕ),
+  ((RectangularH3.DotFiniteCoverage2039.executableResidualSlice2039 keep wit rCap a b).all fun x =>
+        oldCheck x || paidCheck x) =
+      true →
+    RectangularH3.DotFiniteCoverage2039.widthBandCheck2039 keep oldCheck paidCheck wit rCap a b b = true
+RectangularH3.DotFiniteNarrow2039.oneWidthShard2039 : (keep oldCheck paidCheck :
+    RectangularH3.DotFiniteCoverage2039.RankRow2039 → Bool) →
+  (wit : RectangularH3.DotFiniteCoverage2039.ExecutableDPWitness2039) →
+    (rCap a b : ℕ) →
+      ((RectangularH3.DotFiniteCoverage2039.executableResidualSlice2039 keep wit rCap a b).all fun x =>
+            oldCheck x || paidCheck x) =
+          true →
+        RectangularH3.DotFiniteCoverage2039.WidthShard2039 keep oldCheck paidCheck wit rCap
+@RectangularH3.DotFiniteNarrow2039.guardedCover_of_oneWidthChunk2039 : ∀ {B P : RectangularH3.Backwards107.Scope}
+  (keep oldCheck paidCheck : RectangularH3.DotFiniteCoverage2039.RankRow2039 → Bool)
+  (wit : RectangularH3.DotFiniteCoverage2039.ExecutableDPWitness2039) (rCap a0 b0 : ℕ),
+  (∀ (r : ℕ),
+      B a0 b0 r →
+        RectangularH3.Backwards107.literalFiniteWindow0031 a0 b0 r →
+          { a := a0, b := b0, r := r } ∈
+            RectangularH3.DotFiniteCoverage2039.executableResidualSlice2039 keep wit rCap a0 b0) →
+    (∀ (x : RectangularH3.DotFiniteCoverage2039.RankRow2039),
+        oldCheck x = true → ¬RectangularH3.DotFiniteNarrow2039.ExactRowGuard2039 B x) →
+      (∀ (x : RectangularH3.DotFiniteCoverage2039.RankRow2039),
+          paidCheck x = true → P x.a x.b (RectangularH3.Backwards107.smallRankHigh0225 x.a x.b x.r)) →
+        ((RectangularH3.DotFiniteCoverage2039.executableResidualSlice2039 keep wit rCap a0 b0).all fun x =>
+              oldCheck x || paidCheck x) =
+            true →
+          RectangularH3.DotFiniteNarrow2039.GuardedCover2039 (RectangularH3.DotFiniteNarrow2039.AtWidth2039 B a0 b0) P
+@RectangularH3.DotFiniteNarrow2039.box193_of_oneWidthGridChunk2039 : ∀ {B : RectangularH3.Backwards107.Scope}
+  (keep oldCheck paidCheck : RectangularH3.DotFiniteCoverage2039.RankRow2039 → Bool)
+  (wit : RectangularH3.DotFiniteCoverage2039.ExecutableDPWitness2039) (rCap a0 b0 : ℕ),
+  (∀ (r : ℕ),
+      B a0 b0 r →
+        RectangularH3.Backwards107.literalFiniteWindow0031 a0 b0 r →
+          { a := a0, b := b0, r := r } ∈
+            RectangularH3.DotFiniteCoverage2039.executableResidualSlice2039 keep wit rCap a0 b0) →
+    (∀ (x : RectangularH3.DotFiniteCoverage2039.RankRow2039),
+        oldCheck x = true → ¬RectangularH3.DotFiniteNarrow2039.ExactRowGuard2039 B x) →
+      (∀ (x : RectangularH3.DotFiniteCoverage2039.RankRow2039),
+          paidCheck x = true → RectangularH3.DotFiniteNarrow2039.ExactGridRowCover2039 B x) →
+        ((RectangularH3.DotFiniteCoverage2039.executableResidualSlice2039 keep wit rCap a0 b0).all fun x =>
+              oldCheck x || paidCheck x) =
+            true →
+          RectangularH3.Backwards107.YearEnd.Box193 (RectangularH3.DotFiniteNarrow2039.AtWidth2039 B a0 b0)
+RectangularH3.DotFiniteCoverage2039.DotWidth13x212039.dpLookup2039 : RectangularH3.DotFiniteCoverage2039.ExecutableDPWitness2039
+RectangularH3.DotFiniteNarrow2039.DotWidth13x212039.chunkCheck2039 : (RectangularH3.DotFiniteCoverage2039.RankRow2039 →
+    Bool) →
+  (RectangularH3.DotFiniteCoverage2039.RankRow2039 → Bool) → Bool
+RectangularH3.DotFiniteNarrow2039.DotWidth13x212039.chunkShard2039 : (oldCheck paidCheck :
+    RectangularH3.DotFiniteCoverage2039.RankRow2039 → Bool) →
+  RectangularH3.DotFiniteNarrow2039.DotWidth13x212039.chunkCheck2039 oldCheck paidCheck = true →
+    RectangularH3.DotFiniteCoverage2039.WidthShard2039 RectangularH3.DotFiniteCoverage2039.oldArithmeticNumeric2039
+      oldCheck paidCheck RectangularH3.DotFiniteCoverage2039.DotWidth13x212039.dpLookup2039 931
+RectangularH3.DotFiniteNarrow2039.DotWidth13x212039.chunkGuardedCover2039 : ∀ (P : RectangularH3.Backwards107.Scope)
+  (oldCheck paidCheck : RectangularH3.DotFiniteCoverage2039.RankRow2039 → Bool),
+  (∀ (x : RectangularH3.DotFiniteCoverage2039.RankRow2039),
+      oldCheck x = true →
+        ¬RectangularH3.DotFiniteNarrow2039.ExactRowGuard2039 RectangularH3.DotFiniteNarrow2039.PostDPFA2039 x) →
+    (∀ (x : RectangularH3.DotFiniteCoverage2039.RankRow2039),
+        paidCheck x = true → P x.a x.b (RectangularH3.Backwards107.smallRankHigh0225 x.a x.b x.r)) →
+      RectangularH3.DotFiniteNarrow2039.DotWidth13x212039.chunkCheck2039 oldCheck paidCheck = true →
+        RectangularH3.DotFiniteNarrow2039.GuardedCover2039
+          (RectangularH3.DotFiniteNarrow2039.AtWidth2039 RectangularH3.DotFiniteNarrow2039.PostDPFA2039 13 21) P
+RectangularH3.DotFiniteNarrow2039.DotWidth13x212039.chunkBox1932039 : ∀
+  (oldCheck paidCheck : RectangularH3.DotFiniteCoverage2039.RankRow2039 → Bool),
+  (∀ (x : RectangularH3.DotFiniteCoverage2039.RankRow2039),
+      oldCheck x = true →
+        ¬RectangularH3.DotFiniteNarrow2039.ExactRowGuard2039 RectangularH3.DotFiniteNarrow2039.PostDPFA2039 x) →
+    (∀ (x : RectangularH3.DotFiniteCoverage2039.RankRow2039),
+        paidCheck x = true →
+          RectangularH3.DotFiniteNarrow2039.ExactGridRowCover2039 RectangularH3.DotFiniteNarrow2039.PostDPFA2039 x) →
+      RectangularH3.DotFiniteNarrow2039.DotWidth13x212039.chunkCheck2039 oldCheck paidCheck = true →
+        RectangularH3.Backwards107.YearEnd.Box193
+          (RectangularH3.DotFiniteNarrow2039.AtWidth2039 RectangularH3.DotFiniteNarrow2039.PostDPFA2039 13 21)
+'RectangularH3.DotFiniteNarrow2039.oneWidthBand_of_slice2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.oneWidthShard2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.guardedCover_of_oneWidthChunk2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.box193_of_oneWidthGridChunk2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.DotFiniteCoverage2039.DotWidth13x212039.dpLookup2039' does not depend on any axioms
+'RectangularH3.DotFiniteNarrow2039.DotWidth13x212039.chunkShard2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.DotWidth13x212039.chunkGuardedCover2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.DotWidth13x212039.chunkBox1932039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+monitored_exit=0 elapsed_s=2.815 peak_rss_kib=3490704 proc_sample_kib=3477256 rusage_peak_kib=3490704 user_s=1.805 system_s=0.905
