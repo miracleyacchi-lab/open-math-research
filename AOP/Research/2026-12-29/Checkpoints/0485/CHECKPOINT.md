@@ -1,0 +1,3 @@
+# Checkpoint 0485
+
+### 0485 — Three-factor min7..160 exact dispatch planning ledger and constructive threshold scheme, no universal computed cutoff, both-negative integer/half affine strips explicit; core arithmetic independently verified, actual source predicates required, post-0484 negative f scope noted. FINAL constructive balanced-even literal normalized D<C C7/C8 arithmetic applications: 35 eligible pairs, 26 certified (20/24 and 6/11), 25 new infinite families; independent exact checker replay identical, actual bidirectional and lower theorem consumed. Nine uncovered, no universal D<C or Lean proof.

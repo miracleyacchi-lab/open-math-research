@@ -22,3 +22,7 @@ e44cb0a183ae433784459f02fd4cc131934e124c
 - 0483 7adf6ee58c92c658d2b75fb5c5d7ba3007666611 26/26 exact; 0484 
 ### 0484 — Negative growing residues s=o(D), fixed k≥2 and genuine physical Y≥2 factors W→∞,D=o(b), all widths fixed rank, independently checked O(s) role and affine profile extension; positive growing remains cubic gate. Bounded half negative f=−s, 2≤n≤A,a≥7,1≤s<nP,D_h≥9 eventual and literal parent gates, TRUE FLOOR, independently checked actual triple short module and cluster-local monomial roots; n2 included. No upper or universal AOP, no Lean check.
 
+
+- 0484 81df36c03b709827064850e7bdc97857a464f361 22/22 exact; 0485 
+### 0485 — Three-factor min7..160 exact dispatch planning ledger and constructive threshold scheme, no universal computed cutoff, both-negative integer/half affine strips explicit; core arithmetic independently verified, actual source predicates required, post-0484 negative f scope noted. FINAL constructive balanced-even literal normalized D<C C7/C8 arithmetic applications: 35 eligible pairs, 26 certified (20/24 and 6/11), 25 new infinite families; independent exact checker replay identical, actual bidirectional and lower theorem consumed. Nine uncovered, no universal D<C or Lean proof.
+
