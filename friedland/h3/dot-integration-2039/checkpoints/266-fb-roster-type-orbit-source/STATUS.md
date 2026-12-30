@@ -1,0 +1,1 @@
+Source-only separate type/axiom audit modules for future bounded QR596 proof stages. No actual compilation, theorem verification, or scan. They consume the unchanged source-only roster manifest 986442f49d4d4910e360c3d0e092df3051774a9674e862f82f4a02ec1c7486b0. No extra proof computations.

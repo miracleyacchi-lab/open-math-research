@@ -1,0 +1,3 @@
+import QRNativeRoster596PaidBridge2039
+#check @RectangularH3.DotFiniteNarrow2039.qrNativeRoster596PaidSound2039
+#print axioms RectangularH3.DotFiniteNarrow2039.qrNativeRoster596PaidSound2039

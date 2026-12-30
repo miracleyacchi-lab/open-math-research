@@ -1,0 +1,11 @@
+import QRNativeRosterCertificatesShard09_2039
+#check @FAHall2039.qrNativeRosterChunk45OK2039
+#print axioms FAHall2039.qrNativeRosterChunk45OK2039
+#check @FAHall2039.qrNativeRosterChunk46OK2039
+#print axioms FAHall2039.qrNativeRosterChunk46OK2039
+#check @FAHall2039.qrNativeRosterChunk47OK2039
+#print axioms FAHall2039.qrNativeRosterChunk47OK2039
+#check @FAHall2039.qrNativeRosterChunk48OK2039
+#print axioms FAHall2039.qrNativeRosterChunk48OK2039
+#check @FAHall2039.qrNativeRosterChunk49OK2039
+#print axioms FAHall2039.qrNativeRosterChunk49OK2039
