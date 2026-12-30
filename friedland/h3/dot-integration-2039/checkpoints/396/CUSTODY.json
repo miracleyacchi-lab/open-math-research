@@ -1,0 +1,57 @@
+{
+  "status": "ACTUAL first full bounded rank band [137,158] W13x21 exact PostDPFA original seven guards strict/K/exact type/std3. V1 actual theorem PASS, type-only V1 failed noncomputable anonymous example; V2 changed type-only strict/K PASS, no theorem or arithmetic replay.",
+  "band": [
+    137,
+    158
+  ],
+  "literal_width": [
+    13,
+    21
+  ],
+  "actual_scope": "22 ranks, conditional original ExactGridRowCover; no true membership count. Not complete width, FA or FB.",
+  "actual_exact_types": [
+    "firstBandCheck_true2039 : rankBandCheck2039 oldArithmeticNumeric2039 (formerOldCheckA2039 more2039) (gridPaidChecksOr2039 paid2039) DotWidth13x212039.dpLookup2039 13 21 137 158 = true",
+    "firstRankBandProof2039 : RankBandProof2039 PostDPFA2039 13 21",
+    "firstRankBandCover2039 : ∀ (r : ℕ), 137 ≤ r → r ≤ 158 → ExactGridRowCover2039 PostDPFA2039 { a := 13, b := 21, r := r }"
+  ],
+  "namespace": "RectangularH3.DotFiniteNarrow2039.FA1321FirstRankBand2039",
+  "accepted_band_module_manifest_sha256": "9b5e9829105a361c01fe657ed57bd9b48f0c99e9e2f06534c980f1e40a340956",
+  "accepted_type_V2_manifest_sha256": "29ac1c500f19c0c6243a15e1e007416d416bbd24ddc4b899af3ed8e3424e9cc6",
+  "accepted_band_object_sha256": "9ab4bc0806e5286a2bca29b1c5794e486e73c137b7164f66cc3193d4fe6bb50a",
+  "accepted_type_V2_object_sha256": "9b609fbc8e1e88b933f7e5b3eb8d4aa99f9629a1d472aaac7377fb2c8e55c369",
+  "failed_type_V1_log_sha256": "cdc2aa06e7c1091ecbba537d1a29da0a378f2a332b3ca76aedc94794a8d2cc49",
+  "rank_band_generic_manifest_sha256": "61079e4b5ccfbfd76f89ddb4bc9efb8c5ef29a264c5ddde42d8c13aa18c48797",
+  "eight_paid_manifest_sha256": "7c4d41febbb7ffb74c92044fa29573fabc1e1e02a6d03471edcd1584d32330f5",
+  "twolite_actual_manifest_sha256": "6b13afcf6353db5f9d52099cd1a97858ca2c711f8fe6f95bd561971f620d8f32",
+  "runner_sha256": {
+    "replay_fa1321_first_rank_band2039.sh": "cc3a1410966daf03521b8225155d4859ca77b3820d90cf532d7f13b93f5dd1ba",
+    "replay_fa1321_first_rank_band_type_only_v22039.sh": "fc135c9460750862d7039e855336525beaaf238c33237eb63164ff82a3ade531"
+  },
+  "measurements": {
+    "FASelected1321FirstRankBand2039.independent.kernel": {
+      "exit": 0,
+      "elapsed_s": 10.305,
+      "peak_rss_kib": 3113588
+    },
+    "FASelected1321FirstRankBand2039.strict.log": {
+      "exit": 0,
+      "elapsed_s": 4.842,
+      "peak_rss_kib": 3519068
+    },
+    "FASelected1321FirstRankBandTypeAudit2039.strict.log": {
+      "exit": 1,
+      "elapsed_s": 4.819,
+      "peak_rss_kib": 3492196
+    },
+    "FASelected1321FirstRankBandTypeAuditV22039.independent.kernel": {
+      "exit": 0,
+      "elapsed_s": 8.686,
+      "peak_rss_kib": 3109588
+    },
+    "FASelected1321FirstRankBandTypeAuditV22039.strict.log": {
+      "exit": 0,
+      "elapsed_s": 4.632,
+      "peak_rss_kib": 3501308
+    }
+  }
+}
