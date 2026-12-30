@@ -561,3 +561,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0700 9d9ec81577644899d17242defd9d0f4719b7795e 24/24 exact; 0701
 ### 0701 — LANDMARK full moving-central mixed local all-q for exact ODD advance t with odd numerator shift/even m/progression, true mixed and all-under triple relay and perfect ext. No generic odd t or nonperfect closure.
+
+- 0701 728386bfb087cb88eb9e88d46d4ce1ef9f386bd1 16/16 exact; 0702
+### 0702 — Actual higher intrinsic adjacent nonmultiples under exact whole-block routing rounding inequalities (room≥d(s+1)(s+2) sufficient), true structured source rank. No small-room or exceptional j/l or complete AOP.
