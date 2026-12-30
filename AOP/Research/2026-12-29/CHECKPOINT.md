@@ -1,4 +1,4 @@
-# Checkpoint 0424
+# Checkpoint 0425
 
-### 0424
-FINAL root independent exact GF1009 repaired no-low-low eight packet/exception witnesses and symbolic actual infinite lifting, rank/reverse-pivot replay 8/8, proves all ranks for (2,2,2,5t,3t) every t≥2 and (2,2,3,7t,5t) every t≥3 (two macro fixed W integer-density p+q=M−2). Raw factor coords, physical motions, both replays and hashes preserved; not arbitrary W. FINAL independent min3 N1 ordinary β joined literal/whole-group slack exact conditional rank under spare p_ch<k, literal slack/aligned counts, W injective separate; remaining N1 perfect/incompatible seam. H3 paused.
+### 0425
+Root independent exact extreme near-unbalanced perfect rational q/S=u/v>2 CRT family, arbitrary genuine growing Y with W,D,W−D→∞, Hamming-star local capacity + exact period, all ranks of perfect d. No adjacent q±1 inference. New broadened central fixed W E≤k no-half grouped batch and all N1 spare β target aggregate/no-slack actual candidates awaiting audits. H3 paused, universal AOP not proved.
