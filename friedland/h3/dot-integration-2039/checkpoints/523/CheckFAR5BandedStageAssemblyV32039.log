@@ -1,0 +1,15 @@
+@FACombo.R5.BandedStageData.windowRead : ∀ {K : Type u_1} [inst : Field K] {m n T : ℕ} (S : FACombo.R5.BandedStageData)
+  (t : Fin T) (j : Fin n), j ∈ Set.range ⇑(S.window t) ↔ S.lo t ≤ ↑j ∧ ↑j < S.lo t + S.len t
+'FACombo.R5.BandedStageData.windowRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FACombo.R5.BandedStageData.Utriangular : ∀ {K : Type u_1} [inst : Field K] {m n T : ℕ} (S : FACombo.R5.BandedStageData)
+  (i j : Fin n), ↑j < ↑i → S.U i j = 0
+'FACombo.R5.BandedStageData.Utriangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FACombo.R5.BandedStageData.UpriorOutside : ∀ {K : Type u_1} [inst : Field K] {m n T : ℕ}
+  (S : FACombo.R5.BandedStageData) (t : Fin T) (v : Fin (S.priorCount t)),
+  ∀ j ∉ Set.range ⇑(S.window t), S.U (S.prior t v) j = 0
+'FACombo.R5.BandedStageData.UpriorOutside' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FACombo.R5.BandedStageData.injective : ∀ {K : Type u_1} [inst : Field K] {m n T : ℕ} (S : FACombo.R5.BandedStageData)
+  (A : Matrix (Fin m) (Fin n) K),
+  (∀ (t : Fin T) (v : Fin (S.origCount t)), ∀ j ∉ Set.range ⇑(S.window t), A (S.original t v) j = 0) →
+    (∀ (t : Fin T), S.coef t * S.localInput A t = S.localU t) → Function.Injective A.mulVec
+'FACombo.R5.BandedStageData.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
