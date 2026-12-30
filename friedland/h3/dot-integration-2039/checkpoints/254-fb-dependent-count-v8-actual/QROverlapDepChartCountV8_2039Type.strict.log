@@ -1,0 +1,18 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o QROverlapDepChartCountV8_2039Type.olean QROverlapDepChartCountV8_2039Type.lean
+FAHall2039.qrOverlapDepCardInEq2039 {E p g D k N B Q cap : ℕ} (d : FAHall2039.QROverlapDims2039 E g B cap) (pg : g ≤ p)
+  (pe : p ≤ E) (qcount : Fintype.card (Fin p → Fin E) = Q + 1)
+  (h :
+    Fintype.card (FAHall2039.QRCountOutput2039 E p D N B) ≤
+      Fintype.card (FAHall2039.QROverlapDepParam2039 E p g D k N B Q cap d)) :
+  D + N * g + B * (2 * g) ≤ p * (E - p) + k * g * (p - g) + cap
+'FAHall2039.qrOverlapDepCardInEq2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+FAHall2039.qrOverlapDepCount2039 {E p g D k N B Q cap : ℕ} (own : Fin N → Fin k) (left right : Fin B → Fin k)
+  (S : Set (FAHall2039.QRCountOutput2039 E p D N B → ℂ))
+  (covers :
+    ∀ x ∈ S, ∃ shape u, x = fun t => (MvPolynomial.eval u) (FAHall2039.qrOverlapDepChart2039 own left right shape t))
+  (dense :
+    ∀ (q : MvPolynomial (FAHall2039.QRCountOutput2039 E p D N B) ℂ), q ≠ 0 → ∃ x ∈ S, (MvPolynomial.eval x) q ≠ 0)
+  (pg : g ≤ p) (pe : p ≤ E) (qcount : Fintype.card (Fin p → Fin E) = Q + 1) :
+  D + N * g + B * (2 * g) ≤ p * (E - p) + k * g * (p - g) + cap
+'FAHall2039.qrOverlapDepCount2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=0 elapsed_s=3.012 peak_rss_kib=3513216 proc_sample_kib=3498136 rusage_peak_kib=3513216 user_s=1.932 system_s=0.962
