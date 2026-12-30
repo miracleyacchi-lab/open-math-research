@@ -234,3 +234,7 @@ e44cb0a183ae433784459f02fd4cc131934e124c
 - 0536 23ba7ecf07f536afe0d45b5e170bf4fda757ef55 16/16 exact; 0537 
 ### 0537 — LANDMARK FINAL n2 both-negative tiny-room true floor omitted by 0503 (d0>0,0<v<F,Δ<d0(v+1)) actual one-pole genuine degree1 spare, two-source internal rank strata; FINAL d0=0,v>F true floor addendum. Combined prior negative s≤g, large-room and positive n2 coverage, z<h/n1 remain. Independent math audit PASS, no universal/Lean.
 
+
+- 0537 fb606911c085368242fc9757f66ae888173888af 18/18 exact; 0538 
+### 0538 — LANDMARK FINAL all nonnormalized affine splits α,β≥1, α+β=C, a=Qt−α,b=Pt−β, high P,Q≥C+1, BOTH criticals eventually (extreme direct own-mixed repair + prior interior). Finite GF1009 pair motion witness diagnostic separately reproduced, no global j>l inference. Independent math audit PASS, arbitrary offsets remain.
+
