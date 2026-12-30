@@ -1,0 +1,15 @@
+import FBV4DistinctPair1GroupLiftV2_2039
+#check RectangularH3.FBOriginalV24.dp1GroupSumRead2039
+#print axioms RectangularH3.FBOriginalV24.dp1GroupSumRead2039
+#check RectangularH3.FBOriginalV24.dp1GroupCorrRead2039
+#print axioms RectangularH3.FBOriginalV24.dp1GroupCorrRead2039
+#check RectangularH3.FBOriginalV24.dp1RankIndexOnto2039
+#print axioms RectangularH3.FBOriginalV24.dp1RankIndexOnto2039
+#check RectangularH3.FBOriginalV24.dp1TopFreeActualOnto2039
+#print axioms RectangularH3.FBOriginalV24.dp1TopFreeActualOnto2039
+#check RectangularH3.FBOriginalV24.dp1FreeActualNormal2039
+#print axioms RectangularH3.FBOriginalV24.dp1FreeActualNormal2039
+#check RectangularH3.FBOriginalV24.dp1ProjectedSolution2039
+#print axioms RectangularH3.FBOriginalV24.dp1ProjectedSolution2039
+#check RectangularH3.FBOriginalV24.dp1SemanticAmbient2039
+#print axioms RectangularH3.FBOriginalV24.dp1SemanticAmbient2039
