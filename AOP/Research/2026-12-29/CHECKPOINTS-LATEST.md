@@ -441,3 +441,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0660 49dddb2b0deed342746d2cc6690f2618f315bf42 16/16 exact; 0661
 ### 0661 — Growing genuine unbounded selected physical axis a≥(1/2+ε)x, x→∞=o(b), retained W0→∞, D=o(b), all fixed-p widths; isolated 4-core two-owner remainder exact h+q rank under stated parity/load gates. Other unbounded-axis regimes and joint S remain.
+
+- 0661 7afe1d387ef8f2796d6a1c4620a955ccd5d2f20a 18/18 exact; 0662
+### 0662 — Actual intrinsic first unbalanced layer curve derivative minors and packed sparse-driver target rank (global routing/excess open), positive bounded half near-square A=n+1 actual two-extra pair pooling exact rank-capacity improvement. No whole parent/global B/Lean.
