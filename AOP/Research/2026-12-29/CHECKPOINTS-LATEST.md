@@ -463,3 +463,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0400 7353024df22d1ea3dc7b7e711f24d46d5969da4c 18/18 exact; 0401 FINAL actual three-pole audit and root seed bridge.
 
 - 0401 57d44fe2e5c752eef6ced794302fbdb1d42bbb74 16/16 exact; 0402 FINAL bounded-small normalized-loss recovery actual all ranks, dyadic/tiny-low candidate sources.
+
+- 0402 d4d13c86dfdd22c027062f2b4cbe4c4778f5d7d6 22/22 exact; 0403 actual exact S=0 seam root independent PASS.

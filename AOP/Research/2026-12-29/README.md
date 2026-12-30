@@ -516,3 +516,6 @@ FINAL independent true min3 three-pole tall left pencil and all literal rank und
 
 ### 0402 LANDMARK
 FINAL independent bounded-small normalized-loss recovery two comparable large axes, W→∞ bounded small dims and D=o(b). Any true bounded-loss seed under exact actual balanced range (A); binary seed near-square Δ≤(1−ε)D_all with true two-binary final or nonbinary and D²=o(b) (B). No arbitrary binary aspect. New broad dyadic density/rational phase theorem and true tiny-low initial conormal code sources candidates awaiting audit. H3 paused.
+
+### 0403
+Root independent actual min3 EXACT S=0 integer short/long ratio seam all literal Fourier modes PASS. s=k0R, R≥ℓ1, z≥m(ℓ1+k0), exact prior Gale gates, both rank signs; constant left map and DFT, no target degree gate. Near-seam asymptotic with nonzero S and other arithmetic remain. H3 paused.
