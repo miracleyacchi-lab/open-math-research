@@ -1,0 +1,9 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o QROverlapDepChartEvalV8_2039Type.olean QROverlapDepChartEvalV8_2039Type.lean
+FAHall2039.qrOverlapDepChart_eval2039 {E p g D k N B Q cap : ℕ} (own : Fin N → Fin k) (left right : Fin B → Fin k)
+  (shape : FAHall2039.QROverlapDepShape2039 E p g k N B Q cap)
+  (u : FAHall2039.QROverlapDepParam2039 E p g D k N B Q cap shape.fst → ℂ)
+  (t : FAHall2039.QRCountOutput2039 E p D N B) :
+  (MvPolynomial.eval u) (FAHall2039.qrOverlapDepChart2039 own left right shape t) =
+    FAHall2039.qrOverlapDepRecordChart2039 own left right shape u t
+'FAHall2039.qrOverlapDepChart_eval2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=0 elapsed_s=2.805 peak_rss_kib=3507620 proc_sample_kib=3499764 rusage_peak_kib=3507620 user_s=1.691 system_s=1.054
