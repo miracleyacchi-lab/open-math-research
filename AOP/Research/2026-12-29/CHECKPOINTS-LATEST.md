@@ -498,3 +498,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0679 ef1fd75634a68113ea2004ac766de5edebfc536e 18/18 exact; 0680
 ### 0680 — V13/V14 exact arithmetic cutoff compiler CANDIDATES, incorporating audited strict multi-descent, protected grid, bridge cluster gates and conservative success-only cover refinement. No global numeric B validated.
+
+- 0680 06302eb6de877045cf11867cd7d7d40a634c5cde 22/22 exact; 0681
+### 0681 — Genuine one-macro concentrated linear deficit with ANY fixed sufficiently large actual local product, including odd-size trimmed Gray path; growing bounded residual factor count permits any fixed finite positive θ under actual retained growth/macro gates, no binary condition.

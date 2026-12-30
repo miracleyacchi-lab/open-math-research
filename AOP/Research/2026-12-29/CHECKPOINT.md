@@ -1,3 +1,3 @@
-# Checkpoint 0680
+# Checkpoint 0681
 
-### 0680 — V13/V14 exact arithmetic cutoff compiler CANDIDATES, incorporating audited strict multi-descent, protected grid, bridge cluster gates and conservative success-only cover refinement. No global numeric B validated.
+### 0681 — Genuine one-macro concentrated linear deficit with ANY fixed sufficiently large actual local product, including odd-size trimmed Gray path; growing bounded residual factor count permits any fixed finite positive θ under actual retained growth/macro gates, no binary condition.
