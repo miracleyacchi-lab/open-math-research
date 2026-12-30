@@ -1,0 +1,1 @@
+Actual strict/K/type/typeK/std3 PASS true actual old dedicated RREF x gamma-weighted shared owner kernel stage row product, exact original flattened window index read. No literal data or specific Part.
