@@ -657,3 +657,7 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0471 86907a200daccc0881fe608824a5b00a8a101d9d 32/32 exact; 0472 
 ### 0472 — FINAL independent root PASS conditional upper-only potential whole-group HH occupancy ceil(l/B)+ceil(m/A)≤C with allowed LL slots, no scalar private baseline; lower not inferred. PARTIAL actual normalized nodal virtual Cauchy rank with prescribed K_v in original h≤l,m≤k orientation; no physical graph rank or reverse adjacent inference. A2 floor independent secondary audit preserved. A2 linked projected eval/low-root, low-q reserve seam/linear opposite-angle sources frozen candidates pending audit.
 
+
+- 0472 cb83c68bef0bd41b08429dcf2d5641fc84196321 26/26 exact; 0473 
+### 0473 — FINAL independent root PASS fixed positive σ=s≥2 exact q=kS+s, k≥max(s,3), physical Y≥2,W→∞,D=o(b), fixed-p all appended widths. Genuine physical cluster banks, actual private pair radials, fixed-count generic pure sections, full intrinsic multigraded wedge, reused owner types silent outside assigned boundary pools. PARTIAL A2 linked actual projected eval/low-root determinant dominance independent PASS; desired moment/literal rank still open. Larger tiny-low two-pencil TAG and A2 abstract relay candidates preserved, no promotion.
+
