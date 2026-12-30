@@ -368,3 +368,5 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 ### 0664 — Mandatory clarification for earlier switched scalar-spare HH upper proofs: specialize foreign-private repair variables only; designated FREE variables remain generic. Exact proof scope unchanged, direct C−2 rank unaffected.
 
 ### 0665 — LANDMARK full mixed local all-q moving-central fractional family with genuinely unequal advances, exact perfect exterior and K≡1 mod4. Supports global identical middle block density m+1/2+1/k at stated gates; arbitrary central density remains.
+
+### 0666 — Actual several arbitrary growing physical selected axes with multiple partial halo copies, exact modular quota and physical transfer, ratio1≤x/M≤2−ε (optional ≤2 under retained inner bridge). Explicit endpoint/resource gates; no all-product tuning or full AOP.

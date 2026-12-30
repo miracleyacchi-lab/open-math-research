@@ -1,3 +1,3 @@
-# Checkpoint 0665
+# Checkpoint 0666
 
-### 0665 — LANDMARK full mixed local all-q moving-central fractional family with genuinely unequal advances, exact perfect exterior and K≡1 mod4. Supports global identical middle block density m+1/2+1/k at stated gates; arbitrary central density remains.
+### 0666 — Actual several arbitrary growing physical selected axes with multiple partial halo copies, exact modular quota and physical transfer, ratio1≤x/M≤2−ε (optional ≤2 under retained inner bridge). Explicit endpoint/resource gates; no all-product tuning or full AOP.
