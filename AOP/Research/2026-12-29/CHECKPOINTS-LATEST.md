@@ -432,3 +432,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0657 b6848c3b65d32176ae1cd9f882df59fe03affcc3 16/16 exact; 0658
 ### 0658 — Isolated own packet monotonic near-integer all-probe family with mandatory δ=1 correction; V11 candidate explicit cutoff compiler and exact local arithmetic improvements. Global joint/S and numerical B unaccepted.
+
+- 0658 2e41830e6d2d1852601456db97e5c1def731b6ac 22/22 exact; 0659
+### 0659 — Actual common unequal-advance schedule and isolated small underadvanced four-core rank (h≥3, h≤e+1, h(e−1)≤k; separate h2,2e≤k). Whole joint S and arbitrary underadvanced counts remain.

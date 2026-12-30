@@ -1,3 +1,3 @@
-# Checkpoint 0658
+# Checkpoint 0659
 
-### 0658 — Isolated own packet monotonic near-integer all-probe family with mandatory δ=1 correction; V11 candidate explicit cutoff compiler and exact local arithmetic improvements. Global joint/S and numerical B unaccepted.
+### 0659 — Actual common unequal-advance schedule and isolated small underadvanced four-core rank (h≥3, h≤e+1, h(e−1)≤k; separate h2,2e≤k). Whole joint S and arbitrary underadvanced counts remain.
