@@ -543,3 +543,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0440 bbc5002c74f624aa0674586b2ddf09a9606a6fc0 18/18 exact; 0441 FINAL material skew tiny-HIGH actual shared bank proof.
 
 - 0441 85bcb5f7db8ed26e7965ba87789c7778eaa156f9 14/14 exact; 0442 compact live ledgers (complete prior immutable, no source deleted), root independent extreme K>1 theorem.
+
+- 0442 8f90be82ca6297807bee378b7d22dbb3d2675bd8 16/16 exact; 0443 FINAL boundary p/q=C variable-root actual fixed core extension; hybrid source candidate.
