@@ -1,0 +1,3 @@
+import FBV4ToQRLocalWitnessV2_2039
+#check @RectangularH3.FBOriginalV24.v4ToQRLocalWitness
+#print axioms RectangularH3.FBOriginalV24.v4ToQRLocalWitness
