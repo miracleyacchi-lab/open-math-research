@@ -621,3 +621,6 @@ FINAL independent two comparable large axes with actual seed a0≥ceil2048(C+1)^
 
 ### 0398
 New min3 actual three-pole tall left pencil / row-specific convolution / all literal bins source candidate (k0≥1,H0>0, actual prior budgets) reduces previous many-pole demand to k0+2 channels, pending audit. Global fractional mixed capacity density e≥5 independently reported PASS, written audit pending. New broader source progress not full AOP. H3 paused.
+
+### 0399
+Candidate bounded small-core normalized loss recurrence with true seed lower bounded loss, any bounded small axes W→∞ and D=o(b), two comparable large b,c; alternative actual binary seed near-square Δ≤(1−ε)D_all, final two binaries or nonbinary D²=o(b), exact partition. Root spot-check positive, independent full audit pending. No arbitrary-aspect binary claim. H3 paused.

@@ -1,0 +1,50 @@
+# Normalized tangent-loss recovery for growing bounded small cores, including binary near-square
+
+30 December 2026 JST. Exact new candidate, pending independent audit. Extends AOP-TwoComparableLargeAxes-SeedSmallNonbinary-UniformCritical-Recursion-20261230.md (SHA dae81e8…; actual basis lower/upper and partition physical gates) and AOP-LargeSeed-TwoBinary-UniformLowerRecursion-Corollary-20261230.md (e6851e…). No large minimum-size seed needed when actual bounded-small product grows and a suitable seed lower is available. No conjectural generic rank assumption.
+
+## 1. Exact two regimes
+
+Fix C≥1 and A_*≥2. Actual b≤c≤C b grow; all other actual vector dims 2≤a_j≤A_* (fixed cap), small product W=Π a_j→∞, small degree sum D_all=Σ_j(a_j−1)=o(b). Thus number small factors n→∞. 
+Regime A: one actual seed a0≥3 has true lower independence at L0 with loss R_seed−L0≤C0 fixed, R_seed=a0 b c/(a0+b+c−2). E.g. existing complete three-factor min4/5/6 or min≥161 true lower in their actual balanced domain; require actual seed scope, not merely numeric a0. For fixed a0 and limsup c/b<a0−1 balanced eventually, those prior min-axis proved branches applicable. If min3 not known, no assumption. Then all ordinary ranks expected in full format, for large b. No large a0 threshold.
+Regime B: an actual binary seed exists (a0=2), and near-square gap Δ=c−b satisfies Δ≤(1−ε)D_all fixed ε>0. If chosen final is two binaries (at least 2 additional beyond seed), no extra degree condition. Otherwise need an actual nonbinary small a≥3 distinct seed to choose as last and assume D_all²=o(b) (automatic if W=O(b) for bounded factors). These cases also give all actual ranks expected. In particular ALL-binary small core, n→∞, n=o(b), b≤c≤b+(1−ε)n, is proved by final two binaries, including exact square b=c. No all large-gap binary/unbalanced seed claim.
+At least one of the final-axis choices is available eventually: if nonbinary outside seed use one; else at least two additional binaries. In B choose two binaries whenever available to avoid extra D² condition. For A/B small total W arbitrary large; no growth threshold vs b except explicit D conditions.
+
+## 2. Exact normalized lower recursion
+
+For any sequence of added actual small factors retaining actual b,c and the chosen seed, use true lower integers L_i by elementary basis grouping (previous source §2):
+  R_i=N_i/(S_i+1), X_i=N_i/(S_i+j), G_i=R_i−X_i=N_i(j−1)/[(S_i+1)(S_i+j)]
+  R_{i+1}=j X_i, 
+  L_{i+1}=min(j L_i, floor[j(N_i−S_i)/(S_i+j)])
+for newly added actual vector dimension j≥2. All positive for large b in our use. Proof: r≤L_{i+1}, distribute r genuine base pure marks into j basis last groups; each own group≤L_i actual independent affine tangents; foreign marks genuine simple radials independent until fill because pure products span base. Rank in each physical slice min(N_i,r+t S_i), and r+t S_i≤r(S_i+j)/j+S_i≤N_i. Finite common actual rank opens. Thus L_{i+1} ordinary true lower, no generic rank assumed.
+Let ell_i=R_i−L_i≥0, W_i product current small dims, normalized e_i=ell_i/W_i. Then
+  e_{i+1} ≤ max(e_i−G_i/W_i, (j+1)/(j W_i)) ≤ max(e_i−λ(j−1),2/W_i).
+Here G_i/W_i=bc(j−1)/[(S_i+1)(S_i+j)], and once D_all≤b denominators≤2(b+c), λ=1/[4(C+1)^2] works uniformly. Second term before division is EXACT floor loss <j+1; when first branch strictly negative, rounding branch active and ell_{i+1}<j+1.
+Unwind for m additions j_0,…,j_{m−1}:
+ e_m ≤ max{ e_0−λ Σ_{i=0}^{m−1}(j_i−1),
+             max_{0≤h<m}[2/W_h−λ Σ_{i=h+1}^{m−1}(j_i−1)] }.
+All W_h≥a0 2^h. For fixed λ and m→∞, the second max has limsup≤0: take fixed M≥ceil(2/(a0λ))+2, terms with m−h−1≥M negative; recent terms ≤2/(a0 2^(m−M−1))→0. No accumulation of rounding error; exact max recurrence. If e_m≤λ/2 for large m, next addition forces rounding branch, and since W grows the bound remains ≤λ/2 forever. Thus actual loss <last-added dim+1 ≤A_*+1 after recovery (for any further order of factors).
+In A, initial e0≤C0/a0 fixed, hence first term tends −∞ whenever m→∞. Recovery uniform on all seed-retaining subproducts with W_i→∞ (bounded factor sizes imply m→∞). Removing any fixed number of actual axes (e.g. final 1 or2) retains W→∞, enough recovery before final base. For finite W_i small subproduct no near-critical assumption made.
+In B seed (2,b,c): true lower L0=b by elementary two-factor core unbalanced quotient/square law. R_seed=2bc/(b+c), so ell_0=b(c−b)/(b+c), e0=bΔ/[2(b+c)]≤Δ/4. Since Δ≤(1−ε)D_all=o(b), c/b→1 and uniform λ=(1−ε/4)/4 valid for all additions (G_i/[W_i(j−1)]→1/4 uniformly because S_i=b+c+O(D_all)). Before final chosen last1/2 and also before ONE last pre-final addition, retained degree increment total Σ(j_i−1)=D_all−O(A_*) (seed degree1 and bounded removed axes). Thus
+ e0−λ Σ(j_i−1) ≤ (1−ε)D_all/4−(1−ε/4)(D_all−O(1))/4→−∞.
+Second max →0 as above (n→∞). So e≤λ/2 before last pre-final addition, then exact lower loss <j+1 for the final retained base. This works for all bounded small axes, not just binary count. For pure binary smalls D_all=n, Δ≤(1−ε)n is explicit. NO use false min2 floor in general unbalanced gap: initial loss computed and absorbed only under stated degree-gap assumption.
+
+## 3. Actual final rank theorem gates
+
+Choose final actual nonbinary a≥3 retaining seed, or two actual binary axes retaining seed. Let retained base small product W_c→∞, S=b+c+D_c−2~b+c, N=W_c b c. By §2 retained actual L satisfies R_base−L<A_*+1. 
+If one actual nonbinary a:
+ X=N/(S+a), p=floor/ceil(aX), k=floor(p/a), q=N−p. G=R_base−X≥λ W_c(a−1)→∞, so L≥X+2 and actual k+2 independent. X/S≥c_C W_c→∞, so k≥2S−1 (true component eval both single/double), and sufficient exact room X(a−2)≥2S+2+(S+2)/a holds as a≥3. Sign-compatible q≤kS or q≥(k+1)S direct basis grouping. In remaining 1≤σ=q−kS<S, use audited actual double occupancy + partition (P), verified §4. Neither G≥S+3 nor largest-axis high theorem assumed.
+If two actual binaries:
+ X=N/(S+3), k=floor(r/4), r adjacent floor/ceil4X. Gap R_base−X≥2λ W_c≫A_*, L≥X+4 true k+3 base tangent independence, and k≥6(S+2), S≥20 by X/S→∞. Independently accepted actual four-cell opposite-low transitive transfer (prior e6851e… with exact source) proves BOTH signs all remainders, no partition (P) condition. This applies even if W huge or D_all² fails; only D=o b and recovery needed.
+
+## 4. Exact irreducibility partitions for final nonbinary
+
+Use accepted AOP-Unequal-DoubleOccupancy-PartitionIrreducibility-MixedScale-AllRanks.md, SHA d0b51718…, premise
+ τ_J(t)+z−t≥β,  α=N_I≤β=N_J, t=max(0,k−α+1), z=max(0,p−α+1)).
+Since α≤sqrt N, X≈W_c bc/(b+c), α/X=O(1/sqrt W_c)→0, t=(1−o(1))X, z−t=p−k≈(a−1)X≥0. Uniform across every actual partition. If J contains at most one large b or c, t≫W_J so τ=β by true coordinate largest-axis fibers (or pure span if none), as previous exact geometric proof. If J contains both b,c, I contains only small axes, W_J=W_c/α. If α≥3 then t≥(1/2−o(1))W_c b > W_J b, so again all ambient by actual W_J b coordinate core×B marks with entire c-axis tangent directions. No J seed or upper needed in ANY α≥3 case.
+Only α=2 (I a SINGLE actual binary axis). 
+Regime A: seed a0≥3 cannot be in I, so J retains it; W_J=W_c/2→∞, its actual lower loss <A_*+1 by normalized recovery (uniform). Its actual coarse super U_J≤(1+o(1))R_J by same basis super proof as earlier: choose any actual non-seed small last j (exists because W_J→∞), child still retaining seed and W'_J=W_J/j→∞, true L' loss bounded. Explicit U=min(N',max(0,ceil[j(N'+2S')/(S'+j)],N'−S'L')). First threshold=R_J+O(j), second=R'+O(S')=(1+o(1))R'≤(1/2+o(1))R_J because j≥2,j bounded,R'≈W'_J b≫S'. Actual t/R_J=α(1−o(1))=2−o(1)>U/R_J, so τ=β. This uses true base lower and actual tangent+simple fill, not an assumed J generic rank; no circular use of global theorem. Works for all J retaining seed with W_J→∞ (if bounded W_J then α→∞, already covered α≥3). 
+Regime B when final nonbinary, D_all²=o(b): handle α=2 by literal all-core-coordinate B×C matrix tangent lower, whether seed retained or not. Let W_J=W_c/2. Base X=2 W_J bc/(b+c+D_all−1)≥W_J(b−D_all/2), since b−2bc/(b+c+D_all−1)=b(b−c+D_all−1)/(b+c+D_all−1)≤D_all/2 whenever positive. Actual t=k−1≥X−3≥W_J(b−D_all/2)−3. Distribute t actual pure marks almost equally across W_J coordinate products of genuine small factors, with independent B,C vectors in each row. Each row count t_i≥floor(t/W_J)≥b−D_all/2−4. At each row, true B,C directions alone give full ordinary matrix tangent span of rank t_i(b+c−t_i) if t_i≤b, ambient if ≥b (standard matrix rank, actual distinct basis tangent blocks). True global rank ≥sum row ranks on disjoint core coordinates; no inner derivative contribution needed for lower bound. Thus β−τ_J(t)≤W_J(D_all/2+4)(c−b+D_all/2+4)≤O(W_J D_all²)=o(W_J b), since Δ≤(1−ε)D_all and D_all²=o(b). Meanwhile z−t=p−k=(a−1)X+O(1)≥(1−o(1)) W_J b (indeed a≥3, X≥W_J(b−D/2)), so inequality (P) holds. When W=O(b) and bounded small axes, n=O(log b), D_all=O(log b), hence D_all²=o(b) automatic. No need this bound if using two-binary final. 
+All actual partitions (P) proved; final double occupancy actual irreducibility and rank apply. Source exact parameter/pivot rank hypotheses checked §3. Both actual adjacent ordinary ranks expected; all lower by subsets, all higher by adding true points.
+
+## 5. Scope and residual
+Regime A covers growing bounded small product with seed actual lower bounded loss even if seed dimension not huge. For aspect where min2 seed is unbalanced with Δ=Θ(b), e0=Θ(b) cannot be absorbed by D_all=o(b), so do NOT infer all binary arbitrary aspect. Regime B solves all-binary W-growing near-square and mixed bounded smalls under exact gap/degree conditions, not general b,c comparable. Fixed W (no product growth), insufficient/no balanced seed, exactly lone binary extra with fixed number of factors, and arbitrary large aspect binary core remain separate. No H3 Lean or official submission.
