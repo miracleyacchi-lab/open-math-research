@@ -1,0 +1,921 @@
+{
+  "status": "Actual base receipt remains exact. Roots EMPTY until actual accepted original V5 (or later immutable) producer/validator evidence. This is source import planning only, no raw closure or proof acceptance.",
+  "roots": [],
+  "future_expected_roots_NOT_ACCEPTED": [
+    {
+      "module": "FAV24ScalarPacketTableBridgeV52039",
+      "fqn": "RectangularH3.FA2039S.ScalarPacketTable2039.grid_of_scalar_row",
+      "source_sha256": "bc4dec70513c455d64f9099265a19efd1f9550075893a4539adbb81568d9aee6",
+      "actual_acceptance_required": true,
+      "source_decl_present": true
+    },
+    {
+      "module": "FAV24ScalarGroupTableBridgeV52039",
+      "fqn": "RectangularH3.FA2039S.ScalarPacketTable2039.GroupTable.grid_of_group_row",
+      "source_sha256": "836853c447b03277115bfb4429925badc34fe3637a5cc86dfd03eb4e381659cc",
+      "actual_acceptance_required": true,
+      "source_decl_present": true
+    },
+    {
+      "module": "FAV24ScalarColorTableBridgeV52039",
+      "fqn": "RectangularH3.FA2039S.ScalarPacketTable2039.ColorTable.grid_of_color_row",
+      "source_sha256": "1e21d0aeabb4397dd5aae84603766be9ea0bd7c0dcfb91a160f2ae405b68dc0a",
+      "actual_acceptance_required": true,
+      "source_decl_present": true
+    },
+    {
+      "module": "FAV24ScalarDirectTableBridgeV52039",
+      "fqn": "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.grid_of_direct_row",
+      "source_sha256": "7b8050fe951f33ca5557df63653cf278448eecad6dc067ed4066b40038e382e9",
+      "actual_acceptance_required": true,
+      "source_decl_present": true
+    },
+    {
+      "module": "FAV24ScalarPacketTable2039",
+      "fqn": "RectangularH3.FA2039S.ScalarPacketTable2039.Row.check_sound",
+      "source_sha256": "8eaf1b02e8e8f9f6574a83988360b762cc988e38ebd36e529bd76dd263ab024a",
+      "actual_acceptance_required": true,
+      "source_decl_present": true
+    },
+    {
+      "module": "FAV24ScalarGroupTable2039",
+      "fqn": "RectangularH3.FA2039S.ScalarPacketTable2039.GroupTable.Row.check_sound",
+      "source_sha256": "6a0a7c554f2f174d42bb6267df2142c460e81ce402d91d946ee08e501c258706",
+      "actual_acceptance_required": true,
+      "source_decl_present": true
+    },
+    {
+      "module": "FAV24ScalarColorTable2039",
+      "fqn": "RectangularH3.FA2039S.ScalarPacketTable2039.ColorTable.Row.check_sound",
+      "source_sha256": "84d3540c1bce87c8fbe352fb46d8c17fe742e4572cc0c0291e6be7d41ad253ba",
+      "actual_acceptance_required": true,
+      "source_decl_present": false
+    },
+    {
+      "module": "FAV24ScalarDirectTable2039",
+      "fqn": "RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.check_sound",
+      "source_sha256": "63e16bfa9322a3f56ff53486fea0cdfe2fa7298bf2208ca6a55c9bf86ee6c5f6",
+      "actual_acceptance_required": true,
+      "source_decl_present": true
+    }
+  ],
+  "F_object": "h3-dot-integration-verified/selected-finite-core-2039-v1/SelectedActualFiniteCore2039.olean",
+  "F_object_sha256": "3b491adc368b20f6ec6eb5bfbfc85b4bb49083de6dd2fea32236776effde060f",
+  "accepted_terminal_stages": [
+    {
+      "label": "DP-A",
+      "stage_dir": "h3-dot-integration-verified/selected-DP29-stage-A2039-v1",
+      "manifest": "DP-STAGE-A-ACCEPTED.sha256",
+      "manifest_sha256": "cfaa75ee8c8bb998f1a3e81ef06d5b544524b26d68ea1f7f9875b02d73ffeb34",
+      "object": "SelectedActualDP29StageA2039.olean",
+      "expected": "DP-stage-A-expected-new.txt",
+      "generated": "DP-stage-A-generated-extras.txt",
+      "actual_own_names": 2621,
+      "actual_object_sha256": "b434b29282d73706adbbb983e18db2eb8a3ae19ac678f7ed50c582dad674ca0b"
+    },
+    {
+      "label": "DP-B",
+      "stage_dir": "h3-dot-integration-verified/selected-DP29-stage-B2039-v1",
+      "manifest": "DP-STAGE-B-ACCEPTED.sha256",
+      "manifest_sha256": "dd3ea3689c1fea9cb97690b9574eb75fea42174e45e800ad1c37c62cf723c9ed",
+      "object": "SelectedActualDP29StageB2039.olean",
+      "expected": "DP-stage-B-expected-new.txt",
+      "generated": "DP-stage-B-generated-extras.txt",
+      "actual_own_names": 7,
+      "actual_object_sha256": "0edf9a9be2ba8f87943a7e47d635966c203c9f606f9e2d422da936bb09b1dcdd"
+    },
+    {
+      "label": "DP-C",
+      "stage_dir": "h3-dot-integration-verified/selected-DP29-stage-C2039-v1",
+      "manifest": "DP-STAGE-C-ACCEPTED.sha256",
+      "manifest_sha256": "5ab66a30d0908310ba01bfd8f1c546926fa0c0f9fd32c3b08986aa07dbb1b7d3",
+      "object": "SelectedActualDP29Core2039.olean",
+      "expected": "DP-stage-C-expected-new.txt",
+      "generated": "DP-stage-C-generated-extras.txt",
+      "actual_own_names": 12,
+      "actual_object_sha256": "53de8eeef17da2993747bae5716b97457a435b53321735fef4f0aeb8fe2bd0c1"
+    },
+    {
+      "label": "support57",
+      "stage_dir": "h3-dot-integration-verified/fa1335-rate-support57-2039-v1",
+      "manifest": "FA1335-SUPPORT57-ACCEPTED.sha256",
+      "manifest_sha256": "1d2b632d9d579a1c5b3fc4e86efb6c03542442161132f11957d2bd68966c3501",
+      "object": "SelectedActualFA1335RateSupport2039.olean",
+      "expected": "FA1335-diagnostic-support-expected-new.txt",
+      "generated": "FA1335-diagnostic-support-generated-extras.txt",
+      "source_manifest": "FA1335-SUPPORT57-SOURCE.sha256",
+      "source_expected": "h3-dot-fa-graft2039/FA1335-diagnostic-support-expected-new.txt",
+      "source_expected_sha256": "24d2084969cb4cb240d68080da2424c99c58a5118f5881aa2f319bee4b4b6c70",
+      "source_generated": "h3-dot-fa-graft2039/FA1335-diagnostic-support-generated-extras.txt",
+      "source_generated_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual_own_names": 57,
+      "actual_object_sha256": "f5fd04f502def27eca6b4fd1d11a729861931c613fea0fe967f31f3ad25caddd"
+    },
+    {
+      "label": "Packet64",
+      "stage_dir": "h3-dot-integration-verified/fa1335-generic-packet-core-2039-v1",
+      "manifest": "FA1335-GENERIC-PACKET-ACCEPTED-v2.sha256",
+      "manifest_sha256": "497b1dff7dec3c55bd4aeec676fd4aeb813ad8fe202a38fe307ea8b976fb800c",
+      "object": "SelectedActualFA1335GenericPacketCore2039.olean",
+      "expected": "expected-new.txt",
+      "generated": "generated-extras.txt",
+      "actual_own_names": 65,
+      "actual_object_sha256": "5f596f251fefab8908216795964a7a8576238a0456200a0f80a87d9f3cca13af"
+    },
+    {
+      "label": "GenericA",
+      "stage_dir": "h3-dot-integration-verified/fa1335-generic-geometry-A-2039-v1",
+      "manifest": "FA1335-GENERIC-GEOMETRY-ACCEPTED.sha256",
+      "manifest_sha256": "a48722802d3e83c9ee5dd610e73ef9f0e92a398b513a4e92af742f2c250ae230",
+      "object": "SelectedActualFA1335GenericGeometryA2039.olean",
+      "expected": "expected-new.txt",
+      "generated": "generated-extras.txt",
+      "actual_own_names": 67,
+      "actual_object_sha256": "510639e9d060e78b6784afc1166b64cd98ec24d39b5dda9290fdb8635ef2919e"
+    },
+    {
+      "label": "GenericB",
+      "stage_dir": "h3-dot-integration-verified/fa1335-generic-geometry-B-2039-v1",
+      "manifest": "FA1335-GENERIC-GEOMETRY-ACCEPTED.sha256",
+      "manifest_sha256": "5ce1da271091abb6be7fd3d77fb593a53af65bb8b921bfa2c73f647af94a6978",
+      "object": "SelectedActualFA1335GenericGeometryB2039.olean",
+      "expected": "expected-new.txt",
+      "generated": "generated-extras.txt",
+      "actual_own_names": 63,
+      "actual_object_sha256": "8b1876c215d13d52ff3b19c656b28c16a53c60fddfab8fa4be305ddd2efc606f"
+    },
+    {
+      "label": "GenericC",
+      "stage_dir": "h3-dot-integration-verified/fa1335-generic-geometry-C-2039-v1",
+      "manifest": "FA1335-GENERIC-GEOMETRY-ACCEPTED.sha256",
+      "manifest_sha256": "dc25353ef4719c42a9ff1754fbb1852a1dbca7ee8202a59d5d83a9a3a9dfd4a5",
+      "object": "SelectedActualFA1335GenericGeometryC2039.olean",
+      "expected": "expected-new.txt",
+      "generated": "generated-extras.txt",
+      "actual_own_names": 41,
+      "actual_object_sha256": "fea8ef5cd6a911c3d33e12212c5a05853a0cfa2a767d6b131ba7a056d60351b4"
+    }
+  ],
+  "actual_terminal_name_union_excluding_F": 2933,
+  "max_provider_bytes": 200000000,
+  "uniform_raw_tool": "prepare_uniform_selected_graft2039-v2.py; add exact root records only after actual proof acceptance, then separate permission for raw census/actual imports. No need include rate sibling objects because uniform selected generic C does not import them. Support57 incidental original concrete defs already imported and therefore exact terminals if ever reached.",
+  "immutable_module_maps": [
+    {
+      "path": "h3-dot-fa-lead/FA-UniformV3-immutable-source-DAG.json",
+      "sha256": "42ca6070a37b6c711116e6fd9f038e165731f1d9f28391c362cc3a859634ce51",
+      "old_names": 19
+    },
+    {
+      "path": "h3-dot-fa-lead/FA-UniformV4-immutable-source-DAG.json",
+      "sha256": "308b6aaf0d68eae662668eaafc51287ad203f1f7e916af6e97bc7665dab1dd9a",
+      "old_names": 17
+    },
+    {
+      "path": "h3-dot-fa-lead/FA-UniformV5-immutable-source-DAG.json",
+      "sha256": "79a1aa4c2d16b9d95ccbc27f0e5f696c80ec95f2839b982ad746857cb4efbd3b",
+      "old_names": 16
+    }
+  ],
+  "source_header_snapshot": {
+    "local_source_count": 82,
+    "olean_present_not_acceptance_count": 59,
+    "obsolete_mapped_modules": 0,
+    "external_nonstd_source_roots": [
+      "ContactOpen",
+      "PacketLimit",
+      "PacketQuotient",
+      "PacketReceiver",
+      "ProjectedTangent",
+      "Repeat"
+    ],
+    "source_modules": {
+      "FAV24ScalarDirectTable2039": {
+        "source": "h3-dot-fa-lead/FAV24ScalarDirectTable2039.lean",
+        "source_sha256": "63e16bfa9322a3f56ff53486fea0cdfe2fa7298bf2208ca6a55c9bf86ee6c5f6",
+        "olean_present_at_snapshot": false,
+        "source_imports": [
+          "FAV24ScalarPacketTable2039"
+        ]
+      },
+      "FAV24ScalarPacketTable2039": {
+        "source": "h3-dot-fa-lead/FAV24ScalarPacketTable2039.lean",
+        "source_sha256": "8eaf1b02e8e8f9f6574a83988360b762cc988e38ebd36e529bd76dd263ab024a",
+        "olean_present_at_snapshot": false,
+        "source_imports": [
+          "FAV24CycleOrder2039",
+          "Packet34Arms2039",
+          "Mathlib.Data.Fintype.Sigma",
+          "Mathlib.Data.Fintype.Pi",
+          "Mathlib.Data.Fintype.Card"
+        ]
+      },
+      "Packet34Arms2039": {
+        "source": "h3-dot-fa-window/Packet34Arms2039.lean",
+        "source_sha256": "6d5d0bec2efac00eed53dcc5f338e21b4e419a0888e3f001a93ac67d48763f98",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "Mathlib.Algebra.BigOperators.Group.Finset.Lemmas",
+          "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+          "Lean.Elab.Tactic.Omega"
+        ]
+      },
+      "FAV24CycleOrder2039": {
+        "source": "h3-dot-fa-lead/FAV24CycleOrder2039.lean",
+        "source_sha256": "a1058e9bb2db6ec725f22471247efe8b147d1ce4e9590957de2a3a8b0c780696",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "Mathlib.Data.Fintype.EquivFin",
+          "Lean.Elab.Tactic.Omega"
+        ]
+      },
+      "FAV24ScalarColorTable2039": {
+        "source": "h3-dot-fa-lead/FAV24ScalarColorTable2039.lean",
+        "source_sha256": "84d3540c1bce87c8fbe352fb46d8c17fe742e4572cc0c0291e6be7d41ad253ba",
+        "olean_present_at_snapshot": false,
+        "source_imports": [
+          "FAV24ScalarPacketTable2039",
+          "FAV24ColorBits2039"
+        ]
+      },
+      "FAV24ColorBits2039": {
+        "source": "h3-dot-fa-lead/FAV24ColorBits2039.lean",
+        "source_sha256": "7f368ff1d20725d936df40293bc5f62dee7677eabb2df61ef01dd48b9b446a5b",
+        "olean_present_at_snapshot": false,
+        "source_imports": [
+          "Packet34Arms2039"
+        ]
+      },
+      "FAV24ScalarGroupTable2039": {
+        "source": "h3-dot-fa-lead/FAV24ScalarGroupTable2039.lean",
+        "source_sha256": "6a0a7c554f2f174d42bb6267df2142c460e81ce402d91d946ee08e501c258706",
+        "olean_present_at_snapshot": false,
+        "source_imports": [
+          "FAV24ScalarPacketTable2039"
+        ]
+      },
+      "FAV24ScalarDirectTableBridgeV52039": {
+        "source": "h3-dot-fa-lead/FAV24ScalarDirectTableBridgeV52039.lean",
+        "source_sha256": "7b8050fe951f33ca5557df63653cf278448eecad6dc067ed4066b40038e382e9",
+        "olean_present_at_snapshot": false,
+        "source_imports": [
+          "FAV24ScalarDirectTable2039",
+          "FAV24ScalarPacketTableBridgeV52039",
+          "FAV24DirectSeatPlanV52039"
+        ]
+      },
+      "FAV24DirectSeatPlanV52039": {
+        "source": "h3-dot-fa-lead/FAV24DirectSeatPlanV52039.lean",
+        "source_sha256": "af225016fb534811b415e39ab97dfbe37b69f97e8ed5395c2913537a45efa9ff",
+        "olean_present_at_snapshot": false,
+        "source_imports": [
+          "FAV24OwnerRawPlanV52039",
+          "FAV24SeatEmbeddingPermutation2039"
+        ]
+      },
+      "FAV24SeatEmbeddingPermutation2039": {
+        "source": "h3-dot-fa-lead/FAV24SeatEmbeddingPermutation2039.lean",
+        "source_sha256": "8c8ef08381025c54c6dd057d76611a52108c3b0f86b1c3c80d1c5bcdccc9c16a",
+        "olean_present_at_snapshot": false,
+        "source_imports": [
+          "FAV24PacketIndices2039"
+        ]
+      },
+      "FAV24PacketIndices2039": {
+        "source": "h3-dot-fa-lead/FAV24PacketIndices2039.lean",
+        "source_sha256": "5f1df819ee21614f483c046ced2f2a045a86073ac5d1d22c5bf0b25584c02a9f",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24SlotRecipes2039"
+        ]
+      },
+      "FAV24SlotRecipes2039": {
+        "source": "h3-dot-fa-lead/FAV24SlotRecipes2039.lean",
+        "source_sha256": "9d461ae8ad5c203568d16942b32cf3b01b7e66d50ae18c6ae85c0a6bf69f6711",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "PacketQuotient",
+          "FAV24CofactorPhysical2039"
+        ]
+      },
+      "FAV24CofactorPhysical2039": {
+        "source": "h3-dot-fa-lead/FAV24CofactorPhysical2039.lean",
+        "source_sha256": "30d0e81cab6ef84d89d06d0700f68e9af3e8bedd17296826ccfc47231fd4b7f3",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24Cofactor2039"
+        ]
+      },
+      "FAV24Cofactor2039": {
+        "source": "h3-dot-fa-lead/FAV24Cofactor2039.lean",
+        "source_sha256": "16f5b1bcae02b1eae4fe74373ce8f58e0f65104344c81c3a0345e63e6bdd004c",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24Cancel2039",
+          "Mathlib.LinearAlgebra.Matrix.Adjugate"
+        ]
+      },
+      "FAV24Cancel2039": {
+        "source": "h3-dot-fa-lead/FAV24Cancel2039.lean",
+        "source_sha256": "dd025d94dc596e7f0d10742cad40f998a5040d056d664a56ec517f5d3fcb0953",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24CyclicKernel2039",
+          "PartAxisMono2039",
+          "PacketQuotient"
+        ]
+      },
+      "PartAxisMono2039": {
+        "source": "h3-dot-fa-lead/PartAxisMono2039.lean",
+        "source_sha256": "b7a79a311083f7a1c4bbc7b6229b1bcad201b4f443f22cc66581402bf73227d5",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "PartMono2039"
+        ]
+      },
+      "PartMono2039": {
+        "source": "h3-dot-fa-lead/PartMono2039.lean",
+        "source_sha256": "10ba24f477d8b094f75bb62f9963316d5e71e03df74e03e7a390ba861ee07d2b",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "Repeat"
+        ]
+      },
+      "FAV24CyclicKernel2039": {
+        "source": "h3-dot-fa-lead/FAV24CyclicKernel2039.lean",
+        "source_sha256": "edfc8229346e66ca2954e03093059cafc6ccfca95783370cc61577ed70edb9bf",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24Divided2039"
+        ]
+      },
+      "FAV24Divided2039": {
+        "source": "h3-dot-fa-lead/FAV24Divided2039.lean",
+        "source_sha256": "bc66fd339ec162a4406eb9211e67bbb10a8c4f5938599899292f7c1b89c2c88f",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "ProjectedTangent",
+          "ContactOpen",
+          "Mathlib.Tactic.Ring",
+          "Mathlib.Tactic.FieldSimp",
+          "Mathlib.Data.Matrix.ColumnRowPartitioned"
+        ]
+      },
+      "FAV24OwnerRawPlanV52039": {
+        "source": "h3-dot-fa-lead/FAV24OwnerRawPlanV52039.lean",
+        "source_sha256": "fb24372c7b30a928fb56849a81b9c0dfbda3689adf0a1e516743b4ca7eea9015",
+        "olean_present_at_snapshot": false,
+        "source_imports": [
+          "FAV24ReceiverArmFormulaV52039",
+          "FAV24OutsideCardV52039",
+          "FAV24ReceiverPackingV52039",
+          "FAV24CycleOrder2039"
+        ]
+      },
+      "FAV24ReceiverPackingV52039": {
+        "source": "h3-dot-fa-lead/FAV24ReceiverPackingV52039.lean",
+        "source_sha256": "6ebfd500749cfd728de3e18b05a91f5dd4f47fda6fca821ad5b5c656f5eb470f",
+        "olean_present_at_snapshot": false,
+        "source_imports": [
+          "FAV24ReceiverPackingDataV52039"
+        ]
+      },
+      "FAV24ReceiverPackingDataV52039": {
+        "source": "h3-dot-fa-lead/FAV24ReceiverPackingDataV52039.lean",
+        "source_sha256": "80460ad499d09d514bc12b57c4766b5eaacaebd9dbdf1f9dca3cb20d1c2befed",
+        "olean_present_at_snapshot": false,
+        "source_imports": [
+          "FAV24PaidReceiverPlanV52039",
+          "FAV24PaddedSeatMass2039"
+        ]
+      },
+      "FAV24PaddedSeatMass2039": {
+        "source": "h3-dot-fa-lead/FAV24PaddedSeatMass2039.lean",
+        "source_sha256": "b30f0c55cc1b0aaeb8326b3c1314454e9d8dff37ea102e4b6dc9b8af6f084e24",
+        "olean_present_at_snapshot": false,
+        "source_imports": [
+          "FAV24SeatFill2039",
+          "FAV24SeatCardinality2039"
+        ]
+      },
+      "FAV24SeatCardinality2039": {
+        "source": "h3-dot-fa-lead/FAV24SeatCardinality2039.lean",
+        "source_sha256": "b82ec6f01d141fc410a0d103a5aed368783c7a4adbb2f9326c72e6d467702e7d",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24PacketOrders2039"
+        ]
+      },
+      "FAV24PacketOrders2039": {
+        "source": "h3-dot-fa-lead/FAV24PacketOrders2039.lean",
+        "source_sha256": "60f3c6664c7d6d810f82884b287d8b9da17cfbaccaf5b2898ada021de9877d99",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24PacketIndices2039",
+          "FAV24LeadingModes2039"
+        ]
+      },
+      "FAV24LeadingModes2039": {
+        "source": "h3-dot-fa-lead/FAV24LeadingModes2039.lean",
+        "source_sha256": "478fd34fa5513220b355daf4891d4a2a69d9bd987e2c1c88e5a20bee53413d74",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24PacketLeading2039"
+        ]
+      },
+      "FAV24PacketLeading2039": {
+        "source": "h3-dot-fa-lead/FAV24PacketLeading2039.lean",
+        "source_sha256": "92b57b7b35fbae7b4e7ba118a3c51d8586ad67e4b8363f68a2eeef1a549c0d45",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24LimitKernel2039",
+          "FAV24PacketRates2039",
+          "FAV24Cancel2039"
+        ]
+      },
+      "FAV24PacketRates2039": {
+        "source": "h3-dot-fa-lead/FAV24PacketRates2039.lean",
+        "source_sha256": "23f0e84faf6220457a5dc29c259a3a79cdc943e169444f8e5e0faee678ef5040",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24Monomial2039"
+        ]
+      },
+      "FAV24Monomial2039": {
+        "source": "h3-dot-fa-lead/FAV24Monomial2039.lean",
+        "source_sha256": "1bc3536f6a4263e8e065ff211425e51e4b1fd58c5e8f570f61a67155a2fc9e76",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "PacketLimit",
+          "Mathlib.Tactic.Ring",
+          "Mathlib.Tactic.FieldSimp"
+        ]
+      },
+      "FAV24LimitKernel2039": {
+        "source": "h3-dot-fa-lead/FAV24LimitKernel2039.lean",
+        "source_sha256": "df30ce0bf2db18d4e28821bdcfa63fb5faaeb08179252d062cb36bc3a8aa1e8f",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24CyclicKernel2039",
+          "PacketLimit"
+        ]
+      },
+      "FAV24SeatFill2039": {
+        "source": "h3-dot-fa-lead/FAV24SeatFill2039.lean",
+        "source_sha256": "544f578de3ae3472c1e400abc3fb377737ba7309788f7142051d6707fc6e5bf5",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24SeatBalance2039",
+          "SignedSeat2039"
+        ]
+      },
+      "SignedSeat2039": {
+        "source": "h3-dot-fa-window/SignedSeat2039.lean",
+        "source_sha256": "98daa8354e4061bce1c2343ab6154b929071a8af9b749d161b2c1ea63ca6554d",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "Mathlib.Algebra.BigOperators.Group.Finset.Lemmas",
+          "Mathlib.Data.Fintype.EquivFin",
+          "Lean.Elab.Tactic.Omega"
+        ]
+      },
+      "FAV24SeatBalance2039": {
+        "source": "h3-dot-fa-lead/FAV24SeatBalance2039.lean",
+        "source_sha256": "2b21d608eeb0382d7c3e80e93bb9c4acee328e6ad30e685dc72d45163012dcd0",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24PacketOrders2039",
+          "Mathlib.Tactic.Linarith"
+        ]
+      },
+      "FAV24PaidReceiverPlanV52039": {
+        "source": "h3-dot-fa-lead/FAV24PaidReceiverPlanV52039.lean",
+        "source_sha256": "b2fab6a1600be83116e0d9d80932e56ac41f1eb55dc875a3ad8118709cc71e2b",
+        "olean_present_at_snapshot": false,
+        "source_imports": [
+          "FAV24SymbolicSeatCompatibilityV52039"
+        ]
+      },
+      "FAV24SymbolicSeatCompatibilityV52039": {
+        "source": "h3-dot-fa-lead/FAV24SymbolicSeatCompatibilityV52039.lean",
+        "source_sha256": "76a35c97cdee07e8682648e813b4ebb3882dc47c6a5062f1a4aaf74afe8fa294",
+        "olean_present_at_snapshot": false,
+        "source_imports": [
+          "FAV24SymbolicSeatMassV52039",
+          "FAV24LocalSeatCompatibility2039"
+        ]
+      },
+      "FAV24LocalSeatCompatibility2039": {
+        "source": "h3-dot-fa-lead/FAV24LocalSeatCompatibility2039.lean",
+        "source_sha256": "996e66d4571936fed2c678cd81701306ed93bee5c4929a817be552332d502c33",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24SymbolicPacketPartition2039"
+        ]
+      },
+      "FAV24SymbolicPacketPartition2039": {
+        "source": "h3-dot-fa-lead/FAV24SymbolicPacketPartition2039.lean",
+        "source_sha256": "1544f2884830668eaf6fc4d52eeda8810e6570d8091a6fcc22392b9b388662cd",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24PacketRecipes2039",
+          "FAV24PhysicalArmCounts2039"
+        ]
+      },
+      "FAV24PhysicalArmCounts2039": {
+        "source": "h3-dot-fa-lead/FAV24PhysicalArmCounts2039.lean",
+        "source_sha256": "122cf3f52d2bb2dfbc63c31f05b2e3e9f2f2f20631be621083b98a3984ab4fdf",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24PacketOrders2039",
+          "Packet34Arms2039"
+        ]
+      },
+      "FAV24PacketRecipes2039": {
+        "source": "h3-dot-fa-lead/FAV24PacketRecipes2039.lean",
+        "source_sha256": "4049806c645e3027b7c1c9665a1757bedebd29e7a66888e5a3d9508ac97772aa",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24PacketIndices2039"
+        ]
+      },
+      "FAV24SymbolicSeatMassV52039": {
+        "source": "h3-dot-fa-lead/FAV24SymbolicSeatMassV52039.lean",
+        "source_sha256": "36936e80dd1c809d2b5308b423a7d8c068401e2d053ff0d43e8b647ac48304be",
+        "olean_present_at_snapshot": false,
+        "source_imports": [
+          "FAV24SymbolicSeatRowsV42039",
+          "FAV24SeatCardinality2039"
+        ]
+      },
+      "FAV24SymbolicSeatRowsV42039": {
+        "source": "h3-dot-fa-lead/FAV24SymbolicSeatRowsV42039.lean",
+        "source_sha256": "8277695f70fad6e2f5f856fd9899797ec01b73eb2c98bb28c0310fb81742696c",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24SymbolicReceiverV32039"
+        ]
+      },
+      "FAV24SymbolicReceiverV32039": {
+        "source": "h3-dot-fa-lead/FAV24SymbolicReceiverV32039.lean",
+        "source_sha256": "073cc6162fded02e1bba4e8527db31d7db9671fb48b52d6e9c6197ab55bb6af7",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24SymbolicTransferV32039",
+          "FAV24GeneralReceiverPlan2039"
+        ]
+      },
+      "FAV24GeneralReceiverPlan2039": {
+        "source": "h3-dot-fa-lead/FAV24GeneralReceiverPlan2039.lean",
+        "source_sha256": "067734e99dd04d0d6acb8a89b7bd765ac6871110a95aedac6b7e74b482bc66cf",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24GeneralTransferPlan2039",
+          "FAV24ReceiverPlanWitness2039",
+          "FAV24BaselineKernel2039",
+          "FAV24ReceiverPath2039"
+        ]
+      },
+      "FAV24ReceiverPath2039": {
+        "source": "h3-dot-fa-lead/FAV24ReceiverPath2039.lean",
+        "source_sha256": "88d3bd39f259ad98212cecb1f1731d0ab0c73f75e7e20ea3d8d3446c1ece6829",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24RawSeatChain2039",
+          "FAV24ReceiverRank2039"
+        ]
+      },
+      "FAV24ReceiverRank2039": {
+        "source": "h3-dot-fa-lead/FAV24ReceiverRank2039.lean",
+        "source_sha256": "be010370539b4af247f4a13ed00055579297fff3ee828afa2bcd41e0b2a7103f",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24ReceiverBlocks2039",
+          "PacketReceiver",
+          "PacketQuotient"
+        ]
+      },
+      "FAV24ReceiverBlocks2039": {
+        "source": "h3-dot-fa-lead/FAV24ReceiverBlocks2039.lean",
+        "source_sha256": "91877cd56a43e36b4ed85d5aef31bf130e4f19bf97c6f937878ca8d8b56285e0",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24PacketLeading2039"
+        ]
+      },
+      "FAV24RawSeatChain2039": {
+        "source": "h3-dot-fa-lead/FAV24RawSeatChain2039.lean",
+        "source_sha256": "a1ecb85ecef3014e5f21e760257bc52a4678e8128d1f8565286b28412bc340f5",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24ReverseOwners2039"
+        ]
+      },
+      "FAV24ReverseOwners2039": {
+        "source": "h3-dot-fa-lead/FAV24ReverseOwners2039.lean",
+        "source_sha256": "418471d1339fe372ba082efb1bcc94530de627cce76caccb2477f2af7db6b92a",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24SlotRecipes2039"
+        ]
+      },
+      "FAV24BaselineKernel2039": {
+        "source": "h3-dot-fa-lead/FAV24BaselineKernel2039.lean",
+        "source_sha256": "f5d0c153c29c94c09d80c5d3aeed3bfc26a498bdd203f704bb6c09302eaebdc3",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24BaselineBoxes2039",
+          "FAV24InitialReceiver2039"
+        ]
+      },
+      "FAV24InitialReceiver2039": {
+        "source": "h3-dot-fa-lead/FAV24InitialReceiver2039.lean",
+        "source_sha256": "dd30979029844a435db8aa757f0001affe406eef6db51eda65f8fc6c2f542ce8",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24SlotRecipes2039",
+          "PacketQuotient"
+        ]
+      },
+      "FAV24BaselineBoxes2039": {
+        "source": "h3-dot-fa-lead/FAV24BaselineBoxes2039.lean",
+        "source_sha256": "01f01beb29aca1f7d4bee8ff6e25dc6dbb88642f0aa660de5517f85fcf133fd4",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24PhysicalPolynomial2039",
+          "FAV24ReceiverRank2039"
+        ]
+      },
+      "FAV24PhysicalPolynomial2039": {
+        "source": "h3-dot-fa-lead/FAV24PhysicalPolynomial2039.lean",
+        "source_sha256": "ea6015b2f922b50f77a48be937c5794c76d31f705ca8de1d2db42fae80e28491",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24ActualCofactorGrid2039",
+          "FAV24ReceiverBlocks2039",
+          "FAV24CofactorMap2039"
+        ]
+      },
+      "FAV24CofactorMap2039": {
+        "source": "h3-dot-fa-lead/FAV24CofactorMap2039.lean",
+        "source_sha256": "71282084619091a6ad6317388611e4b40f09db163369d6236fed2a4ed1009adf",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24CofactorPhysical2039"
+        ]
+      },
+      "FAV24ActualCofactorGrid2039": {
+        "source": "h3-dot-fa-lead/FAV24ActualCofactorGrid2039.lean",
+        "source_sha256": "c2f3efd86311c54eb01f3ad0899f694e16c5fdd7f73ce034a1694856ab4fe468",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24PacketLeading2039",
+          "FAV24CofactorPhysical2039"
+        ]
+      },
+      "FAV24ReceiverPlanWitness2039": {
+        "source": "h3-dot-fa-lead/FAV24ReceiverPlanWitness2039.lean",
+        "source_sha256": "7e04f8456b77a01ce08a7125f730af407df63b8e6e9bdc9c710c748231aff44a",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24RawSeatChain2039",
+          "FAV24SeatLifts2039"
+        ]
+      },
+      "FAV24SeatLifts2039": {
+        "source": "h3-dot-fa-lead/FAV24SeatLifts2039.lean",
+        "source_sha256": "d42aaa5f070af9825f84ebca2a59990053be9fc67d88e52f81091ea4497fec61",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24InitialReceiver2039",
+          "PacketReceiver"
+        ]
+      },
+      "FAV24GeneralTransferPlan2039": {
+        "source": "h3-dot-fa-lead/FAV24GeneralTransferPlan2039.lean",
+        "source_sha256": "22eb838aeee856e16b794c627e89a2f0f21bd4e600322a4290ab72287ed6c454",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24GeneralPhysicalChart2039"
+        ]
+      },
+      "FAV24GeneralPhysicalChart2039": {
+        "source": "h3-dot-fa-lead/FAV24GeneralPhysicalChart2039.lean",
+        "source_sha256": "bd7db34952e9a72982c9b616cd3cb367c49cfd4eda959e6d6d92ad6c7b817ec6",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24PhysicalRecipe2039",
+          "FAV24CommonGrid2039"
+        ]
+      },
+      "FAV24CommonGrid2039": {
+        "source": "h3-dot-fa-lead/FAV24CommonGrid2039.lean",
+        "source_sha256": "ab68cdd261fd518250fb5facaee2d847269e8f2945dbc9aa5705b0f90bbcaa07",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24PhysicalPolynomial2039",
+          "FAV24ActualCofactorGridDiag2039"
+        ]
+      },
+      "FAV24ActualCofactorGridDiag2039": {
+        "source": "h3-dot-fa-lead/FAV24ActualCofactorGridDiag2039.lean",
+        "source_sha256": "3af8b25cf2d421bd090a4cf78a47ec09aad23ede26004ea4a4b94120a43fc2a6",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24PacketLeadingDiag2039",
+          "FAV24CofactorPhysical2039"
+        ]
+      },
+      "FAV24PacketLeadingDiag2039": {
+        "source": "h3-dot-fa-lead/FAV24PacketLeadingDiag2039.lean",
+        "source_sha256": "7ae4bb56b8a3516c8d2de797806da769591c792cd9f25cdfa5dc39448a91cfe1",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24ActualCofactorGrid2039"
+        ]
+      },
+      "FAV24PhysicalRecipe2039": {
+        "source": "h3-dot-fa-lead/FAV24PhysicalRecipe2039.lean",
+        "source_sha256": "070f8afdc9ed41b8fe4852a6af45320a81ae9659d75665213ca871ccf428cf3f",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24ActualLeadBoxes2039",
+          "FAV24LocalCofactor2039"
+        ]
+      },
+      "FAV24LocalCofactor2039": {
+        "source": "h3-dot-fa-lead/FAV24LocalCofactor2039.lean",
+        "source_sha256": "e6c7bdde2219f576758aafe70c66947af74af863fc8830abeb2bbce079b77823",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24CofactorKernelMatch2039",
+          "FAV24CommonGrid2039"
+        ]
+      },
+      "FAV24CofactorKernelMatch2039": {
+        "source": "h3-dot-fa-lead/FAV24CofactorKernelMatch2039.lean",
+        "source_sha256": "99476c89f453fabb9bbd4aa83ddb18c4bfd4287ebc24c5363fc566f78427d4b7",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24SlotRecipes2039"
+        ]
+      },
+      "FAV24ActualLeadBoxes2039": {
+        "source": "h3-dot-fa-lead/FAV24ActualLeadBoxes2039.lean",
+        "source_sha256": "a857a227d297fe07298350f26c6299eff8b82447eb934fcc17c91c2e145a5943",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24BaselineBoxes2039",
+          "FAV24CommonGrid2039",
+          "FAV24SlotRecipes2039"
+        ]
+      },
+      "FAV24SymbolicTransferV32039": {
+        "source": "h3-dot-fa-lead/FAV24SymbolicTransferV32039.lean",
+        "source_sha256": "0fad09d5865af1c4adb2dbbb3be7b87451d90f6fb79dc1576b8c55ccaaa67993",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24SymbolicChart2039",
+          "FAV24GeneralTransferPlan2039"
+        ]
+      },
+      "FAV24SymbolicChart2039": {
+        "source": "h3-dot-fa-lead/FAV24SymbolicChart2039.lean",
+        "source_sha256": "7a8620abd9d1a8e26def9a80e28c96bded3d8fc4b76cb6902cd8a8f11f58ce57",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24SymbolicGlobalCoefficient2039"
+        ]
+      },
+      "FAV24SymbolicGlobalCoefficient2039": {
+        "source": "h3-dot-fa-lead/FAV24SymbolicGlobalCoefficient2039.lean",
+        "source_sha256": "06633b5dca10b2e1bb773a522044459b18717143ace4f6d9b67abacdb130936a",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24SymbolicLocalCoefficient2039",
+          "FAV24GeneralPhysicalChart2039"
+        ]
+      },
+      "FAV24SymbolicLocalCoefficient2039": {
+        "source": "h3-dot-fa-lead/FAV24SymbolicLocalCoefficient2039.lean",
+        "source_sha256": "aae2237cb17cd6bde5dcd9fdf909009d8551e630ea817631d5f84b571e3a8529",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24SymbolicRates2039"
+        ]
+      },
+      "FAV24SymbolicRates2039": {
+        "source": "h3-dot-fa-lead/FAV24SymbolicRates2039.lean",
+        "source_sha256": "1b223ccad05c78b10895e43885fc70585fbed5d72754b91df4cff8142e2ca058",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24SymbolicChartData2039",
+          "FAV24UniformPacketRates2039"
+        ]
+      },
+      "FAV24UniformPacketRates2039": {
+        "source": "h3-dot-fa-lead/FAV24UniformPacketRates2039.lean",
+        "source_sha256": "cfb0288c11364b4024b4fabeef795b8edfab00c2559e47031d7585d422ecf5c2",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24UniformLocalMain2039",
+          "FAV24UniformLocalTail2039"
+        ]
+      },
+      "FAV24UniformLocalTail2039": {
+        "source": "h3-dot-fa-lead/FAV24UniformLocalTail2039.lean",
+        "source_sha256": "8479faf44b9a7fc20930955a4e1e76320ad877e41ef648a8a546d3d1112f127d",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24UniformLocalMain2039"
+        ]
+      },
+      "FAV24UniformLocalMain2039": {
+        "source": "h3-dot-fa-lead/FAV24UniformLocalMain2039.lean",
+        "source_sha256": "2cae8d690904baa6efd5d1bb02c504b08e16ef614d6dbe6bed89e4172f3b380c",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24PacketOrders2039"
+        ]
+      },
+      "FAV24SymbolicChartData2039": {
+        "source": "h3-dot-fa-lead/FAV24SymbolicChartData2039.lean",
+        "source_sha256": "d85d7c9fad46150ebdef4072385c72e4f67530796a110ee307cae72603f5217c",
+        "olean_present_at_snapshot": true,
+        "source_imports": [
+          "FAV24SymbolicPacketPartition2039",
+          "FAV24CommonGrid2039"
+        ]
+      },
+      "FAV24OutsideCardV52039": {
+        "source": "h3-dot-fa-lead/FAV24OutsideCardV52039.lean",
+        "source_sha256": "beaab851b5813c0e9257e7b771cc5835077f240b74b5e7825e83c79e82b5180a",
+        "olean_present_at_snapshot": false,
+        "source_imports": [
+          "FAV24ReceiverPackingDataV52039"
+        ]
+      },
+      "FAV24ReceiverArmFormulaV52039": {
+        "source": "h3-dot-fa-lead/FAV24ReceiverArmFormulaV52039.lean",
+        "source_sha256": "2ab07f57ef55e6a7107a89240b32068881c21628f80ffee187ec2264cb517937",
+        "olean_present_at_snapshot": false,
+        "source_imports": [
+          "FAV24ReceiverPackingDataV52039"
+        ]
+      },
+      "FAV24ScalarPacketTableBridgeV52039": {
+        "source": "h3-dot-fa-lead/FAV24ScalarPacketTableBridgeV52039.lean",
+        "source_sha256": "bc4dec70513c455d64f9099265a19efd1f9550075893a4539adbb81568d9aee6",
+        "olean_present_at_snapshot": false,
+        "source_imports": [
+          "FAV24ScalarPacketTable2039",
+          "FAV24RawOwnerDataV52039"
+        ]
+      },
+      "FAV24RawOwnerDataV52039": {
+        "source": "h3-dot-fa-lead/FAV24RawOwnerDataV52039.lean",
+        "source_sha256": "83f69e6beb4fed5c42732c61a21c0f70bd3bd3124f9fef0eaca2c6833d6f0c1f",
+        "olean_present_at_snapshot": false,
+        "source_imports": [
+          "FAV24OwnerRawPlanV52039"
+        ]
+      },
+      "FAV24ScalarColorTableBridgeV52039": {
+        "source": "h3-dot-fa-lead/FAV24ScalarColorTableBridgeV52039.lean",
+        "source_sha256": "1e21d0aeabb4397dd5aae84603766be9ea0bd7c0dcfb91a160f2ae405b68dc0a",
+        "olean_present_at_snapshot": false,
+        "source_imports": [
+          "FAV24ScalarColorTable2039",
+          "FAV24ScalarPacketTableBridgeV52039",
+          "FAV24ColoredReceiverProbeV52039"
+        ]
+      },
+      "FAV24ColoredReceiverProbeV52039": {
+        "source": "h3-dot-fa-lead/FAV24ColoredReceiverProbeV52039.lean",
+        "source_sha256": "41dca76211840ff9fedae880ecaeaf9ea23d317f7ad3010df526629949e62aa1",
+        "olean_present_at_snapshot": false,
+        "source_imports": [
+          "FAV24ColoredProbe2039",
+          "FAV24OwnerRawPlanV52039"
+        ]
+      },
+      "FAV24ColoredProbe2039": {
+        "source": "h3-dot-fa-lead/FAV24ColoredProbe2039.lean",
+        "source_sha256": "ca45cfbe0570c30e600b35afca755e88b890254062e1e42900f31be1d417daff",
+        "olean_present_at_snapshot": false,
+        "source_imports": [
+          "FAV24SymbolicChart2039",
+          "FAV24ColorBits2039"
+        ]
+      },
+      "FAV24ScalarGroupTableBridgeV52039": {
+        "source": "h3-dot-fa-lead/FAV24ScalarGroupTableBridgeV52039.lean",
+        "source_sha256": "836853c447b03277115bfb4429925badc34fe3637a5cc86dfd03eb4e381659cc",
+        "olean_present_at_snapshot": false,
+        "source_imports": [
+          "FAV24ScalarGroupTable2039",
+          "FAV24ScalarPacketTableBridgeV52039"
+        ]
+      }
+    }
+  }
+}
