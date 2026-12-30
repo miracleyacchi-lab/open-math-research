@@ -1,0 +1,15 @@
+{
+  "status": "SOURCE ONLY V5 two localized corrections from V4 strict parser/cast mismatch. Same actual 66 pure proofs/pilot and original chart geometry. No numeric recheck.",
+  "oldSHA": "5bcc0a137f09e88f4f381670c10cb160403f45aaf85c5a1c4c4c45f8b262fa8d",
+  "newSHA": "12e76a257d2dca278524bdc00ffb67028ddf80b2f873a47d4fc3278acd57a138",
+  "changes": [
+    {
+      "old": "ActualMarkData2039 (a:=13)(b:=21)(r:=207)(n0:=66)(W0:=132)(out:=141)",
+      "new": "ActualMarkData2039 (a:=13) (b:=21) (r:=207) (n0:=66) (W0:=132) (out:=141)"
+    },
+    {
+      "old": "exact eq_neg_of_add_eq_zero_left hz",
+      "new": "simpa only [ZMod.natCast_mod] using (eq_neg_of_add_eq_zero_left hz)"
+    }
+  ]
+}
