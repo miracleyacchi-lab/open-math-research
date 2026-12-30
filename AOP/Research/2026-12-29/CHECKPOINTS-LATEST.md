@@ -17,3 +17,7 @@ Full checkpoint index through 0553 preserved byte-for-byte at immutable commit e
 - 0557 ed80cc463bdf81ee1152e1169940e6b992d98688 16/16 exact; 0558 
 ### 0558 — FINAL n1 half s=g−1 true floor, actual disjoint ordinary omissions and left-null target rows, genuine degree0 tied literal elimination; earlier-only triple invisibility ≤actual Δ, full rank on visible. Complements prior n1 charged and s≥g,d0≥0 scopes. Independent math audit PASS, z<h and universal remain.
 
+
+- 0558 5499fcaabc273c136321633f2c1d9c5586ec0ca8 16/16 exact; 0559 
+### 0559 — LANDMARK FINAL strict scalar-overlap affine LOWER all high P,Q with H,L>0,S>0 via all-low hubs and individual one-hole ordinary packets, actual packet-local baseline leakage cancellation and reserved hub scalar targets. Independent math audit PASS; S=0 and upper scalar interface/low P remain.
+
