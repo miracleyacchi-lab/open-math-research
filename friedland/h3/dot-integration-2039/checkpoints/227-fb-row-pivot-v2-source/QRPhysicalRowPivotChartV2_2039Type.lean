@@ -1,0 +1,7 @@
+import QRPhysicalRowPivotChartV2_2039
+#check FAHall2039.splitRowChart_mul2039
+#print axioms FAHall2039.splitRowChart_mul2039
+#check FAHall2039.splitRowChart_map2039
+#print axioms FAHall2039.splitRowChart_map2039
+#check FAHall2039.splitRowChart_cover2039
+#print axioms FAHall2039.splitRowChart_cover2039
