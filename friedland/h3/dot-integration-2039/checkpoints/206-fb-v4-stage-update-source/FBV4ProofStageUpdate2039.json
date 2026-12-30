@@ -1,0 +1,44 @@
+{
+  "base_dag_sha": "309a347bc9e7b4e538404f27ceb596ca2e2785ddbdd7038d2723a5df5e4c81f0",
+  "base_source_zip_sha": "02de4b3989dbcdd6dc4afde0e67a0ad908e9e3f5bd560f004233c52f3a8e1f0a",
+  "new_accepted_terminal": [
+    {
+      "module": "FBGlobalAmbientPhysicalV5",
+      "source_sha": "ace0357fa22d6917f03f5db4021061dd7562fb6a9152b7fd36ebf24533752fa2",
+      "object_sha": "c104104729140ef0067e97f0201071734e98277631d9cce027ddb29ad9e3a753"
+    },
+    {
+      "module": "FBPhysicalCellPartitionV2",
+      "source_sha": "55dcf52bce164de5e67aa54384a8051563465b5b8002dc95e64bbdcc110a48d4",
+      "object_sha": "a566f57fd4a9b4212cb6bdddb25660990754ebcca010d6d4d56b7ead0637af96"
+    },
+    {
+      "module": "FBActualBlockPolynomialFactorsV2",
+      "source_sha": "e5061927ccc56180bac04fd6386fbe14136a36e9e529de410a21a6a0929a396d",
+      "object_sha": "c4e06614156987d0005bd7308ce069d2ea0ca59c7c15707e530ad3fbf7501afa"
+    }
+  ],
+  "failed_no_accept": [
+    "FBActualBlockPolynomialFactors",
+    "FBV4ActualFiniteLayoutV2"
+  ],
+  "pending_exact_replacements": {
+    "FBActualBlockPolynomialFactors": "FBActualBlockPolynomialFactorsV2",
+    "FBV4ActualFiniteLayoutV2": "FBV4ActualFiniteLayoutV3",
+    "FBV4LocalOriginalTemplateV2_2039": "FBV4LocalOriginalTemplateV3_2039",
+    "FBV4GlobalPolynomials2039": "FBV4GlobalPolynomialsV3_2039",
+    "FBRecordDensityFromFrame": "FBActualFrameChartDefsOnly2039",
+    "FBChartOrbitProducerV4_2039": "FBChartOrbitProducerV5_2039"
+  },
+  "root_requested_next_small": [
+    "FBV4ActualFiniteLayoutV3",
+    "FBCoordinateReceiverQuotient",
+    "FBV4LocalSelectedIntoFull"
+  ],
+  "archive_refs": [
+    "FB-ActualAmbientCellPartition-Verified-2039.zip",
+    "FB-ActualBlockFactors-Verified-2039.zip"
+  ],
+  "no_replay": "No unchanged failure, no accepted module/rank computation rerun. All downstream import adaptations source-only until their specific proof verified.",
+  "early_lint_preflight": "Later PhysicalLabels def v4PrivateMarkedH and TrueRadialSample def v4BlockCellCount_pos/v4BlockOrd_lt are propositions; change to theorem in future version when import adapter prepared. No theorem body change."
+}
