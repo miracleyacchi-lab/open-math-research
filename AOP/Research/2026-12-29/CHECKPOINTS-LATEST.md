@@ -291,3 +291,7 @@ Both adjacent criticals (3,a,b,c),162<=a<=b<=c<=ab/2: j0 direct, 0619 j1 opposit
 - 0620 341ca50812627b2094ac2add63fd93da473df79a 18/18 exact; 0621
 ### 0621 — Fractional mixed local rank beyond first-axis cap under explicit wide-C gates
 p may exceed a, physical owner cycle and surjective complementary pencil, actual joint Rado completion both signs all q under G1/G2 or sharper G3. Separate independent lower q0 without pencil. Adds global uniform fractional densities with reduced numerator>a. Remaining general p,k and widths not claimed. No Lean.
+
+- 0621 0797ae54e08496559cedff56c444448fc71ec92d 16/16 exact; 0622
+### 0622 — a7 even square all ranks b>=28
+One actual local 56×59 GF1009 cross minor det640, independently reconstructed rational rank2 correlated constraints and three pure core directions. Actual 12 donor Hall packing covers receiver quotient, both criticals on plateau. Improves 0617 even b>=72 to b>=28 (finite smaller widths remain). No Lean.
