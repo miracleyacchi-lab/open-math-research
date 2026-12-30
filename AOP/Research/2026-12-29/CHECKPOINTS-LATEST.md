@@ -357,3 +357,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0348 739d087896348630b13513e6dd0ba35f00854274 26/26 readback. 0349 independently audited nonuniform actual global fixed rank and strict high phase, 99 exact local replay, conditional source/counter-obstruction.
 
 - 0349 fa7cdd2324f5a7503b4ceadd64216b0995db8cb6 38/38 readback. 0350 explicit equal n≥1000, strict A3 odd tail closure, minimal denominator PASS, exact generic m7 kernel.
+
+- 0350 c26e8c4960068aec6764d4350ab92069cd8d8608 36/36 readback. 0351 explicit n260 preliminary independent, repeated q>S local full audit, fixed m7 exact mixed logs.
