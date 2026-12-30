@@ -651,3 +651,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0730 06a939840cefd7b74933d731f71d5faedb8b0a6c 18/18 exact; 0731
 ### 0731 — LANDMARK stronger physical first-axis reserve nonintegral-base actual mixed all-q, c≥p0+1 instead of c≥u h, all sufficiently large u under exact lower local gates and A_base≥0. True pivot graph and physical quotient repair. Extreme f=0/u with t0,t>0 remain; no universal result.
+
+- 0731 bdda72d196f5b0766e423ad10f5b38632d9e55f3 16/16 exact; 0732
+### 0732 — Direct actual flexible partial conversion and balanced corrections (new quantitative region pending); M−3 fewer A donors by exact physical R/C donor packets and triangular residues, saves s≤min(x,y−1), improved corner gate. No wider universal theorem.

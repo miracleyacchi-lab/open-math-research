@@ -1,0 +1,5 @@
+# Root independent mathematical audit 0732
+
+PASS direct actual partial conversion in existing base and q-root peel: genuine rank-one B-block fixed A point and Lagrange quotient each adds one genuine pure partial, all other s nonradial directions in earlier retained full blocks/parent span; converted omitted A block q independent new coordinates. Capacity q(2b−2q−1), n≤max(s²,T+q). Balanced low q correction chunks and high correction no-self integer Hall with max m received, Z=m extra reserve case. No widened rank theorem until all numerical/route gates checked.
+
+PASS M−3 smaller distinct A donor gate, exact x,y≥2,s≤min(x,y−1),n_A≥xy−s, t+x+y=C,xy<t,C+1≥2xy. Distinct actual R donors col-only u3/u4 φ same raw coefficient, actual distinct C donors row-only designated z_i/z′_i, remaining same-type C col-only orientation gives leakage only own donor packet, C1/other A-donor residue block triangular. Local own-active tests and focused guarded C1 genuine ideal, finite-near common opens. Same improved corners, no further donor sharing/global AOP or Lean.
