@@ -1,2 +1,2 @@
-# Checkpoint 0339
-LANDMARK root independently validated reservoir condition complete all appended widths/ranks, arbitrary outside dimensions, prior selected-active local theorem exact. Alternate graph5 independent. New complex graph4 candidates saved, not accepted. No full AOP/Lean; H3 paused.
+# Checkpoint 0340
+FINAL independent four macroscopic axes arbitrary-count exact physical graph all balanced widths, explicit sufficient S, no aspect or min-axis restriction. Other candidate sources kept without promotion. No full AOP/Lean; H3 paused.
