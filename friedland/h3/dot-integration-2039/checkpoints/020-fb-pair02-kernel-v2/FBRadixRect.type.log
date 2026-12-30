@@ -1,0 +1,15 @@
+RectangularH3.FBOriginalV24.radix_rect_product_digits {m k n : ℕ} (B capA capC : ℕ) (A : Fin m → Fin k → ℕ)
+  (PB : Fin k → ℕ) (PD : Fin m → ℕ) (pos : 0 < B) (hcap : k * capA * capC < B)
+  (ha : ∀ (i : Fin m) (j : Fin k), A i j ≤ capA)
+  (hc : ∀ (t : Fin k) (j : Fin n), RectangularH3.FBOriginalV24.radixDigit B (PB t) j ≤ capC)
+  (hb : ∀ (t : Fin k), PB t < B ^ n) (hd : ∀ (i : Fin m), PD i < B ^ n) (test : ∀ (i : Fin m), ∑ t, A i t * PB t = PD i)
+  (i : Fin m) (j : Fin n) :
+  ∑ t, A i t * RectangularH3.FBOriginalV24.radixDigit B (PB t) j = RectangularH3.FBOriginalV24.radixDigit B (PD i) j
+RectangularH3.FBOriginalV24.radix_rect_zero {m k n p : ℕ} (B capA capC : ℕ) (A : Fin m → Fin k → ℕ) (PB : Fin k → ℕ)
+  (PD : Fin m → ℕ) (pos : 0 < B) (hcap : k * capA * capC < B) (ha : ∀ (i : Fin m) (j : Fin k), A i j ≤ capA)
+  (hc : ∀ (t : Fin k) (j : Fin n), RectangularH3.FBOriginalV24.radixDigit B (PB t) j ≤ capC)
+  (hb : ∀ (t : Fin k), PB t < B ^ n) (hd : ∀ (i : Fin m), PD i < B ^ n) (test : ∀ (i : Fin m), ∑ t, A i t * PB t = PD i)
+  (zero : ∀ (i : Fin m) (j : Fin n), RectangularH3.FBOriginalV24.radixDigit B (PD i) j % p = 0) (i : Fin m)
+  (j : Fin n) : (∑ t, A i t * RectangularH3.FBOriginalV24.radixDigit B (PB t) j) % p = 0
+'RectangularH3.FBOriginalV24.radix_rect_product_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.radix_rect_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

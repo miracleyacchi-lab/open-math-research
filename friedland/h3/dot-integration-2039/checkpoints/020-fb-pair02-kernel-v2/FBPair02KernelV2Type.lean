@@ -1,0 +1,7 @@
+import FBPair02KernelV2
+#check RectangularH3.FBOriginalV24.FBPair02KernelV2.kernelA0
+#check RectangularH3.FBOriginalV24.FBPair02KernelV2.kernelReceiver
+#check RectangularH3.FBOriginalV24.FBPair02KernelV2.ontoReceiver
+#print axioms RectangularH3.FBOriginalV24.FBPair02KernelV2.kernelA0
+#print axioms RectangularH3.FBOriginalV24.FBPair02KernelV2.kernelReceiver
+#print axioms RectangularH3.FBOriginalV24.FBPair02KernelV2.ontoReceiver

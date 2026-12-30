@@ -1,0 +1,5 @@
+import FBRadixRect
+#check RectangularH3.FBOriginalV24.radix_rect_product_digits
+#check RectangularH3.FBOriginalV24.radix_rect_zero
+#print axioms RectangularH3.FBOriginalV24.radix_rect_product_digits
+#print axioms RectangularH3.FBOriginalV24.radix_rect_zero

@@ -1,0 +1,12 @@
+RectangularH3.FBOriginalV24.FBPair02KernelV2.kernelA0 (x : Fin 71 → RectangularH3.FBOriginalV24.FBPair02KernelV2.K) :
+  RectangularH3.FBOriginalV24.FBPair02KernelV2.JJ.mulVec x = 0 →
+    ∃ v, RectangularH3.FBOriginalV24.FBPair02KernelV2.A0.mulVec v = x
+RectangularH3.FBOriginalV24.FBPair02KernelV2.kernelReceiver
+  (x : Fin 25 → RectangularH3.FBOriginalV24.FBPair02KernelV2.K) :
+  RectangularH3.FBOriginalV24.FBPair02KernelV2.FF.mulVec x = 0 →
+    ∃ v, RectangularH3.FBOriginalV24.FBPair02KernelV2.BT.mulVec v = x
+RectangularH3.FBOriginalV24.FBPair02KernelV2.ontoReceiver :
+  Function.Surjective RectangularH3.FBOriginalV24.FBPair02KernelV2.FF.mulVec
+'RectangularH3.FBOriginalV24.FBPair02KernelV2.kernelA0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.FBPair02KernelV2.kernelReceiver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.FBPair02KernelV2.ontoReceiver' depends on axioms: [propext, Classical.choice, Quot.sound]
