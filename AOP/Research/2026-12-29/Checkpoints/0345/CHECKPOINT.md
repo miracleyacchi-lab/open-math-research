@@ -1,0 +1,3 @@
+# Checkpoint 0345
+
+10:12 JST 0345: Independent PASS one-donor unsplit actual sparse dedicated literal repair and exact continuous propagation along rational affine rays with 1/3<p/q<1/2 and exact n,a gate; not all slopes. Root proves arbitrary-factor pure evaluation quotient with elementary partition induction and arbitrary unequal directional counts under max g_i≤q≤Σ(g_i−1), no global owner compatibility assertion; independent secondary audit pending. New actual 3macro constant-density pure-square escape (conditional source) and equal lone-binary A3 all-rank global synthesis candidates frozen, await full verification. No general AOP proof or Lean.

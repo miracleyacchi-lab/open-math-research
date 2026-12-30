@@ -345,3 +345,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0342 6d8473ec9218e451b2976a45caff532205ae90e8 22/22 readback. 0343 independently audited unsplit poles and three-macro sparse interval; new candidate sources.
 
 - 0343 5e4d44c47cf20f3f3a56cb2132c9cedfc9f6c1e6 30/30 readback. 0344 literal modular replays and exact obstruction; further candidate sources.
+
+- 0344 5234c2594c17054879ac8a38623442d13b3937e1 34/34 exact readback. 0345 independent affine one-donor, arbitrary-factor pure quotient, square escape and equal binary candidates.
