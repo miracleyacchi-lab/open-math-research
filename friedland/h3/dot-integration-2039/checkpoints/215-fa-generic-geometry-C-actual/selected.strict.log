@@ -1,0 +1,107 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M6000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 --run BuildSelectedFA1335Diagnostic2039.lean SelectedActualFA1335GenericGeometryC2039 /workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa1335-generic-geometry-C-2039-v1/roots.txt /workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa1335-generic-geometry-C-2039-v1/providers.absolute.txt /workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa1335-generic-geometry-C-2039-v1/imports.txt /workspace/scratch/2ad3bf610b58/h3-dot-fa-graft2039/FA1335-graft-external-candidates.txt /workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa1335-generic-geometry-C-2039-v1/expected-new.txt /workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa1335-generic-geometry-C-2039-v1/generated-extras.txt
+STANDARD/APPROVED SELECTED IMPORTS 1
+EXTERNAL NAME PREFLIGHT total=1050 present=1050 missing=0
+RAW CANDIDATES 50, roots 8
+PREFLIGHT selected=41 actual_imported=482 missing=0
+STAGE EXACT PREFLIGHT expected=41 generated_extras=0 normalized_unique=41
+CHOSEN RAW RectangularH3.FA2039S.transferRecipe2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24PhysicalRecipe2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.physicalRecipeBox2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ActualLeadBoxes2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.fixedReceiverMarks2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ReceiverPlanWitness2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.physicalColumnOwner2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24PhysicalPolynomial2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.physicalLeadSelect2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24PhysicalRecipe2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.ownerRowsAt2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ReceiverPlanWitness2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.physicalBaseD2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24PhysicalPolynomial2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.cofactorW2039_selected : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24CofactorPhysical2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.PhysicalColumns2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24PhysicalPolynomial2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.sum_on_embedding2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24LocalCofactor2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.ownRowsAt2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ReceiverPlanWitness2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.physicalNextBox2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24BaselineBoxes2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.cofactorW2039_zero : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24CofactorPhysical2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.physicalColumnOwner2039.match_1 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24PhysicalPolynomial2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.receiver_plan_witness2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ReceiverPlanWitness2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.cofactorCyclicCancel2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24CofactorPhysical2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.physicalBaseX2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24PhysicalPolynomial2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.cofactor_actual_support2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24CommonGrid2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.cofactorW2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24CofactorPhysical2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.physicalOrdinary2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24BaselineBoxes2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.physicalLeadBox2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ActualLeadBoxes2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.physical_col_mem2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24BaselineBoxes2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.fixedReceiverMarks2039._proof_1 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ReceiverPlanWitness2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.cofactorWGMass2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24CofactorPhysical2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.local_cofactor_normalized2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24LocalCofactor2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.physicalOwnY2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24BaselineBoxes2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.receiver_of_actual_path2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ReceiverPath2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.cofactorW2039_zero._simp_1_1 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24CofactorPhysical2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.packetLeadingDiag2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24PacketLeadingDiag2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.cofactorG2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24CofactorPhysical2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.physicalMatrix_support2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24PhysicalPolynomial2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.physical_transfer_recipe2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24PhysicalRecipe2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.cofactorIndexSupport2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24CommonGrid2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.physicalMatrix_map2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24PhysicalPolynomial2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.local_cofactor_normalized2039._simp_1_1 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24LocalCofactor2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.cofactorW_map2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24CofactorMap2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.fixedReceiverMarks2039._proof_2 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ReceiverPlanWitness2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.physicalOwnZ2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24BaselineBoxes2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.grid_of_actual_receiver_witnesses2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24CommonGrid2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.grid_of_actual_cofactor_packet_diag2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24ActualCofactorGridDiag2039.olean)
+CHOSEN RAW RectangularH3.FA2039S.physicalMatrix2039 : provider (some /workspace/scratch/2ad3bf610b58/h3-dot-fa-lead/FAV24PhysicalPolynomial2039.olean)
+ROOT RectangularH3.FA2039S.grid_of_actual_receiver_witnesses2039
+verified RectangularH3.FA2039S.PhysicalColumns2039
+verified RectangularH3.FA2039S.physicalColumnOwner2039.match_1
+verified RectangularH3.FA2039S.physicalColumnOwner2039
+verified RectangularH3.FA2039S.physicalBaseX2039
+verified RectangularH3.FA2039S.cofactorW2039
+verified RectangularH3.FA2039S.cofactorW2039_zero._simp_1_1
+verified RectangularH3.FA2039S.cofactorW2039_zero
+verified RectangularH3.FA2039S.cofactorIndexSupport2039
+verified RectangularH3.FA2039S.cofactor_actual_support2039
+verified RectangularH3.FA2039S.physicalBaseD2039
+verified RectangularH3.FA2039S.physicalMatrix2039
+verified RectangularH3.FA2039S.physicalMatrix_support2039
+verified RectangularH3.FA2039S.cofactorW_map2039
+verified RectangularH3.FA2039S.physicalMatrix_map2039
+verified RectangularH3.FA2039S.cofactorG2039
+verified RectangularH3.FA2039S.cofactorWGMass2039
+verified RectangularH3.FA2039S.cofactorCyclicCancel2039
+verified RectangularH3.FA2039S.packetLeadingDiag2039
+verified RectangularH3.FA2039S.grid_of_actual_cofactor_packet_diag2039
+verified RectangularH3.FA2039S.grid_of_actual_receiver_witnesses2039
+ROOT RectangularH3.FA2039S.physicalNextBox2039
+verified RectangularH3.FA2039S.physical_col_mem2039
+verified RectangularH3.FA2039S.physicalNextBox2039
+ROOT RectangularH3.FA2039S.physicalOrdinary2039
+verified RectangularH3.FA2039S.physicalOrdinary2039
+ROOT RectangularH3.FA2039S.physicalOwnY2039
+verified RectangularH3.FA2039S.physicalOwnY2039
+ROOT RectangularH3.FA2039S.physicalOwnZ2039
+verified RectangularH3.FA2039S.physicalOwnZ2039
+ROOT RectangularH3.FA2039S.physical_transfer_recipe2039
+verified RectangularH3.FA2039S.transferRecipe2039
+verified RectangularH3.FA2039S.physicalLeadBox2039
+verified RectangularH3.FA2039S.physicalRecipeBox2039
+verified RectangularH3.FA2039S.physicalLeadSelect2039
+verified RectangularH3.FA2039S.cofactorW2039_selected
+verified RectangularH3.FA2039S.sum_on_embedding2039
+verified RectangularH3.FA2039S.local_cofactor_normalized2039._simp_1_1
+verified RectangularH3.FA2039S.local_cofactor_normalized2039
+verified RectangularH3.FA2039S.physical_transfer_recipe2039
+ROOT RectangularH3.FA2039S.receiver_of_actual_path2039
+verified RectangularH3.FA2039S.receiver_of_actual_path2039
+ROOT RectangularH3.FA2039S.receiver_plan_witness2039
+verified RectangularH3.FA2039S.fixedReceiverMarks2039._proof_1
+verified RectangularH3.FA2039S.fixedReceiverMarks2039._proof_2
+verified RectangularH3.FA2039S.fixedReceiverMarks2039
+verified RectangularH3.FA2039S.ownerRowsAt2039
+verified RectangularH3.FA2039S.ownRowsAt2039
+verified RectangularH3.FA2039S.receiver_plan_witness2039
+STAGE EXACT POSTCHECK expected=41 generated_extras=0
+AXIOMS RectangularH3.FA2039S.grid_of_actual_receiver_witnesses2039 #[propext, Classical.choice, Quot.sound]
+AXIOMS RectangularH3.FA2039S.physicalNextBox2039 #[propext, Classical.choice, Quot.sound]
+AXIOMS RectangularH3.FA2039S.physicalOrdinary2039 #[propext, Classical.choice, Quot.sound]
+AXIOMS RectangularH3.FA2039S.physicalOwnY2039 #[propext, Classical.choice, Quot.sound]
+AXIOMS RectangularH3.FA2039S.physicalOwnZ2039 #[propext, Classical.choice, Quot.sound]
+AXIOMS RectangularH3.FA2039S.physical_transfer_recipe2039 #[propext, Classical.choice, Quot.sound]
+AXIOMS RectangularH3.FA2039S.receiver_of_actual_path2039 #[propext, Classical.choice, Quot.sound]
+AXIOMS RectangularH3.FA2039S.receiver_plan_witness2039 #[propext, Classical.choice, Quot.sound]
+MODULE SAVED SelectedActualFA1335GenericGeometryC2039; independent K required, no new mathematical closure.
+monitored_exit=0 elapsed_s=12.449 peak_rss_kib=3709392 proc_sample_kib=3709392 rusage_peak_kib=3709392 user_s=8.441 system_s=3.721
