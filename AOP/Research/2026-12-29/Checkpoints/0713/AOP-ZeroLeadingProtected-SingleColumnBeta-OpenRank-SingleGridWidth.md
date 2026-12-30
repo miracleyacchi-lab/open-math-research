@@ -1,0 +1,42 @@
+# Protected zero-leading non-extreme: single-grid width gates using single-column beta and open full-rank preservation
+
+30 December 2026. New exact physical strengthening candidate of independently accepted AOP-2-ZeroLeadingIntegerOffsets-ProtectedColumn-OldCoreBilinearDefectDescent.md and AOP-ZeroLeading-A2-RowIntersection-ExpandedPool-PhysicalDIndependent.md. Removes D+2 union WIDTH cost entirely in non-extreme M=0 while preserving one actual defect decrease. It does NOT apply to extreme old matched G/F inverse proof, which genuinely used full unchanged F maps and independent collateral. No general multi-defect extension asserted.
+
+## 1. Exact new observation: only chosen column split must be preserved
+
+Use original protected-column old-core identity. A designated ordinary C relation into protected column l has prescribed F_l image [u] for detected old relation vector u. Its source X=x_ij, j≠l, target cell (i,l), and D0=d_ij-d_il. At fixed actual old and new W tuple, write
+       u-X⊗D0 = S0+sum_v x_vl⊗z_v
+in S_AB⊕(H_l⊗B) because [X⊗D0]=[u]. The exact physical normalized C-relation and cross-arm cancellation (old proof (7)) gives
+        u⊗f_l + epsilon Lambda ∈ actual tangent span,
+        Lambda=X⊗D0⊗w_il+sum_v x_vl⊗z_v⊗w_vl
+at every finite eta,epsilon≠0; protected target's own C factors remain exactly f_l internally, no B inner tilt in non-extreme. This identity requires ONLY the designated projected equality at F_l, not fixed images of any other ordinary/mixed relation. 
+
+Let Phi_B^l:B→Hom(W/H_l,F_l) actual coefficient map for this column ONLY, and K_B(l)=ker Phi_B^l. For beta∈K_B(l) and ANY omega∈old C, vary d_ij by xi beta and w_vl by zeta omega at some row v≠i. The designated equality is preserved exactly since [X⊗beta]=0 in F_l; all needed splitting remains unique. Define P_v(X) by splitting X⊗beta in S_AB⊕(H_l⊗B) (possible for every X because beta is in this single full-column kernel). Bilinear coefficient of T(Lambda) is exactly -T(P_v(X)⊗omega) as old proof; w_il is different row, and T annihilates S_AB⊗C. No condition on omega beyond actual old C vector. 
+
+Other ordinary B/C projected maps and mixed derivative matrices MAY change under these xi,zeta variations. This is harmless, by the following exact rank-open argument (which replaces old stronger requirements beta∈full joint kernel, omega∈full C kernel). At initial xi=zeta=0 choose actual corner shifts with full true corner residue repair via preceding ordinary+mixed proof, including designated C image. Fix one sufficiently small FINITE nonzero internal eta0 at which the full first-external-derivative linear map of the entire actual corrected corner relation kernel into its true cross quotient is invertible (when no internal tilt, eta0 irrelevant). Its dimension equality is exactly M=0. Baseline core/cross pivot ranks at epsilon=0 depend only on actual W and internal eta, NOT external d,w. At fixed eta0 the corrected first-exterior derivative map in a true quotient chart has entries polynomial (or regular rational with denominators independent of d,w) in external d,w. At initial xi=zeta=0 its full-rank determinant nonzero; hence along our two actual scalar variations it is a nonzero polynomial/nonempty open. Intersect this open with T(Lambda) nonzero polynomial whenever its bilinear coefficient is nonzero. Both on the same two-dimensional affine scalar parameter space, so simultaneous finite xi,zeta exist. This does NOT assume residual coordinate kernel or individual leading images preserved; only full corrected map at a finite eta0, exactly the property needed for old epsilon Schur. 
+
+At those fixed finite values, sufficiently small finite epsilon yields actual enlarged rank full parameters minus old defect; its limit span is old true core + entire new core + BOTH full cross summands because the first derivative fills all cross quotient slots. Lambda in old core with T(Lambda) nonzero remains outside actual span for sufficiently small epsilon. Exact protected cancellation gives u⊗f_l outside span, then actual old C movement detects dependency, raising rank at least one, same prior proof. Thus full joint beta/omega kernels were unnecessary in non-extreme protected proof.
+
+## 2. Exact new pool with only protected-column joint B maps
+
+Let D be ANY independently accepted actual physical D-grid size for protected non-extreme (balanced D=1 allowed, other actual row-block smaller D). Choose Npool independent generic W-label blocks, one protected column from each. Alternatives every D-subset, install only one, physical increments p=AD,q=tD,R=AtD. For (A-1)t>=a use Npool=max(D,2). For A=2,t>=4 use Npool=max(D,1+ceil(a/(t-2))). 
+
+Require two distinct types of generic actual coefficient opens:
+ - for EACH alternative D-grid, its full actual B-side tD column coefficient maps and full C-side AD row coefficient maps jointly onto, as ordinary corner rank construction requires;
+ - JOINT actual B coefficient maps of ONLY the Npool protected columns onto, so their dual row spaces L_B^l form a direct sum. No need joint map for every unprotected column across all pool, nor any combined C-side pool maps. 
+
+These are finitely many nonempty opens in the same original old actual W,B,C tuple for each fixed generic W pool: pure-chain coefficient lemma separately applies with tD B columns, AD C rows per alternative, and Npool B protected columns; intersect. After choosing old tuple also vary W pool in resulting common nonempty open, include true old radial separation/detection at every prospective protected column and any required generic corner and row-intersection opens. Exactly prior common generic argument, no independently assigned actual old radial spaces. Width sufficient:
+       b>=max(a,s(t max(tD,Npool)+1)),
+       c>=max(a,s'(A²D+1)).
+In fact Npool<=tD in every stated case: ordinary case t>=2,D>=1 obvious; A2,t>=4, 1+ceil((t+2)/(t-2))<=t because (t-1)(t-2)>=t+2, and D>=1. Therefore the revised sufficient widths simplify to the SINGLE ACTUAL D-GRID coefficient gates
+       b>=max(a,s(t²D+1)),
+       c>=max(a,s'(A²D+1)).
+Pool count increases only finite number of alternative W tuples, not actual coefficient-map union requirement beyond direct protected-column test already within single-grid count.
+
+## 3. Single-column nonvanishing detection
+
+Fix nonzero old true conormal T (expected Delta0>0). If (A-1)t>=a, at least two protected L_B^l direct. If T vanished on W⊗K_B(l)⊗C for every l, it would lie in W^*⊗L_B^l⊗C^* for each l, intersection zero. Hence one l allows beta∈K_B(l),omega∈C with L(X)=T(X⊗beta⊗omega) nonzero on W. Choose any actual D-subset containing that block. At its protected column f_v(X)=T(P_v(X)⊗omega) sums to L because T annihilates S_AB⊗C. As prior generic (A-1)t rows outside v span W, so some source X in other row i≠v and nonprotected column j≠l has f_v(X)≠0 (protected column other basis automatically f_v=0). This is exact desired nonzero bilinear coefficient.
+
+For A=2,t>=4, at each pool block l let J_l intersection of its two actual row t-planes (dimension t-2), independently generically variable, require any Npool-1 J_l span W (Npool≥1+ceil(a/(t−2))). If T vanished on J_l⊗K_B(l)⊗C for every l, decompose B^* by direct L_B^x and complement *. Each component x survives restriction to every K_B(l) for l≠x (all l if complement), hence all its W-covector coefficients vanish on those at least Npool-1 J_l which span W. Contradiction. Thus select one l, beta in its single-column K_B(l), omega arbitrary with L nonzero on J_l. Choose a D-subset containing that block. If no source other-row f_v nonzero, f_1 annihilates V2 and f_2 annihilates V1, so L vanishes on J_l; contradiction. This is exact A2 restricted detection, requiring no physical D(t−2)>=a. 
+
+Now detected u has [u]≠0 in that protected F_l by common open. Prescribe designated ordinary C image [u] and all actual other ordinary/mixed rank directions from accepted corner proof. At initial full rank choose finite eta0, vary only two external entries using beta,omega above. Section1 proves true defect decrement one via exact old-core cancellation. D physical recurrence and old initial defect bounds otherwise unchanged. This covers balanced and non-extreme B-deficient after prior orientation. No faster zero-leading decrease claimed; previous independent multi-defect proof retains its own stronger gates. EXTREME excluded because its matched collateral inverse proof used F-coordinate matrix unchanged under full beta kernel shifts. No numeric global B.
