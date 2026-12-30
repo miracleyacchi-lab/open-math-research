@@ -1,0 +1,58 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4800 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o QRActualSamePeakPositiveGAndDimV5_2039Type.olean QRActualSamePeakPositiveGAndDimV5_2039Type.lean
+@RectangularH3.PaperPencil.qrActualOwnerPositiveAndCap2039 : ∀ {E I A R : Type} [inst : Fintype E] [Fintype I]
+  [inst_2 : Fintype A] [inst_3 : Fintype R] (i0 : I) (K : I → Submodule ℂ (E → ℂ)) (f : (i : I) → ↥(K i))
+  (T : I → Matrix E A ℂ) (R0 : Matrix E R ℂ),
+  (∀ (i : I), K i = (T i).transpose.mulVecLin.ker) →
+    ∀ (p w L0 : ℕ),
+      0 < w →
+        R0.mulVecLin.range =
+            RectangularH3.PaperPencil.paperPhysicalS2135 T (RectangularH3.PaperPencil.paperLabelMatrix2135 K f) →
+          Module.finrank ℂ ↥R0.transpose.mulVecLin.ker = p →
+            (∀ (i : I), ((RectangularH3.PaperPencil.paperLabelMatrix2135 K f).transpose * T i).rank = w) →
+              (∀ (i : I), L0 ≤ (T i).rank) → w < p ∧ p - w ≤ Fintype.card E - L0
+'RectangularH3.PaperPencil.qrActualOwnerPositiveAndCap2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RectangularH3.PaperPencil.qrActualSamePeakPositiveGAndDim2039 : ∀ {a b c r τ mu p0 w p : ℕ},
+  0 < r →
+    r ≤ a * b →
+      c ≤ r →
+        0 < τ →
+          τ ≤ a →
+            τ ≤ b →
+              a + b - 2 ≤ a * b - r →
+                a * b - r ≤ τ * (a + b - 2 - τ + 1) →
+                  (∀ (j : ℕ), 0 < j → j < τ → j * (a + b - 2 - j + 1) < a * b - r) →
+                    τ + 2 ≤ a + b →
+                      a * b - r + (τ + 1) ≤ r →
+                        ¬RectangularH3.GridSpan a b c r →
+                          ∀ (mx : Fin (r + 1) → ℕ),
+                            p0 ≤ c →
+                              w ≤ p →
+                                p ≤ a * b - r →
+                                  p = a * b - r + r * w + r - mx 0 →
+                                    (∀ (u : RectangularH3.PaperPencil.PaperRawPairVars1716 a b r (Fin (r - c)) → ℂ),
+                                        ((RectangularH3.PaperPencil.paperRawKernelPoly1716 a b r (Fin (r - c))).map
+                                              ⇑(MvPolynomial.eval u)).rank ≤
+                                          mu) →
+                                      RectangularH3.PaperPencil.HighTruePWPeak2227 (Fin (r - c)) mu p0 w →
+                                        (∀ (u : RectangularH3.PaperPencil.PaperRawPairVars1716 a b r (Fin (r - c)) → ℂ)
+                                            (F : RectangularH3.PaperPencil.PaperRawFVars1716 a b r → ℂ),
+                                            RectangularH3.PaperPencil.paperRawPairLayer1716 mu u F →
+                                              ∀ (j : Fin (r + 1)) (s : Fin ↑j ↪ Fin r),
+                                                ((RectangularH3.PaperPencil.paperRawSubsetPolyP60 a b r (↑j)
+                                                          (Fin (r - c)) ⇑s).map
+                                                      ⇑(MvPolynomial.eval (Sum.elim u F))).rank ≤
+                                                  mx j) →
+                                          (∃ u F,
+                                              RectangularH3.PaperPencil.paperRawPairLayer1716 mu u F ∧
+                                                ∀ (j : Fin (r + 1)) (s : Fin ↑j ↪ Fin r),
+                                                  ((RectangularH3.PaperPencil.paperRawSubsetPolyP60 a b r (↑j)
+                                                            (Fin (r - c)) ⇑s).map
+                                                        ⇑(MvPolynomial.eval (Sum.elim u F))).rank =
+                                                    mx j) →
+                                            a * b - r ≤ r →
+                                              c * (a * b - r) ≤ r * (a + b - 2) →
+                                                0 < w ∧ w < p ∧ p - w ≤ a * b - r - (a + b - 2)
+'RectangularH3.PaperPencil.qrActualSamePeakPositiveGAndDim2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+monitored_exit=0 elapsed_s=2.816 peak_rss_kib=3509840 proc_sample_kib=3493860 rusage_peak_kib=3509840 user_s=2.005 system_s=0.789
