@@ -514,3 +514,5 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 ### 0737 — Exact single retained nonbinary q=2S−1 endpoint, both local signs with actual active A2 and two reserved whole fibers; positive-half even moment pairs exact common prefix removes prior C-dependent minimum. No all compact yet/global AOP.
 
 ### 0738 — Nonintegral-base f=0 extreme actual two-C-evaluation graph cancellation under exact c≥P k t0+p0+2; exact positive-half pair bundle parity rounding. No opposite extreme/blanket proof.
+
+### 0739 — Genuine opposite-boundary doubled bridge reserve reuse and exact uniform greedy modulo-wrap budget, improves actual positive-half capacities under unchanged physical gates. No numerical cutoff.

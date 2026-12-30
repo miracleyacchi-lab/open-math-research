@@ -672,3 +672,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0737 3e2e57502d31e2db4a388b6cc529e108e19fbe43 18/18 exact; 0738
 ### 0738 — Nonintegral-base f=0 extreme actual two-C-evaluation graph cancellation under exact c≥P k t0+p0+2; exact positive-half pair bundle parity rounding. No opposite extreme/blanket proof.
+
+- 0738 99b033f6b53ab8e1ab29e9f9f984ec3f082b100e 18/18 exact; 0739
+### 0739 — Genuine opposite-boundary doubled bridge reserve reuse and exact uniform greedy modulo-wrap budget, improves actual positive-half capacities under unchanged physical gates. No numerical cutoff.

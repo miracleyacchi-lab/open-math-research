@@ -1,0 +1,3 @@
+# Root mathematical audit 0739
+
+PASS actual opposite-boundary doubled bridge reserve: distinct high targets, intentional shared R-index bundle with actual generic 2R determinant, separate pivot indices; adjacent opposite palettes and actual spare zero nonneighbors keep bridge block rank and ordinary rows zero. Exact per-pair cost P L_i+R|a_i−b_i|+B0 and common capacity. PASS uniform greedy wrap budget: correct maximum integer slack at nonmonotone wrap with d_i=max(0,2a−s0), charge identity via both boundaries and run counts, s0≥4 midpoint bound. Aggregate B_m=mB0+(m−1)(P+R−1)+R[(m−1)(s0−2)+2]. Preserve old individual/min/common and actual group gates. No numeric B or Lean.
