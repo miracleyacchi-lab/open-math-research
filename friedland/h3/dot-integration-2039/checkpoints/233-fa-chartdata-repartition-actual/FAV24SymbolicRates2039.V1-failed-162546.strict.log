@@ -1,0 +1,86 @@
+FAV24SymbolicRates2039.lean:43:4: error: Type mismatch
+  D.awayB ?m.39 ?m.40
+has type
+  D.sendB ?m.39 ?m.40 ≠ ?m.39 ∧ D.sendB ?m.39 ?m.40 ≠ D.next ?m.39
+but is expected to have type
+  (if
+          (decide (↑(D.localPos u) < D.d (D.owner u)) &&
+              (D.bits (D.owner u) (D.groupPos u).fst).testBit ↑(D.localPos u)) =
+            true then
+        D.sendB (D.owner u) (D.groupPos u).fst
+      else D.sendA (D.owner u) (D.groupPos u).fst) ≠
+      D.owner u ∧
+    (if
+          (decide (↑(D.localPos u) < D.d (D.owner u)) &&
+              (D.bits (D.owner u) (D.groupPos u).fst).testBit ↑(D.localPos u)) =
+            true then
+        D.sendB (D.owner u) (D.groupPos u).fst
+      else D.sendA (D.owner u) (D.groupPos u).fst) ≠
+      D.next (D.owner u)
+FAV24SymbolicRates2039.lean:44:4: error: Type mismatch
+  D.awayA ?m.44 ?m.45
+has type
+  D.sendA ?m.44 ?m.45 ≠ ?m.44 ∧ D.sendA ?m.44 ?m.45 ≠ D.next ?m.44
+but is expected to have type
+  (if (D.bits (D.owner u) (D.groupPos u).fst).testBit (D.d (D.owner u) + (↑(D.localPos u) - D.localK u)) = true then
+        D.sendB (D.owner u) (D.groupPos u).fst
+      else D.sendA (D.owner u) (D.groupPos u).fst) ≠
+      D.owner u ∧
+    (if (D.bits (D.owner u) (D.groupPos u).fst).testBit (D.d (D.owner u) + (↑(D.localPos u) - D.localK u)) = true then
+        D.sendB (D.owner u) (D.groupPos u).fst
+      else D.sendA (D.owner u) (D.groupPos u).fst) ≠
+      D.next (D.owner u)
+FAV24SymbolicRates2039.lean:81:6: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    localAlpha2039 N _a (D.localK (D.groupMark i g u)) ↑(D.localPos (D.groupMark i g u)) =
+      localAlpha2039 N ((D.partitions i).q g) ((D.partitions i).k g) ↑u
+Error: Application type mismatch: The argument
+  D.localPos (D.groupMark i g u)
+has type
+  Fin (D.localK (D.groupMark i g u) + D.localQ (D.groupMark i g u))
+but is expected to have type
+  Fin (D.localK (D.groupMark i g u) + _a)
+in the application
+  ↑(D.localPos (D.groupMark i g u))
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+a b r : ℕ
+D : OwnerSystem2039 a b r
+N : ℕ
+i : Fin a
+g : Fin (D.ng i)
+u : Fin ((D.partitions i).k g + (D.partitions i).q g)
+⊢ localAlpha2039 N (D.localQ (D.groupMark i g u)) (D.localK (D.groupMark i g u)) ↑(D.localPos (D.groupMark i g u)) =
+    localAlpha2039 N ((D.partitions i).q g) ((D.partitions i).k g) ↑u
+FAV24SymbolicRates2039.lean:87:6: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    localBeta2039 N P _a (D.localK (D.groupMark i g u)) ↑(D.localPos (D.groupMark i g u)) =
+      localBeta2039 N P ((D.partitions i).q g) ((D.partitions i).k g) ↑u
+Error: Application type mismatch: The argument
+  D.localPos (D.groupMark i g u)
+has type
+  Fin (D.localK (D.groupMark i g u) + D.localQ (D.groupMark i g u))
+but is expected to have type
+  Fin (D.localK (D.groupMark i g u) + _a)
+in the application
+  ↑(D.localPos (D.groupMark i g u))
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+a b r : ℕ
+D : OwnerSystem2039 a b r
+N P : ℕ
+i : Fin a
+g : Fin (D.ng i)
+u : Fin ((D.partitions i).k g + (D.partitions i).q g)
+⊢ localBeta2039 N P (D.localQ (D.groupMark i g u)) (D.localK (D.groupMark i g u)) ↑(D.localPos (D.groupMark i g u)) =
+    localBeta2039 N P ((D.partitions i).q g) ((D.partitions i).k g) ↑u
+'RectangularH3.FA2039S.OwnerSystem2039.localMainDest' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FA2039S.OwnerSystem2039.localEarlierTailDest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.OwnerSystem2039.localTerminalDest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.OwnerSystem2039.commonRates' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,36 @@
+@OwnerSystem2039.supportSameGroup : ∀ {a b r : ℕ} (D : OwnerSystem2039 a b r) (p : D.Transfer) (q : D.Pair),
+  cofactorIndexSupport2039 D.src D.q0 D.qs q p →
+    D.group (D.l q) = D.group p.fst →
+      ∃ j,
+        D.groupMark (D.owner p.fst) (D.groupPos p.fst).fst j = D.l q ∧
+          (j = (D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.groupPos p.fst).snd p.snd ∨
+            ∀ (w : Fin (D.d (D.owner p.fst))),
+              j ≠ (D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.groupPos p.fst).snd w)
+'RectangularH3.FA2039S.OwnerSystem2039.supportSameGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OwnerSystem2039.group_mark : ∀ {a b r : ℕ} (D : OwnerSystem2039 a b r) (i : Fin a) (g : Fin (D.ng i))
+  (u : Fin ((D.partitions i).k g + (D.partitions i).q g)), D.group (D.groupMark i g u) = ⟨i, g⟩
+'RectangularH3.FA2039S.OwnerSystem2039.group_mark' depends on axioms: [Quot.sound]
+@OwnerSystem2039.localPos_mark_val : ∀ {a b r : ℕ} (D : OwnerSystem2039 a b r) (i : Fin a) (g : Fin (D.ng i))
+  (u : Fin ((D.partitions i).k g + (D.partitions i).q g)), ↑(D.localPos (D.groupMark i g u)) = ↑u
+'RectangularH3.FA2039S.OwnerSystem2039.localPos_mark_val' depends on axioms: [Quot.sound]
+@OwnerSystem2039.sameGroup_position : ∀ {a b r : ℕ} (D : OwnerSystem2039 a b r) (u x : Fin r),
+  D.group x = D.group u → ∃ j, D.groupMark (D.owner u) (D.groupPos u).fst j = x
+'RectangularH3.FA2039S.OwnerSystem2039.sameGroup_position' depends on axioms: [Quot.sound]
+@OwnerSystem2039.sourceSame : ∀ {a b r : ℕ} (D : OwnerSystem2039 a b r) (p : D.Transfer),
+  D.owner (D.source p) = D.owner (D.evalMark p)
+'RectangularH3.FA2039S.OwnerSystem2039.sourceSame' depends on axioms: [propext, Quot.sound]
+@OwnerSystem2039.sourceNotEval : ∀ {a b r : ℕ} (D : OwnerSystem2039 a b r) (p : D.Transfer), D.source p ≠ D.evalMark p
+'RectangularH3.FA2039S.OwnerSystem2039.sourceNotEval' depends on axioms: [propext, Quot.sound]
+@OwnerSystem2039.sourceEquiv_selected : ∀ {a b r : ℕ} (D : OwnerSystem2039 a b r) (p : D.Transfer),
+  (D.sourceEquiv p.fst) (Sum.inr p.snd) = D.pickPos p
+'RectangularH3.FA2039S.OwnerSystem2039.sourceEquiv_selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OwnerSystem2039.complementSame : ∀ {a b r : ℕ} (D : OwnerSystem2039 a b r) (p : D.Transfer) (i : Fin b),
+  D.src p i = true → D.owner (D.basis p i) = D.owner (D.evalMark p)
+'RectangularH3.FA2039S.OwnerSystem2039.complementSame' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OwnerSystem2039.complementNext : ∀ {a b r : ℕ} (D : OwnerSystem2039 a b r) (p : D.Transfer) (i : Fin b),
+  D.src p i = false → D.owner (D.basis p i) = D.next (D.owner (D.evalMark p))
+'RectangularH3.FA2039S.OwnerSystem2039.complementNext' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OwnerSystem2039.complementNotSelected : ∀ {a b r : ℕ} (D : OwnerSystem2039 a b r) (p : D.Transfer) (i : Fin b),
+  D.src p i = true →
+    ∀ (w : Fin (D.d (D.owner p.fst))), D.basis p i ≠ D.mark (D.owner p.fst) ((D.sourceEquiv p.fst) (Sum.inr w))
+'RectangularH3.FA2039S.OwnerSystem2039.complementNotSelected' depends on axioms: [propext, Classical.choice, Quot.sound]
