@@ -1,3 +1,3 @@
-# Checkpoint 0715
+# Checkpoint 0716
 
-### 0715 — Extreme M=0 single-grid actual width via local inverse-support invariance (accepted D≥3); M−3 one-C arbitrary R count x≥2,t≥2x+1 both criticals via Latin guards, genuine pure extension and finite-near normalized donor proof. No y≥2, multi-step extreme, full AOP or Lean.
+### 0716 — Wider H>0 high-only actual append under partition/K1 and t≤P−2, separate primary and weak secondary packet offsets; conditional protected non-extreme multi-defect gains min(e,D) under actual ordinary-image dimension gate, local-kernel Rado, single-grid widths. No finite mixed wider append closure or extreme/A2 multi.
