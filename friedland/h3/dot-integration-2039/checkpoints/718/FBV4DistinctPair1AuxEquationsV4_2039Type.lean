@@ -1,0 +1,15 @@
+import FBV4DistinctPair1AuxEquationsV4_2039
+#check RectangularH3.FBOriginalV24.dp1QAxisInjective2039
+#print axioms RectangularH3.FBOriginalV24.dp1QAxisInjective2039
+#check RectangularH3.FBOriginalV24.dp1RowDotBasis2039
+#print axioms RectangularH3.FBOriginalV24.dp1RowDotBasis2039
+#check RectangularH3.FBOriginalV24.dp1RowDotMarkSum2039
+#print axioms RectangularH3.FBOriginalV24.dp1RowDotMarkSum2039
+#check RectangularH3.FBOriginalV24.dp1RowDotGroupSum2039
+#print axioms RectangularH3.FBOriginalV24.dp1RowDotGroupSum2039
+#check RectangularH3.FBOriginalV24.dp1AuxGroupMomentRead2039
+#print axioms RectangularH3.FBOriginalV24.dp1AuxGroupMomentRead2039
+#check RectangularH3.FBOriginalV24.dp1SourceMomentAxisMarked2039
+#print axioms RectangularH3.FBOriginalV24.dp1SourceMomentAxisMarked2039
+#check RectangularH3.FBOriginalV24.dp1AuxPhysicalQ6Zero2039
+#print axioms RectangularH3.FBOriginalV24.dp1AuxPhysicalQ6Zero2039
