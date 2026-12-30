@@ -1,0 +1,52 @@
+actualLeadDelta : ∀ (p : Fin ntr) (j : Fin r) (i : Fin a),
+  leadCode p j i = if i = leadingDir p j then leadingVal p j else 0
+expectedDelta : ∀ (p : Fin ntr) (j : Fin r) (i : Fin a), expectedCode p j i = if i = dest p then expectedVal p j else 0
+localRateCode : ∀ (p : Fin ntr) (j : Fin r), localRateOK p j → ∀ (i : Fin a), leadCode p j i = expectedCode p j i
+rateChunk0 : ∀ (i : Fin 16), allReducedRateChecks (rateLift0 i)
+rateChunk16 : ∀ (i : Fin 16), allReducedRateChecks (rateLift16 i)
+rateChunk32 : ∀ (i : Fin 16), allReducedRateChecks (rateLift32 i)
+rateChunk48 : ∀ (i : Fin 16), allReducedRateChecks (rateLift48 i)
+rateChunk64 : ∀ (i : Fin 16), allReducedRateChecks (rateLift64 i)
+rateChunk80 : ∀ (i : Fin 16), allReducedRateChecks (rateLift80 i)
+rateChunk96 : ∀ (i : Fin 16), allReducedRateChecks (rateLift96 i)
+rateChunk112 : ∀ (i : Fin 16), allReducedRateChecks (rateLift112 i)
+rateChunk128 : ∀ (i : Fin 16), allReducedRateChecks (rateLift128 i)
+rateChunk144 : ∀ (i : Fin 16), allReducedRateChecks (rateLift144 i)
+rateChunk160 : ∀ (i : Fin 16), allReducedRateChecks (rateLift160 i)
+rateChunk176 : ∀ (i : Fin 16), allReducedRateChecks (rateLift176 i)
+rateChunk192 : ∀ (i : Fin 16), allReducedRateChecks (rateLift192 i)
+rateChunk208 : ∀ (i : Fin 16), allReducedRateChecks (rateLift208 i)
+rateChunk224 : ∀ (i : Fin 16), allReducedRateChecks (rateLift224 i)
+rateChunk240 : ∀ (i : Fin 16), allReducedRateChecks (rateLift240 i)
+rateChunk256 : ∀ (i : Fin 2), allReducedRateChecks (rateLift256 i)
+allRates : ∀ (p : Fin ntr), allReducedRateChecks p
+sourceOrder : ∀ (p : Fin ntr), orderOK p (source p)
+complementOrder : ∀ (p : Fin ntr) (i : Fin b), src p i = true → orderOK p (basis p i)
+sourceCode : ∀ (p : Fin ntr) (i : Fin a), leadCode p (source p) i = expectedCode p (source p) i
+complementCode : ∀ (p : Fin ntr) (z : Fin b),
+  src p z = true → ∀ (i : Fin RectangularH3.FAActual13352039.a), leadCode p (basis p z) i = expectedCode p (basis p z) i
+'RectangularH3.FAActual13352039.actualLeadDelta' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.expectedDelta' depends on axioms: [propext]
+'RectangularH3.FAActual13352039.localRateCode' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.rateChunk0' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.rateChunk16' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.rateChunk32' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.rateChunk48' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.rateChunk64' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.rateChunk80' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.rateChunk96' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.rateChunk112' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.rateChunk128' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.rateChunk144' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.rateChunk160' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.rateChunk176' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.rateChunk192' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.rateChunk208' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.rateChunk224' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.rateChunk240' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.rateChunk256' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.allRates' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.sourceOrder' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.complementOrder' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.sourceCode' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.complementCode' depends on axioms: [propext, Quot.sound]
