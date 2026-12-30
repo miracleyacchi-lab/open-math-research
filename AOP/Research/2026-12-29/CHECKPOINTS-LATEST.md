@@ -539,3 +539,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0438 5e3b78719e1aa625b3aa0a54d609a9a5bf9cb0ad 16/16 exact after CHECKPOINT reread; 0439 structured theorem scope ledger and central integrated candidate.
 
 - 0439 7c2ddaa6cf30197a96ed3731c28e78ecfb132727 16/16 exact; 0440 FINAL all central noninteger fixed core actual both criticals.
+
+- 0440 bbc5002c74f624aa0674586b2ddf09a9606a6fc0 18/18 exact; 0441 FINAL material skew tiny-HIGH actual shared bank proof.
