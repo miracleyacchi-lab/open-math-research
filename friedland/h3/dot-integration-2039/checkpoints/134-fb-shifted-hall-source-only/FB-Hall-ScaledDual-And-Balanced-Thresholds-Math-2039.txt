@@ -1,0 +1,42 @@
+SOURCE-ONLY NEW EXACT CONSTRUCTIVE HALL STRENGTHENING AND ORIGINAL V24 ROW THRESHOLDS
+2026-12-31 JST. No candidate scan, no new true residual count, no new Lean acceptance. Existing accepted inputs only: FBHallBalancedQuota / FBAllowedCellHall / FBEquitableVCounts / FBHallRows / actual FBHallExistingCheckPlan / FBAutoDone1161. Four owns exact original scanV and executable finite window; FA lead owns physical seat plan.
+
+1. Exact row parameters for the original firstPlan (all dimensions Nat, with inequalities interpreted as signed integer for derivations only).
+a>=7, b>=a, 2<=j, j+1<a, m=a-j-1, n=b-1, E=actual deficit. T=E+j+1, d=ceil(T/b), with T>=b guaranteed by original E>=L=a+b-2. Original distinguished row q0=d,p0=u0=v0=0. The accepted balanced q/p construction has slack S=b*d-T in [0,b-1]=[0,n], H=n-S. Each ordinary q_i is d on first H rows, d-1 on remaining; exact count from T-d=nd-S. Let P=floor(j^2/n), R=j^2 mod n, Pmax=ceil(j^2/n)=P+1 if R>0 else P. Each ordinary p_i is P+1 on first R, P otherwise. Sum p=j^2, p<=j since j<=n. Aligning high-first yields at most THREE nonzero ordinary types:
+HH min(H,R); HL H-min(H,R); LH R-min(H,R); LL n-max(H,R), with (q,p) respectively (d,P+1),(d,P),(d-1,P+1),(d-1,P). One of HL,LH zero. Distinguished row separate.
+These are exact count expressions, no approximation, no missing owner/fiber. For all u/v sums row0=0.
+
+2. Common explicit original row-feasible branch.
+Assume d>=j+1 and a+j>=2d+Pmax. Then all q_i>=j, p_i<=j. Set v_i=q_i-j, u_i=a+j-p_i-d-q_i on every ordinary row. These are nonnegative, since q_i<=d,p_i<=Pmax. Original row constraints:
+p_i+v_i<=q_i; p_i<=j;
+u_i+v_i=a-p_i-d<=m because d+p_i>=j+1;
+p_i+u_i+v_i+d=a;
+p_i+u_i+v_i+1+(j+1+v_i-q_i)(d-1)=a because j+1+v_i-q_i=1.
+Thus all literal original rank/row inequalities hold, including Nat subtractions. These are also exactly the already accepted deterministic score formulas. Indeed W=u+d v satisfies W+p+1+(d-1)(j+1)=a+(d-1)q, so original truncated scoreWeight is this positive W. For rowMinV, q-j-1<=v; W-m<=(d-1)v by u+v<=m; p+W+d-a=(d-1)v. Hence every ceiling lower bound <=v and the last exactly v (d-1>=1). Thus autoU=u, autoV=v, not an alternative unconnected table.
+Exact total Vsum=n(d-j-1)+H=E+2j+1-d-jb (nonnegative under branch); Usum=n(a-d)-j^2-Vsum. In particular, the global Hall check at s=m is Usum>=d(max(0,jm-Vsum)), i.e. if Vsum<jm then n(a-d)-j^2+(d-1)Vsum>=d j m. If floor(Vsum/m)>=j, equitable V alone meets every column quota (U can be empty). Do NOT infer full Hall from global weighted sum alone.
+
+3. Stronger exact scaled dual Hall test on ANY actual row capacities u_i,v_i with u_i+v_i<=m; distinguished and all physical firstPlan row caps separately unchanged.
+Choose equitable actual V_i subset Fin m with |V_i|=v_i using accepted equitable_V. Every column load k0 or k0+1 where k0=floor(Vsum/m), r=Vsum mod m. If k0>=j take U_i empty. Else any actual S subset Fin m with s=|S|, x_i=|V_i intersect S| <= C_i=min(v_i,s), X=sum x_i satisfies X0=s*k0+max(0,s-(m-r)) <=X<=js=T_s. This X0 is exact minimum possible load count for any s columns (accepted equitable_V bound). Available allowed cells (true disjoint complementarities) in row i: s-x_i, so actual Hall capacity
+H_S=sum_i min(u_i,s-x_i).
+Let B_i=min(u_i,s), c_i=max(0,s-u_i), delta_i=max(0,C_i-c_i). Exact row loss B_i-min(u_i,s-x_i)=max(0,x_i-c_i). For ANY integer Q>0, 0<=k<=Q:
+Q max(0,x_i-c_i) <= k*x_i + max(0,Q*delta_i-k*C_i).
+Proof: if x_i<=c_i trivial; else Q(x_i-c_i)-k*x_i=(Q-k)x_i-Qc_i<=(Q-k)C_i-Qc_i=Q delta_i-k C_i. Max with0 yields inequality. No fractional flow integrality assumption, true integer row cells.
+Summing gives Q sum B_i <= Q H_S + k X + Bcost, Bcost=sum max(0,Q delta_i-k C_i).
+Sufficient test for each cardinality s=0,...,m:
+  T_s<=X0 (zero demand) OR there exist Q>0,0<=k<=Q such that
+  (Q*d)*(T_s-X0)+k*X0+Bcost <= Q sum B_i.    (Scaled-Hall)
+For X>=T_s actual need zero. Otherwise X0<=X<T_s, 0<=k<=Q<=Qd, so
+  (Qd)*(T_s-X)+kX+Bcost <= (Qd)*(T_s-X0)+kX0+Bcost
+  <= Q sum B_i <= Q H_S+kX+Bcost.
+Cancel kX+Bcost and positive Q to yield d(T_s-X)<=H_S. Actual Hall capacity condition on every subset of columns verified. Consume accepted allowed_cell_cover on allowed cells A_i=univ\V_i, per-edge maximum1; obtains genuine disjoint U_i, |U_i|<=u_i, exact V_i loads, literal original column quota d*(j-#Vcol)<=#Ucol. All original firstPlan row conditions upper-monotone in U. No relaxed fractional-only claim.
+Old balancedHallTest implies Scaled-Hall: if T_s<=X0 trivial. Choose Q=1,k=0 to recover A=sum min(u_i,s-v_i) since B_i-delta_i=min(u_i,s-C_i)=min(u_i,s-v_i). Choose Q=1,k=1 to recover B=sum min(u_i,s)-X0 since delta_i<=C_i, Bcost=0. If old max(A,B) pays positive demand, one branch pays. Intermediate rational choices can strictly improve the capacity lower bound. Algebraic illustration C1=C2=2,delta1=2,delta2=1,X0=3: endpoint loss upper3 vs k/Q=1/2 loss upper2.5, so integer <=2. This is illustrative row-loss data, NOT an actual new format/Plan witness.
+Optimal choice within this family (not exact maximum Hall capacity) minimizes lambda X0+sum max(0,delta_i-lambda C_i) on [0,1], convex piecewise-linear. Min achieved at 0 or1 or one existing breakpoint delta_i/C_i for C_i>0. Proof: between breakpoints affine, min on closed interval attained endpoint. Thus positive screen only needs Q=1,k=0/1 and for each distinct row type Q=C_i>0,k=delta_i. In balanced q/p branch at most three nonzero ordinary types, distinguished zero; at most five rational choices per s, no table or subset enumeration. Even without formal completeness of min optimization, testing these choices is sound by proved sufficient lemma. All sums exact group multiplicities if implementing compression; direct finite row version also sound.
+This supplies a genuine stronger constructive Hall branch, using actual original firstPlan witness obtained from ScaledHallRows and SAME original numerical/scanV conditions. No false-negative inference. No new cut, no new true residual claim.
+
+4. Additional closed sufficient gate (cheap but may be weaker than full Scaled-Hall). Each ordinary row with m-v_i>0 can allocate rational alpha_i=u_i/(m-v_i) per allowed cell (0<=alpha_i<=1); if denominator0 then u_i=0 and use alpha_i=0. Row budget respected for all subsets: min(u_i, |A_i intersect S|)>=alpha_i*|A_i intersect S|. Let Atot=sum alpha over ordinary rows, Top_k=sum k largest alpha (k clamped by n). If k0<j and Atot-Top_k0 >= d(j-k0), then at every column equitable load L=k0 or k0+1; at L=k0 available alpha>=Atot-Top_k0, at L=k0+1 available alpha decreases at most1, demand decreases d>=1. Hence all actual subset Hall capacities pay demand using sum these fractional lower bounds. Consume actual integral allowed_cell_cover as above. Simpler uniform alpha_min bound: alpha_min(n-k0)>=d(j-k0). In branch2 choose alpha_min >= (a+j-2d-Pmax)/(a-d), since u_i>=numerator, m-v_i<=a-d and denominators positive when needed; if m-v_i=0 then u_i=0, bound only positive if impossible, treat numerator0 by alpha_min0. For k0<j exact sufficient inequality
+  (a+j-2d-Pmax)*(n-k0) >= d*(j-k0)*(a-d)
+with a>d (otherwise row feasibility and m>0 force degenerate; check explicitly).
+This is a constructive sufficient condition, NOT necessity, not automatically better than old Hall. It never asserts all actual gates, including scanV.
+
+5. Integration and verification status.
+Existing theorem RectangularH3.DotFBWeighted.autoHallRowsCheck_done1161_b already accepted deterministic rows -> old original done1161, all numeric/scanV conditions. New scaled test needs a distinct generic accepted allocation theorem and ScaledHallRows (same literal row fields, stronger new gate). It CANNOT assert original HallRows if old A/B fails. Adapt accepted exists_firstPlan_of_hall_rows by substituting only scaled_balanced_hall_quota, then reuse accepted codes_of_firstPlan and exact literal original checkPlan numeric/scanV witness construction, including exact automatic byte bounds. This is not an implication to the old sufficient bound; no new geometry or table decoder. Original gates: a<256, 7<=a<=b, L+5<=c, L<=E, 2<=j, j+1<a, 2(j+1)-3+j<=L, E+j+2<=expected, E<=(j+1)(L-j), t<=j, E<=(t+1)(L-t), original scanV=true. Four owns exact scanV and window equality/rank bridge. We only establish positive Hall row/column allocations; no broad enumeration. New manuscript math only, future Lean source must strict/exact type/std3/K accepted before promotion.
