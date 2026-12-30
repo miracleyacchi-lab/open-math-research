@@ -513,3 +513,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0425 c0cfe94440b4b013f276e5321bb02b977f0dfa4d 22/22 exact; 0426 new narrow positive residue and tiny-low actual candidate sources.
 
 - 0426 9b77ba4285fbd2c3291a2d37be7dc94560b69191 18/18 exact; 0427 bounded K extreme root proof and grouped fixed W lower audit.
+
+- 0427 a20d7b47d0bbecdc5749ed9962eac3c254e011a1 18/18 exact; 0428 FINAL central grouped upper correction and narrow positive/tiny-low audit.

@@ -708,3 +708,6 @@ Exact source candidates narrow actual last d=o(n), equal macros (2,d,n,n): posit
 
 ### 0427
 FINAL root independent extreme relative seed bounded K=Wc/ρ: actual last a→∞ and K>1.5, or fixed nonbinary/two binaries and sufficiently large fixed K(ε), actual partition and both criticals. Central E≤k grouped private batches across half orientation independent physical/lower PASS, upper exact ≤1 slot deferral repair auditor written conditional on immutable source clarification. Do not treat broader all angles as full. H3 paused.
+
+### 0428
+FINAL central fixed W grouped-private E≤k no-half both criticals under original literal gates, independent physical/lower and exact upper ≤1 deferral correction confirmed. FINAL independent narrow equal macro (2,d,n,n), d=o(n), d→∞: positive residue finite forest with actual row-load threshold half (all irrational or rational reduced denom≥3), growing tiny-low endpoint/near-half residual side; tiny-high and other edge remain. New N1 full-collision spare p<k aggregate and central no-margin source candidates. H3 paused.
