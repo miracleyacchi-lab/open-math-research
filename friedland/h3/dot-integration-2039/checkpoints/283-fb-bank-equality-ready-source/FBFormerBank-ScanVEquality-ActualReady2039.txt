@@ -1,0 +1,21 @@
+SOURCE-only bank V2 exact predecessor now ACTUAL accepted ScanV eq-only.
+No Hall gate needed. Four actual accepted dir:
+ h3-dot-integration-verified/finite-postDP-scanV-eq-2039-v1
+ FINITE-POST-DP-EQ-ACCEPTED.sha256
+ SHA218b53264a89ccdcdf3cb723268da36127d6c87277ce40c0b2a3ce734f7aeb9f
+ FinitePostDPScanVNumeric2039.olean
+ f236b2e1282c9d53973200bca3c0131cfbb5d586ea911b1c46a22913e305689a
+ FinitePostDPScanVEquality2039.olean
+ 045c52d0f26bbd72d0f6f0a1da65fe6bebc61b91875d9282e5ffc3de0115212d
+ FinitePostDPScanVEqualityTypeAudit2039.olean
+ 322d3d5c083f8f1135fef3d5625545dffa47373773198d9b3072b6a7e22dcaa0
+ All status strict0/K0; Four's exact helper and scanV equality proof actual.
+ Do not repeat ScanV proof. Bank source V2 unchanged, still unverified.
+ Runner V3 ONLY changed actual accepted manifest filename, SHA
+ 712f39dcebdb70a30a515835e46c956182c9056bcfd2297321a206eaece077fb.
+ Explicit parent-approved slot only, no run yet:
+ PRE=../h3-dot-integration-verified/finite-postDP-scanV-eq-2039-v1
+ bash replay_FBFormerBank2039-v3-actual-equality-manifest.sh ../h3-dot-integration-verified/former-bank-2039-v1 "$PRE" f236b2e1282c9d53973200bca3c0131cfbb5d586ea911b1c46a22913e305689a 045c52d0f26bbd72d0f6f0a1da65fe6bebc61b91875d9282e5ffc3de0115212d
+ Uses actual accepted Bank source dependencies, Checked rank identities,
+ original exact done1161 guard, ScanV equality only. at1126 still needs
+ separate original scan705 positive implication. No candidate run or old cuts.
