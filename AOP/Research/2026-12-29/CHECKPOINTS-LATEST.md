@@ -163,3 +163,7 @@ Raw records and/or generator/agent summary preserved, 13 files. All reported 116
 - 0588 2d0d5b17536d27f535d731880d4f6c4890112042 verified; 0589
 ### 0589 — min3 finite actual normal/Gale GF1009 RAW custody part 2 of 3
 Raw records and/or generator/agent summary preserved, 28 files. All reported 116 ranks PASS but root independent actual rank replay/dispatch completeness not yet accepted. Candidate evidence only, no finite closure claim.
+
+- 0589 572a44d1bba931fa6daa79b6340fe307ce38f4e3 68/68 exact; 0590
+### 0590 — min3 finite actual normal/Gale GF1009 RAW custody part 3 of 3
+28 individual raw cases89–116 preserved. First attempt blob creation transient failed before branch commit, retry exact data only. All reported116 pass; independent rank replay and complete dispatch audit ongoing, no finite closure claim yet.
