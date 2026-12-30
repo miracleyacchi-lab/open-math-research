@@ -564,3 +564,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0701 728386bfb087cb88eb9e88d46d4ce1ef9f386bd1 16/16 exact; 0702
 ### 0702 — Actual higher intrinsic adjacent nonmultiples under exact whole-block routing rounding inequalities (room≥d(s+1)(s+2) sufficient), true structured source rank. No small-room or exceptional j/l or complete AOP.
+
+- 0702 2ba86ec7dd0a63b5e200631cb4961f10d6b92a2e 16/16 exact; 0703
+### 0703 — Actual multiple distinct generic tail reserve labels per ordinary packet conditional allocation; V18/V19 candidate due exact smaller grids/packed Hall/conditional M0 defect bounds. No promoted numeric cutoff.
