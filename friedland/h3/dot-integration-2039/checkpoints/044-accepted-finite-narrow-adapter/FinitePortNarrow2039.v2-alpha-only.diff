@@ -1,0 +1,26 @@
+--- FinitePortNarrow2039.lean	2026-12-30 21:39:37.081454948 +0900
++++ FinitePortNarrow2039.v2.lean	2026-12-30 22:32:59.819895256 +0900
+@@ -35,10 +35,10 @@
+ theorem finite1275_type : finite1275 = (Box193 PFA ∧ Box193 PFB) := rfl
+ 
+ theorem FA_of_old (h : Box193 (beyond Unified109.finiteA)) : Box193 PFA :=
+-  box193_mono (B := PFA) (A := beyond Unified109.finiteA) (fun {a b r} q => q.1.1.1) h
++  box193_mono (B := PFA) (A := beyond Unified109.finiteA) (fun {_a _b _r} q => q.1.1.1) h
+ 
+ theorem FB_of_old (h : Box193 (beyond (Charge101.unmetBox Unified93.fb))) : Box193 PFB :=
+-  box193_mono (B := PFB) (A := beyond (Charge101.unmetBox Unified93.fb)) (fun {a b r} q => q.1.1.1) h
++  box193_mono (B := PFB) (A := beyond (Charge101.unmetBox Unified93.fb)) (fun {_a _b _r} q => q.1.1.1) h
+ 
+ theorem finite1275_intro (fa : Box193 PFA) (fb : Box193 PFB) : finite1275 := ⟨fa,fb⟩
+ 
+@@ -82,8 +82,8 @@
+ /-- Optional only when the three actual broad Finite1118 paper inputs have
+     been proved. FAGuard2039 imports BoxAA1275, which imports Finite1118 transitively. -/
+ theorem finite1275_of_pay (pa : payA1118) (up : payTop1118) (down : payMid1118) : finite1275 :=
+-  ⟨budget1118 pa up down PFA (fun {a b r} h => widthA1118 h.1.1.1),
+-   budget1118 pa up down PFB (fun {a b r} h => widthB1118 h.1.1.1)⟩
++  ⟨budget1118 pa up down PFA (fun {_a _b _r} h => widthA1118 h.1.1.1),
++   budget1118 pa up down PFB (fun {_a _b _r} h => widthB1118 h.1.1.1)⟩
+ 
+ #print axioms box193_mono
+ #print axioms box193_of_guardedSpan
