@@ -1,0 +1,12 @@
+FACombo.R5.Cell : ℕ → ℕ → Type
+'FACombo.R5.Cell' does not depend on any axioms
+FACombo.R5.Arm : ℕ → ℕ → Type
+'FACombo.R5.Arm' does not depend on any axioms
+@FACombo.R5.radialRows : {K : Type u_1} →
+  [Field K] → {a b r : ℕ} → (Fin r → Fin a → K) → (Fin r → Fin b → K) → Matrix (Fin r) (FACombo.R5.Cell a b) K
+'FACombo.R5.radialRows' depends on axioms: [propext, Quot.sound]
+@FACombo.R5.armRows : {K : Type u_1} →
+  [Field K] →
+    {a b r : ℕ} →
+      (Fin r → Fin a → K) → (Fin r → Fin b → K) → Fin r → Matrix (FACombo.R5.Arm a b) (FACombo.R5.Cell a b) K
+'FACombo.R5.armRows' depends on axioms: [propext, Quot.sound]
