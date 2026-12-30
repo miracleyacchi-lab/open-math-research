@@ -175,3 +175,6 @@ Small C2/3 106 reported finite actual ranks and C≥4 refined arithmetic + four 
 
 ### 0596 — lone-binary complete high strip all second axes; actual A3 nonperfect local
 (2,a,b,c), a≥4,b≥a,c≥(a−1)(b−1) full high classification including true unbalanced defects; plus prior a3 high. Actual A3 compact(2,3) local growing d≤S0 both signs, genuine inactive collision, fixed-p all widths gcd≥2 under actual prior bounded-period scope. Gcd1 nonperfect tail and lower c remain, no universal AOP or Lean.
+
+### 0597 — all-second lone-binary high strip final and actual A3 all integer tails
+All (2,a,b,c) a≥4,b≥a,c≥M′ exact high classification with refined Hessian bad-locus dimension, two perfect proofs and two small independent ranks. Actual A3 extreme compact(2,3), W0→∞,D=o b all fixed-p widths/all gcd, including bounded/near-period tail via exact finite mixed transfer. No universal AOP or Lean.
