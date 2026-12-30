@@ -1,0 +1,3 @@
+# Checkpoint 0365
+
+11:09 JST 0365: FINAL independent written actual one-base pure-row width3 pinned witness λ∈(2,3), union earlier typed base donors covers every compact λ>2 with fixed a≥2n≥6,n≥3, both true criticals all large integer widths, no rational denominator. External primary proof audited no local Lean/K execution. Secondary four lane independently corroborates growing h private arm actual proof. Singleton multiarm parity shift candidate structural, no new pure formats asserted. New λ<2 Rado actual source in progress, negative residue candidate audit queued, floor potential full constant-density q via multiple combined connector Plücker source oral only, no promotion. User last11:07, H3 paused, six agents ongoing; no global AOP.

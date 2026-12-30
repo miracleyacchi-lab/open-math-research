@@ -1,0 +1,12 @@
+# Literal singleton parity-shift example for both adjacent criticals
+Status: structural witness for AOP-AllFactors-LoneBinary-Singleton-ActualMultiArmTarget.md, not new pure coverage (older uniform A3 strict high-phase theorem also applies). No numerical format sweep.
+
+Use t≡1057 mod228484 (t positive odd, t≡1 mod4), n=13t, a=335t,b=65t,c=78t. A ratios relative n=(335/13,5,6), D0=478/13. B=143t≡3 mod4, hence gcd(B−3,4)=4. Critical r*=3396900 t³/(478t−1). Set m=(5070t−132)/239, integer since t≡101 mod239. x=(2bc−r)/(B−1)=r/a+O(1/t)=5070t/239+10140/228484+O(1/t), so frac x→α=132/239+10140/228484=34083/57121≈.59668, m=floor x eventually both criticals. Strict 6k/min margin true (relative n 6k≈180/(478/13)≈4.895<5).
+
+Surplus width2 t_s=2m+2; deficit width4 t4=4m (two below floor4x=4m+2, forced parity shift because gcd4). One true singleton t1=m−h, choose h=1 for lower critical r_floor, h=0 for upper. Check critical residue: polynomial quotient F(t)=3396900/(478)t² +3396900/(478²)t+3396900/(478³); positive tail 3396900/[478³(478t−1)]→0. For t=1057, floorF mod4=3, fracF=75831108/109215352∈(.69,.70); replacing t by t+228484=4·239² changes F by integer multiple4, so r_floor≡3 mod4 eventually, r_ceil≡0. Also a≡3 mod4,m≡2, hence r_floor−ma≡1 and r_ceil−ma≡2 mod4. Define
+    2s=r−ma+h,    d=(a−1−2s)/4.
+Both integer and positive Θ(t) at each critical (2s/a→α>0, d/a→(1−α)/4>0). Literal width 2s+4d+1=a and total t_s s+t4 d+t1=r. Deficit parity free exact t4 divisible4.
+
+Normalized by B: δ=2−2α=46076/57121≈.8066; η=4α=136332/57121≈2.3867; p4=780/2629≈.29669. 2δ<η<3δ and Q4−3δ=η+p4−3δ≈.2635 > (η−2δ)/3≈.2578; exact rational inequality. Q4≈2.6834, choose fixed THREE own arms per normal source to fill Q4 (multi-arm cap removal). Singleton S/B→α+h, lower≈1.5967<2δ, upper≈.5967<δ. Thus process singleton first using 2 fresh source exact joint tests lower/1 upper, then main j3 carry. Actual row R0 tune singleton, common nested full deficit prefix including singleton row1 labels, high offsets large for multiarm, all strict owner gaps and rank conditions. Both literal ranks expected by cited structural lemmas if audits PASS.
+
+Scope caveat: main normalized f4 parity shift gate in branch .5<α<.6 implies 3ρ≥(14−22α)/4>2−3α, equivalently older uniform A3 high phase θ3=3α−1>1−3ρ. This example is not a new pure theorem; it verifies exact singleton parity/integer repair architecture only.
