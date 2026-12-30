@@ -1,0 +1,36 @@
+# Explicit nonasymptotic effective-axis sufficient gate for complete appended-width secant classification
+30 December 2026 JST. Quantitative refinement of AOP-EffectiveAxis-Cores-All-Appended-Widths-Complete-Rank-Classification.md and independently accepted arbitrary-dimension correction-block exponential residue band. Replaces its eventual growth hypothesis by a safe simple literal inequality, using independently accepted iterated arbitrary f1 Hadamard supply for small/correction local tests. Parent review requested. No format or matrix enumeration.
+
+Actual original core vector dims a_i≥2, projective D=Σ(a_i−1), A=max_i(a_i−1), N=∏a_i. Put
+  L=1+ceil(log₂ D), E=D/A.
+Assume the explicit inequality
+  D ≥ 512 A² L².                                  (G512)
+Then for EVERY integer appended vector width c≥1 and EVERY rank r≥1, the actual secant dimension is fully determined as in the effective-axis synthesis: all expected for c≤N−D+1; otherwise exact usual unbalanced defect N−D<r<min(N,c), affine rank r(N+c−r) there and expected elsewhere (projective dim minus1). This is an explicit sufficient gate, not claimed necessary or full AOP.
+
+## 1. Numerical preliminaries and small/correction actual f1 clusters
+G512 implies D≥5,L≥2,E≥512 L², D≤2^(L−1), actual original factor count n≥E. Thus N≥2^E≥D^6. Set T=floor(2^(E/64)); 1+T≥2^(8L²)≥3D. We prove every literal F∈[0,DT] actual fixed r=N−D−F expected all appended c (F0 direct as prior). r>0 since 2^E≫D T; explicitly D T+D ≤2^(L−1)(2^(E/64)+1)≤2^(E/64+L)<2^E.
+
+Use prior exact correction partition (arbitrary actual original weights≤A) reserving C prefix with D_C∈[D/8−A−1,D/8], D'=D−D_C≥7D/8, residual β∈[0,2A−1]. For F1 or β1 actual generic f1 full-spark normal gives all selected local weighted ranks by coordinate bins; zero normal trivial. For 2≤F≤16A log₂D on whole core, split n actual factors into F groups of as-equal-as-possible cardinality, each ≥floor(n/F)≥floor[D/(16A² L)]≥32L. By accepted iterated arbitrary f1 append proof every such actual group has true pinned coordinate Hadamard rank R(d_cnt)=2^d_cnt−(d_cnt²−d_cnt+18)/2≥2^(d_cnt−1) (d_cnt≥6). Here ≥2^L≥D+F because F≤D by G512. Actual radial counts ≥needed D+F+1 since those Hadamard rows selected apart from reserve; true normal f1 full spark. Prior actual heterogeneous grouping gives all local k=floor/ceil((D+F)q/F), q≤denominator h_*, then any selected local k,q within radial capacity by splitting q rows into denominator blocks+remainder and exact floor/ceil capacities, deletion/retention. Thus full fixed rank all c. This supplies the small case without invoking asymptotic log theorem.
+
+Correction C's number of actual original factors n_C≥D_C/A≥E/8−2. If 2≤β≤2A−1, split into β genuine f1 groups, min factor count ≥floor[(E/8−2)/(2A)]≥32 L²−2 by G512. Same true R(d_cnt)≥2^L≥D_C+β (since 2A≤D), so actual f1 grouped local denominator tests all true, and via disjoint row grouping and selected labels any local k,q within its actual radial capacity. This is exact local weighted rank guarantee for arbitrary β correction, not inference from full pure rank. Its separately needed higher Hadamard stack in §3 supplied if β>0.
+
+## 2. Exact integer correction partition (unchanged)
+For F>16A log₂D write F=tD'+u,0≤u<D'. Use exact accepted correction grouping:
+u0 one bulk D' slope t.
+D'/4≤u≤3D'/4 choose A true prefix load d_A≤u deficient<A, B rest, slopes t+1,t, leftover β=u−d_A<A.
+t0 and u<D'/4 same, positive medium A slope1 with d_A≥F−A>16A log₂D−A, B zero.
+Otherwise base b=t≥1 with e=u<D'/4, or b=t+1 with e=u−D'<0, |e|<D'/4. Choose true Z prefix d_Z≤floor((D'−|e|)/3) deficient<A, R=D'−d_Z, A prefix d_A≤floor((R+e)/2) deficient<A, B remainder. Slopes b+1,b−1,b, exact β=R+e−2d_A in[0,2A−1], each group≥D'/4−A−1. All groups genuine original factors, no split. G512 ensures positive targets and enough remaining load (D≫A). Levels ≤t+2≤2(T+2) (D'≥7D/8), residues f_j≤2(T+2)D. Sum exact F including β. Except possible medium positive A, all groups incl C projective ≥D/8−A−1, hence original factor counts n_j≥E/8−2.
+
+## 3. Literal higher-Hadamard and integer-slot capacities
+For large groups old count m=n_j−1≥E/8−3. True arbitrary-factor tilted higher-Hadamard supply requires f_j+1≤2^(m/4−4), k_*≤2^(m/4−1), p0=N0−D0−f≥1 and k_*≤N0−D0. Uniform k_*≤M=D+F≤(T+1)D, f_j+1≤2(T+2)D+1≤7D·2^(E/64). Log₂ bound ≤E/64+log₂D+3≤E/64+L+2 ≤E/32−19/4 ≤m/4−4, since E/64≥8L²≥L+7. Thus both exponential supply inequalities. Also actual D0≤D≤2^(L−1)≤2^(m/4−4) (m≥64L²−3); N0≥2^m. Hence p0≥2^m−2·2^(m/4−4)>1 and k_*≤2^(m/4−4)≤N0−D0, all actual old/new radial capacities incl r_j≥k_*+1 (new N≥2^(m+1), D_j≤D, f_j fits). Zero-residue large block radial capacity similarly >M. Actual correction group β local selected proof §1; stacked higher Hadamard if positive as above (no source-type shortcut).
+
+For each bulk integer-slot level t_j, true ordinary tangent independence at t_j+1 points via binary-subalphabet triplet code. t_j+1≤2(T+2)+1≤7·2^(E/64), log≤E/64+3≤E/24−2≤floor(n_j/3) (since E≥192 gives5E/192≥5). Exact true local integer-slot tests prior accepted.
+
+Medium positive A only: n_A≥d_A/A>16log₂D−1, m_A>16log₂D−2≥16, so 2^(m_A/4−4)>D^4/2^4.5≥2D+1 for D≥4. Here f_A=d_A≤F<D, k_*≤M≤2D, D0≤D, N0≥2^m_A, hence all Hadamard/old/new radial capacities. Level1 ordinary rank-two true disjoint stars; medium pair's B zero and large radial capacity. Correction C large as above. Thus all real inner selected local tests and actual higher Hadamard source stacks satisfied for arbitrary INTEGER F, generalized multiplicity coupling proves literal fixed r for every c. No gcd or omitted adjacent residue. This reproduces exponential ladder proof with explicit constants, T=2^(E/64) floor.
+
+## 4. All widths and exact defect formula
+Consecutive F0..DT gives genuine both-critical all expected for ceil(N/(1+T)−D)≤c≤N−D. Sharp automatic grouped high-k theorem applies to any chosen c≥3 with c≤N/(1.5D)−D, since X≥1.5D and G=N(c−1)/[(D+c)(D+1)]≥2N/[(D+3)(D+1)]≥D^4/2≥D+3+1/c using N≥D^6,D≥5. Overlap no integer gap as 1+T≥3D, gap between real cutoff endpoints≥N/(3D)>1. Thus every3≤c≤N−D exact all ranks.
+
+For c1 (remove trivial factor) or c2, if any original nonbinary d0≥3 choose it as actual last. Remaining core N'=cN/d0≥N/(D+1)≥D^5/2, S'=D−d0+c≤D, S'≥5 by n huge. X=N'/(D+c)≥D^4/4≥1.5S', G=X(d0−1)/(S'+1)≥D³/4≥S'+3+1/d0 for D≥5. Sharp high-k gate valid. All original binary case use primary CGG Thm4.1 (arXiv:0809.1701) n≥5 previously verified.
+
+For c≥N−D use direct actual radial count: r≤N−D projected true individual tangent dimD and independent last vectors since r≤c, rank r(D+c); r>N−D but r≤N actual generic each reduced core tangent fills Q dimN−r, last rank min(r,c), whole rank rc+(N−r)min(r,c). For r≥N radial span fills. Thus r(N+c−r) precisely on strict interval N−D<r<min(N,c), less than both expected bounds, otherwise expected. c=N−D+1 no integer defect. This is complete affine/projective secant rank classification for every c under literal G512. No conjecture assertion outside gate or Lean verification. Independent review requested.
