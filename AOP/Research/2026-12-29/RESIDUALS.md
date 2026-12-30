@@ -76,3 +76,5 @@ Next: verify low P full exceptional and nonnormalized hub candidate; near-square
 ### 0561 — MANDATORY 0559 strict affine scalar LOWER corrected route: independent HH and mixed injection opens + structural mixed→HH selected zero (same scope confirmed). FINAL low-P positive-u zero H/L normalized upper with actual private reserve last-solve; remaining positive even-u,L=A col parity excess only in stated low P range. Independent audits PASS, no universal/Lean.
 
 ### 0562 — PARTIAL exterior-free pure binary actual vector-field obstruction yields one genuine repair direction (defect≤κ−1), correlated iteration immersion unproved. FINAL auxiliary n2 literal min-rank bounded independent full donor domains at true distinct high nodes, no expanding invisible-column use. Independent math scope PASS, no universal/Lean.
+
+### 0563 — LANDMARK FINAL all-p gcd-free binary-square extreme compact x∈(4,8) under actual binary/retained W gates, H1 deep-low hyperplane strata and high+low motions, H3 joint incoming MDS; stronger aggregate defect-bundle rank. Independent scope audits PASS, earlier recursive x>8 remains, endpoints/odd lower x separate.

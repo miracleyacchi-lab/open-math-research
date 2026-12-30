@@ -1,3 +1,3 @@
-# Checkpoint 0562
+# Checkpoint 0563
 
-### 0562 — PARTIAL exterior-free pure binary actual vector-field obstruction yields one genuine repair direction (defect≤κ−1), correlated iteration immersion unproved. FINAL auxiliary n2 literal min-rank bounded independent full donor domains at true distinct high nodes, no expanding invisible-column use. Independent math scope PASS, no universal/Lean.
+### 0563 — LANDMARK FINAL all-p gcd-free binary-square extreme compact x∈(4,8) under actual binary/retained W gates, H1 deep-low hyperplane strata and high+low motions, H3 joint incoming MDS; stronger aggregate defect-bundle rank. Independent scope audits PASS, earlier recursive x>8 remains, endpoints/odd lower x separate.
