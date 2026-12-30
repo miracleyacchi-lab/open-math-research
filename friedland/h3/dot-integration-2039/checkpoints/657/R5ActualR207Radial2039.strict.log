@@ -1,0 +1,46 @@
+R5ActualR207Radial2039.lean:19:41: error: unexpected token '('; expected ':=', 'where' or '|'
+R5ActualR207Radial2039.lean:19:15: error: don't know how to synthesize implicit argument `out`
+  @ActualMarkData2039 13 ?m.3 ?m.4 ?m.5 ?m.6 ?m.7
+context:
+⊢ ℕ
+
+Note: Because this declaration's type has been explicitly provided, all parameter types and holes (e.g., `_`) in its header are resolved before its body is processed; information from the declaration body cannot be used to infer what these values should be
+R5ActualR207Radial2039.lean:19:15: error: don't know how to synthesize implicit argument `W0`
+  @ActualMarkData2039 13 ?m.3 ?m.4 ?m.5 ?m.6 ?m.7
+context:
+⊢ ℕ
+
+Note: Because this declaration's type has been explicitly provided, all parameter types and holes (e.g., `_`) in its header are resolved before its body is processed; information from the declaration body cannot be used to infer what these values should be
+R5ActualR207Radial2039.lean:19:15: error: don't know how to synthesize implicit argument `n0`
+  @ActualMarkData2039 13 ?m.3 ?m.4 ?m.5 ?m.6 ?m.7
+context:
+⊢ ℕ
+
+Note: Because this declaration's type has been explicitly provided, all parameter types and holes (e.g., `_`) in its header are resolved before its body is processed; information from the declaration body cannot be used to infer what these values should be
+R5ActualR207Radial2039.lean:19:15: error: don't know how to synthesize implicit argument `r`
+  @ActualMarkData2039 13 ?m.3 ?m.4 ?m.5 ?m.6 ?m.7
+context:
+⊢ ℕ
+
+Note: Because this declaration's type has been explicitly provided, all parameter types and holes (e.g., `_`) in its header are resolved before its body is processed; information from the declaration body cannot be used to infer what these values should be
+R5ActualR207Radial2039.lean:19:15: error: don't know how to synthesize implicit argument `b`
+  @ActualMarkData2039 13 ?m.3 ?m.4 ?m.5 ?m.6 ?m.7
+context:
+⊢ ℕ
+
+Note: Because this declaration's type has been explicitly provided, all parameter types and holes (e.g., `_`) in its header are resolved before its body is processed; information from the declaration body cannot be used to infer what these values should be
+R5ActualR207Radial2039.lean:38:4: error(lean.unknownIdentifier): Unknown identifier `markData.selectedRadial`
+R5ActualR207Radial2039.lean:47:25: error(lean.unknownIdentifier): Unknown identifier `markData.selectedRadial`
+R5ActualR207Radial2039.lean:59:34: error(lean.unknownIdentifier): Unknown identifier `markData.selectedRadial`
+R5ActualR207Radial2039.lean:81:35: error: Application type mismatch: The argument
+  hz
+has type
+  ↑(rawF (↑i) j) + ↑(R5Packedr207_radialRREF2039.data.rem[↑i]! / 1000003 ^ (66 + ↑j)) = 0
+but is expected to have type
+  ↑(rawF (↑i) j) + ↑(R5Packedr207_radialRREF2039.data.rem[↑i]! / 1000003 ^ (66 + ↑j) % 1000003) = 0
+in the application
+  eq_neg_of_add_eq_zero_left hz
+R5ActualR207Radial2039.lean:90:17: error(lean.unknownIdentifier): Unknown identifier `markData.radialChartFromRREF`
+R5ActualR207Radial2039.lean:91:21: error(lean.unknownIdentifier): Unknown identifier `radialChart.W`
+R5ActualR207Radial2039.lean:91:46: error(lean.unknownIdentifier): Unknown identifier `markData.radialChartFromRREF_W`
+'FACombo.R5.R5ActualR2072039.radialW_eq' depends on axioms: [propext, sorryAx, Quot.sound]
