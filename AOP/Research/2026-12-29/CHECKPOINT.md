@@ -1,3 +1,3 @@
-# Checkpoint 0666
+# Checkpoint 0667
 
-### 0666 — Actual several arbitrary growing physical selected axes with multiple partial halo copies, exact modular quota and physical transfer, ratio1≤x/M≤2−ε (optional ≤2 under retained inner bridge). Explicit endpoint/resource gates; no all-product tuning or full AOP.
+### 0667 — LANDMARK positive-mass actual subproduct reservoir all ranks, including diffuse D comparable/larger b irrespective of other macro axes. Separate exact first-layer flow (NO global rank, mandatory correction), higher-hidden arithmetic flow (geometry pending), V12 candidate cutoff compiler. No whole AOP.

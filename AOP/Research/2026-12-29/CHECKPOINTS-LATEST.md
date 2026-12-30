@@ -456,3 +456,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0665 5ad6d18bb118a3a07c189266093a3fef5be5a3cb 16/16 exact; 0666
 ### 0666 — Actual several arbitrary growing physical selected axes with multiple partial halo copies, exact modular quota and physical transfer, ratio1≤x/M≤2−ε (optional ≤2 under retained inner bridge). Explicit endpoint/resource gates; no all-product tuning or full AOP.
+
+- 0666 c99ac1fc8465c17f8774d3e1522c1fa6743f50b7 16/16 exact; 0667
+### 0667 — LANDMARK positive-mass actual subproduct reservoir all ranks, including diffuse D comparable/larger b irrespective of other macro axes. Separate exact first-layer flow (NO global rank, mandatory correction), higher-hidden arithmetic flow (geometry pending), V12 candidate cutoff compiler. No whole AOP.
