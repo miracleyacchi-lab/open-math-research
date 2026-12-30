@@ -1,0 +1,3 @@
+import QRActualTerminalAmbientRawGuard2039
+#check @RectangularH3.PaperPencil.qrActualTerminalAmbientRawGuard2039
+#print axioms RectangularH3.PaperPencil.qrActualTerminalAmbientRawGuard2039
