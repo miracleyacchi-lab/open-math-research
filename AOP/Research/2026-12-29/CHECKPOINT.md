@@ -1,3 +1,3 @@
-# Checkpoint 0716
+# Checkpoint 0717
 
-### 0716 — Wider H>0 high-only actual append under partition/K1 and t≤P−2, separate primary and weak secondary packet offsets; conditional protected non-extreme multi-defect gains min(e,D) under actual ordinary-image dimension gate, local-kernel Rado, single-grid widths. No finite mixed wider append closure or extreme/A2 multi.
+### 0717 — True 2D inactive A paired donor with odd quotient, W=8 physical pure section and exact cycle grouping: capacity K distinct single-label donor relations, no moving endpoint closure yet. V22 candidate compiler, no global numerical cutoff.

@@ -606,3 +606,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0715 1dee4a605229e98ec33e249b53b31c2be99bf9c5 18/18 exact; 0716
 ### 0716 — Wider H>0 high-only actual append under partition/K1 and t≤P−2, separate primary and weak secondary packet offsets; conditional protected non-extreme multi-defect gains min(e,D) under actual ordinary-image dimension gate, local-kernel Rado, single-grid widths. No finite mixed wider append closure or extreme/A2 multi.
+
+- 0716 5a24041fc3656c8c4f5d6a36d86d90d1fdb5d30e 18/18 exact; 0717
+### 0717 — True 2D inactive A paired donor with odd quotient, W=8 physical pure section and exact cycle grouping: capacity K distinct single-label donor relations, no moving endpoint closure yet. V22 candidate compiler, no global numerical cutoff.
