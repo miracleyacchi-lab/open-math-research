@@ -80,3 +80,8 @@ All ranks of (2,a,b,c) when 162≤a≤b≤c≤ab/2, true reduced-core osculating
 ### 0572 — min3 ratio-two remaining small-v endpoint and P2 odd scalar rank
 All true critical ranks in explicit high strip B≥1000,3≤2B−C≤B/100 (v≤4 direct actual normals plus 0568 v≥5). P2 odd/dummy genuine local paired projection and L1 complete/punctured maximal rank, global normalized signs remain separately. No universal AOP or Lean.
 
+
+- 0572 2a0072bdcd332b7fdd2dd861c587624c8be03467 18/18 exact; 0573 
+### 0573 — actual S=0 all-low hub lower under exact finite LL maxflow
+Literal two-integer gate x,y and complete bipartite integral cell capacity2, private affine isolation, true LL rank incl same-orientation pairs. Actual lower all sufficiently large dimensions under stated fixed-core hypotheses and gate (1)(2). Feasibility remains to prove; no upper, universal AOP or Lean.
+
