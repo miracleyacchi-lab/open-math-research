@@ -1,0 +1,22 @@
+RectangularH3.FA2039S.same_group_ratio_limit2039 : ∀ (G α₁ α₂ β₁ β₂ A B : ℕ) (x y : ℂ),
+  β₁ ≠ β₂ →
+    A + min β₁ β₂ ≤ B + min α₁ α₂ →
+      Filter.Tendsto (fun t => t ^ B / t ^ A * ((t ^ (G + α₁) * x - t ^ (G + α₂) * y) / (t ^ (G + β₁) - t ^ (G + β₂))))
+        (nhdsWithin 0 {0}ᶜ)
+        (nhds
+          (0 ^ (B + min α₁ α₂ - (A + min β₁ β₂)) *
+            (RectangularH3.FA2039S.normDiff α₁ α₂ x y 0 / RectangularH3.FA2039S.normDiff β₁ β₂ 1 1 0)))
+@RectangularH3.FA2039S.cross_group_ratio_limit2039 : ∀ {G : ℕ},
+  0 < G →
+    ∀ (α₁ α₂ β₁ β₂ A B : ℕ) (x y c₁ c₂ : ℂ),
+      c₁ ≠ c₂ →
+        A < B + G + min α₁ α₂ →
+          Filter.Tendsto
+            (fun t =>
+              t ^ B / t ^ A * ((t ^ (G + α₁) * x - t ^ (G + α₂) * y) / RectangularH3.FA2039S.crossDen G β₁ β₂ c₁ c₂ t))
+            (nhdsWithin 0 {0}ᶜ) (nhds 0)
+RectangularH3.FA2039S.same_group_slopes_separate2039 : ∀ (G β₁ β₂ : ℕ),
+  β₁ ≠ β₂ → ∀ᶠ (t : ℂ) in nhdsWithin 0 {0}ᶜ, t ^ (G + β₁) ≠ t ^ (G + β₂)
+'RectangularH3.FA2039S.same_group_ratio_limit2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.cross_group_ratio_limit2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.same_group_slopes_separate2039' depends on axioms: [propext, Classical.choice, Quot.sound]

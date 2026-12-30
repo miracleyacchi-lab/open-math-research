@@ -1,0 +1,7 @@
+import FAV24Monomial2039
+#check @RectangularH3.FA2039S.same_group_ratio_limit2039
+#check @RectangularH3.FA2039S.cross_group_ratio_limit2039
+#check @RectangularH3.FA2039S.same_group_slopes_separate2039
+#print axioms RectangularH3.FA2039S.same_group_ratio_limit2039
+#print axioms RectangularH3.FA2039S.cross_group_ratio_limit2039
+#print axioms RectangularH3.FA2039S.same_group_slopes_separate2039
