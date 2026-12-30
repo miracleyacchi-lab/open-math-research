@@ -1,0 +1,23 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o QRLayoutClassCoverageV2_2039Type.olean QRLayoutClassCoverageV2_2039Type.lean
+@qrLayoutCoverByClasses2039 : ∀ {a b r k u : ℕ} (L : QRLayout2039 a b r k u) {T : Type u_1} [DecidableEq T]
+  (classOf : QRBlock k u → T) (shape : T → QRBlockShape2039) (count : T → ℕ),
+  (∀ (i : QRBlock k u), qrBlockShape2039 L i = shape (classOf i)) →
+    (∀ (i : QRBlock k u), 0 < count (classOf i)) →
+      (∀ (i j : QRBlock k u), i ≠ j → classOf i = classOf j → 2 ≤ count (classOf i)) →
+        ∀ (bank : List QRRawPairKey2039),
+          (∀ (t : T), 0 < count t → { a := a, k := k, src := shape t, dst := shape t, same := true } ∈ bank) →
+            (∀ (s t : T),
+                0 < count s →
+                  0 < count t →
+                    s ≠ t ∨ 2 ≤ count s → { a := a, k := k, src := shape s, dst := shape t, same := false } ∈ bank) →
+              ∀ (i j : QRBlock k u), qrLayoutPairKey2039 L i j ∈ bank
+'RectangularH3.FAOriginalQR2039.qrLayoutCoverByClasses2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+@qrTableClassPresent2039 : ∀ {k u : ℕ} (x y : ℕ),
+  u = x + y → ∀ (i : QRBlock k u), 0 < qrTableCount2039 k x y (qrTableClass2039 x i)
+'RectangularH3.FAOriginalQR2039.qrTableClassPresent2039' depends on axioms: [propext, Quot.sound]
+@qrTableClassTwo2039 : ∀ {k u : ℕ} (x y : ℕ),
+  u = x + y →
+    ∀ (i j : QRBlock k u),
+      i ≠ j → qrTableClass2039 x i = qrTableClass2039 x j → 2 ≤ qrTableCount2039 k x y (qrTableClass2039 x i)
+'RectangularH3.FAOriginalQR2039.qrTableClassTwo2039' depends on axioms: [propext, Quot.sound]
+monitored_exit=0 elapsed_s=1.803 peak_rss_kib=2066584 proc_sample_kib=2053220 rusage_peak_kib=2066584 user_s=1.209 system_s=0.572
