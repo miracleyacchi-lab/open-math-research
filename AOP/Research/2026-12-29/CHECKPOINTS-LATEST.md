@@ -315,3 +315,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0327 9159c14684d5831ec27e2f0469a3988c710516de 34/34 verified after transient readback retry no new commit. 0328 variable cluster independent, root smallΔ binary and strong weighted link half support.
 
 - 0328 2f51a4ebde6606237db9ba887806e260e6171ccd 30/30 final variable and root weighted half support. 0329 new geometry/relay candidates custody only.
+
+- 0329 5609f32b61a5fe808072725955eebc4fb1b67a75 28/28 geometry candidate custody. 0330 root A2 mixed, Farey interval, outside coordinate, higher residue candidates.

@@ -1,2 +1,2 @@
-# Checkpoint 0329
-New geometric proof candidates preserved only, exact dependencies and unresolved rank/gates not promoted. Prior accepted original mixed noninteger theorem unchanged. No full AOP/Lean; H3 paused.
+# Checkpoint 0330
+Root mathematical PASS Farey interval arithmetic, physical A2 mixed/conditional vector pair and outside coordinate owner. Higher residue and other candidate manuscripts preserved, no unrestricted AOP/Lean; H3 paused.

@@ -1,0 +1,41 @@
+# Actual multiple-label kernel repair for small n by balanced cyclic interval counts
+
+This supplements AOP-Certificate-General-H-WeightedLinks-FreeOwnerPolynomial-AllSigns.md in the remaining n<t case. It works for the same genuine designated-owner H polynomial graph, now through the full physical half support (AOP-Certificate-General-H-FullHalfSupport-InterpolatingDigitWeights.md). Unlike the consecutive circular Fourier packet, it permits arbitrary chosen independent owner-coker monomials under an exact residue-count capacity. The case gcd(n,H)=1 has no residue restriction.
+
+## Exact statement
+
+Use one actual owner, M,w,C,n,m,P,Q,e,H,h=H−C as in the genuine weighted graph. Assume C<H≤M/2−1, P=(M−1)n−H≥1, m≥2. Let d=m−1, α=Q−1, t0=h+e>0, t=min(h,t0). We address n<t (hence n<H); the earlier proof covers n≥t. Put s=α−d, so s n=dH+t0. Let g=gcd(n,H); in particular g divides t0. Assume
+   d≥n(t0+1).
+Take any actual graph with A_g coprime to Pτ and all link weights nonzero, so its true owner residual T0 has dimension n+C and coker dimension h. Suppose there are t distinct monomial exponents r in [0,H−1] whose classes are independent in that actual owner coker and of which at most t0/g belong to each residue class mod g. Then the actual mixed system has exact expected rank min(Mnm,Mnm+e).
+
+If g=1 the last condition is automatic: the monomials 1,x,...,x^{H−1} span modulo Pτ and hence their coker classes span h, so one can choose t independent. This gives genuine small-n all-sign repair for gcd(n,H)=1 and the displayed d gate. No balanced-basis claim for g>1 without checking the condition.
+
+## 1. Construct exact cyclic interval multiplicities
+
+Choose integers e_r≥0 for r∈Z/H such that each targeted exponent r has e_r≥1 and Σ_{r≡i mod g}e_r=t0/g for every i. This is possible by the assumed target capacity, assigning remaining excess units anywhere within their respective residue classes. Thus Σ e_r=t0. We seek nonnegative integral start counts u_r such that the length-n cyclic interval starting at r is used u_r times and total coverage at row r is
+   c_r=Σ_{a=0}^{n−1}u_{r−a}=d+e_r.
+The difference equation is u_r−u_{r−n}=e_r−e_{r−1}. On each cycle of step n modulo H, the right side sums to zero: it equals the e sum in that mod-g class minus the previous class's equal e sum. Therefore integral solutions exist on each cycle up to adding a constant. Choose its additive constant so the minimum u on every cycle is 1. The difference between largest and smallest such partial sums is at most t0, because along any path the absolute upward increment total is bounded by the sum of the nonnegative e_r (and similarly downward by e_{r−1}). Thus 1≤u_r≤t0+1 for this first solution.
+
+Its coverage differs from desired d+e_r by one constant K, since all consecutive differences agree. Because coverage≤n(t0+1)≤d, K≤0. Sum over all H rows to obtain
+   H K=n(Σ u_r−s),
+where s is integer by the literal fiber count. Dividing by g and using coprimality H/g,n/g shows K is divisible by n/g. Adding 1 to every u_r in any one mod-g class increases every coverage by exactly n/g (a length-n interval contains n/g integers in each residue class). Add the nonnegative integer −K/(n/g) to all u in one such class. The resulting counts are ≥1 and give exactly desired c_r=d+e_r. Summing coverage now yields Σ u_r=s. Hence this is a genuine set of s cyclic starts (with repetition), not a fractional count.
+
+## 2. Actual private quotient and common full-row shared packets
+
+Fix the old radial graph and actual owner with B label b0, complementary B' of dimension d. Put d true private A-fiber labels at distinct basis b_i of B' using E_H−β E_0, with β>0 to be selected arbitrarily large. This time ALL binomials have the same β. That does not affect independence: each is in its own B' coordinate slot, each polynomial multiplication is injective on A. As before endpoints differ in one physical digit, so every label is actual pure. Normalize A columns by the nonzero weighted-link scalars g_s^{-1}. Their rank dn quotient gives ⊕_i C[x]/(x^H−β).
+
+For each of the s starts c_j∈[0,H−1] assigned above choose true W label E_{c_j} and actual B' vector b_j. Take all b_j in full-spark position, e.g. columns (1,ξ_j,...,ξ_j^{d−1}) with distinct ξ_j; any d distinct such vectors are independent, and all b_j are nonzero. Since n<H, every shared label contributes exactly one A column to each of its n consecutive cyclic residues, never twice to a given residue. The physical column x^a, 0≤a<n, is x^{c_j+a}; in the private quotient this becomes β^{k} x^r with r=(c_j+a) mod H and k=floor((c_j+a)/H)∈{0,1}. Normalize it further by β^{−k}. Now the transformed column is exactly b_j in the d-dimensional row block of residue r, and no other residue. At each residue there are c_r=d+e_r distinct labels (even starts may repeat, but b_j are indexed distinctly). Their b_j span all d rows with kernel dimension e_r by full spark. Thus the whole private quotient is full, total residual kernel dimension Σ e_r=t0 after restoring the independent private columns.
+
+Every residue r has at least one NONWRAPPED column among its contributions, because u_r≥1 allows a start exactly r and its a=0 column. At each targeted residue e_r≥1, choose any such nonwrapped column and a relation within that residue whose coefficient at this column is nonzero. This exists even explicitly: any d other columns there form a basis, so express the chosen b_j in that basis and take its difference. Fix one such relation per targeted residue, with coefficients independent of β in our additionally normalized columns. They are independent relations (disjoint shared column support by distinct residue). Undo the private quotient by the unique compensation in the independent private columns; this gives actual packet kernel vectors for every choice of β. The compensations need not be independent of β and do not need to be computed.
+
+## 3. A single simultaneous physical motion with the required coker gain
+
+Move every shared B label b_j to b_j+η θ_j b0, leaving all private fibers and old owner marks fixed. Here θ_j are chosen scalars, η one genuine shared deformation parameter. For a selected residue-r relation, the resulting first derivative in the owner slot is precisely
+   x^r A_r(θ)+β^{-1}x^{r+H} B_r(θ),
+where A_r is the sum of its relation coefficients times θ_j over nonwrapped columns, and B_r the same over wrapped columns. This follows from the exact actual column normalization above; private compensations have zero derivative because those labels do not move. Each A_r is a nonzero linear form, because our chosen nonwrapped column has nonzero coefficient and distinct fibers occur at most once in this residue. Choose θ off the finitely many hyperplanes A_r=0.
+
+After quotienting by the fixed genuine owner residual T0, as β→∞ these t derivative vectors tend to the independent monomial classes [x^r] times nonzero A_r(θ). Therefore some t×t minor has nonzero limit. Choose one finite positive β sufficiently large with that same minor nonzero. At this actual specialization the packet still has rank full in B' and the selected t genuine kernel relations still hold (row normalization valid for every nonzero β). There is no claim that a private compensation or the full matrix has finite limit; only the induced actual derivatives, whose formula was exact for each finite β, are used in the limit.
+
+The complete projected initial system has coker h in the owner slot and kernel t0 in B', so this genuine simultaneous B-label motion has induced kernel→coker rank ≥t. The rank-block nonzero-minor argument yields a rank gain at least t for some η≠0. When e<0 this exhausts the remaining kernel; when e≥0 it fills the remaining coker. Restore old radial directions for exact expected rank.
+
+This proof uses only actual W coordinate labels, physical B-only motions, weighted physical graph links, and exact count equations. It does not use separate independent rank-opens as a relative rank substitute. The balance and d conditions are explicit sufficient hypotheses. The same argument can be consumed inside the outside-coordinate mixed reduction if its reduced H_0 state meets these hypotheses. No assertion of all residues g>1, small d, arbitrary odd cores or general pure global closure. No numerical sweep or Lean claim.
