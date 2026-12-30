@@ -337,3 +337,6 @@ Four-factor d>=40,a>=162,c up to original balance ab−a−b+2: every j=0 or >=4
 
 ### 0650 — Isolated own residual divisor owner remainder packet
 Actual h=qn+r with r|q and h<=e+1, expected min(qk,he) under common prior killed A directions. Genuine grouped Cauchy completion. Nondivisor remainders and global coupling remain. No Lean.
+
+### 0651 — Extreme D4 exact allocation and smaller n1 direct-half gate
+Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8×15, independently validated, old true geometry applies. Exact n1 finite gate eliminates prior sqrt estimates. V8 candidate compiler not numeric B promotion. No Lean.
