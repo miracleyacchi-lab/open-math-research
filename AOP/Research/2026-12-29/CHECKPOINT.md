@@ -1,4 +1,4 @@
-# Checkpoint 0600
+# Checkpoint 0601
 
-### 0600 — Lone binary min4 all third aspects
-Mathematical classification (2,4,b,c), 4<=b<=c, including correct unbalanced dimension; lower-dimensional sources pinned; bounded 126 formats, sole extra physical GF1009 rank121/121. Together with 0599 min5/6 and 0592 min3 high strip; no universal AOP or Lean claim.
+### 0601 — Exact arbitrary-width mixed motif reduction and width4 unconditional
+All p>=k, arbitrary q, reduces to 2k bounded universal physical motifs, final residues exactly handled by P+Lc+Lr and triple intersection. Eight width4 motifs independently replayed. k>=5 conditional, core and cross obligations remain until proved. No Lean.
