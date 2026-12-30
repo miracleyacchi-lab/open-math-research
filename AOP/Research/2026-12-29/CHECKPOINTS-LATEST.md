@@ -579,3 +579,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0706 06ad563f767b8847a9dc58fc641ce19fd1bf2903 18/18 exact; 0707
 ### 0707 — Full moving local odd-advance/odd-m/odd-s explicit fourth parity and special quadruple relay with mandatory +1 count correction; genuine (2,2,a,b,c) all ranks eventually strict product band c≤(1−ε)ab via actual pure matching and true residual conormal repair. No c≥ab or nonperfect ext/full AOP.
+
+- 0707 b71cda519443311e57505784a27a18b7dcc36223 20/20 exact; 0708
+### 0708 — Scoped n1 multi-extra genuine shared-constant arrow pooling and actual q-root peel: adjacent multiples and exact eligible nonmultiples now s≤d/2 for d≥40,a≥162; compact exact floor correlation and V20 candidate compiler. No tiny-rounding or universal theorem, no numerical B acceptance, no Lean.
