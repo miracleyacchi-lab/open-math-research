@@ -1,0 +1,41 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o QROriginalOwnedCoreV5_2039Type.olean QROriginalOwnedCoreV5_2039Type.lean
+RectangularH3.PaperPencil.qrRawIndexIdentity2039 (a b r : ℕ) (O : Type) : QRRawS2039 a b r O = HighS2135 a b r O
+RectangularH3.PaperPencil.qrRawPolynomialIdentity2039 (a b r : ℕ) (O : Type) : QRRawP2039 a b r O = HighP2135 a b r O
+RectangularH3.PaperPencil.qrOwnerPoly_nativeIdentity2039 {a b r : ℕ} {K O : Type} (mark : K → Fin r) (i : K)
+  (dx : Fin a → ℂ) (dy : Fin b → ℂ) (t : Fin a × Fin b) :
+  qrOwnerPoly2039 mark i dx dy t =
+    (have this := high_true_arm_alias2227 mark (fun x x_1 => dy) (fun x => dx) (Sum.inl (i, ())) t;
+      this) +
+      have this := high_true_arm_alias2227 mark (fun x x_1 => dy) (fun x => dx) (Sum.inr (Sum.inl ((), i))) t;
+      this
+RectangularH3.PaperPencil.qrSharedPoly_nativeIdentity2039 {a b r : ℕ} {K O : Type} (mark : K → Fin r) (i j : K)
+  (t : Fin a × Fin b) :
+  qrSharedPoly2039 mark i j t =
+    have this := high_true_arm_alias2227 mark (fun x x_1 => 0) (fun x => 0) (Sum.inr (Sum.inr (i, j))) t;
+    this
+RectangularH3.PaperPencil.qrOwnerPoly_eval2039 {a b r : ℕ} {K O : Type} (mark : K → Fin r) (i : K) (dx : Fin a → ℂ)
+  (dy : Fin b → ℂ) (u : QRRawS2039 a b r O → ℂ) (t : Fin a × Fin b) :
+  (eval u) (qrOwnerPoly2039 mark i dx dy t) =
+    paperRawX1716 u (mark i) t.1 * dy t.2 + dx t.1 * paperRawY1716 u (mark i) t.2
+RectangularH3.PaperPencil.qrSharedPoly_eval2039 {a b r : ℕ} {K O : Type} (mark : K → Fin r) (i j : K)
+  (u : QRRawS2039 a b r O → ℂ) (t : Fin a × Fin b) :
+  (eval u) (qrSharedPoly2039 mark i j t) = paperRawX1716 u (mark i) t.1 * paperRawY1716 u (mark j) t.2
+RectangularH3.PaperPencil.qrOwnerPoly_ann2039 {a b r : ℕ} {K O : Type} (mark : K → Fin r) (i : K) (dx : Fin a → ℂ)
+  (dy : Fin b → ℂ) (u : QRRawS2039 a b r O → ℂ) (z : Fin a × Fin b → ℂ) (hz : z ∈ paperRawPairK1716 u (mark i)) :
+  ∑ t, (eval u) (qrOwnerPoly2039 mark i dx dy t) * z t = 0
+RectangularH3.PaperPencil.qrSharedPoly_ann_first2039 {a b r : ℕ} {K O : Type} (mark : K → Fin r) (i j : K)
+  (u : QRRawS2039 a b r O → ℂ) (z : Fin a × Fin b → ℂ) (hz : z ∈ paperRawPairK1716 u (mark i)) :
+  ∑ t, (eval u) (qrSharedPoly2039 mark i j t) * z t = 0
+RectangularH3.PaperPencil.qrSharedPoly_ann_second2039 {a b r : ℕ} {K O : Type} (mark : K → Fin r) (i j : K)
+  (u : QRRawS2039 a b r O → ℂ) (z : Fin a × Fin b → ℂ) (hz : z ∈ paperRawPairK1716 u (mark j)) :
+  ∑ t, (eval u) (qrSharedPoly2039 mark i j t) * z t = 0
+'RectangularH3.PaperPencil.qrRawIndexIdentity2039' does not depend on any axioms
+'RectangularH3.PaperPencil.qrRawPolynomialIdentity2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.PaperPencil.qrOwnerPoly_nativeIdentity2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.PaperPencil.qrSharedPoly_nativeIdentity2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.PaperPencil.qrOwnerPoly_eval2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.PaperPencil.qrSharedPoly_eval2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.PaperPencil.qrOwnerPoly_ann2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.PaperPencil.qrSharedPoly_ann_first2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.PaperPencil.qrSharedPoly_ann_second2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=0 elapsed_s=3.008 peak_rss_kib=3507796 proc_sample_kib=3493872 rusage_peak_kib=3507796 user_s=1.959 system_s=0.878
