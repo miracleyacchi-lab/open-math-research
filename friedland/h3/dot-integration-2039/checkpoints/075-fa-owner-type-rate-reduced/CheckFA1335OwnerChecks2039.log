@@ -1,0 +1,22 @@
+sourceOwner : ∀ (p : Fin ntr), owner (source p) = owner (evalMark p)
+complementSame : ∀ (p : Fin ntr) (i : Fin b), src p i = true → owner (basis p i) = owner (evalMark p)
+complementNext : ∀ (p : Fin ntr) (i : Fin b), src p i = false → owner (basis p i) = next (owner (evalMark p))
+slopesDistinct : ∀ (j u : Fin r), j ≠ u → group j = group u → beta j ≠ beta u
+velocitiesDistinct : ∀ (j u : Fin r), j ≠ u → group j = group u → alpha j ≠ alpha u
+sourceNotEval : ∀ (p : Fin ntr), source p ≠ evalMark p
+sgnNonzero : ∀ (p : Fin ntr), sgn p ≠ 0
+l_q0 : ∀ (p : Fin ntr), l (q0 p) = source p
+u_q0 : ∀ (p : Fin ntr), u (q0 p) = evalMark p
+l_qs : ∀ (p : Fin ntr) (i : Fin b), src p i = true → l (qs p i) = basis p i
+u_qs : ∀ (p : Fin ntr) (i : Fin b), src p i = true → u (qs p i) = evalMark p
+'RectangularH3.FAActual13352039.sourceOwner' depends on axioms: [propext]
+'RectangularH3.FAActual13352039.complementSame' depends on axioms: [propext]
+'RectangularH3.FAActual13352039.complementNext' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.slopesDistinct' depends on axioms: [propext]
+'RectangularH3.FAActual13352039.velocitiesDistinct' depends on axioms: [propext]
+'RectangularH3.FAActual13352039.sourceNotEval' depends on axioms: [propext]
+'RectangularH3.FAActual13352039.sgnNonzero' does not depend on any axioms
+'RectangularH3.FAActual13352039.l_q0' depends on axioms: [propext]
+'RectangularH3.FAActual13352039.u_q0' depends on axioms: [propext]
+'RectangularH3.FAActual13352039.l_qs' depends on axioms: [propext]
+'RectangularH3.FAActual13352039.u_qs' depends on axioms: [propext]
