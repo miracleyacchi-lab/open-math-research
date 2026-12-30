@@ -1,3 +1,2 @@
-# Checkpoint 0553
-
-### 0553 — LANDMARK FINAL n1 bounded negative half s≥g=P,d0=z−h≥0 actual true floor, genuine degree-zero N direct tied moment elimination and transverse dedicated/free literal line incidence. Includes v0/all displayed Δ, s=g−1 and z<h separate. Independent scope audit PASS, no universal/Lean.
+# Checkpoint 0554
+Full prior ledgers immutable at 0553 e7e01fb4e9a70687d01290eeb7c4e6a62c7e27a9. Live summaries compacted before blob size risk, no prior proof lost or status change.
