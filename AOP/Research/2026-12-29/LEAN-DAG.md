@@ -247,3 +247,6 @@ Actual core ambient M, projective C+1,C>=2, literal p+q=M−2 and P,Q>=C+1, min 
 
 ### 0619 — Actual ternary selected axis one-high two-low cube transfer
 For (3,a,b,c), 162<=a<=b<=c<=ab/2, exact adjacent ranks p≡1 mod3 using actual opposite-low cube relation, full incidence and shared rank opens, balanced 3-core prior. General exact gate. p≡2 mod3 still pending standalone proof. No Lean.
+
+### 0620 — LANDMARK actual ternary four-factor all ranks in large balanced core; conditional lowP S0 lower
+Both adjacent criticals (3,a,b,c),162<=a<=b<=c<=ab/2: j0 direct, 0619 j1 opposite-low, j2 opposite-HIGH true cube, hence all ranks in this region. Separate low-P S0 lower if actual whole-cell allocation and private capacity gates. No universal AOP or Lean.

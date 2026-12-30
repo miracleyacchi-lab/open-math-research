@@ -1,0 +1,51 @@
+# Ternary chosen axis, two highs and one low: genuine cross-high cube transfers and all remainders in the explicit core region
+
+Status: new independent mathematical audit requested. This is a separate exact allocation using the actual cube lemmas (not an inference from one-high/two-low closure). Depends on §§1–3 of AOP-AllFactors-TernarySelectedAxis-OneHighTwoLow-CrossCube-ActualTransfer.md, which are presently under audit. Together both manuscripts prove both adjacent critical ranks, hence all ranks, for (3,a,b,c), 162≤a≤b≤c≤ab/2, once audited. No global AOP, no Lean.
+
+## 1. Setup and actual gates
+
+Let Y=P(A)×P(B)×P(C), N=abc, L=a+b+c−3, S=L+1. For selected vector dimension three, put h=k+1 own marks in each of H1,H2 and k own marks in low L0. Then p=3k+2 actual full marks. Define
+ e=N−p−kL, κ=L−e.
+Assume 0≤e≤L, ordinary true core h pure tangents independent, k≥b+c−1, k−1≥L, and the genuine reduced core (a−1,b−1,c−1) fills at k−1 actual generic pure tangents. These assumptions give both uniform conormal properties of the first manuscript §1 for k own and for h own marks (for the latter k replaced by h, reduced fill monotone).
+
+Set d=min(2κ,e) and choose integers d1,d2 with 0≤di≤κ, d1+d2=d. Require the literal label and pivot counts
+ 2di+d_other≤h, 2k+1−2d_other≥κ
+for i=1,2. We verify them without circularity in §5. In this setup a high slice has hS+(2k+1)=N+κ formal columns, low has kS+2h=N−e. If e=0, all grouped slices already fill (generic own h direct and enough true simple marks); if κ=0, all grouped columns independent. Otherwise proceed below.
+
+## 2. Actual parameter space: cross-HIGH midpoint ownership
+
+For each source H_i, choose d_i disjoint triples (p_j,q_j,z_j) from the genuine product diagonal curve family of the first manuscript §3. Endpoints p_j,q_j are own full marks in H_i, but z_j=Γ_j(1) is an own full mark of the OTHER HIGH H_{3−i}. No z_j is an own low mark. Reserve distinct physical labels for every triple and no overlaps. In H_i, the allocated own marks are the 2d_i source endpoints and d_{other} incoming midpoints, hence the exact first count in §1. All unallocated marks in the two high groups and all k low marks are independent generic pure points.
+
+The full parameter space (independent curve parameters and independent individual marks) is irreducible. Each high group's own marks have jointly generic marginal distribution: within an outgoing triple the endpoint pair is freely generic; within an incoming triple only its midpoint is one mark, whose marginal freely dominates Y; distinct triples are independent. Low own marks are generic and independent of all triples. One must not assert that the own data of both highs are mutually generic with respect to each other; we do not.
+
+## 3. Actual full bases in both high slices
+
+Fix H_i. Condition its true own h marks, which are jointly generic and have direct full tangent sum T_H of dimension hS. It has the required irreducibility, injective irreducible quadratic and coprime cubic conormal properties at each incoming own midpoint, by §1 and the first manuscript's proof. Each of its d_i outgoing midpoint z_j lies in the literal T_{p_j}+T_{q_j}⊂T_H, since opposite cube stars span the cube. Omit these d_i incoming simple labels, and also omit κ−d_i ordinary incoming simple labels (those not endpoints of the other-source triples). There are enough such labels: among 2k+1 incoming labels, d_i are outgoing midpoints and 2d_other are incoming endpoints from other-source triples, so the required inequality is precisely 2k+1−2d_other≥κ.
+
+Use every incoming endpoint pair p,q of the other-source triples in the basis. In H_i their midpoint z is a genuine own mark. Conditional on all own data, these pairs range independently in the actual irreducible relative product-line family through each fixed z, and the first manuscript §2 proves they project independently in any current quotient of codim≥2. Thus add all these pairs sequentially to T_H, then the remaining selected ordinary incoming simple marks, which are generic independent of these data. Pure span gives independent one-by-one additions until capacity. The exact count is
+ hS+(2k+1−κ)=N.
+Thus there is a nonempty open in the actual parameter space where this specified high basis is a genuine independent basis of W, using full actual own tangents, actual pair radials, and actual ordinary radials. The high slice fills and original group kernel dimension equals κ. This argument holds separately for H1,H2 and then simultaneously by irreducibility/nonempty open intersection. No assumption of independent generic endpoint matrices conditional on both high groups.
+
+In each H_i every omitted outgoing midpoint z_j gives a literal kernel relation
+ z_j−M_j−(z_j−M_j)=0,
+where the middle term M_j is in its genuine T_{p_j}, the last term is in its genuine T_{q_j}; p_j,q_j are opposite cube endpoints, and these two own blocks are genuinely in the chosen high basis. The unique basis expression uses precisely those full blocks (up to choice of internal tangent-coordinate basis), because they already sum to z_j and the basis is independent. Outgoing relation columns for distinct triples are independent, having distinct omitted simple coordinates. Other κ−d_i kernel directions need not be repaired; only d_i are used.
+
+## 4. One low sees all cubes as external and actual physical repair
+
+The low's own k marks are independent generic, so its full tangent sum T_L has dim kS and all nonzero conormals irreducible. Every curve triple is external to the low: p_j,q_j,z_j are literal incoming simple radial labels belonging to either of the two high groups. Include also its transfer column M_j as in the first manuscript §3. Conditional on low own data, each independent curve triple gives four independent vectors p_j,q_j,z_j,M_j modulo any current span of codim≥4 containing T_L, because all the remaining conormals are still irreducible. Add these four-vectors sequentially, then the remaining individual high radial labels (generic independent actual marks). Desired total count:
+ kS+2(k+1)+d=N−e+d≤N.
+Thus in a nonempty open of the actual parameter family, the original low columns are independent and its cokernel has dimension e, with all d M_j projections independent. Intersection with both high-basis opens is nonempty. This is one shared actual data tuple.
+
+Now physically move each source endpoint p_j in the selected three-dimensional factor from its high coordinate vector toward the unique low coordinate vector, with a common scalar ε. Keep all q_j and z_j chosen-axis owner vectors and all other marked coordinates fixed. Even if another group uses a simple radial copy of p_j, that radial copy is fixed as a tangent column: the selected-axis tangent at a pure point contains p_j⊗C³, independently of chosen-axis owner location. More explicitly, choose as tangent basis the three fixed radial copies p_j⊗e_g and the L core nonradial derivatives times e_{H_i}+ε e_{L0}; this spans the actual full affine tangent for every ε. At ε=0 it is the original coordinate grouped Jacobian. Relative to an outgoing relation of H_i, only its own p_j core derivative coordinates move (its q_j and incoming z_j radial column are fixed); this changes the relation in the true low cokernel by M_j modulo its radial p_j there. No other selected source relation uses that endpoint as a nonradial own tangent component, since all triple labels are disjoint and all selected relation expressions use precisely their two designated endpoint tangents in their own source. Hence the first-order map on the direct sum of the two selected high kernel subspaces into the actual low cokernel has rank d. Standard block pivot elimination/Schur complement yields actual rank at least (2N + N−e)+d for small nonzero ε. By d=min(2κ,e) and the exact count p(L+3)=3N−e+2κ, this equals min(3N,p(L+3)), the reverse natural bound. Both lower and upper signs including perfect proved.
+
+This differs essentially from one-high/two-lows: the midpoint is deliberately owned by the opposite HIGH so the only LOW sees it as an external simple radial. Its own-high conormal needs the true §2 pair result for incoming endpoints. No same-low cube-owner transfer is being used.
+
+## 5. Explicit min162 core region and all critical remainders
+
+Take 162≤a≤b≤c≤ab/2 and T=a+b+c=L+3, x=N/T. Let p=3k+2 be either floor(3x) or ceil(3x). Then k=floor x, R=N−kT gives e=R−2 and κ=T−1−R. Adjacency with this remainder gives R/T>1/3 (or ≥2/3 for lower), and R<T, so 0≤e≤L for T≥6. Original and reduced core are balanced and all gates on true tangent rank and k from the first manuscript §5 apply unchanged: x>3T/2, k≥3T/2−1, k≥b+c−1, k−1≥L, true h independent, reduced core full at k−1 using independently accepted min161 classification (Git 7239926c0fc68b49a6cee424e31526f08dbd4a53, Checkpoints/0284/AOP-Threshold161-Complete-ThreeFactor-Classification-Independent-Audit-20261230.md).
+
+Now d=min(2κ,e)≤2L/3 (since κ+e=L); hence 2di+d_other≤2d≤4L/3 <h. Also d_other≤d≤2L/3 and κ≤L, so κ+2d_other≤7L/3 <2k+1, as k≥3T/2−1. (A stronger bound κ+2d_other≤3L/2 follows from d_other≤min(κ,e), unnecessary.) Thus both literal allocation/pivot gates hold.
+
+Remainder p≡1 mod3 is the separate one-high proof in the first manuscript, with the same explicit region. For p=3k (either adjacent critical), grouped equal k each gives rank min(3N,pT), since true core k tangents independent and 2k additional true generic pure lines per slice yield min(N,k(S+2)), simultaneous actual generic opens. Here k can be ceil x if p is the ceiling and x near an integer; k≤x+1, and N−kS=N−k(T−2)≥2x−(T−2)>0 because x>3T/2, so actual core pure independence holds. Thus remainder zero is genuine as stated.
+
+Consequently both adjacent critical ranks are exact for every format (3,a,b,c) in the explicit stated region if both manuscripts pass independent audit. Deleting whole marked tangent blocks from the lower independent configuration proves all smaller rank parameters, and adding actual marks to the upper full-span witness proves all larger ranks. If floor equals ceil the one perfect rank does both jobs. No general AOP conjecture conclusion beyond this scope; no Lean.
