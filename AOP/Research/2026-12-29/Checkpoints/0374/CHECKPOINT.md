@@ -1,0 +1,3 @@
+# Checkpoint 0374
+
+11:30 JST 0374: FINAL independent actual general-left-density low chunks and typed multibase/Rado/pure-row/seam, removes a≥2n for fixed 3≤n≤a−2,A=a−n≥2,k=ceil((n−1)/(a−n−1)),k(A−1)>2, exact continuous compact λ>max(k+1/β3,1+(k+2)/A), α<1/2 and actual stack retained. Swapping b,c extends some original α>.5, no universal. Both true criticals all sufficiently large integer widths regardless denominators. New Farey arbitrary width carry and target5 exact candidate conditional arbitrary local width audit. Four new many-high→one-low physical star candidate oral, source pending. Min3 even square donor induction candidate and literal base pending. User last11:23, H3 paused, no global proof or Lean.

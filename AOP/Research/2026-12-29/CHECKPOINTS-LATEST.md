@@ -403,3 +403,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0371 05fd2d04ec5bf956b8bb9e9669be0e67a794167f 22/22 readback. 0372 independent λ2 exact seam and neighborhood, no continuity.
 
 - 0372 da3cd2d0d7f7d3db0b33f666f848307b49591494 exact readback pending already verified before next if cell absent. 0373 independent HHLL local/companion proof, new major candidate sources.
+
+- 0373 ed20a6dd06174c6bdb7c63df44cdd546310c7fc1 24/24 readback (0372 da3cd2d0d7f7d3db0b33f666f848307b49591494 14/14 exact). 0374 final no-half-axis integer aspect proof.
