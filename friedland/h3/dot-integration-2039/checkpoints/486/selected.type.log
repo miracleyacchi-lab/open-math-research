@@ -1,0 +1,9 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4800 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 --run /workspace/scratch/2ad3bf610b58/h3-dot-fa-graft2039/uniform-selected-stage-type-audit-source2039-v1/BuildUniformSelectedExactTypeAudit2039.lean SelectedActualFADirectFastDeltaStage0012039 SelectedActualFADirectFastDeltaStage0012039ExactTypeAudit /workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa-direct-fast-delta-selected-stage001-2039-v1/SelectedActualFADirectFastDeltaStage0012039.olean /workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa-direct-fast-delta-selected-stage001-2039-v1/roots.txt /workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa-direct-fast-delta-selected-stage001-2039-v1/roots.original.tsv /workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa-direct-fast-delta-selected-stage001-2039-v1/expected-new.txt /workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa-direct-fast-delta-selected-stage001-2039-v1/generated-extras.txt
+EXACT SERIALIZED OWN NAME SET PASS 16
+ROOT EXACT RAW LEVEL/TYPE/VALUE PASS RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.fastCheck_sound
+AXIOMS RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.fastCheck_sound #[propext, Classical.choice, Quot.sound]
+CHECKED EXACT CONST ALIAS SelectedActualFADirectFastDeltaStage0012039ExactTypeAudit.exactRoot0 for RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.fastCheck_sound
+AXIOMS SelectedActualFADirectFastDeltaStage0012039ExactTypeAudit.exactRoot0 #[propext, Classical.choice, Quot.sound]
+EXACT TYPE AUDIT ROOTS 1 aliases=1
+EXACT TYPE AUDIT MODULE SAVED SelectedActualFADirectFastDeltaStage0012039ExactTypeAudit; independent K required
+monitored_exit=0 elapsed_s=5.639 peak_rss_kib=3712364 proc_sample_kib=3712364 rusage_peak_kib=3712364 user_s=2.648 system_s=2.915
