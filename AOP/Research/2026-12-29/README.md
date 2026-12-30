@@ -519,3 +519,6 @@ FINAL independent bounded-small normalized-loss recovery two comparable large ax
 
 ### 0403
 Root independent actual min3 EXACT S=0 integer short/long ratio seam all literal Fourier modes PASS. s=k0R, R≥ℓ1, z≥m(ℓ1+k0), exact prior Gale gates, both rank signs; constant left map and DFT, no target degree gate. Near-seam asymptotic with nonzero S and other arithmetic remain. H3 paused.
+
+### 0404 LANDMARK
+FINAL independent actual dyadic density all strict interior phases for (2,A n,n,n), e≥8 power2, e/2+2<D0=A+2<e, arbitrary actual remainder, both criticals. Root independent exact rational phase arithmetic removes phase gate for fixed rational D0, integral n (all sufficiently large progressions), no parity; excludes irrational rounded phase boundary or narrow dyadic intervals. Strong complementary lone-binary subfamily, no arbitrary unequal axes global. H3 paused.
