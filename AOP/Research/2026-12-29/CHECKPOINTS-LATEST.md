@@ -347,3 +347,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0343 5e4d44c47cf20f3f3a56cb2132c9cedfc9f6c1e6 30/30 readback. 0344 literal modular replays and exact obstruction; further candidate sources.
 
 - 0344 5234c2594c17054879ac8a38623442d13b3937e1 34/34 exact readback. 0345 independent affine one-donor, arbitrary-factor pure quotient, square escape and equal binary candidates.
+
+- 0345 a4108225c541b89df42f27aedfdf127392d98845 22/22 readback. 0346 independent square escape constant density, repeated evaluation certificate.

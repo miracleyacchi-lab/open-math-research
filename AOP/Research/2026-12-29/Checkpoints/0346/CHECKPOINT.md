@@ -1,0 +1,3 @@
+# Checkpoint 0346
+
+10:13 JST 0346: Independent mathematical PASS 3-macro pure-square escape, genuine constant-density local near-end q∈[1.5S,δ(ε)S²], source exact counts/pure triangular radial basis/graph capacity verified, so strictly beyond sparse progression-free. Deterministic dominant-square λ alternative source also frozen (author proof, exact limiting column normalization; further independent audit if used). No arbitrary constant density or all 3macro formats. Root elementary repeated-node ordered evaluation tuple pure-kernel connectivity sufficient certificate, q>S allowed conditional; actual full tangents remain separate. Equal lone-binary global A3 candidate audit started. No global AOP or Lean.
