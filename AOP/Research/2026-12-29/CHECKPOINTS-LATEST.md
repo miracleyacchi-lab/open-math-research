@@ -531,3 +531,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0434 3d19cfc6546cb93f505d619e90c2d8f609c67452 22/22 exact recovered SHA9/9; 0435 FINAL universal complete packet actual rank and equal narrow synthesis source.
 
 - 0435 d74cf4169232560053854c2caefd767185c1ecfb 16/16 exact; 0436 FINAL all narrow equal and near-square unequal macro (spare growing) dual independent all-rank theorem.
+
+- 0436 bdd401857abf5874acd4ef1b7c14bd95fc23e678 16/16 exact; 0437 FINAL material skew exact ratio and fixed-a short eventual true floor.

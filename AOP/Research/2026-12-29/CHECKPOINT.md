@@ -1,4 +1,4 @@
-# Checkpoint 0436
+# Checkpoint 0437
 
-### 0436 LANDMARK
-FINAL independent full narrow comparable near-square actual formats (2,d,a,b), a≤b, d→∞, d=o(a), and d−(b−a)→∞. True h≤a, actual a−k,b−k diverge and o(a), all positive/half/endpoints forest+actual tiny-low+tiny-high and compactness both signs, unequal dimensions verified twice. Includes all (2,d,n,n), any d=o(n) growing, no n/d³ requirement. Excludes bounded spare/h>a materially unequal. H3 paused.
+### 0437
+FINAL independent actual material skew shared common pair banks for literal κ=P g,σ=Q g fixed integer ratio and full exact physical block transfer, explicit growing d even/c:b→3 perfect examples, not arbitrary varying or both adjacent. Root independent quarter-grid arithmetic extends true short V3 critical lower to all fixed a≥4, b>a(a−2)^2/2 and b≤c≤L, prior strict paper ceiling separate. New actual binary denomination graph d/log b→∞ candidate and one-hole high-high restriction actual packet partial candidate. H3 paused.
