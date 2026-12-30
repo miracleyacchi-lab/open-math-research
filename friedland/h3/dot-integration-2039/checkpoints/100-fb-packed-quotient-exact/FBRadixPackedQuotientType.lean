@@ -1,0 +1,6 @@
+import FBRadixPackedQuotient
+open RectangularH3.FBOriginalV24
+#check packNat_scaled_identity
+#print axioms packNat_scaled_identity
+#check radix_inverse_packed_quotient
+#print axioms radix_inverse_packed_quotient

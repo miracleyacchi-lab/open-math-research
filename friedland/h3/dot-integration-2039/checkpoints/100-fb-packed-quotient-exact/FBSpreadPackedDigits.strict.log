@@ -1,0 +1,17 @@
+FBSpreadPackedDigits.lean:35:14: error: unsolved goals
+case succ
+B n : ℕ
+ih : ∀ (z : ℕ) (v : Fin n → ℕ), packedRowDot B n z v = ∑ i, radixDigit B z i * v i
+z : ℕ
+v : Fin (n + 1) → ℕ
+digit_eq : ∀ (i : Fin n), radixDigit B z i.succ = radixDigit B (z / B) i
+⊢ z % B * v 0 + ∑ i, z / B / B ^ ↑i % B * v i.succ = z % B * v 0 + ∑ i, z / B ^ ↑i.succ % B * v i.succ
+FBSpreadPackedDigits.lean:41:15: error: This simp argument is unused:
+  digit_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [radixDigit, Fin.val_zero, pow_zero, Nat.div_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.FBOriginalV24.spreadDigits_eq_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.packedRowDot_eq_sum' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

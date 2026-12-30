@@ -1,0 +1,3 @@
+import FBPackedInverseRowsV2
+#check @RectangularH3.FBOriginalV24.compact_fixed_inverse_rows
+#print axioms RectangularH3.FBOriginalV24.compact_fixed_inverse_rows
