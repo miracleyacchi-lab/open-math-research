@@ -1,0 +1,3 @@
+import QRActualNativeSummedB2V26_2039
+#check RectangularH3.PaperPencil.qrActualNativeSummedB2_2039
+#print axioms RectangularH3.PaperPencil.qrActualNativeSummedB2_2039
