@@ -1,3 +1,3 @@
-# Checkpoint 0507
+# Checkpoint 0508
 
-### 0507 — FINAL every normalized fixed-core UPPER C≥4,D∈[1,M] eventually, explicit whole/migrated/two-sided corrected switched cases incl H0/L0, independently audited. D≥C arbitrary lower not inferred. FINAL directed cyclic discrepancy and product divisibility K|TnN0 under actual gates, symmetric tiny-high κ≫d²,κ²+κd²=o(b) states, scoped binary-last odd e1 central pencil joint differential; higher e noncollapse only. Positive f Rado conditional parameter gap preserved, not promoted. No universal AOP/Lean.
+### 0508 — FINAL bounded h,m fixed-core endpoint p≥C+1,q≥2 degree sum M−1, stationary ordinary high-q construction removes strict graph surplus gate, true local masks and actual product map independently audited. FINAL extreme zero-leading both-negative integer offsets t,A≥3 oriented s'<A−1 via actual double internal tilt, protected G-row repair and seedless defect descent; t2 still pending separate. No universal AOP/Lean.
