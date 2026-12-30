@@ -1,2 +1,2 @@
-# Checkpoint 0328
-FINAL independent variable receiver both signs. Root mathematical PASS lone binary smallΔ and genuine weighted owner full-half support all signs. Other candidates preserved. Field C intended in weighted root evaluation. No full AOP/Lean; H3 paused.
+# Checkpoint 0329
+New geometric proof candidates preserved only, exact dependencies and unresolved rank/gates not promoted. Prior accepted original mixed noninteger theorem unchanged. No full AOP/Lean; H3 paused.
