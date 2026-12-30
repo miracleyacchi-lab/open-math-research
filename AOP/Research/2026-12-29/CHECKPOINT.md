@@ -1,3 +1,3 @@
-# Checkpoint 0527
+# Checkpoint 0528
 
-### 0527 — LANDMARK FINAL integral baseline density actual fractional normalized ratio all primitive scales, under g≥max(U,V,3), C≥4,P,Q≥C+1. True two-marked duplicate local surjection on residual dims0/1/2, channel matching both signs and repetition. Along with 0525 nonintegral, sufficiently large literal core multiplier ratios now both density types. Math audit PASS, no arbitrary offset or Lean.
+### 0528 — FINAL arbitrary Segre core selected axis q≥3,k≥1 actual small-κ lower via external marks and multiaffine jets, exact 2κ−2<min factor block,2κ≤L, enough external labels, j≤q−j. Includes κ1 no reduced Hessian gate. Independent mathematical audit PASS. Same-target j>q−j and q2 other cases remain, no universal/Lean.
