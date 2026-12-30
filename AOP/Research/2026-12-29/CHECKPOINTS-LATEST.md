@@ -90,3 +90,8 @@ Literal two-integer gate x,y and complete bipartite integral cell capacity2, pri
 ### 0574 — degree-two normalized signs complete and binary three-core wider skew
 P2 C≥4 normalized limiting λ=2C−1 both direct signs, with 0250/0567/0569 all eventual fixed primitive normalized rays for P2. AOP (2,a,b,c), 162≤a≤b≤c≤floor(2ab/3−3(a+b)) all ranks via reduced actual quotient and exact residue gates. No universal AOP or Lean.
 
+
+- 0574 b4aab263cd3fa845b32fb1dcad47a7224cf686ae 18/18 exact; 0575 
+### 0575 — all S0 interior quotient feasibility and additional endpoints
+Exact Hall cut arithmetic makes 0573 unconditional at all u,v≥1 under stated fixed high-degree S0 assumptions, plus u0 v≥2 2H≥Q−1 and mirror, and two C2 cases. Small endpoint H remains, no global AOP or Lean.
+
