@@ -1,0 +1,11 @@
+@disjoint_quota : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J]
+  (U V : I → Finset J) (d j : ℕ),
+  1 ≤ d →
+    1 ≤ Fintype.card J →
+      (∀ (i : I), Disjoint (U i) (V i)) →
+        Fintype.card J * (d * j) + (Fintype.card J - 1) * (d - 1) ≤ ∑ i, (#(U i) + d * #(V i)) →
+          ∃ U' V',
+            (∀ (i : I), #(U' i) = #(U i)) ∧
+              (∀ (i : I), #(V' i) = #(V i)) ∧
+                (∀ (i : I), Disjoint (U' i) (V' i)) ∧ ∀ (t : J), d * (j - #{i | t ∈ V' i}) ≤ #{i | t ∈ U' i}
+'RectangularH3.DotFBWeighted.disjoint_quota' depends on axioms: [propext, Classical.choice, Quot.sound]

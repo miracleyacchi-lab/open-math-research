@@ -1,0 +1,12 @@
+disjoint_row : ∀ (m u v : ℕ), u + v ≤ m → ∃ U V, #U = u ∧ #V = v ∧ Disjoint U V
+@count_quota : ∀ {I : Type u_1} [inst : Fintype I] (m d j : ℕ) (u v : I → ℕ),
+  1 ≤ m →
+    1 ≤ d →
+      (∀ (i : I), u i + v i ≤ m) →
+        m * (d * j) + (m - 1) * (d - 1) ≤ ∑ i, (u i + d * v i) →
+          ∃ U V,
+            (∀ (i : I), #(U i) = u i) ∧
+              (∀ (i : I), #(V i) = v i) ∧
+                (∀ (i : I), Disjoint (U i) (V i)) ∧ ∀ (t : Fin m), d * (j - #{i | t ∈ V i}) ≤ #{i | t ∈ U i}
+'RectangularH3.DotFBWeighted.disjoint_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.DotFBWeighted.count_quota' depends on axioms: [propext, Classical.choice, Quot.sound]
