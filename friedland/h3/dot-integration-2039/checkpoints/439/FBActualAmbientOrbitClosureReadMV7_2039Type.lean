@@ -1,0 +1,10 @@
+import FBActualAmbientOrbitClosureReadMV7_2039
+open RectangularH3.PaperPencil
+#check @fbActualAffineData_M1_ord
+#print axioms fbActualAffineData_M1_ord
+#check @fbActualAffineData_M1_fixed
+#print axioms fbActualAffineData_M1_fixed
+#check @fbActualAffineData_M0_rad
+#print axioms fbActualAffineData_M0_rad
+#check @fbActualAffineData_M0_comp
+#print axioms fbActualAffineData_M0_comp
