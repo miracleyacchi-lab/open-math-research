@@ -1,4 +1,4 @@
-# Checkpoint 0601
+# Checkpoint 0602
 
-### 0601 — Exact arbitrary-width mixed motif reduction and width4 unconditional
-All p>=k, arbitrary q, reduces to 2k bounded universal physical motifs, final residues exactly handled by P+Lc+Lr and triple intersection. Eight width4 motifs independently replayed. k>=5 conditional, core and cross obligations remain until proved. No Lean.
+### 0602 — Arbitrary actual seed append; C2 exceptional affine family one resolved
+Actual W=(2,2,2), P3/Q5, l6/m2, integer widths (18+5t,10+3t), r48+15t all upper full. Initial actual full GF7 Jacobian rank1440, independent C++ determinant2. Arbitrary seed open intersection extension exact, remaining l3/m4 seed 33x20 pending. No Lean.

@@ -211,3 +211,7 @@ Mathematical classification (2,4,b,c), 4<=b<=c, including correct unbalanced dim
 - 0600 9bd8a71b815ef594ba6ff85babf1fc8a97bc140f 26/26 exact; 0601
 ### 0601 — Exact arbitrary-width mixed motif reduction and width4 unconditional
 All p>=k, arbitrary q, reduces to 2k bounded universal physical motifs, final residues exactly handled by P+Lc+Lr and triple intersection. Eight width4 motifs independently replayed. k>=5 conditional, core and cross obligations remain until proved. No Lean.
+
+- 0601 7141d0c67ce76b1b206934764b41eb3751ecfb66 22/22 exact; 0602
+### 0602 — Arbitrary actual seed append; C2 exceptional affine family one resolved
+Actual W=(2,2,2), P3/Q5, l6/m2, integer widths (18+5t,10+3t), r48+15t all upper full. Initial actual full GF7 Jacobian rank1440, independent C++ determinant2. Arbitrary seed open intersection extension exact, remaining l3/m4 seed 33x20 pending. No Lean.
