@@ -524,3 +524,5 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 ### 0742 — Sharper actual extreme reserve width via required kernel equations and physical rectangular boxes; growing retained m→∞ with growing sublinear x=q/S=o(a) true all widths via active A2 and ordinary physical donor packing. No remaining compact varying m or full AOP.
 
 ### 0743 — LANDMARK BOTH nonintegral-base reserve extremes without P-dependent common C width via genuine two-reserve private ζ relays, u≥2,c≥p0+2 under exact lower mixed seed. No u1/c=p0+1 extreme or universal AOP.
+
+### 0744 — Actual pooled mixed moment boundary capacity, true shared donor Grassmann planes and exact bundle Hall across literal pairs, under explicit per-shape and high-data gates. No blanket positive-half or numeric B.

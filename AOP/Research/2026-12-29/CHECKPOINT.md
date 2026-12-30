@@ -1,3 +1,3 @@
-# Checkpoint 0743
+# Checkpoint 0744
 
-### 0743 — LANDMARK BOTH nonintegral-base reserve extremes without P-dependent common C width via genuine two-reserve private ζ relays, u≥2,c≥p0+2 under exact lower mixed seed. No u1/c=p0+1 extreme or universal AOP.
+### 0744 — Actual pooled mixed moment boundary capacity, true shared donor Grassmann planes and exact bundle Hall across literal pairs, under explicit per-shape and high-data gates. No blanket positive-half or numeric B.
