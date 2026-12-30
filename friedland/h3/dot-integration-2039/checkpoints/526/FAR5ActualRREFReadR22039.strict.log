@@ -1,0 +1,18 @@
+FAR5ActualRREFReadR22039.lean:19:9: error: Function expected at
+  Matrix.one_apply
+but this term has type
+  1 ?m.82 ?m.83 = if ?m.82 = ?m.83 then 1 else 0
+
+Note: Expected a function because this term is being applied to the argument
+  _
+FAR5ActualRREFReadR22039.lean:21:0: error: automatically included section variable(s) unused in theorem `FACombo.R5.freeProduct_of_actualRREF`:
+  [Fintype N]
+  [Fintype F]
+  [DecidableEq F]
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype N] [Fintype F] [DecidableEq F] [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'FACombo.R5.pivotInverse_of_actualRREF' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FACombo.R5.kernelChart_eq_table' depends on axioms: [propext, Classical.choice, Quot.sound]
