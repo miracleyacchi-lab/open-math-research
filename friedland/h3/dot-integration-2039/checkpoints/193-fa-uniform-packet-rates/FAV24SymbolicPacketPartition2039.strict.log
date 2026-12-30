@@ -1,0 +1,92 @@
+FAV24SymbolicPacketPartition2039.lean:86:24: error: Application type mismatch: The argument
+  Equiv.injective (D.selectedEquiv count g u) eq
+has type
+  Eq.{1} (Sum.inl x) (Sum.inr w)
+but is expected to have type
+  Eq.{?u.31 + 2} ?m.37 ?m.40
+in the application
+  Sum.noConfusion ⋯
+FAV24SymbolicPacketPartition2039.lean:127:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if ↑u < D.k g then ?m.171 else ?m.172
+in the target expression
+  ↑j = ↑(if h : ↑u < D.k g then mainPick2039 ⋯ ⟨↑u, h⟩ w else tailPick2039 ⋯ ⋯ ⟨↑u - D.k g, ⋯⟩ w)
+
+m d : ℕ
+G : Type u_1
+D : OwnerPacketPartition2039 m d G
+k : ℕ
+count : k + d = m
+g : G
+u : Fin (D.k g + D.q g)
+w : Fin d
+kind : D.kind g u w = true
+h : D.k g ≤ ↑u ∧ ↑u - D.k g ≤ ↑w
+hu : ¬↑u < D.k g
+j : Fin (D.k g) := ⟨↑w - (↑u - D.k g), ⋯⟩
+⊢ ↑j = ↑(if h : ↑u < D.k g then mainPick2039 ⋯ ⟨↑u, h⟩ w else tailPick2039 ⋯ ⋯ ⟨↑u - D.k g, ⋯⟩ w)
+FAV24SymbolicPacketPartition2039.lean:152:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if D.kind g u w = true then ?m.95 else ?m.96
+in the target expression
+  RecipeWithin2039 (D.packetSet g)
+    (match Sum.inr w with
+    | Sum.inl val => SlotRecipe2039.single (D.mark g u)
+    | Sum.inr j =>
+      if D.kind g u j = true then SlotRecipe2039.kernel (D.selectedEquiv count g u) j (D.mask g u)
+      else SlotRecipe2039.single ((D.selectedEquiv count g u) (Sum.inr j)))
+
+case pos
+m d : ℕ
+G : Type u_1
+D : OwnerPacketPartition2039 m d G
+k : ℕ
+count : k + d = m
+g : G
+u : Fin (D.k g + D.q g)
+w : Fin d
+h : D.kind g u w = true
+⊢ RecipeWithin2039 (D.packetSet g)
+    (match Sum.inr w with
+    | Sum.inl val => SlotRecipe2039.single (D.mark g u)
+    | Sum.inr j =>
+      if D.kind g u j = true then SlotRecipe2039.kernel (D.selectedEquiv count g u) j (D.mask g u)
+      else SlotRecipe2039.single ((D.selectedEquiv count g u) (Sum.inr j)))
+FAV24SymbolicPacketPartition2039.lean:158:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if D.kind g u w = true then ?m.100 else ?m.101
+in the target expression
+  RecipeWithin2039 (D.packetSet g)
+    (match Sum.inr w with
+    | Sum.inl val => SlotRecipe2039.single (D.mark g u)
+    | Sum.inr j =>
+      if D.kind g u j = true then SlotRecipe2039.kernel (D.selectedEquiv count g u) j (D.mask g u)
+      else SlotRecipe2039.single ((D.selectedEquiv count g u) (Sum.inr j)))
+
+case neg
+m d : ℕ
+G : Type u_1
+D : OwnerPacketPartition2039 m d G
+k : ℕ
+count : k + d = m
+g : G
+u : Fin (D.k g + D.q g)
+w : Fin d
+h : ¬D.kind g u w = true
+⊢ RecipeWithin2039 (D.packetSet g)
+    (match Sum.inr w with
+    | Sum.inl val => SlotRecipe2039.single (D.mark g u)
+    | Sum.inr j =>
+      if D.kind g u j = true then SlotRecipe2039.kernel (D.selectedEquiv count g u) j (D.mask g u)
+      else SlotRecipe2039.single ((D.selectedEquiv count g u) (Sum.inr j)))
+'RectangularH3.FA2039S.OwnerPacketPartition2039.selectedEquiv_inr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FA2039S.OwnerPacketPartition2039.evalRecipeWithin' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FA2039S.OwnerPacketPartition2039.evalRecipePrivatePivots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FA2039S.OwnerPacketPartition2039.evalRecipeTrueCompatibility' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

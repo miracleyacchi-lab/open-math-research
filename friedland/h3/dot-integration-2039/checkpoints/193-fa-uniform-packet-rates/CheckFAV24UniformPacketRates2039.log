@@ -1,0 +1,13 @@
+localBeta_strictAnti2039 : ∀ (N P q k : ℕ),
+  0 < N → 0 < P → ∀ {i j : ℕ}, i < j → j < k + q → localBeta2039 N P q k j < localBeta2039 N P q k i
+'RectangularH3.FA2039S.localBeta_strictAnti2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+localBeta_inj2039 : ∀ (N P q k : ℕ),
+  0 < N → 0 < P → ∀ {i j : ℕ}, i < k + q → j < k + q → i ≠ j → localBeta2039 N P q k i ≠ localBeta2039 N P q k j
+'RectangularH3.FA2039S.localBeta_inj2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+localAlpha_inj2039 : ∀ (N P q k : ℕ),
+  0 < N → 0 < P → ∀ {i j : ℕ}, i < k + q → j < k + q → i ≠ j → localAlpha2039 N q k i ≠ localAlpha2039 N q k j
+'RectangularH3.FA2039S.localAlpha_inj2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+@chooseCommonScale2039 : ∀ {P : Type u_1} [Fintype P] (A : P → ℕ), ∃ G, 0 < G ∧ ∀ (p : P), A p < G
+'RectangularH3.FA2039S.chooseCommonScale2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+choosePacketCenters2039 : ∀ (H : Type u_1) [Fintype H], ∃ center, Function.Injective center
+'RectangularH3.FA2039S.choosePacketCenters2039' depends on axioms: [propext, Classical.choice, Quot.sound]
