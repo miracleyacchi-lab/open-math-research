@@ -1,0 +1,275 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o FBV4ToQRLocalEntriesV3_2039.olean FBV4ToQRLocalEntriesV3_2039.lean
+FBV4ToQRLocalEntriesV3_2039.lean:98:49: error: unsolved goals
+p : Fin 19
+D : V4LocalFactors p
+l : LOsrc p
+j : LD p
+o : LOsrc p
+b : LBdst p
+lab : v4ToQRLabel p (Sum.inl (o, b)) = Sum.inl (o, b)
+ho : l = o
+hb : v4localRecvB p j = b
+hbq : qrlocalRecvB (v4QRSpec p) j = b
+left : v4localCorr p D (Sum.inl (o, b)) l j = D.X o (v4localRecvA p j)
+⊢ (if l = o then (v4ToQRFactors p D).X o (qrlocalRecvA (v4QRSpec p) j) else 0) = D.X o (qrlocalRecvA (v4QRSpec p) j)
+FBV4ToQRLocalEntriesV3_2039.lean:104:84: error: unsolved goals
+p : Fin 19
+D : V4LocalFactors p
+l : LOsrc p
+j : LD p
+o : LOsrc p
+b : LBdst p
+lab : v4ToQRLabel p (Sum.inl (o, b)) = Sum.inl (o, b)
+ho : l = o
+hb : ¬v4localRecvB p j = b
+hbq : qrlocalRecvB (v4QRSpec p) j ≠ b
+left : v4localCorr p D (Sum.inl (o, b)) l j = 0
+⊢ (if l = o then 0 else 0) = 0
+FBV4ToQRLocalEntriesV3_2039.lean:109:82: error: unsolved goals
+p : Fin 19
+D : V4LocalFactors p
+l : LOsrc p
+j : LD p
+o : LOsrc p
+b : LBdst p
+lab : v4ToQRLabel p (Sum.inl (o, b)) = Sum.inl (o, b)
+ho : ¬l = o
+left : v4localCorr p D (Sum.inl (o, b)) l j = 0
+⊢ (if l = o then
+      (v4ToQRFactors p D).X o (qrlocalRecvA (v4QRSpec p) j) * if qrlocalRecvB (v4QRSpec p) j = b then 1 else 0
+    else 0) =
+    0
+FBV4ToQRLocalEntriesV3_2039.lean:129:75: error: unsolved goals
+p : Fin 19
+D : V4LocalFactors p
+l : LOsrc p
+j : LD p
+hs : v4lsame p = true
+o : LOsrc p
+i : LA p
+lab : v4ToQRLabel p (Sum.inr (Sum.inl ⟨(o, i), hs⟩)) = Sum.inr (Sum.inl ⟨(o, i), hs⟩)
+ew : (v4ls p).width = (v4lt p).width
+b0 : LBsrc p := ⟨↑(v4localRecvB p j), ⋯⟩
+b1 : LBsrc p := ⟨↑(qrlocalRecvB (v4QRSpec p) j), ⋯⟩
+eb : b1 = b0
+ho : l = o
+ha : v4localRecvA p j = i
+haq : qrlocalRecvA (v4QRSpec p) j = i
+⊢ D.Y o ⟨↑(v4localRecvB p j), ⋯⟩ = D.Y o b0
+FBV4ToQRLocalEntriesV3_2039.lean:132:53: error: unsolved goals
+p : Fin 19
+D : V4LocalFactors p
+l : LOsrc p
+j : LD p
+hs : v4lsame p = true
+o : LOsrc p
+i : LA p
+lab : v4ToQRLabel p (Sum.inr (Sum.inl ⟨(o, i), hs⟩)) = Sum.inr (Sum.inl ⟨(o, i), hs⟩)
+ew : (v4ls p).width = (v4lt p).width
+b0 : LBsrc p := ⟨↑(v4localRecvB p j), ⋯⟩
+b1 : LBsrc p := ⟨↑(qrlocalRecvB (v4QRSpec p) j), ⋯⟩
+eb : b1 = b0
+ho : l = o
+ha : v4localRecvA p j = i
+haq : qrlocalRecvA (v4QRSpec p) j = i
+left : v4localCorr p D (Sum.inr (Sum.inl ⟨(o, i), hs⟩)) l j = D.Y o b0
+⊢ (if l = o then (v4ToQRFactors p D).Y o ⟨↑(qrlocalRecvB (v4QRSpec p) j), ⋯⟩ else 0) = D.Y o b1
+FBV4ToQRLocalEntriesV3_2039.lean:139:46: error: unsolved goals
+p : Fin 19
+D : V4LocalFactors p
+l : LOsrc p
+j : LD p
+hs : v4lsame p = true
+o : LOsrc p
+i : LA p
+lab : v4ToQRLabel p (Sum.inr (Sum.inl ⟨(o, i), hs⟩)) = Sum.inr (Sum.inl ⟨(o, i), hs⟩)
+ew : (v4ls p).width = (v4lt p).width
+b0 : LBsrc p := ⟨↑(v4localRecvB p j), ⋯⟩
+b1 : LBsrc p := ⟨↑(qrlocalRecvB (v4QRSpec p) j), ⋯⟩
+eb : b1 = b0
+ho : l = o
+ha : ¬v4localRecvA p j = i
+haq : qrlocalRecvA (v4QRSpec p) j ≠ i
+left : v4localCorr p D (Sum.inr (Sum.inl ⟨(o, i), hs⟩)) l j = 0
+⊢ (if l = o then 0 else 0) = 0
+FBV4ToQRLocalEntriesV3_2039.lean:145:44: error: unsolved goals
+p : Fin 19
+D : V4LocalFactors p
+l : LOsrc p
+j : LD p
+hs : v4lsame p = true
+o : LOsrc p
+i : LA p
+lab : v4ToQRLabel p (Sum.inr (Sum.inl ⟨(o, i), hs⟩)) = Sum.inr (Sum.inl ⟨(o, i), hs⟩)
+ew : (v4ls p).width = (v4lt p).width
+b0 : LBsrc p := ⟨↑(v4localRecvB p j), ⋯⟩
+b1 : LBsrc p := ⟨↑(qrlocalRecvB (v4QRSpec p) j), ⋯⟩
+eb : b1 = b0
+ho : ¬l = o
+left : v4localCorr p D (Sum.inr (Sum.inl ⟨(o, i), hs⟩)) l j = 0
+⊢ (if l = o then
+      (if qrlocalRecvA (v4QRSpec p) j = i then 1 else 0) * (v4ToQRFactors p D).Y o ⟨↑(qrlocalRecvB (v4QRSpec p) j), ⋯⟩
+    else 0) =
+    0
+FBV4ToQRLocalEntriesV3_2039.lean:154:77: error: unsolved goals
+p : Fin 19
+D : V4LocalFactors p
+l : LOsrc p
+j : LD p
+x : LPrivate p
+b : LBdst p
+lab : v4ToQRLabel p (Sum.inr (Sum.inr (Sum.inl (x, b)))) = Sum.inr (Sum.inr (Sum.inl (x, b)))
+⊢ v4localRecvA p j = v4localPrivateOwner p x ∧ v4localRecvB p j = b ↔
+    v4localRecvA p j = v4localPrivateOwner p x ∧ v4localRecvB p j = b
+FBV4ToQRLocalEntriesV3_2039.lean:163:93: error: unsolved goals
+p : Fin 19
+D : V4LocalFactors p
+l : LOsrc p
+j : LD p
+x : LPrivate p
+b : LBdst p
+lab : v4ToQRLabel p (Sum.inr (Sum.inr (Sum.inl (x, b)))) = Sum.inr (Sum.inr (Sum.inl (x, b)))
+iff :
+  qrlocalRecvA (v4QRSpec p) j = qrlocalPrivateOwner (v4QRSpec p) x ∧ qrlocalRecvB (v4QRSpec p) j = b ↔
+    v4localRecvA p j = v4localPrivateOwner p x ∧ v4localRecvB p j = b
+he : v4localRecvA p j = v4localPrivateOwner p x ∧ v4localRecvB p j = b
+heq : qrlocalRecvA (v4QRSpec p) j = qrlocalPrivateOwner (v4QRSpec p) x ∧ qrlocalRecvB (v4QRSpec p) j = b
+left :
+  v4localCorr p D (Sum.inr (Sum.inr (Sum.inl (x, b)))) l j = D.X l (v4localPrivateA p x) * D.Y l (v4localPrivateB p x)
+⊢ (v4ToQRFactors p D).X l (qrlocalPrivateA (v4QRSpec p) x) * (v4ToQRFactors p D).Y l (qrlocalPrivateB (v4QRSpec p) x) =
+    D.X l (qrlocalPrivateA (v4QRSpec p) x) * D.Y l (qrlocalPrivateB (v4QRSpec p) x)
+FBV4ToQRLocalEntriesV3_2039.lean:186:61: error: unsolved goals
+p : Fin 19
+D : V4LocalFactors p
+l : LOsrc p
+j : LD p
+x : LPrivate p
+i : LA p
+hp : (v4lt p).marked = 1 ∧ ↑(v4localPrivateOwner p (x, i).1) = v4lCp p
+qa : QRLPrivA2039 (v4QRSpec p) := ⟨(x, i), ⋯⟩
+lab : v4ToQRLabel p (Sum.inr (Sum.inr (Sum.inr ⟨(x, i), hp⟩))) = Sum.inr (Sum.inr (Sum.inr qa))
+⊢ v4localRecvA p j = i ∧ ↑(v4localRecvB p j) = 0 ↔ v4localRecvA p j = i ∧ ↑(v4localRecvB p j) = 0
+FBV4ToQRLocalEntriesV3_2039.lean:195:93: error: unsolved goals
+p : Fin 19
+D : V4LocalFactors p
+l : LOsrc p
+j : LD p
+x : LPrivate p
+i : LA p
+hp : (v4lt p).marked = 1 ∧ ↑(v4localPrivateOwner p (x, i).1) = v4lCp p
+qa : QRLPrivA2039 (v4QRSpec p) := ⟨(x, i), ⋯⟩
+lab : v4ToQRLabel p (Sum.inr (Sum.inr (Sum.inr ⟨(x, i), hp⟩))) = Sum.inr (Sum.inr (Sum.inr qa))
+iff :
+  qrlocalRecvA (v4QRSpec p) j = i ∧ ↑(qrlocalRecvB (v4QRSpec p) j) = 0 ↔ v4localRecvA p j = i ∧ ↑(v4localRecvB p j) = 0
+he : v4localRecvA p j = i ∧ ↑(v4localRecvB p j) = 0
+heq : qrlocalRecvA (v4QRSpec p) j = i ∧ ↑(qrlocalRecvB (v4QRSpec p) j) = 0
+left :
+  v4localCorr p D (Sum.inr (Sum.inr (Sum.inr ⟨(x, i), hp⟩))) l j =
+    D.X l (v4localPrivateA p x) * D.Y l (v4localPrivateB p x)
+⊢ ((v4ToQRFactors p D).X l (qrlocalPrivateA (v4QRSpec p) (↑qa).1) *
+        (v4ToQRFactors p D).Y l (qrlocalPrivateB (v4QRSpec p) (↑qa).1) *
+      if qrlocalRecvA (v4QRSpec p) j = (↑qa).2 ∧ ↑(qrlocalRecvB (v4QRSpec p) j) = 0 then 1 else 0) =
+    D.X l (qrlocalPrivateA (v4QRSpec p) x) * D.Y l (qrlocalPrivateB (v4QRSpec p) x)
+FBV4ToQRLocalEntriesV3_2039.lean:206:45: error: unsolved goals
+p : Fin 19
+D : V4LocalFactors p
+l : LOsrc p
+j : LD p
+x : LPrivate p
+i : LA p
+hp : (v4lt p).marked = 1 ∧ ↑(v4localPrivateOwner p (x, i).1) = v4lCp p
+qa : QRLPrivA2039 (v4QRSpec p) := ⟨(x, i), ⋯⟩
+lab : v4ToQRLabel p (Sum.inr (Sum.inr (Sum.inr ⟨(x, i), hp⟩))) = Sum.inr (Sum.inr (Sum.inr qa))
+iff :
+  qrlocalRecvA (v4QRSpec p) j = i ∧ ↑(qrlocalRecvB (v4QRSpec p) j) = 0 ↔ v4localRecvA p j = i ∧ ↑(v4localRecvB p j) = 0
+he : ¬(v4localRecvA p j = i ∧ ↑(v4localRecvB p j) = 0)
+heq : ¬(qrlocalRecvA (v4QRSpec p) j = i ∧ ↑(qrlocalRecvB (v4QRSpec p) j) = 0)
+left : v4localCorr p D (Sum.inr (Sum.inr (Sum.inr ⟨(x, i), hp⟩))) l j = 0
+⊢ ((v4ToQRFactors p D).X l (qrlocalPrivateA (v4QRSpec p) (↑qa).1) *
+        (v4ToQRFactors p D).Y l (qrlocalPrivateB (v4QRSpec p) (↑qa).1) *
+      if qrlocalRecvA (v4QRSpec p) j = (↑qa).2 ∧ ↑(qrlocalRecvB (v4QRSpec p) j) = 0 then 1 else 0) =
+    0
+FBV4ToQRLocalEntriesV3_2039.lean:99:33: error: This simp argument is unused:
+  if_pos ho
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [qrlocalCorr, if_pos hbq, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FBV4ToQRLocalEntriesV3_2039.lean:105:33: error: This simp argument is unused:
+  if_pos ho
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [qrlocalCorr, if_neg hbq, mul_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FBV4ToQRLocalEntriesV3_2039.lean:110:31: error: This simp argument is unused:
+  if_neg ho
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [qrlocalCorr]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FBV4ToQRLocalEntriesV3_2039.lean:133:35: error: This simp argument is unused:
+  if_pos ho
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [qrlocalCorr, if_pos haq, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FBV4ToQRLocalEntriesV3_2039.lean:140:35: error: This simp argument is unused:
+  if_pos ho
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [qrlocalCorr, if_neg haq, zero_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FBV4ToQRLocalEntriesV3_2039.lean:146:33: error: This simp argument is unused:
+  if_neg ho
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [qrlocalCorr]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FBV4ToQRLocalEntriesV3_2039.lean:196:35: error: This simp argument is unused:
+  if_pos heq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [qrlocalCorr, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FBV4ToQRLocalEntriesV3_2039.lean:196:46: error: This simp argument is unused:
+  mul_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [qrlocalCorr, if_pos heq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FBV4ToQRLocalEntriesV3_2039.lean:207:35: error: This simp argument is unused:
+  if_neg heq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [qrlocalCorr, mul_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FBV4ToQRLocalEntriesV3_2039.lean:207:46: error: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [qrlocalCorr, if_neg heq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.FBOriginalV24.v4QRSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4ToQRFactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4QRFreeA_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4QRFreeB_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4QRRecvA_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4QRRecvB_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4QRPrivA_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4QRPrivB_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4QRPrivOwner_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4ToQRLabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4ToQR_aRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4ToQR_bRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4ToQR_cRead' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+monitored_exit=1 elapsed_s=3.613 peak_rss_kib=2065936 proc_sample_kib=2065936 rusage_peak_kib=2065936 user_s=2.632 system_s=0.919
