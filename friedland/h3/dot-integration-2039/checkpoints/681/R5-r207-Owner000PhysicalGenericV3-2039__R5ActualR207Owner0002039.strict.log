@@ -1,0 +1,15 @@
+R5ActualR207Owner0002039.lean:14:95: error: Application type mismatch: The argument
+  finSumFinEquiv.symm.toEmbedding
+has type
+  Fin (?m.14 + ?m.15) ↪ Fin ?m.14 ⊕ Fin ?m.15
+but is expected to have type
+  Fin 34 ↪ Arm 13 21
+in the application
+  (Owner000Sel.embedding 32 34 Owner000Sel_ok).trans finSumFinEquiv.symm.toEmbedding
+R5ActualR207Owner0002039.lean:22:4: error: Type mismatch
+  congrArg Fin.val (Equiv.apply_symm_apply E ((Owner000Sel.embedding 32 34 Owner000Sel_ok) i))
+has type
+  ↑(E (E.symm ((Owner000Sel.embedding 32 34 Owner000Sel_ok) i))) = ↑((Owner000Sel.embedding 32 34 Owner000Sel_ok) i)
+but is expected to have type
+  ↑(finSumFinEquiv (Owner000Selection i)) = Owner000SelForward[↑i]!
+'FACombo.R5.R5ActualR2072039.Owner000Mixed' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
