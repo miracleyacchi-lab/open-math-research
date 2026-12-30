@@ -1,4 +1,4 @@
-# Checkpoint 0612
+# Checkpoint 0613
 
-### 0612 — Actual moving endpoint2 from above all widths; method-only cube warning
-q=2S+s,0<s=o(S) all gcd, chosen genuine a>=3, retained W0→∞ Y0>=2 factors,D=o(b). Exact all local widths incl bounded, near-S parity, monotonic actual active tails. Separate q3 same-low cube transfer obstructed at specialization only (not secant defect). No Lean.
+### 0613 — Two additional C2 actual upper affine families
+W=(2,2,2), GF7 rank672/672 det5 and rank528/528 of 532 columns det4, independent replay. 0602 actual arbitrary seed append proves both infinite compatible width rays. Broader ceiling-sum C row-only theorem still pending. No Lean.

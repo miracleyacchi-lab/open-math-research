@@ -255,3 +255,7 @@ General fixed m>=3 under exact spare axis gate a>=3m+2; genuine label list edge 
 - 0611 322dc72eae68a6370a2d62af95e201a165f95edc 16/16 exact; 0612
 ### 0612 — Actual moving endpoint2 from above all widths; method-only cube warning
 q=2S+s,0<s=o(S) all gcd, chosen genuine a>=3, retained W0→∞ Y0>=2 factors,D=o(b). Exact all local widths incl bounded, near-S parity, monotonic actual active tails. Separate q3 same-low cube transfer obstructed at specialization only (not secant defect). No Lean.
+
+- 0612 1d5ecee51c280b8a38e25929b19efa4db032760e 18/18 exact; 0613
+### 0613 — Two additional C2 actual upper affine families
+W=(2,2,2), GF7 rank672/672 det5 and rank528/528 of 532 columns det4, independent replay. 0602 actual arbitrary seed append proves both infinite compatible width rays. Broader ceiling-sum C row-only theorem still pending. No Lean.
