@@ -1,0 +1,9 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o QRFixedKey15PackedLocalWitnessV5_2039Type.olean QRFixedKey15PackedLocalWitnessV5_2039Type.lean
+cert : RectangularH3.FBOriginalV24.QRProjectedCertificate2039 (RectangularH3.FAOriginalQR2039.qrIntegerA factors)
+  (RectangularH3.FAOriginalQR2039.qrIntegerB factors)
+  (fun h => RectangularH3.FAOriginalQR2039.qrIntegerV factors (pick h)) fun h =>
+  RectangularH3.FAOriginalQR2039.qrIntegerW factors (pick h)
+'RectangularH3.FAOriginalQR2039.FixedKey15.cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+localWitness : RectangularH3.FAOriginalQR2039.QRLocalWitness2039 p
+'RectangularH3.FAOriginalQR2039.FixedKey15.localWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=0 elapsed_s=2.004 peak_rss_kib=2336564 proc_sample_kib=2310632 rusage_peak_kib=2336564 user_s=1.262 system_s=0.611

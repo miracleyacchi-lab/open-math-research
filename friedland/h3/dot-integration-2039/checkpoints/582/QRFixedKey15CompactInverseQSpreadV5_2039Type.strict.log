@@ -1,0 +1,4 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o QRFixedKey15CompactInverseQSpreadV5_2039Type.olean QRFixedKey15CompactInverseQSpreadV5_2039Type.lean
+IMQSpread : ∀ (i : Fin 112), IMPQ i = RectangularH3.FBOriginalV24.spreadDigits 131072 1073741824 112 (IMQRow i)
+'RectangularH3.FAOriginalQR2039.FixedKey15Packed.IMQSpread' depends on axioms: [propext, Quot.sound]
+monitored_exit=0 elapsed_s=2.005 peak_rss_kib=2285628 proc_sample_kib=2273852 rusage_peak_kib=2285628 user_s=1.372 system_s=0.566

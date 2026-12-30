@@ -1,0 +1,4 @@
+import QRFixedKey15CompactInverseQSpreadV5_2039
+open RectangularH3.FAOriginalQR2039.FixedKey15Packed
+#check @IMQSpread
+#print axioms IMQSpread
