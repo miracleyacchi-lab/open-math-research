@@ -1,0 +1,5 @@
+import FiniteQR49LossCastV2_2039
+#check @RectangularH3.DotFiniteNarrow2039.signed49_of_nat_loss2039
+#check @RectangularH3.DotFiniteNarrow2039.signed49_of_same_peak_nat_loss2039
+#print axioms RectangularH3.DotFiniteNarrow2039.signed49_of_nat_loss2039
+#print axioms RectangularH3.DotFiniteNarrow2039.signed49_of_same_peak_nat_loss2039
