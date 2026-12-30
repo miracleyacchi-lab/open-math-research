@@ -493,3 +493,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0415 3af45bdcc4fecb4b4972fbc981083540339c870e 16/16 exact; 0416 upper companion, comparability synthesis, skew rectangle candidate sources.
 
 - 0416 6503a39254c1c2e3a3c188283ecdc3f67bc5ac8c 18/18 exact; 0417 root near-saturation complement audit and central raw block clarification.
+
+- 0417 923e9bf4502171963cf90298d1fc5c1d98670c6c 16/16 exact; 0418 FINAL full comparable lone-binary four-factor arbitrary moving integer ratios.
