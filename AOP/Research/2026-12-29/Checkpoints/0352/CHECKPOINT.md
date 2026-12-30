@@ -1,0 +1,3 @@
+# Checkpoint 0352
+
+10:34 JST 0352: FINAL independent written equal lone-binary n≥260 all ranks PASS (new true dense-extra-owner uniform full projection, sharper rank-history). Independent TypeII repeated-anchor actual r≥D row extension PASS exact literal external load gates; no column or macro all-rounding. Root/floor gcd≥2 exact near-half arithmetic verified conditional on local ranks. New actual three-base comparable macro base-locus bound source, certificate cross-B missing/extra owner pure adjacent, geometry unbounded bulk and low-phase actual Grassmann dominance candidate sources, no promotion before audits. Six existing lanes resumed only when stopped. No AOP global proof or Lean; H3 user read-only explanation done.

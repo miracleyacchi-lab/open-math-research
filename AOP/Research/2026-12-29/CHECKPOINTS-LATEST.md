@@ -359,3 +359,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0349 fa7cdd2324f5a7503b4ceadd64216b0995db8cb6 38/38 readback. 0350 explicit equal n≥1000, strict A3 odd tail closure, minimal denominator PASS, exact generic m7 kernel.
 
 - 0350 c26e8c4960068aec6764d4350ab92069cd8d8608 36/36 readback. 0351 explicit n260 preliminary independent, repeated q>S local full audit, fixed m7 exact mixed logs.
+
+- 0351 d825758c3a3f0c09c28f907297b959eca799c312 44/44 readback. 0352 FINAL n≥260 and independent repeated anchor row rank, new exact arithmetic/candidates.
