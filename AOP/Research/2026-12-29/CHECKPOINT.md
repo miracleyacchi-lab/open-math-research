@@ -1,4 +1,4 @@
-# Checkpoint 0615
+# Checkpoint 0616
 
-### 0615 — Positive-u low-P upper conditional actual LL slots
-Complete actual upper given exact mixed slot allocation (pairs-only sufficient inequality), full HH→mixed/LL separation and bounded physical reserve switches both orientations. Not all positive-u upper: aggregate capacity may fail. No Lean.
+### 0616 — One-spare actual residual sign theorem, compact and moving upper
+Fixed m>=2, actual a>=m+1 (one spare), compact m<x<2m, exact modular same-sign and global actual-label Hall. Hence compact (2,2a−2) for fixed a plus moving 2m from below; supersedes 0611 larger spare gate and Galvin use. Above finite upper endpoint and x→∞ unresolved. No Lean.

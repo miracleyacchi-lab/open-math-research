@@ -267,3 +267,7 @@ Max-one zero deficit row-only upper with actual LL capacity, C2 exceptions 0613.
 - 0614 c1309e6da48934f34564f1194a2bffb934b475ea 18/18 exact; 0615
 ### 0615 — Positive-u low-P upper conditional actual LL slots
 Complete actual upper given exact mixed slot allocation (pairs-only sufficient inequality), full HH→mixed/LL separation and bounded physical reserve switches both orientations. Not all positive-u upper: aggregate capacity may fail. No Lean.
+
+- 0615 a1b14f26afa466d89e5f39af51e23d8c31616fd3 16/16 exact; 0616
+### 0616 — One-spare actual residual sign theorem, compact and moving upper
+Fixed m>=2, actual a>=m+1 (one spare), compact m<x<2m, exact modular same-sign and global actual-label Hall. Hence compact (2,2a−2) for fixed a plus moving 2m from below; supersedes 0611 larger spare gate and Galvin use. Above finite upper endpoint and x→∞ unresolved. No Lean.
