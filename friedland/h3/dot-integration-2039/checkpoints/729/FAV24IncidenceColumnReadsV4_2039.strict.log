@@ -1,0 +1,77 @@
+FAV24IncidenceColumnReadsV4_2039.lean:66:67: error: This simp argument is unused:
+  Ne.symm hg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [col0, incBase, Matrix.fromCols, tangentMatrix, incBaseX, hg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FAV24IncidenceColumnReadsV4_2039.lean:77:59: error: This simp argument is unused:
+  Ne.symm hw
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [incBase, Matrix.fromCols, tangentMatrix, hw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FAV24IncidenceColumnReadsV4_2039.lean:99:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ col,
+    incBase P Y Z (g, k, w) col *
+      match col with
+      | Sum.inl (t, Sum.inr (Sum.inr v)) => if t = incPoint P (↑h) u then Z (incPoint P i j) v else 0
+      | x => 0
+in the target expression
+  (∑ p,
+      incBase P Y Z (g, k, w) p *
+        match Sum.inr ⟨h, Sum.inr u⟩ with
+        | Sum.inl h => if p = Sum.inr ⟨i, ⟨j, (P.split i j) (Sum.inl h)⟩⟩ then 1 else 0
+        | Sum.inr ⟨g, Sum.inl val⟩ => if p = Sum.inl (incPoint P i j, Sum.inl ↑g) then 1 else 0
+        | Sum.inr ⟨g, Sum.inr h⟩ =>
+          match p with
+          | Sum.inl (t, Sum.inr (Sum.inr w)) => if t = incPoint P (↑g) h then Z (incPoint P i j) w else 0
+          | x => 0) =
+    if h_1 : g ∈ P.full i then
+      Z (incPoint P i j) w *
+        match Sum.inr ⟨h, Sum.inr u⟩ with
+        | Sum.inl h => Y (incPoint P i ↑((P.split i j) (Sum.inl h))) k
+        | Sum.inr ⟨g_1, Sum.inl val⟩ => if ⟨g, ⋯⟩ = g_1 then Y (incPoint P i j) k else 0
+        | Sum.inr ⟨g_1, Sum.inr h⟩ => if ⟨g, ⋯⟩ = g_1 then Y (incPoint P (↑g_1) h) k else 0
+    else 0
+
+case inr.inr
+a b c r : ℕ
+P : IncPlan a b r
+Y : Fin r → Fin b → ℂ
+Z : Fin r → Fin c → ℂ
+i : Fin a
+j : Fin (P.M i)
+col : IncRows P i
+g : Fin a
+k : Fin b
+w : Fin c
+h : ↥(P.full i)
+u : Fin (P.M ↑h)
+⊢ (∑ p,
+      incBase P Y Z (g, k, w) p *
+        match Sum.inr ⟨h, Sum.inr u⟩ with
+        | Sum.inl h => if p = Sum.inr ⟨i, ⟨j, (P.split i j) (Sum.inl h)⟩⟩ then 1 else 0
+        | Sum.inr ⟨g, Sum.inl val⟩ => if p = Sum.inl (incPoint P i j, Sum.inl ↑g) then 1 else 0
+        | Sum.inr ⟨g, Sum.inr h⟩ =>
+          match p with
+          | Sum.inl (t, Sum.inr (Sum.inr w)) => if t = incPoint P (↑g) h then Z (incPoint P i j) w else 0
+          | x => 0) =
+    if h_1 : g ∈ P.full i then
+      Z (incPoint P i j) w *
+        match Sum.inr ⟨h, Sum.inr u⟩ with
+        | Sum.inl h => Y (incPoint P i ↑((P.split i j) (Sum.inl h))) k
+        | Sum.inr ⟨g_1, Sum.inl val⟩ => if ⟨g, ⋯⟩ = g_1 then Y (incPoint P i j) k else 0
+        | Sum.inr ⟨g_1, Sum.inr h⟩ => if ⟨g, ⋯⟩ = g_1 then Y (incPoint P (↑g_1) h) k else 0
+    else 0
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  function expected
+    incBase P Y Z (g, k, w)
+FAV24IncidenceColumnReadsV4_2039.lean:93:20: error: Local variable 'unit' resembles constructor 'PUnit.unit' - write '.unit' (with a dot) or 'PUnit.unit' to use the constructor.
+
+Note: This linter can be disabled with `set_option linter.constructorNameAsVariable false`
+'RectangularH3.FA2039S.incLocalRead' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.incTailRead' depends on axioms: [propext, Classical.choice, Quot.sound]
