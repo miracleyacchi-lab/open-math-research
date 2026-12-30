@@ -675,3 +675,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0738 99b033f6b53ab8e1ab29e9f9f984ec3f082b100e 18/18 exact; 0739
 ### 0739 — Genuine opposite-boundary doubled bridge reserve reuse and exact uniform greedy modulo-wrap budget, improves actual positive-half capacities under unchanged physical gates. No numerical cutoff.
+
+- 0739 f31057e666bbd96d2bd0761acc41e20f4a54e5d8 18/18 exact; 0740
+### 0740 — Both extreme physical first-axis reserve f=0/u scoped under same large C width; exact full single-peel partial conversion, paired distinct-source bins and one-split shared C joint compatibility. Wider all-half-layer rank still requires checked packing.

@@ -1,3 +1,3 @@
-# Checkpoint 0739
+# Checkpoint 0740
 
-### 0739 — Genuine opposite-boundary doubled bridge reserve reuse and exact uniform greedy modulo-wrap budget, improves actual positive-half capacities under unchanged physical gates. No numerical cutoff.
+### 0740 — Both extreme physical first-axis reserve f=0/u scoped under same large C width; exact full single-peel partial conversion, paired distinct-source bins and one-split shared C joint compatibility. Wider all-half-layer rank still requires checked packing.
