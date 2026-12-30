@@ -1,0 +1,3 @@
+import QRGroupedTargetCommonV4_2039
+#check @RectangularH3.FBOriginalV24.qrAllGroupTargetSpan2039
+#print axioms RectangularH3.FBOriginalV24.qrAllGroupTargetSpan2039

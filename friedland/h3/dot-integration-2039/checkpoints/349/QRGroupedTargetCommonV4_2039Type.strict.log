@@ -1,0 +1,11 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o QRGroupedTargetCommonV4_2039Type.olean QRGroupedTargetCommonV4_2039Type.lean
+@RectangularH3.FBOriginalV24.qrAllGroupTargetSpan2039 : ∀ {K : Type u_1} {A : Type u_2} {B : Type u_3} {G : Type u_4}
+  [inst : Field K] [Infinite K] [Fintype A] [Fintype B] [Fintype G] [inst_5 : DecidableEq A] [inst_6 : DecidableEq B]
+  {q s : ℕ} (fixed : Fin s ↪ A × B) (good : G → Finset (A × B)),
+  (∀ (g : G), Nat.card { d // d ∉ good g ∧ d ∉ Set.range ⇑fixed } ≤ q) →
+    ∃ u,
+      ∀ (g : G),
+        Function.Surjective
+          ((RectangularH3.FBOriginalV24.qrTargetSpanPoly2039 fixed (good g)).map ⇑(MvPolynomial.eval u)).mulVec
+'RectangularH3.FBOriginalV24.qrAllGroupTargetSpan2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=0 elapsed_s=2.010 peak_rss_kib=2317420 proc_sample_kib=2302124 rusage_peak_kib=2317420 user_s=1.415 system_s=0.506
