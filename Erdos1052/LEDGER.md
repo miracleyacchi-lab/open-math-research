@@ -6384,3 +6384,17 @@ The MIT-pinned constantterm/gln challenge and comparator matched the two publish
 * For exactly one split prime of exponent <= 16, the earlier projection and the present additions exclude any sixth solution with K <= 80. Both residual 3-power cases were examined with 95488651 visits at K <= 80 and zero hits. The unrestricted capped traversal leaves 50 + 42 prefixes of the binary forest at 128, listed in residual.tsv. These 92 prefixes only cover those two special cases.
 
 **Open.** No absolute bound for K and no infinite family of solutions. Existence of solutions on the exponent progressions is not asserted. These are paper arguments and integer checks, not Lean certification of the new results.
+
+
+## 2026-12-30　短い鎖の本数と重複供給
+
+[主報告・定義・検査手順](Reports/short-chains-20261230/README.md)　実行資料 7f352242d83338eb6ab82371cde32236def22826、証明と追加検算 60bb026dfb16a666b9bfab69de9d18bec6fe4c83。計 36 ファイル、SHA256SUMS を含む。
+
+- $S$ は異なる二行以上から供給を受ける奇素数の集合。奇数成分の $t\mapsto2t-1$ による極大鎖を項数で数える。重複先は末尾に、奇数の供給元は先頭に限る。$q$ に送る鎖と $q$ を底とする末尾を持つ鎖は長さ $\operatorname{ord}_q(2)$ 以下で、等号は両条件を満たす場合。
+- $S\ne\varnothing$ なら長さ 39 以下の供給元が必ず存在。$a=v_2(n)\ge39$ で $m$ を $S$ に送る最小奇数成分とすると、そのような鎖は $1.6\cdot10^{-12}(m-1)$ 本より多い。$S$ が空の解は 6, 60, 87360。存在する順位について短い順の第 1～7 鎖の長さは順に 3, 5, 5, 8, 15, 39, 59 以下。
+- $3\nmid n$ なら、先頭の行の奇数部分が 1 より大きく全ての奇素因数が $S$ に入る鎖は、長さ 3, 5, 10, 39 以下でそれぞれ少なくとも 265, 1321, 1902, 1920 本。累積値であり、異なる供給先の個数とは区別する。
+- $a\ge39$ で $m$ が十分大きい場合、長さ 1 の素数の供給元の大きな集合から、長さ 2 以下の複数の末尾へ共通に供給する必要がある。$p_0=\min S$ が十分大きい場合、長さ 1 の重複供給先だけで $m^{p_0^\gamma}$ 本以上となる絶対定数 $\gamma>0$ が存在。任意の固定 $h$ について定数を調整し、供給先の指数が $2^h$ の倍数であることも要求できる。[証明・一様な尾部評価](Reports/short-chains-20261230/common.md)
+- 任意の $j\ge1,H\ge2,\kappa\ge0$ に対し、$v_2(a)=\kappa$ の指数の無限等差数列を構成。その上に解があれば $2^a+1$ から少なくとも $H$ 単位を受ける重複先が長さ 2 以下の鎖の末尾に $j$ 個以上あり、$K\ge jH$。GRH は公差の明示上界だけに使用。数列上の解の存在は未証明。
+- 主計算は C++ 6 件、Python 7 件を再実行して一致。長さ 40 の有限窓は別分割と別の剰余生成法でも 25,379,921 件と例外 837 件を排除し 33 境界で個数が一致。新しい定理の Lean 検査や第三者査読は未実施。
+
+**未解決。** 共通供給の必要条件を排除する上界も、積が 2 となる安定した無限集合の排除も未証明。$K$ の絶対上界と無限解族はどちらも得ていない。
