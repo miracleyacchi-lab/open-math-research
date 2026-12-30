@@ -467,3 +467,5 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 ### 0712 — Both adjacent critical ranks in actual M−3 mixed packets y=1,x=2..4,t≥2x+1 (and transpose), new donor A/B arms and disjoint corner tangent; true two-binary compact strict strip 5/2<x0<3,δ<λ/(1+λ), multiple actual B derivatives and cyclic donor repair. No wider packets/moving integer endpoints/full AOP.
 
 ### 0713 — Non-extreme protected zero-leading one-step defect descent with single-grid width gates: β only designated protected F_l kernel, arbitrary ω; true full correction determinant kept by finite rank open, B-only alternative pool. No extreme or multi-step extension.
+
+### 0714 — Method-only exact limitations: single-pole Cauchy transformed short space constant; AD/RC packet surplus arithmetic not actual coupled rank. No new rank theorem or defect claim.

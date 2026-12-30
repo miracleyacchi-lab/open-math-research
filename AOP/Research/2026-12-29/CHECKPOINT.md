@@ -1,3 +1,3 @@
-# Checkpoint 0713
+# Checkpoint 0714
 
-### 0713 — Non-extreme protected zero-leading one-step defect descent with single-grid width gates: β only designated protected F_l kernel, arbitrary ω; true full correction determinant kept by finite rank open, B-only alternative pool. No extreme or multi-step extension.
+### 0714 — Method-only exact limitations: single-pole Cauchy transformed short space constant; AD/RC packet surplus arithmetic not actual coupled rank. No new rank theorem or defect claim.

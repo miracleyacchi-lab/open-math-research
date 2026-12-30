@@ -597,3 +597,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0712 f22a2ec6b691f52881552e181aa1c93cc2c4869e 18/18 exact; 0713
 ### 0713 — Non-extreme protected zero-leading one-step defect descent with single-grid width gates: β only designated protected F_l kernel, arbitrary ω; true full correction determinant kept by finite rank open, B-only alternative pool. No extreme or multi-step extension.
+
+- 0713 5b51b32cc84b70cb42fbc4200038027a1de78df0 16/16 exact; 0714
+### 0714 — Method-only exact limitations: single-pole Cauchy transformed short space constant; AD/RC packet surplus arithmetic not actual coupled rank. No new rank theorem or defect claim.
