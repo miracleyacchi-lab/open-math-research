@@ -1,0 +1,14 @@
+@OwnerData.toRawPrev : ∀ {a b r : ℕ} (D : OwnerData a b r) (h : D.ownerOK) (g : Fin a),
+  (D.toRaw.toPlan ⋯).prev g = prev g
+'RectangularH3.FA2039S.ScalarPacketTable2039.OwnerData.toRawPrev' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OwnerData.toRawSeats : ∀ {a b r : ℕ} (D : OwnerData a b r) (c : ℕ) (maxArm : Fin a → ℕ) (h : D.ownerOK),
+  D.seatsOK c maxArm → (D.toRaw.toPlan ⋯).numericOK c maxArm
+'RectangularH3.FA2039S.ScalarPacketTable2039.OwnerData.toRawSeats' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+grid_of_scalar_row : ∀ (T : Array Donor) (F : Row), Row.valid T F → GridSpan F.a F.b F.c F.r
+'RectangularH3.FA2039S.ScalarPacketTable2039.grid_of_scalar_row' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
