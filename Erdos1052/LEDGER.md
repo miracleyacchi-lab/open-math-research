@@ -6411,3 +6411,14 @@ The MIT-pinned constantterm/gln challenge and comparator matched the two publish
 - [再実行](Reports/common-parents-20261230/replay.log)　主計算、密度付き 2 設定、別の価格での UBSan 実行、Python 4 件が再現。[別計算](Reports/common-parents-20261230/cross.log) は 8747772 候補、670819 組の和および正の重み 425 個で一致。分岐と無限尾部を独立検証したわけではない。
 
 **未解決。** 上記は $K$ の下界と解の必要条件。$K$ の絶対上界と無限解列のいずれも未証明。
+
+## 2026-12-30　奇数成分の極大鎖 9 本までの分類と供給の共通の分割
+
+[報告の入口](Reports/chain-heights-20261230/README.md)　鎖は完全な奇素数冪を $t\mapsto2t-1$ でつなぐ。孤立点も数える。
+
+- [全列挙](Reports/chain-heights-20261230/search.md)　$b\le9$ で既知の 5 個だけ。未知解なら $b\ge10$。9 本の [主計算](Reports/chain-heights-20261230/main.log) 10 区分と [派生実装](Reports/chain-heights-20261230/check.log) 13 区分が完走。基礎部分を共有する。別の [Python 実装](Reports/chain-heights-20261230/direct.py) は 6 本まで同じ答え。
+- [制限付きの追加計算](Reports/chain-heights-20261230/frontier.md)　10〜12 本では $v_3(n)=1$、13〜16 本では $v_3(n)=1$ または $v_5(n)=v_7(n)=1$ が必要。10 本の最初の二鎖は 5 通りまで。未判定の区分は排除に使っていない。
+- [無条件の供給評価](Reports/chain-heights-20261230/cut.md)　長さ $\lambda$ 以下が $s_\lambda$ 本、$m=2b+1-s_\lambda$ とする。$K/2^m$ が大きいとき、2 が原始根である小さい素数への供給が同じ位置をまたぐ。3 または 5 が重複供給先でなければ $K\le3(2^m-1)(\log(16m)+(\lambda+8)\log2)$。[別鎖供給の付値](Reports/chain-heights-20261230/supply.md) と [長い鎖の対数寄与 $O(L^{-1/4}\log(2L))$](Reports/chain-heights-20261230/tail.md) も無条件。
+- [数体の GRH を仮定した評価](Reports/chain-heights-20261230/growth.md)　Artin 定数 $\mathfrak A$、$\rho_0=\sqrt{4+3\log2/\mathfrak A}=3.09203\ldots$、任意の $\eta>0$ に対し $K\ll_\eta(\rho_0+\eta)^b$、$\ell_{(i)}\ll_\eta(\rho_0+\eta)^{i-1}$。GRH はこの報告で証明していない。
+
+**未解決。** $b$ が増える場合の $K$ の絶対上界、または無限解族が必要。今回の証明は Lean 形式化と第三者査読を経ていない。
