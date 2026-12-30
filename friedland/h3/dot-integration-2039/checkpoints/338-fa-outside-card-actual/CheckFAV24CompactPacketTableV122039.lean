@@ -1,0 +1,4 @@
+import FAV24CompactPacketTableV122039
+open RectangularH3 RectangularH3.FA2039S RectangularH3.FA2039S
+#check @CompactPacketTable2039.grid_of_row
+#print axioms CompactPacketTable2039.grid_of_row

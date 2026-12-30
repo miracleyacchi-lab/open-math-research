@@ -1,0 +1,140 @@
+FAV24ReceiverArmFormulaV102039.lean:37:53: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    (if
+          (D.bits ⟨i, j⟩.fst ⟨i, j⟩.snd).testBit
+              (if ↑u < (D.partitions i).k j then min ↑w ↑u else D.d _a + min (↑w) (↑u - (D.partitions i).k j)) =
+            true then
+        D.sendB ⟨i, j⟩.fst ⟨i, j⟩.snd
+      else D.sendA ⟨i, j⟩.fst ⟨i, j⟩.snd) =
+      if
+          (D.bits i j).testBit
+              (if ↑u < (D.partitions i).k j then min ↑w ↑u else D.d i + min (↑w) (↑u - (D.partitions i).k j)) =
+            true then
+        D.sendB i j
+      else D.sendA i j
+Error: Application type mismatch: The argument
+  w
+has type
+  Fin (D.d (D.owner (D.groupMark i j u)))
+but is expected to have type
+  Fin (D.d _a)
+in the application
+  ↑w
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+a b r : ℕ
+D : OwnerSystem2039 a b r
+i : Fin a
+j : Fin (D.ng i)
+u : Fin ((D.partitions i).k j + (D.partitions i).q j)
+w : Fin (D.d (D.owner (D.groupMark i j u)))
+ho : D.owner (D.groupMark i j u) = i
+⊢ (if
+        (D.bits ⟨i, j⟩.fst ⟨i, j⟩.snd).testBit
+            (if ↑u < (D.partitions i).k j then min ↑w ↑u
+            else D.d (D.owner (D.groupMark i j u)) + min (↑w) (↑u - (D.partitions i).k j)) =
+          true then
+      D.sendB ⟨i, j⟩.fst ⟨i, j⟩.snd
+    else D.sendA ⟨i, j⟩.fst ⟨i, j⟩.snd) =
+    if
+        (D.bits i j).testBit
+            (if ↑u < (D.partitions i).k j then min ↑w ↑u else D.d i + min (↑w) (↑u - (D.partitions i).k j)) =
+          true then
+      D.sendB i j
+    else D.sendA i j
+FAV24ReceiverArmFormulaV102039.lean:60:59: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  i ≥ 0
+  h ≥ 0
+  h ≥ 0
+  h + i ≥ 0
+  e ≥ 0
+  c ≥ 0
+  c - e ≥ 1
+  b ≥ 0
+  b - h - i ≤ 0
+  b - i ≥ 1
+where
+ b := ↑(∑ w ∈ Finset.range d, if f w = true then 1 else 0)
+ c := ↑a
+ e := ↑↑y
+ h := ↑(d - {x ∈ Finset.range d | f x = true}.card)
+ i := ↑{x ∈ Finset.range d | f x = true}.card
+FAV24ReceiverArmFormulaV102039.lean:60:59: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  j ≥ 0
+  i ≥ 0
+  h ≥ 0
+  h ≥ 0
+  h + i ≥ 0
+  e ≥ 0
+  e - j ≥ 1
+  c ≥ 0
+  c - e ≤ -1
+  c - j ≥ 1
+  b ≥ 0
+  b - h - i ≤ 0
+  b - i ≥ 1
+where
+ b := ↑(∑ w ∈ Finset.range d, if f w = true then 1 else 0)
+ c := ↑↑g
+ e := ↑a
+ h := ↑(d - {x ∈ Finset.range d | f x = true}.card)
+ i := ↑{x ∈ Finset.range d | f x = true}.card
+ j := ↑↑y
+FAV24ReceiverArmFormulaV102039.lean:80:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  D.dest ⟨D.groupMark ?i ?j ?u, ?w⟩
+in the target expression
+  (if D.dest ⟨D.groupMark i j u, w⟩ = g then 1 else 0) =
+    if (if f ↑w = true then D.sendB i j else D.sendA i j) = g then 1 else 0
+
+a b r : ℕ
+D : OwnerSystem2039 a b r
+g i : Fin a
+j : Fin (D.ng i)
+u : Fin (D.groupSize ⟨i, j⟩)
+f : ℕ → Bool :=
+  fun w =>
+    (D.bits i j).testBit (if ↑u < (D.partitions i).k j then min w ↑u else D.d i + min w (↑u - (D.partitions i).k j))
+ho : D.owner (D.groupMark i j u) = i
+w : Fin (D.d (D.owner (D.groupMark i j u)))
+⊢ (if D.dest ⟨D.groupMark i j u, w⟩ = g then 1 else 0) =
+    if (if f ↑w = true then D.sendB i j else D.sendA i j) = g then 1 else 0
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    u
+  has type
+    Fin (D.groupSize ⟨i, j⟩)
+  but is expected to have type
+    Fin ((D.partitions i).k j + (D.partitions i).q j)
+  in the application
+    D.groupMark i j u
+FAV24ReceiverArmFormulaV102039.lean:82:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fun w => if D.dest ⟨D.groupMark i j u, w⟩ = g then 1 else 0
+in the target expression
+  (∑ i_1, if D.dest ⟨D.flattenGroup ⟨⟨i, j⟩, u⟩, i_1⟩ = g then 1 else 0) =
+    ∑ w ∈ Finset.range (D.d i), if (if f w = true then D.sendB i j else D.sendA i j) = g then 1 else 0
+
+a b r : ℕ
+D : OwnerSystem2039 a b r
+g i : Fin a
+j : Fin (D.ng i)
+u : Fin (D.groupSize ⟨i, j⟩)
+f : ℕ → Bool :=
+  fun w =>
+    (D.bits i j).testBit (if ↑u < (D.partitions i).k j then min w ↑u else D.d i + min w (↑u - (D.partitions i).k j))
+ho : D.owner (D.groupMark i j u) = i
+he :
+  (fun w => if D.dest ⟨D.groupMark i j u, w⟩ = g then 1 else 0) = fun w =>
+    if (if f ↑w = true then D.sendB i j else D.sendA i j) = g then 1 else 0
+⊢ (∑ i_1, if D.dest ⟨D.flattenGroup ⟨⟨i, j⟩, u⟩, i_1⟩ = g then 1 else 0) =
+    ∑ w ∈ Finset.range (D.d i), if (if f w = true then D.sendB i j else D.sendA i j) = g then 1 else 0
+'RectangularH3.FA2039S.OwnerSystem2039.groupArmFormula' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
