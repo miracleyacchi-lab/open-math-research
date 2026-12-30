@@ -1,0 +1,3 @@
+import QRFixedKey00LocalWitnessV1_2039
+#check @RectangularH3.FAOriginalQR2039.FixedKey00.localWitness
+#print axioms RectangularH3.FAOriginalQR2039.FixedKey00.localWitness

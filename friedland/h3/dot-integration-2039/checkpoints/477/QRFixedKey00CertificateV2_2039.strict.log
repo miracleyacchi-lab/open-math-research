@@ -1,0 +1,55 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o QRFixedKey00CertificateV2_2039.olean QRFixedKey00CertificateV2_2039.lean
+QRFixedKey00CertificateV2_2039.lean:34:63: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  0 ≤ a ≤ 5
+  a - b ≥ 0
+where
+ a := ↑↑h
+ b := ↑(qrlNo p)
+QRFixedKey00CertificateV2_2039.lean:39:92: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  b ≥ 0
+  0 ≤ a ≤ 7
+  a - b ≤ -1
+  a - c ≥ 0
+where
+ a := ↑↑i
+ b := ↑(qrlU p)
+ c := ↑(qrlNo p)
+QRFixedKey00CertificateV2_2039.lean:40:69: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  0 ≤ a ≤ 2
+  a - b ≥ -8
+where
+ a := ↑↑i
+ b := ↑(qrlNo p)
+QRFixedKey00CertificateV2_2039.lean:41:90: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  b ≥ 0
+  0 ≤ a ≤ 10
+  a - b ≤ -1
+  a - c ≥ 0
+where
+ a := ↑↑i
+ b := ↑(qrlP p)
+ c := ↑(qrlD p)
+QRFixedKey00CertificateV2_2039.lean:42:67: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  0 ≤ a ≤ 1
+  a - b ≥ -11
+where
+ a := ↑↑i
+ b := ↑(qrlD p)
+QRFixedKey00CertificateV2_2039.lean:65:16: error: failed to synthesize
+  Decidable
+    (∀ (i j : Fin 6),
+      M i j = (J *ᵥ fun n => ↑(v i n)) (finProdFinEquiv.symm j).1 * (F *ᵥ fun d => ↑(w i d)) (finProdFinEquiv.symm j).2)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+'RectangularH3.FAOriginalQR2039.FixedKey00.cert' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+monitored_exit=1 elapsed_s=6.210 peak_rss_kib=2457296 proc_sample_kib=2457296 rusage_peak_kib=2457288 user_s=4.655 system_s=1.423

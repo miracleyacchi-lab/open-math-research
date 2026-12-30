@@ -1,0 +1,45 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o QRFixedKey00CertificateV3_2039.olean QRFixedKey00CertificateV3_2039.lean
+QRFixedKey00CertificateV3_2039.lean:39:162: error: Application type mismatch: The argument
+  e
+has type
+  (fun i => ⟨↑i, ⋯⟩) i = (fun i => ⟨↑i, ⋯⟩) j
+but is expected to have type
+  i = j
+in the application
+  congrArg Fin.val e
+QRFixedKey00CertificateV3_2039.lean:40:150: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ d ≤ 2
+  0 ≤ c ≤ 2
+  c - d ≥ 1
+  b ≥ 0
+  a ≥ 0
+  a - b ≤ -1
+where
+ a := ↑↑((fun i => ⟨8 + ↑i, ⋯⟩) j)
+ b := ↑(qrlNo p)
+ c := ↑↑j
+ d := ↑↑i
+QRFixedKey00CertificateV3_2039.lean:41:160: error: Application type mismatch: The argument
+  e
+has type
+  (fun i => ⟨↑i, ⋯⟩) i = (fun i => ⟨↑i, ⋯⟩) j
+but is expected to have type
+  i = j
+in the application
+  congrArg Fin.val e
+QRFixedKey00CertificateV3_2039.lean:42:149: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ d ≤ 1
+  0 ≤ c ≤ 1
+  c - d ≥ 1
+  b ≥ 0
+  a ≥ 0
+  a - b ≤ -1
+where
+ a := ↑↑((fun i => ⟨11 + ↑i, ⋯⟩) j)
+ b := ↑(qrlD p)
+ c := ↑↑j
+ d := ↑↑i
+'RectangularH3.FAOriginalQR2039.FixedKey00.cert' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+monitored_exit=1 elapsed_s=8.228 peak_rss_kib=2457964 proc_sample_kib=2457964 rusage_peak_kib=2457964 user_s=6.497 system_s=1.646
