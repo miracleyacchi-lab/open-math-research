@@ -331,3 +331,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0335 d7702dcb93e374edf7fa6e5b496a4a3dcd0cc649 34/34 effective-axis complete all widths, pure adjacent independent. 0336 final weighted owner and root graph routing; new candidate sources.
 
 - 0336 1848a658ff13cfd62403fe9a8d0922c4452bb125 24/24 weighted owner independent and root graph9. 0337 independent graph6+9, new candidates.
+
+- 0337 c212ac073c42d468cd06ce240c52a9a42dfeaf99 38/38 verified graph6 independent and candidates. 0338 FINAL independent actual graph5 arbitrary balanced late dimension, root G512, stronger reservoir candidate.
