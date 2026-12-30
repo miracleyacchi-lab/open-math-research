@@ -1,0 +1,983 @@
+{
+  "schema": "h3-selected-project-header-custody-v1",
+  "inputs": [
+    "h3-dot-integration-candidates/FA-helper-import-closure.json"
+  ],
+  "roots": [
+    "h3-dot-2039/friedland/h3/recovery-20261230/U2-2039/unpacked/objects",
+    "h3-dot-parent-restores/H3_V24_U2_1241/objects",
+    "h3-dot-parent-restores/H3_V24_U2_1212/objects",
+    "h3-dot-parent-restores/H3_V24_Direct1189/objects",
+    "h3-dot-parent-restores/H3_V24_Direct1146/objects",
+    "h3-dot-parent-restores/H3_U2_Axis1119/objects",
+    "h3-dot-parent-restores/1114-flat-objects",
+    "h3-dot-base-recovery/base/work1114",
+    "h3-dot-base-recovery/base/old",
+    "h3-dot-base-recovery/base/old/parent",
+    "h3-dot-base-recovery/base/old/math",
+    "h3-dot-base-recovery/base/cache/objects",
+    "h3-dot-base-recovery/base/old/extra",
+    "h3-dot-base-recovery/base/arch/u2",
+    "h3-dot-base-recovery/base/scope/bin",
+    "h3-dot-base-recovery/base/prev/oldlink",
+    "h3-dot-base-recovery/base/v/check65/local-objects",
+    "h3-dot-base-recovery/base/now/selected-objects",
+    "h3-dot-base-recovery/base/fc/selected-objects"
+  ],
+  "verified_count": 57,
+  "verified_bytes": 19776120,
+  "unknown_project": [],
+  "stdlib_direct": [
+    "Init",
+    "Lean.Elab.Tactic.Omega",
+    "Mathlib.Algebra.BigOperators.Fin",
+    "Mathlib.Algebra.Field.ZMod",
+    "Mathlib.Algebra.MvPolynomial.Funext",
+    "Mathlib.Algebra.Order.Floor.Div",
+    "Mathlib.Algebra.Polynomial.Roots",
+    "Mathlib.Analysis.Complex.Basic",
+    "Mathlib.Combinatorics.Nullstellensatz",
+    "Mathlib.Data.Complex.Basic",
+    "Mathlib.Data.Fintype.Card",
+    "Mathlib.Data.Fintype.EquivFin",
+    "Mathlib.Data.Fintype.Prod",
+    "Mathlib.Data.Fintype.Sigma",
+    "Mathlib.Data.ZMod.Basic",
+    "Mathlib.LinearAlgebra.Basis.VectorSpace",
+    "Mathlib.LinearAlgebra.FiniteDimensional.Basic",
+    "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+    "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+    "Mathlib.LinearAlgebra.Pi",
+    "Mathlib.LinearAlgebra.Prod",
+    "Mathlib.LinearAlgebra.Quotient.Basic",
+    "Mathlib.LinearAlgebra.Vandermonde",
+    "Mathlib.Logic.Equiv.Fin.Rotate",
+    "Mathlib.Logic.Equiv.Fintype",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.FinCases",
+    "Mathlib.Tactic.LinearCombination",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Ring"
+  ],
+  "missing_stdlib_direct": [],
+  "status": "Observed object SHA checked against exact archived manifest; header closure only, not independent kernel validation",
+  "project": [
+    {
+      "module": "Bits",
+      "sha256": "8bdd04739e6b208c47e690cd6432c763e56883e9e55958180c9ba289edf64c4d",
+      "bytes": 357920,
+      "path": "h3-dot-base-recovery/base/old/parent/Bits.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/handnew/burst/Bits.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_1.tar.zst",
+      "member": "H3Work/handnew/burst/Bits.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "Compress",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "module": "CauchyPlus",
+      "sha256": "b462d3740020683b9ccb789202a3fccbd937e451d1a7cfbd2d549de773cf272d",
+      "bytes": 203392,
+      "path": "h3-dot-base-recovery/base/old/parent/CauchyPlus.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/CauchyPlus.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_1.tar.zst",
+      "member": "H3Work/finish/M193/CauchyPlus.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "PencilCauchy",
+        "Mathlib.Tactic.FieldSimp"
+      ]
+    },
+    {
+      "module": "Combine",
+      "sha256": "61fead97e03b253024cb42e245bcd128fd691b558cb2e447a3543760712df218",
+      "bytes": 126224,
+      "path": "h3-dot-base-recovery/base/old/parent/Combine.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/handnew/burst/Combine.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_1.tar.zst",
+      "member": "H3Work/handnew/burst/Combine.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "PhysicalGaleRaw2135"
+      ]
+    },
+    {
+      "module": "Compress",
+      "sha256": "ade32c30fa472ce447fbdc3c465f3b886865084ef59d58f01c894ee2b231e1e7",
+      "bytes": 198520,
+      "path": "h3-dot-base-recovery/base/old/parent/Compress.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/handnew/burst/Compress.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_1.tar.zst",
+      "member": "H3Work/handnew/burst/Compress.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "Combine"
+      ]
+    },
+    {
+      "module": "ContactColumns",
+      "sha256": "b6b08ae2dbc38d4a28740692c554e3afa795edd850b19753528ec94335ff1f5a",
+      "bytes": 213088,
+      "path": "h3-dot-base-recovery/base/old/parent/ContactColumns.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/ContactColumns.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_1.tar.zst",
+      "member": "H3Work/finish/M193/ContactColumns.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "ContactOpen"
+      ]
+    },
+    {
+      "module": "ContactOpen",
+      "sha256": "8fff6d48ccdb6a4b70850a2a76ad7b73a63947f59299464537d200a32dc8ca64",
+      "bytes": 188896,
+      "path": "h3-dot-base-recovery/base/old/parent/ContactOpen.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/ContactOpen.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_2.tar.zst",
+      "member": "H3Work/finish/M193/ContactOpen.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib.Algebra.MvPolynomial.Funext",
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+        "Mathlib.Data.Complex.Basic"
+      ]
+    },
+    {
+      "module": "Coverage",
+      "sha256": "1934c9ab8dcd0b4fa7c88afd2a62e5d1e4cef8ecc0598c2abd399ef13410445c",
+      "bytes": 308040,
+      "path": "h3-dot-base-recovery/base/old/parent/Coverage.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/Coverage.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_2.tar.zst",
+      "member": "H3Work/finish/M193/Coverage.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "Lean.Elab.Tactic.Omega"
+      ]
+    },
+    {
+      "module": "DirectAxes",
+      "sha256": "fb49616f05df10a0b79b345b8c060084c3fcf788445271b247e299c304e6bac6",
+      "bytes": 148464,
+      "path": "h3-dot-base-recovery/base/old/parent/DirectAxes.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/DirectAxes.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_2.tar.zst",
+      "member": "H3Work/finish/M193/DirectAxes.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "NodalWitness"
+      ]
+    },
+    {
+      "module": "DoubleReadout",
+      "sha256": "12c93e29e6370c33b06ef0b439d033af37442845510f39b25fcbd970d14d64fe",
+      "bytes": 617640,
+      "path": "h3-dot-base-recovery/base/old/parent/DoubleReadout.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/DoubleReadout.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_1.tar.zst",
+      "member": "H3Work/finish/M193/DoubleReadout.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "FourExtra"
+      ]
+    },
+    {
+      "module": "Equations",
+      "sha256": "47f393a9f3b2cd8379f1fd2865f1e2319f74d1a84c36fcbb262a9240f86432a6",
+      "bytes": 319608,
+      "path": "h3-dot-base-recovery/base/old/parent/Equations.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/handnew/burst/Equations.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_1.tar.zst",
+      "member": "H3Work/handnew/burst/Equations.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "Bits"
+      ]
+    },
+    {
+      "module": "FlatSweep",
+      "sha256": "04cb44eae3e5f98f57bd533f53f6c50d9a24f383f1f617a2812d198f78ead5a5",
+      "bytes": 209288,
+      "path": "h3-dot-base-recovery/base/old/parent/FlatSweep.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/FlatSweep.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_2.tar.zst",
+      "member": "H3Work/finish/FlatSweep.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "H3Steps"
+      ]
+    },
+    {
+      "module": "FourActual",
+      "sha256": "9617e116c97c90f8aee4c57bfe4cefddb8372d6e1b12e77a986758b4d9934054",
+      "bytes": 692568,
+      "path": "h3-dot-base-recovery/base/old/parent/FourActual.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/FourActual.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_1.tar.zst",
+      "member": "H3Work/finish/M193/FourActual.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "NodalGeneric",
+        "Mathlib.Tactic.LinearCombination"
+      ]
+    },
+    {
+      "module": "FourBuild",
+      "sha256": "3cf4bba794304d03826255aeaaca1ec7d0f21d03978486263efa2dd0f18c5a28",
+      "bytes": 623328,
+      "path": "h3-dot-base-recovery/base/old/parent/FourBuild.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/FourBuild.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_2.tar.zst",
+      "member": "H3Work/finish/M193/FourBuild.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "FourExtra",
+        "FourChosen",
+        "Mathlib.Tactic.NormNum"
+      ]
+    },
+    {
+      "module": "FourCauchy",
+      "sha256": "213e12428abdb75fd4a1fc1d6516a7bdb28b38060f5c7e0c7d778d68440855af",
+      "bytes": 153600,
+      "path": "h3-dot-base-recovery/base/old/parent/FourCauchy.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/FourCauchy.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_2.tar.zst",
+      "member": "H3Work/finish/M193/FourCauchy.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "FourRoute",
+        "CauchyPlus",
+        "ContactColumns"
+      ]
+    },
+    {
+      "module": "FourChosen",
+      "sha256": "793475f4399d0e0b68ff3dbef64f34aca3d8db2e278f393ac16349e8c2ffc6c2",
+      "bytes": 353544,
+      "path": "h3-dot-base-recovery/base/old/parent/FourChosen.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/FourChosen.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_1.tar.zst",
+      "member": "H3Work/finish/M193/FourChosen.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "FourCauchy"
+      ]
+    },
+    {
+      "module": "FourCounts",
+      "sha256": "d461326c1731a1e55d0fa73eb0870ede4bc09e36b3fe7735abc6661b925e1e7b",
+      "bytes": 2019544,
+      "path": "h3-dot-base-recovery/base/old/parent/FourCounts.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/FourCounts.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_2.tar.zst",
+      "member": "H3Work/finish/M193/FourCounts.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib.Data.Fintype.EquivFin",
+        "Mathlib.Data.Fintype.Prod",
+        "Mathlib.Data.Fintype.Sigma",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Tactic.FinCases",
+        "Lean.Elab.Tactic.Omega"
+      ]
+    },
+    {
+      "module": "FourExtra",
+      "sha256": "a49137696513ac143015da107510f4bd9fd0358aa30c1f88514b18d727a04067",
+      "bytes": 307176,
+      "path": "h3-dot-base-recovery/base/old/parent/FourExtra.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/FourExtra.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_1.tar.zst",
+      "member": "H3Work/finish/M193/FourExtra.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "FourActual",
+        "Mathlib.Tactic.FinCases"
+      ]
+    },
+    {
+      "module": "FourRoute",
+      "sha256": "b1946225ca75791a657dc756a8e8c3014841ef03d5eae5e240c043fa72f16e6a",
+      "bytes": 312472,
+      "path": "h3-dot-base-recovery/base/old/parent/FourRoute.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/FourRoute.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_2.tar.zst",
+      "member": "H3Work/finish/M193/FourRoute.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "FourCounts",
+        "Mathlib.Logic.Equiv.Fintype",
+        "Mathlib.Data.Fintype.Card"
+      ]
+    },
+    {
+      "module": "GaleBlocks",
+      "sha256": "dc8b99b971daea706fee305e69358e4a892dc44735c661b6d2b89969716810cf",
+      "bytes": 77296,
+      "path": "h3-dot-base-recovery/base/old/parent/GaleBlocks.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/GaleBlocks.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_2.tar.zst",
+      "member": "H3Work/finish/M193/GaleBlocks.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "GaleCells",
+        "GaleOwners"
+      ]
+    },
+    {
+      "module": "GaleCells",
+      "sha256": "0ab54dc2394781bdf7863e373b7351daebacab1b1e12df3be0a291455f84dc65",
+      "bytes": 427944,
+      "path": "h3-dot-base-recovery/base/old/parent/GaleCells.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/GaleCells.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_2.tar.zst",
+      "member": "H3Work/finish/M193/GaleCells.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "NodalGeneric"
+      ]
+    },
+    {
+      "module": "GaleOwners",
+      "sha256": "27701c91420c9175ce7bc5a43a6ad01ca0b8038fac287faa7ed9684d9cb2edc5",
+      "bytes": 123136,
+      "path": "h3-dot-base-recovery/base/old/parent/GaleOwners.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/GaleOwners.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_1.tar.zst",
+      "member": "H3Work/finish/M193/GaleOwners.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "GaleCells",
+        "NodalDual"
+      ]
+    },
+    {
+      "module": "GalePeriodTransport2258",
+      "sha256": "a91e487218b029ca285c96b61f66d316eeeaf86ffdd431aa34bee174ea7a0509",
+      "bytes": 80576,
+      "path": "h3-dot-base-recovery/base/old/parent/GalePeriodTransport2258.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/GalePeriodTransport2258.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_1.tar.zst",
+      "member": "H3Work/finish/M193/GalePeriodTransport2258.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "GaleBlocks",
+        "OddSecondOverlap1000"
+      ]
+    },
+    {
+      "module": "GaleRestrict",
+      "sha256": "1599738fde6d6bad6e6408d05c20d9c7edb9bb09156649679bdf6ed091655da8",
+      "bytes": 89968,
+      "path": "h3-dot-base-recovery/base/old/parent/GaleRestrict.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/GaleRestrict.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_2.tar.zst",
+      "member": "H3Work/finish/M193/GaleRestrict.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "GaleCells",
+        "Mathlib.Logic.Equiv.Fintype"
+      ]
+    },
+    {
+      "module": "GaleUniformPeriod2258",
+      "sha256": "11a84c86c3fd5ca1404e73d547ee1f02a89e630d2c13675cb80e6a69b12ffc68",
+      "bytes": 115128,
+      "path": "h3-dot-base-recovery/base/old/parent/GaleUniformPeriod2258.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/GaleUniformPeriod2258.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_2.tar.zst",
+      "member": "H3Work/finish/M193/GaleUniformPeriod2258.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "GalePeriodTransport2258",
+        "PaperGaleCompleteRows1920"
+      ]
+    },
+    {
+      "module": "GridBase",
+      "sha256": "7c75bd33d8ce38144d0c01e30db03a1d229ed1872ad37072c54f0af8a12a39a8",
+      "bytes": 474296,
+      "path": "h3-dot-base-recovery/base/old/parent/GridBase.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/GridBase.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_2.tar.zst",
+      "member": "H3Work/finish/M193/GridBase.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib.Combinatorics.Nullstellensatz",
+        "Mathlib.Algebra.MvPolynomial.Funext",
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "module": "H3Eliminate",
+      "sha256": "dfdc9ad281188ffd08bc444476b4d8defb596a838759f2fd181dc20918786756",
+      "bytes": 260368,
+      "path": "h3-dot-base-recovery/base/old/parent/H3Eliminate.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/H3Eliminate.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_2.tar.zst",
+      "member": "H3Work/finish/H3Eliminate.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "Wide"
+      ]
+    },
+    {
+      "module": "H3Steps",
+      "sha256": "e40caf8709655ec7c4feff25daedc60424bee5e993deee7ae5fb1b62c26562d0",
+      "bytes": 190416,
+      "path": "h3-dot-base-recovery/base/old/parent/H3Steps.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/H3Steps.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_2.tar.zst",
+      "member": "H3Work/finish/H3Steps.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "H3Eliminate"
+      ]
+    },
+    {
+      "module": "ModularLift",
+      "sha256": "f9d80b6df528f2d608268619e0c22c7f1306e27b16558fd0f685b2d0645d49b8",
+      "bytes": 120048,
+      "path": "h3-dot-base-recovery/base/old/parent/ModularLift.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/ModularLift.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_1.tar.zst",
+      "member": "H3Work/finish/M193/ModularLift.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib.Data.ZMod.Basic",
+        "Mathlib.Algebra.Field.ZMod",
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse"
+      ]
+    },
+    {
+      "module": "NodalContact",
+      "sha256": "858d920f9ca8b45efc1e129f7d148c1c1792d1661700d0724f234838ee21ad25",
+      "bytes": 489200,
+      "path": "h3-dot-base-recovery/base/old/parent/NodalContact.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/NodalContact.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_1.tar.zst",
+      "member": "H3Work/finish/M193/NodalContact.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib.LinearAlgebra.Vandermonde",
+        "Mathlib.Logic.Equiv.Fin.Rotate",
+        "Mathlib.Data.Complex.Basic",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "module": "NodalDual",
+      "sha256": "7941f5de15ccf8ff5f1b1ff21592a1dbd4fc51da6b1f5fee47e243a4d7345f53",
+      "bytes": 235168,
+      "path": "h3-dot-base-recovery/base/old/parent/NodalDual.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/NodalDual.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_1.tar.zst",
+      "member": "H3Work/finish/M193/NodalDual.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "NodalGeneric",
+        "ProjectedTangent"
+      ]
+    },
+    {
+      "module": "NodalGeneric",
+      "sha256": "6e9209a7e63ba6bc75afc2b6dfe85751a8a7144872094864b5f1ae62e57e0860",
+      "bytes": 508856,
+      "path": "h3-dot-base-recovery/base/old/parent/NodalGeneric.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/NodalGeneric.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_1.tar.zst",
+      "member": "H3Work/finish/M193/NodalGeneric.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "ContactColumns",
+        "Mathlib.Logic.Equiv.Fintype"
+      ]
+    },
+    {
+      "module": "NodalIndependent",
+      "sha256": "6baa38f27091b3eb3d281b9395d7ce71bc4a9e4864f950468dfc3295daa5db28",
+      "bytes": 107232,
+      "path": "h3-dot-base-recovery/base/old/parent/NodalIndependent.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/NodalIndependent.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_2.tar.zst",
+      "member": "H3Work/finish/M193/NodalIndependent.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "NodalContact"
+      ]
+    },
+    {
+      "module": "NodalWitness",
+      "sha256": "6d200f501d4c1b789abfc2e38ff29894dcdd48aed2458c22624e78135f017529",
+      "bytes": 200440,
+      "path": "h3-dot-base-recovery/base/old/parent/NodalWitness.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/NodalWitness.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_1.tar.zst",
+      "member": "H3Work/finish/M193/NodalWitness.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "NodalIndependent",
+        "NodalGeneric"
+      ]
+    },
+    {
+      "module": "OddSecondCard1000",
+      "sha256": "07facb81874caf7ecf9db406271fe425b77879f64ce2e810352d7fa2a64cf081",
+      "bytes": 83960,
+      "path": "h3-dot-base-recovery/base/old/parent/OddSecondCard1000.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/OddSecondCard1000.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_2.tar.zst",
+      "member": "H3Work/finish/M193/OddSecondCard1000.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "FourActual"
+      ]
+    },
+    {
+      "module": "OddSecondOverlap1000",
+      "sha256": "02ee94bba1362a00dd7f17ff2237d2f64b2e6f55282a03b86f8bd4fb24f6f65c",
+      "bytes": 992224,
+      "path": "h3-dot-base-recovery/base/old/parent/OddSecondOverlap1000.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/OddSecondOverlap1000.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_2.tar.zst",
+      "member": "H3Work/finish/M193/OddSecondOverlap1000.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "OverlapWitness",
+        "SwapCapacity",
+        "OddSecondTarget1000",
+        "OddSecondCard1000",
+        "DirectAxes"
+      ]
+    },
+    {
+      "module": "OddSecondTarget1000",
+      "sha256": "0972b2c6904e4a2643237b6f0325523c9b5cca14d090e11aa2f5b8706f3e2715",
+      "bytes": 730176,
+      "path": "h3-dot-base-recovery/base/old/parent/OddSecondTarget1000.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/OddSecondTarget1000.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_2.tar.zst",
+      "member": "H3Work/finish/M193/OddSecondTarget1000.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "OddSlots",
+        "Target"
+      ]
+    },
+    {
+      "module": "OddSlots",
+      "sha256": "1f4b95140aeea85549afb5986fe02ce2ee74f7b01a947b95109bfe073f284f7c",
+      "bytes": 355784,
+      "path": "h3-dot-base-recovery/base/old/parent/OddSlots.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/OddSlots.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_1.tar.zst",
+      "member": "H3Work/finish/M193/OddSlots.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "GaleBlocks",
+        "GaleRestrict",
+        "Mathlib.Data.Fintype.Sigma"
+      ]
+    },
+    {
+      "module": "OverlapWitness",
+      "sha256": "77f4d1dc506a6e0b37b3fe0ebd8dff4aaa2b8762c35cff44a81e4442756c1940",
+      "bytes": 576000,
+      "path": "h3-dot-base-recovery/base/old/parent/OverlapWitness.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/OverlapWitness.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_1.tar.zst",
+      "member": "H3Work/finish/M193/OverlapWitness.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "ReadProbes",
+        "GaleCells"
+      ]
+    },
+    {
+      "module": "PaperGaleCompleteRows1920",
+      "sha256": "853fae6e9948a8efa8eb1a65fc968d73a8da9e9e89c0286ea53709c69f3ab11e",
+      "bytes": 174856,
+      "path": "h3-dot-base-recovery/base/old/parent/PaperGaleCompleteRows1920.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/PaperGaleCompleteRows1920.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_2.tar.zst",
+      "member": "H3Work/finish/M193/PaperGaleCompleteRows1920.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "PaperGaleFullRows1920"
+      ]
+    },
+    {
+      "module": "PaperGaleFullRows1920",
+      "sha256": "190f6c2f7f6abb32094cab47eeb49a2fa36aeedee31741f8299abb63506464ff",
+      "bytes": 163024,
+      "path": "h3-dot-base-recovery/base/old/parent/PaperGaleFullRows1920.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/PaperGaleFullRows1920.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_1.tar.zst",
+      "member": "H3Work/finish/M193/PaperGaleFullRows1920.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "GaleOwners",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas"
+      ]
+    },
+    {
+      "module": "PencilCauchy",
+      "sha256": "1e213a6c3af8d59cf3cc60216ed98eaa98a4185fe6e5c52a1daa85b519a5b2ab",
+      "bytes": 152768,
+      "path": "h3-dot-base-recovery/base/old/parent/PencilCauchy.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/PencilCauchy.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_1.tar.zst",
+      "member": "H3Work/finish/M193/PencilCauchy.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib.Algebra.Polynomial.Roots",
+        "Mathlib.Data.Complex.Basic",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "module": "PhysicalGaleLift2135",
+      "sha256": "aca2ca9468826d249f0e832256d24a2a8b4665330fb94016e7a245405633fc56",
+      "bytes": 422200,
+      "path": "h3-dot-base-recovery/base/old/parent/PhysicalGaleLift2135.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/PhysicalGaleLift2135.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_1.tar.zst",
+      "member": "H3Work/finish/M193/PhysicalGaleLift2135.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "GaleCells",
+        "ModularLift",
+        "Mathlib.LinearAlgebra.Basis.VectorSpace"
+      ]
+    },
+    {
+      "module": "PhysicalGaleRaw2135",
+      "sha256": "12484add6e5e632891c956ea6a04f3d458e0ce4a9fc25208c98f8c8773a4e47f",
+      "bytes": 277552,
+      "path": "h3-dot-base-recovery/base/old/parent/PhysicalGaleRaw2135.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/PhysicalGaleRaw2135.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_2.tar.zst",
+      "member": "H3Work/finish/M193/PhysicalGaleRaw2135.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "PhysicalGaleLift2135",
+        "GaleUniformPeriod2258"
+      ]
+    },
+    {
+      "module": "ProjectedLift",
+      "sha256": "e1a89799c03f3b2c6b02fe5411e8c4dd7112d0d4094c400ba16505baaaea3876",
+      "bytes": 174232,
+      "path": "h3-dot-base-recovery/base/old/parent/ProjectedLift.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/ProjectedLift.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_1.tar.zst",
+      "member": "H3Work/finish/M193/ProjectedLift.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib.LinearAlgebra.Quotient.Basic",
+        "Mathlib.LinearAlgebra.Prod"
+      ]
+    },
+    {
+      "module": "ProjectedTangent",
+      "sha256": "fa2ef00ea68268c95f2366ef468510e5bd49ebf71b074645307241137d962a20",
+      "bytes": 327112,
+      "path": "h3-dot-base-recovery/base/old/parent/ProjectedTangent.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/ProjectedTangent.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_2.tar.zst",
+      "member": "H3Work/finish/M193/ProjectedTangent.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "ProjectedLift",
+        "ModularLift",
+        "Target",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "module": "ReadProbes",
+      "sha256": "d1bbe4613a4e443a9a3e05147a4cbb0c15a2b848f0061c98936c11bb8fe7276c",
+      "bytes": 464744,
+      "path": "h3-dot-base-recovery/base/old/parent/ReadProbes.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/ReadProbes.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_1.tar.zst",
+      "member": "H3Work/finish/M193/ReadProbes.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "SwapModel",
+        "DoubleReadout"
+      ]
+    },
+    {
+      "module": "Repeat",
+      "sha256": "6fe95dd64ec1fe9f01f3e1c818b9708782b63c91618e71c19db0daffaac8ca0c",
+      "bytes": 89064,
+      "path": "h3-dot-base-recovery/base/old/parent/Repeat.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/handnew/burst/Repeat.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_2.tar.zst",
+      "member": "H3Work/handnew/burst/Repeat.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "Combine"
+      ]
+    },
+    {
+      "module": "Selector",
+      "sha256": "41a1993ab88857793b6add66b7787e0e1d9d020414a17a8c24627182967c67e3",
+      "bytes": 257032,
+      "path": "h3-dot-base-recovery/base/old/parent/Selector.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/handnew/burst/Selector.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_1.tar.zst",
+      "member": "H3Work/handnew/burst/Selector.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "Equations"
+      ]
+    },
+    {
+      "module": "SwapBasis",
+      "sha256": "8c04c9d2c72153c0f9e073129ce91272c1224b1720ecad1d043f4f846c309811",
+      "bytes": 359080,
+      "path": "h3-dot-base-recovery/base/old/parent/SwapBasis.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/SwapBasis.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_1.tar.zst",
+      "member": "H3Work/finish/M193/SwapBasis.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "FourRoute"
+      ]
+    },
+    {
+      "module": "SwapCapacity",
+      "sha256": "e6768eeb3dc0e0da32ea263342c20f5d3cc26eac7f931b13a8606bb15e74d0b5",
+      "bytes": 1297328,
+      "path": "h3-dot-base-recovery/base/old/parent/SwapCapacity.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/SwapCapacity.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_1.tar.zst",
+      "member": "H3Work/finish/M193/SwapCapacity.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "FourCounts"
+      ]
+    },
+    {
+      "module": "SwapChart",
+      "sha256": "39d6842bbd022072d45b0b9640d4229e1bad3e87d09f66f1bbf2e07aee54098f",
+      "bytes": 461032,
+      "path": "h3-dot-base-recovery/base/old/parent/SwapChart.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/SwapChart.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_2.tar.zst",
+      "member": "H3Work/finish/M193/SwapChart.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "SwapBasis",
+        "FourChosen"
+      ]
+    },
+    {
+      "module": "SwapIso",
+      "sha256": "56d0be938ca85ec89a36bc25fa8fe02ed13640d464b619a7e5084f68a403e2c4",
+      "bytes": 234632,
+      "path": "h3-dot-base-recovery/base/old/parent/SwapIso.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/SwapIso.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_2.tar.zst",
+      "member": "H3Work/finish/M193/SwapIso.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "SwapChart",
+        "SwitchLinear",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Basic"
+      ]
+    },
+    {
+      "module": "SwapModel",
+      "sha256": "80bbb4efd615980dde3ffcdd7b8427eef73f7844396fc4e4e57874a4dae25b69",
+      "bytes": 443344,
+      "path": "h3-dot-base-recovery/base/old/parent/SwapModel.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/SwapModel.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_2.tar.zst",
+      "member": "H3Work/finish/M193/SwapModel.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "SwapIso",
+        "FourBuild"
+      ]
+    },
+    {
+      "module": "SwitchLinear",
+      "sha256": "ba9b8c7faf2641699aea5f40186511f1b532366a2e13c237592695645ecbeabf",
+      "bytes": 258480,
+      "path": "h3-dot-base-recovery/base/old/parent/SwitchLinear.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/SwitchLinear.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_2.tar.zst",
+      "member": "H3Work/finish/M193/SwitchLinear.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Basic",
+        "Mathlib.LinearAlgebra.Pi",
+        "Mathlib.Data.Complex.Basic",
+        "Mathlib.Tactic.FinCases"
+      ]
+    },
+    {
+      "module": "Target",
+      "sha256": "cd8f49b7c670720a7ada739bb769c6f6ddec1083e559914d3f3ca3e7abc73a12",
+      "bytes": 93520,
+      "path": "h3-dot-base-recovery/base/old/parent/Target.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/Target.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_1.tar.zst",
+      "member": "H3Work/finish/M193/Target.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "Coverage",
+        "GridBase",
+        "Mathlib.Algebra.Order.Floor.Div"
+      ]
+    },
+    {
+      "module": "Vector",
+      "sha256": "737c4789c0619fb0be2957bf575981a8931edc38992bb404e51178558df51473",
+      "bytes": 320272,
+      "path": "h3-dot-base-recovery/base/old/parent/Vector.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/handnew/burst/Vector.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_2.tar.zst",
+      "member": "H3Work/handnew/burst/Vector.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "Selector"
+      ]
+    },
+    {
+      "module": "Wide",
+      "sha256": "e27218c7f99ab076a483a357c157a292d1459ae4371aafd5963e6850cff207c6",
+      "bytes": 214320,
+      "path": "h3-dot-base-recovery/base/old/parent/Wide.olean",
+      "resolved_path": "h3-dot-base-recovery/base/v/recovered/H3Work/handnew/burst/Wide.olean",
+      "manifest": "h3-dot-base-recovery/restore-custody/routes65.tsv",
+      "archive": "H3_Common64_2.tar.zst",
+      "member": "H3Work/handnew/burst/Wide.olean",
+      "imports": [
+        "Init",
+        "Init",
+        "Vector"
+      ]
+    }
+  ]
+}
