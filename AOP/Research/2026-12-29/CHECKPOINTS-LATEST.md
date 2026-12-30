@@ -379,3 +379,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0359 3a89b5c31d0418a17ced3fb049e09cc73e03df49 28/28 exact including retry3 live ledgers. 0360 independent odd-core unbounded adjacent proof and actual global width3 interval candidate.
 
 - 0360 cc9519b2795dc4d10328540996bc9c3d900f73fc 20/20 exact. 0361 independent actual full integer slope interval and fixed-h Grassmann global rank, lastfraction closure.
+
+- 0361 28bc5e64dcb37b834a41ab40a321bff4be78d798 34/34 readback. 0362 independent joint two-A2, exact triple finite replay, broad typed-pole source candidate.

@@ -1,0 +1,2 @@
+# Independent triple projected A5 finite templates
+30 Dec 2026 11:00 JST. Root reconstructed actual owner row-pair annihilators by selecting an invertible two-coordinate minor and explicit Cramer formula (not source elimination), same literal LCG factor arrays; independent row-major rank over GF1009. Diagonal seed20261235 rank630/630, offdiag20261236 rank675/675. Finite actual char0 templates certified, global triple joint proof not yet independently audited.
