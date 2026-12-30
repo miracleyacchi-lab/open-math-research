@@ -1,0 +1,3 @@
+# Checkpoint 0370
+
+11:20 JST 0370: FINAL independent written exactly three comparable macro bases plus any finite FIXED nonbinary extras (all dimensions≥3), ALL balanced appended d≥3 sufficiently large S, actual true high occupancy via inherited min161 core lower and separate prior ceiling provenance, low all-q0368. This removes small d cutoff in those precise fixed-factor scopes, no binary extras/small d2 or arbitrary growing extras inference beyond root separate product-high gate. FINAL conditional actual generic many-owner B-partition/pure reduced Slack theorem: literal P/Z one/zero-owner gates, z≤n both signs and z>n lower only, not arbitrary lattice. User last11:16; six ongoing; no global AOP or H3 Lean.
