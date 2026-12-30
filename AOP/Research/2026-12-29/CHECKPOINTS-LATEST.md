@@ -381,3 +381,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0360 cc9519b2795dc4d10328540996bc9c3d900f73fc 20/20 exact. 0361 independent actual full integer slope interval and fixed-h Grassmann global rank, lastfraction closure.
 
 - 0361 28bc5e64dcb37b834a41ab40a321bff4be78d798 34/34 readback. 0362 independent joint two-A2, exact triple finite replay, broad typed-pole source candidate.
+
+- 0362 c2ac0a84980eb72800a2e440e634281d8a265a7c 22/22 readback. 0363 independent full unbounded upper λ integer interval, parity-free whole balanced dense aspect, joint A2 carry.
