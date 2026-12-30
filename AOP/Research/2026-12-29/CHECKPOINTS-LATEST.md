@@ -546,3 +546,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0695 e24d92b45426123c2bf2e7822f30b9285641f597 18/18 exact; 0696
 ### 0696 — Actual all-underadvanced 4-core triple packet exact specified h+q rank by real finalization surplus relay, including isolated nearhalf lower under gate. No full odd-advance/global joint theorem.
+
+- 0696 eecef0ccf218e22aae5b05d719ca14f7ab69185b 16/16 exact; 0697
+### 0697 — Actual H-positive high-only append upper in exact hidden maximally observable u=P−1, C−1 scope, all K incl split-column via true cyclic projected zero bundle. Actual finite mixed base remains open.
