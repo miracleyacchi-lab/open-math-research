@@ -459,3 +459,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0666 c99ac1fc8465c17f8774d3e1522c1fa6743f50b7 16/16 exact; 0667
 ### 0667 — LANDMARK positive-mass actual subproduct reservoir all ranks, including diffuse D comparable/larger b irrespective of other macro axes. Separate exact first-layer flow (NO global rank, mandatory correction), higher-hidden arithmetic flow (geometry pending), V12 candidate cutoff compiler. No whole AOP.
+
+- 0667 2d95ddba979046435c0f434b20583e4526ffd3b1 28/28 exact; 0668
+### 0668 — Stronger local first-intrinsic-layer packed target rank without global driver cap. Genuine exclusive one-target-source isolation; split-source joint determinant remains open.
