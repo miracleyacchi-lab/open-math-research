@@ -1,0 +1,1 @@
+Source-only three independent FB direct paid records. Each requires genuine original V4 orbit offer, uses already accepted original GridSpan and exact literal high/rank keys 25,25;452->125, 25,25;451->124, 27,27;545->154. No extra valid1160 cut, no true offers, no row enumeration/evaluation, no FA/FB/F/H3 closure. Parent authorization required for actual check.
