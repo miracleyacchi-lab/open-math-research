@@ -599,3 +599,6 @@ All repeated small dimension g modular seed and integrated two comparable large 
 
 ### 0412 LANDMARK
 FINAL independent every comparable two-large shape with growing bounded actual small-factor count/product and small degree D=o(b): arbitrary finite alphabet including odd-only, actual repeated g seed via exhaustive modular orbit and fixed-width shifts, constant tangent defect/owner deletion, normalized recovery and compactness. No fixed count, skew or arbitrary AOP completion. New genuine N1 W-only target grouped pencils and ordinary β derivative candidate structural, no literal closure. Nodal bounded holes row/column exact capacity source candidate. H3 paused.
+
+### 0413 LANDMARK
+FINAL integrated two comparable large axes with arbitrary unbounded small product W→∞ and small total degree D=o(b), only excluded growth pattern exactly one binary extra plus unbounded seed (2,a0,b,c). Bounded small all-g + growing max seed actual cases independently audited; no fixed W/skew or full AOP. Master accepted-scope/residual index frozen at 12:34 (update later). Required fixed free binary line amendment for growing tiny-low candidate saved, dependent proof still under audit. H3 paused.

@@ -483,3 +483,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0410 0df7ea821adc70b4bbbec40d2c18e67043d336d4 26/26 exact; 0411 modular any g and integrated growth candidate, growing tiny-low candidate, corroboration fixed rational.
 
 - 0411 e59abb329f10a82265f4fb418e5faab41640b4de 22/22 exact; 0412 FINAL all bounded-small growing actual core comparable large axes, no parity gate.
+
+- 0412 e4fba5ef7d516d2c4b8205deb6a3e0c8b8f991e8 20/20 exact; 0413 FINAL integrated unbounded small product except lone binary, master scope ledger.
