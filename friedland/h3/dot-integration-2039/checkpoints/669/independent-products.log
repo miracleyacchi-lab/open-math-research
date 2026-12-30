@@ -1,0 +1,32 @@
+monitored_command=bash -c ulimit -v 1572864; export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 H3_R5_EXTRACT_APPROVED=1; exec "$1" "$2" r192 "$3" r192-fixed-products-only /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python /workspace/scratch/2ad3bf610b58/h3-dot-fa-graft2039/r192-fixed-seed-stream-source2039-v1/R192IndependentSuppliedProductsGzip2039.py /workspace/scratch/2ad3bf610b58/h3-dot-fa-graft2039/r192-fixed-seed-extraction2039-v1/certificate.json.gz
+{
+  "status": "Exact integer/product replay only; no Lean/GridSpan or true residual claimed",
+  "inputSHA": "803ef9b75bc7b3f6d6c312b2fe09c12827ada7e46f4e8a93a4fa5b8d238f685f",
+  "key": [
+    13,
+    21,
+    75,
+    192,
+    81
+  ],
+  "p": 1009,
+  "results": [
+    {
+      "length": 81,
+      "k": 49,
+      "q": 32,
+      "columns": 1568,
+      "rows": 1568,
+      "stage_coeff_count": 161504
+    },
+    {
+      "length": 30,
+      "k": 19,
+      "q": 11,
+      "columns": 539,
+      "rows": 608,
+      "stage_coeff_count": 54237
+    }
+  ]
+}
+monitored_exit=0 elapsed_s=1.202 peak_rss_kib=83148 proc_sample_kib=83148 rusage_peak_kib=83148 user_s=0.630 system_s=0.381
