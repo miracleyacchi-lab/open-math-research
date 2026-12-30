@@ -1,0 +1,72 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o QRLayoutTrueRadialV2_2039.olean QRLayoutTrueRadialV2_2039.lean
+QRLayoutTrueRadialV2_2039.lean:49:13: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (qrLayoutPairAE2039 L hk (Sum.inl h) (Sum.inl h)) ⟨qrlCp (qrLayoutPairSpec2039 L hk hf (Sum.inl h) (Sum.inl h)), ⋯⟩
+in the target expression
+  ((qrLayoutPairAE2039 L hk (Sum.inl h) (Sum.inl h)) ⟨qrlCp p, ⋯⟩, qrLocalCol2039 L (Sum.inl h) (qrlocalRecvB p j)) =
+    ((qrAxisAE2039 L) (Sum.inl h), (qrAxisBE2039 L) (Sum.inl h))
+
+a b r k u : ℕ
+L : QRLayout2039 a b r k u
+hk : 2 ≤ k
+hf : ∀ (i : QRBlock k u), 0 < L.width i - qrMarked2039 i
+h : M
+j : QRLD2039 (qrLayoutPairSpec2039 L hk hf (Sum.inl h) (Sum.inl h))
+hj : ↑j = 0
+p : QRPairSpec2039 := qrLayoutPairSpec2039 L hk hf (Sum.inl h) (Sum.inl h)
+hc : qrlCp p = 0
+pair : qrlocalRecvA p j = ⟨qrlCp p, ⋯⟩ ∧ ↑(qrlocalRecvB p j) = 0
+⊢ ((qrLayoutPairAE2039 L hk (Sum.inl h) (Sum.inl h)) ⟨qrlCp p, ⋯⟩, qrLocalCol2039 L (Sum.inl h) (qrlocalRecvB p j)) =
+    ((qrAxisAE2039 L) (Sum.inl h), (qrAxisBE2039 L) (Sum.inl h))
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    ⟨qrlCp p, ⋯⟩
+  has type
+    Fin (qrla p)
+  but is expected to have type
+    Fin a
+  in the application
+    (qrLayoutPairAE2039 L hk (Sum.inl h) (Sum.inl h)) ⟨qrlCp p, ⋯⟩
+QRLayoutTrueRadialV2_2039.lean:109:44: error(lean.unknownIdentifier): Unknown identifier `hk`
+QRLayoutTrueRadialV2_2039.lean:109:47: error(lean.unknownIdentifier): Unknown identifier `hf`
+QRLayoutTrueRadialV2_2039.lean:110:44: error(lean.unknownIdentifier): Unknown identifier `hk`
+QRLayoutTrueRadialV2_2039.lean:110:47: error(lean.unknownIdentifier): Unknown identifier `hf`
+QRLayoutTrueRadialV2_2039.lean:112:35: error(lean.unknownIdentifier): Unknown identifier `hk`
+QRLayoutTrueRadialV2_2039.lean:112:38: error(lean.unknownIdentifier): Unknown identifier `hf`
+QRLayoutTrueRadialV2_2039.lean:115:35: error(lean.unknownIdentifier): Unknown identifier `hk`
+QRLayoutTrueRadialV2_2039.lean:115:38: error(lean.unknownIdentifier): Unknown identifier `hf`
+QRLayoutTrueRadialV2_2039.lean:118:40: error(lean.unknownIdentifier): Unknown identifier `hk`
+QRLayoutTrueRadialV2_2039.lean:118:43: error(lean.unknownIdentifier): Unknown identifier `hf`
+QRLayoutTrueRadialV2_2039.lean:126:38: error(lean.unknownIdentifier): Unknown identifier `hk`
+QRLayoutTrueRadialV2_2039.lean:126:41: error(lean.unknownIdentifier): Unknown identifier `hf`
+QRLayoutTrueRadialV2_2039.lean:135:45: error(lean.unknownIdentifier): Unknown identifier `hk`
+QRLayoutTrueRadialV2_2039.lean:135:48: error(lean.unknownIdentifier): Unknown identifier `hf`
+QRLayoutTrueRadialV2_2039.lean:136:47: error(lean.unknownIdentifier): Unknown identifier `hk`
+QRLayoutTrueRadialV2_2039.lean:136:50: error(lean.unknownIdentifier): Unknown identifier `hf`
+QRLayoutTrueRadialV2_2039.lean:136:47: error(lean.unknownIdentifier): Unknown identifier `hk`
+QRLayoutTrueRadialV2_2039.lean:136:50: error(lean.unknownIdentifier): Unknown identifier `hf`
+QRLayoutTrueRadialV2_2039.lean:137:64: error(lean.unknownIdentifier): Unknown identifier `hk`
+QRLayoutTrueRadialV2_2039.lean:137:67: error(lean.unknownIdentifier): Unknown identifier `hf`
+QRLayoutTrueRadialV2_2039.lean:139:65: error(lean.unknownIdentifier): Unknown identifier `hk`
+QRLayoutTrueRadialV2_2039.lean:139:68: error(lean.unknownIdentifier): Unknown identifier `hf`
+QRLayoutTrueRadialV2_2039.lean:143:37: error(lean.unknownIdentifier): Unknown identifier `hk`
+QRLayoutTrueRadialV2_2039.lean:143:40: error(lean.unknownIdentifier): Unknown identifier `hf`
+QRLayoutTrueRadialV2_2039.lean:143:70: error(lean.unknownIdentifier): Unknown identifier `hk`
+QRLayoutTrueRadialV2_2039.lean:143:73: error(lean.unknownIdentifier): Unknown identifier `hf`
+QRLayoutTrueRadialV2_2039.lean:144:47: error(lean.unknownIdentifier): Unknown identifier `hk`
+QRLayoutTrueRadialV2_2039.lean:144:50: error(lean.unknownIdentifier): Unknown identifier `hf`
+'RectangularH3.FAOriginalQR2039.qrRawRadialCell_block2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FAOriginalQR2039.qrRawRadialMark_zero2039' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FAOriginalQR2039.qrRawRadialCell_inj2039' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FAOriginalQR2039.qrActualRadialSample2039' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+monitored_exit=1 elapsed_s=4.019 peak_rss_kib=2351320 proc_sample_kib=2349960 rusage_peak_kib=2351320 user_s=2.777 system_s=1.149

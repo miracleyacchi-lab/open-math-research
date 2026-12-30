@@ -1,0 +1,7 @@
+import QRLayoutTrueRadialV2_2039
+open RectangularH3.FAOriginalQR2039
+#check @qrActualRadialSample2039
+#print axioms qrRawRadialCell_block2039
+#print axioms qrRawRadialMark_zero2039
+#print axioms qrRawRadialCell_inj2039
+#print axioms qrActualRadialSample2039
