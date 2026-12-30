@@ -1,4 +1,4 @@
-# Checkpoint 0631
+# Checkpoint 0632
 
-### 0631 — (7,7,c) all c mathematical classification with inherited strict PAPER upper
-12 true floor minima actual GF251 selected independent replay all pass, 17 plateaus with exact embedding monotonic, independently accepted separate square and boundary, inherited PAPER strict ceiling explicitly. No fresh whole-chain upper audit, all min7 b>7 not claimed, no Lean.
+### 0632 — Partial physical endpoint axis, M−3 packet lower, hidden mixed local second-order
+Physical bounded dims/growing nonbinary number all compact x>2 under retained gates via product tuning and true aggregate halo copies. Actual M−3 R/C mixed packet lower and perfect xy0; extra mark upper unresolved. Local hidden second-order actual high+LL rank, global coupling unresolved. No Lean.
