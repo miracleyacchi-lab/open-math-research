@@ -1,0 +1,1 @@
+MarkV4 stopped strictly on one reduced finite value equality. MarkV5 candidate literally adds exact congrArg some (Fin.ext rfl), no theorem type change. TrueRadialV8 only import of new pending MarkV5. No actual acceptance, no K, no rank computation. Previous GlobalPolynomialsV6 actual acceptance separately preserved.

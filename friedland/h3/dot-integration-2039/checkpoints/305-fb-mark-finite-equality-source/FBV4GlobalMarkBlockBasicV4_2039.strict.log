@@ -1,0 +1,13 @@
+FBV4GlobalMarkBlockBasicV4_2039.lean:37:48: error: unsolved goals
+c : Fin 3
+z : V4BlockIndex c
+h : (v4block c z).marked = 1
+hz : ↑z < 6
+⊢ some ⟨↑z, hz⟩ = some (v4MarkOfBlock c z h)
+'RectangularH3.FBOriginalV24.v4BlockMark' depends on axioms: [propext]
+'RectangularH3.FBOriginalV24.v4mark_block_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4mark_of_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4BCell_mark_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4MarkOfBlock' depends on axioms: [propext]
+'RectangularH3.FBOriginalV24.v4markOfBlock_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4markOfBlock_read' depends on axioms: [propext, sorryAx]
