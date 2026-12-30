@@ -1,0 +1,10 @@
+import FBOwnerPolynomialRowsV3
+open RectangularH3.FBOriginalV24
+#check ownerRow_annihilates
+#print axioms ownerRow_annihilates
+#check ownerRowPoly_eval
+#print axioms ownerRowPoly_eval
+#check sharedRowPoly_annihilates_first
+#print axioms sharedRowPoly_annihilates_first
+#check sharedRowPoly_annihilates_second
+#print axioms sharedRowPoly_annihilates_second

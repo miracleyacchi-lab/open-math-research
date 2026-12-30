@@ -1,0 +1,20 @@
+RectangularH3.FBOriginalV24.ownerRow_in_arm_columns.{u_1, u_2, u_3, u_4} {K : Type u_1} {A : Type u_2} {B : Type u_3}
+  {R : Type u_4} [CommRing K] [Fintype A] [Fintype B] [Fintype R] [DecidableEq A] [DecidableEq B]
+  (M : Matrix (A × B) (R ⊕ A ⊕ B) K) (x : A → K) (y : B → K) (dx : A → K) (dy : B → K)
+  (colA : ∀ (k : A × B) (i : A), M k (Sum.inr (Sum.inl i)) = if k.1 = i then y k.2 else 0)
+  (colB : ∀ (k : A × B) (j : B), M k (Sum.inr (Sum.inr j)) = if k.2 = j then x k.1 else 0) :
+  ∃ v, M.mulVec v = ownerRow x y dx dy
+'RectangularH3.FBOriginalV24.ownerRow_in_arm_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.projected_ownerRow_in_arm_columns.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {A : Type u_2}
+  {B : Type u_3} {R : Type u_4} {E : Type u_5} [CommRing K] [Fintype A] [Fintype B] [Fintype R] [DecidableEq A]
+  [DecidableEq B] (M : Matrix (A × B) (R ⊕ A ⊕ B) K) (N : Matrix (A × B) E K) (x : A → K) (y : B → K) (dx : A → K)
+  (dy : B → K) (colA : ∀ (k : A × B) (i : A), M k (Sum.inr (Sum.inl i)) = if k.1 = i then y k.2 else 0)
+  (colB : ∀ (k : A × B) (j : B), M k (Sum.inr (Sum.inr j)) = if k.2 = j then x k.1 else 0) :
+  ∃ v, (N.transpose * M).mulVec v = N.transpose.mulVec (ownerRow x y dx dy)
+'RectangularH3.FBOriginalV24.projected_ownerRow_in_arm_columns' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RectangularH3.FBOriginalV24.row_mul_eq_transpose_mulVec.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {A : Type u_2}
+  {B : Type u_3} {R : Type u_4} {E : Type u_5} [CommRing K] [Fintype A] [Fintype B] (P : Matrix R (A × B) K)
+  (N : Matrix (A × B) E K) (i : R) : (fun j => (P * N) i j) = N.transpose.mulVec fun k => P i k
+'RectangularH3.FBOriginalV24.row_mul_eq_transpose_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound]

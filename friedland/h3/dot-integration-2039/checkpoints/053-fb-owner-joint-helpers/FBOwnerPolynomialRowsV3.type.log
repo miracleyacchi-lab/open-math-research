@@ -1,0 +1,25 @@
+RectangularH3.FBOriginalV24.ownerRow_annihilates.{u_1, u_2, u_3} {K : Type u_1} {A : Type u_2} {B : Type u_3}
+  [CommRing K] [Fintype A] [Fintype B] (x : A → K) (y : B → K) (dx : A → K) (dy : B → K) (z : A × B → K)
+  (hx : ∀ (j : B), ∑ i, x i * z (i, j) = 0) (hy : ∀ (i : A), ∑ j, y j * z (i, j) = 0) :
+  ∑ j, ownerRow x y dx dy j * z j = 0
+'RectangularH3.FBOriginalV24.ownerRow_annihilates' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.ownerRowPoly_eval.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {A : Type u_2} {B : Type u_3}
+  {X : Type u_4} {I : Type u_5} [CommRing K] (x : I → A → MvPolynomial X K) (y : I → B → MvPolynomial X K) (u : X → K)
+  (i : I) (dx : A → K) (dy : B → K) (j : A × B) :
+  (MvPolynomial.eval u) (ownerRowPoly x y i dx dy j) =
+    ownerRow (fun a => (MvPolynomial.eval u) (x i a)) (fun b => (MvPolynomial.eval u) (y i b)) dx dy j
+'RectangularH3.FBOriginalV24.ownerRowPoly_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.sharedRowPoly_annihilates_first.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {A : Type u_2}
+  {B : Type u_3} {X : Type u_4} {I : Type u_5} [CommRing K] [Fintype A] [Fintype B] (x : I → A → MvPolynomial X K)
+  (y : I → B → MvPolynomial X K) (u : X → K) (i j : I) (z : A × B → K)
+  (hx : ∀ (b : B), ∑ a, (MvPolynomial.eval u) (x i a) * z (a, b) = 0) :
+  ∑ k, (MvPolynomial.eval u) (sharedRowPoly x y i j k) * z k = 0
+'RectangularH3.FBOriginalV24.sharedRowPoly_annihilates_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.sharedRowPoly_annihilates_second.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {A : Type u_2}
+  {B : Type u_3} {X : Type u_4} {I : Type u_5} [CommRing K] [Fintype A] [Fintype B] (x : I → A → MvPolynomial X K)
+  (y : I → B → MvPolynomial X K) (u : X → K) (i j : I) (z : A × B → K)
+  (hy : ∀ (a : A), ∑ b, (MvPolynomial.eval u) (y j b) * z (a, b) = 0) :
+  ∑ k, (MvPolynomial.eval u) (sharedRowPoly x y i j k) * z k = 0
+'RectangularH3.FBOriginalV24.sharedRowPoly_annihilates_second' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

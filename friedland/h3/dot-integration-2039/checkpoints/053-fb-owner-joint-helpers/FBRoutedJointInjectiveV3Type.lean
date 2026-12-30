@@ -1,0 +1,4 @@
+import FBRoutedJointInjectiveV3
+open RectangularH3.FBOriginalV24
+#check routedJoint_injective
+#print axioms routedJoint_injective

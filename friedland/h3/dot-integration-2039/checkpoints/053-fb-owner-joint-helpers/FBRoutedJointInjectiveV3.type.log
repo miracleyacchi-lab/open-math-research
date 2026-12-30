@@ -1,0 +1,7 @@
+RectangularH3.FBOriginalV24.routedJoint_injective.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {I : Type u_2} {L : Type u_3}
+  {Q : Type u_4} {T : Type u_5} [CommRing K] [Fintype I] [Fintype L] [DecidableEq I] [DecidableEq Q] (idx : I → L → Q)
+  (M : I → Matrix T L K) (priv : I → L → Prop)
+  (unique : ∀ (i : I) (l : L), priv i l → ∀ (j : I) (m : L), idx j m = idx i l → (j, m) = (i, l))
+  (shared_inj : ∀ (i : I) (w : L → K), (∀ (l : L), priv i l → w l = 0) → (M i).mulVec w = 0 → w = 0) :
+  Function.Injective (routedJoint idx M).mulVec
+'RectangularH3.FBOriginalV24.routedJoint_injective' depends on axioms: [propext, Classical.choice, Quot.sound]

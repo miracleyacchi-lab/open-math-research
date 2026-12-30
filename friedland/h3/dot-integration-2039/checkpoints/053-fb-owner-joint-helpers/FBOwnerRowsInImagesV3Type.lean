@@ -1,0 +1,8 @@
+import FBOwnerRowsInImagesV3
+open RectangularH3.FBOriginalV24
+#check ownerRow_in_arm_columns
+#print axioms ownerRow_in_arm_columns
+#check projected_ownerRow_in_arm_columns
+#print axioms projected_ownerRow_in_arm_columns
+#check row_mul_eq_transpose_mulVec
+#print axioms row_mul_eq_transpose_mulVec
