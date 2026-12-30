@@ -1,0 +1,4 @@
+import FBV4SubfamilyIntoFullLocal
+open RectangularH3.FBOriginalV24
+#check @v4_actual_subfamily_into_full
+#print axioms v4_actual_subfamily_into_full

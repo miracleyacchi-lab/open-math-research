@@ -1,0 +1,15 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o FBV4SubfamilyIntoFullLocalType.olean FBV4SubfamilyIntoFullLocalType.lean
+@v4_actual_subfamily_into_full : ∀ {K : Type u_1} {N : Type u_2} {U : Type u_3} {D : Type u_4} {P : Type u_5}
+  {H : Type u_6} {N0 : Type u_7} {U0 : Type u_8} {D0 : Type u_9} {P0 : Type u_10} {H0 : Type u_11} [inst : Field K]
+  [inst_1 : Fintype N] [inst_2 : Fintype U] [inst_3 : Fintype D] [inst_4 : Fintype P] [inst_5 : Fintype H] [Fintype N0]
+  [inst_7 : Fintype U0] [Fintype D0] [inst_9 : Fintype P0] [inst_10 : Fintype H0] [inst_11 : DecidableEq N]
+  [inst_12 : DecidableEq D] [DecidableEq N0] [DecidableEq D0] (n : N0 ≃ N) (d : D0 ≃ D) (u : U0 → U) (p : P0 → P)
+  (h : H0 → H) (A : Matrix N U K) (B : Matrix P D K) (C : H → Matrix N D K) (A0 : Matrix N0 U0 K) (B0 : Matrix P0 D0 K)
+  (C0 : H0 → Matrix N0 D0 K),
+  (∀ (i : N0) (j : U0), A0 i j = A (n i) (u j)) →
+    (∀ (i : P0) (j : D0), B0 i j = B (p i) (d j)) →
+      (∀ (h0 : H0) (i : N0) (j : D0), C0 h0 i j = C (h h0) (n i) (d j)) →
+        (∀ (T : Matrix N0 D0 K), ∃ X Y l, A0 * X + Y * B0 + ∑ h0, l h0 • C0 h0 = T) →
+          Function.Surjective (augmentMatrix A B C).mulVec
+'RectangularH3.FBOriginalV24.v4_actual_subfamily_into_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=0 elapsed_s=2.411 peak_rss_kib=2316192 proc_sample_kib=2282076 rusage_peak_kib=2316192 user_s=1.692 system_s=0.620
