@@ -1,0 +1,41 @@
+{
+  "stage": 1,
+  "series": "JDirectLow",
+  "module": "SelectedActualFAJDirectLowStage0012039",
+  "audit": "SelectedActualFAJDirectLowStage0012039ExactTypeAudit",
+  "cap_mib": 6000,
+  "accepted_imports": [
+    {
+      "dir": "h3-dot-integration-verified/selected-finite-core-2039-v1",
+      "manifest": "SELECTED-ACTUAL-FINITE-CORE.sha256",
+      "manifest_sha256": "314c11250df77e3f88e5927dafd14476d3d3b19fea0e54575822f277c1956e35",
+      "module": "SelectedActualFiniteCore2039",
+      "kind": "F"
+    },
+    {
+      "dir": "h3-dot-integration-verified/selected-DP29-stage-A2039-v1",
+      "manifest": "DP-STAGE-A-ACCEPTED.sha256",
+      "manifest_sha256": "cfaa75ee8c8bb998f1a3e81ef06d5b544524b26d68ea1f7f9875b02d73ffeb34",
+      "module": "SelectedActualDP29StageA2039",
+      "kind": "terminal"
+    }
+  ],
+  "stage_source_manifest_sha256": "f827ae26ae41387177329760465ba32857b3af1ef34543a48ad521b889fe0086",
+  "inventory_sha256": "0d47db52e48b3903b922d86ab1334cc8e637c39b5b019087308a0c80b72ff496",
+  "prep_sha256": "62e07273e66130c788bb85b6de1038d12b13fffa17c3134f6c6c260fbbfe7ad7",
+  "prep_manifest_sha256": "073e543c9de6498cd2f215fc900936c45eb607c9d2e7600df0b1d5828949baf3",
+  "identity_sha256": "494cce62fde123f399a6dabead1de0387e4e203afff8f6308a62e0428a22cbdc",
+  "graph_sha256": "9ba0af125106c0ebb14884b582c33e165ab97cc80d2daef373d1a088901a7752",
+  "expected_count": 200,
+  "generated_count": 0,
+  "root_count": 41,
+  "nonrec_raw_identity_count": 200,
+  "provider_bytes": 9827168,
+  "source_pins": {
+    "h3-dot-fa-graft2039/BuildSelectedFA1335Diagnostic2039.lean": "8c49a54388fcd9f9791e5c2b3ae18b29521bf97634e245ecce116ddae7e38ead",
+    "h3-dot-fa-graft2039/uniform-selected-stage-type-audit-source2039-v1/BuildUniformSelectedExactTypeAudit2039.lean": "e911d88a12dcd2d316af4e90d7fe1b298cb9d8f24bda7c76df37dfd53df4a369",
+    "h3-dot-fa-graft2039/uniform-selected-stage-type-audit-source2039-v1/PreflightUniformSelectedStage2039.lean": "36e28cfa02d8d51ae2511063208ef87d2723f70c908bc78e0670b019b04a163d",
+    "h3-dot-fa-graft2039/RawFA1335DPTerminalsIdentity2039-v2.lean": "2b3e2a5c6332739ebd9122a21ac7be05c1317a5d82eef2d2c33944415f797a15",
+    "h3-dot-integration-candidates/run_monitored.py": "30aad2a20a07c50fd460ac54a813f2ef009b88c08e1e6b0d9a74c8a65de47a66"
+  }
+}
