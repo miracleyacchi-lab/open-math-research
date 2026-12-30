@@ -1,4 +1,4 @@
-# Checkpoint 0435
+# Checkpoint 0436
 
-### 0435
-FINAL independent universal COMPLETE packet integer density physical scalar hyperplanes for any actual W,C≥2,P+Q=M,P,Q≥C+1, arbitrary external low row/col counts. Actual C−1 baseline, cyclic scalar full-support hyperplanes, true kernel-bundle rank. General exceptional noncomplete packet still needed for full fixed W seam. Narrow equal compactness synthesis immutable source (all constituent gates audited; independent synthesis note pending). H3 paused.
+### 0436 LANDMARK
+FINAL independent full narrow comparable near-square actual formats (2,d,a,b), a≤b, d→∞, d=o(a), and d−(b−a)→∞. True h≤a, actual a−k,b−k diverge and o(a), all positive/half/endpoints forest+actual tiny-low+tiny-high and compactness both signs, unequal dimensions verified twice. Includes all (2,d,n,n), any d=o(n) growing, no n/d³ requirement. Excludes bounded spare/h>a materially unequal. H3 paused.
