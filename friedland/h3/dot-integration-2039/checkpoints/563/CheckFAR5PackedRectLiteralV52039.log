@@ -1,0 +1,8 @@
+FACombo.R5.PackedRectLiteral2039.sound : ∀ (D : FACombo.R5.PackedRectLiteral2039) (m n k p : ℕ),
+  D.valid m n k p → D.L m k p * D.R n k p = D.result m n p
+'FACombo.R5.PackedRectLiteral2039.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FACombo.R5.PackedRectLiteral2039.read_sound : ∀ (D : FACombo.R5.PackedRectLiteral2039) (m n k p : ℕ),
+  D.valid m n k p →
+    ∀ (A : Matrix (Fin m) (Fin k) (ZMod p)) (C : Matrix (Fin k) (Fin n) (ZMod p)) (O : Matrix (Fin m) (Fin n) (ZMod p)),
+      A = D.L m k p → C = D.R n k p → O = D.result m n p → A * C = O
+'FACombo.R5.PackedRectLiteral2039.read_sound' depends on axioms: [propext, Classical.choice, Quot.sound]

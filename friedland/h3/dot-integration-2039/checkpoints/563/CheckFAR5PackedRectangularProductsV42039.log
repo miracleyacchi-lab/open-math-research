@@ -1,0 +1,18 @@
+@FACombo.R5.compact_rect_product2039 : ∀ {m n k p : ℕ} (B Q0 : ℕ) (ARow : Fin m → ℕ) (CRow : Fin k → ℕ)
+  (RRow QRow : Fin m → ℕ) (PC : Fin k → ℕ) (PR PQ : Fin m → ℕ),
+  0 < p →
+    0 < B →
+      0 < Q0 →
+        k * (p - 1) * (p - 1) < B →
+          p * (Q0 - 1) + (p - 1) < B →
+            (∀ (i : Fin k), PC i = RectangularH3.FBOriginalV24.spreadDigits p B n (CRow i)) →
+              (∀ (i : Fin m), PR i = RectangularH3.FBOriginalV24.spreadDigits p B n (RRow i)) →
+                (∀ (i : Fin m), PQ i = RectangularH3.FBOriginalV24.spreadDigits Q0 B n (QRow i)) →
+                  (∀ (i : Fin m), RectangularH3.FBOriginalV24.packedRowDot p k (ARow i) PC = p * PQ i + PR i) →
+                    ((RectangularH3.FBOriginalV24.natRectMatrix p fun i j =>
+                          RectangularH3.FBOriginalV24.radixDigit p (ARow i) j) *
+                        RectangularH3.FBOriginalV24.natRectMatrix p fun i j =>
+                          RectangularH3.FBOriginalV24.radixDigit p (CRow i) j) =
+                      RectangularH3.FBOriginalV24.natRectMatrix p fun i j =>
+                        RectangularH3.FBOriginalV24.radixDigit p (RRow i) j
+'FACombo.R5.compact_rect_product2039' depends on axioms: [propext, Classical.choice, Quot.sound]
