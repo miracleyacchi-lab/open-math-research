@@ -1,0 +1,23 @@
+# Adaptive residue stationary gap for actual exterior-free binary collision proof
+
+Independent audit requested for this exact improvement only; original all-sign theorem and Taylor quotient remain independently accepted. Same notation/collision setup as AOP-AllFactors-ExteriorFreeBinary-KappaCollision-AllSigns-ActualHessianPairs.md. Let b=min(κ,e)≥1, u=2b−2, d=L−u≥2, D=L+u+1=L+2b−1. Replace original Hessian gates H2≥2L and g−k+1>2L by
+ H2≥D,   g−k+1>D.
+Keep k≥κ+1, actual core pure g, all other rank setup unchanged. Conclusion identical (lower/upper/perfect min(κ,e) actual transfer, no exterior). For endpoint small b threshold D≈L rather than2L; worst b=floor(L/2) gives D≤2L−1.
+
+## 1. Only gcd1 of projected quadratic space needed
+
+At each shared q_j take fixed D-dimensional Hessian tensor subsystem E_test. Same stationary gives avoidance by T_B, and actual noncollided-simple span map makes low conormal L-plane generic after injective restriction to E_test^* (dimension D). Let V⊂E_test^* denote generic L-plane of restricted Q coordinate forms.
+
+Claim no projected coordinate subspace of dimension≥d (equivalently quotient by any U⊂C0 dim≤u) has common nonconstant factor in original ordinary chart polynomial ring. If d≥2 independent quadratics shared a nonconstant factor, factor must be linear (common quadratic would make them proportional). As in original proof, absence of pure block terms implies linear common factor supported on block subset I and all complementary factors supported on disjoint subset J (unused blocks assigned to J). Write a=Σ_{f∈I}d_f≥1, complement dimension L−a≥1. Fix projective common linear factor [ℓ], dim parameter a−1. Its products with linear forms on complementary blocks make linear family B_ℓ in original Hessian dual, dim L−a; restriction to E_test^* has dimension ≤L−a, regardless of ℓ. Generic L-plane V in D ambient meeting this restricted family in dim≥d imposes Schubert codim at least
+ d(D−L−(L−a)+d)=d(a+1)>a−1.
+Proof Schubert count: choose d-plane inside family (dimension≤d(L−a−d), if L−a<d impossible), then L-plane containing it (dimension (L−d)(D−L)); subtract from L(D−L). Vary [ℓ] dimension a−1, finite factor partitions, gives bad incidence strictly smaller than Grassmann. Even if image family rank varies, above uniform bound on all fibers; constructible incidence closure same dimensional bound. Thus generic actual V avoids all such intersections. Injective restriction preserves dimensions of original Q coordinate subspaces. This proves claim for ANY U dim≤u, not independent of actual marks. Surjectivity π(E_j)=C0 still from full L row restriction.
+
+For wedge rank: projected πQ coordinates span at least d independently, with gcd1 by claim. If projected M Q proportional identically, in fraction field their ratio is A/B reduced; each identity B M_j=A Q_j forces B divide every Q_j in ordinary UFD, so B unit. A polynomial ratio between homogeneous degree2 nonzero Q_j and corresponding degree2 M_j is constant (including zero). Hence M−λπ maps E_j into U as before. We need no individual quadratic irreducibility or pairwise gcd among specific two forms.
+
+## 2. Only exclude rank≤u of weight pencils
+
+Fix same two noncollided high owners i,i′. At each shared q_j take fixed D-dimensional E′⊂E_j. Other h−3 generic high tangents avoid E′ modulo T_{q_j} by stationary. Add two removed-owner radial lines as true simple marks and all k−κ old low + γ common radials. Actual raw rank count now N−2L+D≤N; all independent. Therefore E′ projects INJECTIVELY (rank D) into U_i⊕U_i′ (dim2L) in true high direct decomposition. Each π|U_i iso to C0 as before, so pair (R_i,R_i′)|E′ has rank D (not asserted onto C0²). For every nonzero pair (a,b), map aR_i+bR_i′ on E′ has rank≥D−L=u+1 by linear combination map C0²→C0 kernel dimension L. Thus fixing other weights and λ, affine rank-≤u locus for M−λπ in weight 2-plane c_i,c_i′ has projective closure no infinity by homogenized (u+1)-minors. Finite/empty. Vary λ and other weights as before; incidence dim≤h−1. Generic one c for all shared q_j excludes all rank≤u combinations for ALL λ. No need actual surjectivity of pencil.
+
+Together with §1, for any U dim≤u projected pair πQ_j,MQ_j nonproportional polynomial (otherwise pencil image contained U rank≤u). Greed b pair velocities: at each step preceding pair span dim≤2b−2=u, so successful. If upper e<κ, remaining κ−e Q-only vectors chosen as original using full π(E_j)=C0. True normalized radial quotient and actual Taylor transfer identical, no changes to high physical motion. Therefore all signs under new gates.
+
+No multi-target or universal inference. Source is exact additive relaxation and preserves stronger prior original theorem.
