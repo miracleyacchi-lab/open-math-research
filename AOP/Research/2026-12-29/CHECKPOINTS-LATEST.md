@@ -309,3 +309,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0324 11e7d038d6f074878a4c00c2e279d0c84b20553b 16/16 root heterogeneous mixing. 0325 FINAL independent three-scale, binary/heterogeneous, root actual appended Hadamard, union ledger.
 
 - 0325 f2ce6bd21651724e28601640e36f3b6a1b3abaa9 22/22 final independent aspect/heterogeneous, root append and union. 0326 actual append independent, arbitrary-effective-axis corollaries, variable receiver and equation-free local theorem.
+
+- 0326 1d6a7c3e027f1759d118731552d81d666afcedea 28/28 independent append/equation-free, root variable cluster. 0327 root logarithmic arithmetic and independent general H packet; other candidates.
