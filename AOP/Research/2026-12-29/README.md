@@ -486,3 +486,6 @@ FINAL independent written nested finite Euclidean forest actual lone-binary four
 
 ### 0392
 FINAL independent actual nodal effective all-mark X/Y compatibility factorization, occupied both-moves handled by polynomial Hermite product, ineffective local transverse rank min(C,q−1) or min(C,p−1), no joint global transverse proof. Exact partial shared no-LL detector strip source and min3 coprime nonperiodic torus active + all literal bin source candidate awaiting audit. No full AOP/H3 restart.
+
+### 0393
+FINAL independent arithmetic nonvacuity for true min3 periodic mixed perfect affine families, actual b,c,r and Gale integer gates, no automatic adjacent propagation. Candidate arbitrary g owner-density global fractional pure product interpolation/dual carry source e≥5 normal grouping feasible, purported exact global floor and p≥e−1, audit pending. No universal proof. H3 paused.

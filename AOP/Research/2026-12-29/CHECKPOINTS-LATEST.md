@@ -443,3 +443,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0390 7e0d2f086fb0abe9df9b4a78bf7bf5bd7360ae44 14/14 exact; 0391 FINAL nested Euclidean forest irrational/small gcd limiting ratio coverage.
 
 - 0391 13b052dbb846f91c872b2fc579b6c12720930dca 14/14 exact; 0392 FINAL nodal all motions effective factorization/local detector audit; true min3 coprime candidate.
+
+- 0392 2ba3ae3badfbe2e76b6b3fd0aae65232403701cf 18/18 exact; 0393 independent perfect affine nonvacuity and global density fractional candidate.
