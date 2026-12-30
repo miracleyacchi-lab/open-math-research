@@ -1,0 +1,131 @@
+{
+  "status": "Actual selected original eight physical rows have strict, exact type, independent K, standard3 (or subset) evidence. Two conditional paid proof records accepted in exact original PostDPFA.",
+  "accepted_manifest_sha256": "7c4d41febbb7ffb74c92044fa29573fabc1e1e02a6d03471edcd1584d32330f5",
+  "accepted_selected_stages_manifest_list_sha256": "d271f5749fb6fc439bb11f2edaa2984c92adadc5541a03c970a410545a54d29f",
+  "runner_sha256": "ea7f1b095c924d78bbbffc8fb6b15707be437fd243203e4e09542c16eb88988d",
+  "literal_candidate_source_sha256": "1eda7172143303abe7d81dfc823d89f8af55968c25a140a945c837d72ffd117d",
+  "literal_candidate_manifest_sha256": "edbf8dc513e99182bab74f62b6033a71338acac943935989f30d22283ab5a5e6",
+  "generic_adapter_accepted_manifest_sha256": "38eca2f539b6838083063d816fd7670ef262350a9787dd183bde001fb97ab188",
+  "objects": {
+    "FASelected1321EarlyBandPaid2039.olean": "f2b03480e510f7d5d8705973bff7d8f0e9aa5752c566cb424255918192c654df",
+    "FASelected1321EarlyBandPaidTypeAudit2039.olean": "64a9b07eb849bea223416e4403c25ef89153feb1454ea5f5a75e6ea88a7ded74",
+    "FASelected1321EightData2039.olean": "d9f8f8fd41b7e0263e6a3661acffa3be9afb97aaf7e87c127194c324d24a47f9",
+    "FASelected1321EightDataTypeAudit2039.olean": "ce52524669a9c1692b65f23f4348a5e9dea753f89121546edaa5dd4e4a05465c",
+    "FASelected1321SecondBandPaid2039.olean": "69d5b445149e245973326f265cb050321a0fffb59796338796a16695880ce84d",
+    "FASelected1321SecondBandPaidTypeAudit2039.olean": "0dc06c789a2bf13cb3973c5c0cc07404238a5116611359abeba4dcf068b19160"
+  },
+  "measurements": {
+    "FASelected1321EarlyBandPaid2039.independent.kernel": {
+      "elapsed_s": 18.569,
+      "peak_rss_kib": 4062576
+    },
+    "FASelected1321EarlyBandPaid2039.strict.log": {
+      "elapsed_s": 14.634,
+      "peak_rss_kib": 4455680
+    },
+    "FASelected1321EarlyBandPaidTypeAudit2039.independent.kernel": {
+      "elapsed_s": 7.892,
+      "peak_rss_kib": 3108912
+    },
+    "FASelected1321EarlyBandPaidTypeAudit2039.strict.log": {
+      "elapsed_s": 3.809,
+      "peak_rss_kib": 3496968
+    },
+    "FASelected1321EightData2039.independent.kernel": {
+      "elapsed_s": 6.845,
+      "peak_rss_kib": 3108596
+    },
+    "FASelected1321EightData2039.strict.log": {
+      "elapsed_s": 5.235,
+      "peak_rss_kib": 3507508
+    },
+    "FASelected1321EightDataTypeAudit2039.independent.kernel": {
+      "elapsed_s": 7.644,
+      "peak_rss_kib": 3108876
+    },
+    "FASelected1321EightDataTypeAudit2039.strict.log": {
+      "elapsed_s": 4.06,
+      "peak_rss_kib": 3494996
+    },
+    "FASelected1321SecondBandPaid2039.independent.kernel": {
+      "elapsed_s": 17.867,
+      "peak_rss_kib": 4502360
+    },
+    "FASelected1321SecondBandPaid2039.strict.log": {
+      "elapsed_s": 15.86,
+      "peak_rss_kib": 4896060
+    },
+    "FASelected1321SecondBandPaidTypeAudit2039.independent.kernel": {
+      "elapsed_s": 6.652,
+      "peak_rss_kib": 3108856
+    },
+    "FASelected1321SecondBandPaidTypeAudit2039.strict.log": {
+      "elapsed_s": 3.616,
+      "peak_rss_kib": 3497004
+    }
+  },
+  "actual_exact_types": [
+    "earlyAllChecked2039 : ∀ i : Fin 4, RectangularH3.FA2039S.ScalarPacketTable2039.Row.check donors (earlyRow2039 i) = true",
+    "earlyAllValid2039 : ∀ i : Fin 4, valid2039 (earlyRow2039 i)",
+    "earlyPaidRecord2039 : GridPaidSoundChecker2039 PostDPFA2039",
+    "secondAllChecked2039 : ∀ i : Fin 4, RectangularH3.FA2039S.ScalarPacketTable2039.Row.check donors (secondRow2039 i) = true",
+    "secondAllValid2039 : ∀ i : Fin 4, valid2039 (secondRow2039 i)",
+    "secondPaidRecord2039 : GridPaidSoundChecker2039 PostDPFA2039"
+  ],
+  "namespace": "RectangularH3.DotFiniteNarrow2039.FA1321SelectedEight2039",
+  "keys": {
+    "early": [
+      [
+        13,
+        21,
+        38,
+        149
+      ],
+      [
+        13,
+        21,
+        39,
+        150
+      ],
+      [
+        13,
+        21,
+        42,
+        155
+      ],
+      [
+        13,
+        21,
+        43,
+        157
+      ]
+    ],
+    "second": [
+      [
+        13,
+        21,
+        44,
+        159
+      ],
+      [
+        13,
+        21,
+        45,
+        160
+      ],
+      [
+        13,
+        21,
+        47,
+        163
+      ],
+      [
+        13,
+        21,
+        48,
+        164
+      ]
+    ]
+  },
+  "scope": "Frozen 81 donors and 8 literal rows validated once selected-new, split 4+4. Original exact Row.check_sound and actual original scalar GridSpan producer; generic exact row/cHigh key and all 7 original guards retained. No true guard membership, no .all band proof, no full width or FA closure. Earlier original candidate source-only; original candidate proof statement was not previously accepted or re-run."
+}
