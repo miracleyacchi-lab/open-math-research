@@ -509,3 +509,5 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 ### 0733 — Actual physical B-block unit radial same-sign ± room both adjacent criticals, exact growing-axis rays; adaptive integer window same E0,H0; all-high positive-f two-pole actual dominance removes selected group size cap under exact reserve/high-row gates. No unrestricted or numerical cutoff.
 
 ### 0734 — Actual active 2D A main rank2/3 incoming lemma via true direct normal rows and irreducible forms; constant-deficit variable shape packets genuine lower/variance theorem under exact gates. No full compact or nonperfect upper.
+
+### 0735 — LANDMARK all higher intrinsic adjacent remainders BOTH signs through s≤d/3, no rounding room/divisibility (d≥40,a≥162); arbitrary wider t≥2 both C−1/C−2 compatible eventual affine UPPER with class-split transport, genuine full residual dual and fixed LL. MANDATORY graph-only arbitrary fixed low counts clarification for all wider proofs. No greater layer/h0/lower/global AOP.

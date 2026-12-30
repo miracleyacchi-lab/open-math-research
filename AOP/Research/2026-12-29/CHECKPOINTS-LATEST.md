@@ -660,3 +660,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0733 21963131be0e304a4225a5e8177d45accb4c23e0 20/20 exact; 0734
 ### 0734 — Actual active 2D A main rank2/3 incoming lemma via true direct normal rows and irreducible forms; constant-deficit variable shape packets genuine lower/variance theorem under exact gates. No full compact or nonperfect upper.
+
+- 0734 e97ce3b7b1e803a83070e52af4459472a1277c3f 18/18 exact; 0735
+### 0735 — LANDMARK all higher intrinsic adjacent remainders BOTH signs through s≤d/3, no rounding room/divisibility (d≥40,a≥162); arbitrary wider t≥2 both C−1/C−2 compatible eventual affine UPPER with class-split transport, genuine full residual dual and fixed LL. MANDATORY graph-only arbitrary fixed low counts clarification for all wider proofs. No greater layer/h0/lower/global AOP.
