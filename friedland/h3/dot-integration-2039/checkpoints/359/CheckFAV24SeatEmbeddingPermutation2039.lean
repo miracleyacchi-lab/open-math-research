@@ -1,0 +1,4 @@
+import FAV24SeatEmbeddingPermutation2039
+open RectangularH3 RectangularH3.FA2039S RectangularH3.FA2039S
+#check @seatEmbeddingPermutation2039
+#print axioms seatEmbeddingPermutation2039

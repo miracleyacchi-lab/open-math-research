@@ -1,0 +1,4 @@
+grid_of_group_row : ∀ (T : Array Donor) (F : ScalarPacketTable2039.Row), Row.valid T F → GridSpan F.a F.b F.c F.r
+'RectangularH3.FA2039S.ScalarPacketTable2039.GroupTable.grid_of_group_row' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

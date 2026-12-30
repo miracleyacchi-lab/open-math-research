@@ -1,0 +1,26 @@
+{
+  "status": "GroupTable V16 actual final scalar row GridSpan and SeatEmbeddingPermutation actual strict/K/type std3 accepted. DirectSeatPlan V15 failed local Decidable Eq synthesis due system seat Fin alias, V16 explicit same raw Fin seat and sum goal change, no extra instance or gate change. ScalarDirectBridge V18 import-only updated from prior V17 term-transport alternative; previous sources/failures unchanged. No direct GridSpan yet.",
+  "modules": [
+    {
+      "old": "FAV24DirectSeatPlanV152039.lean",
+      "oldSHA": "b0fd2915ae2db6f93a0c751845aca2bf5219bee298cf7f372c6b0a2aeb0f550e",
+      "new": "FAV24DirectSeatPlanV162039.lean",
+      "newSHA": "6e43f4a9227983f5c7b5543b2b057ecc9e4e1fc2a6efff0439317db2915e4d20",
+      "imports": [
+        "import FAV24OwnerRawPlanV152039",
+        "import FAV24SeatEmbeddingPermutation2039"
+      ]
+    },
+    {
+      "old": "FAV24ScalarDirectTableBridgeV172039.lean",
+      "oldSHA": "ec1821abb1d9cef7e45dea143d4038ce68e8c74bba2badd2f585a7008dd00947",
+      "new": "FAV24ScalarDirectTableBridgeV182039.lean",
+      "newSHA": "9465db476465f18163e4623ef5f37a81fdb802c781fd839d890919235c5d49dd",
+      "imports": [
+        "import FAV24ScalarDirectTableV22039",
+        "import FAV24ScalarPacketTableBridgeV162039",
+        "import FAV24DirectSeatPlanV162039"
+      ]
+    }
+  ]
+}

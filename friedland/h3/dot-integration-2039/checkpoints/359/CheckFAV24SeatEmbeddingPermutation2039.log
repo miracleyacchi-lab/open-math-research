@@ -1,0 +1,3 @@
+@seatEmbeddingPermutation2039 : ∀ {p ell : ℕ},
+  p ≤ ell → ∀ (standard desired : Fin p ↪ Fin ell), ∃ pi, ∀ (u : Fin p), (Equiv.symm pi) (standard u) = desired u
+'RectangularH3.FA2039S.seatEmbeddingPermutation2039' depends on axioms: [propext, Classical.choice, Quot.sound]
