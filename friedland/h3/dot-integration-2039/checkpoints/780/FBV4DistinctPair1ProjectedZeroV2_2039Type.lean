@@ -1,0 +1,21 @@
+import FBV4DistinctPair1ProjectedZeroV2_2039
+#check RectangularH3.FBOriginalV24.dp1RadialOrQ2039
+#print axioms RectangularH3.FBOriginalV24.dp1RadialOrQ2039
+#check RectangularH3.FBOriginalV24.dp1Owner1Radials2039
+#print axioms RectangularH3.FBOriginalV24.dp1Owner1Radials2039
+#check RectangularH3.FBOriginalV24.dp1OtherTailNotQ2039
+#print axioms RectangularH3.FBOriginalV24.dp1OtherTailNotQ2039
+#check RectangularH3.FBOriginalV24.dp1GammaConormalZero2039
+#print axioms RectangularH3.FBOriginalV24.dp1GammaConormalZero2039
+#check RectangularH3.FBOriginalV24.dp1RadialConormalSupport2039
+#print axioms RectangularH3.FBOriginalV24.dp1RadialConormalSupport2039
+#check RectangularH3.FBOriginalV24.dp1OrdinaryRestrict2039
+#print axioms RectangularH3.FBOriginalV24.dp1OrdinaryRestrict2039
+#check RectangularH3.FBOriginalV24.dp1PrivateATailRestrict2039
+#print axioms RectangularH3.FBOriginalV24.dp1PrivateATailRestrict2039
+#check RectangularH3.FBOriginalV24.dp1PolyLOrdRead2039
+#print axioms RectangularH3.FBOriginalV24.dp1PolyLOrdRead2039
+#check RectangularH3.FBOriginalV24.dp1PolyLMomentRead2039
+#print axioms RectangularH3.FBOriginalV24.dp1PolyLMomentRead2039
+#check RectangularH3.FBOriginalV24.dp1ProjectedConormalZero2039
+#print axioms RectangularH3.FBOriginalV24.dp1ProjectedConormalZero2039
