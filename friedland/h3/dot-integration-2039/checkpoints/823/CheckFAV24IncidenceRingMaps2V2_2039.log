@@ -1,0 +1,9 @@
+@incKernelMap : ∀ {R : Type u_1} {S : Type u_2} [inst : CommRing R] [inst_1 : CommRing S] {I : Type u_3} {J : Type u_4}
+  [inst_2 : Fintype I] [inst_3 : DecidableEq I] [Fintype J] (f : R →+* S) (A : Matrix I I R) (C : Matrix J I R)
+  (d : J → R) (v : I → R),
+  (fun j => f (incKernel A C d v j)) = incKernel (A.map ⇑f) (C.map ⇑f) (fun j => f (d j)) fun i => f (v i)
+'RectangularH3.FA2039S.incKernelMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incIdealR_map : ∀ {R : Type u_1} {S : Type u_2} [inst : CommRing R] [inst_1 : CommRing S] {a b c r : ℕ}
+  (P : IncPlan a b r) (f : R →+* S) (Y : Fin r → Fin b → R) (Z : Fin r → Fin c → R),
+  (incIdealR P Y Z).map ⇑f = incIdealR P (fun t k => f (Y t k)) fun t k => f (Z t k)
+'RectangularH3.FA2039S.incIdealR_map' depends on axioms: [propext, Classical.choice, Quot.sound]
