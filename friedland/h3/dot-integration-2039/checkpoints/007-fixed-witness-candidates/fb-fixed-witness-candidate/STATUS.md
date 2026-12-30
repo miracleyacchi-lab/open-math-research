@@ -1,0 +1,1 @@
+Numeric candidate only. Original V24 §V.4 last3 local GF1009 witnesses and selected inverse arrays. Actual matrices must be checked in Lean and connected to augmented_surjective and original physical GridSpan. Do not count any FA/FB closure or numerical calculation as a proof. Source scripts, exact input/pivot ledger, original verification and fixed inverse logs preserved.
