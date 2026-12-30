@@ -1,0 +1,5 @@
+# Root mathematical audit 0736
+
+PASS simultaneous physical A/C reserve exact mixed all-q for lower verified a0,k,c0 with both a0,c0≥p0+1,p0>k fractional,A_base≥0, finite G. No tangent into simultaneous reserved corner, fill with uv actual B-full labels explicitly; per-axis private physical quotient on actual independent owner factors; actual mixed external pure A,C row weights (1,α,β) and bilinear cross terms land in already filled corner, exact same actual pivot graph and balanced word repair. All sufficiently large total u+v no aspect gate, not arbitrary density or full AOP.
+
+PASS two-color actual bridge reserve reuse: only adjacent pairs share split target, actual spare values zero elsewhere; disjoint same-pair reserves/opposite palettes adjacent and ordinary rows zero on selected bridge cols, lower triangular leakage as accepted. Exact independent common reserve count gate plus prior individual/aggregate/group gates. PASS odd all-high singleton low attachment alone, common R0 low product independent of literal grouping, actual separate high rank opens and scoped all-high dominance. No numeric B or universal AOP/Lean.
