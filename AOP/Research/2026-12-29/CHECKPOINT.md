@@ -1,3 +1,3 @@
-# Checkpoint 0671
+# Checkpoint 0672
 
-### 0671 — Zero-leading nonextreme protected stars one fewer actual corner block when A mod t∈{0,1}, all prior physical/dependency gates retained. No zero-leading faster descent or global cutoff.
+### 0672 — LANDMARK full specified viable low-P affine upper c=C−2 higher hidden via actual asymmetric spares and global second-order. Both c=C−1/C−2 upper now covered for u≤P−2 under exact gates, hidden orientation u≥P−1 remains.

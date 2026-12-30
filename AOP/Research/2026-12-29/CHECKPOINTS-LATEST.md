@@ -471,3 +471,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0670 ee4907dda276d1c232e09d8477f516080ee41937 20/20 exact; 0671
 ### 0671 — Zero-leading nonextreme protected stars one fewer actual corner block when A mod t∈{0,1}, all prior physical/dependency gates retained. No zero-leading faster descent or global cutoff.
+
+- 0671 c583682f75b7c4686247195821b6ec2bc43f15f3 16/16 exact; 0672
+### 0672 — LANDMARK full specified viable low-P affine upper c=C−2 higher hidden via actual asymmetric spares and global second-order. Both c=C−1/C−2 upper now covered for u≤P−2 under exact gates, hidden orientation u≥P−1 remains.
