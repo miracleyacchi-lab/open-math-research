@@ -1,0 +1,1 @@
+Scoped mathematical endpoint audit; no global AOP closure or Lean verification. Other routes remain candidates.
