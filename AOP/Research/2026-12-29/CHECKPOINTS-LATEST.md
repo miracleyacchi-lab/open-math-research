@@ -102,3 +102,7 @@ e44cb0a183ae433784459f02fd4cc131934e124c
 - 0503 75c66124f2c38198ecb13d7e071887b8f9e5ea04 20/20 exact; 0504 
 ### 0504 LANDMARK — FINAL EVERY normalized fixed-core D<C pair, ARBITRARY C≥4,P,Q≥C+1,P+Q=M, eventual all ranks. Symbolic exact positive baseline parity/LL allocation, both-sided actual switched reserve projection with MANDATORY 0502 corrected proof, universal lower signed window and explicit threshold independently audited; u0 prior0499. No finite arithmetic diagnostic used; D≥C arbitrary remains, no universal AOP/Lean.
 
+
+- 0504 718257c5cbdd6ac5979bd8c23a639eda82639ba5 16/16 exact; 0505 
+### 0505 LANDMARK — FINAL zero-leading both-negative integer affine offsets M=0, a≥6,t,A≥2, balanced or deficient s'≥A−1 (mirror s≥t−1), actual seedless eventual floor via protected column, true old-core bilinear correction and defect descent (no spare cross row), independently audited. Extreme deficient below gate remains. FINAL explicit 3000t≤W resource capacity for signed physical period proofs, actual checksum role-grid pure base locus and rank margins. No universal AOP/Lean.
+
