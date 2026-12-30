@@ -705,3 +705,6 @@ Root independent exact extreme near-unbalanced perfect rational q/S=u/v>2 CRT fa
 
 ### 0426
 Exact source candidates narrow actual last d=o(n), equal macros (2,d,n,n): positive residue finite forest and improved literal row occupancy threshold 1/2, actual growing tiny-low row bank using common fixed binary kernel lines and no low B spare deletion. Independent audits pending. No full intermediate d regime or unequal macros yet. H3 paused.
+
+### 0427
+FINAL root independent extreme relative seed bounded K=Wc/ρ: actual last a→∞ and K>1.5, or fixed nonbinary/two binaries and sufficiently large fixed K(ε), actual partition and both criticals. Central E≤k grouped private batches across half orientation independent physical/lower PASS, upper exact ≤1 slot deferral repair auditor written conditional on immutable source clarification. Do not treat broader all angles as full. H3 paused.

@@ -1,0 +1,17 @@
+# Extreme aspect seed with bounded retained product/aspect, two extra regimes
+
+30 December 2026 JST. Candidate amendment to AOP-ExtremeAspect-LargeActualSeed-RelativeAspect-UniformCritical-Recursion-20261230.md SHA454b53…; uses its exact actual lower recurrence and genuine subproduct upper, not assuming all extreme shapes. Same physical seed a0≥(1+ε)ρ, largest axes b≤c, ρ=c/b→∞, D_all=o(c), chosen last small actual axis/axes retaining seed. Now retained small product W_c/ρ→K finite positive rather than infinity. 
+Claim only:
+ A. chosen distinct actual nonbinary last a→∞ and K>3/2;
+ B. chosen distinct actual nonbinary last a≥3 or true two-binary grid, and sufficiently large FIXED K depending ε, explicitly K>max(8, 8(1+ε)/ε, 64/min(1/2,ε/(1+ε))²).
+No K≤3/2 or lone binary claim. Independent audit.
+
+Original lower normalized E=ρ(R−L)/W≤2/(1+ε) true all retained subproducts, actual upper at J-seed retained real critical R_J has a true saturation rank ≤(C_ε+o)R_J with C_ε=max(1.5,1+1/(1+ε))<2 (can choose intervening strict constant; earlier source proves uniformity). Let g=2−C_ε=min(1/2,ε/(1+ε)). 
+Final base N=W_c b c,S=(1+o)c (D=o c), X=N/(S+a)=(1+o)W_c b, X/S→K. True base loss ell≤[2/(1+ε)] W_c/ρ. For a≥3, gap R−X=(1+o)(a−1)W_c/ρ. In A, a→∞, so L−X→∞, true k+2 independent for actual k=floor(p/a) and p adjacent floor/ceil aX. In B with a possibly bounded, gap minus loss liminf≥[2−2/(1+ε)]K>16 by conservative stated K, so k+2 true. For two binaries use X=N/(S+3), gap factor2, same margin true k+3 independent. 
+One nonbinary last case exact sharp grouped evaluation: X/S→K>1.5, so k≥κ=S−σ (single); where σ≤S/2 or H≤L use sharp single occupancy inequality (prior independent sharp source), when H>L and σ>S/2 use actual double evaluation k+1≥2S−σ as X≥1.5S. True base rank as above, maximal room X(a−2)≥2S+2+(S+2)/a: in A since a→∞, holds for any K>1.5; in B since K>8 and a≥3. Do NOT require G≥S+3: actual lower input replaces that sufficient arithmetic. For sign-compatible outer slices direct ordinary grouping.
+Need (P) all actual partitions. α≤sqrtN, β=N/α, t=max(0,k−α+1),z=max(0,p−α+1). 
+A: If α≥2(S+a)/a, then β≤aN/[2(S+a)]=aX/2. Also α≤sqrtN=(sqrt K+o)c=o(aX) since a→∞. Thus z≥aX−α≥aX/2≥β eventual, pure coverage suffices (τ_J(t)≥min(t,β), z≥t). For all other α<2(S+a)/a=o(c), t=(1−o)X because X~K c and α=o c. If J has one/no large axis, coordinate fibers fill at W_J true marks ≪ t; both large axes but excludes seed, α≥a0→∞ gives trivial W_J b≪t; both large and seed retained, R_J=N/α /(S_J+1), t/R_J=(1−o)α≥2−o>C_ε+o, actual uniform seed-retained upper gives τ_J=β. Thus (P) in every case uniformly.
+B: α/X≤sqrtN/X=(1+o)/sqrt K. Hence t≥(1−1/sqrt K−o)X for all partitions, positive. One/no large or seed excluded trivial coordinate full as above. Seed retained with both large, t/R_J≥(1−1/sqrt K−o)α≥2−2/sqrt K−o>C_ε (our K>64/g² ensures 2/sqrt K<g/4). Actual uniform upper fills, (P) all. 
+Therefore both adjacent ranks by sharp actual grouped repair in A/B (outer cases direct), and all ranks by subsets/append.
+For two binaries in B, actual k/S→K>8 implies k≥6(S+2), actual k+3 independently lower as above. Use audited true four-cell opposite-low transitive proof, no partition need. 
+No unbounded K assumption here, but still balanced actual seed a0≥(1+ε)ρ and distinct nonbinary or true binary pair; no arbitrary K small or no-seed result. No H3 Lean/official submission.
