@@ -1,0 +1,257 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o QRLayoutLocalIntoGlobalV3_2039.olean QRLayoutLocalIntoGlobalV3_2039.lean
+QRLayoutLocalIntoGlobalV3_2039.lean:55:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  X (OS ?l) (AE ?a0)
+in the target expression
+  D.X o (qrlocalFreeA p t) * D.Y o (qrlocalFreeB p t) =
+    X (OS o) (AE (qrlocalFreeA p t)) * Y (OS o) (BS (qrlocalFreeB p t))
+
+a b r k u : ℕ
+L : QRLayout2039 a b r k u
+hk : 2 ≤ k
+hf : ∀ (i : QRBlock k u), 0 < L.width i - qrMarked2039 i
+i j : QRBlock k u
+D : QRLocalFactors2039 p
+onto : Function.Surjective (augmentMatrix (qrlocalA p D) (qrlocalB p D) (qrlocalCorr p D)).mulVec
+x : Var → ℂ
+hx : ∀ (l : QRLOsrc2039 p) (a_1 : Fin a), (eval x) (qrXPoly2039 L (qrPairSrcOrd2039 L hk hf i j l) (AE a_1)) = D.X l a_1
+hy :
+  ∀ (l : QRLOsrc2039 p) (b_1 : Fin (L.width i)),
+    (eval x) (qrYPoly2039 L (qrPairSrcOrd2039 L hk hf i j l) (BS b_1)) = D.Y l b_1
+hxr :
+  ∀ (l : QRLOdst2039 p) (a_1 : Fin a), (eval x) (qrXPoly2039 L (qrPairDstOrd2039 L hk hf i j l) (AE a_1)) = D.RX l a_1
+hyr :
+  ∀ (l : QRLOdst2039 p) (b_1 : Fin (L.width j)),
+    (eval x) (qrYPoly2039 L (qrPairDstOrd2039 L hk hf i j l) (BD b_1)) = D.RY l b_1
+X : qrOrdLabels2039 L → Fin a → ℂ := fun o a0 => (eval x) (qrXPoly2039 L o a0)
+Y : qrOrdLabels2039 L → Fin b → ℂ := fun o b0 => (eval x) (qrYPoly2039 L o b0)
+RX : Fin r → Fin a → ℂ := fun l a0 => (eval x) (qrRadialXPoly2039 L l a0)
+RY : Fin r → Fin b → ℂ := fun l b0 => (eval x) (qrRadialYPoly2039 L l b0)
+hxOS : ∀ (l : QRLOsrc2039 p) (a0 : Fin a), X (OS l) (AE a0) = D.X l a0
+hyOS : ∀ (l : QRLOsrc2039 p) (b0 : QRLBsrc2039 p), Y (OS l) (BS b0) = D.Y l b0
+hxDirect : ∀ (l : QRLOsrc2039 p) (a0 : QRLA2039 p), X (qrPairSrcOrd2039 L hk hf i j l) (AE a0) = D.X l a0
+hyDirect : ∀ (l : QRLOsrc2039 p) (b0 : QRLBsrc2039 p), Y (qrPairSrcOrd2039 L hk hf i j l) (BS b0) = D.Y l b0
+o : QRLOsrc2039 p
+t : QRLU2039 p
+⊢ D.X o (qrlocalFreeA p t) * D.Y o (qrlocalFreeB p t) =
+    X (OS o) (AE (qrlocalFreeA p t)) * Y (OS o) (BS (qrlocalFreeB p t))
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    qrlocalFreeA p t
+  has type
+    QRLA2039 p
+  but is expected to have type
+    Fin a
+  in the application
+    AE (qrlocalFreeA p t)
+QRLayoutLocalIntoGlobalV3_2039.lean:94:4: error: unsolved goals
+case inl
+a b r k u : ℕ
+L : QRLayout2039 a b r k u
+hk : 2 ≤ k
+hf : ∀ (i : QRBlock k u), 0 < L.width i - qrMarked2039 i
+i j : QRBlock k u
+D : QRLocalFactors2039 p
+onto : Function.Surjective (augmentMatrix (qrlocalA p D) (qrlocalB p D) (qrlocalCorr p D)).mulVec
+x : Var → ℂ
+hx : ∀ (l : QRLOsrc2039 p) (a_1 : Fin a), (eval x) (qrXPoly2039 L (qrPairSrcOrd2039 L hk hf i j l) (AE a_1)) = D.X l a_1
+hy :
+  ∀ (l : QRLOsrc2039 p) (b_1 : Fin (L.width i)),
+    (eval x) (qrYPoly2039 L (qrPairSrcOrd2039 L hk hf i j l) (BS b_1)) = D.Y l b_1
+hxr :
+  ∀ (l : QRLOdst2039 p) (a_1 : Fin a), (eval x) (qrXPoly2039 L (qrPairDstOrd2039 L hk hf i j l) (AE a_1)) = D.RX l a_1
+hyr :
+  ∀ (l : QRLOdst2039 p) (b_1 : Fin (L.width j)),
+    (eval x) (qrYPoly2039 L (qrPairDstOrd2039 L hk hf i j l) (BD b_1)) = D.RY l b_1
+X : qrOrdLabels2039 L → Fin a → ℂ := fun o a0 => (eval x) (qrXPoly2039 L o a0)
+Y : qrOrdLabels2039 L → Fin b → ℂ := fun o b0 => (eval x) (qrYPoly2039 L o b0)
+RX : Fin r → Fin a → ℂ := fun l a0 => (eval x) (qrRadialXPoly2039 L l a0)
+RY : Fin r → Fin b → ℂ := fun l b0 => (eval x) (qrRadialYPoly2039 L l b0)
+hxOS : ∀ (l : QRLOsrc2039 p) (a0 : Fin a), X (OS l) (AE a0) = D.X l a0
+hyOS : ∀ (l : QRLOsrc2039 p) (b0 : QRLBsrc2039 p), Y (OS l) (BS b0) = D.Y l b0
+hxDirect : ∀ (l : QRLOsrc2039 p) (a0 : QRLA2039 p), X (qrPairSrcOrd2039 L hk hf i j l) (AE a0) = D.X l a0
+hyDirect : ∀ (l : QRLOsrc2039 p) (b0 : QRLBsrc2039 p), Y (qrPairSrcOrd2039 L hk hf i j l) (BS b0) = D.Y l b0
+aRead :
+  ∀ (o : QRLOsrc2039 p) (t : QRLU2039 p),
+    qrlocalA p D o t = ambientFree X Y FC (OS o) (qrPairFreeLabel2039 L hk hf i j t)
+bRead :
+  ∀ (l : QRLP2039 p) (t : QRLD2039 p), qrlocalB p D l t = ambientRadial RX RY (qrPairRadLabel2039 L hk hf i j l) (Tgt t)
+o : QRLOsrc2039 p
+t : QRLD2039 p
+ob : QRLOsrc2039 p × QRLBdst2039 p
+oe : OS o = OS ob.1 ↔ o = ob.1
+be : BD (qrlocalRecvB p t) = BD ob.2 ↔ qrlocalRecvB p t = ob.2
+⊢ (if o = ob.1 then if qrlocalRecvB p t = ob.2 then D.X ob.1 (qrlocalRecvA p t) else 0 else 0) =
+    if OS o = qrPairSrcOrd2039 L hk hf i j ob.1 then if qrlocalRecvB p t = ob.2 then D.X ob.1 (qrlocalRecvA p t) else 0
+    else 0
+QRLayoutLocalIntoGlobalV3_2039.lean:98:4: error: unsolved goals
+case inr.inl
+a b r k u : ℕ
+L : QRLayout2039 a b r k u
+hk : 2 ≤ k
+hf : ∀ (i : QRBlock k u), 0 < L.width i - qrMarked2039 i
+i j : QRBlock k u
+D : QRLocalFactors2039 p
+onto : Function.Surjective (augmentMatrix (qrlocalA p D) (qrlocalB p D) (qrlocalCorr p D)).mulVec
+x : Var → ℂ
+hx : ∀ (l : QRLOsrc2039 p) (a_1 : Fin a), (eval x) (qrXPoly2039 L (qrPairSrcOrd2039 L hk hf i j l) (AE a_1)) = D.X l a_1
+hy :
+  ∀ (l : QRLOsrc2039 p) (b_1 : Fin (L.width i)),
+    (eval x) (qrYPoly2039 L (qrPairSrcOrd2039 L hk hf i j l) (BS b_1)) = D.Y l b_1
+hxr :
+  ∀ (l : QRLOdst2039 p) (a_1 : Fin a), (eval x) (qrXPoly2039 L (qrPairDstOrd2039 L hk hf i j l) (AE a_1)) = D.RX l a_1
+hyr :
+  ∀ (l : QRLOdst2039 p) (b_1 : Fin (L.width j)),
+    (eval x) (qrYPoly2039 L (qrPairDstOrd2039 L hk hf i j l) (BD b_1)) = D.RY l b_1
+X : qrOrdLabels2039 L → Fin a → ℂ := fun o a0 => (eval x) (qrXPoly2039 L o a0)
+Y : qrOrdLabels2039 L → Fin b → ℂ := fun o b0 => (eval x) (qrYPoly2039 L o b0)
+RX : Fin r → Fin a → ℂ := fun l a0 => (eval x) (qrRadialXPoly2039 L l a0)
+RY : Fin r → Fin b → ℂ := fun l b0 => (eval x) (qrRadialYPoly2039 L l b0)
+hxOS : ∀ (l : QRLOsrc2039 p) (a0 : Fin a), X (OS l) (AE a0) = D.X l a0
+hyOS : ∀ (l : QRLOsrc2039 p) (b0 : QRLBsrc2039 p), Y (OS l) (BS b0) = D.Y l b0
+hxDirect : ∀ (l : QRLOsrc2039 p) (a0 : QRLA2039 p), X (qrPairSrcOrd2039 L hk hf i j l) (AE a0) = D.X l a0
+hyDirect : ∀ (l : QRLOsrc2039 p) (b0 : QRLBsrc2039 p), Y (qrPairSrcOrd2039 L hk hf i j l) (BS b0) = D.Y l b0
+aRead :
+  ∀ (o : QRLOsrc2039 p) (t : QRLU2039 p),
+    qrlocalA p D o t = ambientFree X Y FC (OS o) (qrPairFreeLabel2039 L hk hf i j t)
+bRead :
+  ∀ (l : QRLP2039 p) (t : QRLD2039 p), qrlocalB p D l t = ambientRadial RX RY (qrPairRadLabel2039 L hk hf i j l) (Tgt t)
+o : QRLOsrc2039 p
+t : QRLD2039 p
+oa : QRLOrdA2039 p
+b0 : QRLBsrc2039 p := ⟨↑(qrlocalRecvB p t), ⋯⟩
+bEq : BS b0 = BD (qrlocalRecvB p t)
+oe : OS o = OS (↑oa).1 ↔ o = (↑oa).1
+ae : AE (qrlocalRecvA p t) = AE (↑oa).2 ↔ qrlocalRecvA p t = (↑oa).2
+⊢ (if o = (↑oa).1 then if qrlocalRecvA p t = (↑oa).2 then D.Y (↑oa).1 ⟨↑(qrlocalRecvB p t), ⋯⟩ else 0 else 0) =
+    if OS o = qrPairSrcOrd2039 L hk hf i j (↑oa).1 then
+      if qrlocalRecvA p t = (↑oa).2 then D.Y (↑oa).1 ⟨↑(qrlocalRecvB p t), ⋯⟩ else 0
+    else 0
+QRLayoutLocalIntoGlobalV3_2039.lean:108:4: error: unsolved goals
+case inr.inr.inl
+a b r k u : ℕ
+L : QRLayout2039 a b r k u
+hk : 2 ≤ k
+hf : ∀ (i : QRBlock k u), 0 < L.width i - qrMarked2039 i
+i j : QRBlock k u
+D : QRLocalFactors2039 p
+onto : Function.Surjective (augmentMatrix (qrlocalA p D) (qrlocalB p D) (qrlocalCorr p D)).mulVec
+x : Var → ℂ
+hx : ∀ (l : QRLOsrc2039 p) (a_1 : Fin a), (eval x) (qrXPoly2039 L (qrPairSrcOrd2039 L hk hf i j l) (AE a_1)) = D.X l a_1
+hy :
+  ∀ (l : QRLOsrc2039 p) (b_1 : Fin (L.width i)),
+    (eval x) (qrYPoly2039 L (qrPairSrcOrd2039 L hk hf i j l) (BS b_1)) = D.Y l b_1
+hxr :
+  ∀ (l : QRLOdst2039 p) (a_1 : Fin a), (eval x) (qrXPoly2039 L (qrPairDstOrd2039 L hk hf i j l) (AE a_1)) = D.RX l a_1
+hyr :
+  ∀ (l : QRLOdst2039 p) (b_1 : Fin (L.width j)),
+    (eval x) (qrYPoly2039 L (qrPairDstOrd2039 L hk hf i j l) (BD b_1)) = D.RY l b_1
+X : qrOrdLabels2039 L → Fin a → ℂ := fun o a0 => (eval x) (qrXPoly2039 L o a0)
+Y : qrOrdLabels2039 L → Fin b → ℂ := fun o b0 => (eval x) (qrYPoly2039 L o b0)
+RX : Fin r → Fin a → ℂ := fun l a0 => (eval x) (qrRadialXPoly2039 L l a0)
+RY : Fin r → Fin b → ℂ := fun l b0 => (eval x) (qrRadialYPoly2039 L l b0)
+hxOS : ∀ (l : QRLOsrc2039 p) (a0 : Fin a), X (OS l) (AE a0) = D.X l a0
+hyOS : ∀ (l : QRLOsrc2039 p) (b0 : QRLBsrc2039 p), Y (OS l) (BS b0) = D.Y l b0
+hxDirect : ∀ (l : QRLOsrc2039 p) (a0 : QRLA2039 p), X (qrPairSrcOrd2039 L hk hf i j l) (AE a0) = D.X l a0
+hyDirect : ∀ (l : QRLOsrc2039 p) (b0 : QRLBsrc2039 p), Y (qrPairSrcOrd2039 L hk hf i j l) (BS b0) = D.Y l b0
+aRead :
+  ∀ (o : QRLOsrc2039 p) (t : QRLU2039 p),
+    qrlocalA p D o t = ambientFree X Y FC (OS o) (qrPairFreeLabel2039 L hk hf i j t)
+bRead :
+  ∀ (l : QRLP2039 p) (t : QRLD2039 p), qrlocalB p D l t = ambientRadial RX RY (qrPairRadLabel2039 L hk hf i j l) (Tgt t)
+o : QRLOsrc2039 p
+t : QRLD2039 p
+pb : QRLPrivate2039 p × QRLBdst2039 p
+ae : AE (qrlocalRecvA p t) = AE (qrlocalPrivateOwner p pb.1) ↔ qrlocalRecvA p t = qrlocalPrivateOwner p pb.1
+be : BD (qrlocalRecvB p t) = BD pb.2 ↔ qrlocalRecvB p t = pb.2
+⊢ (if qrlocalRecvA p t = qrlocalPrivateOwner p pb.1 ∧ qrlocalRecvB p t = pb.2 then
+      D.X o (qrlocalPrivateA p pb.1) * D.Y o (qrlocalPrivateB p pb.1)
+    else 0) =
+    if qrlocalRecvA p t = qrlocalPrivateOwner p pb.1 ∧ qrlocalRecvB p t = pb.2 then
+      X (OS o) (AE (qrlocalPrivateA p pb.1)) * D.Y o (qrlocalPrivateB p pb.1)
+    else 0
+QRLayoutLocalIntoGlobalV3_2039.lean:113:4: error: unsolved goals
+case inr.inr.inr
+a b r k u : ℕ
+L : QRLayout2039 a b r k u
+hk : 2 ≤ k
+hf : ∀ (i : QRBlock k u), 0 < L.width i - qrMarked2039 i
+i j : QRBlock k u
+D : QRLocalFactors2039 p
+onto : Function.Surjective (augmentMatrix (qrlocalA p D) (qrlocalB p D) (qrlocalCorr p D)).mulVec
+x : Var → ℂ
+hx : ∀ (l : QRLOsrc2039 p) (a_1 : Fin a), (eval x) (qrXPoly2039 L (qrPairSrcOrd2039 L hk hf i j l) (AE a_1)) = D.X l a_1
+hy :
+  ∀ (l : QRLOsrc2039 p) (b_1 : Fin (L.width i)),
+    (eval x) (qrYPoly2039 L (qrPairSrcOrd2039 L hk hf i j l) (BS b_1)) = D.Y l b_1
+hxr :
+  ∀ (l : QRLOdst2039 p) (a_1 : Fin a), (eval x) (qrXPoly2039 L (qrPairDstOrd2039 L hk hf i j l) (AE a_1)) = D.RX l a_1
+hyr :
+  ∀ (l : QRLOdst2039 p) (b_1 : Fin (L.width j)),
+    (eval x) (qrYPoly2039 L (qrPairDstOrd2039 L hk hf i j l) (BD b_1)) = D.RY l b_1
+X : qrOrdLabels2039 L → Fin a → ℂ := fun o a0 => (eval x) (qrXPoly2039 L o a0)
+Y : qrOrdLabels2039 L → Fin b → ℂ := fun o b0 => (eval x) (qrYPoly2039 L o b0)
+RX : Fin r → Fin a → ℂ := fun l a0 => (eval x) (qrRadialXPoly2039 L l a0)
+RY : Fin r → Fin b → ℂ := fun l b0 => (eval x) (qrRadialYPoly2039 L l b0)
+hxOS : ∀ (l : QRLOsrc2039 p) (a0 : Fin a), X (OS l) (AE a0) = D.X l a0
+hyOS : ∀ (l : QRLOsrc2039 p) (b0 : QRLBsrc2039 p), Y (OS l) (BS b0) = D.Y l b0
+hxDirect : ∀ (l : QRLOsrc2039 p) (a0 : QRLA2039 p), X (qrPairSrcOrd2039 L hk hf i j l) (AE a0) = D.X l a0
+hyDirect : ∀ (l : QRLOsrc2039 p) (b0 : QRLBsrc2039 p), Y (qrPairSrcOrd2039 L hk hf i j l) (BS b0) = D.Y l b0
+aRead :
+  ∀ (o : QRLOsrc2039 p) (t : QRLU2039 p),
+    qrlocalA p D o t = ambientFree X Y FC (OS o) (qrPairFreeLabel2039 L hk hf i j t)
+bRead :
+  ∀ (l : QRLP2039 p) (t : QRLD2039 p), qrlocalB p D l t = ambientRadial RX RY (qrPairRadLabel2039 L hk hf i j l) (Tgt t)
+o : QRLOsrc2039 p
+t : QRLD2039 p
+pa : QRLPrivA2039 p
+ae : AE (qrlocalRecvA p t) = AE (↑pa).2 ↔ qrlocalRecvA p t = (↑pa).2
+be : BD (qrlocalRecvB p t) = BD ⟨0, ⋯⟩ ↔ ↑(qrlocalRecvB p t) = 0
+⊢ (if qrlocalRecvA p t = (↑pa).2 ∧ ↑(qrlocalRecvB p t) = 0 then
+      D.X o (qrlocalPrivateA p (↑pa).1) * D.Y o (qrlocalPrivateB p (↑pa).1)
+    else 0) =
+    if qrlocalRecvA p t = (↑pa).2 ∧ ↑(qrlocalRecvB p t) = 0 then
+      X (OS o) (AE (qrlocalPrivateA p (↑pa).1)) * D.Y o (qrlocalPrivateB p (↑pa).1)
+    else 0
+QRLayoutLocalIntoGlobalV3_2039.lean:97:25: error: This simp argument is unused:
+  oe
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [qrlocalCorr, qrPairCorrection2039, ambientCorrection, qrPairTargetEmbedding2039, qrPairTarget2039, be,
+    hxDirect]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QRLayoutLocalIntoGlobalV3_2039.lean:107:30: error: This simp argument is unused:
+  oe
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [qrlocalCorr, qrPairCorrection2039, ambientCorrection, qrPairTargetEmbedding2039, qrPairTarget2039,
+    ← bEq, ae, hyDirect, b0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QRLayoutLocalIntoGlobalV3_2039.lean:112:33: error: This simp argument is unused:
+  hxOS
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [qrlocalCorr, qrPairCorrection2039, ambientCorrection, qrPairTargetEmbedding2039, qrPairTarget2039,
+    qrPairPrivate_read2039, qrPairPrivate_ownerA2039, hyOS, ae, be]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QRLayoutLocalIntoGlobalV3_2039.lean:118:33: error: This simp argument is unused:
+  hxOS
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [qrlocalCorr, qrPairCorrection2039, ambientCorrection, qrPairTargetEmbedding2039, qrPairTarget2039,
+    qrPairPrivate_read2039, qrPairPrivate_ownerB2039, hyOS, ae, be]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.FAOriginalQR2039.qrLocalIntoGlobalSlice2039' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FAOriginalQR2039.qrAllLocalIntoGlobalSlices2039' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+monitored_exit=1 elapsed_s=14.633 peak_rss_kib=2352628 proc_sample_kib=2352628 rusage_peak_kib=2352628 user_s=5.821 system_s=2.703

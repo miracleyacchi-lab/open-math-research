@@ -1,0 +1,6 @@
+import QRLayoutLocalIntoGlobalV3_2039
+open RectangularH3.FAOriginalQR2039
+#check @qrLocalIntoGlobalSlice2039
+#check @qrAllLocalIntoGlobalSlices2039
+#print axioms qrLocalIntoGlobalSlice2039
+#print axioms qrAllLocalIntoGlobalSlices2039
