@@ -1,0 +1,15 @@
+# General rational density affine family with UNSPLIT full pole maps
+
+30 December 2026 JST. Sharper arithmetic corollary of `AOP-2-ArbitraryFirstAxis-UnsplitRight-ActualSelectedPacketKernel-And-IndependentFullPoleMaps.md`. Replaces all virtual shared-root bounds. Exact perfect seeds + accepted continuous radial packet propagation. No arbitrary density conclusion.
+
+Fix coprime 1<p<q/2, write q−p=m p+s, 1≤s<p, m≥2. Let n≥2,A≥2,a=n+A,d=A−2, g=1+ceil((n−1)/(A−1)). Require
+    m≥g,    m+p≤min(n,A−1).
+For P=qn+p,Q=qA−p and every sufficiently large integer (b,c) on affine c=P(b+a−2)/Q, actual all ranks expected, conditional independent mathematical audit of unsplit full-pole source. Compare earlier virtual root-budget condition A>n(m+1+u) or nL; here just independent long polynomial pole budget A−1≥m+p.
+
+Pure perfect b=q t, r=P t, h=p t,z=(q−p)t. K=A c−r, w=c−K, exact qK−p c=P(a−2). Therefore K/c→p/q<1/2, actual c≥2K eventually, K grows and E=K−n(a−2)>0, D=K−n(d+1). Partition highs into t components each with p pools, own low groups q−p, s size m+1 and p−s size m. Every packet size≥g so full low rank by unsplit packet proof via local selected E rank-witness, no virtual blocks. Efficient own literal high rank threshold g and finite input plane dims (n+1)(d+1) eventually satisfied. All selected packet/component physical labels constant (n(q−p)+(n+1)p)≤c for large t.
+
+Pool signed residual size after literal high rows ρ=M E−(n+1)(a−2). At m size ρ−w strictly negative, at m+1 strictly positive as w/K→(q−p)/p=m+s/p. Exact component sum
+    Σ_G(ρ_G−w)=(q−p)[K−n(a−2)]−p(n+1)(a−2)−p w=qK−pc−P(a−2)=0.
+Surplus representative injection gate (M_H−1)D=m[K−n(d+1)]≤w eventual because w/K→m+s/p>m. Choose integer sparse transportation table of s surplus and p−s deficient pools exhausting equal total, ≤p−1 positive edges. Common B=m+1 base poles (distinct within each pool), one extra pole per positive cross representative edge, total L≤m+p≤min(n,d+1). Actual independent FULL Mζ from unsplit geometry jointly fixed selected data, per-edge extra map arbitrary on representative coefficient→target cokernel. No shared type or root assignment. Thus component maximal transfer, all rank opens intersect across components and genuinely perfect tangent independent/full at all large compatible b=q t.
+
+Continuous actual radial packet affine bridge: θ=a−1−P/q has reduced denominator q, compatible t unique progression since gcd(q,Q)=gcd(q,p)=1. At density n+p/q, m+p≤A−1 implies A≥4+? at least 5, so n+p/q strict interior of supported single-axis radial interval even for odd a. Two consecutive compatible large pure perfect seeds exist. Hence all sufficiently large integer pairs on full affine line c=P(b+a−2)/Q, both floor/ceil, all ranks. No arbitrary rational p/q or arbitrary aspect ratio claim.

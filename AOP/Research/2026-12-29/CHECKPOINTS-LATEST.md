@@ -337,3 +337,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0338 5847e904ed43c58795a98bad84ca63a52d39a4bf 24/24 independent graph5 and G512 root. 0339 reservoir explicit ALL WIDTHS root independent PASS, alternate graph5 final, graph4 candidates.
 
 - 0339 cd45e099299a3fc512fdfb279a79a8f8e5119466 26/26 reservoir root independently complete and alternate graph5. 0340 FINAL independent four macroscopic actual graph with explicit threshold, mixed unsplit candidates.
+
+- 0340 ae364f7e90c6cd86ebdd9365bb4e27a0329757d5 26/26 final four macro explicit graph. 0341 root B-ary reservoir complete all-width gate and independent alternate4.
