@@ -420,3 +420,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0653 71fa719bd511ce5d6158c2c8aed11c79a2e7df6b 24/24 exact; 0654
 ### 0654 — Actual arbitrary passive-axis binary motif, growing critical occupancy at extreme aspect for all bounded small physical factor counts, and affine low-P C−2 upper corner all C=P/P+1 via true switched spares under exact gates. No bounded-x/comparable aspect, other h or complete AOP/Lean claim.
+
+- 0654 69bcb09fe66a182796c54ec1394ce839adcae775 20/20 exact; 0655
+### 0655 — A=2,d=0 bounded positive integer approach: actual multiple-private-high-root grouping saves dedicated donor packets under revised exact tail gates, with all original labels and common scalar constraints preserved. No d>0, numeric cutoff or global closure.
