@@ -518,3 +518,5 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 ### 0739 — Genuine opposite-boundary doubled bridge reserve reuse and exact uniform greedy modulo-wrap budget, improves actual positive-half capacities under unchanged physical gates. No numerical cutoff.
 
 ### 0740 — Both extreme physical first-axis reserve f=0/u scoped under same large C width; exact full single-peel partial conversion, paired distinct-source bins and one-split shared C joint compatibility. Wider all-half-layer rank still requires checked packing.
+
+### 0741 — LANDMARK SINGLE fixed nonbinary m≥3 plus three growing axes, eventual all aspects; true active A2 and paired donors, exact integer/partial matrix-slot corrections. Together prior lone-binary and fixed ≥2 extras, all fixed retained factor lists. Not bounded a/varying extras or full AOP; inherited PAPER ceiling, no Lean.
