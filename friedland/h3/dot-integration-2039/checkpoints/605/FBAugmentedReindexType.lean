@@ -1,0 +1,7 @@
+import FBAugmentedReindex
+#check @RectangularH3.FBOriginalV24.product_reindex_actual
+#check @RectangularH3.FBOriginalV24.augmented_reindex_actual
+#check @RectangularH3.FBOriginalV24.equiv_prescribed_label
+#print axioms RectangularH3.FBOriginalV24.product_reindex_actual
+#print axioms RectangularH3.FBOriginalV24.augmented_reindex_actual
+#print axioms RectangularH3.FBOriginalV24.equiv_prescribed_label

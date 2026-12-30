@@ -1,0 +1,4 @@
+import QRW1321ExactRowArithmeticV1_2039
+open RectangularH3.DotFiniteNarrow2039.W1321Paid2039
+#check @rowsChecked
+#print axioms rowsChecked
