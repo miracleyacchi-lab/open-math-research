@@ -403,3 +403,7 @@ Extreme zero-leading exact star replacement D revised, true protected transfer, 
 - 0648 0f7eeb1a5fa160217cea1c4500bd0c8554347ac2 20/20 exact; 0649
 ### 0649 — Original balanced strip per-residue, all P3 C4 scalar upper, and own unit remainder packet
 Four-factor d>=40,a>=162,c up to original balance ab−a−b+2: every j=0 or >=4 adjacent rank plus exact capacity, small j1..3 pending in some formats. Genuine actual reducible conormal elimination. P3,C4 entire positive-u scalar-overlap upper via at most6 hidden global second-order. Own packet h=qn+1 arbitrary q under h<=e+1. No universal AOP or Lean.
+
+- 0649 cfd8c2aeb69d8dea640f198cb10fe8ddffff6296 20/20 exact; 0650
+### 0650 — Isolated own residual divisor owner remainder packet
+Actual h=qn+r with r|q and h<=e+1, expected min(qk,he) under common prior killed A directions. Genuine grouped Cauchy completion. Nondivisor remainders and global coupling remain. No Lean.

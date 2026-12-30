@@ -1,0 +1,1 @@
+Mathematical only. Actual isolated 3-core h=qn+r,r|q, h<=e+1, true repeated g equal owner class, complement qn actual Cauchy stacks with same generic U, balanced class activation q/r and disjoint physical coefficients, exact leftover row count ceil(he/q)−h and Q-full rank open. No nondivisor remainder or global own+ext rank, no Lean.
