@@ -588,3 +588,6 @@ Min3 true literal-coupled periodic residual spacing source (G≥ℓ1,R'≤D0 and
 
 ### 0387
 FINAL independent min3 actual ALL literal + W rank in periodic spacing subfamily, G=gcd(R,s*)≥ℓ1, R'=R/G≤D0 and actual pure-channel budget z≥m(ℓ1+k0+R'), both nested Schur signs. Tight frame with physical DFT modes and independent actual left forms. Original integer-spacing case also audited. This is true tangent rank, not only unrestricted model; nonperiodic/gcd-small and other min3 regimes remain. H3 paused.
+
+### 0388
+FINAL independent arbitrary-g owner density compressed special-normal exact local floor, e fixed≥5, residual Lres≤(N_B+N_C+3)(e−1) and actual global rank h≤H_pack or simple p≥Lres. No p small blanket. Min3 periodic exact arithmetic nonvacuity/perfect families source candidate. Four middle matched-high and dual matched-low independent reported PASS awaiting combined written audit. AOP all domains not complete; H3 paused.

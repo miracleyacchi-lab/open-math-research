@@ -433,3 +433,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0385 88da8971a3bf121a7beca1824c3a9c249ce93d44 18/18 exact; 0386 literal periodic min3 source and dual four candidate.
 
 - 0386 2f4e11d3ae499284032b3d21e803db0cc35465f7 16/16 exact; 0387 FINAL true periodic min3 all literal rank independent written audit.
+
+- 0387 2ccc3e27d088295c13f502feedc149596ba2360a 14/14 exact; 0388 arbitrary owner-density residue independent local floor and actual conditional global.
