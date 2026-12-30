@@ -187,3 +187,6 @@ Actual same-color donor swap with mandatory image precision, gains exact kernel 
 
 ### 0599 — exact mixed width3 all p≥3, lone binary min5/6 complete, independent min3 spot check
 Five universal actual GF1009 minors independently replayed, exact mixed width3 all external counts and same-sign splits. Complete (2,5,b,c),(2,6,b,c) classification with literal finite arithmetic and known unbalanced defects. Min3 direct full physical Jacobian spot check13 corroborates 0593 independent116 normal route. No universal AOP or Lean.
+
+### 0600 — Lone binary min4 all third aspects
+Mathematical classification (2,4,b,c), 4<=b<=c, including correct unbalanced dimension; lower-dimensional sources pinned; bounded 126 formats, sole extra physical GF1009 rank121/121. Together with 0599 min5/6 and 0592 min3 high strip; no universal AOP or Lean claim.
