@@ -1,0 +1,4 @@
+import QRCommonDoubleSupportV4_2039
+set_option pp.universes true
+#check @RectangularH3.FBOriginalV24.common_double_supported_ambient2039
+#print axioms RectangularH3.FBOriginalV24.common_double_supported_ambient2039
