@@ -1,0 +1,1 @@
+NOT ACCEPTED: ReceiverRowsRecipes strict failed exclusively unused lambda binders x and y; mathematical bodies elaborated standard3 but no accepted full module or independent K. Changed anonymous binders only. Further ReceiverMarks/final receiver source changes solely same exact owner label cast. Both await strict/K/type. No rank or FA closure.
