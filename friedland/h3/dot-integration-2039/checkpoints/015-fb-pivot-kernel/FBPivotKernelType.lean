@@ -1,0 +1,5 @@
+import FBPivotKernel
+#check RectangularH3.FBOriginalV24.kernel_of_literal_pivots
+#check RectangularH3.FBOriginalV24.onto_of_literal_free
+#print axioms RectangularH3.FBOriginalV24.kernel_of_literal_pivots
+#print axioms RectangularH3.FBOriginalV24.onto_of_literal_free

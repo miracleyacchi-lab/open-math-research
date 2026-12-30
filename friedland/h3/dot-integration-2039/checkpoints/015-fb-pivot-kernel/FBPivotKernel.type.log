@@ -1,0 +1,10 @@
+RectangularH3.FBOriginalV24.kernel_of_literal_pivots.{u_1, u_2, u_3, u_4} {K : Type u_1} [Field K] {N : Type u_2}
+  {U : Type u_3} {W : Type u_4} [Fintype N] [Fintype U] [DecidableEq W] (A : Matrix N U K) (J : Matrix W N K)
+  (p : U ↪ N) (f : W ↪ N) (cover : ∀ (n : N), (∃ u, p u = n) ∨ ∃ w, f w = n) (ann : J * A = 0)
+  (identity : ∀ (i j : W), J i (f j) = if i = j then 1 else 0) (onto : Function.Surjective (A.submatrix (⇑p) id).mulVec)
+  (x : N → K) : J.mulVec x = 0 → ∃ v, A.mulVec v = x
+RectangularH3.FBOriginalV24.onto_of_literal_free.{u_1, u_2, u_4} {K : Type u_1} [Field K] {N : Type u_2} {W : Type u_4}
+  [Fintype N] [DecidableEq W] [Fintype W] [DecidableEq N] (F : Matrix W N K) (f : W ↪ N)
+  (identity : ∀ (i j : W), F i (f j) = if i = j then 1 else 0) : Function.Surjective F.mulVec
+'RectangularH3.FBOriginalV24.kernel_of_literal_pivots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.onto_of_literal_free' depends on axioms: [propext, Classical.choice, Quot.sound]
