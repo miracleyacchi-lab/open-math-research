@@ -206,3 +206,7 @@ e44cb0a183ae433784459f02fd4cc131934e124c
 - 0529 e8d532b5b741e0f7d25040ec828f08c96142a07a 16/16 exact; 0530 
 ### 0530 — PARTIAL genuine extreme all-period near-critical LOWER bound p−r0J with explicit O_M(W) owner loss; graph bank projected ordinary deletion and actual disjoint last chunks. Fixed W bounded loss, no exact floor or adaptive reserve coupling claim. Independent scope audit PASS.
 
+
+- 0530 e4a945a8f309aa4e215e0d6ad5b380cc455d3555 16/16 exact; 0531 
+### 0531 — PARTIAL actual all-period quantitative upper p+r0J under W=o(b), verified projected ordinary upper hypothesis; fixed W bounded rank bracket with 0530 in common scope. Honest addition creates same-sign marker/projected slack. No exact critical closure. Independent scope audit PASS.
+
