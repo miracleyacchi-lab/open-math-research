@@ -303,3 +303,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0321 da8e0d86a79961f281db2afeb514b73bf45ffbee 14/14 final independent fractional two-row. 0322 root symbolic binary Hadamard and physical graph owner H=C+1; new general candidates.
 
 - 0322 4b363591e53d960e1b5ecfb20ca1ebc5ffd7f349 26/26 verified symbolic Hadamard and owner graph. 0323 root general balanced residue and two-binary transitive all-aspect, H+1 all signs.
+
+- 0323 2ed4b801a3d95fea59e2f59f10ce52ef3e20e7d5 22/22 root general binary residue, two-binary grid, H+1 all signs. 0324 root general product and heterogeneous normal coupling PASS.
