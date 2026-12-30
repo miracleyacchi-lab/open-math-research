@@ -1,0 +1,88 @@
+one projection 298982 inputs 3560590 states 23 rows
+ao projection 307246 inputs 3207765 states 22 rows
+prefix cover 243 3641463 9
+prefix cover 405 10158 1
+gap L<=511 372634614 states 121231991 expanded 76 depth 73 hits
+gap extra 13097 states 4381 expanded 45 depth 0 hits
+test L<=511 138166295 states 31786606 expanded 70 depth 73 hits
+test extra 4686 states 1248 expanded 43 depth 0 hits
+cofactor 1 1 3 | 0 0 1
+solution 6 K 1 a 1 L 1 B (3,) A ()
+cofactor 1 2 3 5 | 0 0 1
+solution 60 K 1 a 2 L 1 B (3, 5) A ()
+cofactor 1 6 3 5 7 13 | 0 0 1
+solution 87360 K 3 a 6 L 1 B (3, 5, 7, 13) A ()
+cofactor 3 1 | 3 5 1
+solution 90 K 1 a 1 L 3 B () A (5, 9)
+cofactor 3 2 5 | 2 5 0
+cofactor 3 6 5 7 13 | 2 5 0
+cofactor 5 2 | 3 6 0
+cofactor 5 3 9 | 3 6 0
+cofactor 5 4 9 17 | 3 6 0
+cofactor 5 6 7 13 | 3 6 0
+cofactor 5 9 7 19 27 | 3 6 0
+cofactor 5 12 9 17 31 61 121 241 | 3 6 0
+cofactor 7 6 3 5 13 | 7 17 0
+cofactor 9 3 | 5 7 0
+cofactor 9 4 17 | 5 7 0
+cofactor 9 5 11 | 5 7 0
+cofactor 9 7 11 43 | 5 7 0
+cofactor 9 8 11 43 257 | 5 7 0
+cofactor 9 12 17 31 61 121 241 | 5 7 0
+cofactor 11 5 3 | 5 10 0
+cofactor 11 7 3 43 | 5 10 0
+cofactor 11 8 3 43 257 | 5 10 0
+cofactor 13 6 3 5 | 7 17 0
+cofactor 13 10 3 7 25 41 | 7 17 0
+cofactor 17 4 | 12 8 0
+cofactor 17 12 31 61 121 241 | 12 8 0
+cofactor 19 9 7 27 | 6 10 0
+cofactor 21 6 5 13 | 5 12 0
+cofactor 25 10 3 7 41 | 8 19 0
+cofactor 33 5 | 7 10 0
+cofactor 33 7 43 | 7 10 0
+cofactor 33 8 43 257 | 7 10 0
+cofactor 35 6 13 | 8 11 0
+cofactor 35 9 19 27 | 5 11 0
+cofactor 39 6 5 | 6 13 0
+cofactor 39 10 7 25 41 | 5 13 0
+cofactor 41 10 7 13 25 | 21 22 0
+cofactor 43 7 3 | 11 16 0
+cofactor 43 8 3 257 | 11 16 0
+cofactor 49 10 3 13 25 41 | 10 22 0
+cofactor 65 6 | 9 12 0
+cofactor 75 10 7 41 | 10 14 0
+cofactor 81 9 5 19 | 11 17 0
+cofactor 81 11 5 19 683 | 11 17 0
+cofactor 81 13 5 19 683 2731 | 11 17 0
+cofactor 81 15 7 11 83 331 | 15 18 0
+cofactor 81 16 7 11 83 331 65537 | 15 18 0
+cofactor 81 17 7 11 83 331 43691 | 15 18 0
+cofactor 81 19 7 11 83 331 43691 174763 | 15 18 0
+cofactor 91 10 3 25 41 | 8 22 0
+cofactor 125 18 3 7 11 13 19 37 109 | 10025 9792 1
+solution 146361946186458562560000 K 11 a 18 L 125 B (3, 7, 11, 13, 19, 37, 109) A (79, 157, 313, 625)
+cofactor 129 7 | 26 14 0
+cofactor 129 8 257 | 26 14 0
+cofactor 133 9 27 | 6 14 0
+cofactor 135 9 19 | 6 14 0
+cofactor 135 11 19 683 | 6 14 0
+cofactor 135 13 19 683 2731 | 6 14 0
+cofactor 147 10 13 25 41 | 7 16 0
+cofactor 155 12 9 17 61 121 241 | 13 18 0
+cofactor 175 10 3 41 | 13 23 0
+cofactor 257 8 | 100 88 0
+cofactor 273 10 25 41 | 6 17 0
+cofactor 279 12 17 61 121 241 | 36 17 0
+cofactor 287 10 13 25 | 23 23 0
+cofactor 297 15 7 83 331 | 14 20 0
+cofactor 297 16 7 83 331 65537 | 14 20 0
+cofactor 297 17 7 83 331 43691 | 14 20 0
+cofactor 297 19 7 83 331 43691 174763 | 14 20 0
+cofactor 305 12 9 17 121 241 | 15 20 0
+cofactor 375 18 7 11 13 19 37 109 | 33 32 0
+cofactor 425 20 3 7 19 29 2203 30841 61681 | 27 48 0
+cofactor 475 18 3 7 11 13 37 109 | 107 112 0
+cofactor 493 20 3 5 7 19 2203 30841 61681 | 60260 368769 0
+cofactor total 71149
+complete 6 60 90 87360 146361946186458562560000
