@@ -1,0 +1,4 @@
+import QRLiteralOptionColumnsOnto2039
+open RectangularH3.FAOriginalQR2039
+#check @literal_option_columns_onto2039
+#print axioms literal_option_columns_onto2039
