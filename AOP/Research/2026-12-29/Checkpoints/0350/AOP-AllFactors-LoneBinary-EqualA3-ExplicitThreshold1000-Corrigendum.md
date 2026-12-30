@@ -1,0 +1,2 @@
+# Display correction to explicit equal lone-binary threshold1000
+The display in AOP-AllFactors-LoneBinary-EqualA3-ExplicitThreshold1000.md concerning the deficit-high relation prefix is exactly floor(κ_d/3) = floor((2n−9)/3), not (2n−9)/3 if n≡1 mod3. The required bound on the integer prefix length g1 is unchanged: any established strict bound against (2n−9)/3 yields the corresponding integer bound. No change to actual allocation, template set, threshold n≥1000, or rank proof. Independent threshold audit PASS as reported by parent.
