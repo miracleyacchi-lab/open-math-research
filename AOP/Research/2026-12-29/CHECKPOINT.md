@@ -1,2 +1,2 @@
-# Checkpoint 0338
-FINAL independent actual graph five scaled base axes; root G512 explicit all-width criterion; stronger reservoir candidate pending. No full AOP or Lean; H3 paused.
+# Checkpoint 0339
+LANDMARK root independently validated reservoir condition complete all appended widths/ranks, arbitrary outside dimensions, prior selected-active local theorem exact. Alternate graph5 independent. New complex graph4 candidates saved, not accepted. No full AOP/Lean; H3 paused.
