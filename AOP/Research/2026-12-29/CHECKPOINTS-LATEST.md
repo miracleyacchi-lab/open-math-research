@@ -391,3 +391,7 @@ Literal paired parity actual upper, P3 separate; actual passive Gray full ratio1
 - 0645 ea30738bf799f4316f57391bce26a62775a845ec 18/18 exact; 0646
 ### 0646 — Zero-leading D+2 exact corner pool and isolated own one-probe Loewner
 Tighter actual width gates, same one-step defect descent. Own packet h<=e+1 actual rank min(k,he) and exact h=floor/ceil(k/e) isolated cases; global correction remains. No numeric global B or Lean.
+
+- 0646 c851d198998653947e3c481dd94f9d7d552cfa3e 20/20 exact; 0647
+### 0647 — Near reduced balance four-factor all ranks; multigrid actual stars
+Actual multiple-owned midpoint paths close 40<=d<=a<=b<=c<=ab−2(a+b)−4b/a−10,a>=162, all ranks, reduced boundary gap O(b/a). True ordinary C-zero elimination and simultaneous path incidence. Separate literal multigrid stricter smaller D for strict and protected non-extreme zero-leading, no extreme. No Lean.
