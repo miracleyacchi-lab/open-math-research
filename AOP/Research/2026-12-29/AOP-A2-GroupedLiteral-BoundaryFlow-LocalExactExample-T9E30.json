@@ -1,0 +1,424 @@
+{
+  "t": "9",
+  "P": "5",
+  "s": "6",
+  "E": "30",
+  "h": "9",
+  "e": "0",
+  "G": "1",
+  "a0": "0",
+  "effective": [
+    "30",
+    "30",
+    "30",
+    "30",
+    "30",
+    "30",
+    "30",
+    "30",
+    "30",
+    "0"
+  ],
+  "degrees": [
+    "5",
+    "5",
+    "5",
+    "5",
+    "4",
+    "4",
+    "4",
+    "4",
+    "4",
+    "0"
+  ],
+  "residuals": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "6",
+    "6",
+    "6",
+    "6",
+    "6",
+    "0"
+  ],
+  "bulk": "0",
+  "pools": [
+    {
+      "id": 0,
+      "kind": 0,
+      "start": 0,
+      "chosen": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "mult": "1"
+    },
+    {
+      "id": 1,
+      "kind": 0,
+      "start": 1,
+      "chosen": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "mult": "1"
+    },
+    {
+      "id": 2,
+      "kind": 0,
+      "start": 2,
+      "chosen": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "mult": "1"
+    },
+    {
+      "id": 3,
+      "kind": 0,
+      "start": 3,
+      "chosen": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "mult": "1"
+    },
+    {
+      "id": 4,
+      "kind": 0,
+      "start": 5,
+      "chosen": [
+        5,
+        6,
+        7,
+        8,
+        0
+      ],
+      "mult": "1"
+    },
+    {
+      "id": 5,
+      "kind": 0,
+      "start": 6,
+      "chosen": [
+        6,
+        7,
+        8,
+        0,
+        1
+      ],
+      "mult": "1"
+    },
+    {
+      "id": 6,
+      "kind": 0,
+      "start": 7,
+      "chosen": [
+        7,
+        8,
+        0,
+        1,
+        2
+      ],
+      "mult": "1"
+    },
+    {
+      "id": 7,
+      "kind": 0,
+      "start": 8,
+      "chosen": [
+        8,
+        0,
+        1,
+        2,
+        3
+      ],
+      "mult": "1"
+    }
+  ],
+  "flows": [
+    {
+      "donor": 0,
+      "demand": "30",
+      "value": "30",
+      "edges": [
+        {
+          "color": 4,
+          "pool": 4,
+          "amount": "6"
+        },
+        {
+          "color": 5,
+          "pool": 5,
+          "amount": "6"
+        },
+        {
+          "color": 6,
+          "pool": 6,
+          "amount": "6"
+        },
+        {
+          "color": 7,
+          "pool": 7,
+          "amount": "6"
+        },
+        {
+          "color": 8,
+          "pool": 0,
+          "amount": "6"
+        }
+      ]
+    },
+    {
+      "donor": 1,
+      "demand": "30",
+      "value": "30",
+      "edges": [
+        {
+          "color": 4,
+          "pool": 5,
+          "amount": "6"
+        },
+        {
+          "color": 5,
+          "pool": 6,
+          "amount": "6"
+        },
+        {
+          "color": 6,
+          "pool": 1,
+          "amount": "6"
+        },
+        {
+          "color": 7,
+          "pool": 7,
+          "amount": "6"
+        },
+        {
+          "color": 8,
+          "pool": 0,
+          "amount": "6"
+        }
+      ]
+    },
+    {
+      "donor": 2,
+      "demand": "30",
+      "value": "30",
+      "edges": [
+        {
+          "color": 4,
+          "pool": 6,
+          "amount": "6"
+        },
+        {
+          "color": 5,
+          "pool": 7,
+          "amount": "6"
+        },
+        {
+          "color": 6,
+          "pool": 1,
+          "amount": "6"
+        },
+        {
+          "color": 7,
+          "pool": 2,
+          "amount": "6"
+        },
+        {
+          "color": 8,
+          "pool": 0,
+          "amount": "6"
+        }
+      ]
+    },
+    {
+      "donor": 3,
+      "demand": "30",
+      "value": "30",
+      "edges": [
+        {
+          "color": 4,
+          "pool": 7,
+          "amount": "6"
+        },
+        {
+          "color": 5,
+          "pool": 0,
+          "amount": "6"
+        },
+        {
+          "color": 6,
+          "pool": 1,
+          "amount": "6"
+        },
+        {
+          "color": 7,
+          "pool": 2,
+          "amount": "6"
+        },
+        {
+          "color": 8,
+          "pool": 3,
+          "amount": "6"
+        }
+      ]
+    },
+    {
+      "donor": 4,
+      "demand": "24",
+      "value": "24",
+      "edges": [
+        {
+          "color": 5,
+          "pool": 0,
+          "amount": "6"
+        },
+        {
+          "color": 6,
+          "pool": 1,
+          "amount": "6"
+        },
+        {
+          "color": 7,
+          "pool": 2,
+          "amount": "6"
+        },
+        {
+          "color": 8,
+          "pool": 3,
+          "amount": "6"
+        }
+      ]
+    },
+    {
+      "donor": 5,
+      "demand": "24",
+      "value": "24",
+      "edges": [
+        {
+          "color": 4,
+          "pool": 4,
+          "amount": "6"
+        },
+        {
+          "color": 6,
+          "pool": 1,
+          "amount": "6"
+        },
+        {
+          "color": 7,
+          "pool": 2,
+          "amount": "6"
+        },
+        {
+          "color": 8,
+          "pool": 3,
+          "amount": "6"
+        }
+      ]
+    },
+    {
+      "donor": 6,
+      "demand": "24",
+      "value": "24",
+      "edges": [
+        {
+          "color": 4,
+          "pool": 4,
+          "amount": "6"
+        },
+        {
+          "color": 5,
+          "pool": 5,
+          "amount": "6"
+        },
+        {
+          "color": 7,
+          "pool": 2,
+          "amount": "6"
+        },
+        {
+          "color": 8,
+          "pool": 3,
+          "amount": "6"
+        }
+      ]
+    },
+    {
+      "donor": 7,
+      "demand": "24",
+      "value": "24",
+      "edges": [
+        {
+          "color": 4,
+          "pool": 4,
+          "amount": "6"
+        },
+        {
+          "color": 5,
+          "pool": 5,
+          "amount": "6"
+        },
+        {
+          "color": 6,
+          "pool": 6,
+          "amount": "6"
+        },
+        {
+          "color": 8,
+          "pool": 3,
+          "amount": "6"
+        }
+      ]
+    },
+    {
+      "donor": 8,
+      "demand": "24",
+      "value": "24",
+      "edges": [
+        {
+          "color": 4,
+          "pool": 4,
+          "amount": "6"
+        },
+        {
+          "color": 5,
+          "pool": 5,
+          "amount": "6"
+        },
+        {
+          "color": 6,
+          "pool": 6,
+          "amount": "6"
+        },
+        {
+          "color": 7,
+          "pool": 7,
+          "amount": "6"
+        }
+      ]
+    },
+    {
+      "donor": 9,
+      "demand": "0",
+      "value": "0",
+      "edges": []
+    }
+  ]
+}

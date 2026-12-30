@@ -525,3 +525,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0688 6c472846c85e4aa0f3af13333e7914149058bbf3 24/24 exact; 0689
 ### 0689 — Full local moving central EVEN s arbitrary m via genuine triple joint packing at exact K progression; fixed retained concentrated growing-deficit threshold W0≥8, or fixed λ<1/gcd≥2 with W0≥4. Exact gates only.
+
+- 0689 3480ff795f950589ac16ed5435f09e4b23e11334 18/18 exact; 0690
+### 0690 — Exact conditional per-shape actual boundary-flow rank gate without large complete-cycle inequalities, literal local example and independent raw replay. No ambient format claim or global cutoff.
