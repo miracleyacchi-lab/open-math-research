@@ -1,0 +1,384 @@
+@receiver_of_actual_path2039 : ∀ {a b c r t k ell : ℕ} {J : Type u_1} [inst : Fintype J]
+  (T : Matrix (RectangularH3.TensorIndex a b c) J ℂ) (tag : J → Fin a) (g : Fin a),
+  (∀ (i : Fin a) (j : Fin b × Fin c) (col : J), tag col ≠ i → T (i, j) col = 0) →
+    ∀ (P : Matrix (Fin b) (Fin k) ℂ) (Q : Matrix (Fin c) (Fin ell) ℂ) (Z : Fin r → Fin c → ℂ),
+      (∀ (v : Fin b → ℂ),
+          Matrix.vecMul v P = 0 →
+            ∀ (w : RectangularH3.Packet.Coords c),
+              RectangularH3.Packet.box (RectangularH3.Packet.axis g) v w ∈ T.mulVecLin.range) →
+        (∀ (w : Fin c → ℂ),
+            Matrix.vecMul w Q = 0 →
+              ∀ (v : RectangularH3.Packet.Coords b),
+                RectangularH3.Packet.box (RectangularH3.Packet.axis g) v w ∈ T.mulVecLin.range) →
+          (∃ L, L * Q = 1) →
+            ∀ (m : Fin (t + 1) → ℕ) (p : Fin (t + 1) → Fin ell → ℕ) (n : Fin t → Fin ell → ℕ)
+              (X : (i : Fin (t + 1)) → RawSeatState2039 (m i) b k r (p i) P)
+              (new : (i : Fin t) → (j : Fin ell) → Matrix (Fin (n i j)) (Fin b) ℂ)
+              (ev : (i : Fin t) → (j : Fin ell) → Fin (n i j) → Fin r)
+              (count : ∀ (i : Fin t) (j : Fin ell), p i.castSucc j + n i j = p i.succ j),
+              (∀ (i : Fin t) (j : Fin ell),
+                  (X i.succ).raw j =
+                    (RectangularH3.Packet.stackRows ((X i.castSucc).raw j) (new i j)).submatrix
+                      (fun u => finSumFinEquiv.symm (Fin.cast ⋯ u)) id) →
+                (∀ (i : Fin t) (j : Fin ell),
+                    (X i.succ).mark j = fun u =>
+                      Sum.elim ((X i.castSucc).mark j) (ev i j) (finSumFinEquiv.symm (Fin.cast ⋯ u))) →
+                  (∀ (j : Fin ell), p 0 j = 0) →
+                    (∀ (j : Fin ell), p (Fin.last t) j = k) →
+                      (∀ (i : Fin t) (j : Fin ell) (u : Fin (n i j)),
+                          RectangularH3.Packet.box (RectangularH3.Packet.axis g) (new i j u) (Z (ev i j u)) ∈
+                            T.mulVecLin.range) →
+                        (∀ (i : Fin t) (j : Fin ell) (u : Fin (n i j)), Matrix.vecMul (Z (ev i j u)) Q = 1 j) →
+                          Function.Surjective (receiverBlock2039 T tag g).mulVec
+'RectangularH3.FA2039S.receiver_of_actual_path2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+@nextOwner_noFix2039 : ∀ {a : ℕ}, 2 ≤ a → ∀ (i : Fin a), nextOwner2039 i ≠ i
+'RectangularH3.FA2039S.nextOwner_noFix2039' depends on axioms: [propext, Quot.sound]
+@reverseOwner_inj2039 : ∀ {a : ℕ} (g : Fin a), Function.Injective (reverseOwner2039 g)
+'RectangularH3.FA2039S.reverseOwner_inj2039' depends on axioms: [propext, Quot.sound]
+@reverseOwner_other2039 : ∀ {a : ℕ} (g : Fin a) (i : Fin (a - 1)), reverseOwner2039 g i ≠ g
+'RectangularH3.FA2039S.reverseOwner_other2039' depends on axioms: [propext, Quot.sound]
+@reverseOwner_cover2039 : ∀ {a : ℕ} (g i : Fin a), i ≠ g → ∃ j, reverseOwner2039 g j = i
+'RectangularH3.FA2039S.reverseOwner_cover2039' depends on axioms: [propext, Quot.sound]
+@reverseOwnerEdge2039 : ∀ {a : ℕ} (ha : 3 ≤ a) (g : Fin a) (i : Fin (a - 2)),
+  nextOwner2039 (reverseOwner2039 g (Fin.cast ⋯ i.succ)) = reverseOwner2039 g (Fin.cast ⋯ i.castSucc)
+'RectangularH3.FA2039S.reverseOwnerEdge2039' depends on axioms: [propext, Quot.sound]
+@reverseOwner_first2039 : ∀ {a : ℕ} (ha : 2 ≤ a) (g : Fin a), nextOwner2039 (reverseOwner2039 g ⟨0, ⋯⟩) = g
+'RectangularH3.FA2039S.reverseOwner_first2039' depends on axioms: [propext, Quot.sound]
+@physicalOwnY2039 : ∀ {a b c r : ℕ} {Q : Type u_1} {P : Type u_2} [inst : Fintype Q] [inst_1 : Fintype P]
+  [inst_2 : DecidableEq Q] (owner : Fin r → Fin a) (next : Fin a → Fin a) (l u : Q → Fin r) (Y : Fin r → Fin b → ℂ)
+  (Z : Fin r → Fin c → ℂ) (L : Fin a → Q → P → ℂ) (s : P → Fin r) (m : P → Fin b → Fin r) (src : P → Fin b → Bool)
+  (q0 : P → Q) (qs : P → Fin b → Q) (t : Fin r) (w : Fin c → ℂ),
+  RectangularH3.Packet.box (RectangularH3.Packet.axis (owner t)) (Y t) w ∈
+    (physicalMatrix2039 owner next l u Y Z L s m src q0 qs).mulVecLin.range
+'RectangularH3.FA2039S.physicalOwnY2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+@physicalOwnZ2039 : ∀ {a b c r : ℕ} {Q : Type u_1} {P : Type u_2} [inst : Fintype Q] [inst_1 : Fintype P]
+  [inst_2 : DecidableEq Q] (owner : Fin r → Fin a) (next : Fin a → Fin a) (l u : Q → Fin r) (Y : Fin r → Fin b → ℂ)
+  (Z : Fin r → Fin c → ℂ) (L : Fin a → Q → P → ℂ) (s : P → Fin r) (m : P → Fin b → Fin r) (src : P → Fin b → Bool)
+  (q0 : P → Q) (qs : P → Fin b → Q) (t : Fin r) (v : Fin b → ℂ),
+  RectangularH3.Packet.box (RectangularH3.Packet.axis (owner t)) v (Z t) ∈
+    (physicalMatrix2039 owner next l u Y Z L s m src q0 qs).mulVecLin.range
+'RectangularH3.FA2039S.physicalOwnZ2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+@physicalOrdinary2039 : ∀ {a b c r : ℕ} {Q : Type u_1} {P : Type u_2} [inst : Fintype Q] [inst_1 : Fintype P]
+  [inst_2 : DecidableEq Q] (owner : Fin r → Fin a) (next : Fin a → Fin a) (l u : Q → Fin r) (Y : Fin r → Fin b → ℂ)
+  (Z : Fin r → Fin c → ℂ) (L : Fin a → Q → P → ℂ) (s : P → Fin r) (m : P → Fin b → Fin r) (src : P → Fin b → Bool)
+  (q0 : P → Q) (qs : P → Fin b → Q) (t : Fin r) (g : Fin a),
+  RectangularH3.Packet.box (RectangularH3.Packet.axis g) (Y t) (Z t) ∈
+    (physicalMatrix2039 owner next l u Y Z L s m src q0 qs).mulVecLin.range
+'RectangularH3.FA2039S.physicalOrdinary2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+@physicalNextBox2039 : ∀ {a b c r : ℕ} {Q : Type u_1} {P : Type u_2} [inst : Fintype Q] [inst_1 : Fintype P]
+  [inst_2 : DecidableEq Q] (owner : Fin r → Fin a) (next : Fin a → Fin a) (l u : Q → Fin r) (Y : Fin r → Fin b → ℂ)
+  (Z : Fin r → Fin c → ℂ) (L : Fin a → Q → P → ℂ) (s : P → Fin r) (m : P → Fin b → Fin r) (src : P → Fin b → Bool)
+  (q0 : P → Q) (qs : P → Fin b → Q) (q : Q),
+  RectangularH3.Packet.box (RectangularH3.Packet.axis (next (owner (l q)))) (Y (l q)) (Z (u q)) ∈
+    (physicalMatrix2039 owner next l u Y Z L s m src q0 qs).mulVecLin.range
+'RectangularH3.FA2039S.physicalNextBox2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+@cofactor_actual_support2039 : ∀ {b r : ℕ} {Q : Type u_1} {P : Type u_2} [inst : DecidableEq Q] (Y : Fin r → Fin b → ℂ)
+  (s : P → Fin r) (m : P → Fin b → Fin r) (src : P → Fin b → Bool) (q0 : P → Q) (qs : P → Fin b → Q) (q : Q) (p : P),
+  cofactorW2039 Y s m src q0 qs q p ≠ 0 → cofactorIndexSupport2039 src q0 qs q p
+'RectangularH3.FA2039S.cofactor_actual_support2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+@grid_of_actual_receiver_witnesses2039 : ∀ {a b c r : ℕ} {Q : Type u_1} {P : Type u_2} {H : Type u_3} [inst : Fintype Q]
+  [inst_1 : Fintype P] [inst_2 : DecidableEq Q] [inst_3 : DecidableEq H] (owner : Fin r → Fin a) (next : Fin a → Fin a),
+  (∀ (i : Fin a), next i ≠ i) →
+    ∀ (l u : Q → Fin r),
+      (∀ (q : Q), owner (l q) = owner (u q)) →
+        ∀ (s e : P → Fin r) (m : P → Fin b → Fin r) (src : P → Fin b → Bool) (q0 : P → Q) (qs : P → Fin b → Q)
+          (dest : P → Fin a),
+          (∀ (p : P), l (q0 p) = s p) →
+            (∀ (p : P) (i : Fin b), src p i = true → l (qs p i) = m p i) →
+              (∀ (p : P), u (q0 p) = e p) →
+                (∀ (p : P) (i : Fin b), src p i = true → u (qs p i) = e p) →
+                  (∀ (p : P) (i : Fin b), src p i = false → owner (m p i) = next (owner (e p))) →
+                    ∀ (G : ℕ),
+                      0 < G →
+                        ∀ (group : Fin r → H) (center : H → ℂ),
+                          Function.Injective center →
+                            ∀ (α β : Fin r → ℕ) (A B : P → ℕ) (v : Fin r → Fin a → ℂ),
+                              (∀ (q : Q), l q ≠ u q → group (l q) = group (u q) → β (l q) ≠ β (u q)) →
+                                (∀ (q : Q) (p : P),
+                                    cofactorIndexSupport2039 src q0 qs q p →
+                                      l q ≠ u q →
+                                        group (l q) = group (u q) →
+                                          A p + min (β (l q)) (β (u q)) ≤ B p + min (α (l q)) (α (u q))) →
+                                  (∀ (q : Q) (p : P),
+                                      cofactorIndexSupport2039 src q0 qs q p →
+                                        group (l q) ≠ group (u q) → A p < B p + G + min (α (l q)) (α (u q))) →
+                                    have L := packetLeadRow2039 owner next l u group α β A B v;
+                                    have tag := physicalColumnOwner2039 owner next l dest;
+                                    (∀ (i : Fin a) (q : Q) (p : P),
+                                        i ≠ dest p → cofactorIndexSupport2039 src q0 qs q p → L i q p = 0) →
+                                      (∀ (g : Fin a),
+                                          ∃ Y Z,
+                                            Function.Surjective
+                                              (receiverBlock2039 (physicalMatrix2039 owner next l u Y Z L s m src q0 qs)
+                                                  tag g).mulVec) →
+                                        RectangularH3.GridSpan a b c r
+'RectangularH3.FA2039S.grid_of_actual_receiver_witnesses2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+@actual_seat_lifts2039 : ∀ {r c h ell : ℕ} {I : Type u_1} (fixed : Fin h ↪ Fin r) (placed : I ↪ Fin r),
+  (∀ (i : I) (j : Fin h), placed i ≠ fixed j) →
+    ∀ (base : Matrix (Fin h) (Fin c) ℂ) (Q : Matrix (Fin c) (Fin ell) ℂ),
+      (∃ L, L * Q = 1) →
+        ∀ (seat : I → Fin ell),
+          ∃ Z, (∀ (j : Fin h), Z (fixed j) = base j) ∧ ∀ (i : I), Matrix.vecMul (Z (placed i)) Q = 1 (seat i)
+'RectangularH3.FA2039S.actual_seat_lifts2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+@actual_seat_quotient2039 : ∀ {r c h : ℕ} {I : Type u_1},
+  h ≤ c →
+    ∀ (fixed : Fin h ↪ Fin r) (placed : I ↪ Fin r),
+      (∀ (i : I) (j : Fin h), placed i ≠ fixed j) →
+        ∀ (seat : I → Fin (c - h)),
+          ∃ Q Z,
+            Function.Surjective (Matrix.mulVec fun i => Z (fixed i)) ∧
+              RectangularH3.Packet.QuotientSplit (fun i => Z (fixed i)) Q ∧
+                ∀ (i : I), Matrix.vecMul (Z (placed i)) Q = 1 (seat i)
+'RectangularH3.FA2039S.actual_seat_quotient2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+@mainPick_injective2039 : ∀ {k q d : ℕ} (fit : d + 1 ≤ k) (u : Fin k), Function.Injective (mainPick2039 fit u)
+'RectangularH3.FA2039S.mainPick_injective2039' depends on axioms: [propext, Quot.sound]
+@mainPick_not_eval2039 : ∀ {k q d : ℕ} (fit : d + 1 ≤ k) (u : Fin k) (w : Fin d),
+  mainPick2039 fit u w ≠ (Fin.castLEEmb ⋯) u
+'RectangularH3.FA2039S.mainPick_not_eval2039' depends on axioms: [propext, Quot.sound]
+@mainPick_min2039 : ∀ {k q d : ℕ} (fit : d + 1 ≤ k) (u : Fin k) (w : Fin d), min ↑(mainPick2039 fit u w) ↑u < d
+'RectangularH3.FA2039S.mainPick_min2039' depends on axioms: [propext, Quot.sound]
+@tailPick_injective2039 : ∀ {k q d : ℕ} (fit : d + 1 ≤ k) (tailFit : q ≤ d) (h : Fin q),
+  Function.Injective (tailPick2039 fit tailFit h)
+'RectangularH3.FA2039S.tailPick_injective2039' depends on axioms: [propext, Quot.sound]
+@tailPick_not_eval2039 : ∀ {k q d : ℕ} (fit : d + 1 ≤ k) (tailFit : q ≤ d) (h : Fin q) (w : Fin d),
+  tailPick2039 fit tailFit h w ≠ ⟨k + ↑h, ⋯⟩
+'RectangularH3.FA2039S.tailPick_not_eval2039' depends on axioms: [propext, Quot.sound]
+@tailPick_main2039 : ∀ {k q d : ℕ} (fit : d + 1 ≤ k) (tailFit : q ≤ d) (h : Fin q) (w : Fin d),
+  ↑h ≤ ↑w → ↑(tailPick2039 fit tailFit h w) = ↑w - ↑h
+'RectangularH3.FA2039S.tailPick_main2039' depends on axioms: [propext, Quot.sound]
+@extend_selection2039 : ∀ {m k d : ℕ}, k + d = m → ∀ (sel : Fin d ↪ Fin m), ∃ e, ∀ (j : Fin d), e (Sum.inr j) = sel j
+'RectangularH3.FA2039S.extend_selection2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+@baseline_kernels2039 : ∀ {a b c ng np : ℕ} (S : Submodule ℂ (RectangularH3.Packet.Ambient a b c)) (g : Fin a)
+  (U : Matrix (Fin ng) (Fin b) ℂ) (V : Matrix (Fin np) (Fin b) ℂ) (Zg : Matrix (Fin ng) (Fin c) ℂ)
+  (Zp : Matrix (Fin np) (Fin c) ℂ) (P : Matrix (Fin b) (Fin (b - ng)) ℂ) (Q : Matrix (Fin c) (Fin (c - (ng + np))) ℂ),
+  RectangularH3.Packet.QuotientSplit U P →
+    RectangularH3.Packet.QuotientSplit (fun i j => Sum.elim (fun t => Zg t j) (fun t => Zp t j) (finSumFinEquiv.symm i))
+        Q →
+      RectangularH3.Packet.farRank (V * P) →
+        b - ng ≤ np →
+          (∀ (i : Fin ng) (w : RectangularH3.Packet.Coords c),
+              RectangularH3.Packet.box (RectangularH3.Packet.axis g) (U i) w ∈ S) →
+            (∀ (i : Fin ng) (v : RectangularH3.Packet.Coords b),
+                RectangularH3.Packet.box (RectangularH3.Packet.axis g) v (Zg i) ∈ S) →
+              (∀ (i j : Fin np), RectangularH3.Packet.box (RectangularH3.Packet.axis g) (V i) (Zp j) ∈ S) →
+                (∀ (v : Fin b → ℂ),
+                    Matrix.vecMul v P = 0 →
+                      ∀ (w : RectangularH3.Packet.Coords c),
+                        RectangularH3.Packet.box (RectangularH3.Packet.axis g) v w ∈ S) ∧
+                  ∀ (w : Fin c → ℂ),
+                    Matrix.vecMul w Q = 0 →
+                      ∀ (v : RectangularH3.Packet.Coords b),
+                        RectangularH3.Packet.box (RectangularH3.Packet.axis g) v w ∈ S
+'RectangularH3.FA2039S.baseline_kernels2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+@sum_on_embedding2039 : ∀ {I : Type u_1} {J : Type u_2} {R : Type u_3} [inst : Fintype I] [inst_1 : Fintype J]
+  [inst_2 : AddCommMonoid R] (e : I ↪ J) (f : J → R), (∀ j ∉ Set.range ⇑e, f j = 0) → ∑ j, f j = ∑ i, f (e i)
+'RectangularH3.FA2039S.sum_on_embedding2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+@local_cofactor_normalized2039 : ∀ {r b n k d : ℕ} {Q : Type u_1} {P : Type u_2} [Fintype Q] [inst : DecidableEq Q]
+  (Y : Fin r → Fin b → ℂ) (s : P → Fin r) (m : P → Fin b → Fin r) (src : P → Fin b → Bool) (q0 : P → Q)
+  (qs : P → Fin b → Q) (l : Q → Fin r),
+  (∀ (p : P), l (q0 p) = s p) →
+    (∀ (p : P) (i : Fin b), src p i = true → l (qs p i) = m p i) →
+      ∀ (p : P) (localQ : Fin n ↪ Q) (mark : Fin n → Fin r),
+        (∀ (i : Fin n), l (localQ i) = mark i) →
+          ∀ (F : Matrix (Fin b) (Fin k) ℂ),
+            (∀ (i : Fin b), src p i = false → Matrix.vecMul (Y (m p i)) F = 0) →
+              RectangularH3.Packet.Spark ((Matrix.of fun i j => Y (mark i) j) * F) →
+                ∀ (e : Fin k ⊕ Fin d ≃ Fin n) (sel : Fin d),
+                  localQ (e (Sum.inr sel)) = q0 p →
+                    (∀ (q : Q), cofactorIndexSupport2039 src q0 qs q p → q ∈ Set.range ⇑localQ) →
+                      (∀ (i : Fin b), src p i = true → ∀ (j : Fin d), localQ (e (Sum.inr j)) ≠ qs p i) →
+                        (fun i => cofactorW2039 Y s m src q0 qs (localQ i) p) = fun i =>
+                          (packetBasis2039 Y (m p)).det *
+                            normalizedKernel2039 ((Matrix.of fun i j => Y (mark i) j) * F) e sel i
+'RectangularH3.FA2039S.local_cofactor_normalized2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+@mainPick_dominates2039 : ∀ {k q d : ℕ} (fit : d + 1 ≤ k) (u : Fin k) (w : Fin d) (j : Fin k),
+  j ≠ u → (∀ (v : Fin d), mainPick2039 fit u v ≠ (Fin.castLEEmb ⋯) j) → ↑(mainPick2039 fit u w) < ↑j
+'RectangularH3.FA2039S.mainPick_dominates2039' depends on axioms: [propext, Quot.sound]
+@earlierTail_selected2039 : ∀ {k q d : ℕ} (fit : d + 1 ≤ k) (tailFit : q ≤ d) (h j : Fin q),
+  ↑j < ↑h → ∃ w, tailPick2039 fit tailFit h w = ⟨k + ↑j, ⋯⟩
+'RectangularH3.FA2039S.earlierTail_selected2039' depends on axioms: [propext, Quot.sound]
+laterTailAfterEarlier2039 : ∀ (N P q j h v : ℕ),
+  0 < N →
+    0 < P →
+      j < h →
+        h < v →
+          v ≤ q →
+            tailVel2039 N j + min (tailSlope2039 N P q v) (tailSlope2039 N P q h) <
+              tailSlope2039 N P q h + min (tailVel2039 N v) (tailVel2039 N h)
+'RectangularH3.FA2039S.laterTailAfterEarlier2039' depends on axioms: [propext, Quot.sound]
+mainAfterEarlierTail2039 : ∀ (N P q k j h v : ℕ),
+  0 < N →
+    0 < P →
+      j < h →
+        1 ≤ h →
+          h ≤ q →
+            tailVel2039 N j + min (mainSlope2039 N P q k v) (tailSlope2039 N P q h) <
+              tailSlope2039 N P q h + min (mainVel2039 N q v) (tailVel2039 N h)
+'RectangularH3.FA2039S.mainAfterEarlierTail2039' depends on axioms: [propext, Quot.sound]
+@physicalLeadBox2039 : ∀ {a b c r : ℕ} {Q : Type u_1} {P : Type u_2} [inst : Fintype Q] [inst_1 : Fintype P]
+  [inst_2 : DecidableEq Q] (owner : Fin r → Fin a) (next : Fin a → Fin a) (l u : Q → Fin r) (Y : Fin r → Fin b → ℂ)
+  (Z : Fin r → Fin c → ℂ) (L : Fin a → Q → P → ℂ) (s : P → Fin r) (m : P → Fin b → Fin r) (src : P → Fin b → Bool)
+  (q0 : P → Q) (qs : P → Fin b → Q) (p : P) (g : Fin a) (eval : Fin r) (κ : Q → ℂ),
+  (∀ (q : Q), cofactorW2039 Y s m src q0 qs q p ≠ 0 → u q = eval) →
+    (∀ (i : Fin a) (q : Q), cofactorW2039 Y s m src q0 qs q p ≠ 0 → L i q p = if i = g then κ q else 0) →
+      RectangularH3.Packet.box (RectangularH3.Packet.axis g)
+          (fun j => ∑ q, κ q * cofactorW2039 Y s m src q0 qs q p * Y (l q) j) (Z eval) ∈
+        (physicalMatrix2039 owner next l u Y Z L s m src q0 qs).mulVecLin.range
+'RectangularH3.FA2039S.physicalLeadBox2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+@physicalRecipeBox2039 : ∀ {a b c r : ℕ} {Q : Type u_1} {P : Type u_2} [inst : Fintype Q] [inst_1 : Fintype P]
+  [inst_2 : DecidableEq Q] {n : ℕ} (owner : Fin r → Fin a) (next : Fin a → Fin a) (l u : Q → Fin r)
+  (Y : Fin r → Fin b → ℂ) (Z : Fin r → Fin c → ℂ) (L : Fin a → Q → P → ℂ) (s : P → Fin r) (m : P → Fin b → Fin r)
+  (src : P → Fin b → Bool) (q0 : P → Q) (qs : P → Fin b → Q) (p : P) (g : Fin a) (eval : Fin r) (κ : Q → ℂ)
+  (localQ : Fin n ↪ Q) (mark : Fin n → Fin r),
+  (∀ (i : Fin n), l (localQ i) = mark i) →
+    ∀ (coeff : Fin n → ℂ) (scalar : ℂ),
+      scalar ≠ 0 →
+        (∀ (q : Q), cofactorW2039 Y s m src q0 qs q p ≠ 0 → u q = eval) →
+          (∀ (i : Fin a) (q : Q), cofactorW2039 Y s m src q0 qs q p ≠ 0 → L i q p = if i = g then κ q else 0) →
+            (∀ q ∉ Set.range ⇑localQ, cofactorW2039 Y s m src q0 qs q p = 0) →
+              (∀ (j : Fin n), κ (localQ j) * cofactorW2039 Y s m src q0 qs (localQ j) p = scalar * coeff j) →
+                RectangularH3.Packet.box (RectangularH3.Packet.axis g) (Matrix.vecMul coeff fun i => Y (mark i))
+                    (Z eval) ∈
+                  (physicalMatrix2039 owner next l u Y Z L s m src q0 qs).mulVecLin.range
+'RectangularH3.FA2039S.physicalRecipeBox2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+@evalRecipe_inj2039 : ∀ {m k d : ℕ} (u : Fin m) (e : Fin k ⊕ Fin d ≃ Fin m) (kind : Fin d → Bool) (mask : Fin m → Bool),
+  (∀ (j : Fin d), u ≠ e (Sum.inr j)) → Function.Injective fun t => (evalRecipe2039 u e kind mask t).pivot
+'RectangularH3.FA2039S.evalRecipe_inj2039' depends on axioms: [Quot.sound]
+@evalRecipe_compatible2039 : ∀ {m k d : ℕ} (u : Fin m) (e : Fin k ⊕ Fin d ≃ Fin m) (kind : Fin d → Bool)
+  (mask : Fin m → Bool),
+  mask u = false →
+    (∀ (j : Fin d), kind j = true → mask (e (Sum.inr j)) = true) →
+      ∀ (x y : Unit ⊕ Fin d), (evalRecipe2039 u e kind mask x).compatible (evalRecipe2039 u e kind mask y).pivot
+'RectangularH3.FA2039S.evalRecipe_compatible2039' depends on axioms: [propext, Quot.sound]
+@recipe_compatible_outside2039 : ∀ {m k d : ℕ} (A : Set (Fin m)) (x : SlotRecipe2039 m k d),
+  RecipeWithin2039 A x → ∀ t ∉ A, x.compatible t
+'RectangularH3.FA2039S.recipe_compatible_outside2039' depends on axioms: [Quot.sound]
+@cross_packet_seat2039 : ∀ {m k d n : ℕ} {G : Type u_1} (rows : Fin n → SlotRecipe2039 m k d) (group : Fin n → G)
+  (A : G → Set (Fin m)),
+  (∀ (i : Fin n), RecipeWithin2039 (A (group i)) (rows i)) →
+    (∀ {g h : G}, g ≠ h → Disjoint (A g) (A h)) →
+      (∀ (i j : Fin n), group i = group j → (rows i).pivot = (rows j).pivot → i = j) →
+        (∀ (i j : Fin n), group i = group j → (rows i).compatible (rows j).pivot) →
+          (Function.Injective fun i => (rows i).pivot) ∧ ∀ (i j : Fin n), (rows i).compatible (rows j).pivot
+'RectangularH3.FA2039S.cross_packet_seat2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+@receiver_plan_witness2039 : ∀ {r b c ng t : ℕ} {I : Type u_1} (m : Fin (t + 1) → ℕ)
+  (labels : Fin ng ⊕ (i : Fin (t + 1)) × Fin (m i) ≃ Fin r) (placed : I ↪ Fin r) (k : ℕ) (hk : k = b - ng) (ell : ℕ)
+  (hell : ell = c - (ng + m 0)),
+  ng + m 0 ≤ c →
+    ng ≤ b →
+      (∀ (v : I) (j : Fin (ng + m 0)), placed v ≠ (fixedReceiverMarks2039 m labels) j) →
+        ∀ (seat : I → Fin ell) (p : Fin (t + 1) → Fin ell → ℕ) (n : Fin t → Fin ell → ℕ) (d : Fin t → ℕ)
+          (rows : (i : Fin t) → (j : Fin ell) → Fin (n i j) → SlotRecipe2039 (m i.succ) (b - m i.castSucc) (d i))
+          (eval : (i : Fin t) → (j : Fin ell) → Fin (n i j) → Fin r),
+          (∀ (i : Fin t) (j : Fin ell) (u : Fin (n i j)), ∃ v, placed v = eval i j u ∧ seat v = j) →
+            (∀ (i : Fin t) (j : Fin ell), Function.Injective fun v => (rows i j v).pivot) →
+              (∀ (i : Fin t) (j : Fin ell) (v v' : Fin (n i j)), (rows i j v).compatible (rows i j v').pivot) →
+                ∀ (count : ∀ (i : Fin t) (j : Fin ell), p i.castSucc j + n i j = p i.succ j),
+                  (∀ (j : Fin ell), p 0 j = 0) →
+                    (∀ (i : Fin (t + 1)) (j : Fin ell), p i j ≤ k) →
+                      (∀ (i : Fin (t + 1)), k ≤ m i ∧ m i ≤ b) →
+                        ∃ Y Z P Q X F,
+                          RectangularH3.Packet.QuotientSplit (ownRowsAt2039 m labels Y) (P.submatrix id (Fin.cast ⋯)) ∧
+                            RectangularH3.Packet.QuotientSplit (fun i => Z ((fixedReceiverMarks2039 m labels) i))
+                                (Q.submatrix id (Fin.cast ⋯)) ∧
+                              (∀ (i : Fin (t + 1)), (X i).Y = ownerRowsAt2039 m labels Y i) ∧
+                                (∀ (i : Fin t),
+                                    RectangularH3.Packet.QuotientSplit (X i.castSucc).Y (F i) ∧
+                                      RectangularH3.Packet.Spark ((X i.succ).Y * F i)) ∧
+                                  (∀ (i : Fin t) (j : Fin ell),
+                                      (X i.succ).raw j =
+                                        (RectangularH3.Packet.stackRows ((X i.castSucc).raw j)
+                                              (slotMatrix2039 ((X i.succ).Y * F i) (rows i j) * (X i.succ).Y)).submatrix
+                                          (fun v => finSumFinEquiv.symm (Fin.cast ⋯ v)) id) ∧
+                                    (∀ (i : Fin t) (j : Fin ell),
+                                        (X i.succ).mark j = fun v =>
+                                          Sum.elim ((X i.castSucc).mark j) (eval i j)
+                                            (finSumFinEquiv.symm (Fin.cast ⋯ v))) ∧
+                                      ∀ (i : Fin t) (j : Fin ell) (u : Fin (n i j)),
+                                        Matrix.vecMul (Z (eval i j u)) Q = 1 j
+'RectangularH3.FA2039S.receiver_plan_witness2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+@physical_transfer_recipe2039 : ∀ {a b c r n k d : ℕ} {Q : Type u_1} {P : Type u_2} [inst : Fintype Q]
+  [inst_1 : Fintype P] [inst_2 : DecidableEq Q] (owner : Fin r → Fin a) (next : Fin a → Fin a) (l u : Q → Fin r)
+  (Y : Fin r → Fin b → ℂ) (Z : Fin r → Fin c → ℂ) (L : Fin a → Q → P → ℂ) (s : P → Fin r) (m : P → Fin b → Fin r)
+  (src : P → Fin b → Bool) (q0 : P → Q) (qs : P → Fin b → Q),
+  (∀ (p : P), l (q0 p) = s p) →
+    (∀ (p : P) (i : Fin b), src p i = true → l (qs p i) = m p i) →
+      ∀ (p : P) (g : Fin a) (eval : Fin r) (localQ : Fin n ↪ Q) (mark : Fin n → Fin r),
+        (∀ (i : Fin n), l (localQ i) = mark i) →
+          ∀ (F : Matrix (Fin b) (Fin k) ℂ),
+            (∀ (i : Fin b), src p i = false → Matrix.vecMul (Y (m p i)) F = 0) →
+              RectangularH3.Packet.Spark ((Matrix.of fun i j => Y (mark i) j) * F) →
+                ∀ (e : Fin k ⊕ Fin d ≃ Fin n) (sel : Fin d),
+                  localQ (e (Sum.inr sel)) = q0 p →
+                    (∀ (q : Q), cofactorIndexSupport2039 src q0 qs q p → q ∈ Set.range ⇑localQ) →
+                      (∀ (i : Fin b), src p i = true → ∀ (j : Fin d), localQ (e (Sum.inr j)) ≠ qs p i) →
+                        IsUnit (packetBasis2039 Y (m p)) →
+                          ∀ (kind : Bool) (mask : Fin n → Bool) (sign : ℂ),
+                            sign ≠ 0 →
+                              (∀ (q : Q), cofactorIndexSupport2039 src q0 qs q p → u q = eval) →
+                                (∀ (i : Fin a) (q : Q),
+                                    cofactorIndexSupport2039 src q0 qs q p →
+                                      L i q p =
+                                        if i = g then physicalLeadSelect2039 localQ e sel kind mask sign q else 0) →
+                                  RectangularH3.Packet.box (RectangularH3.Packet.axis g)
+                                      (Matrix.vecMul
+                                        (SlotRecipe2039.row ((Matrix.of fun i j => Y (mark i) j) * F)
+                                          (transferRecipe2039 e sel kind mask))
+                                        fun i => Y (mark i))
+                                      (Z eval) ∈
+                                    (physicalMatrix2039 owner next l u Y Z L s m src q0 qs).mulVecLin.range
+'RectangularH3.FA2039S.physical_transfer_recipe2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+@mainPick_destination2039 : ∀ {k q d : ℕ} (fit : d + 1 ≤ k) (u : Fin k) (w : Fin d),
+  min ↑(mainPick2039 fit u w) ↑u = min ↑w ↑u
+'RectangularH3.FA2039S.mainPick_destination2039' depends on axioms: [propext, Quot.sound]
+@actual_arm34_incidence2039 : ∀ {d j : ℕ},
+  j < d → ∀ (v : ℕ), (∑ w ∈ Finset.range d, if min w v = j then 1 else 0) = FAHall2039.arm34 d j v
+'RectangularH3.FA2039S.actual_arm34_incidence2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+actual_slot34_incidence2039 : ∀ (d m start mask v : ℕ),
+  m ≤ d →
+    (∀ w < d, min w v < m) →
+      (∑ w ∈ Finset.range d, if mask.testBit (start + min w v) = true then 1 else 0) =
+        FAHall2039.slot34 d m start mask v
+'RectangularH3.FA2039S.actual_slot34_incidence2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+actual_main_slot34_2039 : ∀ (d mask v : ℕ),
+  (∑ w ∈ Finset.range d, if mask.testBit (min w v) = true then 1 else 0) = FAHall2039.slot34 d d 0 mask v
+'RectangularH3.FA2039S.actual_main_slot34_2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+actual_tail_slot34_2039 : ∀ (d q mask v : ℕ),
+  q ≤ d →
+    v < q → (∑ w ∈ Finset.range d, if mask.testBit (d + min w v) = true then 1 else 0) = FAHall2039.slot34 d q d mask v
+'RectangularH3.FA2039S.actual_tail_slot34_2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FAActual13352039.owner : Fin RectangularH3.FAActual13352039.r → Fin RectangularH3.FAActual13352039.a
+'RectangularH3.FAActual13352039.owner' depends on axioms: [propext]
+RectangularH3.FAActual13352039.group : Fin RectangularH3.FAActual13352039.r → Fin RectangularH3.FAActual13352039.ngroup
+'RectangularH3.FAActual13352039.group' depends on axioms: [propext]
+RectangularH3.FAActual13352039.alpha : Fin RectangularH3.FAActual13352039.r → ℕ
+'RectangularH3.FAActual13352039.alpha' does not depend on any axioms
+RectangularH3.FAActual13352039.beta : Fin RectangularH3.FAActual13352039.r → ℕ
+'RectangularH3.FAActual13352039.beta' does not depend on any axioms
+RectangularH3.FAActual13352039.source : Fin RectangularH3.FAActual13352039.ntr → Fin RectangularH3.FAActual13352039.r
+'RectangularH3.FAActual13352039.source' depends on axioms: [propext]
+RectangularH3.FAActual13352039.evalMark : Fin RectangularH3.FAActual13352039.ntr → Fin RectangularH3.FAActual13352039.r
+'RectangularH3.FAActual13352039.evalMark' depends on axioms: [propext]
+RectangularH3.FAActual13352039.basis : Fin RectangularH3.FAActual13352039.ntr →
+  Fin RectangularH3.FAActual13352039.b → Fin RectangularH3.FAActual13352039.r
+'RectangularH3.FAActual13352039.basis' depends on axioms: [propext]
+RectangularH3.FAActual13352039.src : Fin RectangularH3.FAActual13352039.ntr →
+  Fin RectangularH3.FAActual13352039.b → Bool
+'RectangularH3.FAActual13352039.src' does not depend on any axioms
+RectangularH3.FAActual13352039.Aexp : Fin RectangularH3.FAActual13352039.ntr → ℕ
+'RectangularH3.FAActual13352039.Aexp' does not depend on any axioms
+RectangularH3.FAActual13352039.Bexp : Fin RectangularH3.FAActual13352039.ntr → ℕ
+'RectangularH3.FAActual13352039.Bexp' does not depend on any axioms
+RectangularH3.FAActual13352039.v : Fin RectangularH3.FAActual13352039.r → Fin RectangularH3.FAActual13352039.a → ℂ
+'RectangularH3.FAActual13352039.v' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FAActual13352039.center : Fin RectangularH3.FAActual13352039.ngroup → ℂ
+'RectangularH3.FAActual13352039.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FAActual13352039.orderOK : Fin RectangularH3.FAActual13352039.ntr →
+  Fin RectangularH3.FAActual13352039.r → Prop
+'RectangularH3.FAActual13352039.orderOK' depends on axioms: [propext]
+RectangularH3.FAActual13352039.leadCode : Fin RectangularH3.FAActual13352039.ntr →
+  Fin RectangularH3.FAActual13352039.r → Fin RectangularH3.FAActual13352039.a → ℤ
+'RectangularH3.FAActual13352039.leadCode' depends on axioms: [propext, Quot.sound]
+RectangularH3.FAActual13352039.expectedCode : Fin RectangularH3.FAActual13352039.ntr →
+  Fin RectangularH3.FAActual13352039.r → Fin RectangularH3.FAActual13352039.a → ℤ
+'RectangularH3.FAActual13352039.expectedCode' depends on axioms: [propext]
