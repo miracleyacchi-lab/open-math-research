@@ -1,0 +1,110 @@
+{
+  "status": "ACTUAL accepted base SHA recipe ready; roots intentionally EMPTY until original uniform physical/pure actual strict/K/exact type/K accepted. No raw scan executed.",
+  "roots": [],
+  "future_expected_roots_NOT_ACCEPTED": [
+    "RectangularH3.FA2039S.ScalarPacketTable2039.grid_of_scalar_row",
+    "RectangularH3.FA2039S.ScalarPacketTable2039.GroupTable.grid_of_group_row",
+    "RectangularH3.FA2039S.ScalarPacketTable2039.Row.check_sound",
+    "RectangularH3.FA2039S.ScalarPacketTable2039.GroupTable.Row.check_sound"
+  ],
+  "F_object": "h3-dot-integration-verified/selected-finite-core-2039-v1/SelectedActualFiniteCore2039.olean",
+  "F_object_sha256": "3b491adc368b20f6ec6eb5bfbfc85b4bb49083de6dd2fea32236776effde060f",
+  "accepted_terminal_stages": [
+    {
+      "label": "DP-A",
+      "stage_dir": "h3-dot-integration-verified/selected-DP29-stage-A2039-v1",
+      "manifest": "DP-STAGE-A-ACCEPTED.sha256",
+      "manifest_sha256": "cfaa75ee8c8bb998f1a3e81ef06d5b544524b26d68ea1f7f9875b02d73ffeb34",
+      "object": "SelectedActualDP29StageA2039.olean",
+      "expected": "DP-stage-A-expected-new.txt",
+      "generated": "DP-stage-A-generated-extras.txt",
+      "actual_own_names": 2621,
+      "actual_object_sha256": "b434b29282d73706adbbb983e18db2eb8a3ae19ac678f7ed50c582dad674ca0b"
+    },
+    {
+      "label": "DP-B",
+      "stage_dir": "h3-dot-integration-verified/selected-DP29-stage-B2039-v1",
+      "manifest": "DP-STAGE-B-ACCEPTED.sha256",
+      "manifest_sha256": "dd3ea3689c1fea9cb97690b9574eb75fea42174e45e800ad1c37c62cf723c9ed",
+      "object": "SelectedActualDP29StageB2039.olean",
+      "expected": "DP-stage-B-expected-new.txt",
+      "generated": "DP-stage-B-generated-extras.txt",
+      "actual_own_names": 7,
+      "actual_object_sha256": "0edf9a9be2ba8f87943a7e47d635966c203c9f606f9e2d422da936bb09b1dcdd"
+    },
+    {
+      "label": "DP-C",
+      "stage_dir": "h3-dot-integration-verified/selected-DP29-stage-C2039-v1",
+      "manifest": "DP-STAGE-C-ACCEPTED.sha256",
+      "manifest_sha256": "5ab66a30d0908310ba01bfd8f1c546926fa0c0f9fd32c3b08986aa07dbb1b7d3",
+      "object": "SelectedActualDP29Core2039.olean",
+      "expected": "DP-stage-C-expected-new.txt",
+      "generated": "DP-stage-C-generated-extras.txt",
+      "actual_own_names": 12,
+      "actual_object_sha256": "53de8eeef17da2993747bae5716b97457a435b53321735fef4f0aeb8fe2bd0c1"
+    },
+    {
+      "label": "support57",
+      "stage_dir": "h3-dot-integration-verified/fa1335-rate-support57-2039-v1",
+      "manifest": "FA1335-SUPPORT57-ACCEPTED.sha256",
+      "manifest_sha256": "1d2b632d9d579a1c5b3fc4e86efb6c03542442161132f11957d2bd68966c3501",
+      "object": "SelectedActualFA1335RateSupport2039.olean",
+      "expected": "FA1335-diagnostic-support-expected-new.txt",
+      "generated": "FA1335-diagnostic-support-generated-extras.txt",
+      "source_manifest": "FA1335-SUPPORT57-SOURCE.sha256",
+      "source_expected": "h3-dot-fa-graft2039/FA1335-diagnostic-support-expected-new.txt",
+      "source_expected_sha256": "24d2084969cb4cb240d68080da2424c99c58a5118f5881aa2f319bee4b4b6c70",
+      "source_generated": "h3-dot-fa-graft2039/FA1335-diagnostic-support-generated-extras.txt",
+      "source_generated_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual_own_names": 57,
+      "actual_object_sha256": "f5fd04f502def27eca6b4fd1d11a729861931c613fea0fe967f31f3ad25caddd"
+    },
+    {
+      "label": "Packet64",
+      "stage_dir": "h3-dot-integration-verified/fa1335-generic-packet-core-2039-v1",
+      "manifest": "FA1335-GENERIC-PACKET-ACCEPTED-v2.sha256",
+      "manifest_sha256": "497b1dff7dec3c55bd4aeec676fd4aeb813ad8fe202a38fe307ea8b976fb800c",
+      "object": "SelectedActualFA1335GenericPacketCore2039.olean",
+      "expected": "expected-new.txt",
+      "generated": "generated-extras.txt",
+      "actual_own_names": 65,
+      "actual_object_sha256": "5f596f251fefab8908216795964a7a8576238a0456200a0f80a87d9f3cca13af"
+    },
+    {
+      "label": "GenericA",
+      "stage_dir": "h3-dot-integration-verified/fa1335-generic-geometry-A-2039-v1",
+      "manifest": "FA1335-GENERIC-GEOMETRY-ACCEPTED.sha256",
+      "manifest_sha256": "a48722802d3e83c9ee5dd610e73ef9f0e92a398b513a4e92af742f2c250ae230",
+      "object": "SelectedActualFA1335GenericGeometryA2039.olean",
+      "expected": "expected-new.txt",
+      "generated": "generated-extras.txt",
+      "actual_own_names": 67,
+      "actual_object_sha256": "510639e9d060e78b6784afc1166b64cd98ec24d39b5dda9290fdb8635ef2919e"
+    },
+    {
+      "label": "GenericB",
+      "stage_dir": "h3-dot-integration-verified/fa1335-generic-geometry-B-2039-v1",
+      "manifest": "FA1335-GENERIC-GEOMETRY-ACCEPTED.sha256",
+      "manifest_sha256": "5ce1da271091abb6be7fd3d77fb593a53af65bb8b921bfa2c73f647af94a6978",
+      "object": "SelectedActualFA1335GenericGeometryB2039.olean",
+      "expected": "expected-new.txt",
+      "generated": "generated-extras.txt",
+      "actual_own_names": 63,
+      "actual_object_sha256": "8b1876c215d13d52ff3b19c656b28c16a53c60fddfab8fa4be305ddd2efc606f"
+    },
+    {
+      "label": "GenericC",
+      "stage_dir": "h3-dot-integration-verified/fa1335-generic-geometry-C-2039-v1",
+      "manifest": "FA1335-GENERIC-GEOMETRY-ACCEPTED.sha256",
+      "manifest_sha256": "dc25353ef4719c42a9ff1754fbb1852a1dbca7ee8202a59d5d83a9a3a9dfd4a5",
+      "object": "SelectedActualFA1335GenericGeometryC2039.olean",
+      "expected": "expected-new.txt",
+      "generated": "generated-extras.txt",
+      "actual_own_names": 41,
+      "actual_object_sha256": "fea8ef5cd6a911c3d33e12212c5a05853a0cfa2a767d6b131ba7a056d60351b4"
+    }
+  ],
+  "actual_terminal_name_union_excluding_F": 2933,
+  "max_provider_bytes": 200000000,
+  "uniform_raw_tool": "prepare_uniform_selected_graft2039-v2.py; add exact root records only after actual proof acceptance, then separate permission for raw census/actual imports. No need include rate sibling objects because uniform selected generic C does not import them. Support57 incidental original concrete defs already imported and therefore exact terminals if ever reached."
+}
