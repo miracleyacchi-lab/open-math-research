@@ -1,0 +1,62 @@
+Parent-approved source-only heterogeneous width proof aggregation.
+Independent exact use audit: existing accepted WidthShard2039 is indexed by
+same keep, oldCheck, paidCheck, wit, rCap. Local widths can use varying
+former-extra record lists, actual paid proof rosters and DP lookups;
+their WidthShard values cannot simply form one homogeneous global list.
+Even if later checkers grow, an earlier proved original Box193 AtWidth
+remains valid. Do not rerun that local .all solely to change functions.
+
+New minimal source FBFAWidthProofMetadata2039.lean
+ SHA5e4ae87df1780a51977c963f246f639c011cb4880faf478ab80aa9cb1f369203.
+Independent explicit type audit FBFAWidthProofMetadata2039Type.lean
+ SHAa25c29eb103471dd71acd9bd9a21da38c64973cb91ac08daab237f8b7079400d.
+Uses original AtWidth2039 and Box193 from Four source predecessor:
+ h3-dot-dp-coverage2039/FinitePostDPOneWidthChunk2039.lean
+ SHA58d4f5cc25d6008331c30f134cb110fcb0f4e51db18733b7a7a4fef73136a4e7.
+Four owns actual predecessor verification, confirms no overlap.
+No new source acceptance; no Lean run, no actual metadata or row scan.
+
+Exact new structure:
+ WidthBoxProof2039 (B : Scope) where a b : Nat;
+   proof : Box193 (AtWidth2039 B a b)
+Metadata only:
+ widthBoxProofMetadata2039 proofs aLo aHi bCap =
+  (closedRange2039 aLo aHi).all fun a =>
+    (closedRange2039 a (bCap a)).all fun b =>
+      proofs.any fun p => decide (p.a=a ∧ p.b=b).
+Actual proof record may overlap/duplicate widths; no issue. No paid/old
+Boolean or DP functions stored in the global index.
+Soundness extracts p with actual a,b equalities using accepted closedRange
+membership and List.all/any logical facts. Given literal B row and
+window, necessary actual width bounds locate actual local proof.
+Pass all original argument fields (raw, w, q, mixed, one, either, any)
+UNCHANGED to p.proof with only AtWidth equalities ea.symm,eb.symm.
+Thus any local checker functions encapsulated in p.proof are irrelevant.
+Metadata true alone cannot fabricate any local Box193 proofs.
+
+Actual original width specializations:
+ PostDPFA bounds13≤a≤24,a≤b≤64 from fa_width2039 p.1 and literal w.2.1.
+ PostDPFB 25≤a≤47,a≤b,b≤min187(4a−1) from fb_width_postDP2039,
+ actual ratio strict + exact bound and literal w.2.1.
+ Original cap ranks remain implicit in all actual scopes; no new weakened
+ row predicate. The local Box193 theorem itself retains every rank.
+ final:
+ finite1275_from_widthBoxProofMetadata2039
+   fa : List (WidthBoxProof2039 PostDPFA2039)
+   fb : List (WidthBoxProof2039 PostDPFB2039)
+   ma : widthBoxProofMetadata2039 fa 13 24 (fun _=>64)=true
+   mb : widthBoxProofMetadata2039 fb 25 47 (fun a=>min 187 (4*a−1))=true
+   : finite1275
+ by exact existing trimFinite1275_BothDP29.mpr with both actual Box193.
+ Global original current goal, not an alternate redefinition.
+
+Usage after actual acceptance: if formerFA13x21Box2039 yields actual
+ Box193(AtWidth PostDPFA2039 13 21), store record
+ (13,21,that theorem) in original FA width proof list.
+ Every new width can choose its own actual old/paid/DP functions.
+ Global metadata only checks all required width coordinates, after
+ actual local proofs exist, no local further .all evaluation.
+ No claim any entire width now closed; no proof records currently
+ manufactured. Source-only exact aggregator must pass strict/type/
+ allowed standard3 independent K after predecessor actual acceptance.
+ Parent governs shared proof lock. Do not replay accepted width proofs.
