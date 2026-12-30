@@ -1,0 +1,47 @@
+{
+  "status": "SOURCE ONLY exact dimension-derived resource bound; no rank or random sample evaluation.",
+  "raw_numeric_entries_upper": 2018086,
+  "radial_values": 33048,
+  "per_arm_values": 7698,
+  "per_dedicated_values": 3616,
+  "stage_bounds": [
+    {
+      "n": 81,
+      "stages": 49,
+      "min_width": 98,
+      "max_width": 196,
+      "sum_width": 8526,
+      "integer_value_upper_count": 880481
+    },
+    {
+      "n": 30,
+      "stages": 19,
+      "min_width": 49,
+      "max_width": 196,
+      "sum_width": 2891,
+      "integer_value_upper_count": 300757
+    }
+  ],
+  "why_upper": "fresh\u226432 for each stage; prior\u2264band_width, since original row elimination only sees earlier pivots in true window; input32*w, out f*w, coef f*(32+prior), plus gamma/fresh/prior and stage indices. All modular residues <1009 \u22644 digits; index <1568 \u22644 digits. 5B/int incl comma + container punctuation; conservatively 6B/int plus 500000B fixed keys/braces, choose raw strict16MiB limiter.",
+  "conservative_raw_bytes": 12608516,
+  "raw_hard_cap_bytes": 16777216,
+  "disk_reserve_bytes": 33554432,
+  "disk_floor_bytes": 1717986918,
+  "memory_estimate": "V3 C++ arms/dedicated numeric \u22644MiB; main pivots at most1568*196 prior-map nodes (64B conservative ~20MiB), pivot row/trace arrays <2MiB; stages transient <1MiB, vectors/allocations/compiler overhead estimated <512MiB, no formal process-RSS guarantee; hard per process RLIMIT_AS 1GiB extraction/compile, independent NumPy JSON replay hard1.5GiB one BLAS thread, initial available\u22653GiB.",
+  "compile_timeout_s": 90,
+  "extract_timeout_s": 180,
+  "independent_replay_timeout_s": 120,
+  "original_overflow_equivalence": "For GF1009, each original delayed axpy term\u22641008^2. Original row elimination and backwards clearing at most81 (radial) or32 (owner) terms per coordinate; derivative sum162 terms; coupling physical sum81; band elimination at most196 terms. Bounds <200 million <2^32. Thus exact modular V3 residue arithmetic preserves original discovery/pivot decisions, not a new seed or rank search. LCG uint32 wrap intentionally unchanged.",
+  "certificate_input_key": [
+    13,
+    21,
+    75,
+    192,
+    81
+  ],
+  "prime": 1009,
+  "seed": 1,
+  "pass": 1,
+  "manifest_reference": "1dc04030ad400bf8d59181c5fcdb99985a0903725bd773c9f5cea595e9f6232c",
+  "source_original_vs_replay_gzip_change": "Independent V2 exact product checker unchanged mathematics; merely gzip decode capped16MiB and selector restricted to r192."
+}
