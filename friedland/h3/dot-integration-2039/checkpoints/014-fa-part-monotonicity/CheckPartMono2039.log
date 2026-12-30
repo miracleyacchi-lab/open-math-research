@@ -1,0 +1,10 @@
+@FACombo.partMonoR2039 : ∀ {a b r r' n k : ℕ}, r ≤ r' → FACombo.Part a b r n k → FACombo.Part a b r' n k
+@FACombo.partMonoN2039 : ∀ {a b r n n' k : ℕ}, n' ≤ n → FACombo.Part a b r n k → FACombo.Part a b r n' k
+@FACombo.partPadOwners2039 : ∀ {a b r n k d : ℕ},
+  n + d ≤ r → FACombo.Part a b r n k → FACombo.Part a b r (n + d) (k + d)
+@FACombo.partDominates2039 : ∀ {a b r r' q q' k k' : ℕ},
+  r ≤ r' → q' ≤ q → k ≤ k' → q' + k' ≤ r' → FACombo.Part a b r (q + k) k → FACombo.Part a b r' (q' + k') k'
+'FACombo.partMonoR2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FACombo.partMonoN2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FACombo.partPadOwners2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FACombo.partDominates2039' depends on axioms: [propext, Classical.choice, Quot.sound]

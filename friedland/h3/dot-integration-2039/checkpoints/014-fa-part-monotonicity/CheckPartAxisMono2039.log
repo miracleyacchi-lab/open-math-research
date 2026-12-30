@@ -1,0 +1,9 @@
+fun {a b a' b' r n k} =>
+  FACombo.partMonoAxes2039 : ∀ {a b a' b' r n k : ℕ},
+  a' ≤ a → b' ≤ b → FACombo.Part a b r n k → FACombo.Part a' b' r n k
+fun {a b a' b' r r' q q' k k'} =>
+  FACombo.partDominatesAxes2039 : ∀ {a b a' b' r r' q q' k k' : ℕ},
+  a' ≤ a →
+    b' ≤ b → r ≤ r' → q' ≤ q → k ≤ k' → q' + k' ≤ r' → FACombo.Part a b r (q + k) k → FACombo.Part a' b' r' (q' + k') k'
+'FACombo.partMonoAxes2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FACombo.partDominatesAxes2039' depends on axioms: [propext, Classical.choice, Quot.sound]
