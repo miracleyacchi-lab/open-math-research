@@ -1,3 +1,3 @@
-# Checkpoint 0728
+# Checkpoint 0729
 
-### 0728 — LANDMARK all nonextreme protected M0 incl A2 multi-defect descent min(e,D,C0), balanced min(e,D); selected relation subspace and actual finite protected pool, single-grid widths, removes small-e gate. No extreme multi or numeric cutoff.
+### 0729 — LANDMARK wider compatible eventual affine C−2 UPPER through u=P−1+t,1≤t≤P−2,v≥0, D=M,H=Q−1,L=P−1; actual direct primary surplus and standalone LL rank. No larger t/lower or universal AOP.
