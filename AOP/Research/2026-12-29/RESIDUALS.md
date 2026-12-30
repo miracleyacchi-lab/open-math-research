@@ -570,3 +570,6 @@ FINAL independent actual shared physical nodal curve + full dual Hermite occupie
 
 ### 0381
 FINAL independent true owner-density degree2 repaired normal blocks e fixed≥4, g=eG, b,c≥G(ceil(e/2)+1), arbitrary empty rows/cols. Actual occupied-neighbor duplicates repaired by true spare-coordinate motions, basis label and commutator local rank, all literal mixed cap. This exceeds one owner per axis coordinate, but arbitrary g remainder and whole lone-binary format remain. Earlier nodal global-empty independent audit exact source now also preserved, superseded for curve-only by 0380. H3 paused, global AOP not complete.
+
+### 0382
+Independent structural cyclic polynomial convolution rank theorem for min3 mixed-seam unrestricted residual. Unique minimum-displacement matching monomial and mechanically balanced interval Hall imply min(m s0,H0 R) under literal pole budgets and prior actual left freedom. Full literal-domain restriction and coupling remain, so NOT closed min3 rectangular. Six actual agents at 11:50 JST backup, no duplicate. H3 paused.

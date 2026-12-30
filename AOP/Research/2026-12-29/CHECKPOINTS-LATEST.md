@@ -421,3 +421,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0379 521f446e680b815e650ae1487f318af0258d2085 20/20 exact; 0380 full actual curve-only nodal all occupied independent proof, transverse remains.
 
 - 0380 6f0258c138168c471cc02b89916c6b2cb5115fe0 22/22 exact; 0381 independent owner density beyond min and nodal earlier full audit.
+
+- 0381 923acaa23c42dcb6d7b893101b8b0135c64a77d7 16/16 exact; 0382 unrestricted min3 balanced cyclic residual independent rank.
