@@ -13,6 +13,11 @@ if [ "$#" = 0 ]; then
       106 69028000000000 108 69174000000000 > "$work/cover.log"
     cmp cover.log "$work/cover.log"
     echo "cover verified"
+    "$work/check" 27 100 151 14 growth 1 70000000000000 5 47010000000000 > "$work/growth.log"
+    "$work/check" 27 1000 151 14 growth 10 37160000000000 20 27800000000000 \
+      25 24000000000000 30 21500000000000 40 15500000000000 50 10000000000000 >> "$work/growth.log"
+    cmp growth.log "$work/growth.log"
+    echo "growth verified"
     g++ -O2 -std=c++17 -Wall -Wextra -fsanitize=undefined -fno-sanitize-recover=undefined branch.cpp -lgmpxx -lgmp -o "$work/sanitized"
     "$work/sanitized" 27 40000 151 14 \
       1 64950000000000 5 65200000000000 10 65530000000000 20 66300000000000 \
@@ -28,3 +33,6 @@ for f in counts parents residues; do
     cmp "$f.log" "$work/$f.log"
     echo "$f verified"
 done
+python3 -B growth.py > "$work/growth-check.log"
+cmp growth-check.log "$work/growth-check.log"
+echo "growth inequalities verified"

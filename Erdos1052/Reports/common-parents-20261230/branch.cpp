@@ -17,6 +17,8 @@ using L=int64_t;
 using I=__int128_t;
 constexpr L Q=100000000000000LL;
 L target;
+L logUpper=0; // optional upper bound on Q times log(alpha)
+
 constexpr int U=24000, C=1<<20;
 L up(I a,I b){assert(a>=0&&b>0&&(a+b-1)/b<INT64_MAX);return (a+b-1)/b;}
 L score(L x){return up(I(Q)*(6*x*x-3*x+2),I(6)*x*x*x);}
@@ -29,7 +31,7 @@ vector<Group> groups;
 struct Row{L v;int t,p,e;vector<pair<int,int>> uses;};
 vector<Row> rows;
 void prepare(){
-   assert(24<=bits&&bits<=30&&k>=1000&&k<=70000&&m>=5&&m<=25);
+   assert(24<=bits&&bits<=30&&k>=50&&k<=70000&&m>=5&&m<=25);
    T=1<<bits;M=1<<m;
    cap=up(Q,k);assert(cap>=up(2*Q,C-1));
    vector<uint16_t> ps(T/2+1,0);
@@ -188,6 +190,14 @@ void visit(int i,int mask,L cost){
     }
     L r=cost+up(4*Q,C)+v.tail+v.leaves;
     assert(visits<INT32_MAX);
+    // For growth estimates, charge an upper bound on the mass in
+    // [m,m^alpha). Only decided positive f bases are used.
+    if(logUpper){
+       L charge=up(logUpper,2);
+       for(int l=0;l<i;l++)if(chosen[l]>=0)
+          charge=up(I(charge)*(small[l]-2),small[l]-1);
+       r+=charge;
+    }
     const int id=++visits;
     for(int l=0;l<i;l++)use[l]=rem[l];
     // Upper bound on the rest of the f terms. Each term is charged to at most
@@ -239,15 +249,27 @@ void visit(int i,int mask,L cost){
     }
 }
 int main(int argc,char**argv){
-   assert(argc>=7&&argc%2==1);
+   assert(argc>=7);
    bits=atoi(argv[1]);k=atoi(argv[2]);lim=atoi(argv[3]);m=atoi(argv[4]);
    prepare();init_bins();setup();
-   for(int i=5;i<argc;i++){
-      assert(i+1<argc);capK=atoi(argv[i]);target=atoll(argv[++i]);assert(target>=40000000000000LL && target<=69314718055990LL);assert(1<=capK&&capK<=250);
+   int begin=5;
+   const bool growth=argc%2==0;
+   if(growth){
+       assert(string(argv[5])=="growth");
+       begin=6;
+   }
+   for(int i=begin;i<argc;i++){
+      assert(i+1<argc);capK=atoi(argv[i]);target=atoll(argv[++i]);assert(target>=1 && target<=(growth?Q:69314718055990LL));assert(1<=capK&&capK<=250);
+      if(growth){
+          logUpper=target;
+          target=69314718055990LL;
+          cout<<"Qlog "<<logUpper<<" ";
+      }
       nodes=nclosed=best=bestFull=deepest=0;
       table.clear();
       visit(0,0,0);
       cout<<"R <= "<<capK<<" threshold "<<target<<" nodes "<<nodes<<" terminal "<<nclosed<<" depth "<<deepest<<" maxUpper "<<best<<" maxFull "<<bestFull<<" ";
       cout<<(best<target?"certified":"above-threshold")<<endl;
    }
+   return 0;
 }
