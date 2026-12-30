@@ -1,0 +1,58 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M3350 -DwarningAsError=true -Ddebug.skipKernelTC=false -o CheckR5ActualR192OwnerUniform2039.olean CheckR5ActualR192OwnerUniform2039.lean
+FACombo.R5.R5ActualR1922039.ownerPhysicalNat_eq_uniform192 : ∀ (t : Fin 81) (S : FACombo.R5.IndexEmbeddingData2039)
+  (ok : S.valid 32 34),
+  FACombo.R5.R5ActualR1922039.ownerPhysicalUniform192 t S ok =
+    RectangularH3.FBOriginalV24.natRectMatrix 1009 (FACombo.R5.R5ActualR1922039.ownerNatUniform192 t S)
+FACombo.R5.R5ActualR1922039.ownerPhysicalRead_uniform192 : ∀ (t : Fin 81) (S : FACombo.R5.IndexEmbeddingData2039)
+  (ok : S.valid 32 34) (A : FACombo.R5.PackedRectLiteral2039),
+  (∀ (i : Fin 32), A.left[↑i]! < 1009 ^ 162) →
+    (∀ (i : Fin 32),
+        FACombo.R5.R5ActualR1922039.pureEncode192 1009 162 (FACombo.R5.R5ActualR1922039.ownerNatUniform192 t S i) =
+          A.left[↑i]!) →
+      FACombo.R5.R5ActualR1922039.ownerPhysicalUniform192 t S ok = A.L 32 162 1009
+FACombo.R5.R5ActualR1922039.ownerWRead_uniform192 : ∀ (A : FACombo.R5.PackedRectLiteral2039),
+  FACombo.R5.R5ActualR1922039.Fpack = A.right → FACombo.R5.R5ActualR1922039.radialW = A.R 81 162 1009
+FACombo.R5.R5ActualR1922039.ownerTwoProducts_uniform192 : ∀ (t : Fin 81) (S : FACombo.R5.IndexEmbeddingData2039)
+  (ok : S.valid 32 34) (A B : FACombo.R5.PackedRectLiteral2039),
+  (∀ (i : Fin 32), A.left[↑i]! < 1009 ^ 162) →
+    (∀ (i : Fin 32),
+        FACombo.R5.R5ActualR1922039.pureEncode192 1009 162 (FACombo.R5.R5ActualR1922039.ownerNatUniform192 t S i) =
+          A.left[↑i]!) →
+      FACombo.R5.R5ActualR1922039.Fpack = A.right →
+        B.right = A.rem →
+          A.valid 32 81 162 1009 →
+            B.valid 32 81 32 1009 →
+              FACombo.R5.R5ActualR1922039.ownerPhysicalUniform192 t S ok * FACombo.R5.R5ActualR1922039.radialW =
+                  A.result 32 81 1009 ∧
+                B.L 32 32 1009 *
+                    (FACombo.R5.R5ActualR1922039.ownerPhysicalUniform192 t S ok * FACombo.R5.R5ActualR1922039.radialW) =
+                  B.result 32 81 1009
+FACombo.R5.R5ActualR1922039.ownerPivot_uniform192 : ∀ (S : FACombo.R5.IndexEmbeddingData2039) (ok : S.equivValid 81 81)
+  (B : FACombo.R5.PackedRectLiteral2039),
+  (∀ (i j : Fin 32), B.rem[↑i]! / 1009 ^ S.forward[↑j]! % 1009 = if i = j then 1 else 0) →
+    ∀ (i j : Fin 32),
+      B.result 32 81 1009 i ((FACombo.R5.R5ActualR1922039.ownerSplitUniform192 S ok) (Sum.inl j)) =
+        if i = j then 1 else 0
+FACombo.R5.R5ActualR1922039.ownerKernelPivot_uniform192 : ∀ (S : FACombo.R5.IndexEmbeddingData2039)
+  (ok : S.equivValid 81 81) (B : FACombo.R5.PackedRectLiteral2039) (K : Array ℕ),
+  (∀ (i : Fin 32) (j : Fin 49),
+      (K[S.forward[↑i]!]! / 1009 ^ ↑j % 1009 + B.rem[↑i]! / 1009 ^ S.forward[32 + ↑j]! % 1009) % 1009 = 0) →
+    ∀ (i : Fin 32) (j : Fin 49),
+      FACombo.R5.R5ActualR1922039.ownerKernelUniform192 K
+          ((FACombo.R5.R5ActualR1922039.ownerSplitUniform192 S ok) (Sum.inl i)) j =
+        -B.result 32 81 1009 i ((FACombo.R5.R5ActualR1922039.ownerSplitUniform192 S ok) (Sum.inr j))
+FACombo.R5.R5ActualR1922039.ownerKernelFree_uniform192 : ∀ (S : FACombo.R5.IndexEmbeddingData2039)
+  (ok : S.equivValid 81 81) (K : Array ℕ),
+  (∀ (i j : Fin 49), K[S.forward[32 + ↑i]!]! / 1009 ^ ↑j % 1009 = if i = j then 1 else 0) →
+    ∀ (i j : Fin 49),
+      FACombo.R5.R5ActualR1922039.ownerKernelUniform192 K
+          ((FACombo.R5.R5ActualR1922039.ownerSplitUniform192 S ok) (Sum.inr i)) j =
+        if i = j then 1 else 0
+'FACombo.R5.R5ActualR1922039.ownerPhysicalNat_eq_uniform192' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FACombo.R5.R5ActualR1922039.ownerPhysicalRead_uniform192' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FACombo.R5.R5ActualR1922039.ownerWRead_uniform192' depends on axioms: [propext, Quot.sound]
+'FACombo.R5.R5ActualR1922039.ownerTwoProducts_uniform192' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FACombo.R5.R5ActualR1922039.ownerPivot_uniform192' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FACombo.R5.R5ActualR1922039.ownerKernelPivot_uniform192' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FACombo.R5.R5ActualR1922039.ownerKernelFree_uniform192' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=0 elapsed_s=4.622 peak_rss_kib=2563884 proc_sample_kib=2555972 rusage_peak_kib=2563884 user_s=3.070 system_s=1.390
