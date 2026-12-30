@@ -1,0 +1,29 @@
+# N=1 target-group row pencils: exact W-only rank without source redundancy
+
+30 December 2026 JST. Structural progress for N=1, k0=0. Proves maximal actual W-derivative rank on the W-kernel with no pure-left source redundancy. It deliberately does NOT include the tied actual literal rows and does not claim expected original tangent rank.
+
+## 1. Setting
+
+Keep true mixed Gale notation, N=1, q0=Δ+R, s=Δ−R, 0<s<R (k0=0). Then z=m<=h, short W map has no rows, K_A=C^m, and long W map is the arbitrary h-by-m matrix η of ordinary pair scalars. Choose full column, giving actual W-only coker C_A of dimension H=h−m. Assume H>0 (H=0 separate). Source basis ℓ'_s may be any basis of (C^m)^* (z=m); for constructing W maps use the coordinate basis. Each long chain has exactly one edge; the target response vector E_H(ξ) in quotient is the column π_H of its actual quotient matrix Π, independent of extra pole. Pure B_{Hs} directions preserve ordinary η exactly.
+
+Choose balanced nonnegative l_i (i=1,...,H) with sum m and difference <=1. Partition the h physical targets into H groups I_i of sizes p_i=l_i+1 (sum m+H=h). Set Π to map all targets in group i to e_i. This is an actual quotient: Π has full row and we choose the ordinary η columns to be any basis of ker Π, dimension m. N=1 has no other lower-shift constraints. Let p=max p_i.
+
+## 2. Actual source-specific target variation
+
+For a fixed physical source s, the rational functions g_{H,s}(ξ) from the pure extra-Q derivative are linearly independent as H ranges over distinct targets: prior exact private TARGET-pivot pole proof gives genuine pole at a pivot of H, other targets' functions regular there (and their common source retained polynomial factor H_{s,1}(ξ^-1) nonzero at that node). Thus for each quotient group I_i, evaluations at p_i generic extra poles form invertible p_i-by-p_i coefficient matrix, and all finitely many sources/groups meet their nonempty common pole rank opens.
+
+Choose p extra poles in abstract right witness. At generic poles, for each source s and quotient output coordinate i, its p_i actual pure scalars B_{Hs}, H∈I_i, alone determine its p_i prescribed response coefficients at the first p_i poles, via that invertible matrix. No z>=m(ℓ1+p) assumption: independence comes from physical TARGET count, not sources. The same B_{Hs} also determines actual literal target rows; those are NOT independently controlled here.
+
+At a right specialization where all p poles share q=ξ_l^{D0}, distinct branches (if p<=D0), their resolvents admit common weighted-cycle eigenbasis. We do not require the target evaluation coefficient rank on this closed specialization: reason below via generic nearby poles and rank witness with desired row polynomial coefficients.
+
+If all p_i equal p, the group solves for arbitrary H-by-m left maps at all p poles. If both lengths p−1 and p occur, assign the last pole channel a small common coefficient ε. For each long group (p target columns), solve its complete p-coefficient system for desired effective left responses, with the last raw B response scaled by ε^-1. For each short group (p−1 columns), solve its first p−1 effective responses, finite and independent of ε; its last effective response is then O(ε). At ε→0, short output rows have zero last pole coefficient, whereas long rows arbitrary at all p. All B finite for actual nonzero ε. This proves that for generic independent poles the attainable W maps contain the rank-open limits of arbitrary left coefficients with exactly this short/long pattern, even though their literal responses may diverge with ε and are not included.
+
+At the common-q RIGHT specialization, clearing p reciprocal denominators gives arbitrary long row polynomial degree<=p−1. Short row with zero last coefficient has a common factor (1−u_p τ), and after dropping it (nonzero at every eigenvalue) gives arbitrary degree<=p−2. Thus precisely arbitrary row-dependent polynomial convolution with shift windows 0..l_i on support J (mechanical S=s selected long indices). This specialization is a nonzero W-rank polynomial witness in the full independent pole + effective coefficient product. It persists at generic nearby independent poles satisfying all actual target evaluation rank opens. Choose these, then finite nonzero ε in the previous group solves to obtain actual pure coefficient W response with that nonzero W rank. No actual pole coincidence used.
+
+## 3. Exact W rank
+
+Use the prior row-dependent cyclic convolution noncrossing-minor lemma and weighted Hall from `AOP-2-A3-ThreePoleTallLeftPencil-AllLiteralMixedRank.md`: p_i differ by at most1 with Σ p_i=m+H, and source support J mechanical. Every structurally matchable minor nonzero; neighbor count for a component of n selected starts at least H floor((n−1) R/s)+m+H>=H(R/s)(n−1)+m. Thus rank exactly min(m s,H R), both directions. This includes the earlier-coordinate injection and active full-row open (using m_A=ceil(HR/s) when <=m) if desired. At generic finite actual pure B choices, scale these pure additions to dominate the fixed ordinary W derivative background in the actual Q-direction. The derivative on the original W-kernel attains this maximal W-only rank.
+
+## 4. Limits
+
+This proves W-only rank under N=1,k0=0,H>0,p<=D0. It does not prove the full literal stack: actual B_{Hs} also controls all target literal row coefficients, and group p_i=p or p−1 solves generally uses all its target degrees of freedom. Source literal restrictions cannot be discarded, and target rows cannot be independently prescribed without further actual argument. In a special parameter where W alone injects the entire W-kernel, the prior Schur criterion does give full-column actual transfer (since extra literal constraints can only shrink the kernel); otherwise no original expected rank conclusion from this W-only theorem. For critical balanced residual where m s−H R≈r>0, the omitted literal problem is genuine.
