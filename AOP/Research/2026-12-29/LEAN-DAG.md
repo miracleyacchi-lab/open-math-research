@@ -494,3 +494,6 @@ Arbitrary fixed local width high phase independently passed actual downstream (b
 
 ### 0377
 Four-factor lone-binary many-low star and top residue true local Pluecker/global rank transfer independent PASS within exact gates: comparable κ→∞, κ=o(S) top region, no constant-κ/all region claim. Shared low-owned common-label four-endpoint source extends candidate to constant κ, pending audit. Anisotropic two macro + actual third t²/S→∞ source/amendment candidate pending audit; critical consecutive-width and sequential two-connector stronger t→∞ proof in development, not yet recorded as theorem. Min3 actual private source pole and literal kernel left freedom matroid source candidate; right chains remain. No global proof or H3 Lean restart.
+
+### 0378
+Independent audit reports anisotropic two actual macro axes + actual t≫√S, all fixed positive q/S² band all d, PASS; written audit to follow. Stronger t→∞ via sequential two connector and critical d± split D,D+1 exact sources frozen, root spot-check positive, independent full audit pending. Root small-local block-pair alternative (candidate), lone-binary true degree-two owner density g=eG may exceed min (candidate), and nodal true Hermite intermediates shared graph Cauchy transfer (candidate) saved. Nodal omission rank bound does not close occupied owner cells. No global proof, H3 paused.
