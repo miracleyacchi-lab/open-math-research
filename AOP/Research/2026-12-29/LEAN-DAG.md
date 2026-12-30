@@ -463,3 +463,5 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 ### 0710 — V21 candidate compiler and exact normalized interval correlations, accepted A2 larger alternative pool; no numeric global B validation.
 
 ### 0711 — Wider hidden affine upper C−1, u=P−1+t, 1≤t≤P−2,v≥1,H=0, literal D=Q,L=P−1, actual uniform primary/surplus and missing-row/LL Schur. Not wider H>0/v=0/lower/full AOP.
+
+### 0712 — Both adjacent critical ranks in actual M−3 mixed packets y=1,x=2..4,t≥2x+1 (and transpose), new donor A/B arms and disjoint corner tangent; true two-binary compact strict strip 5/2<x0<3,δ<λ/(1+λ), multiple actual B derivatives and cyclic donor repair. No wider packets/moving integer endpoints/full AOP.
