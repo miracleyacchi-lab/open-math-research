@@ -271,3 +271,6 @@ p=mk+1,m<=a−3, literal Cauchy normals and exact Gale rank, no a−m>k needed. 
 
 ### 0628 — FINAL a7 square mathematical classification all b>=7
 Independent full exact 18 target actual GF251 minors for all 13 residual square formats, raw custody complete 0627+0628. Combine actual 0622/0624 unbounded and fixed-r branches, both adjacent ranks all square widths hence all ranks. No strict off-square or Lean.
+
+### 0629 — Longer aspect arbitrary d and many actual axes hyperrectangle path
+All (d,a,b,c),3<=d<=a,a>=162,c<=ab/3 all ranks; d<=16 c<=ab/2, other arbitrary d individual adjacent endpoint gates. Separate any fixed number h of actual axes u_j+1 (u_j>=2), product M, compact(M,2M) with true path modular corners and moving inner seams. No universal AOP or Lean.
