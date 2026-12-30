@@ -1,0 +1,228 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o QRActualNativeJointRowSupplyV8_2039.olean QRActualNativeJointRowSupplyV8_2039.lean
+QRActualNativeJointRowSupplyV8_2039.lean:129:49: error: unsolved goals
+a b c r τ mu p0 w p : ℕ
+K R B : Type
+inst✝⁵ : Fintype K
+inst✝⁴ : Fintype R
+inst✝³ : Fintype B
+inst✝² : DecidableEq K
+inst✝¹ : DecidableEq R
+inst✝ : DecidableEq B
+hr : 0 < r
+hab : r ≤ a * b
+hcr : c ≤ r
+ht : 0 < τ
+ta : τ ≤ a
+tb : τ ≤ b
+mass : a * b - r ≤ τ * (a + b - 2 - τ + 1)
+rL : τ + 2 ≤ a + b
+room : a * b - r + (τ + 1) ≤ r
+bad : ¬GridSpan a b c r
+mx : Fin (r + 1) → ℕ
+pc : p0 ≤ c
+wp : w ≤ p
+pe : p ≤ a * b - r
+fix : p = a * b - r + r * w + r - mx 0
+cap :
+  ∀ (u : PaperRawPairVars1716 a b r (Fin (r - c)) → ℂ),
+    ((paperRawKernelPoly1716 a b r (Fin (r - c))).map ⇑(eval u)).rank ≤ mu
+peak : HighTruePWPeak2227 (Fin (r - c)) mu p0 w
+ub :
+  ∀ (u : PaperRawPairVars1716 a b r (Fin (r - c)) → ℂ) (F : PaperRawFVars1716 a b r → ℂ),
+    paperRawPairLayer1716 mu u F →
+      ∀ (t : Fin (r + 1)) (s : Fin ↑t ↪ Fin r),
+        ((paperRawSubsetPolyP60 a b r (↑t) (Fin (r - c)) ⇑s).map ⇑(eval (Sum.elim u F))).rank ≤ mx t
+att :
+  ∃ u F,
+    paperRawPairLayer1716 mu u F ∧
+      ∀ (t : Fin (r + 1)) (s : Fin ↑t ↪ Fin r),
+        ((paperRawSubsetPolyP60 a b r (↑t) (Fin (r - c)) ⇑s).map ⇑(eval (Sum.elim u F))).rank = mx t
+mark : K ↪ Fin r
+offer : QROriginalOrbitSeed2039 mark
+q : MvPolynomial (QRFullJointOutput2039 (a * b - r) p (1 + r * w - c * p) K R B) ℂ
+hq : q ≠ 0
+qt : MvPolynomial (PaperPairOnly2135 a b r) ℂ
+nqt : qt ≠ 0
+TP :
+  ∀ (x : PaperPairOnly2135 a b r → ℂ),
+    (eval x) qt ≠ 0 →
+      (fun z =>
+          ∀ (s : Fin τ ↪ Fin r) (F : Fin a × Fin b → ℂ),
+            (∀ (i : Fin τ),
+                SharedSpine.rawPairNormalConstraint (fun j k => z (Sum.inl (j, k))) (fun j k => z (Sum.inr (j, k)))
+                      (s i) *ᵥ
+                    F =
+                  0) →
+              F = 0)
+        x
+G : (PaperRawPairVars1716 a b r (Fin (r - c)) → ℂ) → (PaperRawFVars1716 a b r → ℂ) → Prop :=
+  fun u F =>
+    paperRawSupportRank1716 u F = p0 ∧ (∀ (i : Fin r), paperRawOwnerRank1716 u F i = w) ∧ (eval (u ∘ Sum.inl)) qt ≠ 0
+cap' :
+  ∀ (u : PaperRawPairVars1716 a b r (Fin (r - c)) → ℂ),
+    ((paperRawKernelPoly1716 a b r (Fin (r - c))).map ⇑(eval u)).rank ≤ mu
+left✝¹ : p0 ≤ c
+pk : HighTruePWPeak2227 (Fin (r - c)) mu p0 w
+allq :
+  ∀ (q : MvPolynomial (PaperRawPairVars1716 a b r (Fin (r - c)) ⊕ PaperRawFVars1716 a b r) ℂ),
+    paperKernelHit1550 (paperRawKernelPoly1716 a b r (Fin (r - c))) mu q →
+      ∃ u N F k,
+        (eval (Sum.elim u F)) q ≠ 0 ∧
+          paperRawPairLayer1716 mu u F ∧
+            paperRawSupportRank1716 u F = p0 ∧
+              (∀ (i : Fin r), paperRawOwnerRank1716 u F i = w) ∧
+                Function.Injective N.mulVec ∧
+                  N.mulVecLin.range = (SharedSpine.highRadial2135 (paperRawX1716 u) (paperRawY1716 u)).mulVecLin.ker ∧
+                    let K := fun i =>
+                      (SharedSpine.rawPairNormalConstraint (paperRawX1716 u) (paperRawY1716 u) i * N).mulVecLin.ker;
+                    have T := fun i => Nᵀ * paperRawArms2135 u i;
+                    ∃ f,
+                      paperPhysicalLayer2135 K T k p0 (fun x => w) (paperRawGamma1716 u) f ∧
+                        N * paperLabelMatrix2135 K f = paperLiteralSupport1550 F ∧
+                          ∃ n R0,
+                            R0.mulVecLin.range = paperPhysicalS2135 T (paperLabelMatrix2135 K f) ∧
+                              have S := R0.mulVecLin.range;
+                              let Z := R0ᵀ.mulVecLin.ker;
+                              have C := fun i => comap Z.subtype (T i)ᵀ.mulVecLin.ker;
+                              have Φ := finrank ℂ ↥(paperOwnerEvalSpan2135 R0 T);
+                              have z := finrank ℂ ((Fin (a * b - r) → ℂ) ⧸ Z);
+                              1 + r * w - c * finrank ℂ ↥Z + Φ ≤ finrank ℂ ↥Z * z ∧
+                                ∃ s,
+                                  Set.InjOn s (Set.Iio (τ + 1)) ∧
+                                    have V := paperFlagSpace0031 C s;
+                                    have A := fun j => finrank ℂ ↥(V j) - finrank ℂ ↥(V (j + 1));
+                                    have H := fun j => finrank ℂ ↥(⨆ i, S ⊓ (T (s ↑i)).mulVecLin.range);
+                                    (∀ j < τ, A (j + 1) ≤ A j) ∧
+                                      ∑ j ∈ Finset.range τ, (A (j + 1) * finrank ℂ ↥S + (A j - A (j + 1)) * H j) ≤ Φ
+u0 : PaperRawPairVars1716 a b r (Fin (r - c)) → ℂ
+F0 : PaperRawFVars1716 a b r → ℂ
+layer✝ : paperRawPairLayer1716 mu u0 F0
+left✝ : paperRawSupportRank1716 u0 F0 = p0
+right✝ : ∀ (i : Fin r), paperRawOwnerRank1716 u0 F0 i = w
+qraw : MvPolynomial (PaperPairOnly2135 a b r ⊕ Fin (r - c) × Fin r) ℂ := (rename Sum.inl) qt
+raw_ne : qraw ≠ 0
+Raw : Matrix (Fin r × SharedSpine.MarkPairArm a b r ⊕ Fin (r - c) × Fin a × Fin b) (Fin r × Fin a × Fin b)
+  (MvPolynomial (PaperRawPairVars1716 a b r (Fin (r - c))) ℂ) :=
+  paperRawKernelPoly1716 a b r (Fin (r - c))
+s0 : MvPolynomial (PaperRawPairVars1716 a b r (Fin (r - c))) ℂ
+ns : (eval u0) s0 ≠ 0
+hmax :
+  ∀ (u : PaperRawPairVars1716 a b r (Fin (r - c)) → ℂ),
+    (eval u) s0 ≠ 0 → (Raw.map ⇑(eval u0)).rank ≤ (Raw.map ⇑(eval u)).rank
+rank0 : (Raw.map ⇑(eval u0)).rank = mu
+rawHit : paperKernelHit1550 Raw mu ((rename Sum.inl) qraw)
+mix :
+  ∀ (g : MvPolynomial (PaperRawPairVars1716 a b r (Fin (r - c)) ⊕ PaperRawFVars1716 a b r) ℂ),
+    paperKernelHit1550 Raw mu g → ∃ u F, paperRawPairLayer1716 mu u F ∧ G u F ∧ (eval (Sum.elim u F)) g ≠ 0
+qA : MvPolynomial (HighRealRows2227 K R B × Fin (a * b - r)) ℂ
+qAne : qA ≠ 0
+split :
+  ∀ (a_1 : HighRealRows2227 K R B × Fin (a * b - r) → ℂ),
+    (eval a_1) qA ≠ 0 →
+      ∃ qL,
+        qL ≠ 0 ∧
+          ∀ (l : Fin (1 + r * w - c * p) × (Fin p → Fin (a * b - r)) → ℂ), (eval l) qL = (eval (Sum.elim a_1 l)) q
+dl : K → B → Fin a → ℂ
+yl : K → B → Fin b → ℂ
+dr : R → K → Fin a → ℂ
+yr : R → K → Fin b → ℂ
+v : QRRawS2039 a b r (Fin (r - c)) → ℂ
+N0 : Matrix (Fin a × Fin b) (Fin (a * b - r)) ℂ
+rad0 : (SharedSpine.highRadial2135 (paperRawX1716 v) (paperRawY1716 v)).rank = r
+inj0 : Function.Injective N0.mulVec
+ran0 : N0.mulVecLin.range = (SharedSpine.highRadial2135 (paperRawX1716 v) (paperRawY1716 v)).mulVecLin.ker
+pass : (eval fun t => ((qrFullOwnedPoly2039 (⇑mark) dl yl dr yr).map ⇑(eval v) * N0) t.1 t.2) qA ≠ 0
+B0 : Matrix (HighRealRows2227 K R B) (Fin a × Fin b) (QRRawP2039 a b r (Fin (r - c))) :=
+  qrFullOwnedPoly2039 (⇑mark) dl yl dr yr
+u : PaperRawPairVars1716 a b r (Fin (r - c)) → ℂ
+F : PaperRawFVars1716 a b r → ℂ
+N : Matrix (Fin a × Fin b) (Fin (a * b - r)) ℂ
+sup : paperRawSupportRank1716 u F = p0
+own : ∀ (i : Fin r), paperRawOwnerRank1716 u F i = w
+test : (eval (u ∘ Sum.inl)) qt ≠ 0
+layer : paperRawPairLayer1716 mu u F
+all :
+  ∀ (t : Fin (r + 1)) (s : Fin ↑t ↪ Fin r),
+    ((paperRawSubsetPolyP60 a b r (↑t) (Fin (r - c)) ⇑s).map ⇑(eval (Sum.elim u F))).rank = mx t
+good : (eval fun t => (B0.map ⇑(eval u) * N) t.1 t.2) qA ≠ 0
+inj : Function.Injective N.mulVec
+rad : N.mulVecLin.range = (SharedSpine.highRadial2135 (paperRawX1716 u) (paperRawY1716 u)).mulVecLin.ker
+hC :
+  ∀ (i : Fin r),
+    Submodule.map N.mulVecLin
+        (SharedSpine.rawPairNormalConstraint (paperRawX1716 u) (paperRawY1716 u) i * N).mulVecLin.ker =
+      paperRawPairK1716 u i
+K0 : Fin r → Submodule ℂ (Fin (a * b - r) → ℂ) :=
+  fun i => (SharedSpine.rawPairNormalConstraint (paperRawX1716 u) (paperRawY1716 u) i * N).mulVecLin.ker
+T : Fin r → Matrix (Fin (a * b - r)) (SharedSpine.MarkPairArm a b r) ℂ := fun i => Nᵀ * paperRawArms2135 u i
+ff :
+  (i : Fin r) →
+    ↥((fun i => (SharedSpine.rawPairNormalConstraint (paperRawX1716 u) (paperRawY1716 u) i * N).mulVecLin.ker) i)
+k n : ℕ
+S : Matrix (Fin (a * b - r)) (Fin n) ℂ
+old :
+  ∀ (i : Fin r),
+    (fun i => (SharedSpine.rawPairNormalConstraint (paperRawX1716 u) (paperRawY1716 u) i * N).mulVecLin.ker) i =
+      ((fun i => Nᵀ * paperRawArms2135 u i) i)ᵀ.mulVecLin.ker
+mode :
+  paperPhysicalModes2135
+    (fun i => (SharedSpine.rawPairNormalConstraint (paperRawX1716 u) (paperRawY1716 u) i * N).mulVecLin.ker)
+    (fun i => Nᵀ * paperRawArms2135 u i) k p0 fun x => w
+phys :
+  paperPhysicalLayer2135
+    (fun i => (SharedSpine.rawPairNormalConstraint (paperRawX1716 u) (paperRawY1716 u) i * N).mulVecLin.ker)
+    (fun i => Nᵀ * paperRawArms2135 u i) k p0 (fun x => w) (paperRawGamma1716 u) ff
+max :
+  ∀ (G' : Matrix (Fin (r - c)) (Fin r) ℂ)
+    (f' :
+      (i : Fin r) →
+        ↥((fun i => (SharedSpine.rawPairNormalConstraint (paperRawX1716 u) (paperRawY1716 u) i * N).mulVecLin.ker) i)),
+    paperPhysicalLayer2135
+        (fun i => (SharedSpine.rawPairNormalConstraint (paperRawX1716 u) (paperRawY1716 u) i * N).mulVecLin.ker)
+        (fun i => Nᵀ * paperRawArms2135 u i) k p0 (fun x => w) G' f' →
+      finrank ℂ
+          ↥(paperPhysicalS2135 (fun i => Nᵀ * paperRawArms2135 u i)
+              (paperLabelMatrix2135
+                (fun i => (SharedSpine.rawPairNormalConstraint (paperRawX1716 u) (paperRawY1716 u) i * N).mulVecLin.ker)
+                f')) ≤
+        finrank ℂ
+          ↥(paperPhysicalS2135 (fun i => Nᵀ * paperRawArms2135 u i)
+              (paperLabelMatrix2135
+                (fun i => (SharedSpine.rawPairNormalConstraint (paperRawX1716 u) (paperRawY1716 u) i * N).mulVecLin.ker)
+                ff))
+delta :
+  1 ≤
+    finrank ℂ
+      ↥(paperGammaMap1405
+            (fun i => (SharedSpine.rawPairNormalConstraint (paperRawX1716 u) (paperRawY1716 u) i * N).mulVecLin.ker)
+            (paperRawGamma1716 u)).ker
+sameS :
+  S.mulVecLin.range =
+    paperPhysicalS2135 (fun i => Nᵀ * paperRawArms2135 u i)
+      (paperLabelMatrix2135
+        (fun i => (SharedSpine.rawPairNormalConstraint (paperRawX1716 u) (paperRawY1716 u) i * N).mulVecLin.ker) ff)
+dimP : finrank ℂ ↥Sᵀ.mulVecLin.ker = a * b - r + r * w + r - mx 0
+sameF :
+  N *
+      paperLabelMatrix2135
+        (fun i => (SharedSpine.rawPairNormalConstraint (paperRawX1716 u) (paperRawY1716 u) i * N).mulVecLin.ker) ff =
+    paperLiteralSupport1550 F
+A : Matrix (HighRealRows2227 K R B) (Fin (a * b - r)) ℂ :=
+  B0.map
+      ⇑(eval
+          (have this := u;
+          this)) *
+    N
+qAval : (eval fun t => A t.1 t.2) qA ≠ 0
+qL : MvPolynomial (Fin (1 + r * w - c * p) × (Fin p → Fin (a * b - r))) ℂ
+qLne : qL ≠ 0
+read :
+  ∀ (l : Fin (1 + r * w - c * p) × (Fin p → Fin (a * b - r)) → ℂ),
+    (eval l) qL = (eval (Sum.elim (fun t => A t.1 t.2) l)) q
+dimS : finrank ℂ ↥Sᵀ.mulVecLin.ker = p
+⊢ 1 + r * w - c * p ≤ 1 + r * w - c * p
+'RectangularH3.PaperPencil.qrActualNativeJointRowSupply2039' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+monitored_exit=1 elapsed_s=6.415 peak_rss_kib=3552836 proc_sample_kib=3552836 rusage_peak_kib=3552836 user_s=4.854 system_s=1.539
