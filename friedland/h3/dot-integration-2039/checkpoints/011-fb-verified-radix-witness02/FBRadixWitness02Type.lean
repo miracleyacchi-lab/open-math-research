@@ -1,0 +1,3 @@
+import FBRadixWitness02
+#check RectangularH3.FBOriginalV24.FBRadixWitness02.inverse
+#print axioms RectangularH3.FBOriginalV24.FBRadixWitness02.inverse

@@ -1,0 +1,31 @@
+RectangularH3.FBOriginalV24.packNat_inj {B : ℕ} (pos : 0 < B) {n : ℕ} (v w : Fin n → ℕ) (hv : ∀ (i : Fin n), v i < B)
+  (hw : ∀ (i : Fin n), w i < B)
+  (eq : RectangularH3.FBOriginalV24.packNat B v = RectangularH3.FBOriginalV24.packNat B w) : v = w
+RectangularH3.FBOriginalV24.radix_product {n : ℕ} (B capA capC : ℕ) (A C D : Fin n → Fin n → ℕ) (PB PD : Fin n → ℕ)
+  (pos : 0 < B) (hcap : n * capA * capC < B) (ha : ∀ (i j : Fin n), A i j ≤ capA) (hc : ∀ (i j : Fin n), C i j ≤ capC)
+  (hd : ∀ (i j : Fin n), D i j < B) (bpack : ∀ (k : Fin n), PB k = RectangularH3.FBOriginalV24.packNat B (C k))
+  (dpack : ∀ (i : Fin n), PD i = RectangularH3.FBOriginalV24.packNat B (D i))
+  (test : ∀ (i : Fin n), ∑ k, A i k * PB k = PD i) (i j : Fin n) : ∑ k, A i k * C k j = D i j
+RectangularH3.FBOriginalV24.radix_modular_inverse {n p : ℕ} (B capA capC : ℕ) (A C Q : Fin n → Fin n → ℕ)
+  (PB PD : Fin n → ℕ) (pos : 0 < B) (hcap : n * capA * capC < B) (ha : ∀ (i j : Fin n), A i j ≤ capA)
+  (hc : ∀ (i j : Fin n), C i j ≤ capC) (hd : ∀ (i j : Fin n), (p * Q i j + if i = j then 1 else 0) < B)
+  (bpack : ∀ (k : Fin n), PB k = RectangularH3.FBOriginalV24.packNat B (C k))
+  (dpack : ∀ (i : Fin n), PD i = RectangularH3.FBOriginalV24.packNat B fun j => p * Q i j + if i = j then 1 else 0)
+  (test : ∀ (i : Fin n), ∑ k, A i k * PB k = PD i) :
+  RectangularH3.FBOriginalV24.natZMatrix p A * RectangularH3.FBOriginalV24.natZMatrix p C = 1
+RectangularH3.FBOriginalV24.packNat_digits {B : ℕ} (pos : 0 < B) {n : ℕ} (z : ℕ) (hz : z < B ^ n) :
+  RectangularH3.FBOriginalV24.packNat B (RectangularH3.FBOriginalV24.radixDigit B z) = z
+RectangularH3.FBOriginalV24.radix_inverse_digits {n p : ℕ} (B capA capC : ℕ) (A : Fin n → Fin n → ℕ) (PB PD : Fin n → ℕ)
+  (pos : 0 < B) (hcap : n * capA * capC < B) (ha : ∀ (i j : Fin n), A i j ≤ capA)
+  (hc : ∀ (k j : Fin n), RectangularH3.FBOriginalV24.radixDigit B (PB k) j ≤ capC) (hb : ∀ (k : Fin n), PB k < B ^ n)
+  (hd : ∀ (i : Fin n), PD i < B ^ n)
+  (modok : ∀ (i j : Fin n), RectangularH3.FBOriginalV24.radixDigit B (PD i) j % p = if i = j then 1 else 0)
+  (test : ∀ (i : Fin n), ∑ k, A i k * PB k = PD i) :
+  (RectangularH3.FBOriginalV24.natZMatrix p A *
+      RectangularH3.FBOriginalV24.natZMatrix p fun i j => RectangularH3.FBOriginalV24.radixDigit B (PB i) j) =
+    1
+'RectangularH3.FBOriginalV24.packNat_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.radix_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.radix_modular_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.packNat_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.radix_inverse_digits' depends on axioms: [propext, Classical.choice, Quot.sound]

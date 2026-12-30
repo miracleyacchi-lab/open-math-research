@@ -1,0 +1,11 @@
+import FBRadixProduct
+#check RectangularH3.FBOriginalV24.packNat_inj
+#check RectangularH3.FBOriginalV24.radix_product
+#check RectangularH3.FBOriginalV24.radix_modular_inverse
+#check RectangularH3.FBOriginalV24.packNat_digits
+#check RectangularH3.FBOriginalV24.radix_inverse_digits
+#print axioms RectangularH3.FBOriginalV24.packNat_inj
+#print axioms RectangularH3.FBOriginalV24.radix_product
+#print axioms RectangularH3.FBOriginalV24.radix_modular_inverse
+#print axioms RectangularH3.FBOriginalV24.packNat_digits
+#print axioms RectangularH3.FBOriginalV24.radix_inverse_digits
