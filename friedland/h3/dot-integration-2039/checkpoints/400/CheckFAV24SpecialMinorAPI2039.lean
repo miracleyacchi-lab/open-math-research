@@ -1,0 +1,21 @@
+import Mathlib.LinearAlgebra.Basis.VectorSpace
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import Mathlib.LinearAlgebra.Dimension.Finrank
+import Mathlib.LinearAlgebra.Dimension.Constructions
+
+#check @Module.Basis.ofSpan
+#check @Module.Basis.ofSpan_subset
+#check @Module.Basis.range_ofSpan
+#check @Module.Basis.fintypeIndex
+#check @Module.Basis.indexEquiv
+#check @Module.Basis.reindex
+#check @Module.Basis.sum_repr
+#check @Module.Basis.injective
+#check @Module.Basis.ne_zero
+#check @Matrix.mulVec_surjective_iff_isUnit
+#check @Matrix.isUnit_iff_isUnit_det
+#check @isUnit_iff_ne_zero
+#check @Fintype.equivOfCardEq
+#check @Module.finrank_fintype_fun_eq_card
+#check @Module.finrank_eq_card_basis
+#check @Finite.of_injective
