@@ -50,3 +50,7 @@ e44cb0a183ae433784459f02fd4cc131934e124c
 - 0490 b7978d92c4a1903d262e010447e3fb3273367e29 20/20 exact; 0491 
 ### 0491 LANDMARK — FINAL ALL RANKS eventual lone binary (2,d,b,c), d→∞,d=o(b), b=o(d³), c/b→fixed finite ρ≥1, **all actual residues and all near-square gaps**. Root independent audit of actual collective dual tiny-high, 3-source+one-tag genuine rank and two-pencil weighted test (κ|e or κ=o(d²), κ≥εd), shared tag strict linear fraction, and exhaustive subsequence synthesis with prior tiny-low, interior, dual transposed, moderate. Separate adaptive angular corollary p≤3q archived. Not all asymptotic growth or universal AOP, no Lean.
 
+
+- 0491 93d5adfa673a213ed7f497892b172a65cf1ced70 22/22 exact; 0492 
+### 0492 — FINAL negative small-period q=kS−s,1≤s≤e=S−s,t=s/gcd(s,e)=o(D), fixed k≥2 physical Y≥2,W→∞,D=o(b), all actual widths. Exact small-ratio role/parking margins and proportional single-bank distinct actual roles independently audited. Positive 0488 + negative now cover nearest-multiple small periods across each integer interval k≥2, exact rational q/S no rounding-neighbor inference. Secondary independent unused-column/padding audit archived (adaptive0490 broader). No universal AOP/Lean.
+
