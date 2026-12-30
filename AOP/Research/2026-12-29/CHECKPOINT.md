@@ -1,3 +1,3 @@
-# Checkpoint 0461
+# Checkpoint 0462
 
-### 0461 — independent root PASS PARTIAL ordinary low-degree HH cross-elimination by genuine base-point-free nodal polynomial pencil, q<C≤2q−2,p≥C+1, actual all-order stationary-cycle and ordinary HH graph hypotheses. Local q direct vectors kill missing successor D rows exactly while D successor targets new. Global exceptional vertical, quotas, graph connectivity, full HH/critical remain open. Four partial-group allocation candidate has real baseline dummy-motion forbidden supports, explicitly not accepted.
+### 0462 — FINAL independent root PASS n=2,A≥4 actual compact 3/2<λ<β3, degree-one sparse donor B basis double pole collision and correct moving moment kernel. Both literal criticals and all ranks eventual. Larger λ and λ≤3/2 not included (multi-L generic pair-support candidate under study). Intermediate tiny-low collective rank-cone with exact divisibility and explicit perfect examples frozen as candidate, no promotion before actual rank audit.

@@ -613,3 +613,7 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0460 0cfea31a2b5e7351fd9274d94f00e844fa46eabf 18/18 exact; 0461 
 ### 0461 — independent root PASS PARTIAL ordinary low-degree HH cross-elimination by genuine base-point-free nodal polynomial pencil, q<C≤2q−2,p≥C+1, actual all-order stationary-cycle and ordinary HH graph hypotheses. Local q direct vectors kill missing successor D rows exactly while D successor targets new. Global exceptional vertical, quotas, graph connectivity, full HH/critical remain open. Four partial-group allocation candidate has real baseline dummy-motion forbidden supports, explicitly not accepted.
 
+
+- 0461 4419a6cbcd90b8d1747777d64ab2caf0a63feeed 16/16 exact; 0462 
+### 0462 — FINAL independent root PASS n=2,A≥4 actual compact 3/2<λ<β3, degree-one sparse donor B basis double pole collision and correct moving moment kernel. Both literal criticals and all ranks eventual. Larger λ and λ≤3/2 not included (multi-L generic pair-support candidate under study). Intermediate tiny-low collective rank-cone with exact divisibility and explicit perfect examples frozen as candidate, no promotion before actual rank audit.
+
