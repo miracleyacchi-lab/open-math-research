@@ -1,0 +1,65 @@
+{
+  "scope": "SOURCE ONLY one original P4 key r219 GF1000003; no extractor/checker execution or Lean",
+  "original_source_file": "h3-dot-fa-graft2039/r192-fixed-seed-stream-source2039-v1/FAR5OriginalTwoRowCertificateExtractV32039.cpp",
+  "original_source_sha256": "91a9cdf670cde3c7af956addea421c1844295152a4039ff2a5bd0a0c5b74a0aa",
+  "unchanged_prefix_sha256": "094b26d3fd9d04a7e8146f732274fa19c10a7683b07877f87dd0c5f459707c1e",
+  "only_cli_change": true,
+  "new_fixed_source_sha256": "bf7083af11ff4eb729d3cabed96ff08e82d0586ada8723d3bc693b25665b700a",
+  "independent_source_sha256": "a97a0ae94d6b1b13033a79c22abf88c82a463754d16c66588f35dabf0ef8dd2d",
+  "original_paper_sha256": "786e66283a4e056daf832f70ff8357bc6cdc0aef5854fef35bb4fde2e1412ab7",
+  "read_only_p4_audit_manifest": "47e1e440c99cb07c1371ad5ff7879e510e5abd6695c1079a5fbb10bdce76f317",
+  "key": [
+    13,
+    22,
+    107,
+    219,
+    67
+  ],
+  "prime": 1000003,
+  "seed": 1,
+  "pass": 1,
+  "L": 33,
+  "d": 34,
+  "N": 67,
+  "n0": 67,
+  "W0": 134,
+  "periods": [
+    [
+      67,
+      34,
+      33,
+      34
+    ],
+    [
+      18,
+      10,
+      8,
+      10
+    ]
+  ],
+  "period_sizes": [
+    [
+      1122,
+      1122
+    ],
+    [
+      330,
+      272
+    ]
+  ],
+  "draw_count": 3547,
+  "radial_entries_upper": 25323,
+  "per_arm_entries_upper": 5678,
+  "per_dedicated_entries_upper": 9046,
+  "stage_entries_upper": [
+    481375,
+    116733
+  ],
+  "raw_numeric_entries_upper": 1311421,
+  "conservative_raw_bytes": 12302789,
+  "raw_cap_bytes": 16777216,
+  "disk_floor_bytes": 1717986918,
+  "reserve_bytes": 33554432,
+  "source_why": "P.4 exact key retained; literal original shape by M.2, O.2 margin1, K.2 column-first and A_z transpose-kernel; original LCG continuation, no extra search. C++ exact uint64 modular multiply/add: (p-1)^2+(p-1)=1000005000006<2^64, no delayed uint32 accumulation; only state wraps in uint32 intentionally. NumPy independent audit verifies every inner-dimension product fits int64 before multiplication. Prefix unchanged, only approved single-key CLI allows r219. 3 main copies+remainder, two distinct matrices reused.",
+  "memory_estimate": "upper main stored pivot 1122*136 prior map nodes, even 64 bytes/node ~9.77MB; smaller last period. charts below a few MB; hard compiler/extractor RLIMIT_AS1GiB, checker1.5GiB. Initial RAM\u22653GiB, disk floor+32MiB, 16MiB raw gzip cap; no uncompressed file."
+}
