@@ -621,3 +621,7 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0462 44e2b2f2e544e52ad64024360dd495ed4f5e92cf 20/20 exact; 0463 
 ### 0463 — FINAL independent root PASS genuine intermediate material tiny-low d=o(σ), σ=o(d²), σd=o(b), exact T|H, σ|Tκ, T=Θ(σ/d), M=ceil(σ/T) strict small fraction. Actual collective rank-cone across all high components, full bank rank and exact JG=Hκ/σ; explicit infinite perfect examples ρ→3. No general divisibility removal. New favorable angular low-q full graph assembly candidate frozen pending independent audit, no final claim.
 
+
+- 0463 6e6482396a6ff98da62abf634231adf39266d340 20/20 exact SHA8/8; 0464 
+### 0464 — FINAL independent root PASS n2,A≥4 all compact λ∈(3/2,∞), generic pair-support quotient elementary lemma for arbitrary L, actual degree-one double collision, moment-only and small literal t. FINAL actual partial mixed group structural theorem under private-baseline LL slot gate, all eight sign allocations independently replay/Hall check; C5 M48 P12Q36 t≥45, M64 P16Q48 t≥60; C6 M30 P7Q23 t≥33,P12Q18 t≥44, all ranks. No general primitive feasibility. Dense n2 λ>1, intermediate divisibility removal, σ=1 and A2 floor candidates not accepted yet.
+
