@@ -1,0 +1,3 @@
+# Checkpoint 0456
+
+### 0456 — FINAL exact actual C4 sole normalized density signed-window obstruction M18,P7,Q11,W=(2,3,3), all t≥34. Literal GF1009 2601 owners, independent root graph/chain pattern and replay 17×562 high rows, residual 578×578 rank578 det999, exact prior log SHA equality. Actual char0 rational chart and complete-packet lift, t34 perfect, t>34 exact λ17 upper and λ18 lower signed gate. Original raw6 chunks, verifier, log, root replay and proof preserved. All C4 normalized profiles eventually, not arbitrary t/shapes. FINAL near-square Δ≤d−1 including bounded spare by larger A, no Δ≥d. Low-degree stationary cycles independent PASS PARTIAL exact local only; no global HH claim.

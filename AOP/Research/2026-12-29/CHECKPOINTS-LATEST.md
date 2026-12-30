@@ -589,3 +589,7 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0454 367db9f0f1d0d68d7288ca573758d88f7b3f3d89 22/22 exact; 0455 
 ### 0455 — FINAL independent root PASS actual path-prefix Hall d≥1,t≥P, including both synthetic excess regimes and fixed actual shared coefficient matching. This removes A=3 obstruction in full compact nearhalf λ∈(1,β3), n,A≥3,a≥7. Both literal adjacent ranks; n,A≥4 and n3,A≥4 wider compact λ already accepted. A3 upper overlap extension and n2 remain open; no exact half/integer.
 
+
+- 0455 de5877bd2a7fe9cf0d5bc90458eec5e1c627594a 16/16 exact; 0456 
+### 0456 — FINAL exact actual C4 sole normalized density signed-window obstruction M18,P7,Q11,W=(2,3,3), all t≥34. Literal GF1009 2601 owners, independent root graph/chain pattern and replay 17×562 high rows, residual 578×578 rank578 det999, exact prior log SHA equality. Actual char0 rational chart and complete-packet lift, t34 perfect, t>34 exact λ17 upper and λ18 lower signed gate. Original raw6 chunks, verifier, log, root replay and proof preserved. All C4 normalized profiles eventually, not arbitrary t/shapes. FINAL near-square Δ≤d−1 including bounded spare by larger A, no Δ≥d. Low-degree stationary cycles independent PASS PARTIAL exact local only; no global HH claim.
+
