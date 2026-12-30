@@ -1,0 +1,39 @@
+evalSizeSplit : ∀ (u : Fin r), evalK u + evalD u = evalM u
+sizeSplit : ∀ (p : Fin ntr), pk p + pd p = pm p
+evalBasisSplit : ∀ (u : Fin r), evalK u + evalS u = b
+basisSplit : ∀ (p : Fin ntr), pk p + ps p = b
+srcCountCorrect : ∀ (p : Fin ntr), srcCount p = pk p
+localOwnerCorrect : ∀ (i : Fin a) (j : Fin (FAHall2039.FAFullPacket1335.M i)),
+  owner (FAHall2039.FAFullPacket1335.ownerLabel ⟨i, j⟩) = i
+evalRawBound : ∀ (u : Fin r) (i : Fin (evalK u + evalD u)), evalRaw u i < evalM u
+evalInvBound : ∀ (u : Fin r) (i : Fin (evalM u)), evalInvRaw u i < evalK u + evalD u
+evalLeft : ∀ (u : Fin r) (i : Fin (evalK u + evalD u)), evalInv u (evalFwd u i) = i
+evalRight : ∀ (u : Fin r) (i : Fin (evalM u)), evalFwd u (evalInv u i) = i
+localLeft : ∀ (p : Fin ntr) (i : Fin (pk p + pd p)), localInv p (localFwd p i) = i
+localRight : ∀ (p : Fin ntr) (i : Fin (pm p)), localFwd p (localInv p i) = i
+selBound : ∀ (p : Fin ntr), sel p < pd p
+actualSelLabel : ∀ (p : Fin ntr), mark p ((localEquiv p) (Sum.inr (localSel p))) = source p
+basisDataByEval : ∀ (p : Fin ntr), basisData[↑p]! = evalBasisData[↑(evalMark p)]!
+evalActualBasisLabel : ∀ (u : Fin r) (z : Fin b),
+  evalBasisData[↑u]![↑z]! =
+    Sum.elim (fun j => FAHall2039.FAFullPacket1335.ownerLabel ⟨owner u, (evalEquiv u) (Sum.inl j)⟩)
+      (fun j => FAHall2039.FAFullPacket1335.ownerLabel ⟨next (owner u), j⟩) ((evalBasisEquiv u) z)
+actualBasisLabel : ∀ (p : Fin ntr) (z : Fin b),
+  basis p z = Sum.elim (fun j => mark p ((localEquiv p) (Sum.inl j))) (markNext p) ((basisEquiv p) z)
+'RectangularH3.FAActual13352039.evalSizeSplit' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.sizeSplit' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.evalBasisSplit' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.basisSplit' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.srcCountCorrect' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.localOwnerCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FAActual13352039.evalRawBound' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.evalInvBound' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.evalLeft' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.evalRight' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.localLeft' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.localRight' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.selBound' depends on axioms: [propext]
+'RectangularH3.FAActual13352039.actualSelLabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FAActual13352039.basisDataByEval' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.evalActualBasisLabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FAActual13352039.actualBasisLabel' depends on axioms: [propext, Classical.choice, Quot.sound]

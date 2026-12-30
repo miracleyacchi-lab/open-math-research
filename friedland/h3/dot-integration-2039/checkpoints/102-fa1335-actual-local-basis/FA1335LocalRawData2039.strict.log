@@ -1,0 +1,6 @@
+evalRaw : (u : Fin r) → Fin (evalK u + evalD u) → ℕ
+evalInvRaw : (u : Fin r) → Fin (evalM u) → ℕ
+localEData : Fin ntr → Array ℕ
+localInvData : Fin ntr → Array ℕ
+mark : (p : Fin ntr) → Fin (pm p) → Fin r
+markNext : (p : Fin ntr) → Fin (ps p) → Fin r

@@ -1,0 +1,39 @@
+FA1335LocalPhysicalData2039.lean:26:22: error: Application type mismatch: The argument
+  he
+has type
+  (basisEquiv p) z = Sum.inl j
+but is expected to have type
+  Sum.inl j = Sum.inl j
+in the application
+  Exists.intro j he
+FA1335LocalPhysicalData2039.lean:42:22: error: Application type mismatch: The argument
+  he
+has type
+  (basisEquiv p) z = Sum.inr j
+but is expected to have type
+  Sum.inr j = Sum.inr j
+in the application
+  Exists.intro j he
+FA1335LocalPhysicalData2039.lean:53:2: error: Unused tactic linter: `change (basis p z, evalMark p) = _` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FA1335LocalPhysicalData2039.lean:68:24: error: Application type mismatch: The argument
+  Equiv.injective (localEquiv p) (Function.Embedding.injective (localPair p) h')
+has type
+  Eq.{1} (Sum.inr j) (Sum.inl i)
+but is expected to have type
+  Eq.{?u.13 + 2} ?m.25 ?m.28
+in the application
+  Sum.noConfusion ⋯
+'RectangularH3.FAActual13352039.sizeSplit' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.localPair_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FAActual13352039.localLeft' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.localRight' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.actualSelLabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FAActual13352039.actualBasisLabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FAActual13352039.localBasisPair' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.FAActual13352039.localSupport' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.FAActual13352039.localComplementDisjoint' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
