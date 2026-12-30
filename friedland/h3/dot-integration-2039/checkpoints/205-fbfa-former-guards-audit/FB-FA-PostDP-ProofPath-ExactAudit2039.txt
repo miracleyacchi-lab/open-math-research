@@ -1,0 +1,247 @@
+H3 finite1275 exact proof-path audit, 2039 base, 2026-12-31 JST.
+Lane: original FB/FA finite old-guard proof support, not geometric reassignment.
+Base SHA 8fccd8dbf809e229803356871aaefe781f19d3f8 research/h3-recovery-20261230.
+No new broad enumeration, numerical rank, Lean run, or shared branch changes.
+All newly written Lean code SOURCE ONLY. No new old exclusion accepted here.
+All counts below planning, NEVER actual residual counts.
+
+1. Exact accepted target and sufficient proof interface.
+PFA := box1160 done1275 (box1160 done1161 pendingFA)
+PFB := box1160 done1275 (box1160 done1161 pendingFB)
+pendingFA := box1127 (beyond Unified109.finiteA)
+pendingFB := box1127 (beyond (Charge101.unmetBox Unified93.fb))
+PostDPFA2039 := box1160 paidFB_DP29 PFA
+PostDPFB2039 := box1160 paidFB_DP29 PFB
+Actual finite1275 := Box193 PFA ∧ Box193 PFB.
+Actual accepted trimFinite1275_BothDP29:
+  finite1275 ↔ Box193 PostDPFA2039 ∧ Box193 PostDPFB2039.
+paidFB_DP29 a b c = 13≤a ∧ ∃ k w,2≤k ∧ k≤4 ∧ DP29.fast a b c k w=true.
+useFB_DP29 and validFB_DP29 accept positive original witnesses. Four owns
+accepted selected DP source, see h3-dot-dp-coverage2039/PostDP2039_RESTORE_AND_SCOPE-v2.txt.
+
+For x=(a,b,r), cH=smallRankHigh0225 a b r, exact row guard:
+ ExactRowGuard2039 B x :=
+    B a b r ∧ literalFiniteWindow0031 a b r ∧ Q193 a b r ∧
+    (Nat.gcd a r≤2 → ¬mixedCollisionShortHit1225 a b cH) ∧
+    ¬rosterOneMarkedHit0031 a b cH ∧ ¬rosterEitherMarkedHit1007 a b cH ∧
+    ¬rosterAnyMarkLongHit1019 a b cH.
+Q193 = HardPhysicalRankKeyP71 W193 CurrentP71.hard =
+ W193 a b cH ∧ CurrentP71.hard a b cH r.
+direct_rank_top_window0711 ... .2 : expected a b cH = r
+under original literal window, hence deficit a b cH = a*b-r.
+Actual equality, not independent rounded rank, mandatory for old hits.
+
+Accepted RectangularH3.DotFiniteNarrow2039.ExactGridRowCover2039 B x :=
+ ExactRowGuard2039 B x → GridSpan a b cH r.
+exactGridRow_of_span2039 converts actual guard-conditioned SpanAt a b cH
+via grid_of_complex and direct_rank_top_window0711. Genuine new
+geometric row proof need NOT establish global valid1160; old hits
+instead prove contradiction from exact row guard.
+
+Accepted executableSliceGrid_of_partition2039:
+ (keep : RankRow2039→Bool) (wit : ExecutableDPWitness2039)
+ (oldCheck paidCheck : RankRow2039→Bool)
+ (oldSound : ∀ x,oldCheck x=true→¬ExactRowGuard2039 B x)
+ (paidSound : ∀ x,paidCheck x=true→ExactGridRowCover2039 B x)
+ (cert : (executableResidualSlice2039 keep wit rCap a b).all
+   (fun x=>oldCheck x || paidCheck x)=true)
+ : ∀ x ∈ executableResidualSlice2039 keep wit rCap a b, ExactGridRowCover2039 B x.
+
+Accepted finite1275_of_checkedGridWidthShards2039:
+ necessaryA/B : actual PostDPFA/B row + literalWindow → keepA/B true;
+ oldSoundA/B,paidSoundA/B as above;
+ sa : List (WidthShard2039 keepA oldA paidA wa 931)
+ sb : List (WidthShard2039 keepB oldB paidB wb 5556)
+ ca : widthMetadataCheck2039 sa 13 24 (fun _=>64)=true
+ cb : widthMetadataCheck2039 sb 25 47 (fun a=>min 187 (4*a-1))=true
+ yields actual finite1275.
+Widths exact: FA 13≤a≤24,a≤b≤64,r≤931; FB 25≤a≤47,a≤b,b<4a,b≤187,r≤5556.
+Original literal bounds include 3b<ab-r, 2r>ab, L+5≤cH and cLow≤cH.
+Never drop gcd condition or cH rank identity.
+
+Accepted original selected objects, SHA256 read:
+h3-dot-integration-verified/finite-postDP-enumeration-2039-v3/
+ FinitePostDPEnumeration2039.olean ce1e7c61b394cb444a3480d5b55b28c94e1ff93656c20f68073b7c0c190d2a42
+.../finite-postDP-width-grid-2039-v1/
+ FinitePostDPWidthShardData2039.olean 340e05ef6dba665a81e410764a4e114146dabfbd28450e605bf16ecb9094a219
+ FinitePostDPDirectGridShards2039.olean bd96d461e362eb52fc66408fdc5041a830b97abe419c97b633c2cf01ce1ebeb8
+.../finite-postDP-executable-core-2039-v3/
+ FinitePostDPExecutableBridge2039.olean f367ec9f5ebfa923f8bf98091e1967d74e47de4280878dba484b9a3bc01e2a88
+.../finite-postDP-old-keep-done1161-2039-v1/
+ FinitePostDPOldArithmetic2039.olean a8ce5afbd185d53b5ffd42148418a1eba3f37da9e66043b123060b8088e61368
+ FinitePostDPDone1161Consumer2039.olean 33aad98b487eb1b2c855c9f3650373adb4c5a2c78f2dc3d0ada151004a005c35
+.../finite-dispatch-2039-v1/
+ FiniteOldGuard2039.olean c4fb98eb4d25fff63bd8e3be4fb993992f2fe630d443133c11147c7f7ef340eb
+ FiniteDispatch2039.olean 340f98109ed196b213b059838f4162935a10a380852607b1c022edbc14c60874
+Accepted selected-finite-core-2039-v1/SelectedActualFiniteCore2039.olean
+ SHA3b491adc368b20f6ec6eb5bfbfc85b4bb49083de6dd2fea32236776effde060f.
+FinitePortNarrow2039 actual box193_done1275_inert with 13≤a uses 3b<E
+only inside literal window; no global scope equality assumed.
+
+2. Guard proof-path matrix: accepted projection vs executable soundness.
+A. Necessary keep: already accepted oldArithmeticNumeric_of_postFA2039,
+_of_postFB2039. Original tail/rate antecedents retained. FA 2L≤E rate
+implication conditional; FB rate antecedent unconditional from 25≤a.
+Tail b≥44 still needed. Keep only necessary, no completeness requirement.
+
+B. DP29: accepted exact dpScanNumeric_eq2039,dpLaneNumeric_eq2039,
+dpFastNumeric_eq2039,dpHitNumeric_sound2039,dpHitNumeric_nonhit2039,
+mem_executableSliceA/B2039. Supply (k,packed w) witness then actual
+executable checker at rankHigh. No lookup completeness hypothesis.
+Two pilots FA(13,16,46;r132), FB(25,25,88;r405) accepted.
+Large archived DP ledgers not checked all. Per-width lookup+.all remain.
+
+C. beyond prior paid985 (Root988.lean lines286-289):
+ paid985 a b c=(7≤a ∧ L+5≤c ∧ 2L≤deficit ∧
+   ∃ j x y,x≤deficit ∧ deficit≤y ∧ bill a b x y j=true ∧
+   (feas a b x j=true ∨ fan a b x j=true)) ∨ Bank29.by89 a b c.
+Exact beyond.1.2 rejects paid985 at cH. Four's source-only
+FinitePostDPOldBranch2039, FC985Numeric/Bridge2039, RefinedKeep2039
+require original exact helper equalities, strict/type/K.
+R2 CandidateR2.js uses rolling feasible x potentially <E, y=E, same
+(x+j)/b phase. Four original FC985Numeric.hit2039 tries x=y=E only,
+not complete R2 coverage. In response, Four has newly prepared SOURCE
+FC985Numeric.suppliedHit2039(row,⟨j,lo,hi⟩) with exact positive soundness
+candidate, H3_Dot_FinitePostDPFC985SuppliedWitnessSource2039.zip SHA06010112...
+which must undergo actual helper equality checks. Bank29.by89 alternative
+still separately missing. No rerun or duplication.
+
+D. paid1127 first branch 12≤a ∧ deficit≤3b ∧ wide gate contradicts
+literal 3b<E; second ∃j,at1126 a b c j=true requires positive check,
+not approximate clipped screen. NEW FBFormerBankNumeric/Bridge2039
+copy original check101/check103/at1126 numeric gates; original scan705
+soundness explicit parameter. Missing actual Bank29.after/R101/B101/
+check101, Upper.Move.check103 equalities and scan705 executable semantics.
+Screen705.lean scan705 = List.range(2*j).all decide(twoTests).
+twoTests provider U2Convex29.olean, exact body not read in this turn;
+retain original soundness premise, do NOT substitute candidate cut.
+Source postFA/B_paid1127_excludes2039 projects pendingFA/B.2.
+
+E. done1161: small branches a4,a6,a7,a8..11 outside current a≥13.
+Actual checkPlan, acceptsV, ordinary table tuple ∈rows and ∉last3.
+Accepted pre_no_checkPlan2039,pre_no_acceptsV2039,pre_no_earlier_vrow2039,
+postFA/B_done1161_excludes2039 and done1161_oldCheckSoundA/B2039.
+ (a) Actual weighted HallRows→firstPlan→codes→checkPlan→done1161
+ accepted DotFBWeighted.autoHallRowsCheck_done1161_b, with ALL exact
+ original numeric and scanV hypotheses. Four source-only exact scanV
+ semantic+oldCheck wrapper FinitePostDPScanVNumeric/Bridge,
+ FinitePostDPAutoHallOldCheck2039 pending. No new cut, no allPlanV.
+ (b) Original acceptsV numeric ∧ (Bank29.check101 || Upper.Move.check103)
+ ∧ original scanV. NEW source FormerBank acceptsV oldSoundA/B reuses
+ done1161 consumer and same semantic scanV. No Hall a<256 restriction
+ imposed on original acceptsV.
+ (c) Original 319 table rows, last3 explicitly not paid by ordinary
+ extra1160. NEW FBFormerTableNumeric/Bridge2039 copy literal p0..p15
+ and last3, matcher (a,b,cH,r), actual e,h witness from member tuple.
+ Need exact equality rows and last3 and actual strict/type/K.
+ Last3 (25,25,e173,c125,r452,h28), (25,25,e174,c124,r451,h28),
+ (27,27,e184,c154,r545,h29) NOT old positives. FB lead actual orbit.
+
+F. Earlier original scope guards:
+ Q193 actual W193 & CurrentP71.hard. Raw hard modular/pencil orientations
+ are positive witnesses to its negation. HardFinite.lean source-only
+ original heavy import draft, no selected acceptance. W193 width
+ complement & afterHit 134 ordered old cuts. Raw trivalent incomplete;
+ positive old hit requires original proof, never unknown as exclusion.
+ Unified93.boxes P = Charge92.unmetBox (Charge90.unmetBox
+ (Reduce66.unmetBox P)). Reduce66 rejects Flow66.passes a b cH r,
+ Charge90 rejects Charge90.passes, Charge92 rejects Charge92.accepts,
+ Charge101 rejects Charge101.accepts. Retain Batch64.boxA/B and
+ FA Donor108/Donor93/FA49 additional roster ancestry.
+ NEW FBPostDPOldScopeProjection2039 minimal exact original guard
+ projections for hard, W193, boxes and each positive old scalar branch.
+ Need actual strict/type/K plus pure positive witness soundness.
+ R3 raw partial Checked false/Flow/Charge positives remain planning.
+ Accepted fa_pre_no_shared2039 and fa_pre_no_twoLite2039 already
+ forbid original TwoLite40.accept a b (cH−L) under FA scope. No duplicate
+ Flow38 geometry for its candidate old positives. Need exact selected
+ Boolean/witness semantic. Geometry/cert coordinate TwoLite.
+
+G. Last 7 guards: no weakening. Four optional source LiteralOldHit2039/
+literalOldHit_excludes2039 requires actual mixed hit WITH gcd≤2, or
+actual rosterOne/Either/Any. Pure checkers' positive semantics still
+necessary for proposals. Full width .all ensures no omitted row.
+Old checker only needs ONE-SIDED soundness, NOT completeness standalone.
+Necessary keep + DP positive soundness + oldSound + actual paidSound +
+complete per-width .all/metadata suffice. A candidate set cannot replace
+any of these. Do not treat candidate false as proof or true as GridSpan.
+
+3. Archived existing ledgers: destinations, NOT proof counts.
+FA source h3-dot-fa-window/FA-WINDOW-2039-LEDGER.md:
+- 84,274 literal arithmetic candidates; earlier 22,427; hard rejects
+2,929→19,498, Flow331→19,167, DP arithmetic 8,587→10,580. Old hard/Flow
+use F; DP TSV and exact-cycle extra (24,32,99;r497) use B checker.
+- Hall arithmetic 8,167 positives,8,125 native/42 signed only. Native
+h2/s2 6,922: 5,471 candidate old TwoLite40 use F actual guard.
+Remaining 1,451 variable packet, other h2 869, h3 334 native require
+genuine physical proofs and exact guarded row GridSpan from FA lead.
+Signed need actual subset/seat bridge; integer packing alone no GridSpan.
+- Remaining 2,413 mapped arithmetic: high1,549 (83 §6.86,249 §7.18,
+594 Q/R,2 Q-special,621 R5); mid864 (19 §6.86,787 S2,58 S4).
+Actual strong49/50 and same-peak B2/physical chart separately pending;
+paidSoundA needs actual guarded GridSpan; no roster entry is proof.
+- FA(13,13,35;r101) actual standalone GridSpan accepted original
+environment, selected graft in progress, not asserted accepted selected
+row. Source FinitePostDPFA1335Row2039-selected-import.lean exact adapter.
+13×21 source-only bounded DP lookup ranks166/171/172, no actual
+width .all. Original 13×16 pilot distinct.
+
+FB h3-dot-fb-window/R3-R4-PLANNING-RESULTS.txt:
+- R2 170,476; R3 112,756 partial old hard/Checked/Flow/Charge;
+R4 32,258 after exact set join with frozen positive DP proposal ledger.
+DP 100,469, R3 intersection80,498; B actual checker, no coverage from
+mere numeric roster. All planning.
+- R2 paid985 interval, at1126, acceptsV, ordinary row319, by89 filters.
+R2 omissions require C/D/E actual old soundness or actual new row proof.
+New bank/table draft precisely targeted. Don't equate R2/R3/R4 to
+actual executableResidualSlice.
+- R4 top1,349/mid30,909. FB lead arithmetic fb_low28_screen.py /
+fb_low28_positive.json SHA529598a67b0212f4bc74a0f505b2d4fdac675bb42788c35975a3af6aeb666f03
+contains 9,058 pair arithmetic witness candidates, 21,851 mid left.
+Exact original Low28Pair.pairGrid28 gate candidate. Need actual
+theorem provider and selected positive GridSpan before paidSoundB.
+No exact pairGrid28 carrier found in prior selected F/project index.
+Do NOT infer Lean acceptance from script.
+- Last3 intentionally not ordinary table hits. FB lead actual
+full-roster strong50 accepted pieces, final V4 orbit/GridSpan pending.
+Need actual row-specific proof, then literal last3 consumer.
+
+4. New source custody and next exact proof order.
+FBFormerBankNumeric2039.lean
+ 4f8b3e210848b14d62055aee76f116538bcda9922cf85790ae448a539bc36cea
+FBFormerBankBridge2039.lean
+ 352b3e8b3c913641ff8471db4b162dd0353714072e188f1b522e1879f7ff7de0
+FBFormerTableNumeric2039.lean
+ d2bf6a25adcd20241974e493dc79f1862123acfed910ad2f848757793d1cf72d
+FBFormerTableBridge2039.lean
+ 6e8622c1ceb9904ec455da0b1f45880f7e369cb54719526a0bd862a39af99e8c
+FBPostDPOldScopeProjection2039.lean
+ 0da46cef97480cee9debc943a5d05f5d373c4eb0032704f03e743fa64c81a830
+Original source pins under h3-dot-parent-restores:
+H3_V24_Direct1146/src/V24First1125.lean 0dd6780a01697f17abe4851308932941ffaa87d9a1e9107923aac92cddb4cdf5
+H3_V24_Direct1146/src/V24Tests1124.lean 9a05bbad0b092ea335e913eeb70c5334fb6ae98d3422bf6634d25ed31f264da7
+H3_V24_Direct1146/src/V24Grid1126.lean f597b43e428a58a474f52326453970448ff57f9490e3e91b9af6c3286dfdee97
+H3_V24_Direct1146/src/V24Table1131.lean bcac395327f95033ef678b6f779d71e2c1923b874f563a62d52124127c7529e3
+H3_V24_Direct1146/src/V24Trim1127.lean d50f7f626826eaff2bbf59368c055eef71209b93e4722b62a1b1750065d165de
+H3_V24_Direct1189/src/Wide1151.lean f97aa5a1328f11cc62780066e503b4ae3cc6e77ec6686659cac16fc1dd5dd930
+H3_V24_Direct1189/src/Final1160.lean ae15a9cdb20b6491e8ddd48472b429c34d6c1161c04ea787038097a192f77a25
+H3_V24_Direct1189/src/Final1161.lean 07d518fac30f60345df4ef02aa62c4b6bc01006ab08da7baf1dbdd714ef91a60
+H3_V24_Direct1189/src/Tables1155.lean fd841ff70e2f03f62d940ada74285d2b48d5ad2e50365bad0e143dba56940bfc
+h3-dot-base-recovery/base/prev/source/Screen705.lean 77cef9eaeed432d2069e0df2d2b5bdfb9249401d6509bc99
+Bank29.after Actual683.olean 9b63ccd3510feefc7151cf2f102554bbf31bfeb43f23de439f74d2ddf237e70e
+twoTests U2Convex29.olean 6ab476fad70c1a4d08fabd3e51ac30bf9f93c1ff8ca6543059ce69cc68fdf409
+selected-decl-F-v9.log identifies both exact selected F definitions.
+Bank29.after expression copied from same expression in Paper89;
+actual equality mandatory, not assumed by similar name.
+
+Only parent-approved bounded slots:
+(i) Four exact scanV and old Hall sound (already actual Hall done1161)
+and independent table pure/actual bridge (doesn't depend on scanV).
+(ii) check101/103 actual equalities + acceptsV; optional exact twoTests
+readback/scan705 semantics before at1126 actual checker deployment.
+(iii) old scalar projection and supplied positive witness soundness.
+Four owns FC985 interval witness, executable/width; cert/geometry TwoLite.
+(iv) real geometry row consumer using actual accepted selected source.
+(v) exact per-width .all and metadata, only after all proof arguments.
+Conversion Hall secondary; two analytic shapes absent actual R2/R3/R4.
+No actual proof lock acquired; no Lean run. Root owns custody.
