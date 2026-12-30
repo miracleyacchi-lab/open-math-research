@@ -1,0 +1,24 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o FBPackedKroneckerRowsType.olean FBPackedKroneckerRowsType.lean
+@pack_flat_outer : ∀ {d g : ℕ} (B : ℕ) (e : Fin d × Fin g ≃ Fin (d * g)),
+  (∀ (j : Fin d × Fin g), ↑(e j) = ↑j.1 * g + ↑j.2) →
+    ∀ (u : Fin d → ℕ) (v : Fin g → ℕ),
+      (packNat B fun j => u (e.symm j).1 * v (e.symm j).2) = packNat (B ^ g) u * packNat B v
+@pack_entry_plus_multiple : ∀ {n : ℕ} (B p : ℕ) (a q : Fin n → ℕ),
+  (packNat B fun i => a i + p * q i) = packNat B a + p * packNat B q
+@compact_outer_row_mod : ∀ {d g : ℕ} (B p U0 V0 A0 Q0 UR VR AR QR : ℕ) (e : Fin d × Fin g ≃ Fin (d * g)),
+  (∀ (j : Fin d × Fin g), ↑(e j) = ↑j.1 * g + ↑j.2) →
+    0 < B →
+      0 < U0 →
+        0 < V0 →
+          0 < A0 →
+            0 < Q0 →
+              (U0 - 1) * (V0 - 1) < B →
+                A0 - 1 + p * (Q0 - 1) < B →
+                  spreadDigits U0 (B ^ g) d UR * spreadDigits V0 B g VR =
+                      spreadDigits A0 B (d * g) AR + p * spreadDigits Q0 B (d * g) QR →
+                    ∀ (j : Fin (d * g)),
+                      radixDigit U0 UR (e.symm j).1 * radixDigit V0 VR (e.symm j).2 % p = radixDigit A0 AR j % p
+'RectangularH3.FBOriginalV24.pack_flat_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.pack_entry_plus_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.compact_outer_row_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=0 elapsed_s=2.211 peak_rss_kib=2107032 proc_sample_kib=2080460 rusage_peak_kib=2107032 user_s=1.470 system_s=0.638

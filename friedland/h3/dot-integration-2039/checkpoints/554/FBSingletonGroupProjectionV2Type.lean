@@ -1,0 +1,5 @@
+import FBSingletonGroupProjectionV2
+#check @RectangularH3.FBOriginalV24.groupJ0_mulVec
+#check @RectangularH3.FBOriginalV24.singleton_group_projected_surjective
+#print axioms RectangularH3.FBOriginalV24.groupJ0_mulVec
+#print axioms RectangularH3.FBOriginalV24.singleton_group_projected_surjective
