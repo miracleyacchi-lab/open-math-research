@@ -1,0 +1,15 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4800 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o FASelected1322Scalar171173PaidV1_2039Type.olean FASelected1322Scalar171173PaidV1_2039Type.lean
+allFastChecked2039 : ∀ (i : Fin 2),
+  RectangularH3.FA2039S.ScalarPacketTable2039.Row.fastCheck donors (rowAt2039 i) = true
+allOldValid2039 : ∀ (i : Fin 2), valid2039 (rowAt2039 i)
+paidRecord2039 : GridPaidSoundChecker2039 PostDPFA2039
+'RectangularH3.DotFiniteNarrow2039.FA1322Scalar1711732039.allFastChecked2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.FA1322Scalar1711732039.allOldValid2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.FA1322Scalar1711732039.paidRecord2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+monitored_exit=0 elapsed_s=3.615 peak_rss_kib=3484352 proc_sample_kib=3462628 rusage_peak_kib=3484352 user_s=2.229 system_s=1.291
