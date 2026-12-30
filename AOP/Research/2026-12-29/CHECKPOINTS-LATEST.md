@@ -18,3 +18,7 @@ e44cb0a183ae433784459f02fd4cc131934e124c
 - 0482 3c6cc4ff9759d7b6cfbb12755b8ee369494615fe 24/24 exact; 0483 
 ### 0483 — No-spare actual source-owner repair independently checked: lone binary (2,d,b,c), d→∞, d=o(b), c/b→finite ρ≥1, adjacent rank with 0<e=o(b), e=o(d³). Includes genuine near-square case h=d. First actual symbolic C7 D1 normalized family (M64,P29,Q35,t≥888) all ranks, exact arithmetic checker independently replayed and output identical, long bidirectional theorem hypotheses verified. No universal D1 or Lean proof.
 
+
+- 0483 7adf6ee58c92c658d2b75fb5c5d7ba3007666611 26/26 exact; 0484 
+### 0484 — Negative growing residues s=o(D), fixed k≥2 and genuine physical Y≥2 factors W→∞,D=o(b), all widths fixed rank, independently checked O(s) role and affine profile extension; positive growing remains cubic gate. Bounded half negative f=−s, 2≤n≤A,a≥7,1≤s<nP,D_h≥9 eventual and literal parent gates, TRUE FLOOR, independently checked actual triple short module and cluster-local monomial roots; n2 included. No upper or universal AOP, no Lean check.
+
