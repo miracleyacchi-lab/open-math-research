@@ -1,0 +1,35 @@
+{
+  "status": "ACCEPTED original exact isolated selected proof, not whole grid or FA coverage",
+  "original_fqn": "RectangularH3.FAActual13352039.rateChunk240._proof_1_1",
+  "original_provider_sha256": "31b4a0dbed274e7d3cb969fd62853c40dc9765d73ef7b375dcabc65b4d02df34",
+  "object_sha256": "3ecbcfe87897b0ca5844c59513b731effa0fcd032fd21298dd33c36d26e95e4c",
+  "accepted_manifest_sha256": "1b5453098c950e2c34db9bd57ed0059ea2db3d706843ef61fb9c7274e013d4c1",
+  "strict_s": 18.656,
+  "strict_peak_kib": 4999748,
+  "K_s": 13.121,
+  "K_peak_kib": 4444904,
+  "axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "proof_value": "literal original raw theorem unchanged",
+  "parents": {
+    "H3_Dot_FA1335RateSupport57Accepted2039.zip": {
+      "sha256": "07f5e8a051797cd87b04ad000c8a339024871d6749c04ba779ab8b604e376827",
+      "bytes": 102257
+    },
+    "H3_Dot_FA1335RateIsolatedMemoryBlocked2039.zip": {
+      "sha256": "ab348038d2ecbe6d22794abd6b325f1b043fbf6a08b7b0cf69bdb2269aeb0441",
+      "bytes": 18857
+    },
+    "H3_Dot_FA1335IsolatedCap6000Source2039.zip": {
+      "sha256": "660fb3ddefebfa67cd30cc593ca62e1eb4cf46833a80c7e1b1f7c3305bcf86be",
+      "bytes": 12066
+    },
+    "H3_Dot_FA1335GraftRawAndActualPreflight2039.zip": {
+      "sha256": "24ac289762c41ea3923ad69a10e265f756d939b67dcf208a2d362f1c3288899f",
+      "bytes": 477143
+    }
+  },
+  "restore": "Verify MANIFEST.sha256; restore accepted/ as stage directory, source/ relative to h3-dot-fa-graft2039, regenerate providers.absolute.txt from providers.relative.sha256 using restored workspace path; original absolute source hash changes when path changes, rebuild source manifest only for relocation after verifying all relative objects. Prior F+DP A/B/C accepted objects and Support57 required; no duplicate parent objects included. Preserve original failed cap4800 log as historical evidence."
+}
