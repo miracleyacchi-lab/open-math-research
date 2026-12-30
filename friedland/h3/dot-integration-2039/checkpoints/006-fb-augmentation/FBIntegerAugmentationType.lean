@@ -1,0 +1,4 @@
+import FBIntegerAugmentation
+set_option pp.universes true in
+#check RectangularH3.FBOriginalV24.augmented_surjective
+#print axioms RectangularH3.FBOriginalV24.augmented_surjective

@@ -1,0 +1,34 @@
+RectangularH3.FBOriginalV24.augmented_surjective.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8} {K : Type u_1} [Field.{u_1} K]
+  {N : Type u_2} {U : Type u_3} {P : Type u_4} {D : Type u_5} {W : Type u_6} {G : Type u_7} {H : Type u_8}
+  [Fintype.{u_2} N] [Fintype.{u_3} U] [Fintype.{u_4} P] [Fintype.{u_5} D] [Fintype.{u_8} H] [DecidableEq.{u_8 + 1} H]
+  (A : Matrix.{u_2, u_3, u_1} N U K) (B : Matrix.{u_4, u_5, u_1} P D K) (J : Matrix.{u_6, u_2, u_1} W N K)
+  (F : Matrix.{u_7, u_5, u_1} G D K) (C : H → Matrix.{u_2, u_5, u_1} N D K)
+  (hJ :
+    ∀ (x : N → K),
+      Eq.{max (u_1 + 1) (u_6 + 1)} (Matrix.mulVec.{u_1, u_6, u_2} J x) 0 →
+        ∃ v, Eq.{max (u_1 + 1) (u_2 + 1)} (Matrix.mulVec.{u_1, u_2, u_3} A v) x)
+  (hF :
+    ∀ (x : D → K),
+      Eq.{max (u_1 + 1) (u_7 + 1)} (Matrix.mulVec.{u_1, u_7, u_5} F x) 0 →
+        ∃ v, Eq.{max (u_1 + 1) (u_5 + 1)} (Matrix.mulVec.{u_1, u_5, u_4} (Matrix.transpose.{u_1, u_4, u_5} B) v) x)
+  (surF : Function.Surjective.{max (u_1 + 1) (u_5 + 1), max (u_1 + 1) (u_7 + 1)} (Matrix.mulVec.{u_1, u_7, u_5} F))
+  (localOnto :
+    ∀ (R : Matrix.{u_6, u_7, u_1} W G K),
+      ∃ l,
+        Eq.{max (max (u_1 + 1) (u_6 + 1)) (u_7 + 1)}
+          (∑ i,
+            HSMul.hSMul.{u_1, max (max u_1 u_6) u_7, max (max u_1 u_6) u_7} (l i)
+              (HMul.hMul.{max (max u_1 u_5) u_6, max (max u_1 u_5) u_7, max (max u_1 u_6) u_7}
+                (HMul.hMul.{max (max u_1 u_2) u_6, max (max u_1 u_2) u_5, max (max u_1 u_5) u_6} J (C i))
+                (Matrix.transpose.{u_1, u_7, u_5} F)))
+          R)
+  (R : Matrix.{u_2, u_5, u_1} N D K) :
+  ∃ X Y l,
+    Eq.{max (max (u_1 + 1) (u_2 + 1)) (u_5 + 1)}
+      (HAdd.hAdd.{max (max u_1 u_2) u_5, max (max u_1 u_2) u_5, max (max u_1 u_2) u_5}
+        (HAdd.hAdd.{max (max u_1 u_2) u_5, max (max u_1 u_2) u_5, max (max u_1 u_2) u_5}
+          (HMul.hMul.{max (max u_1 u_2) u_3, max (max u_1 u_3) u_5, max (max u_1 u_2) u_5} A X)
+          (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_4) u_5, max (max u_1 u_2) u_5} Y B))
+        (∑ i, HSMul.hSMul.{u_1, max (max u_1 u_2) u_5, max (max u_1 u_2) u_5} (l i) (C i)))
+      R
+'RectangularH3.FBOriginalV24.augmented_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
