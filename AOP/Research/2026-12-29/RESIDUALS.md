@@ -106,3 +106,6 @@ All true critical ranks in explicit high strip B≥1000,3≤2B−C≤B/100 (v≤
 
 ### 0573 — actual S=0 all-low hub lower under exact finite LL maxflow
 Literal two-integer gate x,y and complete bipartite integral cell capacity2, private affine isolation, true LL rank incl same-orientation pairs. Actual lower all sufficiently large dimensions under stated fixed-core hypotheses and gate (1)(2). Feasibility remains to prove; no upper, universal AOP or Lean.
+
+### 0574 — degree-two normalized signs complete and binary three-core wider skew
+P2 C≥4 normalized limiting λ=2C−1 both direct signs, with 0250/0567/0569 all eventual fixed primitive normalized rays for P2. AOP (2,a,b,c), 162≤a≤b≤c≤floor(2ab/3−3(a+b)) all ranks via reduced actual quotient and exact residue gates. No universal AOP or Lean.
