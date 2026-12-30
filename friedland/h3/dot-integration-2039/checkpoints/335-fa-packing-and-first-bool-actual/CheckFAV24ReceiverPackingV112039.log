@@ -1,0 +1,16 @@
+@OwnerSystem2039.ReceiverPacking.Balanced.mass : ∀ {a b r : ℕ} {D : OwnerSystem2039 a b r} {c : ℕ} {g : Fin a}
+  {A : D.ReceiverPacking c g} (B : A.Balanced) (s : Fin A.ell), ∑ x, B.U.weight ↑x = A.K
+'RectangularH3.FA2039S.OwnerSystem2039.ReceiverPacking.Balanced.mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OwnerSystem2039.ReceiverPacking.Balanced.toPaid : {a b r : ℕ} →
+  {D : OwnerSystem2039 a b r} →
+    {c : ℕ} → {g : Fin a} → {A : D.ReceiverPacking c g} → (B : A.Balanced) → D.PaidReceiverPlan c g B.Placed
+'RectangularH3.FA2039S.OwnerSystem2039.ReceiverPacking.Balanced.toPaid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OwnerSystem2039.grid_of_receiver_packings : ∀ {a b r : ℕ} {D : OwnerSystem2039 a b r} (c : ℕ)
+  (A : (g : Fin a) → D.ReceiverPacking c g), RectangularH3.GridSpan a b c r
+'RectangularH3.FA2039S.OwnerSystem2039.grid_of_receiver_packings' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

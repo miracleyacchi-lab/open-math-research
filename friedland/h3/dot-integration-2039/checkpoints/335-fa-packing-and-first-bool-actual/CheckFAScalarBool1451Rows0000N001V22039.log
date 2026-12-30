@@ -1,0 +1,9 @@
+FAScalarBool1451Rows0000N0012039.all_checked : ∀ (i : Fin 1),
+  RectangularH3.FA2039S.ScalarPacketTable2039.Row.check FAScalarBool1451Rows0000N0012039.donors
+      FAScalarBool1451Rows0000N0012039.rows[↑i]! =
+    true
+'FAScalarBool1451Rows0000N0012039.all_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+FAScalarBool1451Rows0000N0012039.all_valid : ∀ (i : Fin 1),
+  RectangularH3.FA2039S.ScalarPacketTable2039.Row.valid FAScalarBool1451Rows0000N0012039.donors
+    FAScalarBool1451Rows0000N0012039.rows[↑i]!
+'FAScalarBool1451Rows0000N0012039.all_valid' depends on axioms: [propext, Classical.choice, Quot.sound]

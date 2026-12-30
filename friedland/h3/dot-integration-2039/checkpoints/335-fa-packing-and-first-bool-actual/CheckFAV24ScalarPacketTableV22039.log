@@ -1,0 +1,14 @@
+@OwnerData.ownerOK : {a b r : ℕ} → OwnerData a b r → Prop
+'RectangularH3.FA2039S.ScalarPacketTable2039.OwnerData.ownerOK' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OwnerData.seatsOK : {a b r : ℕ} → OwnerData a b r → ℕ → (Fin a → ℕ) → Prop
+'RectangularH3.FA2039S.ScalarPacketTable2039.OwnerData.seatsOK' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Row.valid : Array Donor → Row → Prop
+'RectangularH3.FA2039S.ScalarPacketTable2039.Row.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Row.check_sound : ∀ (T : Array Donor) (F : Row), Row.check T F = true → Row.valid T F
+'RectangularH3.FA2039S.ScalarPacketTable2039.Row.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@prev_reverse : ∀ {a : ℕ} (ha : 2 ≤ a) (g : Fin a), prev g = RectangularH3.FA2039S.reverseOwner2039 g ⟨0, ⋯⟩
+'RectangularH3.FA2039S.ScalarPacketTable2039.prev_reverse' depends on axioms: [propext, Quot.sound]

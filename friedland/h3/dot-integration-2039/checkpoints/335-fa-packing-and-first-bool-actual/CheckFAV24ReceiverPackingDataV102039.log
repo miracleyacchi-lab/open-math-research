@@ -1,0 +1,19 @@
+@OwnerSystem2039.ReceiverPacking.coversActive : ∀ {a b r : ℕ} {D : OwnerSystem2039 a b r} {c : ℕ} {g : Fin a}
+  (A : D.ReceiverPacking c g) (u : Fin r), A.active (D.group u) = true → ∃ x, A.mark x = u
+'RectangularH3.FA2039S.OwnerSystem2039.ReceiverPacking.coversActive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OwnerSystem2039.ReceiverPacking.reservedMass : ∀ {a b r : ℕ} {D : OwnerSystem2039 a b r} {c : ℕ} {g : Fin a}
+  (A : D.ReceiverPacking c g), ∑ i, ∑ s, A.padded i s = Fintype.card A.Reserved + A.sent
+'RectangularH3.FA2039S.OwnerSystem2039.ReceiverPacking.reservedMass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OwnerSystem2039.ReceiverPacking.balanced : ∀ {a b r : ℕ} {D : OwnerSystem2039 a b r} {c : ℕ} {g : Fin a}
+  (A : D.ReceiverPacking c g),
+  ∃ pi,
+    have load := fun s => ∑ i, A.padded i ((pi i) s);
+    (∀ (s : Fin A.ell), load s ≤ A.K) ∧
+      ∃ fill, ∀ (j : (s : Fin A.ell) × Fin (A.K - load s)) (i : A.Reserved), fill j ≠ A.pin i
+'RectangularH3.FA2039S.OwnerSystem2039.ReceiverPacking.balanced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
