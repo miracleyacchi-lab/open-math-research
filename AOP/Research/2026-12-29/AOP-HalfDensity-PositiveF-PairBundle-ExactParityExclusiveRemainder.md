@@ -1,0 +1,9 @@
+# Positive half paired literal bundle rounding: exact capacity from parity and exclusive remainder
+
+30 December 2026. Arithmetic-only tightening of independently accepted actual paired R-bundle allocation (and bridge groups after removing bridge reserves). No new geometry. Let ordinary leftover common indices U>=0, exclusive indices X>=0, residual quotient width R=A-n>=1 and ordinary labels L. Actual available bundles exactly 2 floor(U/R)+floor(X/R), as previously proved. Set c=floor(X/R), r=X mod R. If c>=L capacity immediate. Otherwise necessary/sufficient arithmetic condition 
+     U>=R ceil((L-c)/2)
+equivalently 
+     2U+X >= R L + r + R * ((L-c) mod 2).
+This exact condition follows by integer ceiling, no approximation. In the odd residue case the left side has parity X mod2; one may reduce the integer right allowance by one when its previous right minus1 is odd relative to that parity (rounding lands same). Simple uniform sufficient allowance r+R, instead of prior 3(R−1), is better for R>=3; take minimum with prior bound if smaller. Here balanced donor moment counts differ≤1, so X=0 or C exactly (also after common bridge reserves removed), hence r either0 or C mod R (known finite constants). Use exact expression when L and X known. 
+
+In the even-moment-pair branch X=0, actual total 2U even. If L even, NO rounding allowance needed (2U>=R L sufficient). If L odd, require 2U>=R L+R, equivalently sufficient 2U>=R L+2 floor(R/2) by parity. Thus uniform all-parity allowance B0_even=2 floor(R/2) suffices for all balanced equal-prefix pair groups; for standalone H EVEN pair group L=(n+1)H even and no bridge, allowance exactly ZERO. In multi-bridge ordinary L may odd, use B0_even in actual common+total and greedy label budget formulas. Prior subspace pivots, common reserve and individual minimum conditions retained (or accepted even-prefix smaller minima). If R=1 this uniform B0_even=0 agrees previous. No numerical cutoff assertion.
