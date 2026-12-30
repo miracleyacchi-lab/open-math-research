@@ -1,0 +1,126 @@
+FA1335ActualReceiver2039.lean:91:70: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  owner (ownerLabel ⟨?i, ?j⟩)
+in the target expression
+  owner (ownerLabel ⟨reverseTag g 0, i⟩) = owner (ownerLabel ⟨reverseTag g 0, j⟩)
+
+g : Owner
+lab : Fin (M g) ⊕ (i : Fin 12) × Fin (m g i) ≃ FAHall2039.FAFullPacket1335.Label := labels g
+hk : K g = b - M g
+hell : ell g = c - (M g + m g 0)
+hfixed : M g + m g 0 ≤ c
+hM : M g ≤ b
+Y : Fin 101 → Fin b → ℂ
+Z : Fin 101 → Fin c → ℂ
+P : Matrix (Fin b) (Fin (K g)) ℂ
+Q : Matrix (Fin c) (Fin (ell g)) ℂ
+X : (i : Fin (11 + 1)) → RawSeatState2039 (m g i) b (K g) 101 (pref g i) P
+F : (i : Fin 11) → Matrix (Fin b) (Fin (b - m g i.castSucc)) ℂ
+hP : Packet.QuotientSplit (ownRowsAt2039 (m g) lab Y) (P.submatrix id (Fin.cast ⋯))
+hQ : Packet.QuotientSplit (fun i => Z ((fixedReceiverMarks2039 (m g) lab) i)) (Q.submatrix id (Fin.cast ⋯))
+seq : ∀ (i : Fin (11 + 1)), (X i).Y = ownerRowsAt2039 (m g) lab Y i
+hF : ∀ (i : Fin 11), Packet.QuotientSplit (X i.castSucc).Y (F i) ∧ Packet.Spark ((X i.succ).Y * F i)
+hRaw :
+  ∀ (i : Fin 11) (j : Fin (ell g)),
+    (X i.succ).raw j =
+      (Packet.stackRows ((X i.castSucc).raw j)
+            (slotMatrix2039 ((X i.succ).Y * F i) (rows g i j) * (X i.succ).Y)).submatrix
+        (fun v => finSumFinEquiv.symm (Fin.cast ⋯ v)) id
+hMark :
+  ∀ (i : Fin 11) (j : Fin (ell g)),
+    (X i.succ).mark j = fun v => Sum.elim ((X i.castSucc).mark j) (rowEval g i j) (finSumFinEquiv.symm (Fin.cast ⋯ v))
+hSeat : ∀ (i : Fin 11) (j : Fin (ell g)) (u : Fin (n g i j)), Z (rowEval g i j u) ᵥ* Q = 1 j
+T : Matrix (TensorIndex a b c) (PhysicalColumns2039 a b c r Pair (Fin ntr)) ℂ := actualT Y Z
+tag : PhysicalColumns2039 a b c r Pair (Fin ntr) → Fin FAActual13352039.a := physicalColumnOwner2039 owner next l dest
+support :
+  ∀ (i : Fin a) (j : Fin b × Fin c) (col : PhysicalColumns2039 a b c r Pair (Fin ntr)), tag col ≠ i → T (i, j) col = 0
+ownY :
+  ∀ (i : Fin (M g)) (w : Packet.Coords c),
+    Packet.box (Packet.axis g) (ownRowsAt2039 (m g) lab Y i) w ∈ T.mulVecLin.range
+Zg : Matrix (Fin (M g)) (Fin c) ℂ := fun i => Z (ownerLabel ⟨g, i⟩)
+Zp : Matrix (Fin (m g 0)) (Fin c) ℂ := fun i => Z (ownerLabel ⟨reverseTag g 0, i⟩)
+ownZ : ∀ (i : Fin (M g)) (v : Packet.Coords b), Packet.box (Packet.axis g) v (Zg i) ∈ T.mulVecLin.range
+i : Fin (m g 0)
+j : Fin (m g 0)
+x : FAHall2039.FAFullPacket1335.Label := ownerLabel ⟨reverseTag g 0, i⟩
+y : FAHall2039.FAFullPacket1335.Label := ownerLabel ⟨reverseTag g 0, j⟩
+⊢ owner (ownerLabel ⟨reverseTag g 0, i⟩) = owner (ownerLabel ⟨reverseTag g 0, j⟩)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    i
+  has type
+    Fin (m g 0)
+  but is expected to have type
+    Fin (M (reverseTag g 0))
+  in the application
+    ⟨reverseTag g 0, i⟩
+FA1335ActualReceiver2039.lean:96:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  owner (ownerLabel ⟨?i, ?j⟩)
+in the target expression
+  next (owner (ownerLabel ⟨reverseTag g 0, i⟩)) = g
+
+g : Owner
+lab : Fin (M g) ⊕ (i : Fin 12) × Fin (m g i) ≃ FAHall2039.FAFullPacket1335.Label := labels g
+hk : K g = b - M g
+hell : ell g = c - (M g + m g 0)
+hfixed : M g + m g 0 ≤ c
+hM : M g ≤ b
+Y : Fin 101 → Fin b → ℂ
+Z : Fin 101 → Fin c → ℂ
+P : Matrix (Fin b) (Fin (K g)) ℂ
+Q : Matrix (Fin c) (Fin (ell g)) ℂ
+X : (i : Fin (11 + 1)) → RawSeatState2039 (m g i) b (K g) 101 (pref g i) P
+F : (i : Fin 11) → Matrix (Fin b) (Fin (b - m g i.castSucc)) ℂ
+hP : Packet.QuotientSplit (ownRowsAt2039 (m g) lab Y) (P.submatrix id (Fin.cast ⋯))
+hQ : Packet.QuotientSplit (fun i => Z ((fixedReceiverMarks2039 (m g) lab) i)) (Q.submatrix id (Fin.cast ⋯))
+seq : ∀ (i : Fin (11 + 1)), (X i).Y = ownerRowsAt2039 (m g) lab Y i
+hF : ∀ (i : Fin 11), Packet.QuotientSplit (X i.castSucc).Y (F i) ∧ Packet.Spark ((X i.succ).Y * F i)
+hRaw :
+  ∀ (i : Fin 11) (j : Fin (ell g)),
+    (X i.succ).raw j =
+      (Packet.stackRows ((X i.castSucc).raw j)
+            (slotMatrix2039 ((X i.succ).Y * F i) (rows g i j) * (X i.succ).Y)).submatrix
+        (fun v => finSumFinEquiv.symm (Fin.cast ⋯ v)) id
+hMark :
+  ∀ (i : Fin 11) (j : Fin (ell g)),
+    (X i.succ).mark j = fun v => Sum.elim ((X i.castSucc).mark j) (rowEval g i j) (finSumFinEquiv.symm (Fin.cast ⋯ v))
+hSeat : ∀ (i : Fin 11) (j : Fin (ell g)) (u : Fin (n g i j)), Z (rowEval g i j u) ᵥ* Q = 1 j
+T : Matrix (TensorIndex a b c) (PhysicalColumns2039 a b c r Pair (Fin ntr)) ℂ := actualT Y Z
+tag : PhysicalColumns2039 a b c r Pair (Fin ntr) → Fin FAActual13352039.a := physicalColumnOwner2039 owner next l dest
+support :
+  ∀ (i : Fin a) (j : Fin b × Fin c) (col : PhysicalColumns2039 a b c r Pair (Fin ntr)), tag col ≠ i → T (i, j) col = 0
+ownY :
+  ∀ (i : Fin (M g)) (w : Packet.Coords c),
+    Packet.box (Packet.axis g) (ownRowsAt2039 (m g) lab Y i) w ∈ T.mulVecLin.range
+Zg : Matrix (Fin (M g)) (Fin c) ℂ := fun i => Z (ownerLabel ⟨g, i⟩)
+Zp : Matrix (Fin (m g 0)) (Fin c) ℂ := fun i => Z (ownerLabel ⟨reverseTag g 0, i⟩)
+ownZ : ∀ (i : Fin (M g)) (v : Packet.Coords b), Packet.box (Packet.axis g) v (Zg i) ∈ T.mulVecLin.range
+i : Fin (m g 0)
+j : Fin (m g 0)
+x : FAHall2039.FAFullPacket1335.Label := ownerLabel ⟨reverseTag g 0, i⟩
+y : FAHall2039.FAFullPacket1335.Label := ownerLabel ⟨reverseTag g 0, j⟩
+q : Pair := ⟨(x, y), ⋯⟩
+h :
+  Packet.box (Packet.axis (next (owner (l q)))) (Y (l q)) (Z (u q)) ∈
+    (physicalMatrix2039 owner next l u Y Z actualL source basis src q0 qs).mulVecLin.range
+⊢ next (owner (ownerLabel ⟨reverseTag g 0, i⟩)) = g
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    i
+  has type
+    Fin (m g 0)
+  but is expected to have type
+    Fin (M (reverseTag g 0))
+  in the application
+    ⟨reverseTag g 0, i⟩
+FA1335ActualReceiver2039.lean:125:48: error: This simp argument is unused:
+  eq_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [rows, h, SlotRecipe2039.row, ite_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.FAActual13352039.actualReceiverFull' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

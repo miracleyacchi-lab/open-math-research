@@ -1,0 +1,15 @@
+rowEMatch : ∀ (g : FAHall2039.FAFullPacket1335.Owner) (i : Fin 11) (j : Fin (FAHall2039.FAFullPacket1335.ell g))
+  (w : Fin (n g i j)) (h : rowTransferNat g i j w ≠ 0) (x : Fin (ks g i) ⊕ Fin (dk g i)),
+  Fin.cast ⋯ (Efn g i j w x) = (localEquiv (transferIdx g i j w h)) (Sum.map (Fin.cast ⋯) (Fin.cast ⋯) x)
+rowSelMatch : ∀ (g : FAHall2039.FAFullPacket1335.Owner) (i : Fin 11) (j : Fin (FAHall2039.FAFullPacket1335.ell g))
+  (w : Fin (n g i j)) (h : rowTransferNat g i j w ≠ 0), Fin.cast ⋯ (rowSel g i j w) = localSel (transferIdx g i j w h)
+rowMaskMatch : ∀ (g : FAHall2039.FAFullPacket1335.Owner) (i : Fin 11) (j : Fin (FAHall2039.FAFullPacket1335.ell g))
+  (w : Fin (n g i j)) (h : rowTransferNat g i j w ≠ 0) (x : Fin (m g i.succ)),
+  rowMask g i j w x = physMask (transferIdx g i j w h) (Fin.cast ⋯ x)
+rowRecipeMatch : ∀ (g : FAHall2039.FAFullPacket1335.Owner) (i : Fin 11) (j : Fin (FAHall2039.FAFullPacket1335.ell g))
+  (w : Fin (n g i j)) (h : rowTransferNat g i j w ≠ 0),
+  castRecipe2039 ⋯ ⋯ ⋯ (rows g i j w) = trueRecipe (transferIdx g i j w h)
+'RectangularH3.FAActual13352039.rowEMatch' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.rowSelMatch' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.rowMaskMatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FAActual13352039.rowRecipeMatch' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,39 @@
+@baseline_kernels_cast2039 : ∀ {ng np k' ell' : ℕ} (S : Submodule ℂ (RectangularH3.Packet.Ambient a b c)) (g : Fin a)
+  (U : Matrix (Fin ng) (Fin b) ℂ) (V : Matrix (Fin np) (Fin b) ℂ) (Zg : Matrix (Fin ng) (Fin c) ℂ)
+  (Zp : Matrix (Fin np) (Fin c) ℂ) (P : Matrix (Fin b) (Fin k') ℂ) (Q : Matrix (Fin c) (Fin ell') ℂ) (hk' : k' = b - ng)
+  (hell' : ell' = c - (ng + np)),
+  RectangularH3.Packet.QuotientSplit U (P.submatrix id (Fin.cast ⋯)) →
+    RectangularH3.Packet.QuotientSplit (fun i j => Sum.elim (fun t => Zg t j) (fun t => Zp t j) (finSumFinEquiv.symm i))
+        (Q.submatrix id (Fin.cast ⋯)) →
+      RectangularH3.Packet.farRank (V * P) →
+        b - ng ≤ np →
+          (∀ (i : Fin ng) (w : RectangularH3.Packet.Coords c),
+              RectangularH3.Packet.box (RectangularH3.Packet.axis g) (U i) w ∈ S) →
+            (∀ (i : Fin ng) (v : RectangularH3.Packet.Coords b),
+                RectangularH3.Packet.box (RectangularH3.Packet.axis g) v (Zg i) ∈ S) →
+              (∀ (i j : Fin np), RectangularH3.Packet.box (RectangularH3.Packet.axis g) (V i) (Zp j) ∈ S) →
+                (∀ (v : Fin b → ℂ),
+                    Matrix.vecMul v P = 0 →
+                      ∀ (w : RectangularH3.Packet.Coords c),
+                        RectangularH3.Packet.box (RectangularH3.Packet.axis g) v w ∈ S) ∧
+                  (∀ (w : Fin c → ℂ),
+                      Matrix.vecMul w Q = 0 →
+                        ∀ (v : RectangularH3.Packet.Coords b),
+                          RectangularH3.Packet.box (RectangularH3.Packet.axis g) v w ∈ S) ∧
+                    ∃ L, L * Q = 1
+labelFn_owner : ∀ (g : FAHall2039.FAFullPacket1335.Owner) (i : Fin (FAHall2039.FAFullPacket1335.M g)),
+  labelFn g (Sum.inl i) = FAHall2039.FAFullPacket1335.ownerLabel ⟨g, i⟩
+labelFn_reverse : ∀ (g : FAHall2039.FAFullPacket1335.Owner) (i : Fin 12) (v : Fin (m g i)),
+  labelFn g (Sum.inr ⟨i, v⟩) = FAHall2039.FAFullPacket1335.ownerLabel ⟨reverseTag g i, v⟩
+@sigma_label_cast2039 : ∀ {i j : FAHall2039.FAFullPacket1335.Owner} (h : i = j)
+  (v : Fin (FAHall2039.FAFullPacket1335.M i)), ⟨i, v⟩ = ⟨j, Fin.cast ⋯ v⟩
+actualReceiverFull : ∀ (g : FAHall2039.FAFullPacket1335.Owner),
+  ∃ Y Z,
+    Function.Surjective
+      (RectangularH3.FA2039S.receiverBlock2039 (actualT Y Z)
+          (RectangularH3.FA2039S.physicalColumnOwner2039 owner next l dest) g).mulVec
+'RectangularH3.FAActual13352039.baseline_kernels_cast2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FAActual13352039.labelFn_owner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FAActual13352039.labelFn_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FAActual13352039.sigma_label_cast2039' does not depend on any axioms
+'RectangularH3.FAActual13352039.actualReceiverFull' depends on axioms: [propext, Classical.choice, Quot.sound]
