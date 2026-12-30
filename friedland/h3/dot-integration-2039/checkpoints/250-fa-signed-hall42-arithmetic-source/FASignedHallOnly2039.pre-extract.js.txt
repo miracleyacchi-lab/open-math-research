@@ -1,0 +1,60 @@
+/* Restricted exact arithmetic V24 Hall replay: only the 42 original
+paper-positive signed-X<0 rows, all with literal nonnegative Z (not
+Nat-truncated X). Reuses unchanged original 7.34 weight planning and
+Hall h2/h3 flow. No old native rows, rank tests, or FA membership. */
+const fs=require('fs'),path=require('path'),crypto=require('crypto');
+const P=path.join(__dirname,'../h3-dot-fa-window');
+const src=fs.readFileSync(path.join(P,'Flow38VariablePackets.js'),'utf8');
+const {coverage,whole}=new Function(src.slice(src.indexOf('const memo='),src.indexOf('let rows=[]'))+';return {coverage,whole};')();
+const src3=fs.readFileSync(path.join(P,'HallThreePackets.js'),'utf8');
+const {flow,local,verify}=new Function('coverage','whole',src3.slice(src3.indexOf('function flow'),src3.indexOf('let rows=[]'))+';return {flow,local,verify};')(coverage,whole);
+let D=fs.readFileSync(path.join(P,'FA-Hall738-paper-candidates.tsv'),'utf8').trim().split('\n').slice(1).map(l=>JSON.parse(l.split('\t').at(-1))).filter(p=>!p.nativeCells);
+if(D.length!==42)throw Error('signed scope');
+let output=[],fail=[];
+for(let B of D){
+ const{a,b,c,r,h,s,M,d,S,Z,X,N,K,ell,sig,sg}=B,idx=i=>(i%a+a)%a;
+ if(!X.some(v=>v<0)||Z.some(v=>v<0)||X.some((v,i)=>v!==K[i]*ell[i]-N[i]||v+sg[i]!==Z[i])||sg.reduce((x,y)=>x+y,0)!==sig||Z.reduce((x,y)=>x+y,0)!==S.reduce((x,y)=>x+y,0))throw Error('literal signed identities');
+ let groups=[];
+ if(h===2){
+  let pref=[],cur=0;for(let i=0;i<a;i++){cur+=S[i]-Z[idx(i+s)];pref.push(cur)}
+  if(cur)throw Error('total');
+  const lo=-Math.min(0,...pref),hi=Math.min(...pref.map((x,i)=>S[i]-x));
+  let tab=M.map((x,i)=>coverage(x,d[i],ell[idx(i+s)],ell[idx(i+s+1)]));
+  let chosen=null;for(let H=lo;H<=hi;H++)if(M.every((_,i)=>tab[i][pref[i]+H]!==null)){chosen=H;break}
+  if(chosen===null){fail.push({a,b,c,r,s,h,stage:'h2 exact packet'});continue}
+  for(let i=0;i<a;i++){
+   let v=tab[i][pref[i]+chosen],G=[];
+   for(let p of v.A)G.push([p,p,0,Array(d[i]).fill(0)]);
+   for(let p of v.B)G.push([p,p,0,Array(d[i]).fill(1)]);
+   if(v.special){let z=v.special,m=BigInt(z.mask);G.push([z.p,z.k,z.q,z.weights.map((_,j)=>Number(m>>BigInt(j)&1n))])}
+   groups.push(G);
+  }
+ }else if(h===3){
+  let F=flow(B),bad=[];
+  for(let i=0;i<a;i++){
+   let ells=[0,1,2].map(j=>ell[idx(i+s+j)]),dem=F[i],x=local(M[i],d[i],ells,dem);
+   if(!x){bad.push(i);groups.push([]);continue}
+   verify(M[i],d[i],ells,dem,x);
+   let G=[];for(let z of x.ordinary)for(let p of z.lengths)G.push([p,p,0,Array(d[i]).fill(z.target)]);
+   for(let z of x.special)G.push([z.p,z.k,z.q,z.target]);groups.push(G);
+  }
+  if(bad.length){fail.push({a,b,c,r,s,h,stage:'h3 exact packet',owners:bad});continue}
+ }else throw Error('Unexpected h');
+ const sent=Array(a).fill(0),res=Array(a).fill(0),ma=Array(a).fill(0),Dmax=Array(a).fill(0);
+ for(let i=0;i<a;i++){
+  let G=groups[i],dd=d[i];if(G.reduce((z,g)=>z+g[0],0)!==M[i])throw Error('owner length');
+  for(let [n,k,q,col] of G){
+   if(n!==k+q||k<dd+1||q>dd||col.length!==dd+q||col.some(x=>x<0||x>=h))throw Error('group');
+   let W=Array.from({length:h},()=>[]);for(let v=0;v<k;v++){let ar=Array(h).fill(0);for(let j=0;j<Math.min(v,dd);j++)ar[col[j]]++;if(v<dd)ar[col[v]]+=dd-v;for(let j=0;j<h;j++)W[j].push(ar[j])}
+   for(let v=0;v<q;v++){let ar=Array(h).fill(0);for(let j=0;j<v;j++)ar[col[dd+j]]++;ar[col[dd+v]]+=dd-v;for(let j=0;j<h;j++)W[j].push(ar[j])}
+   for(let j=0;j<h;j++)if(W[j].some(x=>x>0)){let g=idx(i+s+j);if(g===i||g===idx(i+1)||n>ell[g])throw Error('away fit');sent[g]+=W[j].reduce((u,v)=>u+v,0);res[g]+=n;ma[g]=Math.max(ma[g],...W[j]);Dmax[g]=Math.max(Dmax[g],dd)}
+  }
+ }
+ if(sent.some((x,i)=>x!==Z[i]))throw Error('signed sent');
+ let paid=K.map((x,i)=>x*ell[i]-res[i]-sent[i]-(ell[i]-1)*Dmax[i]), enough=K.map((x,i)=>N[i]+sent[i]-x*ell[i]);
+ if(enough.some(x=>x<0)||K.some(x=>M.some(m=>x>m))||M.some((m,i)=>m+M[idx(i-1)]>c||m>b))throw Error('base gate');
+ output.push({a,b,c,r,h,s,groups,paid,enough,maxArm:Dmax,actualMaxArm:ma,M,d,ell,K,N,Z,X,sg,sig});
+}
+fs.writeFileSync(path.join(__dirname,'FA-SignedHallOnly-actual-plans.json'),JSON.stringify(output)+'\n');fs.writeFileSync(path.join(__dirname,'FA-SignedHallOnly-fail.json'),JSON.stringify(fail)+'\n');
+const summary={status:'signed-only exact arithmetic no actual Lean or rank',total:D.length,positive:output.length,fail,paid:output.filter(x=>x.paid.every(v=>v>=0)).length,twoColor:output.filter(x=>x.groups.every(G=>G.every(g=>new Set(g[3]).size<=2))).length,inputs:Object.fromEntries(['FA-Hall738-paper-candidates.tsv','Flow38VariablePackets.js','HallThreePackets.js'].map(n=>[n,crypto.createHash('sha256').update(fs.readFileSync(path.join(P,n))).digest('hex')]))};
+fs.writeFileSync(path.join(__dirname,'FA-SignedHallOnly-summary.json'),JSON.stringify(summary)+'\n');console.log(summary);
