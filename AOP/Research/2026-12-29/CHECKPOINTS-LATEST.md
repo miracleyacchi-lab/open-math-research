@@ -361,3 +361,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0350 c26e8c4960068aec6764d4350ab92069cd8d8608 36/36 readback. 0351 explicit n260 preliminary independent, repeated q>S local full audit, fixed m7 exact mixed logs.
 
 - 0351 d825758c3a3f0c09c28f907297b959eca799c312 44/44 readback. 0352 FINAL n≥260 and independent repeated anchor row rank, new exact arithmetic/candidates.
+
+- 0352 6910d475d7ac4f1399315e8578fb807004ae7963 32/32 readback. 0353 independent actual nonperfect cross-B and many-owner relative proofs, correlated target correction.
