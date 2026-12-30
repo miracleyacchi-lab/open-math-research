@@ -339,3 +339,7 @@ Physical bounded dims/growing nonbinary number all compact x>2 under retained ga
 - 0632 f471ea3dd4cd35c8f61c2d9037d6dd9c5b00c23f 20/20 exact after readback-only retry; 0633
 ### 0633 — LANDMARK arbitrary minimal selected axis full half aspect
 All actual sorted four-factor (d,a,b,c),3<=d<=a<=b<=c<=ab/2,a>=162, all ranks. Shared endpoint pairs reduce physical high labels, exact external5/6 and own4 cube incidence, true cyclic low roles and private motions. No sequential dimensions, no larger aspect or universal AOP/Lean.
+
+- 0633 7f6b98c200c6d81219cc789e582f21407c6ecb68 16/16 exact; 0634
+### 0634 — P=C scalar-overlap upper and uniform growing physical axis ratio
+All viable P=C positive-u scalar upper under exact floor sum C−1 and D gate, sharpened paired whole cells. Separate growing x/h, bounded physical axes, actual M product and 1<=x/M<=2−ε, grouped reduced periods including bounded d0, retained W0→∞ etc. Near upper moving ratio2 remains. No Lean.
