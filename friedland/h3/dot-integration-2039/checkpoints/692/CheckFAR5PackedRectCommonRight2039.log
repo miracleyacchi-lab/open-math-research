@@ -1,0 +1,16 @@
+FACombo.R5.PackedRectLiteral2039.valid_of_common_right2039 : ∀ (D D0 : FACombo.R5.PackedRectLiteral2039) (m n k p : ℕ),
+  D0.valid m n k p →
+    D.base = D0.base →
+      D.quotientBase = D0.quotientBase →
+        D.right = D0.right →
+          D.wideRight = D0.wideRight →
+            D.shape m k →
+              (∀ (i : Fin m), D.wideRem[↑i]! = RectangularH3.FBOriginalV24.spreadDigits p D.base n D.rem[↑i]!) →
+                (∀ (i : Fin m),
+                    D.wideQuotient[↑i]! =
+                      RectangularH3.FBOriginalV24.spreadDigits D.quotientBase D.base n D.quotient[↑i]!) →
+                  (∀ (i : Fin m),
+                      (RectangularH3.FBOriginalV24.packedRowDot p k D.left[↑i]! fun j => D.wideRight[↑j]!) =
+                        p * D.wideQuotient[↑i]! + D.wideRem[↑i]!) →
+                    D.valid m n k p
+'FACombo.R5.PackedRectLiteral2039.valid_of_common_right2039' depends on axioms: [propext, Quot.sound]

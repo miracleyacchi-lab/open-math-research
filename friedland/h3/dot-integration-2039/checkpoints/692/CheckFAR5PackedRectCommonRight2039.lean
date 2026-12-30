@@ -1,0 +1,3 @@
+import FAR5PackedRectCommonRight2039
+#check @FACombo.R5.PackedRectLiteral2039.valid_of_common_right2039
+#print axioms FACombo.R5.PackedRectLiteral2039.valid_of_common_right2039
