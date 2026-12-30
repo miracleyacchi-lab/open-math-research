@@ -1,0 +1,9 @@
+@OwnerData.fastSeats_sound : ∀ {a b r : ℕ} (D : OwnerData a b r),
+  D.ownerOK → ∀ (c : ℕ) (maxArm : Fin a → ℕ), D.fastSeatsOK c maxArm → D.seatsOK c maxArm
+'RectangularH3.FA2039S.ScalarPacketTable2039.OwnerData.fastSeats_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Row.fastValid_sound : ∀ (T : Array Donor) (F : Row), Row.fastValid T F → Row.valid T F
+'RectangularH3.FA2039S.ScalarPacketTable2039.Row.fastValid_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
