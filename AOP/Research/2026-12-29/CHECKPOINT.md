@@ -1,4 +1,4 @@
-# Checkpoint 0407
+# Checkpoint 0408
 
-### 0407
-FINAL independent dyadic fixed binary seed favorable approach / bounded-below offsets, exact smaller-axis constant shift and actual owner deletion, normalized growing core recovery. Conditional p<q mirror awaiting explicit relaxed orientation audit. New min3 N2 dual-role true joint source literal/W target budget candidate, four terminal tiny-low true row conormal joint residual candidate, and degree3 dyadic gap threshold32 arithmetic candidate. H3 paused; no all AOP.
+### 0408 LANDMARK
+FINAL independent sparse degree3 actual density and dyadic gap threshold32, union gives every fixed rational D0=A+2≥32 for (2,A n,n,n) all sufficiently large integral n, true all ranks, no parity or phase gaps. Does not cover other ratios or unequal remaining axes. Four all-fixed-rational comparable aspect rays synthesis conditional on tiny-high/low audits, source preserved not accepted globally yet. H3 paused.
