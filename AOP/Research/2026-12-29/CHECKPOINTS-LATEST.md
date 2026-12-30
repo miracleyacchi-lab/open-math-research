@@ -118,3 +118,7 @@ e44cb0a183ae433784459f02fd4cc131934e124c
 - 0507 d119cad8da580e21b3d38e0b53d90af6da00192d 26/26 exact; 0508 
 ### 0508 — FINAL bounded h,m fixed-core endpoint p≥C+1,q≥2 degree sum M−1, stationary ordinary high-q construction removes strict graph surplus gate, true local masks and actual product map independently audited. FINAL extreme zero-leading both-negative integer offsets t,A≥3 oriented s'<A−1 via actual double internal tilt, protected G-row repair and seedless defect descent; t2 still pending separate. No universal AOP/Lean.
 
+
+- 0508 d7cd7b89cac2e7dafd926058d203eecee30c55c1 20/20 exact; 0509 
+### 0509 LANDMARK — FINAL ALL both-negative integer affine offset families EVENTUAL actual floor independence for a=t+A≥6,t,A≥2, fixed positive offsets and leading M≥0. Extreme M=0 including t2 actual simultaneous old B/C derivative matched using exact moving cross inverse, nonzero old-core bilinear detection, seedless defect descent independently audited. Finite smaller widths, half offsets, n1 and upper separate. No universal AOP/Lean.
+
