@@ -1,0 +1,3 @@
+# Checkpoint 0343
+
+10:06 JST 0343: Independent mathematical PASS unsplit selected-packet full pole mapping theorem, arbitrary a under precise component and dimension gates; not all three-factor formats. Independent three-macro progression-free near-end proof PASS, consecutive q through mJmax (sparse, not constant density). Root dyadic reservoir factor-count corollary and binary-plus-arbitrary-axis transitive all-remainders root audit; latter secondary review pending. Source-only macro fiber/dilation, one-donor dedicated repair, bounded-deletion control recorded as candidates pending audit. No global closure, no Lean or H3 changes.

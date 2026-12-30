@@ -1,0 +1,6 @@
+# Root elementary corollary — many physical factors with entirely arbitrary sizes
+30 Dec 2026 JST. Exact consequence of root independently validated B-ary reservoir complete all-width theorem. Not full AOP.
+
+For actual original m factors a_i≥2, total projective D=Σ(a_i−1), L0=log₂D, J=floor(log₂(D+1)) (D≥2). Partition original factors by literal vector-size bucket 2^j≤a_i<2^(j+1), j=1..J. Let m_j be count. In any nonempty bucket, reservoir min actual B≥2^j, maxprojective≤2^(j+1)−2=2(2^j−1), minprojective≥2^j−1, hence E_R≥m_j/2. Prior explicit Bary criterion uses C_B≤80 and 1+ceil(log_B D)+8≤10+log₂ D/j. Thus any bucket m_j≥160(10+log₂D/j) certifies complete classification for every appended c≥1 and r≥1, including exact usual unbalanced defects. If no bucket meets its threshold, summing the strict inequalities gives m<160(10J+L0 H_J), H_J=Σ_{j=1}^J1/j. Therefore sufficient
+m≥ceil(160(10J+L0 H_J)).
+This literal count criterion is valid irrespective of actual axis sizes or ratios, even if individual dimensions huge; it is O(log D log log D) and follows directly from accepted reservoir mathematics, not an asymptotic density or speculative coverage claim. No few-factor/global AOP or Lean conclusion.
