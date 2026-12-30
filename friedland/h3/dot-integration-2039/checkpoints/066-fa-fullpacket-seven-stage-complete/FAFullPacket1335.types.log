@@ -1,0 +1,18 @@
+monitored_command=lean -j1 -M2500 FAFullPacket1335Types.lean
+FAHall2039.FAFullPacket1335.FillerSite (g : Owner) : Type
+FAHall2039.FAFullPacket1335.fillerSiteAll (g : Owner) (x : FillerSite g) : fillerSiteGood g x
+FAHall2039.FAFullPacket1335.fillerCode_inj (g : Owner) : Function.Injective (fillerCode g)
+FAHall2039.FAFullPacket1335.fillEmbedding (g : Owner) : FillerSite g ↪ Label
+FAHall2039.FAFullPacket1335.fillAwayCurrent (g : Owner) (x : FillerSite g) (v : Fin (M g)) :
+  fillLabel g x ≠ ownerLabel ⟨g, v⟩
+FAHall2039.FAFullPacket1335.fillAwayPrev (g : Owner) (x : FillerSite g) (v : Fin (M (prev g))) :
+  fillLabel g x ≠ ownerLabel ⟨prev g, v⟩
+FAHall2039.FAFullPacket1335.fillDisjointReserve (g : Owner) (x : FillerSite g) (y : ReservedSite g) :
+  fillLabel g x ≠ reserveLabel g y
+'FAHall2039.FAFullPacket1335.fillerSiteAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FAHall2039.FAFullPacket1335.fillerCode_inj' depends on axioms: [propext, Quot.sound]
+'FAHall2039.FAFullPacket1335.fillEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FAHall2039.FAFullPacket1335.fillAwayCurrent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FAHall2039.FAFullPacket1335.fillAwayPrev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FAHall2039.FAFullPacket1335.fillDisjointReserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=0 elapsed_s=1.618 peak_rss_kib=1672424 proc_sample_kib=1672424 rusage_peak_kib=1672224 user_s=1.163 system_s=0.352

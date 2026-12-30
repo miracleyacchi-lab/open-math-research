@@ -1,0 +1,41 @@
+monitored_command=lean -j1 -M2500 FAFullPacket1335SeatsTypes.lean
+FAHall2039.FAFullPacket1335.owner_formula (i : Owner) : M i = (↑i + 1) * 101 / 13 - ↑i * 101 / 13
+FAHall2039.FAFullPacket1335.degree_formula (i : Owner) : d i = M i + M (next i) - 13
+FAHall2039.FAFullPacket1335.receiver_formula (g : Owner) :
+  K g = 13 - M g ∧ ell g = 35 - 13 - d (prev g) ∧ N g = 101 - 13 - d (prev g) ∧ Xgap g = K g * ell g - N g
+FAHall2039.FAFullPacket1335.ownerLabel : (i : Owner) × Fin (M i) ↪ Label
+FAHall2039.FAFullPacket1335.ownerLabel_inj : Function.Injective ownerLabelFn
+FAHall2039.FAFullPacket1335.ownerLabel_surj : Function.Surjective ownerLabelFn
+FAHall2039.FAFullPacket1335.groupEmbedding (i : Owner) : (j : Fin (ng i)) × Fin (p i j) ↪ Fin (M i)
+FAHall2039.FAFullPacket1335.groupPos_surj (i : Owner) : Function.Surjective (groupPos i)
+FAHall2039.FAFullPacket1335.groupParameters (i : Owner) (j : Fin (ng i)) :
+  d i + 1 ≤ main i j ∧ tail i j ≤ d i ∧ main i j + tail i j = p i j ∧ mask i j < 2 ^ (d i + tail i j)
+FAHall2039.FAFullPacket1335.armsMaskExact (i : Owner) (j : Fin (ng i)) (v : Fin (p i j)) :
+  armsB i j v = armsFromMask i j v ∧ armsA i j v + armsB i j v = d i
+FAHall2039.FAFullPacket1335.groupSentExact (i : Owner) (j : Fin (ng i)) :
+  ∑ v, armsA i j v = sentA i j ∧ ∑ v, armsB i j v = sentB i j
+FAHall2039.FAFullPacket1335.ReservedSite (g : Owner) : Type
+FAHall2039.FAFullPacket1335.reserveEmbedding (g : Owner) : ReservedSite g ↪ Label
+FAHall2039.FAFullPacket1335.reservedOwnerAway (g : Owner) (x : ReservedSite g) :
+  (↑x.fst).fst ≠ g ∧ (↑x.fst).fst ≠ prev g
+FAHall2039.FAFullPacket1335.seatEmbedding (g : Owner) (x : ActiveGroup g) : Fin (p (↑x).fst (↑x).snd) ↪ Fin (ell g)
+FAHall2039.FAFullPacket1335.actualLoad_eq (g : Owner) (s : Fin (ell g)) : actualLoad g s = loadLiteral g s
+FAHall2039.FAFullPacket1335.loadCap (g : Owner) (s : Fin (ell g)) : loadLiteral g s ≤ K g
+FAHall2039.FAFullPacket1335.actualSent (g : Owner) : ∑ x, sentAt g x = Z g
+'FAHall2039.FAFullPacket1335.owner_formula' does not depend on any axioms
+'FAHall2039.FAFullPacket1335.degree_formula' depends on axioms: [propext, Quot.sound]
+'FAHall2039.FAFullPacket1335.receiver_formula' depends on axioms: [propext, Quot.sound]
+'FAHall2039.FAFullPacket1335.ownerLabel_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FAHall2039.FAFullPacket1335.ownerLabel_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FAHall2039.FAFullPacket1335.groupEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FAHall2039.FAFullPacket1335.groupPos_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FAHall2039.FAFullPacket1335.groupParameters' depends on axioms: [propext]
+'FAHall2039.FAFullPacket1335.armsMaskExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FAHall2039.FAFullPacket1335.groupSentExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FAHall2039.FAFullPacket1335.reserveEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FAHall2039.FAFullPacket1335.reservedOwnerAway' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FAHall2039.FAFullPacket1335.seatEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FAHall2039.FAFullPacket1335.actualLoad_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FAHall2039.FAFullPacket1335.loadCap' does not depend on any axioms
+'FAHall2039.FAFullPacket1335.actualSent' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=0 elapsed_s=2.010 peak_rss_kib=1672300 proc_sample_kib=1670624 rusage_peak_kib=1672300 user_s=1.512 system_s=0.436
