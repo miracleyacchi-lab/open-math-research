@@ -126,3 +126,7 @@ e44cb0a183ae433784459f02fd4cc131934e124c
 - 0509 89cb08307e6b18c8de38b0f092db67ac0a239513 16/16 exact; 0510 
 ### 0510 — FINAL bounded mixed-sign fixed-core p=C≥3,q≥C+1 true both signs individually, moving LL/path vs direct actual masked private blocks and variable β highrow rank, no prior graph gate. FINAL typed dual κ~d² exact bounded-level weighted counts, glues all actual tiny-high κ²+κd²=o(b) and κ=o(d³) typed regime, no missing quadratic scale. Independent audits. p=C2 and p<C other cases not inferred; no universal AOP/Lean.
 
+
+- 0510 c28ca9098d9c314346cb67840a4a2acbabe7eea3 20/20 exact; 0511 
+### 0511 — FINAL binary-last odd small e actual joint Hessian/one Grassmann construction, e≲small sqrt(d) with exact gaps and base pure ranks, true selected central transfer; generic larger e not inferred. FINAL broad normalized LOWER C≥4 floor sum C, positive u/v, and u0 S≥L, genuine projected original-cross residual line injection and actual LL slack; remaining u0 S<L separate candidate. Independent root audits. No universal AOP/Lean.
+
