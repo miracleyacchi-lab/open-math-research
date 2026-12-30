@@ -72,3 +72,5 @@ Next: verify low P full exceptional and nonnormalized hub candidate; near-square
 ### 0559 — LANDMARK FINAL strict scalar-overlap affine LOWER all high P,Q with H,L>0,S>0 via all-low hubs and individual one-hole ordinary packets, actual packet-local baseline leakage cancellation and reserved hub scalar targets. Independent math audit PASS; S=0 and upper scalar interface/low P remain.
 
 ### 0560 — FINAL genuine binary-axis extreme reorientation both signs even p bands x∈(2,4)/(4,8), recursive actual binary pairs all p/gcd x>8 away powers-of-two endpoints under finite axis and W→∞ gates. Physical square count-general transitivity. Independent math audit PASS, odd p low x and endpoints remain.
+
+### 0561 — MANDATORY 0559 strict affine scalar LOWER corrected route: independent HH and mixed injection opens + structural mixed→HH selected zero (same scope confirmed). FINAL low-P positive-u zero H/L normalized upper with actual private reserve last-solve; remaining positive even-u,L=A col parity excess only in stated low P range. Independent audits PASS, no universal/Lean.

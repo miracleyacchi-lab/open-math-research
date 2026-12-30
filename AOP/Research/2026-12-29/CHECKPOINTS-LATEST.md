@@ -25,3 +25,7 @@ Full checkpoint index through 0553 preserved byte-for-byte at immutable commit e
 - 0559 0f2048fe2799586bac1296adb89026f719a4b217 16/16 exact; 0560 
 ### 0560 — FINAL genuine binary-axis extreme reorientation both signs even p bands x∈(2,4)/(4,8), recursive actual binary pairs all p/gcd x>8 away powers-of-two endpoints under finite axis and W→∞ gates. Physical square count-general transitivity. Independent math audit PASS, odd p low x and endpoints remain.
 
+
+- 0560 6e684e7c8179fa1f371d4ef722152d356a95b1d1 16/16 exact; 0561 
+### 0561 — MANDATORY 0559 strict affine scalar LOWER corrected route: independent HH and mixed injection opens + structural mixed→HH selected zero (same scope confirmed). FINAL low-P positive-u zero H/L normalized upper with actual private reserve last-solve; remaining positive even-u,L=A col parity excess only in stated low P range. Independent audits PASS, no universal/Lean.
+
