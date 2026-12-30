@@ -509,3 +509,6 @@ FINAL independent true owner-density degree2 repaired normal blocks e fixed≥4,
 
 ### 0382
 Independent structural cyclic polynomial convolution rank theorem for min3 mixed-seam unrestricted residual. Unique minimum-displacement matching monomial and mechanically balanced interval Hall imply min(m s0,H0 R) under literal pole budgets and prior actual left freedom. Full literal-domain restriction and coupling remain, so NOT closed min3 rectangular. Six actual agents at 11:50 JST backup, no duplicate. H3 paused.
+
+### 0383
+Major strongest candidate: two actual macro base axes and any actual unbounded third, all S≤q≤Qmax S² (no gap) fixed p all d. Scale-adapted H=t^(1/3), high k≥3.5 two connector capacity, bounded k period-only floor/ceil h0, prior actual near-boundary q≤2S−2. Independent audit pending; high-q and sorted synthesis separately. Nodal transverse LH/HL detectors exact local source candidate and one-motion limitation; joint Schur determinant remains. User asked H3 ETA 11:51, answered conditional days/weeks+, H3 still paused.
