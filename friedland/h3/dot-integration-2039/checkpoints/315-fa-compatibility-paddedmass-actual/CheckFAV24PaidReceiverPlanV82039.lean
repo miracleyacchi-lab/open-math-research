@@ -1,0 +1,6 @@
+import FAV24PaidReceiverPlanV82039
+open RectangularH3.FA2039S
+#check @OwnerSystem2039.PaidReceiverPlan.toSeatPlan
+#print axioms OwnerSystem2039.PaidReceiverPlan.toSeatPlan
+#check @OwnerSystem2039.grid_of_paid_receivers
+#print axioms OwnerSystem2039.grid_of_paid_receivers

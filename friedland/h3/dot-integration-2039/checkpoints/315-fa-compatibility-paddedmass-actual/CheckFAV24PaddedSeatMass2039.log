@@ -1,0 +1,14 @@
+@paddedWeightTotal2039 : ∀ {m ell : ℕ} (e : Fin m ↪ Fin ell) (w : Fin m → ℕ), ∑ s, paddedWeight2039 e w s = ∑ u, w u
+'RectangularH3.FA2039S.paddedWeightTotal2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+@paddedWeightAtSeat2039 : ∀ {m ell : ℕ} (e : Fin m ↪ Fin ell) (w : Fin m → ℕ) (pi : Equiv.Perm (Fin ell)) (s : Fin ell),
+  ∑ u, w ↑u = paddedWeight2039 e w (pi s)
+'RectangularH3.FA2039S.paddedWeightAtSeat2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+@reservedSeatMass2039 : ∀ {n ell : ℕ} (m : Fin n → ℕ) (e : (i : Fin n) → Fin (m i) ↪ Fin ell)
+  (pi : Fin n → Equiv.Perm (Fin ell)) (w : (i : Fin n) → Fin (m i) → ℕ) (s : Fin ell),
+  ∑ x, w (↑x).fst (↑x).snd = ∑ i, paddedWeight2039 (e i) (w i) ((pi i) s)
+'RectangularH3.FA2039S.reservedSeatMass2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+@combinedSeatMass2039 : ∀ {n ell K : ℕ} (m : Fin n → ℕ) (e : (i : Fin n) → Fin (m i) ↪ Fin ell)
+  (pi : Fin n → Equiv.Perm (Fin ell)) (w : (i : Fin n) → Fin (m i) → ℕ) (load : Fin ell → ℕ),
+  (∀ (s : Fin ell), load s = ∑ i, paddedWeight2039 (e i) (w i) ((pi i) s)) →
+    (∀ (s : Fin ell), load s ≤ K) → ∀ (s : Fin ell), ∑ x, Sum.elim (fun z => w z.fst z.snd) (fun x => 1) ↑x = K
+'RectangularH3.FA2039S.combinedSeatMass2039' depends on axioms: [propext, Classical.choice, Quot.sound]

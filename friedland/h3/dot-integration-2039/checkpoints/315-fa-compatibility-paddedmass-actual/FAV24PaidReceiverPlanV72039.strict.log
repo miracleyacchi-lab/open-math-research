@@ -1,0 +1,24 @@
+FAV24PaidReceiverPlanV72039.lean:39:40: error: Type mismatch
+  eq
+has type
+  A.U.placed x =
+    Sum.elim (fun v => D.receiverLabelFn g A.seq (Sum.inl v)) (fun v => D.receiverLabelFn g A.seq (Sum.inr ⟨0, v⟩))
+      (finSumFinEquiv.symm j)
+but is expected to have type
+  A.U.placed x = D.mark g v
+FAV24PaidReceiverPlanV72039.lean:42:52: error: Type mismatch
+  eq
+has type
+  A.U.placed x =
+    Sum.elim (fun v => D.receiverLabelFn g A.seq (Sum.inl v)) (fun v => D.receiverLabelFn g A.seq (Sum.inr ⟨0, v⟩))
+      (finSumFinEquiv.symm j)
+but is expected to have type
+  A.U.placed x = D.mark (↑(A.seq 0)) v
+'RectangularH3.FA2039S.OwnerSystem2039.PaidReceiverPlan.toSeatPlan' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FA2039S.OwnerSystem2039.grid_of_paid_receivers' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

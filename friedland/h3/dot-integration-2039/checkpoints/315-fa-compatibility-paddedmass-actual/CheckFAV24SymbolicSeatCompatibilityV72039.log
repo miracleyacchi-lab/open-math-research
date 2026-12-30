@@ -1,0 +1,9 @@
+@OwnerSystem2039.PlacedReceiver.rowsCompatible : ∀ {a b r : ℕ} {D : OwnerSystem2039 a b r} {g : Fin a} {ell : ℕ}
+  {I : Type u_1} (U : D.PlacedReceiver g ell I) [inst : Fintype I] (c : ℕ) (own prev : Fin a) (hn : D.next own = prev)
+  (s : Fin ell),
+  have rows := fun j => (D.rowData c (U.rowCode own prev hn s ((U.rowEnum own s) j))).snd.fst;
+  (Function.Injective fun j => (rows j).pivot) ∧
+    ∀ (j k : Fin (Fintype.card (U.Rows own s))), (rows j).compatible (rows k).pivot
+'RectangularH3.FA2039S.OwnerSystem2039.PlacedReceiver.rowsCompatible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
