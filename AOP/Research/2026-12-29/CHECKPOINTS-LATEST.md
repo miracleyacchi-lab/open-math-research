@@ -533,3 +533,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0435 d74cf4169232560053854c2caefd767185c1ecfb 16/16 exact; 0436 FINAL all narrow equal and near-square unequal macro (spare growing) dual independent all-rank theorem.
 
 - 0436 bdd401857abf5874acd4ef1b7c14bd95fc23e678 16/16 exact; 0437 FINAL material skew exact ratio and fixed-a short eventual true floor.
+
+- 0437 bc493a13853636dec31186cc39010657294efc23 22/22 exact; 0438 FINAL material skew interior actual variable ratios via binary denomination bank.

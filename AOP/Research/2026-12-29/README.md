@@ -621,3 +621,6 @@ FINAL independent full narrow comparable near-square actual formats (2,d,a,b), a
 
 ### 0437
 FINAL independent actual material skew shared common pair banks for literal κ=P g,σ=Q g fixed integer ratio and full exact physical block transfer, explicit growing d even/c:b→3 perfect examples, not arbitrary varying or both adjacent. Root independent quarter-grid arithmetic extends true short V3 critical lower to all fixed a≥4, b>a(a−2)^2/2 and b≤c≤L, prior strict paper ceiling separate. New actual binary denomination graph d/log b→∞ candidate and one-hole high-high restriction actual packet partial candidate. H3 paused.
+
+### 0438
+FINAL independent actual material skew pair banks binary denominations, true shared physical labels and finite color assignment, d/log b→∞ and actual interior κ,σ=Θ(b) under literal comparable unequal macro gates; no fixed exact ratio needed. Endpoints/slow d and other shapes remain. Near-square written audit refreshed exact compactness source reference (no changed conclusion). H3 paused.
