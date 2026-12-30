@@ -62,3 +62,7 @@ e44cb0a183ae433784459f02fd4cc131934e124c
 - 0493 0a4b8c96d7d4b047e8aea4fe18a2773682a82735 20/20 exact; 0494 
 ### 0494 — FINAL actual same-color degree-preserving switch structural reserve repair and seven literal extreme-skew C7/C8 D<C normalized families, exact checker replay identical; with 0485/0487 ALL 35 normalized C7/C8 D<C pairs eventually both actual criticals. D≥C table still pending. Exact half-affine residual filter accepted as symbolic planning, no new rank or unknown counts; negative swapped range −g≤f≤0 in ρ>2,A≥3 dispatch via previously accepted actual gates. No universal AOP/Lean.
 
+
+- 0494 3bc30e876b9402a90c92f3b4d85b26b1e3747c93 26/26 exact; 0495 
+### 0495 LANDMARK — FINAL ALL RANKS eventual lone binary (2,d,b,c), d→∞,d=o(b), log b=o(d), c/b→fixed finite ρ≥1, all residues. Exact multilevel radix constant-offset weighted class schedule (persistent event, exact marginals, no level·p restriction), actual slot/palette/test budgets and prior true primal/dual no-spare banks independently audited; extends cubic to arbitrary fixed polynomial and many subexponential b. No arbitrary ultraslow log b≳d nondisible, universal AOP or Lean.
+
