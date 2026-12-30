@@ -1,0 +1,10 @@
+@RectangularH3.FA2039S.incLocalRead : ∀ {a b c r : ℕ} (P : RectangularH3.FA2039S.IncPlan a b r) (Y : Fin r → Fin b → ℂ)
+  (Z : Fin r → Fin c → ℂ) (i : Fin a) (j : Fin (P.M i)),
+  RectangularH3.FA2039S.incBase P Y Z * RectangularH3.FA2039S.incLocalC P Z i j =
+    RectangularH3.FA2039S.incLocalF P Z i j * RectangularH3.FA2039S.incLocalA P Y i j
+@RectangularH3.FA2039S.incTailRead : ∀ {a b c r : ℕ} (P : RectangularH3.FA2039S.IncPlan a b r) (Y : Fin r → Fin b → ℂ)
+  (Z : Fin r → Fin c → ℂ) (i : Fin a) (j : Fin (P.M i)) (h : Fin (P.d i)),
+  (RectangularH3.FA2039S.incBase P Y Z).mulVec (RectangularH3.FA2039S.incTailVector P i j h) =
+    (RectangularH3.FA2039S.incLocalF P Z i j).mulVec (RectangularH3.FA2039S.incTailLocal P Y i j h)
+'RectangularH3.FA2039S.incLocalRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.incTailRead' depends on axioms: [propext, Classical.choice, Quot.sound]
