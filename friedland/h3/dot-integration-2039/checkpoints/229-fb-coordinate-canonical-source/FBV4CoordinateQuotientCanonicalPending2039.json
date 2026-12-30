@@ -1,0 +1,254 @@
+{
+  "status": "source only, depends on unaccepted CoordV3, exact imports and style-only changes",
+  "records": [
+    {
+      "old": "FBV4GlobalPolynomialsV3_2039",
+      "new": "FBV4GlobalPolynomialsV4_2039",
+      "old_sha": "9d7a90547947928c5cbbad8c136d78832cf3b4b58d9bf49de2147265cf3ef782",
+      "new_sha": "8a07e534f598553c2fe2a933cc6f3bf97cf790ebc2f2d7fe93669adbbbb3e8cd",
+      "import_map": {
+        "FBCoordinateReceiverQuotient": "FBCoordinateReceiverQuotientV3"
+      },
+      "style_only": []
+    },
+    {
+      "old": "FBV4PairCoordinateMapsV2_2039",
+      "new": "FBV4PairCoordinateMapsV3_2039",
+      "old_sha": "639b578c09d89039cfc3d13b46c4ada1c972e64a2e4672b57d1a1832c452af61",
+      "new_sha": "143cfe24938474618a3aa8c868b38f8af04a9a2cf85ac21828531acffebd3e71",
+      "import_map": {
+        "FBV4GlobalPolynomialsV3_2039": "FBV4GlobalPolynomialsV4_2039"
+      },
+      "style_only": []
+    },
+    {
+      "old": "FBV4PairPhysicalLabelsV2_2039",
+      "new": "FBV4PairPhysicalLabelsV3_2039",
+      "old_sha": "a9c56e7f1637df56ca9723564e46da035165c262685a3164c90913f510b98003",
+      "new_sha": "4d3bb7c465aed2529097878787a3d2994bacb195f49a3c6562b0fb91ddc19e47",
+      "import_map": {
+        "FBV4PairCoordinateMapsV2_2039": "FBV4PairCoordinateMapsV3_2039"
+      },
+      "style_only": []
+    },
+    {
+      "old": "FBV4PairSampleLiftV2_2039",
+      "new": "FBV4PairSampleLiftV3_2039",
+      "old_sha": "413bba8aaaf16b7fd67e1634401b7b18ee6ed9fe661fcb38dca3f7ae5524c2f0",
+      "new_sha": "a15626b469c0d45d058dddd4ef9f2650730f3ec3b70d56614e233f9d65e742ae",
+      "import_map": {
+        "FBV4PairPhysicalLabelsV2_2039": "FBV4PairPhysicalLabelsV3_2039"
+      },
+      "style_only": []
+    },
+    {
+      "old": "FBV4PairActualSliceV2_2039",
+      "new": "FBV4PairActualSliceV3_2039",
+      "old_sha": "ccf16f4472e9549530a1131261e585b39771f1ba7f96042fec663d82a923ec1a",
+      "new_sha": "50b5e95ec79261d7cfda155123bfa55e66766df63dfed2d0cd91b64545d33d51",
+      "import_map": {
+        "FBV4PairSampleLiftV2_2039": "FBV4PairSampleLiftV3_2039"
+      },
+      "style_only": []
+    },
+    {
+      "old": "FBV4TrueRadialSampleV2_2039",
+      "new": "FBV4TrueRadialSampleV3_2039",
+      "old_sha": "6840d4d13e7ea6a72b1d4372025a56acc275df4e44916f9dab0d5de64c2b52c6",
+      "new_sha": "909b76927ea481e0ffb3e6a11570dfde1e0d83e79f78c8dece6dfd995c6afbb9",
+      "import_map": {
+        "FBV4PairPhysicalLabelsV2_2039": "FBV4PairPhysicalLabelsV3_2039"
+      },
+      "style_only": []
+    },
+    {
+      "old": "FBSingletonActualAugment",
+      "new": "FBSingletonActualAugmentV2",
+      "old_sha": "380732ec922fc347b2b3c1da8eb8d7526fbfffef0eb10d5b9601f3c5ab63f16f",
+      "new_sha": "7ad48206d28f136148bbb62553968cabc095633080605dd9b298a777bf6a77d1",
+      "import_map": {
+        "FBCoordinateReceiverQuotient": "FBCoordinateReceiverQuotientV3"
+      },
+      "style_only": [
+        "proof-local letI to let _, exact same class value"
+      ]
+    },
+    {
+      "old": "FBSingletonGateShapes",
+      "new": "FBSingletonGateShapesV2",
+      "old_sha": "7fc8a17ec8c3e69dca381bea41a2e942dcee4402aeeb8c144209018a03ddc27c",
+      "new_sha": "b9d41076e50b7d79cd821e10143e561e7b1754820224caa1d8b5ace929e94e60",
+      "import_map": {
+        "FBSingletonActualAugment": "FBSingletonActualAugmentV2"
+      },
+      "style_only": []
+    },
+    {
+      "old": "FBSingletonActualFinite",
+      "new": "FBSingletonActualFiniteV2",
+      "old_sha": "35b52d416d5d65977cc4d5bae9e585a2c1bb383fa31efde2ac419c5411a78e3e",
+      "new_sha": "71bffe0e098e2016953924e49a56c339bbd491ca6ccfdad0ce4a577f91ef1dbd",
+      "import_map": {
+        "FBSingletonGateShapes": "FBSingletonGateShapesV2"
+      },
+      "style_only": [
+        "proof-local letI to let _, exact same class value"
+      ]
+    },
+    {
+      "old": "FBV4SingletonDistinctLocalV2_2039",
+      "new": "FBV4SingletonDistinctLocalV3_2039",
+      "old_sha": "18e049b3f31718cf49d3693b6d8d7e205d3154256aac999d2a3b5ac993547abf",
+      "new_sha": "69506ade6f7b078f8ba9284420e99da18c9ba1438b4185135a3d21c20a79928b",
+      "import_map": {
+        "FBSingletonActualFinite": "FBSingletonActualFiniteV2"
+      },
+      "style_only": []
+    },
+    {
+      "old": "FBMarkedSourceUniformActual",
+      "new": "FBMarkedSourceUniformActualV2",
+      "old_sha": "306dc541298b0b6ac8315a5be4024c79107917f3491dbe5b7c9654362ed0075f",
+      "new_sha": "9f611f4eaa22602dc6ae6e9168f0180e278e370bc6aeac0a51872bf2aad2dac2",
+      "import_map": {
+        "FBCoordinateReceiverQuotient": "FBCoordinateReceiverQuotientV3"
+      },
+      "style_only": [
+        "proof-local letI to let _, exact same class value",
+        "remove known redundant no-op dsimp only after theorem let instance"
+      ]
+    },
+    {
+      "old": "FBPair27MarkedSingletonFinite",
+      "new": "FBPair27MarkedSingletonFiniteV2",
+      "old_sha": "e132232e8ff5fc51f035ca3da3f1ee964a71b2e7e37de1dfbfc176d60a0f3ca3",
+      "new_sha": "b7a958c9a090b0d1274a1bc87d0dd43cd9e3aba8a9ec4c1b567ebc4497f79f99",
+      "import_map": {
+        "FBMarkedSourceUniformActual": "FBMarkedSourceUniformActualV2"
+      },
+      "style_only": [
+        "proof-local letI to let _, exact same class value"
+      ]
+    },
+    {
+      "old": "FBV4Pair27LocalBridgeV2_2039",
+      "new": "FBV4Pair27LocalBridgeV3_2039",
+      "old_sha": "838eecca3714d0f1bc449d9e747aecd38b1cea62e9f2011aa5af0bb7b9747cf9",
+      "new_sha": "f2efab2625a3ecfa01e97a80d25e23f3cc55485023123aa4689b3f6611df425d",
+      "import_map": {
+        "FBPair27MarkedSingletonFinite": "FBPair27MarkedSingletonFiniteV2"
+      },
+      "style_only": []
+    },
+    {
+      "old": "FBPair5ProjectedPhysicalV2",
+      "new": "FBPair5ProjectedPhysicalV3",
+      "old_sha": "58ee3bee7e85e71a59d647986ee40b7c090d329125ddef11a69f23e8891cb8c9",
+      "new_sha": "f4dba52eff003bf40fbad82560fc1eecd20eacd83175f1f828f2228235fdcf58",
+      "import_map": {
+        "FBCoordinateReceiverQuotient": "FBCoordinateReceiverQuotientV3"
+      },
+      "style_only": []
+    },
+    {
+      "old": "FBPair5ActualAugmentationV2",
+      "new": "FBPair5ActualAugmentationV3",
+      "old_sha": "7268d88f2ee32f489f6b37f8c7df22668a466a650a6b9328afd8d15a705aad65",
+      "new_sha": "1c8fe3474d27428073d5b6cfcdeaa71245b9bd25e5153545689a03f843d833e5",
+      "import_map": {
+        "FBPair5ProjectedPhysicalV2": "FBPair5ProjectedPhysicalV3"
+      },
+      "style_only": [
+        "proof-local letI to let _, exact same class value",
+        "remove known redundant no-op dsimp only after theorem let instance"
+      ]
+    },
+    {
+      "old": "FBV4Pair05LocalBridgeV2_2039",
+      "new": "FBV4Pair05LocalBridgeV3_2039",
+      "old_sha": "7c353911558b3d8c24485747fbbce851bee5e4f32d098ab93743067c0b1aaa0a",
+      "new_sha": "8cfd47fd703ce1a7873252646c249b53c4a57a1b0afa4c58d49417bd820df014",
+      "import_map": {
+        "FBPair5ActualAugmentationV2": "FBPair5ActualAugmentationV3"
+      },
+      "style_only": [
+        "proof-local letI to let _, exact same class value"
+      ]
+    },
+    {
+      "old": "FBV4AllLocalWitnessesV2_2039",
+      "new": "FBV4AllLocalWitnessesV3_2039",
+      "old_sha": "008eaea2da4c68b9cee9d564b2bc55f3734edaf9a3a506271b6b998c90af1508",
+      "new_sha": "fc252f8e9d45f9ea50aa1b916796d03d3f417737768c3d21af0cd910cedb8cd8",
+      "import_map": {
+        "FBV4Pair05LocalBridgeV2_2039": "FBV4Pair05LocalBridgeV3_2039",
+        "FBV4Pair27LocalBridgeV2_2039": "FBV4Pair27LocalBridgeV3_2039",
+        "FBV4SingletonDistinctLocalV2_2039": "FBV4SingletonDistinctLocalV3_2039"
+      },
+      "style_only": []
+    },
+    {
+      "old": "FBFullPrivateExtensionV2",
+      "new": "FBFullPrivateExtensionV3",
+      "old_sha": "4945c957daef439f3956d6f941d5c0e40568b157c77a6df141e9e0ec9273c7f1",
+      "new_sha": "69246dbfefef09ae1685bde0d53593fbab144ef9375a43e5ab3d50aa36e575aa",
+      "import_map": {},
+      "style_only": [
+        "2 doc comments before omit become ordinary comments; no math change"
+      ]
+    },
+    {
+      "old": "FBPhysicalProjectedSlope",
+      "new": "FBPhysicalProjectedSlopeV2",
+      "old_sha": "c62922870dd21792382058135c11156880c0c20f9ab4418ca906278a6e1ea54a",
+      "new_sha": "de40bd980bfbc616d1e60d9f514207c68861392c2d455655b0aafe074980705c",
+      "import_map": {
+        "FBFullPrivateExtensionV2": "FBFullPrivateExtensionV3"
+      },
+      "style_only": []
+    },
+    {
+      "old": "FBActualAmbientOrbitClosureV3_2039",
+      "new": "FBActualAmbientOrbitClosureV4_2039",
+      "old_sha": "06a9b3c637f0a3725d3920e8ed0ea3ea8c7b6407377133a5ab829bb6ecc4bb30",
+      "new_sha": "736b39dee45fef7cdb41764ec6c799f696e77bf3a15c3178e8874da344c66316",
+      "import_map": {
+        "FBPhysicalProjectedSlope": "FBPhysicalProjectedSlopeV2"
+      },
+      "style_only": []
+    },
+    {
+      "old": "FBActualAmbientOrbitFinalV3_2039",
+      "new": "FBActualAmbientOrbitFinalV4_2039",
+      "old_sha": "b53c72377b6f93e4b3def821622d6fc4204360223d13d71a6da0d0b85d49bbc0",
+      "new_sha": "6cf6dc37f594cbe8e9dfbc005995d384e3bbb7d68b35c9c3e28212834b5baa07",
+      "import_map": {
+        "FBActualAmbientOrbitClosureV3_2039": "FBActualAmbientOrbitClosureV4_2039"
+      },
+      "style_only": []
+    },
+    {
+      "old": "FBV4ActualOrbitFromLocalV2_2039",
+      "new": "FBV4ActualOrbitFromLocalV3_2039",
+      "old_sha": "692ddc98b56edb208f010d10a0722a1a62236e303e2b7daa52d4a2f2571af58e",
+      "new_sha": "e12883041dcf982be3fb8080fbbc56ed1a8dfc5971719abf072d4808da750ec8",
+      "import_map": {
+        "FBV4PairActualSliceV2_2039": "FBV4PairActualSliceV3_2039",
+        "FBV4TrueRadialSampleV2_2039": "FBV4TrueRadialSampleV3_2039",
+        "FBActualAmbientOrbitFinalV3_2039": "FBActualAmbientOrbitFinalV4_2039"
+      },
+      "style_only": []
+    },
+    {
+      "old": "FBV4OriginalThreeOrbitOffersV2_2039",
+      "new": "FBV4OriginalThreeOrbitOffersV3_2039",
+      "old_sha": "423bc7d4ef068303b75be3c3df4f6e584cc321e9731abed9b6058a42fb0fc80c",
+      "new_sha": "ec643507cbc75fa9c9d05dc55e2c63050593d26f78fa1fa37506ab5f5b84f5f6",
+      "import_map": {
+        "FBV4AllLocalWitnessesV2_2039": "FBV4AllLocalWitnessesV3_2039",
+        "FBV4ActualOrbitFromLocalV2_2039": "FBV4ActualOrbitFromLocalV3_2039"
+      },
+      "style_only": []
+    }
+  ]
+}
