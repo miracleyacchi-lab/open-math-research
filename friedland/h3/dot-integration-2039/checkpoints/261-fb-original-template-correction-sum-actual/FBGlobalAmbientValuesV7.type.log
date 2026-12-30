@@ -1,0 +1,7 @@
+@ambient_correction_sum_exact : ∀ {K : Type u_1} {A : Type u_2} {B : Type u_3} {O : Type u_4} {P : Type u_5}
+  [inst : CommRing K] [inst_1 : Fintype A] [inst_2 : Fintype B] [inst_3 : Fintype O] [inst_4 : Fintype P]
+  [inst_5 : DecidableEq A] [inst_6 : DecidableEq B] [inst_7 : DecidableEq O] (X : O → A → K) (Y : O → B → K)
+  (privateCell : P → A × B) (ownerA : P → A) (ownerB : P → B) (l : AmbientDirection O A B P → K),
+  ∑ h, l h • ambientCorrection X Y privateCell ownerA ownerB h =
+    ambientOrdDerivative X Y l + ambientPrivateProduct X Y privateCell * ambientPrivateDerivative ownerA ownerB l
+'RectangularH3.FBOriginalV24.ambient_correction_sum_exact' depends on axioms: [propext, Classical.choice, Quot.sound]

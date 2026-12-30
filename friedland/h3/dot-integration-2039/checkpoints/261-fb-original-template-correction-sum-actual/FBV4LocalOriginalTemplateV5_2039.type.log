@@ -1,0 +1,13 @@
+v4l_shape_gates : ∀ (p : Fin 19),
+  6 ≤ v4la p ∧
+    0 < (v4ls p).width ∧
+      0 < (v4lt p).width ∧
+        (v4ls p).marked ≤ 1 ∧
+          (v4lt p).marked ≤ 1 ∧
+            0 < (v4ls p).width - (v4ls p).marked ∧ v4lCp p < v4la p ∧ (v4lsame p = true → v4ls p = v4lt p)
+v4localFreeA : (p : Fin 19) → LU p → LA p
+v4localCorr : (p : Fin 19) → V4LocalFactors p → LCorr p → Matrix (LOsrc p) (LD p) ℂ
+V4LocalWitness : Fin 19 → Prop
+'RectangularH3.FBOriginalV24.v4l_shape_gates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4localFreeA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.v4localCorr' depends on axioms: [propext, Classical.choice, Quot.sound]
