@@ -690,3 +690,6 @@ Root independent full comparable largest b≤c≤Cb and W_remaining→∞ all ra
 
 ### 0421 LANDMARK
 FINAL independent fixed physical W strict central full actual transverse theorem BOTH adjacent criticals under all literal private batch graph, bounded-hole projection, upper adaptive deletion, raw local block scale/finite epsilon gates. In particular favorable open intervals ρ>1, θ_B>.5 noninteger x=M/(1+ρ), p,q≥C+1, p−1>ρ and large widths satisfy true all ranks. Other fixed W profiles/endpoints not claimed. New low-degree pure quotient actual multiplication injectivity source candidate, period gate structure not general connectors. H3 paused.
+
+### 0422
+FINAL independent actual (2,d,n,n), d→∞, n/d³→∞, both parity and critical signs complete due true narrow bank, near-saturation rectangle projection, low full-spark dual rank incidence; solves subfamily of remaining submacro lone-binary growth exception. Independent no-base-macro dyadic reservoir corroboration. Updated master-scope delta and low-degree Hamming-star actual quotient candidate. No other skew ratio inferred. H3 paused.

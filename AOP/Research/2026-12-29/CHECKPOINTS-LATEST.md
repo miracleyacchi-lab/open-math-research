@@ -501,3 +501,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0419 9a57c7a759d8c903124e7542b641c3f83416e59c 18/18 exact; 0420 root global comparable largest unbounded small product union without D restriction.
 
 - 0420 87f2f1995e1544658d43502f6ab514a721a73fba 20/20 exact; 0421 FINAL full fixed-core strict favorable both criticals, actual transverse.
+
+- 0421 623662ddc06e1493ecf4b6b2daa095d6037bc5eb 16/16 exact; 0422 FINAL narrow equal macro cubic separation and independent reservoir corroboration.

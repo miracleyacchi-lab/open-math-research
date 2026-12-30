@@ -1,0 +1,17 @@
+# Master scope delta, 2026-12-30 12:44 JST
+
+Read with AOP-MASTER-SCOPE-ACCEPTED-AND-RESIDUAL-20261230-1234.md (checkpoint0413). The following supersede previously pending items only within exact audited scopes.
+
+- 0412 arbitrary repeated physical dimension g modular seed (0 orbit, strict f≠x orient, fixed f=x width shift) and constant deficit actual deletion/recovery: every comparable two-large shape, growing bounded small alphabet/product, D=o(b), no parity/aspect restriction.
+- 0413 integrated removes bounded alphabet: comparable two-large, small product W→∞ and D=o(b), all ranks except exactly one binary plus unbounded other small axis (2,a0,b,c), fixed W and skew not inferred.
+- 0418 all sufficiently large comparable (2,a,b,c) with a,b,c all positive normalized macro fractions ≥ε. True variable integer ratios, both exact critical ranks; actual strict forest and tiny-high/growing tiny-low endpoints plus fixed-binary-line amendment, finite compactness. Not slender/skew.
+- 0419 every full shape with ≥3 actual macro axes ≥ε times total projective degree; arbitrary extra dimensions/count, all ranks eventual. Also root no-base-macro reservoir synthesis: if chosen actual base has max physical degree o(base sum), audited reservoir exists by dyadic bin count, all appended widths classified.
+- 0420 comparable largest b≤c≤Cb, W_remaining→∞, no D restriction: D=o(b) prior, otherwise cubic high X/G or ≥3 macros; only excluded growth pattern (2,a0,b,c) with a0→∞, a0=o(b) in this scope. All ranks eventual. Fixed W still open in general.
+- Central fixed physical W strict favorable open aspect both adjacent criticals actual full-transverse private-batch substitution geometry independently verbally PASS at 12:42; written audit pending. Do not generalize p+q=M−1, strict θ_B>.5, λ>1, all literal graph/projection/holes margins to arbitrary aspect. Earlier fixed-W **bounded loss** accepted for broader graph gates does not imply true full rank.
+- Skew sole growth exception: near-square (2,d,n,n), d→∞, d=o(n), n/d³→∞ exact candidate and interior residue forest candidate; standalone true full rectangle complement near saturation accepted (0417). Need independent complete actual low transfers and mixed signs. Unequal c/b bounded apart from1 may fail h≤min.
+- N1 min3 W-only plus spare β exact slack subfamily candidate, not accepted until audit; general N≥2 dual-role already accepted 0410 and exact S=0 seam 0403.
+
+Remaining priorities: true fixed small core outside strict central gates; fixed rank p+q=M−2 exact packet lifting; hierarchical one-largest/skew where actual base has macro axes and high/reservoir/relative seed gates fail; lone binary+unbounded submacro; three factor residual budgets N1/high β/reciprocal seams and smaller min-axis coverage. No H3 Lean restart, no submission, no full AOP claim.
+
+## Accepted after writing
+0420 root independent comparable largest b≤c≤Cb, W_remaining→∞ theorem removes D=o(b) by actual high-gate cubic product/subsequence; same sole exception exactly one binary plus unbounded submacro, fixed W/skew remain. 0421 FINAL independent strict central fixed W true both adjacent criticals, exact private graph/transverse raw-elimination/upper adaptive slots; favorable open intervals under literal margins. No fixed W general inference. Root no-base-macro dyadic reservoir also specialist independently corroborated. New skew submacro near-square narrow cubic theorem independently reported PASS, written audit being archived.
