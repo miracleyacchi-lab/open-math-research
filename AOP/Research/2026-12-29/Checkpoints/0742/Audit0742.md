@@ -1,0 +1,5 @@
+# Root independent mathematical audit 0742
+
+PASS restricted kernel and boxwise physical extreme reserve gate. f0 equality only outside S on W′ and pivot injectivity persists small perturb; fu only actual W″ equality outside S∪K and actual κ probe equations, exact E_out and injection. True rectangular box pure labels; ≤1 nonintegral M_s t/k gives global sum floors/ceils exact. L|P factor divisors product L yields gate independent huge P. Without width gate partial only q≤PQ independence and q≥P(Q+1) span, no middle inference.
+
+PASS growing actual retained single nonbinary m≤a≤b,m→∞, x=q/S→∞=o(a). M≈x/1.25=o(a) physical A2 mains, n_i/d and q_i/S1 strict normal/irreducible gates, exact net grid and actual Hall for growing M. Ordinary inactive q_j=O(x)=o(b), K≤(1+o)d, genuine m-axis mate packing o(b) support with pure-section codim margin; actual receiver variable size B coordinate groups and true derivatives. Exact period assembly. Ordinary critical covers c/(mb)→∞ with growing x, no compact varying m or x~a/general AOP/Lean.

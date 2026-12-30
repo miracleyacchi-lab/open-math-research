@@ -1,3 +1,3 @@
-# Checkpoint 0741
+# Checkpoint 0742
 
-### 0741 — LANDMARK SINGLE fixed nonbinary m≥3 plus three growing axes, eventual all aspects; true active A2 and paired donors, exact integer/partial matrix-slot corrections. Together prior lone-binary and fixed ≥2 extras, all fixed retained factor lists. Not bounded a/varying extras or full AOP; inherited PAPER ceiling, no Lean.
+### 0742 — Sharper actual extreme reserve width via required kernel equations and physical rectangular boxes; growing retained m→∞ with growing sublinear x=q/S=o(a) true all widths via active A2 and ordinary physical donor packing. No remaining compact varying m or full AOP.
