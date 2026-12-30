@@ -1,0 +1,3 @@
+FACombo.R5.R5ActualR2072039.readNatChunk207 (P : ℕ → Prop) (lo len v : ℕ) (h : ∀ (j : Fin len), P (lo + ↑j))
+  (hl : lo ≤ v) (hr : v < lo + len) : P v
+'FACombo.R5.R5ActualR2072039.readNatChunk207' depends on axioms: [propext, Quot.sound]
