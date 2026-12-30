@@ -351,3 +351,7 @@ Any order actual coordinatewise lower independence embedding and full-rank proje
 - 0635 e8bee67614692dd7c16052103f2eb88c3da50a6c 18/18 exact; 0636
 ### 0636 — Exact jumped Pareto frontier and b8 raw custody part1
 Fixed literal floor rank frontier without intermediate b scan, exact arithmetic only. b8 true floor 14 actual GF251 minima independent replay all pass; first seven raw stored here, rest next. No fresh strict upper/Lean.
+
+- 0636 58b1855b75a0979dbf430f64e050f6285164d0be 40/40 exact; 0637
+### 0637 — (7,8,c) all c mathematical classification with inherited strict PAPER upper
+14 exact actual floor plateau minima independent GF251 replay, full raw custody 0636+0637, actual monotone 19 plateaus and exact prior gates. No whole a7 b>8 or Lean claim.
