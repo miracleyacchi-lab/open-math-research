@@ -1,0 +1,23 @@
+@RectangularH3.FBOriginalV24.rational_frame_curve_coefficients : ∀ {K : Type u_1} {I : Type u_2} {N : Type u_3}
+  {J : Type u_4} [inst : Field K] [inst_1 : Fintype N] [inst_2 : DecidableEq N] (M0 M1 M2 : Matrix N N K)
+  (F0 G : Matrix I N K) (P0 P1 P2 : Matrix N J K),
+  M0.det ≠ 0 →
+    have t := Polynomial.X;
+    have M := M0.map ⇑Polynomial.C + t • M1.map ⇑Polynomial.C + t ^ 2 • M2.map ⇑Polynomial.C;
+    have H :=
+      F0.map ⇑Polynomial.C * M0.map ⇑Polynomial.C +
+        t • (G.map ⇑Polynomial.C * M0.map ⇑Polynomial.C + F0.map ⇑Polynomial.C * M1.map ⇑Polynomial.C);
+    have P := P0.map ⇑Polynomial.C + t • P1.map ⇑Polynomial.C + t ^ 2 • P2.map ⇑Polynomial.C;
+    have den := M.det;
+    have numerator := H * M.adjugate * P;
+    ∃ num,
+      Polynomial.eval 0 den ≠ 0 ∧
+        (∀ (i : I) (j : J), Polynomial.eval 0 (num (i, j)) = Polynomial.eval 0 den * (F0 * P1 + G * P0) i j) ∧
+          ∀ (x : K),
+            Polynomial.eval x den ≠ 0 →
+              ∀ (i : I) (j : J),
+                Polynomial.eval x (numerator i j) / Polynomial.eval x den =
+                  (F0 * P0) i j + x * Polynomial.eval x (num (i, j)) / Polynomial.eval x den
+'RectangularH3.FBOriginalV24.rational_frame_curve_coefficients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
