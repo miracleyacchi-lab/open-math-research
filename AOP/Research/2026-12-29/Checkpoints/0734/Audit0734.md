@@ -1,0 +1,5 @@
+# Root independent mathematical audit 0734
+
+PASS active genuine 2D A main, m≥3, near-boundary q_i≤1.5 S_i,p_i>mb,n_i≥d. Prior weighted-normal theorem ℓ1 gives direct 2/3 true L_i when 3h≤q. Actual last β span and direct row spaces imply sum of actual maps has rank≥2/3. UFD homogeneous rank1 incoming matrix would yield reducible nonzero Q* form, impossible by fullspark proper physical projections and p_i>mb; rank2 Grassmann-map derivative zero char0 implies constant plane, contradict direct rows. Actual greedy selected fiber+one true factor derivative first, then ordinary whole A2 fibers; physical target a′, no multiple derivatives per same label or wider q. No compact whole proof yet.
+
+PASS constant-deficit variable shape actual lower for td=C, A_i+B_i=M−d, A_i,B_i≥C+1, spread≤d. Each unequal peer actual d±δ target, d per source, disjoint special markers and genuine own-active d-coordinate pure-copy/padding local rank, descending larger A projected modulo smaller δ span. Exact Δ=M variance, floor only variance<t, perfect equal shapes. No general upper/AOP or Lean.

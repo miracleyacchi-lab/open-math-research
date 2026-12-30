@@ -507,3 +507,5 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 ### 0732 — Direct actual flexible partial conversion and balanced corrections (new quantitative region pending); M−3 fewer A donors by exact physical R/C donor packets and triangular residues, saves s≤min(x,y−1), improved corner gate. No wider universal theorem.
 
 ### 0733 — Actual physical B-block unit radial same-sign ± room both adjacent criticals, exact growing-axis rays; adaptive integer window same E0,H0; all-high positive-f two-pole actual dominance removes selected group size cap under exact reserve/high-row gates. No unrestricted or numerical cutoff.
+
+### 0734 — Actual active 2D A main rank2/3 incoming lemma via true direct normal rows and irreducible forms; constant-deficit variable shape packets genuine lower/variance theorem under exact gates. No full compact or nonperfect upper.
