@@ -577,3 +577,7 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0451 f0b5ffe06f085eb687a625af70e1877483a817b7 18/18 exact; 0452 
 ### 0452 — FINAL independent mathematical PASS full compact nearhalf λ∈(1,β3), n,A≥4, actual 3-factor adjacent ranks eventually all integer widths, includes Af=K and 0<Af<K. Actual determinant-projective evaluation slot dominance and linked raw short relation incidence; no λ=1. Also independent PASS PARTIAL genuine low-q shifted grouped LH/HL strips, exact low-row second-order derivative, q<C≤2q−1,p≥C+1, not HH/full rank. Master delta1336 archived. No universal closure.
 
+
+- 0452 4421c2c4379f4fcde3d99df079e81e8b1b7bd67f 24/24 exact; 0453 
+### 0453 — FINAL independent root PASS large tiny-low exact whole slots + hybrid boundary, b/σ+sqrt(log(σ+1))=o(d), σ=o(b), actual signs; combined small linear gate all tiny-low if d/sqrt b→∞. FINAL actual arbitrary-a full compact fractional slope λ∈(1,∞), n,A≥4, via multipole spare cyclic and exact typed upper overlap; exact half/integer and low n/A remain. n3 pseudo-spare and cross-packet second-order primary-max remain candidates. C2..13 exact signed-window arithmetic diagnostic code/results only, not tangent rank or closure counts.
+
