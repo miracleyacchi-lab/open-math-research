@@ -1,0 +1,9 @@
+import FinitePostDPAutoHallOldCheck2039
+#check @RectangularH3.DotFiniteNarrow2039.autoHallOriginalGate_sound2039
+#check @RectangularH3.DotFiniteNarrow2039.autoHallOldCheck_done11612039
+#check @RectangularH3.DotFiniteNarrow2039.autoHallOldCheck_soundFA2039
+#check @RectangularH3.DotFiniteNarrow2039.autoHallOldCheck_soundFB2039
+#print axioms RectangularH3.DotFiniteNarrow2039.autoHallOriginalGate_sound2039
+#print axioms RectangularH3.DotFiniteNarrow2039.autoHallOldCheck_done11612039
+#print axioms RectangularH3.DotFiniteNarrow2039.autoHallOldCheck_soundFA2039
+#print axioms RectangularH3.DotFiniteNarrow2039.autoHallOldCheck_soundFB2039

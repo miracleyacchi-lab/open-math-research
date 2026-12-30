@@ -1,0 +1,75 @@
+{
+  "status": "SOURCE/metadata custody only, no combined ScanV/Hall import/evaluation yet. Existing F+Plan mini/Hall accepted independently, DP stages accepted independently. Original mini exact selected-name intersections with DP after-stage names empty. Local source import closure census (compiled local names, selected mini exact object), standard imports besides same selected F listed separately. Verify actual combined import during strict check.",
+  "local_lit_modules": [
+    "FBAllowedCellHall",
+    "FBAutoDone1161",
+    "FBAutoHallRows",
+    "FBBalancedRowCounts",
+    "FBEquitableVCounts",
+    "FBHallActualMiniPlan",
+    "FBHallBalancedQuota",
+    "FBHallExistingCheckPlan",
+    "FBHallExistingVerifier",
+    "FBHallFirstPlanWitness",
+    "FBHallRows",
+    "FBNatDigitEncode",
+    "FBPlanRowAttainment",
+    "FBWeightedCountQuota",
+    "FBWeightedDisjointQuota",
+    "FBWeightedRowBalance",
+    "SelectedActualPlanMini2039"
+  ],
+  "local_lit_object_count": 17,
+  "external_direct_import_names": [
+    "Lean.Elab.Tactic.Omega",
+    "Mathlib.Algebra.BigOperators.Fin",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Sigma",
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Combinatorics.Hall.Finite",
+    "Mathlib.Data.Finset.Basic",
+    "Mathlib.Data.Finset.Sigma",
+    "Mathlib.Data.Fintype.Basic",
+    "Mathlib.Data.Fintype.BigOperators",
+    "Mathlib.Data.Fintype.Prod",
+    "Mathlib.Data.Fintype.Sigma",
+    "Mathlib.Data.Fintype.Sum",
+    "Mathlib.Data.Nat.Basic",
+    "Mathlib.Data.Nat.Find",
+    "Mathlib.Logic.Equiv.Basic",
+    "Mathlib.Logic.Equiv.Fintype",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Ring",
+    "SelectedActualFiniteCore2039"
+  ],
+  "mini_names": [
+    "RectangularH3.Upper.Move.Mat",
+    "RectangularH3.Upper.Move.Plan",
+    "RectangularH3.Upper.Move.V24Integer.everyOutput",
+    "RectangularH3.Upper.Move.V24Integer.everyOutput._proof_1",
+    "RectangularH3.Upper.Move.V24Integer.everyOutput._proof_2",
+    "RectangularH3.Upper.Move.V24Integer.everyOutput._proof_3",
+    "RectangularH3.Upper.Move.V24Integer.everyOutput._simp_1",
+    "RectangularH3.Upper.Move.V24Integer.firstPlan",
+    "RectangularH3.Upper.Move.V24Integer.permute"
+  ],
+  "exact_mini_DP_intersections": [
+    {
+      "stage": "A",
+      "names": 2621,
+      "exact_mini_intersection": []
+    },
+    {
+      "stage": "B",
+      "names": 7,
+      "exact_mini_intersection": []
+    },
+    {
+      "stage": "C",
+      "names": 12,
+      "exact_mini_intersection": []
+    }
+  ],
+  "local_input_manifest_sha256": "144156a5d84d1d70a2919f3dee110165bf1b2a8a1acc94ec6bff62d48bf28124"
+}
