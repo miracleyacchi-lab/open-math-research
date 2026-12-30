@@ -1,0 +1,22 @@
+inverseSeatInj2039 : ∀ (T : Array Donor) (F : RectangularH3.FA2039S.ScalarPacketTable2039.Row) (V : InverseSeats)
+  (g : Fin F.a) (h : (Row.raw T F).Group),
+  (∀ (u : Fin ((Row.raw T F).groupSize h)), InverseSeats.read T F V g h (Row.seatNat T F g h u) = ↑u) →
+    Function.Injective (Row.seatNat T F g h)
+'RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.inverseSeatInj2039' does not depend on any axioms
+fastContribution_eq2039 : ∀ (T : Array Donor) (F : RectangularH3.FA2039S.ScalarPacketTable2039.Row) (V : InverseSeats)
+  (g : Fin F.a) (h : (Row.raw T F).Group) (s : ℕ),
+  (∀ (u : Fin ((Row.raw T F).groupSize h)), InverseSeats.read T F V g h (Row.seatNat T F g h u) = ↑u) →
+    fastContribution T F V g h s = ∑ u, if Row.seatNat T F g h u = s then 1 + (Row.raw T F).arms g h u else 0
+'RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.fastContribution_eq2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Row.fastSeats_sound : ∀ (T : Array Donor) (F : RectangularH3.FA2039S.ScalarPacketTable2039.Row) (V : InverseSeats),
+  Row.fastSeatsOK T F V → Row.directSeatsOK T F
+'RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.fastSeats_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Row.fastCheck_sound : ∀ (T : Array Donor) (F : RectangularH3.FA2039S.ScalarPacketTable2039.Row) (V : InverseSeats),
+  Row.fastCheck T F V = true → Row.valid T F
+'RectangularH3.FA2039S.ScalarPacketTable2039.DirectTable.Row.fastCheck_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
