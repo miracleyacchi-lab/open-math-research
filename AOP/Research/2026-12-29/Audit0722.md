@@ -1,0 +1,7 @@
+# Root independent mathematical audit 0722
+
+PASS LANDMARK fixed two genuine binaries + three growing a≤b≤c, eventual all aspects, under inherited exact prior wide band / PAPER upper and unbalanced law. Compact sequence λ0 actual W0=4 packing; noninteger strict true main capacities and prior 3-main strip; exact q=2S−1 paired donor when ell=1; moving above exact grid/pair, below integer actual k mains and signed net, paired D=s−t, t≥1 true cap per slot min((σ−h)/h,Dtd/h) under binding Δ<−h, t0 h≤2 shifted ordinary labels and genuine opposite binary B-arm independence. All physical donor routing, true last slots, exact period assembly. Negative net lower preserved. Combined product≥6 result: all FIXED ≥2 extra factor lists with three growing axes, any aspect. Single fixed extra, varying extras/all AOP unresolved. No Lean.
+
+PASS v=0 standalone LL finite wider upper under existing high-only partition/K1 or H0 gates. Fixed true standalone source x and fixed J0 arm preimages persist for all z, own deliberately missing high rows repaired by dedicated complete surplus external cycles once, no recursive closure. FREE main s with hidden dim t≥1, m0 vacuous.
+
+PASS actual arbitrary-order mixed all-q Hamming transfer retaining one distinguished physical B factor: external pure across all other factors, coordinate words exact; all q under A0≤0 or k|A0; nondivisible partial bands only. Integer n k automatic, fractional exact congruence. No unsupported mixed sign/full AOP.

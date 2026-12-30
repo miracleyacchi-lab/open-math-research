@@ -621,3 +621,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0720 7d7391b4d9d026c8cf953d0e9895f6fa1dcdffa3 20/20 exact; 0721
 ### 0721 — LANDMARK higher intrinsic both adjacent signs including perfect and tiny/no rounding room, all 2≤j≤d−2,s≤d/8,d≥40,a≥162. True flexible triangular partial residues and exact modular flow; j=2 distinct reserve and balanced two-high proof. No j=1/l=1 or larger s/full AOP.
+
+- 0721 16b8cf1a9ea08c593dd2d33ddeaf23a93bd1eb27 20/20 exact; 0722
+### 0722 — LANDMARK all eventual aspects for two genuine fixed binary factors and three growing axes, hence ALL fixed ≥2 extra factor lists; exact paired donors and moving compact integer endpoints, inherited PAPER upper and true unbalanced law. v=0 finite wider upper under prior gates via standalone LL external repair; genuine arbitrary-order mixed all-q physical B transfer under exact congruence/saturation. Single extra/varying extras, full AOP/Lean remain.
