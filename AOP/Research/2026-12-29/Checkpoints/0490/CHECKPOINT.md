@@ -1,0 +1,3 @@
+# Checkpoint 0490
+
+### 0490 — FINAL actual adaptive membership shared C-cycle theorem removes ALL residue/congruence and padding restrictions under scoped A≤(1−η)L, fixed compact strict noninteger low-degree q≥2,q<C,p≥C+1,p+q=M−1, positive linear E_ord and prior actual graph/detector hypotheses. Both critical ranks. Exact two-band eligible projection + fresh-column concavity, rounded membership and saturation, actual cycles and paired stationary controls independently audited. Root uniform capacity p≤3q applies with physical gates; interim padding/clarification archived as superseded narrower method. A≥L, integer seams, q1, core growth remain. No universal AOP or Lean proof.
