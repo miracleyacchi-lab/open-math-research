@@ -468,3 +468,6 @@ FINAL independent full exact all-rank classification for sorted full shapes with
 
 ### 0386
 Min3 true literal-coupled periodic residual spacing source (G≥ℓ1,R'≤D0 and exact pure budget) independently reported PASS, written audit pending. Tight frame all literal and W right modes combined, actual common β and pole freedom, not all nonperiodic integer lattice. Four dual matched-low pivot residual exterior span candidate, actual one-sided reserve/Rado gates, pending audit. No universal AOP or H3 restart.
+
+### 0387
+FINAL independent min3 actual ALL literal + W rank in periodic spacing subfamily, G=gcd(R,s*)≥ℓ1, R'=R/G≤D0 and actual pure-channel budget z≥m(ℓ1+k0+R'), both nested Schur signs. Tight frame with physical DFT modes and independent actual left forms. Original integer-spacing case also audited. This is true tangent rank, not only unrestricted model; nonperiodic/gcd-small and other min3 regimes remain. H3 paused.
