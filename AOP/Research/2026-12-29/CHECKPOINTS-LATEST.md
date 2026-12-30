@@ -259,3 +259,7 @@ q=2S+s,0<s=o(S) all gcd, chosen genuine a>=3, retained W0→∞ Y0>=2 factors,D=
 - 0612 1d5ecee51c280b8a38e25929b19efa4db032760e 18/18 exact; 0613
 ### 0613 — Two additional C2 actual upper affine families
 W=(2,2,2), GF7 rank672/672 det5 and rank528/528 of 532 columns det4, independent replay. 0602 actual arbitrary seed append proves both infinite compatible width rays. Broader ceiling-sum C row-only theorem still pending. No Lean.
+
+- 0613 0c1e485c0bde6477820b3b3e81627fa255b63c64 28/28 exact; 0614
+### 0614 — Narrow high-degree ceiling-C upper and exact global split arithmetic
+Max-one zero deficit row-only upper with actual LL capacity, C2 exceptions 0613. Arbitrary-width mixed integer extension with exterior radials, exact same-sign global DP, uniform reduced rational densities and arithmetic Farey gap (not defect). Adjacent criticals not all covered, mixed-sign transfer remains. No Lean.
