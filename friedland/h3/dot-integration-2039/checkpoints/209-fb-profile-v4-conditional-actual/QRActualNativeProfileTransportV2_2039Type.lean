@@ -1,0 +1,3 @@
+import QRActualNativeProfileTransportV2_2039
+#check @RectangularH3.PaperPencil.qrNativeProfileOfOrbit2039
+#print axioms RectangularH3.PaperPencil.qrNativeProfileOfOrbit2039
