@@ -1,0 +1,64 @@
+@OwnerPacketPartition2039.selectedEquiv_inr : ∀ {m d : ℕ} {G : Type u_1} (D : OwnerPacketPartition2039 m d G) {k : ℕ}
+  (count : k + d = m) (g : G) (u : Fin (D.k g + D.q g)) (w : Fin d),
+  (D.selectedEquiv count g u) (Sum.inr w) = (D.chosen g u) w
+'RectangularH3.FA2039S.OwnerPacketPartition2039.selectedEquiv_inr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OwnerPacketPartition2039.evalRecipeWithin : ∀ {m d : ℕ} {G : Type u_1} (D : OwnerPacketPartition2039 m d G) {k : ℕ}
+  (count : k + d = m) (g : G) (u : Fin (D.k g + D.q g)) (z : Unit ⊕ Fin d),
+  RecipeWithin2039 (D.packetSet g) (evalRecipe2039 (D.mark g u) (D.selectedEquiv count g u) (D.kind g u) (D.mask g u) z)
+'RectangularH3.FA2039S.OwnerPacketPartition2039.evalRecipeWithin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OwnerPacketPartition2039.evalRecipePrivatePivots : ∀ {m d : ℕ} {G : Type u_1} (D : OwnerPacketPartition2039 m d G)
+  {k : ℕ} (count : k + d = m) (g : G) (u : Fin (D.k g + D.q g)),
+  Function.Injective fun z =>
+    (evalRecipe2039 (D.mark g u) (D.selectedEquiv count g u) (D.kind g u) (D.mask g u) z).pivot
+'RectangularH3.FA2039S.OwnerPacketPartition2039.evalRecipePrivatePivots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OwnerPacketPartition2039.evalRecipeTrueCompatibility : ∀ {m d : ℕ} {G : Type u_1} (D : OwnerPacketPartition2039 m d G)
+  {k : ℕ} (count : k + d = m) (g : G) (u : Fin (D.k g + D.q g)) (x y : Unit ⊕ Fin d),
+  (evalRecipe2039 (D.mark g u) (D.selectedEquiv count g u) (D.kind g u) (D.mask g u) x).compatible
+    (evalRecipe2039 (D.mark g u) (D.selectedEquiv count g u) (D.kind g u) (D.mask g u) y).pivot
+'RectangularH3.FA2039S.OwnerPacketPartition2039.evalRecipeTrueCompatibility' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OwnerPacketPartition2039.mark_inj : ∀ {m d : ℕ} {G : Type u_1} (D : OwnerPacketPartition2039 m d G) (g : G),
+  Function.Injective (D.mark g)
+'RectangularH3.FA2039S.OwnerPacketPartition2039.mark_inj' depends on axioms: [propext, Quot.sound]
+@OwnerPacketPartition2039.packetDisjoint : ∀ {m d : ℕ} {G : Type u_1} (D : OwnerPacketPartition2039 m d G) {g h : G},
+  g ≠ h → Disjoint (D.packetSet g) (D.packetSet h)
+'RectangularH3.FA2039S.OwnerPacketPartition2039.packetDisjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OwnerPacketPartition2039.localPick_inj : ∀ {m d : ℕ} {G : Type u_1} (D : OwnerPacketPartition2039 m d G) (g : G)
+  (u : Fin (D.k g + D.q g)), Function.Injective (D.localPick g u)
+'RectangularH3.FA2039S.OwnerPacketPartition2039.localPick_inj' depends on axioms: [propext, Quot.sound]
+@OwnerPacketPartition2039.localPick_ne : ∀ {m d : ℕ} {G : Type u_1} (D : OwnerPacketPartition2039 m d G) (g : G)
+  (u : Fin (D.k g + D.q g)) (w : Fin d), D.localPick g u w ≠ u
+'RectangularH3.FA2039S.OwnerPacketPartition2039.localPick_ne' depends on axioms: [propext, Quot.sound]
+@OwnerPacketPartition2039.chosen_ne : ∀ {m d : ℕ} {G : Type u_1} (D : OwnerPacketPartition2039 m d G) (g : G)
+  (u : Fin (D.k g + D.q g)) (w : Fin d), D.mark g u ≠ (D.chosen g u) w
+'RectangularH3.FA2039S.OwnerPacketPartition2039.chosen_ne' depends on axioms: [propext, Quot.sound]
+@OwnerPacketPartition2039.chosenWithin : ∀ {m d : ℕ} {G : Type u_1} (D : OwnerPacketPartition2039 m d G) (g : G)
+  (u : Fin (D.k g + D.q g)) (w : Fin d), (D.chosen g u) w ∈ D.packetSet g
+'RectangularH3.FA2039S.OwnerPacketPartition2039.chosenWithin' depends on axioms: [propext, Quot.sound]
+@OwnerPacketPartition2039.selectedEquiv_disjoint : ∀ {m d : ℕ} {G : Type u_1} (D : OwnerPacketPartition2039 m d G)
+  {k : ℕ} (count : k + d = m) (g : G) (u : Fin (D.k g + D.q g)) (x : Fin k) (w : Fin d),
+  (D.selectedEquiv count g u) (Sum.inl x) ≠ (D.chosen g u) w
+'RectangularH3.FA2039S.OwnerPacketPartition2039.selectedEquiv_disjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OwnerPacketPartition2039.evalMaskFalse : ∀ {m d : ℕ} {G : Type u_1} (D : OwnerPacketPartition2039 m d G) (g : G)
+  (u : Fin (D.k g + D.q g)), D.mask g u (D.mark g u) = false
+'RectangularH3.FA2039S.OwnerPacketPartition2039.evalMaskFalse' depends on axioms: [propext, Quot.sound]
+@OwnerPacketPartition2039.selectedMaskTrue : ∀ {m d : ℕ} {G : Type u_1} (D : OwnerPacketPartition2039 m d G) {k : ℕ}
+  (count : k + d = m) (g : G) (u : Fin (D.k g + D.q g)) (w : Fin d),
+  D.kind g u w = true → D.mask g u ((D.selectedEquiv count g u) (Sum.inr w)) = true
+'RectangularH3.FA2039S.OwnerPacketPartition2039.selectedMaskTrue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OwnerPacketPartition2039.maskWithin : ∀ {m d : ℕ} {G : Type u_1} (D : OwnerPacketPartition2039 m d G) (g : G)
+  (u : Fin (D.k g + D.q g)) (x : Fin m), D.mask g u x = true → x ∈ D.packetSet g
+'RectangularH3.FA2039S.OwnerPacketPartition2039.maskWithin' depends on axioms: [propext, Quot.sound]

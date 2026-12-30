@@ -1,0 +1,30 @@
+import FAV24SymbolicPacketPartition2039
+open RectangularH3.FA2039S
+#check @OwnerPacketPartition2039.selectedEquiv_inr
+#print axioms OwnerPacketPartition2039.selectedEquiv_inr
+#check @OwnerPacketPartition2039.evalRecipeWithin
+#print axioms OwnerPacketPartition2039.evalRecipeWithin
+#check @OwnerPacketPartition2039.evalRecipePrivatePivots
+#print axioms OwnerPacketPartition2039.evalRecipePrivatePivots
+#check @OwnerPacketPartition2039.evalRecipeTrueCompatibility
+#print axioms OwnerPacketPartition2039.evalRecipeTrueCompatibility
+#check @OwnerPacketPartition2039.mark_inj
+#print axioms OwnerPacketPartition2039.mark_inj
+#check @OwnerPacketPartition2039.packetDisjoint
+#print axioms OwnerPacketPartition2039.packetDisjoint
+#check @OwnerPacketPartition2039.localPick_inj
+#print axioms OwnerPacketPartition2039.localPick_inj
+#check @OwnerPacketPartition2039.localPick_ne
+#print axioms OwnerPacketPartition2039.localPick_ne
+#check @OwnerPacketPartition2039.chosen_ne
+#print axioms OwnerPacketPartition2039.chosen_ne
+#check @OwnerPacketPartition2039.chosenWithin
+#print axioms OwnerPacketPartition2039.chosenWithin
+#check @OwnerPacketPartition2039.selectedEquiv_disjoint
+#print axioms OwnerPacketPartition2039.selectedEquiv_disjoint
+#check @OwnerPacketPartition2039.evalMaskFalse
+#print axioms OwnerPacketPartition2039.evalMaskFalse
+#check @OwnerPacketPartition2039.selectedMaskTrue
+#print axioms OwnerPacketPartition2039.selectedMaskTrue
+#check @OwnerPacketPartition2039.maskWithin
+#print axioms OwnerPacketPartition2039.maskWithin

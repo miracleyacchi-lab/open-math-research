@@ -1,0 +1,54 @@
+FAV24SymbolicChartData2039.lean:72:45: error: unsolved goals
+a b r : ℕ
+D : OwnerSystem2039 a b r
+i : Fin a
+g : Fin (D.ng i)
+u : Fin (D.groupSize ⟨i, g⟩)
+⊢ ⟨⟨(D.labels.symm (D.labels ⟨i, (D.partitions i).coords ⟨g, u⟩⟩)).fst,
+        ((D.partitions (D.labels.symm (D.labels ⟨i, (D.partitions i).coords ⟨g, u⟩⟩)).fst).coords.symm
+            (D.labels.symm (D.labels ⟨i, (D.partitions i).coords ⟨g, u⟩⟩)).snd).fst⟩,
+      ((D.partitions (D.labels.symm (D.labels ⟨i, (D.partitions i).coords ⟨g, u⟩⟩)).fst).coords.symm
+          (D.labels.symm (D.labels ⟨i, (D.partitions i).coords ⟨g, u⟩⟩)).snd).snd⟩ =
+    ⟨⟨i, g⟩, u⟩
+FAV24SymbolicChartData2039.lean:107:31: error: Application type mismatch: The argument
+  D.localPos x
+has type
+  Fin (D.localK x + D.localQ x)
+but is expected to have type
+  Fin (?m.79 (D.group x))
+in the application
+  sigma_pos_cast2039 h (D.localPos x)
+FAV24SymbolicChartData2039.lean:232:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ((D.partitions (D.owner p.fst)).selectedEquiv ⋯ ?m.267 ?m.268) (Sum.inr w)
+in the target expression
+  D.basis p i = D.mark (D.owner p.fst) ((D.sourceEquiv p.fst) (Sum.inr w))
+
+a b r : ℕ
+D : OwnerSystem2039 a b r
+p : D.Transfer
+q : D.Pair
+sameGroup : D.group (D.l q) = D.group p.fst
+j : Fin (D.localK p.fst + D.localQ p.fst)
+i : Fin b
+hi : D.src p i = true
+h : q = D.qs p i
+w : Fin (D.d (D.owner p.fst))
+hj :
+  D.groupMark (D.owner p.fst) (D.groupPos p.fst).fst
+      ((D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.groupPos p.fst).snd w) =
+    D.basis p i
+eq : j = (D.partitions (D.owner p.fst)).localPick (D.groupPos p.fst).fst (D.groupPos p.fst).snd w
+⊢ D.basis p i = D.mark (D.owner p.fst) ((D.sourceEquiv p.fst) (Sum.inr w))
+'RectangularH3.FA2039S.OwnerSystem2039.supportSameGroup' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FA2039S.OwnerSystem2039.group_mark' depends on axioms: [sorryAx, Quot.sound]
+'RectangularH3.FA2039S.OwnerSystem2039.localPos_mark_val' depends on axioms: [sorryAx, Quot.sound]
+'RectangularH3.FA2039S.OwnerSystem2039.sameGroup_position' depends on axioms: [sorryAx, Quot.sound]
+'RectangularH3.FA2039S.OwnerSystem2039.sourceSame' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FA2039S.OwnerSystem2039.sourceNotEval' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FA2039S.OwnerSystem2039.sourceEquiv_selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.OwnerSystem2039.complementSame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.OwnerSystem2039.complementNext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.OwnerSystem2039.complementNotSelected' depends on axioms: [propext, Classical.choice, Quot.sound]
