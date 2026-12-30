@@ -1,0 +1,10 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M3350 -DwarningAsError=true -Ddebug.skipKernelTC=false -o CheckR5Packedr192_owner001Projected2039.olean CheckR5Packedr192_owner001Projected2039.lean
+FACombo.R5.R5Packedr192_owner001Projected2039.data_valid : FACombo.R5.R5Packedr192_owner001Projected2039.data.valid 32
+  81 162 1009
+FACombo.R5.R5Packedr192_owner001Projected2039.data_sound : FACombo.R5.R5Packedr192_owner001Projected2039.data.L 32 162
+      1009 *
+    FACombo.R5.R5Packedr192_owner001Projected2039.data.R 81 162 1009 =
+  FACombo.R5.R5Packedr192_owner001Projected2039.data.result 32 81 1009
+'FACombo.R5.R5Packedr192_owner001Projected2039.data_valid' depends on axioms: [propext, Quot.sound]
+'FACombo.R5.R5Packedr192_owner001Projected2039.data_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=0 elapsed_s=1.809 peak_rss_kib=2270692 proc_sample_kib=2255424 rusage_peak_kib=2270692 user_s=1.106 system_s=0.537
