@@ -649,3 +649,7 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0469 040d9b8762b3ef0392b519fab2f3f5a83b28332a 22/22 exact; 0470 
 ### 0470 — FINAL independent root PASS σ=1 k2 actual paired marker coupled physical coker and one true mixed radial, with generic physical core sections/growing reserve; all fixed k≥2 exact q=kS+1, Y≥2,W→∞,D=o(b), fixed p all appended widths. FINAL intermediate weighted balanced-B scale e=o(d²),e≥ε0d,liminf b/d²>0 removes ed=o(b). Combined independently accepted endpoints, ALL material tiny-low e=o(b) if d³/b→∞, exact adjacent signs. No larger positive residue or ultraslow arbitrary aspect.
 
+
+- 0470 ad44086891247806300a9c46b71cca4b8d8d1441 20/20 exact; 0471 
+### 0471 — FINAL all C6 normalized density seams exact all t≥L: 254 dimension pairs, 508 signs, 492 whole and 16 private partial arithmetic certificates (not tangent rank scan); root checker and independent signed inequalities/Hall replay all, D≥6. FINAL nested partial conditional structural theorem, even-only constructive arithmetic sufficient gate, fixed core append induction with exact divisible slopes and strict true base L/partition gates; no universal feasibility or arbitrary C/D<C. No official submission.
+
