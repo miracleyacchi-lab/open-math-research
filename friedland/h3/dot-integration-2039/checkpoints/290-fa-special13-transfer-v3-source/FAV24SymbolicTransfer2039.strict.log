@@ -1,0 +1,62 @@
+FAV24SymbolicTransfer2039.lean:104:27: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  s ≥ 0
+  p ≥ 0
+  o ≥ 0
+  n ≥ 0
+  n - o - p ≤ -1
+  n - p ≥ 0
+  n - p - s ≤ -1
+  m ≥ 0
+  h ≥ 0
+  h - m ≥ 1
+  f ≥ 0
+  e ≥ 0
+  c ≥ 0
+  c - e ≥ 1
+  c - e + f ≥ 1
+where
+ c := ↑(D.localK (D.mark (D.owner u) z))
+ e := ↑↑(D.localPos (D.mark (D.owner u) z))
+ f := ↑(D.localQ (D.mark (D.owner u) z))
+ h := ↑r
+ m := ↑↑(D.groupMark i g j)
+ n := ↑↑j'
+ o := ↑(D.localQ (D.mark i z))
+ p := ↑((D.partitions i).k g)
+ s := ↑((D.partitions i).q g)
+FAV24SymbolicTransfer2039.lean:120:17: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  w ≥ 0
+  t ≥ 0
+  s ≥ 0
+  s - t ≥ 0
+  s - t - w ≤ -1
+  p ≥ 0
+  o ≥ 0
+  n ≥ 0
+  m ≥ 0
+  m - n - p ≤ -1
+  m - o ≤ -1
+  m - p ≤ -1
+  h ≥ 0
+  f ≥ 0
+  f - h ≤ -1
+  e ≥ 0
+  c ≥ 0
+  c - e ≤ -1
+where
+ c := ↑↑z
+ e := ↑(D.M (D.owner u))
+ f := ↑↑(D.mark i z)
+ h := ↑r
+ m := ↑↑v
+ n := ↑(D.localQ (D.mark i z))
+ o := ↑(D.localK u)
+ p := ↑((D.partitions i).k g)
+ s := ↑↑(D.localPos (D.mark (D.owner u) z))
+ t := ↑(D.localK (D.mark (D.owner u) z))
+ w := ↑(D.localQ (D.mark (D.owner u) z))
+'RectangularH3.FA2039S.OwnerSystem2039.globalMain_iff_ownerMain' depends on axioms: [propext, sorryAx, Quot.sound]
+'RectangularH3.FA2039S.OwnerSystem2039.maskOwner' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.OwnerSystem2039.transferPlan' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
