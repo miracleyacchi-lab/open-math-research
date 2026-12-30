@@ -1,3 +1,3 @@
-# Checkpoint 0460
+# Checkpoint 0461
 
-### 0460 — FINAL independent root PASS shared cube H0 with s distinct H_t actual owners, extends fixed κ=s to every fixed 1≤s<k, q=kS−s, actual Y≥2,W→∞,D=o(b), all appended widths at fixed p. Actual two physical core designs, true direct tangent, distinct owner scalars per relation, full intrinsic exterior gluing. No s≥k/varying s/k, no arbitrary residue. Master delta1352 preserved. Intermediate tiny-low divisibility and partial mixed-group signed windows candidates remain unaudited.
+### 0461 — independent root PASS PARTIAL ordinary low-degree HH cross-elimination by genuine base-point-free nodal polynomial pencil, q<C≤2q−2,p≥C+1, actual all-order stationary-cycle and ordinary HH graph hypotheses. Local q direct vectors kill missing successor D rows exactly while D successor targets new. Global exceptional vertical, quotas, graph connectivity, full HH/critical remain open. Four partial-group allocation candidate has real baseline dummy-motion forbidden supports, explicitly not accepted.
