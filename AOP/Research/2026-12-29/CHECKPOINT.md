@@ -1,4 +1,4 @@
-# Checkpoint 0395
+# Checkpoint 0396
 
-### 0395
-FINAL independent true min3 all-target literal programming via rotating triangular pole and exact coprime nonperiodic mixed rank (actual interspersed local arcs, finite target/bin/left budgets). General-G addendum candidate under audit. Two comparable large + sufficiently large fixed seed + distinct small nonbinary chosen last theorem source candidate, true lower recursion and partition gates; four tiny-high canonical shared radix forest boundary candidate. No arbitrary formats global. H3 paused.
+### 0396
+FINAL independent true min3 all-G nonperiodic mixed rank removes gcd gates without extra poles, modewise torus active determinant and actual all-row target/bin programming. Applies both signs under exact prior dimensions, target rotation degree, left response and pole budgets, not general min3 all. Large-seed two binary actual four-cell uniform lower recursion corollary candidate. H3 paused.

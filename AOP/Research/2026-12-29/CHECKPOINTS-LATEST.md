@@ -449,3 +449,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0393 9e6ccf0d5071189cdc60f98a4d78ec43535df936 16/16 exact after README/CHECKPOINT propagation re-read; 0394 general-G min3 no extra poles candidate.
 
 - 0394 41c5747768503bb3126eb97f6eb9d7e1a1a546d8 14/14 exact; 0395 FINAL independent target programming/coprime physical rank and new alternate small last source.
+
+- 0395 ce45ccb5f1cc4e54f0911755810adc527f3dce58 18/18 exact; 0396 FINAL min3 general gcd same poles independent actual rank.
