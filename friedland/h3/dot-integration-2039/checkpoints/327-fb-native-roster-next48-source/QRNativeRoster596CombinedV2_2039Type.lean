@@ -1,0 +1,3 @@
+import QRNativeRoster596CombinedV2_2039
+#check @FAHall2039.qrNativeRoster596AllOK2039
+#print axioms FAHall2039.qrNativeRoster596AllOK2039
