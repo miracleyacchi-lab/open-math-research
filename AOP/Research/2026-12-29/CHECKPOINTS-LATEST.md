@@ -534,3 +534,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0691 a44a3b7dcac66e4b97d49022cb6487f9ee5f02c3 20/20 exact; 0692
 ### 0692 — Actual new strict rectangular shape (7,100,320) lower floor527 via exact physical source gates and independent integer flow, all ranks with inherited PAPER ceiling; extra radial movement mechanism partial only. No all a7 or global B.
+
+- 0692 703317cd77ad68e101b45caabe1bb732e8e4291e 24/24 exact; 0693
+### 0693 — Much smaller actual strict/protected corner grid via joint row-block γ minors, exact fixed p=d(B0+1) at/after first intrinsic boundary by exclusive cycle. No extreme/next-layer nonmultiple or global AOP.
