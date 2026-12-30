@@ -1,0 +1,4 @@
+import QRFixedKey14CompactInverseFinalV3_2039
+open RectangularH3.FAOriginalQR2039.FixedKey14Packed
+#check @inverseOriginal
+#print axioms inverseOriginal
