@@ -1,0 +1,12 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o QRFastPackedReadsV1_2039Type.olean QRFastPackedReadsV1_2039Type.lean
+@spread_read2039 : ∀ {B0 B1 n raw big : ℕ},
+  0 < B0 →
+    B0 ≤ B1 → big < B1 ^ n → spreadDigits B0 B1 n raw = big → ∀ (j : Fin n), radixDigit B1 big j = radixDigit B0 raw j
+'RectangularH3.FBOriginalV24.spread_read2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+@residue_read2039 : ∀ {B0 B1 p n big small : ℕ},
+  0 < p →
+    p ≤ B1 →
+      small < B1 ^ n →
+        residueSpread2039 B0 B1 p n big = small → ∀ (j : Fin n), radixDigit B0 big j % p = radixDigit B1 small j
+'RectangularH3.FBOriginalV24.residue_read2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=0 elapsed_s=2.004 peak_rss_kib=2286684 proc_sample_kib=2273204 rusage_peak_kib=2286684 user_s=1.302 system_s=0.610
