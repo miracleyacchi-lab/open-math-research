@@ -1,0 +1,3 @@
+import FBV4DistinctPair1OriginalFinalV4_2039
+#check RectangularH3.FBOriginalV24.v4_local_pair1_distinct_structural2039
+#print axioms RectangularH3.FBOriginalV24.v4_local_pair1_distinct_structural2039
