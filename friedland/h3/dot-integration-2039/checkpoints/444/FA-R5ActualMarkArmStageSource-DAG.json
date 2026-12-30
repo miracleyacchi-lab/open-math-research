@@ -1,0 +1,52 @@
+{
+  "status": "SOURCE ONLY. Original actual FACombo systematic route. Exact active and excluded mark construction, actual shared/pivot/kernel and dedicated row mixture RREF read, generic actual Cell index (no fake Fin W0), local stage read with true original block/column labels and global Part connector. No data extraction, product verification in Lean or rank.",
+  "modules": [
+    {
+      "module": "FAR5ActualMarkData2039",
+      "SHA": "b0b0f74ff596d95d19cbc1d08b6d434d9ae72bd09175443ed1fa22e8418acfa3",
+      "imports": [
+        "import FAR5OriginalSystematicPartV22039"
+      ]
+    },
+    {
+      "module": "FAR5LiteralBlockIndicesV22039",
+      "SHA": "40e19c9db785b6c11c4638c800da844b368ffcb6d49a007276b8eeae6f3fca42",
+      "imports": [
+        "import FAR5ReducedCoupling2039",
+        "import FAR5BandedStageAssembly2039",
+        "import Lean.Elab.Tactic.Omega"
+      ]
+    },
+    {
+      "module": "FAR5RestrictedArmAndStageProductsV22039",
+      "SHA": "bd6b24274b0f8af435f344a46740585f0d60faa02b8be1b894f3b4f90a89e6be",
+      "imports": [
+        "import FAR5DedicatedRowMix2039",
+        "import FAR5LiteralBlockIndicesV22039"
+      ]
+    },
+    {
+      "module": "FAR5ActualBandedPart2039",
+      "SHA": "1f34db790778d7b01e2b9db7ccf6b9f33c35b2514a20d6b217acb812c62be6e4",
+      "imports": [
+        "import FAR5RestrictedArmAndStageProductsV22039",
+        "import FAR5ActualMarkData2039"
+      ]
+    },
+    {
+      "module": "FAR5ActualArmTableData2039",
+      "SHA": "7809eb15bfdb379e97f4dfe848c3520661527897283f677510bdec6bcec8aa99",
+      "imports": [
+        "import FAR5RestrictedArmAndStageProductsV22039",
+        "import FAR5ActualRREFRead2039"
+      ]
+    },
+    {
+      "module": "FAR5ActualStageTableRead2039",
+      "SHA": "954460c80b8e4435d882d5a6f0a600dc89fd94407f8c011788c2e178f363afce",
+      "imports": [
+        "import FAR5ActualArmTableData2039"
+      ]
+    }
+  ]
+}
