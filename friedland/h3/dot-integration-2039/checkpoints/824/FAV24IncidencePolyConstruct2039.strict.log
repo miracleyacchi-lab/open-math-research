@@ -1,0 +1,14 @@
+FAV24IncidencePolyConstruct2039.lean:35:22: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (incLocalAR ?P ?Y ?i ?j).map ⇑?f
+in the target expression
+  ((eval u).mapMatrix (incLocalAR P incPolyY i j)).det = (incLocalA P (incYEval u) i j).det
+
+a b c r : ℕ
+P : IncPlan a b r
+u : IncVar b c r → ℂ
+i : Fin a
+j : Fin (P.M i)
+⊢ ((eval u).mapMatrix (incLocalAR P incPolyY i j)).det = (incLocalA P (incYEval u) i j).det
+'RectangularH3.FA2039S.incPolyReadT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.incPolyReadDet' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.grid_of_incidence_local' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
