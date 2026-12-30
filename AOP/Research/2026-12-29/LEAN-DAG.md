@@ -136,3 +136,6 @@ Actual n1 degree-zero all fixed negative opposite offsets fills earlier gap, com
 
 ### 0582 — complete lone-binary min162 classification with unbalanced defects; S0 arbitrary partial lower
 All sorted (2,a,b,c),162≤a≤b≤c, balanced actual expected ranks and explicit unbalanced flattening defects, mandatory corrigendum. Actual low conormal incidence, selective collision and overfull high basis, η2 repair, exact 0250 terminal. Separate S0 arbitrary partial LL local HH square elimination closes high-degree lower C≥3; C2 literal congruence addendum pending. No universal AOP or Lean.
+
+### 0583 — finite min3 gates, near-square half floor and actual affine P2 extension
+Expanded exact cubic reserve/direct normal gates (arithmetic 94 inventory candidate explicitly not yet audited complete). Odd min≥7 fixed long gap q≥1 both parities true floor, separate upper prior. Actual degree2 m=2C lower any l satisfying literal graph capacity. Binary combined F no-divisor≥4 partial only. No universal AOP or Lean.
