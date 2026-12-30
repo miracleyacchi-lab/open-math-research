@@ -1,0 +1,14 @@
+@FACombo.R5.RestrictedRadialChart.outsideZero : ∀ {K : Type u_1} [inst : Field K] {a b r n0 W0 out e : ℕ}
+  {X : Fin r → Fin a → K} {Y : Fin r → Fin b → K} (C : FACombo.R5.RestrictedRadialChart X Y)
+  (f : FACombo.R5.Cell a b → K),
+  (FACombo.R5.radialRows X Y).mulVec f = 0 → ∀ (j : Fin out), f (C.cellSplit (Sum.inr j)) = 0
+'FACombo.R5.RestrictedRadialChart.outsideZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FACombo.R5.RestrictedRadialChart.activeZero : ∀ {K : Type u_1} [inst : Field K] {a b r n0 W0 out e : ℕ}
+  {X : Fin r → Fin a → K} {Y : Fin r → Fin b → K} (C : FACombo.R5.RestrictedRadialChart X Y)
+  (f : FACombo.R5.Cell a b → K),
+  (FACombo.R5.radialRows X Y).mulVec f = 0 → (C.activeRows.mulVec fun i => f (C.cellSplit (Sum.inl i))) = 0
+'FACombo.R5.RestrictedRadialChart.activeZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FACombo.R5.RestrictedRadialChart.cover : ∀ {K : Type u_1} [inst : Field K] {a b r n0 W0 out e : ℕ}
+  {X : Fin r → Fin a → K} {Y : Fin r → Fin b → K} (C : FACombo.R5.RestrictedRadialChart X Y)
+  (f : FACombo.R5.Cell a b → K), (FACombo.R5.radialRows X Y).mulVec f = 0 → ∃ w, C.F.mulVec w = f
+'FACombo.R5.RestrictedRadialChart.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
