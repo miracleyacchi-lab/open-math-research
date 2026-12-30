@@ -1,0 +1,44 @@
+{
+  "status": "ACTUAL ACCEPTED exact modular ScanV eq phase strict/K/type/allowed axioms, no width closure or true count",
+  "accepted_manifest_sha256": "218b53264a89ccdcdf3cb723268da36127d6c87277ce40c0b2a3ce734f7aeb9f",
+  "objects": {
+    "FinitePostDPScanVNumeric2039": "f236b2e1282c9d53973200bca3c0131cfbb5d586ea911b1c46a22913e305689a",
+    "FinitePostDPScanVEquality2039": "045c52d0f26bbd72d0f6f0a1da65fe6bebc61b91875d9282e5ffc3de0115212d",
+    "FinitePostDPScanVEqualityTypeAudit2039": "322d3d5c083f8f1135fef3d5625545dffa47373773198d9b3072b6a7e22dcaa0"
+  },
+  "measurements": {
+    "FinitePostDPScanVNumeric2039": {
+      "strict": {
+        "s": 1.003,
+        "peak_kib": 817100
+      },
+      "K": {
+        "s": 3.219,
+        "peak_kib": 724408
+      }
+    },
+    "FinitePostDPScanVEquality2039": {
+      "strict": {
+        "s": 3.825,
+        "peak_kib": 3506544
+      },
+      "K": {
+        "s": 4.637,
+        "peak_kib": 3095440
+      }
+    },
+    "FinitePostDPScanVEqualityTypeAudit2039": {
+      "strict": {
+        "s": 2.808,
+        "peak_kib": 3485956
+      },
+      "K": {
+        "s": 4.64,
+        "peak_kib": 3095548
+      }
+    }
+  },
+  "source_parent_sha256": "c4298dedcf6d11d79eaf95fd8a5f6848d8d07c81ad02a95fb0b3ee9baeb778d2",
+  "scope": "Five original helper semantic equalities + literal high endpoint deficit exact equality, no old positive row or Hall transport yet. FormerBank can consume exact original ScanV equality.",
+  "restore": "Verify archive manifest and accepted phase manifest; restore accepted/ into actual phase workdir. Prior exact dependencies via accepted-parents.relative.sha256 and source manifests. Do not replay accepted stages merely for custody."
+}
