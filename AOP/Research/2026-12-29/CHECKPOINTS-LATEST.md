@@ -677,3 +677,7 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0476 5fef685cf65819b1ab06920d72e59f7aada6e3cb 28/28 exact; 0477 
 ### 0477 — FINAL independent root PASS ALL normalized C5 fixed physical core profiles eventually: 96 pairs/192 signs, 182 whole-window,2 private partial,8 symbolic upper chain (6 direct and 2 one-sided extra repair). True asymmetric slab maximal rank, actual cross special and repair directions, exact opposite baseline alignment, LL source compatibility and full upper solve. Root exhaustive manifest/checker and independent signed checks, no tangent sweep. D≥C t≥L, D<C t≥2(L−1) since 2D>C5. Other C, arbitrary D<C and simultaneous slab deficits not inferred.
 
+
+- 0477 2d08c85a3d73322073a67f51447e556fdda0db99 38/38 exact; 0478 
+### 0478 — FINAL independent root PASS true FLOOR exact half f=0 oriented n≤A,n≥2,a≥7 via heterogeneous clustered low reserve + one real pole, actual raw Q Fourier-fullspark. FINAL true FLOOR bounded positive h approaching integer n/A, n≥2,A≥2,a≥7 via internal reserve cancellation, bulk clusters and exact colored tail/actual physical quotient; no upper. FINAL independent PASS arbitrary-successor LH strips extends already accepted opposite strict vertical full rank to EVERY 2≤q<C,p≥C+1,p+q=M−1, strict h−E, linear counts, no D=q−1 restriction. Negative fixed residues whole-low cluster source frozen candidate pending audit. No universal AOP.
+

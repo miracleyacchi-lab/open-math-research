@@ -1,0 +1,3 @@
+# Checkpoint 0478
+
+### 0478 — FINAL independent root PASS true FLOOR exact half f=0 oriented n≤A,n≥2,a≥7 via heterogeneous clustered low reserve + one real pole, actual raw Q Fourier-fullspark. FINAL true FLOOR bounded positive h approaching integer n/A, n≥2,A≥2,a≥7 via internal reserve cancellation, bulk clusters and exact colored tail/actual physical quotient; no upper. FINAL independent PASS arbitrary-successor LH strips extends already accepted opposite strict vertical full rank to EVERY 2≤q<C,p≥C+1,p+q=M−1, strict h−E, linear counts, no D=q−1 restriction. Negative fixed residues whole-low cluster source frozen candidate pending audit. No universal AOP.
