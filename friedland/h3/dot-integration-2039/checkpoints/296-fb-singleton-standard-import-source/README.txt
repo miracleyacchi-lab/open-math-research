@@ -1,0 +1,1 @@
+Source-only exact import repair of one missing literal standard import found by read-only current V4 DAG preflight. Mathlib.Tactic.Omega.olean absent; pinned runtime Lean/Elab/Tactic/Omega.olean present. All three theorem bodies byte-identical to previous source; same FQNs. Actual strict/type/std3/K pending; no rank computation.
