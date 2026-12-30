@@ -1,0 +1,23 @@
+@RectangularH3.FA2039S.grid_of_cyclicLimit2039 : ∀ {a b c r : ℕ} {Q : Type u_1} {P : Type u_2} [inst : Fintype Q]
+  [inst_1 : Fintype P] (owner : Fin r → Fin a) (next : Fin a → Fin a),
+  (∀ (i : Fin a), next i ≠ i) →
+    ∀ (l u : Q → Fin r),
+      (∀ (q : Q), owner (l q) = owner (u q)) →
+        ∀ (s : ℂ → Fin r → ℂ),
+          (∀ᶠ (t : ℂ) in nhdsWithin 0 {0}ᶜ, ∀ (q : Q), l q ≠ u q → s t (l q) ≠ s t (u q)) →
+            ∀ (v : ℂ → Fin r → Fin a → ℂ) (y : Fin r → Fin b → ℂ) (z : Fin r → Fin c → ℂ)
+              (B : Matrix (RectangularH3.ArmIndex a b c r) P ℂ) (W : Matrix Q P ℂ),
+              RectangularH3.FA2039S.baseTangentFA2039 owner next (s 0) (v 0) y z * B +
+                    RectangularH3.FA2039S.div0 owner next l u y z * W =
+                  0 →
+                ∀ (scale : ℂ → P → ℂ) (lead : Matrix (RectangularH3.TensorIndex a b c) P ℂ),
+                  (∀ (p : P),
+                      Filter.Tendsto
+                        (fun t i => scale t p * (RectangularH3.FA2039S.div1 owner next l u (s t) (v t) y z * W) i p)
+                        (nhdsWithin 0 {0}ᶜ) (nhds fun i => lead i p)) →
+                    Function.Surjective
+                        (((RectangularH3.FA2039S.baseTangentFA2039 owner next (s 0) (v 0) y z).fromCols
+                                (RectangularH3.FA2039S.div0 owner next l u y z)).fromCols
+                            lead).mulVec →
+                      RectangularH3.GridSpan a b c r
+'RectangularH3.FA2039S.grid_of_cyclicLimit2039' depends on axioms: [propext, Classical.choice, Quot.sound]

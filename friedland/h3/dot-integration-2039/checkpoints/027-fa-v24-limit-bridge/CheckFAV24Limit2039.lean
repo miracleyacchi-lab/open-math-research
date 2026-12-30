@@ -1,0 +1,3 @@
+import FAV24LimitKernel2039
+#check @RectangularH3.FA2039S.grid_of_cyclicLimit2039
+#print axioms RectangularH3.FA2039S.grid_of_cyclicLimit2039
