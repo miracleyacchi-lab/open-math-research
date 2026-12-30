@@ -1,0 +1,13 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o QRProjectedCertificateSoundV3_2039Type.olean QRProjectedCertificateSoundV3_2039Type.lean
+@RectangularH3.FBOriginalV24.qrProjectedCertificateSound2039 : ∀ {N : Type u_1} {U : Type u_2} {P : Type u_3}
+  {D : Type u_4} {H : Type u_5} {W : Type u_6} {G : Type u_7} [inst : Fintype N] [inst_1 : Fintype U]
+  [inst_2 : Fintype P] [inst_3 : Fintype D] [inst_4 : Fintype H] [Fintype G] [DecidableEq N] [DecidableEq D]
+  [inst_8 : DecidableEq U] [inst_9 : DecidableEq P] [inst_10 : DecidableEq W] [inst_11 : DecidableEq G]
+  [inst_12 : DecidableEq H] (A : Matrix N U ℤ) (B : Matrix P D ℤ) (v : H → N → ℤ) (w : H → D → ℤ)
+  (proof : RectangularH3.FBOriginalV24.QRProjectedCertificate2039 A B v w) (T : Matrix N D ℂ),
+  ∃ X Y l,
+    A.map ⇑(Int.castRingHom ℂ) * X + Y * B.map ⇑(Int.castRingHom ℂ) +
+        ∑ h, l h • (RectangularH3.FBOriginalV24.outer (v h) (w h)).map ⇑(Int.castRingHom ℂ) =
+      T
+'RectangularH3.FBOriginalV24.qrProjectedCertificateSound2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=0 elapsed_s=2.206 peak_rss_kib=2292824 proc_sample_kib=2279372 rusage_peak_kib=2292824 user_s=1.254 system_s=0.750

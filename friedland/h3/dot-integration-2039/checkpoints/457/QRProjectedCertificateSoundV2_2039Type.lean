@@ -1,0 +1,3 @@
+import QRProjectedCertificateSoundV2_2039
+#check @RectangularH3.FBOriginalV24.qrProjectedCertificateSound2039
+#print axioms RectangularH3.FBOriginalV24.qrProjectedCertificateSound2039

@@ -1,0 +1,3 @@
+import QRLocalWitnessFromProjectedV2_2039
+#check @RectangularH3.FAOriginalQR2039.qrLocalWitnessFromProjected2039
+#print axioms RectangularH3.FAOriginalQR2039.qrLocalWitnessFromProjected2039
