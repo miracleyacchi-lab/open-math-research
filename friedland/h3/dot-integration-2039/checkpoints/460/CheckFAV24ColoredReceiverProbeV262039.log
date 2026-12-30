@@ -1,0 +1,13 @@
+@ColoredRouting2039.grid_of_probe_packings : ∀ {a b r : ℕ} {D : OwnerSystem2039 a b r} (R : ColoredRouting2039 D)
+  (c : ℕ) (packs : (x : Fin a) → (R.probe x).ReceiverPacking c x), GridSpan a b c r
+'RectangularH3.FA2039S.ColoredRouting2039.grid_of_probe_packings' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RawOwnerPlan2039.probePlan_system : ∀ {a b r : ℕ} (P : RawOwnerPlan2039 a b r) (R : ColoredRouting2039 P.system)
+  (x : Fin a), (P.probePlan R x).system = R.probe x
+'RectangularH3.FA2039S.RawOwnerPlan2039.probePlan_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RawOwnerPlan2039.grid_of_raw_probe_receivers : ∀ {a b r : ℕ} (P : RawOwnerPlan2039 a b r)
+  (R : ColoredRouting2039 P.system) (c : ℕ) (ok : (x : Fin a) → (P.probePlan R x).RawReceiverGate c x), GridSpan a b c r
+'RectangularH3.FA2039S.RawOwnerPlan2039.grid_of_raw_probe_receivers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

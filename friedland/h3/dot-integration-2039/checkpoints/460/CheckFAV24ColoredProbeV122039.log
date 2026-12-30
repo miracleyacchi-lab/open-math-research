@@ -1,0 +1,19 @@
+@RectangularH3.FA2039S.ColoredRouting2039.receiverBlock_probe : ∀ {a b r : ℕ}
+  {D : RectangularH3.FA2039S.OwnerSystem2039 a b r} (R : RectangularH3.FA2039S.ColoredRouting2039 D) (c : ℕ) (x : Fin a)
+  (Y : Fin r → Fin b → ℂ) (Z : Fin r → Fin c → ℂ),
+  RectangularH3.FA2039S.receiverBlock2039 ((R.chart c).mat Y Z) (R.chart c).tags x =
+    RectangularH3.FA2039S.receiverBlock2039 (((R.probe x).physicalChart c).mat Y Z) ((R.probe x).physicalChart c).tags x
+'RectangularH3.FA2039S.ColoredRouting2039.receiverBlock_probe' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RectangularH3.FA2039S.ColoredRouting2039.grid_of_probe_fills : ∀ {a b r : ℕ}
+  {D : RectangularH3.FA2039S.OwnerSystem2039 a b r} (R : RectangularH3.FA2039S.ColoredRouting2039 D) (c : ℕ),
+  (∀ (x : Fin a),
+      ∃ Y Z,
+        Function.Surjective
+          (RectangularH3.FA2039S.receiverBlock2039 (((R.probe x).physicalChart c).mat Y Z)
+              ((R.probe x).physicalChart c).tags x).mulVec) →
+    RectangularH3.GridSpan a b c r
+'RectangularH3.FA2039S.ColoredRouting2039.grid_of_probe_fills' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
