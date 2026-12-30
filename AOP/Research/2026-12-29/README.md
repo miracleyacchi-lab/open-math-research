@@ -558,3 +558,6 @@ FINAL independent tiny-HIGH c=o(S)>0, e=Θ(S) bounded-tree true shared canonical
 
 ### 0416
 Candidates only: strict central fixed W upper companion actual adaptive detector slots, conditional on full lower multi-scale geometry; three macro full axes plus arbitrary extras synthesis conditional variable comparable lone-binary theorem; skew near-saturation full actual rectangle projection removes common-spare complement gate for near-square (2,d,n,n), no whole rank transfer. Source custody only, no promotion or H3 restart.
+
+### 0417
+Root independent skew near-saturation full true rectangle projection onto high complement PASS as standalone, h≤min(a,b), h≥2 max(a−h,b−h), removes previous common spare constraint but no low/whole rank. Central full lower/upper candidate raw-local-strip sequential elimination clarification saved. Growing tiny-low/full comparable lone binary independently oral PASS after mandatory fixed-free-line addendum, written audit pending. H3 paused.
