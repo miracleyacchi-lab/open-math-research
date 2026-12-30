@@ -1,3 +1,3 @@
-# Checkpoint 0704
+# Checkpoint 0705
 
-### 0704 — LANDMARK full genuine compatible affine upper hidden boundary u=P−1,v=h≥1,C−1 ALL H>0 (H0 prior), via sparse actual mixed graph and dedicated complete-cycle surplus high/LL donors, two-step true Schur. No u>P−1 or other regimes.
+### 0705 — LANDMARK all eventual aspects for three growing axes with fixed ≥2 actual extra factors of product≥6 (compact deficit plus prior wide-band and unbalanced law); two further odd-advance even-shift perfect exterior full local families under explicit progressions. Mandatory arithmetic correction recorded. No W0=4/single extra or all AOP.

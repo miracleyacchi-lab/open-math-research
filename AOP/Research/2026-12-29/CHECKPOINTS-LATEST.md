@@ -570,3 +570,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0703 f75eacace693af61dea58088c3868013b914ef57 24/24 exact; 0704
 ### 0704 — LANDMARK full genuine compatible affine upper hidden boundary u=P−1,v=h≥1,C−1 ALL H>0 (H0 prior), via sparse actual mixed graph and dedicated complete-cycle surplus high/LL donors, two-step true Schur. No u>P−1 or other regimes.
+
+- 0704 84c76c152152cffeb2a476f27d5592b6b99d8bae 16/16 exact; 0705
+### 0705 — LANDMARK all eventual aspects for three growing axes with fixed ≥2 actual extra factors of product≥6 (compact deficit plus prior wide-band and unbalanced law); two further odd-advance even-shift perfect exterior full local families under explicit progressions. Mandatory arithmetic correction recorded. No W0=4/single extra or all AOP.
