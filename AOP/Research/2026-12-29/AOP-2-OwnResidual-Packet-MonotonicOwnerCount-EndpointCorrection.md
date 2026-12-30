@@ -1,0 +1,3 @@
+# Endpoint correction for near-integer packet corollary
+
+30 December 2026 JST. Mandatory scope precision for AOP-2-OwnResidual-Packet-MonotonicOwnerCount-NearIntegerAllProbeCounts.md §2: write k/e=d0+δ with **0≤δ≤1** (d0 positive integer, not necessarily the integer floor at δ=1), and retain qδ≤1 and the stated h1 size bound. The same proof applies at δ=1: then necessarily q=1, h0=d0 is column-full by one-probe theorem and h1=d0+1 is the perfect threshold, full by unit-remainder one-probe theorem. Monotonicity yields all h. Thus §3 special family K=d0+1 is covered (q_*=1, δ=1); no new assumption, no rank model changes. Other conditions unchanged.

@@ -1,3 +1,3 @@
-# Checkpoint 0657
+# Checkpoint 0658
 
-### 0657 — Actual four-factor all-rank region 200≤d≤a≤b≤c≤min(5ab/4,(ab−a−b+2)(a+b+d−3)/(a+b−2)), including true unbalanced three-core via K24, while actual own h independent. Full four-factor balanced range still open.
+### 0658 — Isolated own packet monotonic near-integer all-probe family with mandatory δ=1 correction; V11 candidate explicit cutoff compiler and exact local arithmetic improvements. Global joint/S and numerical B unaccepted.

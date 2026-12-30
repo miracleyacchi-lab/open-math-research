@@ -429,3 +429,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0656 b643d451019686571f9f6464e90d92be63f679f5 16/16 exact; 0657
 ### 0657 — Actual four-factor all-rank region 200≤d≤a≤b≤c≤min(5ab/4,(ab−a−b+2)(a+b+d−3)/(a+b−2)), including true unbalanced three-core via K24, while actual own h independent. Full four-factor balanced range still open.
+
+- 0657 b6848c3b65d32176ae1cd9f882df59fe03affcc3 16/16 exact; 0658
+### 0658 — Isolated own packet monotonic near-integer all-probe family with mandatory δ=1 correction; V11 candidate explicit cutoff compiler and exact local arithmetic improvements. Global joint/S and numerical B unaccepted.
