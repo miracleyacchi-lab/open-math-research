@@ -1,3 +1,3 @@
-# Checkpoint 0675
+# Checkpoint 0676
 
-### 0675 — Exact coupled exterior pivot containing own Q, explicit sparse-pair special-tuple method obstruction to nonperfect joint rank; not a generic AOP defect. Perfect-exterior theorem intact.
+### 0676 — Genuine one-macro+one-binary concentrated linear-deficit band θ<4λ/(2+λ); positive half f actual four-extra bridge target pooling with exact individual label capacities and rank. No unbounded arbitrary macro or numerical cutoff closure.

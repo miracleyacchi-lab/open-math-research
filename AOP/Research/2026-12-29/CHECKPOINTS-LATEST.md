@@ -483,3 +483,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0674 0d5e0006e90acfaf88c96391abd683ada84fd38e 16/16 exact; 0675
 ### 0675 — Exact coupled exterior pivot containing own Q, explicit sparse-pair special-tuple method obstruction to nonperfect joint rank; not a generic AOP defect. Perfect-exterior theorem intact.
+
+- 0675 24f984908044425ebec6b67822b3c7cc5e96a307 16/16 exact; 0676
+### 0676 — Genuine one-macro+one-binary concentrated linear-deficit band θ<4λ/(2+λ); positive half f actual four-extra bridge target pooling with exact individual label capacities and rank. No unbounded arbitrary macro or numerical cutoff closure.
