@@ -1,0 +1,38 @@
+長方形H3 / FA・FB有限箱 選択宣言統合継続指示（UTF-8、V13原ソース時点）
+
+状態：原V24物理体系の条件付き一様 GridSpan 構成と実際の純算術表判定の成果を保持。FA/FB箱の無条件閉鎖は未完。候補台帳の件数を真の残余・証明済み件数としない。U2/FCはこの担当で再実行しない。
+
+【現在受理された元の物理定理と純算術】
+PaidReceiverPlanV8 grid_of_paid_receivers（元の条件付き GridSpan） object SHA6e44b56e9cc1aea89535473a3246f48d9c770f9d4fe0b2aa1fa996da23921890。
+ReceiverPackingV11 grid_of_receiver_packings（元の条件付き GridSpan） object SHA f02ab55b1f254bf35eb79091916ca877f1d781bafaec080154da563e7febf30f。
+ScalarV2 Row.check_sound（元の valid を結論とする純算術） object SHA3a9260137bd6229acbfeb7775fe0bf9226e5042772e1630427232818b16f84fa。
+第一純算術行 FAScalarBool1451Rows0000N0012039.all_valid、(a,b,c,r)=(13,13,35,101)、元のデータ、元の valid について実際 strict/K/type 合格、object SHA97a6060de498a72442823655666eba89a51b389a087a1ca515cceef2c357c103。元候補から import 行のみ V2 修正。数値再評価禁止。
+Group ScalarV2 Row.check_sound と第一純算術行 FAScalarBool329Rows0000N0012039.all_valid、(13,14,31,101)、元の valid の実際 strict/K/type 合格、object SHA928bbb8b9c73e2be241c33f16228bc87ba3273b37138efae65e117f2ada4b980。元の donor/row 配列リテラル完全一致、再判定不要。
+V13 元ソース対応表 SHA67b68360e049c74d1b168bf40bf9de89a7c0cdaf76035a5d9e20f5b0ec05fc6d。V13 arm formula は元物理側の新ソース段階であり未受理扱い。後続実際最新版を厳格に使用する。旧版ファイルや失敗版を上書きしない。
+
+【次の最短経路】
+1. 原物理 `grid_of_scalar_row` が実際 strict/type/K 合格するまで待つ必要はあるが、原物理担当は継続する。合格後、元の当該物理 root + 元の Row.check_sound + 実際合格済み all_valid を同じ exact multi-root source/header inventory に入れる。Group/Direct/Color/Compact の実際合格した原物理 root も必要時のみ追加する。旧中間 root を重複選択しない。
+2. 既存受理 F/DP-A/B/C/support57/Packet64/Generic A/B/C の 2933 own terminal names（F別）を同一元定義として読み直し、すでに証明済みを再計算しない。入力 object/SHA, immutable source mapping を照合。現時点 V11 inventory 127 providers/44,403,056B, V10 prior118 unchanged。この inventory はソース/ヘッダだけで raw 選択証明は未着手。
+3. 実際最終原物理 root を含む inventory を SHA封印してから、raw-only runner（Lean core-only, -M1536、共有ロック、先行通過・上限確認、原宣言の ReadModuleData のみ）で raw census。Raw parser PREP にてヘッダ、F整合、既存 terminals の名前 map、外部 names を分離。既存三つの exact project name index を使い、prefixが異なるだけでstdlibと仮定しない。実際 external import preflight も必須。
+4. 既存 accepted object ごと fresh raw literal compare（level/type/value/family identity、元 proof 値を省略しない）、generated family graph の exact census。Raw parser SEAL が比較ログを exact 照合した後、SCC stage planner で原 inductive family を同一段階、private normalized names は段階ごと単射、依存順序・上限・各段階根の閉包一致。JSONは raw evidence の代わりではない。
+5. Actual selected stage は別々の承認/共有ロックで import-only preflight→checkedAdd doCheck=true 原 proof strict+独立K→別 exact root type/own-name audit+独立K+全 nonrec raw identity。すでに strict/K 済み object は後続 audit の局所失敗で再実行しない。過去の同一メモリ失敗を繰返さない。型監査は原 literal type の Const alias 方式を予定（新 source の未実行段階）。
+6. 既存実際受理 generic GridProducerKey/Lookup/RosterPaidRecord2039 を利用。純算術表 row valid→原 GridSpan の物理 theorem と実際 all_valid、元の key c=smallRankHigh exact を結合。過去 checked array を再評価しない。未判定の表だけ実際元 checker/check_sound を selected compatible 環境で bounded check し、有効な証明を持つ paid proof record を生成。
+7. 既存実際受理 old exclusions (Hard,Flow,Checked,Table,Bank,Hall) を正の soundness record のみ用いる。最新 Hall exact oldSoundA/B: autoHallOldCheck2039 / autoHallOldCheck_soundFA2039 / autoHallOldCheck_soundFB2039, object SHA c9a65e13f83089b7a5a792dec9a9911610f7c0221f806b953692c3346134f259。旧 ScanV exact equality は受理済み。実際の原 DP29 checker と literal endpoint equality、必要 keep、全7 guard 保持。偽・未ヒットは排除の証明ではない。
+8. 実際 valid→GridSpan または genuine 原物理 offer 受理後のみ各 local `.all=true` を bounded strict/kernel で証明、旧/新 sound checkers と結合し実際 Box193(AtWidth) を得る。異なる width checker 関数の場合は既存 actual proof-level heterogeneous metadata aggregation を利用。全 width の真の proof records と metadata coverage を満たして初めて FA/FB と finite1275 を閉じる。現状 .all 未実行、真の box 閉鎖なし。
+
+【保存済み成果参照】
+以下 archive は実際合格物（Accepted）とソース-only計画（Source）を区別。いずれも正確 hash。GitHub/Library root custody を使用し、同一原証明の再計算禁止。
+H3_Dot_FinitePostDPGenericGridProducerAdapterAccepted2039.zip	54467	ea3dd765d08e72f655e1000f5081a67aac0c95fbe72d05c8808b93389e70e69c
+H3_Dot_FinitePostDPGridPaidSoundOrAccepted2039.zip	28362	0e32a8bbc983cce39fe2cf5fb71b4fb7adeeb96af393d4c06df4f4e94eba5ed6
+H3_Dot_FinitePostDPScanVEqAccepted2039.zip	63616	a08790f816b589af8404a0c0dfdd562b67962bede50f6d8a5afb5893df81a71c
+H3_Dot_FinitePostDPScanVGateAccepted2039.zip	43960	f26d172f92c5665bc14c61c3b947a5c5cf38dee77b4294c5101a6b423860c5ab
+H3_Dot_FinitePostDPScanVHallAccepted2039.zip	37520	4b7a32567b2ede6553bd356441f5cb7fcb7920d0d703f6f10782d7c002cb3f56
+H3_Dot_FA13x21ExactWidthPredecessorsAccepted2039.zip	65490	93369fe518508ec86e5e664a3b2f9b5e6e928b82978ed1651f1a85f06c4f1965
+H3_Dot_FAPaidLandmarkImmutableV10IntakeSource2039.zip	53683	c976b57ae784144978ef360441718575784b55bdb626c2633be451278594e7da
+H3_Dot_FAPackingAndPureV11IntakeSource2039.zip	62356	3314df0d1570c7bea36d7fe127c017669f4a9ca4e18ee471adc7e2c31d507b72
+H3_Dot_FASelectedRosterIntakeSource2039.zip	8401	fea9da8db2ea601488568f58d40ae029d06563993a70951ddb8b94f4a7cb178e
+H3_Dot_FAUniformExactDAGStagePlannerSource2039.zip	6976	307a953b9bf46492b75957de568c48d73e8c9050259125c247132fde817d0c59
+H3_Dot_FAUniformRawIntakeParserSource2039.zip	5999	b47a1682e4344266ca29fc39db992b10e0690c8bf4f6f1bc7d6927460a60fe04
+H3_Dot_FAUniformRawOnlyRunnerSource2039.zip	5354	79e8986c96763c6ae89e406c34063d62f83033151e1988d0a66e48c29efe8758
+H3_Dot_FAUniformSelectedExactTypeAuditSource2039.zip	4394	0984faee0fb447640d6d4935f064f9ac609e019b5c0bee90352710aa50d741fc
+H3_Dot_FAUniformSelectedStageRunnerSource2039.zip	11549	f1c58385e342dc55a59d5365c1e2e59c6ca3e56852419d5462bb31c37c922758
