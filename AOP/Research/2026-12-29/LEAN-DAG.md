@@ -421,3 +421,5 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 ### 0689 — Full local moving central EVEN s arbitrary m via genuine triple joint packing at exact K progression; fixed retained concentrated growing-deficit threshold W0≥8, or fixed λ<1/gcd≥2 with W0≥4. Exact gates only.
 
 ### 0690 — Exact conditional per-shape actual boundary-flow rank gate without large complete-cycle inequalities, literal local example and independent raw replay. No ambient format claim or global cutoff.
+
+### 0691 — LANDMARK first intrinsic central j≥2 all parity both signs and j1 low-only exact gate; new genuine low-P affine upper boundary u=P−1,H=0 via standalone complete HH donor packets; independent 0670/0672 dependency clarification. Other hidden and nonintrinsic regimes remain.

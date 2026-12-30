@@ -528,3 +528,6 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 
 - 0689 3480ff795f950589ac16ed5435f09e4b23e11334 18/18 exact; 0690
 ### 0690 — Exact conditional per-shape actual boundary-flow rank gate without large complete-cycle inequalities, literal local example and independent raw replay. No ambient format claim or global cutoff.
+
+- 0690 d4041989bb52f8af5c31cb691f7937ce95f51bd6 26/26 exact; 0691
+### 0691 — LANDMARK first intrinsic central j≥2 all parity both signs and j1 low-only exact gate; new genuine low-P affine upper boundary u=P−1,H=0 via standalone complete HH donor packets; independent 0670/0672 dependency clarification. Other hidden and nonintrinsic regimes remain.
