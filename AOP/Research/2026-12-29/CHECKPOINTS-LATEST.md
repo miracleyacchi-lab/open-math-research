@@ -371,3 +371,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0355 e991b10d9192cff68acd674594de621868261e6b 20/20 readback. 0356 independent denominator-unbounded local interval control, paired polynomial source.
 
 - 0356 060b973f9d6a229e1595e3a20358fe118400e7d3 16/16 readback. 0357 independent dense actual even-core pure affine families and global candidates.
+
+- 0357 6fdd3e8cae8a7a5a5030a16e25a4373dc6f1ceb8 22/22 readback. 0358 independent paired-polynomial actual parameters, strict mid-low, physical universal 1-row.
