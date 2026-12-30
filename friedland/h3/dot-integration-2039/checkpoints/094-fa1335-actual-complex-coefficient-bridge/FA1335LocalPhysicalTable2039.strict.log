@@ -1,0 +1,84 @@
+FA1335LocalPhysicalTable2039.lean:32:59: error: Type mismatch
+  evalEData[↑u]
+has type
+  Array ℕ
+but is expected to have type
+  ℕ
+FA1335LocalPhysicalTable2039.lean:32:75: error: unexpected token '!['; expected command
+FA1335LocalPhysicalTable2039.lean:33:54: error: Type mismatch
+  evalInvData[↑u]
+has type
+  Array ℕ
+but is expected to have type
+  ℕ
+FA1335LocalPhysicalTable2039.lean:33:72: error: unexpected token '!['; expected command
+FA1335LocalPhysicalTable2039.lean:34:54: error: Tactic `decide` failed for proposition
+  ∀ (u : Fin r) (i : Fin (evalK u + evalD u)), evalRaw u i < evalM u
+because its `Decidable` instance
+  Nat.decidableForallFin fun u => ∀ (i : Fin (evalK u + evalD u)), evalRaw u i < evalM u
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match (evalRaw ⟨0, ⋯⟩ ⟨0, ⋯⟩).succ.ble (evalM ⟨0, ⋯⟩), true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+FA1335LocalPhysicalTable2039.lean:35:65: error: Tactic `decide` failed for proposition
+  ∀ (u : Fin r) (i : Fin (evalM u)), evalInvRaw u i < evalK u + evalD u
+because its `Decidable` instance
+  Nat.decidableForallFin fun u => ∀ (i : Fin (evalM u)), evalInvRaw u i < evalK u + evalD u
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match (evalInvRaw ⟨0, ⋯⟩ ⟨0, ⋯⟩).succ.ble (evalK ⟨0, ⋯⟩ + evalD ⟨0, ⋯⟩), true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+FA1335LocalPhysicalTable2039.lean:38:56: error: Tactic `decide` failed for proposition
+  ∀ (u : Fin r) (i : Fin (evalK u + evalD u)), evalInv u (evalFwd u i) = i
+because its `Decidable` instance
+  Nat.decidableForallFin fun u => ∀ (i : Fin (evalK u + evalD u)), evalInv u (evalFwd u i) = i
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match h : (↑(evalInv ⟨0, ⋯⟩ (evalFwd ⟨0, ⋯⟩ ⟨0, ⋯⟩))).beq ↑⟨0, ⋯⟩ with
+  | true => isTrue ⋯
+  | false => isFalse ⋯
+FA1335LocalPhysicalTable2039.lean:39:57: error: Tactic `decide` failed for proposition
+  ∀ (u : Fin r) (i : Fin (evalM u)), evalFwd u (evalInv u i) = i
+because its `Decidable` instance
+  Nat.decidableForallFin fun u => ∀ (i : Fin (evalM u)), evalFwd u (evalInv u i) = i
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match h : (↑(evalFwd ⟨0, ⋯⟩ (evalInv ⟨0, ⋯⟩ ⟨0, ⋯⟩))).beq ↑⟨0, ⋯⟩ with
+  | true => isTrue ⋯
+  | false => isFalse ⋯
+FA1335LocalPhysicalTable2039.lean:50:93: error: Tactic `decide` failed for proposition
+  ∀ (p : Fin ntr), mark p ((localEquiv p) (Sum.inr (localSel p))) = source p
+because its `Decidable` instance
+  Nat.decidableForallFin fun p => mark p ((localEquiv p) (Sum.inr (localSel p))) = source p
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match h : (↑(mark ⟨0, ⋯⟩ ((localEquiv ⟨0, ⋯⟩) (Sum.inr (localSel ⟨0, ⋯⟩))))).beq ↑(source ⟨0, ⋯⟩) with
+  | true => isTrue ⋯
+  | false => isFalse ⋯
+FA1335LocalPhysicalTable2039.lean:56:69: error: unexpected token '!['; expected ':=', 'where' or '|'
+FA1335LocalPhysicalTable2039.lean:56:49: error: type expected, got
+  (evalBasisData[↑u] : Array (Fin r))
+FA1335LocalPhysicalTable2039.lean:59:8: error: declaration uses `sorry`
+'RectangularH3.FAActual13352039.evalSizeSplit' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.evalBasisSplit' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.srcCountCorrect' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.localOwnerCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FAActual13352039.evalRawBound' depends on axioms: [propext, sorryAx, Quot.sound]
+'RectangularH3.FAActual13352039.evalInvBound' depends on axioms: [propext, sorryAx, Quot.sound]
+'RectangularH3.FAActual13352039.evalLeft' depends on axioms: [propext, sorryAx, Quot.sound]
+'RectangularH3.FAActual13352039.evalRight' depends on axioms: [propext, sorryAx, Quot.sound]
+'RectangularH3.FAActual13352039.actualSelLabel' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.FAActual13352039.basisDataByEval' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.evalActualBasisLabel' does not depend on any axioms
+'RectangularH3.FAActual13352039.actualBasisLabel' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,23 @@
+leadRow_code : ∀ (p : Fin ntr) (q : Pair),
+  u q = evalMark p →
+    orderOK p (l q) →
+      ∀ (i : Fin a),
+        RectangularH3.FA2039S.packetLeadRow2039 owner next l u group alpha beta Aexp Bexp v i q p =
+          ↑(leadCode p (l q) i)
+actualOrders : ∀ (p : Fin ntr) (q : Pair),
+  RectangularH3.FA2039S.cofactorIndexSupport2039 src q0 qs q p → orderOK p (l q)
+actualEval : ∀ (p : Fin ntr) (q : Pair), RectangularH3.FA2039S.cofactorIndexSupport2039 src q0 qs q p → u q = evalMark p
+actualCode : ∀ (p : Fin ntr) (q : Pair),
+  RectangularH3.FA2039S.cofactorIndexSupport2039 src q0 qs q p →
+    ∀ (i : Fin a),
+      RectangularH3.FA2039S.packetLeadRow2039 owner next l u group alpha beta Aexp Bexp v i q p =
+        ↑(expectedCode p (l q) i)
+actualIsolated : ∀ (p : Fin ntr) (q : Pair),
+  RectangularH3.FA2039S.cofactorIndexSupport2039 src q0 qs q p →
+    ∀ (i : Fin a),
+      i ≠ dest p → RectangularH3.FA2039S.packetLeadRow2039 owner next l u group alpha beta Aexp Bexp v i q p = 0
+'RectangularH3.FAActual13352039.leadRow_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FAActual13352039.actualOrders' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.actualEval' depends on axioms: [propext]
+'RectangularH3.FAActual13352039.actualCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FAActual13352039.actualIsolated' depends on axioms: [propext, Classical.choice, Quot.sound]
