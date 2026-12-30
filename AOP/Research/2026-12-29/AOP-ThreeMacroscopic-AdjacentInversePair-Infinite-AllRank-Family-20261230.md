@@ -1,0 +1,12 @@
+# Both adjacent inverse-band ranks: explicit infinite three-macro plus large-last family
+30 December 2026 JST. Exact arithmetic corollary, conditional on AOP-ThreeMacroscopic-InverseResidue-SmallLocal-And-UniversalRow-GlobalConsumption-20261230.md (fixed q all-d inverse condition). Parent-derived inverse pair, independently checked. No general AOP or all q claim.
+
+Fix ε=1/4, and constants 0<Qmin<Qmax with Qmax²<ε³ (e.g. strict <ε³/2). Let α>0 be sufficiently small fixed supplied by inverse-band theorem for these ε,Qmin,Qmax, α<1/4. Choose FIXED odd integer L with α<1/L<2α (interval (1/(2α),1/α) has length >2 for sufficiently small α, take odd; theorem α can choose smaller beforehand). Let m→∞ through odd multiples of L, set S=Lm. Choose three actual base vector factors whose projective dimensions split S as evenly as possible (sum exactly S); then each vector dimension≥ε S for large S, N=product≥ε³ S³. No other factors needed.
+Put D1=m−2 and D2=m+2. Eventually α S≤D1<D2≤2α S because both ratios tend 1/L strictly interior. Both gcd(D_i,S)=1: gcd(D_i,m)=gcd(2,m)=1 m odd, and gcd(D_i,L)=gcd(2,L)=1 since L odd and L|m. Moreover
+   D1−D2=−4 ≡ m²−4=D1D2 (mod S)
+because m² divisible Lm. Divide by product of units to get D2^{-1}−D1^{-1}≡1 (mod S). Let q be ANY integer with q≡D1^{-1} mod S and
+   Qmin S²≤q≤Qmax S²−1.
+Such exists for every sufficiently large S (interval length ~positive*S² exceeds modulus S). Then q+1≡D2^{-1}, both q,q+1 in fixed positive density band. By actual fixed-q inverse theorem, each p=N−q and p'=N−(q+1) has expected secant rank for EVERY appended d. This is not relying on q generic residues or approximate inverse.
+Now choose integer d in interval
+    [ NS/(q+1)−S, NS/q−S ].
+Its length NS/[q(q+1)]≥ε³ S⁴/(Qmax² S⁴)=ε³/Qmax²>1 since q+1≤QmaxS². So integer exists exactly. For large S both endpoint d≫1; q≥S implies upper d≤N−S. At that actual balanced d, qcrit=NS/(S+d)∈[q,q+1]. Actual rounded critical q values floor/ceil(qcrit) are both among {q,q+1}, possibly single perfect endpoint. Hence both adjacent actual critical ranks of that full four-factor format expected by fixed-q theorem, and all r by true actual subset/span extension. This constructs an infinite family of three comparable scaled/macro axes with large last d~S², well below small square-escape near-end q≤δS² if choose Qmin>δ, no universal all d claim for given base q ranges beyond inverse family.

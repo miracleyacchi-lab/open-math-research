@@ -1,0 +1,42 @@
+{
+  "prime": 1009,
+  "source": "AOP-TwoPlaneA3JointProjection-TemplateVerifier.py",
+  "actual_JS_trials": [
+    {
+      "kind": "diagonal 3+3 owners coordinate BC, ten full fibers",
+      "seed": 20261230,
+      "columns": 108,
+      "rank": 108
+    },
+    {
+      "kind": "offdiagonal 3+3 owner arms from both groups, twelve full fibers",
+      "seed": 20261231,
+      "columns": 108,
+      "rank": 107,
+      "classification": "single deficient specialization, not generic failure"
+    },
+    {
+      "kind": "offdiagonal",
+      "seed": 20261232,
+      "columns": 108,
+      "rank": 108
+    },
+    {
+      "kind": "offdiagonal",
+      "seed": 20261233,
+      "columns": 108,
+      "rank": 108
+    },
+    {
+      "kind": "offdiagonal",
+      "seed": 20261234,
+      "columns": 108,
+      "rank": 108
+    }
+  ],
+  "used_full_witness_seeds": [
+    20261230,
+    20261232
+  ],
+  "claim": "exact nonzero minors for two targeted mixed templates; no broader numerical theorem"
+}
