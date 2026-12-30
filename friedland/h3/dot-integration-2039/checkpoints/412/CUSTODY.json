@@ -1,0 +1,46 @@
+{
+  "status": "ACTUAL second full bounded rank band [159,176] for exact PostDPFA W13x21 original seven guards strict/K/exact type/std3 all PASS. No earlier first band or literal pure row recomputed.",
+  "literal_width": [
+    13,
+    21
+  ],
+  "band": [
+    159,
+    176
+  ],
+  "actual_scope": "18 ranks, conditional original ExactGridRowCover; no true membership count. Combined with first [137,158] covers 40 necessary ranks. Remaining [177,209], not complete width, FA or FB.",
+  "actual_exact_types": [
+    "secondBandCheck_true2039 : rankBandCheck2039 oldArithmeticNumeric2039 (formerOldCheckA2039 []) (gridPaidChecksOr2039 paid2039) DotWidth13x212039.dpLookup2039 13 21 159 176 = true",
+    "secondRankBandProof2039 : RankBandProof2039 PostDPFA2039 13 21",
+    "secondRankBandCover2039 : \u2200 (r : \u2115), 159 \u2264 r \u2192 r \u2264 176 \u2192 ExactGridRowCover2039 PostDPFA2039 { a := 13, b := 21, r := r }"
+  ],
+  "namespace": "RectangularH3.DotFiniteNarrow2039.FA1321SecondRankBand2039",
+  "actual_band_manifest_sha256": "85320e1c2cd680ec571b2c7caadfbcf09c650e455291ccbc1447b22da01ff963",
+  "objects": {
+    "FASelected1321SecondRankBandTypeAudit2039.olean": "b7e45258229446e897c312a1f4e150b0f8301f9eb516c5d314c53dc9a5f65c3d",
+    "FASelected1321SecondRankBand2039.olean": "4ea962741873def2c3ec6fba24e45ead04734bb1db6da110b5f33053200f0a9c"
+  },
+  "rank_band_generic_manifest_sha256": "61079e4b5ccfbfd76f89ddb4bc9efb8c5ef29a264c5ddde42d8c13aa18c48797",
+  "eight_paid_manifest_sha256": "7c4d41febbb7ffb74c92044fa29573fabc1e1e02a6d03471edcd1584d32330f5",
+  "five_direct_paid_list_sha256": "f1f3233f9e505eae4179dbec0296937165f7723231faf0392aae44a4fb56bfba",
+  "runner_sha256": "a6d8154caa29b36fe0c17ecf9136dc59921e8a3b37dda2bba6f103545ea7f140",
+  "measurements": {
+    "FASelected1321SecondRankBand2039.independent.kernel": {
+      "elapsed_s": 9.072,
+      "peak_rss_kib": 3126240
+    },
+    "FASelected1321SecondRankBand2039.strict.log": {
+      "elapsed_s": 4.619,
+      "peak_rss_kib": 3519696
+    },
+    "FASelected1321SecondRankBandTypeAudit2039.independent.kernel": {
+      "elapsed_s": 8.039,
+      "peak_rss_kib": 3113424
+    },
+    "FASelected1321SecondRankBandTypeAudit2039.strict.log": {
+      "elapsed_s": 4.429,
+      "peak_rss_kib": 3504244
+    }
+  },
+  "scope": "Hard/Flow exact old prefix and accepted old arithmetic necessary, exact genuine DP witness numeric checks (no assumed hits), four original actual scalar and five direct individually validated paid records. No row arithmetic reassessment except literal keys + actual guard/DP numeric band check. No true residual counts."
+}
