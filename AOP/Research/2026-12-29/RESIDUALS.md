@@ -176,3 +176,5 @@ FINAL independent arbitrary-a three-moment actual spare literal global cyclic pa
 ### 0523 — FINAL primitive p=1 any q≥1 nonintegral density fixed ratio, including equal axes C odd, actual cyclic r=2/3 complement packet with large-g literal both-sign gates (all residues by repetition). Independent math PASS. Integral density/nonaligned offsets remain; not Lean.
 
 ### 0524 — PARTIAL actual graph-bank plus projected ordinary reserve pure-span and exact differential decomposition (remove c=a physical tie); requires genuine residual mixed projected rank and opposite-sign adaptive reserve coupling. Independent math scope PASS; not full rank closure.
+
+### 0525 — FINAL simplified two-scale fractional packet all p,q≥1,g≥2 under both-sign literal baseline gates, proper local projection FULL (subsumes previous restricted scalar proofs). LANDMARK FINAL all bounded negative half f<0 true floor for n≥3 smaller-n ρ>2 incl s>g and arbitrary tight Δ, genuine degree2 spare high-literal full incidence. Independent math scope PASS; n2/n1/opposite orientation/universal remain.
