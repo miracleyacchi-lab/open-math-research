@@ -1,0 +1,5 @@
+import SelectedActualFAUniformStage0052039
+#print axioms RectangularH3.FA2039S.ScalarPacketTable2039.grid_of_scalar_row
+#print axioms RectangularH3.FA2039S.ScalarPacketTable2039.GroupTable.grid_of_group_row
+#check RectangularH3.FA2039S.ScalarPacketTable2039.grid_of_scalar_row
+#check RectangularH3.FA2039S.ScalarPacketTable2039.GroupTable.grid_of_group_row
