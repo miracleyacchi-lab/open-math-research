@@ -1,0 +1,9 @@
+import QRChartSelectedColumnFramesV5_2039
+#check FAHall2039.qrIndependentSublist2039
+#print axioms FAHall2039.qrIndependentSublist2039
+#check FAHall2039.qrJoinedIndependentColumns2039
+#print axioms FAHall2039.qrJoinedIndependentColumns2039
+#check FAHall2039.qrActualRowsInjectiveTranspose2039
+#print axioms FAHall2039.qrActualRowsInjectiveTranspose2039
+#check FAHall2039.qrOwnerSubspaceInsideFrame2039
+#print axioms FAHall2039.qrOwnerSubspaceInsideFrame2039

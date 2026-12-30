@@ -1,0 +1,9 @@
+import QRChartGraphPivotsV5_2039
+#check FAHall2039.qrGraphFrameRing_eq_original2039
+#print axioms FAHall2039.qrGraphFrameRing_eq_original2039
+#check FAHall2039.qrSubmoduleGraph2039
+#print axioms FAHall2039.qrSubmoduleGraph2039
+#check FAHall2039.qrConstraintPivot2039
+#print axioms FAHall2039.qrConstraintPivot2039
+#check FAHall2039.qrActualRowChart2039
+#print axioms FAHall2039.qrActualRowChart2039
