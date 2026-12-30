@@ -1,4 +1,4 @@
-# Checkpoint 0583
+# Checkpoint 0584
 
-### 0583 — finite min3 gates, near-square half floor and actual affine P2 extension
-Expanded exact cubic reserve/direct normal gates (arithmetic 94 inventory candidate explicitly not yet audited complete). Odd min≥7 fixed long gap q≥1 both parities true floor, separate upper prior. Actual degree2 m=2C lower any l satisfying literal graph capacity. Binary combined F no-divisor≥4 partial only. No universal AOP or Lean.
+### 0584 — complete literal high-degree S0 lower; strict upper flow; tighter half and binary endpoint
+All literal S0 lower (C2 impossible omitted widths by congruence). Strict upper conditional bidirectional LL flow exact freed capacity. Near-square exact no chain interval rounding loss and general conditional dual-arrow capacity. Two-binary square x∈[4,8−ε] all residues including approaching4 above. No universal AOP or Lean.
