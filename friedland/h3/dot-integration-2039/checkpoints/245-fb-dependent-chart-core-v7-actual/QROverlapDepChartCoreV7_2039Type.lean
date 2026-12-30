@@ -1,0 +1,5 @@
+import QROverlapDepChartCoreV7_2039
+#check FAHall2039.qrGraphFrameRing_map2039
+#print axioms FAHall2039.qrGraphFrameRing_map2039
+#check FAHall2039.denseDependentPolynomialChartCount2039
+#print axioms FAHall2039.denseDependentPolynomialChartCount2039
