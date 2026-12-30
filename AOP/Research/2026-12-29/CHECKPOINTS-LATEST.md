@@ -545,3 +545,5 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0441 85bcb5f7db8ed26e7965ba87789c7778eaa156f9 14/14 exact; 0442 compact live ledgers (complete prior immutable, no source deleted), root independent extreme K>1 theorem.
 
 - 0442 8f90be82ca6297807bee378b7d22dbb3d2675bd8 16/16 exact; 0443 FINAL boundary p/q=C variable-root actual fixed core extension; hybrid source candidate.
+
+- 0443 4600a248b3db1766cf698812744d1c166fa54022 20/20 exact; 0444 FINAL material skew interior loglog growth gate root audited.

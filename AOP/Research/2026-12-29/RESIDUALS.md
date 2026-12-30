@@ -12,3 +12,6 @@ FINAL root independent full actual extreme four (a,u,b,c), a,u→∞, a,u≤b≤
 
 ### 0443
 FINAL independent fixed W central boundary p=C or q=C actual variable extra-root Rado rank repair, now p,q≥max(3,C) with sum M−1, min all vertex counts→∞, literal both adjacent. True hyperplane varying omega and actual monic slice spanning, no further low degrees. Higher radix hybrid material skew interior d²/log b→∞ exact sources candidate pending audit (previous d/log b accepted), no ultraslow/endpoint inference. H3 paused.
+
+### 0444
+FINAL root independent actual material skew interior (2,d,b,c), d/log log b→∞, c/b→ρ∈(1,∞), κ,σ=Θ(b). Mixed-radix low digits globally o(b) palette with high-owned multiplex, binary top low-owned disjoint palette and same physical global relation/rank; exact radix arithmetic reduces number of actual active planes to O(log log b). No endpoint or ultra-slow claim. New retained multifactor K-joint hyperplanes and degree-two ownerwise packing source candidates pending audit. H3 paused.
