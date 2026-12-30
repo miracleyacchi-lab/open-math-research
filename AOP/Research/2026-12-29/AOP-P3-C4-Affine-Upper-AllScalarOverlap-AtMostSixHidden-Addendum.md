@@ -1,0 +1,29 @@
+# P3,C4 affine upper ALL positive-u scalar-overlap, at most six hidden repair
+
+Extends exact actual AOP-P3-C4-Affine-Upper-LZero-ExactSixHidden-GlobalSecondOrder.md to every literal scalar-overlap upper profile. Same root local second-order lemma, entire global Schur and physical restrictions; only allocation/count changes below. C4,P3,Q≥7,u1,v2, l=Q+H,m=6+L, 0≤H<Q,0≤L≤2, 1≤D=3Q−3H−QL≤Q+3 true upper. NO c=C−2, hidden other u, or arbitrary P/C claim.
+
+## 1. Exact residual arithmetic and cyclic allocation
+
+Actual K_R=3,K_C=2 (since Q−H≥1, P−L≥1), so stronger whole-cell gate A=3,B=Q−1. Define integer deficit in whole LL cells
+    Z=lm−3l−m(Q−1)=(m−3)(Q+H)−m(Q−1).
+If Z≤0, prior whole-cell separation conditional theorem applies with no second order. Suppose Z>0. Possibilities:
+- L0: Z=3(H−Q+2)>0 iff H=Q−1, Z3 (previous exact source).
+- L1: Z=4H−3Q+7. Positive D ⇒ H<2Q/3. Thus Z<7−Q/3. For Q≥10, integer Z≤3. For Q7,8,9, use H≤floor((2Q−1)/3)=4,5,5 respectively, so Z≤2,3,0. Thus 1≤Z≤3 always. Also Z>0 implies H>(3Q−7)/4≥3.5, H≥4≥Z.
+- L2: Z=5H−3Q+8, H<Q/3 implies Z<8−4Q/3<0 for Q≥7, impossible.
+Therefore positive Z≤3, H≥Z, 2Z≤m.
+
+As before each row has two row-mixed sources capacity3, allocate three whole cells via their two exclusive pairs plus paired singleton residues. Choose three consecutive distinct lowcols per lowrow in cyclic order, advance by3 modulo m. Over l rows counts per col differ≤1. Because 3l=m(l−Q+1)−Z, 1≤Z≤3<m, exactly Z columns s have row-filled count l−Q (one less), remaining Q unfilled, all others l−Q+1 row-filled, Q−1 unfilled. Choose one whole missing cell (r_s,s) per these Z columns, with all selected r_s distinct and label them actual FREE lowrows (H≥Z). This is possible greedily: each column has Q unfilled rows and Z≤3<Q. If s a private label, prescribe r_s's missing col color equal s actual color; if s FREE, no private ordinary B conflict regardless missing color. In both cases actual lowrow missing matrices freely chosen by finite hubs graph. Each lowcol now exactly Q−1 *remaining* row-unfilled cells, allocate bijection with Q−1 genuine col-mixed owners, each one exclusive pair. Zero assigned mixed high tests in both orientations. Same direct h_C0 true projection onto two foreign HH row coeffs and their actual independent LL quotient as previous, h_R0 true row rank 0543. Exactly 2Z first-order missing rows.
+
+## 2. High retained rank count
+
+Keep actual row u1 private per Q colors with H free, col v2 private per three colors with L free. At mixed highrow ordinary HH private col tests 2(P−1)=4, one occupied lowcol, so regular col-type count m−1−4=1+L≤2 (positive Z implies L≤1). At full highrow regular L≤1. At mixed highcol ordinary HH private row tests Q−1 with one occupied lowrow, so remaining l−1−(Q−1)=H≤Q−1; full highcol H. Exact previous choose switch union one per regular target, ordinary edge counts available, same-color spare, private last combined solve true punctured scalar H<Q,L<P,D≥1 and u1,v2. Mixed own high tests zero, all high targets repaired by HH columns. No missing LL leakage from HH. This is the identical actual architecture with literal new counts.
+
+At each missing cell permanently forbid B toward s at all special highcols adjacent r_s; no ordinary private conflict by missing color if s private, or original free B disabled if s free; regular target repairs live at spare highcols, not adjacent any lowrow. Forbid A toward FREE r_s at all special highrows adjacent s; original free A disabled except LL own extras, all regular repairs at spare rows. All assigned LL variables and HH witness legal, entire first-order transfer zero at the missing 2Z rows. First-order full all others as previous.
+
+## 3. Actual distinct donor assignment and second order
+
+Choose two distinct donor lowcols j≠s for each of Z missing destination columns s, all 2Z donors globally distinct. Existence elementary complete bipartite matching: duplicate each destination twice, its allowed donor columns all except itself; one destination's set size m−1≥2, subset spanning two different destinations allowed union all m≥2Z. Hall exact. Donors may themselves be destination cols of other missing cells, but r_s all distinct ensures (r_s,j) nonmissing when j≠s. For each donor choose one genuine col-mixed e_j, highrow unique; true hidden line dim1. Actual β motions uniquely from each donor j to its own dest s, one nonzero linear high-scalar constraint on its hidden x_j ensures global first-order kernel, as fully proved previous source. No β constraint for other mixed marks, no assigned high tests. Independent physical lowcol β groups (unused lowcols all B motion zero), common chart; A donor variable toward r_s permitted (not missing own j), other actual A variables identical as previous.
+
+The exact J0 correction and second-order formula γ_e(r) z_j−Σ γ_g(r)d_g w_g apply without changing any dimension: true row i P3 labels, C_s Q−1, R_r P−1, hidden support etc unchanged. In particular any x_j second-order missing LL output only destination col s. Two donor β groups per s independent and each surject both LL projected coordinates on its own high-scalar-zero fiber; set α witness at donor mark to r_s as prior, actual block 2×2 determinant nonzero. Product gives 2Z×2Z actual second-order missing projection nonzero on same constrained physical chart, intersect actual first-order rank opens. Each x_j truly in global ker A1, permanent first-order zero on missing rows, exact second Schur gives full true upper. Same eventual compatible affine append complete packet construction, with exact H,L,D above.
+
+Thus ALL P3,C4 positive-u viable upper scalar-overlap c=C−1 closed (u0 previous theorem). No reliance on physical enumeration of possible Q, all Q≥7 arithmetic exact. No finite modular tangent witness. This extends previous L0 six-hidden proof with at most six donors and direct exact allocation.

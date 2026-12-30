@@ -334,3 +334,6 @@ Actual multiple-owned midpoint paths close 40<=d<=a<=b<=c<=ab−2(a+b)−4b/a−
 
 ### 0648 — Extreme star smaller D and actual global six-hidden P3 upper
 Extreme zero-leading exact star replacement D revised, true protected transfer, same one-step defect. Stronger cubic-zero local fact. P3 C4 H=Q−1 L0 six genuine second-order missing LL rows filled after global first-order retained rank, all eventual compatible upper for this exact affine profile. No other L1 or universal/Lean.
+
+### 0649 — Original balanced strip per-residue, all P3 C4 scalar upper, and own unit remainder packet
+Four-factor d>=40,a>=162,c up to original balance ab−a−b+2: every j=0 or >=4 adjacent rank plus exact capacity, small j1..3 pending in some formats. Genuine actual reducible conormal elimination. P3,C4 entire positive-u scalar-overlap upper via at most6 hidden global second-order. Own packet h=qn+1 arbitrary q under h<=e+1. No universal AOP or Lean.
