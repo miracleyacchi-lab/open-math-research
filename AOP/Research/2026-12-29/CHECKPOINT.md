@@ -1,3 +1,3 @@
-# Checkpoint 0544
+# Checkpoint 0545
 
-### 0544 — FINAL low-P proper tested HH scalar trees and ordinary complete/one-hole HH group rank under observable budget, automatic ordinary λ budget for literal normalized adjacent sign. Actual conditional mixed/LL integer allocation remains open. Independent math audit PASS.
+### 0545 — LANDMARK FINAL strengthens exact graph-shear extreme from d0²=o(b) to d0=o(b), d0→∞ (gcd(q,S)→∞) under original strict x and projected ordinary lower gates. True joint projective full-jet incidence, not just separate feasibility. Master delta1633 preserved. Independent math PASS; bounded gcd remains, no universal/Lean.
