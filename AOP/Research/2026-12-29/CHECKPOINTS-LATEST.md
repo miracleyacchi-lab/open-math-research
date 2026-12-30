@@ -629,3 +629,7 @@ Known current gaps: min3 beyond exact bands; min7+ balanced full classification;
 - 0464 3336ab867d1ab72e947a5d0721571403f8e2ff73 28/28 exact; 0465 
 ### 0465 — FINAL independent root PASS scalar low σ=1 exact q=kS+1 fixed k≥3, actual growing U core factor, Y≥2,W→∞,D=o(b), all appended widths fixed p. Actual nonpure relation sums of private pure pairs, genuine bank sections and growing physical B reserve R=o(b),R W≫b removes W/b assumption. No bounded actual U or k2 yet. New n2 dense relations λ>1, A2 grouped floor, nested multiple partial groups frozen candidates pending audit. No universal theorem.
 
+
+- 0465 f83f2b4cac2f3d9b048f508a34278cf66154c218 26/26 exact SHA11/11; 0466 
+### 0466 — FINAL independent root PASS n2,A≥4 full compact nearhalf λ∈(1,β3) via actual degree-one dense donor relation/expanding physical poles, true linked raw incidence, both literal adjacent. Combined prior all-L >1.5 yields entire compact λ>1 here. Exact half/integer and A≤3 not included. σ1 generic physical sections, intermediate nondivisible weighted Shearer, expanded low-q cycle and even-only nested arithmetic frozen CANDIDATES pending audit; no universal closure.
+
