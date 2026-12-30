@@ -659,3 +659,6 @@ Mandatory N1 no-slack generic finite pole exact active/inactive block separation
 
 ### 0432 LANDMARK
 FINAL independent min3 N1 no-slack true joint literal + W rank under actual p_ch<k, target aggregate full collision, generic finite pole exact active/inactive block separation, degree/bin/source reserve gates; includes exact perfect and both critical signs in those compact N1 strata, not small k or all N1. Conservative min4..160 source dispatch ledger (paper ceiling distinct; no invented percentage). Fixed W E≈k reserve seam twin-cycle actual product-preserving pole closure candidate, audit pending. H3 paused.
+
+### 0433 LANDMARK
+FINAL separate independent actual narrow tiny-HIGH shared-row canonical radical and prescribed rectangle proof for equal macro (2,d,n,n), d→∞,d=o(n), c=o(n) and literal forest count gates; together prior tiny-low and positive/half compactness now closes all such equal-macro narrow sequences, final synthesis source to follow. No unequal macros inferred. Low q≤C actual low-row nodal second-order local transverse detector source candidate, global placement unresolved. H3 paused.
