@@ -130,3 +130,7 @@ e44cb0a183ae433784459f02fd4cc131934e124c
 - 0510 c28ca9098d9c314346cb67840a4a2acbabe7eea3 20/20 exact; 0511 
 ### 0511 — FINAL binary-last odd small e actual joint Hessian/one Grassmann construction, e≲small sqrt(d) with exact gaps and base pure ranks, true selected central transfer; generic larger e not inferred. FINAL broad normalized LOWER C≥4 floor sum C, positive u/v, and u0 S≥L, genuine projected original-cross residual line injection and actual LL slack; remaining u0 S<L separate candidate. Independent root audits. No universal AOP/Lean.
 
+
+- 0511 49fffe5f16dc97db7c2d6b6b6fa0a5f4e3bc3d2b 20/20 exact; 0512 
+### 0512 LANDMARK — FINAL EVERY normalized fixed actual core integer-density ray C≥4,P,Q≥C+1,P+Q=M, all ranks for t≥explicit T=max(2μ,kλ,floor(Cλ/D)+1), arbitrary C. Final lower u0 S<L actual direct A↔B same-color switches, unused LL offset β0 independence, opposite source-pair avoidance, exact Hall projected injection and effective diagonal kernel independently audited. Combined all upper and other lower; prior small C separately accepted. No numerical tangent premise. Non-normalized rays/small widths/other growth and full AOP remain; no Lean.
+

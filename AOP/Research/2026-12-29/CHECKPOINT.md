@@ -1,3 +1,3 @@
-# Checkpoint 0511
+# Checkpoint 0512
 
-### 0511 — FINAL binary-last odd small e actual joint Hessian/one Grassmann construction, e≲small sqrt(d) with exact gaps and base pure ranks, true selected central transfer; generic larger e not inferred. FINAL broad normalized LOWER C≥4 floor sum C, positive u/v, and u0 S≥L, genuine projected original-cross residual line injection and actual LL slack; remaining u0 S<L separate candidate. Independent root audits. No universal AOP/Lean.
+### 0512 LANDMARK — FINAL EVERY normalized fixed actual core integer-density ray C≥4,P,Q≥C+1,P+Q=M, all ranks for t≥explicit T=max(2μ,kλ,floor(Cλ/D)+1), arbitrary C. Final lower u0 S<L actual direct A↔B same-color switches, unused LL offset β0 independence, opposite source-pair avoidance, exact Hall projected injection and effective diagonal kernel independently audited. Combined all upper and other lower; prior small C separately accepted. No numerical tangent premise. Non-normalized rays/small widths/other growth and full AOP remain; no Lean.
