@@ -501,3 +501,5 @@ Literal arithmetic D4 actual star-hole schedule 10 distinct rows, 120 F slots, 8
 ### 0729 — LANDMARK wider compatible eventual affine C−2 UPPER through u=P−1+t,1≤t≤P−2,v≥0, D=M,H=Q−1,L=P−1; actual direct primary surplus and standalone LL rank. No larger t/lower or universal AOP.
 
 ### 0730 — V24 candidate exact arithmetic compiler consumes accepted sparse seam/singleton/greedy bridge/all nonextreme multi-defect refinements, retains mandatory V23 correction. No numerical global cutoff.
+
+### 0731 — LANDMARK stronger physical first-axis reserve nonintegral-base actual mixed all-q, c≥p0+1 instead of c≥u h, all sufficiently large u under exact lower local gates and A_base≥0. True pivot graph and physical quotient repair. Extreme f=0/u with t0,t>0 remain; no universal result.
