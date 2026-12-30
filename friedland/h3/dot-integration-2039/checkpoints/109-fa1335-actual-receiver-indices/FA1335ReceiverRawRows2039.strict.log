@@ -1,0 +1,7 @@
+Rrow : (g : Owner) → (i : Fin 11) → (j : Fin (ell g)) → Fin (n g i j) → Array ℕ
+rowEvalNat : (g : Owner) → (i : Fin 11) → (j : Fin (ell g)) → Fin (n g i j) → ℕ
+rowPivotNat : (g : Owner) → (i : Fin 11) → (j : Fin (ell g)) → Fin (n g i j) → ℕ
+rowTransferNat : (g : Owner) → (i : Fin 11) → (j : Fin (ell g)) → Fin (n g i j) → ℕ
+rowReserved : (g : Owner) → (i : Fin 11) → (j : Fin (ell g)) → Fin (n g i j) → Bool
+pref : (g : Owner) → Fin 12 → Fin (ell g) → ℕ
+n : (g : Owner) → Fin 11 → Fin (ell g) → ℕ

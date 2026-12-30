@@ -1,0 +1,18 @@
+localPair_inj : ∀ (p : Fin ntr), Function.Injective (localPairFn p)
+basisEquivValue : ∀ (p : Fin ntr) (z : Fin b), ↑(finSumFinEquiv ((basisEquiv p) z)) = ↑z
+srcBasisInl : ∀ (p : Fin ntr) (z : Fin b), src p z = true → ∃ j, (basisEquiv p) z = Sum.inl j
+srcBasisInr : ∀ (p : Fin ntr) (z : Fin b), src p z = false → ∃ j, (basisEquiv p) z = Sum.inr j
+localSelPair : ∀ (p : Fin ntr), (localPair p) ((localEquiv p) (Sum.inr (localSel p))) = q0 p
+localBasisPair : ∀ (p : Fin ntr) (z : Fin b), src p z = true → ∃ j, qs p z = (localPair p) ((localEquiv p) (Sum.inl j))
+localSupport : ∀ (p : Fin ntr) (q : Pair),
+  RectangularH3.FA2039S.cofactorIndexSupport2039 src q0 qs q p → q ∈ Set.range ⇑(localPair p)
+localComplementDisjoint : ∀ (p : Fin ntr) (z : Fin b),
+  src p z = true → ∀ (j : Fin (pd p)), (localPair p) ((localEquiv p) (Sum.inr j)) ≠ qs p z
+'RectangularH3.FAActual13352039.localPair_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FAActual13352039.basisEquivValue' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.srcBasisInl' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.srcBasisInr' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.localSelPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FAActual13352039.localBasisPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FAActual13352039.localSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FAActual13352039.localComplementDisjoint' depends on axioms: [propext, Classical.choice, Quot.sound]

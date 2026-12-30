@@ -1,0 +1,9 @@
+rowEvalBound : ∀ (g : FAHall2039.FAFullPacket1335.Owner) (i : Fin 11) (j : Fin (FAHall2039.FAFullPacket1335.ell g))
+  (u : Fin (n g i j)), rowEvalNat g i j u < r
+rowPivotBound : ∀ (g : FAHall2039.FAFullPacket1335.Owner) (i : Fin 11) (j : Fin (FAHall2039.FAFullPacket1335.ell g))
+  (u : Fin (n g i j)), rowPivotNat g i j u < m g i.succ
+rowTransferBound : ∀ (g : FAHall2039.FAFullPacket1335.Owner) (i : Fin 11) (j : Fin (FAHall2039.FAFullPacket1335.ell g))
+  (u : Fin (n g i j)), rowTransferNat g i j u ≤ ntr
+'RectangularH3.FAActual13352039.rowEvalBound' does not depend on any axioms
+'RectangularH3.FAActual13352039.rowPivotBound' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.rowTransferBound' does not depend on any axioms

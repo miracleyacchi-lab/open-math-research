@@ -1,0 +1,27 @@
+pref_init : ∀ (g : FAHall2039.FAFullPacket1335.Owner) (j : Fin (FAHall2039.FAFullPacket1335.ell g)), pref g 0 j = 0
+pref_final : ∀ (g : FAHall2039.FAFullPacket1335.Owner) (j : Fin (FAHall2039.FAFullPacket1335.ell g)),
+  pref g (Fin.last 11) j = FAHall2039.FAFullPacket1335.K g
+count_next : ∀ (g : FAHall2039.FAFullPacket1335.Owner) (i : Fin 11) (j : Fin (FAHall2039.FAFullPacket1335.ell g)),
+  pref g i.castSucc j + n g i j = pref g i.succ j
+pref_cap : ∀ (g : FAHall2039.FAFullPacket1335.Owner) (i : Fin 12) (j : Fin (FAHall2039.FAFullPacket1335.ell g)),
+  pref g i j ≤ FAHall2039.FAFullPacket1335.K g
+m_sizes : ∀ (g : FAHall2039.FAFullPacket1335.Owner) (i : Fin 12), FAHall2039.FAFullPacket1335.K g ≤ m g i ∧ m g i ≤ b
+m_split : ∀ (g : FAHall2039.FAFullPacket1335.Owner) (i : Fin 11), ks g i + dk g i = m g i.succ
+prev_tag : ∀ (g : FAHall2039.FAFullPacket1335.Owner), reverseTag g 0 = FAHall2039.FAFullPacket1335.prev g
+next_tag : ∀ (g : FAHall2039.FAFullPacket1335.Owner) (i : Fin 11), next (reverseTag g i.succ) = reverseTag g i.castSucc
+owner_at_eval : ∀ (g : FAHall2039.FAFullPacket1335.Owner) (i : Fin 11) (j : Fin (FAHall2039.FAFullPacket1335.ell g))
+  (u : Fin (n g i j)), owner (rowEval g i j u) = reverseTag g i.succ
+receiverDims : ∀ (g : FAHall2039.FAFullPacket1335.Owner),
+  FAHall2039.FAFullPacket1335.K g = b - FAHall2039.FAFullPacket1335.M g ∧
+    FAHall2039.FAFullPacket1335.ell g = c - (FAHall2039.FAFullPacket1335.M g + m g 0) ∧
+      FAHall2039.FAFullPacket1335.M g + m g 0 ≤ c ∧ FAHall2039.FAFullPacket1335.M g ≤ b
+'RectangularH3.FAActual13352039.pref_init' depends on axioms: [propext]
+'RectangularH3.FAActual13352039.pref_final' does not depend on any axioms
+'RectangularH3.FAActual13352039.count_next' does not depend on any axioms
+'RectangularH3.FAActual13352039.pref_cap' does not depend on any axioms
+'RectangularH3.FAActual13352039.m_sizes' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.m_split' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.prev_tag' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.next_tag' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.owner_at_eval' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.receiverDims' depends on axioms: [propext, Quot.sound]

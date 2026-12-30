@@ -1,0 +1,21 @@
+rowTransferOwner : ∀ (g : FAHall2039.FAFullPacket1335.Owner) (i : Fin 11) (j : Fin (FAHall2039.FAFullPacket1335.ell g))
+  (w : Fin (n g i j)) (h : rowTransferNat g i j w ≠ 0), reverseTag g i.succ = physOwner (transferIdx g i j w h)
+rowTransferEval : ∀ (g : FAHall2039.FAFullPacket1335.Owner) (i : Fin 11) (j : Fin (FAHall2039.FAFullPacket1335.ell g))
+  (w : Fin (n g i j)) (h : rowTransferNat g i j w ≠ 0), rowEval g i j w = evalMark (transferIdx g i j w h)
+rowTransferDest : ∀ (g : FAHall2039.FAFullPacket1335.Owner) (i : Fin 11) (j : Fin (FAHall2039.FAFullPacket1335.ell g))
+  (w : Fin (n g i j)) (h : rowTransferNat g i j w ≠ 0), dest (transferIdx g i j w h) = g
+rowN_eq : ∀ (g : FAHall2039.FAFullPacket1335.Owner) (i : Fin 11) (j : Fin (FAHall2039.FAFullPacket1335.ell g))
+  (w : Fin (n g i j)) (h : rowTransferNat g i j w ≠ 0), m g i.succ = pm (transferIdx g i j w h)
+rowS_eq : ∀ (g : FAHall2039.FAFullPacket1335.Owner) (i : Fin 11) (j : Fin (FAHall2039.FAFullPacket1335.ell g))
+  (w : Fin (n g i j)) (h : rowTransferNat g i j w ≠ 0), m g i.castSucc = ps (transferIdx g i j w h)
+rowD_eq : ∀ (g : FAHall2039.FAFullPacket1335.Owner) (i : Fin 11) (j : Fin (FAHall2039.FAFullPacket1335.ell g))
+  (w : Fin (n g i j)) (h : rowTransferNat g i j w ≠ 0), dk g i = pd (transferIdx g i j w h)
+rowK_eq : ∀ (g : FAHall2039.FAFullPacket1335.Owner) (i : Fin 11) (j : Fin (FAHall2039.FAFullPacket1335.ell g))
+  (w : Fin (n g i j)) (h : rowTransferNat g i j w ≠ 0), ks g i = pk (transferIdx g i j w h)
+'RectangularH3.FAActual13352039.rowTransferOwner' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.rowTransferEval' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.rowTransferDest' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.rowN_eq' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.rowS_eq' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.rowD_eq' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FAActual13352039.rowK_eq' depends on axioms: [propext, Quot.sound]
