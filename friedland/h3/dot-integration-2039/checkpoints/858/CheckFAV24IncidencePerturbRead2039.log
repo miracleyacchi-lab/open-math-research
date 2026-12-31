@@ -1,0 +1,10 @@
+@incPerturbC_action : ∀ {a b c r : ℕ} (P : IncPlan a b r) (Y : Fin r → Fin b → ℂ) (Z : Fin r → Fin c → ℂ) (i : Fin a)
+  (j : Fin (P.M i)) (x : IncRows P i → ℂ) (t : RectangularH3.TensorIndex a b c),
+  (incPerturb P Y Z).mulVec ((incLocalC P Z i j).mulVec x) t =
+    ∑ h, incSpecialPairs P Y Z t ⟨i, ⟨j, (P.split i j) (Sum.inl h)⟩⟩ * x ((P.piv i) (Sum.inl h))
+'RectangularH3.FA2039S.incPerturbC_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incPerturbD_action : ∀ {a b c r : ℕ} (P : IncPlan a b r) (Y : Fin r → Fin b → ℂ) (Z : Fin r → Fin c → ℂ) (i : Fin a)
+  (j : Fin (P.M i)) (w : Fin (P.d i) → ℂ) (t : RectangularH3.TensorIndex a b c),
+  (incPerturb P Y Z).mulVec ((incLocalTailD P i j).mulVec w) t =
+    ∑ h, incSpecialPairs P Y Z t ⟨i, ⟨j, (P.split i j) (Sum.inr h)⟩⟩ * w h
+'RectangularH3.FA2039S.incPerturbD_action' depends on axioms: [propext, Classical.choice, Quot.sound]
