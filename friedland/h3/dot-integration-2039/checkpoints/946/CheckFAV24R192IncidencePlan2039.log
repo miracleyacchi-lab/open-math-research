@@ -1,0 +1,15 @@
+next_mem : ∀ (i : Fin 13), next i ∈ full i
+'RectangularH3.FA2039S.R192Incidence2039.next_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+no_self : ∀ (i : Fin 13), i ∉ full i
+'RectangularH3.FA2039S.R192Incidence2039.no_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+special_away : ∀ (i : Fin 13), 0 < d i → special i ≠ i ∧ special i ∉ full i
+'RectangularH3.FA2039S.R192Incidence2039.special_away' depends on axioms: [propext, Classical.choice, Quot.sound]
+labels_card : Fintype.card ((i : Fin 13) × Fin (m i)) = Fintype.card (Fin 192)
+'RectangularH3.FA2039S.R192Incidence2039.labels_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+split_card : ∀ (i : Fin 13) (j : Fin (m i)), Fintype.card (Fin (f i) ⊕ Fin (d i)) = Fintype.card { h // h ≠ j }
+'RectangularH3.FA2039S.R192Incidence2039.split_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+piv_card : ∀ (i : Fin 13),
+  Fintype.card (Fin (f i) ⊕ (g : ↥(full i)) × (Unit ⊕ Fin (m ↑g))) = Fintype.card ((_ : ↥(full i)) × Fin 21)
+'RectangularH3.FA2039S.R192Incidence2039.piv_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+plan : RectangularH3.FA2039S.IncPlan 13 21 192
+'RectangularH3.FA2039S.R192Incidence2039.plan' depends on axioms: [propext, Classical.choice, Quot.sound]
