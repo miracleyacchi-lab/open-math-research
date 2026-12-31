@@ -1,0 +1,14 @@
+'RectangularH3.FA2039S.incPerturbRelation_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+FAV24IncidenceSpecialRelationBox2039.lean:29:76: error: unsolved goals
+a b c r : ℕ
+P : IncPlan a b r
+Y : Fin r → Fin b → ℂ
+Z : Fin r → Fin c → ℂ
+t : Fin r
+g : Fin a
+T : Matrix (TensorIndex a b c) ((ArmIndex a b c r ⊕ IncF P) ⊕ IncK P) ℂ := incIdeal P Y Z
+j : (ArmIndex a b c r ⊕ IncF P) ⊕ IncK P := Sum.inl (Sum.inl (t, Sum.inl g))
+he : Packet.box (Packet.axis g) (Y t) (Z t) = fun i => T i j
+i : TensorIndex a b c
+⊢ incIdeal P Y Z i j = T i j
+'RectangularH3.FA2039S.incSpecialRelationBox' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
