@@ -1,0 +1,75 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M3350 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o FBPair5ActualAugmentationV4_2039.olean FBPair5ActualAugmentationV4_2039.lean
+FBPair5ActualAugmentationV4_2039.lean:66:15: error: This simp argument is unused:
+  Pair5Rows
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fintype.sum_sum_type, ord, Sum.elim_inl, Sum.elim_inr, pair5RowGroup, pair5XMark, Sum.inl.injEq,
+    Sum.inl_ne_inr, if_false, zero_mul, mul_zero, Finset.sum_const_zero, add_zero, pair5TargetColor, priv,
+    if_pos rfl] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FBPair5ActualAugmentationV4_2039.lean:66:25: error: This simp argument is unused:
+  Fintype.sum_sum_type
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Pair5Rows, ord, Sum.elim_inl, Sum.elim_inr, pair5RowGroup, pair5XMark, Sum.inl.injEq,
+    Sum.inl_ne_inr, if_false, zero_mul, mul_zero, Finset.sum_const_zero, add_zero, pair5TargetColor, priv,
+    if_pos rfl] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FBPair5ActualAugmentationV4_2039.lean:79:15: error: This simp argument is unused:
+  Pair5Rows
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fintype.sum_sum_type, ord, Sum.elim_inl, Sum.elim_inr, pair5RowGroup, pair5XMark, Sum.inr.injEq,
+    Sum.inl.injEq, Sum.inl_ne_inr, Sum.inr_ne_inl, if_false, zero_mul, mul_zero, Finset.sum_const_zero, zero_add,
+    add_zero, pair5TargetColor, priv] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FBPair5ActualAugmentationV4_2039.lean:79:25: error: This simp argument is unused:
+  Fintype.sum_sum_type
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Pair5Rows, ord, Sum.elim_inl, Sum.elim_inr, pair5RowGroup, pair5XMark, Sum.inr.injEq,
+    Sum.inl.injEq, Sum.inl_ne_inr, Sum.inr_ne_inl, if_false, zero_mul, mul_zero, Finset.sum_const_zero, zero_add,
+    add_zero, pair5TargetColor, priv] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FBPair5ActualAugmentationV4_2039.lean:92:15: error: This simp argument is unused:
+  Pair5Rows
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fintype.sum_sum_type, ord, Sum.elim_inl, Sum.elim_inr, pair5RowGroup, pair5XMark, Sum.inr.injEq,
+    Sum.inl_ne_inr, Sum.inr_ne_inl, if_false, zero_mul, mul_zero, Finset.sum_const_zero, zero_add, add_zero,
+    pair5TargetColor, priv] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FBPair5ActualAugmentationV4_2039.lean:92:25: error: This simp argument is unused:
+  Fintype.sum_sum_type
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Pair5Rows, ord, Sum.elim_inl, Sum.elim_inr, pair5RowGroup, pair5XMark, Sum.inr.injEq,
+    Sum.inl_ne_inr, Sum.inr_ne_inl, if_false, zero_mul, mul_zero, Finset.sum_const_zero, zero_add, add_zero,
+    pair5TargetColor, priv] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FBPair5ActualAugmentationV4_2039.lean:93:20: error: This simp argument is unused:
+  Sum.inl_ne_inr
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Pair5Rows, Fintype.sum_sum_type, ord, Sum.elim_inl, Sum.elim_inr, pair5RowGroup, pair5XMark,
+    Sum.inr.injEq, Sum.inr_ne_inl, if_false, zero_mul, mul_zero, Finset.sum_const_zero, zero_add, add_zero,
+    pair5TargetColor, priv] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FBPair5ActualAugmentationV4_2039.lean:127:83: error: Unused tactic linter: `decide +kernel` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FBPair5ActualAugmentationV4_2039.lean:130:86: error: Unused tactic linter: `decide +kernel` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'RectangularH3.FBOriginalV24.pair5_actual_projected_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.pair5_actual_augmented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.pair5_rows_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.pair5_free_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=1 elapsed_s=7.213 peak_rss_kib=2286212 proc_sample_kib=2286212 rusage_peak_kib=2286212 user_s=5.912 system_s=1.082
