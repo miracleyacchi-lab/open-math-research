@@ -1,0 +1,9 @@
+import FBV4Rows124125PaidTrim2039
+open RectangularH3 RectangularH3.Backwards107 RectangularH3.Backwards107.YearEnd RectangularH3.Reduction980 RectangularH3.DotFiniteNarrow2039
+example : finite1275 ↔ Box193 PostDPFA2039 ∧ Box193 PostDPFBMinusRows1241252039 := finite1275_postDP_rows124125_trim2039
+#check @PostDPFBMinusRows1241252039
+#print axioms PostDPFBMinusRows1241252039
+#check @FB_postDP_rows124125_trim2039
+#print axioms FB_postDP_rows124125_trim2039
+#check @finite1275_postDP_rows124125_trim2039
+#print axioms finite1275_postDP_rows124125_trim2039

@@ -1,0 +1,17 @@
+import FBV4QR124154GridPaid2039
+import FBV4Pair05LocalBridgeV8_2039
+import FBV4SingletonFreeLocalV8Candidate2039
+namespace RectangularH3.FBOriginalV24
+open RectangularH3 RectangularH3.DotFiniteNarrow2039
+open RectangularH3.DotFiniteCoverage2039
+
+theorem v4_row124_offer_actual2039 : V4OrbitOffer2039 25 25 124 :=
+  v4_row124_offer_pending v4_local_pair5_marked_singleton v4_local_pair6_free
+theorem v4_row124_grid_actual2039 : GridSpan 25 25 124 451 :=
+  v4_row124_grid_pending v4_local_pair5_marked_singleton v4_local_pair6_free
+def v4_row124_paid_actual2039 : GridPaidSoundChecker2039 PostDPFB2039 :=
+  v4_row124_paid_pending v4_local_pair5_marked_singleton v4_local_pair6_free
+#print axioms v4_row124_offer_actual2039
+#print axioms v4_row124_grid_actual2039
+#print axioms v4_row124_paid_actual2039
+end RectangularH3.FBOriginalV24

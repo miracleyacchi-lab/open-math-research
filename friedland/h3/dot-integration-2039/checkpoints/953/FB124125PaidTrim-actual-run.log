@@ -1,0 +1,35 @@
+mem=9245004 disk=1721948
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4500 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o FBV4Rows124125PaidTrim2039.olean FBV4Rows124125PaidTrim2039.lean
+'RectangularH3.DotFiniteNarrow2039.PostDPFBMinusRows1241252039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.FB_postDP_rows124125_trim2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.finite1275_postDP_rows124125_trim2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+monitored_exit=0 elapsed_s=5.212 peak_rss_kib=3548916 proc_sample_kib=3523196 rusage_peak_kib=3548916 user_s=2.876 system_s=2.207
+monitored_command=leanchecker -v FBV4Rows124125PaidTrim2039
+replaying FBV4Rows124125PaidTrim2039
+monitored_exit=0 elapsed_s=15.700 peak_rss_kib=3144060 proc_sample_kib=3144060 rusage_peak_kib=3143548 user_s=3.901 system_s=11.679
+replaying FBV4Rows124125PaidTrim2039
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4500 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o FBV4Rows124125PaidTrim2039Type.olean FBV4Rows124125PaidTrim2039Type.lean
+PostDPFBMinusRows1241252039 : Scope
+'RectangularH3.DotFiniteNarrow2039.PostDPFBMinusRows1241252039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FB_postDP_rows124125_trim2039 : Box193 PostDPFB2039 ↔ Box193 PostDPFBMinusRows1241252039
+'RectangularH3.DotFiniteNarrow2039.FB_postDP_rows124125_trim2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+finite1275_postDP_rows124125_trim2039 : finite1275 ↔ Box193 PostDPFA2039 ∧ Box193 PostDPFBMinusRows1241252039
+'RectangularH3.DotFiniteNarrow2039.finite1275_postDP_rows124125_trim2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+monitored_exit=0 elapsed_s=4.812 peak_rss_kib=3531108 proc_sample_kib=3518232 rusage_peak_kib=3531108 user_s=2.759 system_s=1.848
+monitored_command=leanchecker -v FBV4Rows124125PaidTrim2039Type
+replaying FBV4Rows124125PaidTrim2039Type
+monitored_exit=0 elapsed_s=17.522 peak_rss_kib=3144000 proc_sample_kib=3144000 rusage_peak_kib=3143588 user_s=4.234 system_s=13.041
+replaying FBV4Rows124125PaidTrim2039Type
+COMPLETE FBV4Rows124125PaidTrim2039
