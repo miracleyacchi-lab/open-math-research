@@ -1,0 +1,4 @@
+import FAV24IncidenceSpecialMomentAxis2039
+open RectangularH3.FA2039S
+#check @incSpecialMomentAxis
+#print axioms incSpecialMomentAxis
