@@ -43,6 +43,8 @@ import DuetU2.Lemma733
 import DuetU2.Lemma733Q
 import DuetU2.GroupLimit
 import DuetU2.Receiver
+import DuetU2.ReceiverYZ
+import DuetU2.GenericReceiver
 
 /-! 型の照合と公理の確認。各定理が propext, Classical.choice, Quot.sound 以外の公理に
 依存しないことを `#print axioms` で記録する。 -/
@@ -330,3 +332,15 @@ open RectangularH3.DuetU2
 #print axioms lim0_wmJ
 #print axioms relOK_wmJ
 #print axioms receiver_assembly
+#print axioms quotMat_mulVec_eq_zero
+#print axioms quotMat_surjective
+#print axioms PQ_tens
+#print axioms PQ_surjective
+#print axioms receiver_yz
+#print axioms exists_common_span_top
+#print axioms span_curry_top
+#print axioms span_tens_top
+#print axioms evV_jvecP
+#print axioms recvColP_span
+#print axioms fColP_span
+#print axioms receiver_generic

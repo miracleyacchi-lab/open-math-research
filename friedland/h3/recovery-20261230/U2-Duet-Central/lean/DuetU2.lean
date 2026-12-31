@@ -43,3 +43,5 @@ import DuetU2.Lemma733
 import DuetU2.Lemma733Q
 import DuetU2.GroupLimit
 import DuetU2.Receiver
+import DuetU2.ReceiverYZ
+import DuetU2.GenericReceiver
