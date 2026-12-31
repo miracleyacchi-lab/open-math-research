@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+"""Exact bounded R219 unconditional original GridSpan root declaration census only. No literal row evaluation.
+Read original serialized declarations/headers only, bounded core Lean --run.
+No target project import, addDecl, proof replay, numerical eval or extraction.
+"""
+import argparse,csv,fcntl,hashlib,json,re,resource,shutil,subprocess,sys
+from pathlib import Path
+sha=lambda b:hashlib.sha256(b).hexdigest()
+RAW_PINS={'h3-dot-fa-graft2039/RawFA1335SelectedAgainstBase2039-v2.lean':'09c85b80aa9be3d96cda675d653779743bba289d887c175d6e2a3f2f77de14ac','h3-dot-fa-graft2039/RawFA1335DPTerminalsIdentity2039-v2.lean':'2b3e2a5c6332739ebd9122a21ac7be05c1317a5d82eef2d2c33944415f797a15','h3-dot-fa-graft2039/RawFA1335GeneratedFamilyCensus2039.lean':'8743f2ed0a3c0a016f07b248843b3cdeaa51ef330483acffac02a65f045fc336','h3-dot-integration-candidates/run_monitored.py':'30aad2a20a07c50fd460ac54a813f2ef009b88c08e1e6b0d9a74c8a65de47a66'}
+
+def path_under(base,p):
+    x=(base/p).resolve();assert x.is_relative_to(base.resolve()),(base,p);return x
+
+def sealed(p,h):
+    b=p.read_bytes();assert sha(b)==h,(p,'SHA');return b
+
+def manifest_verify(manifest,h):
+    rows={};base=manifest.parent.resolve()
+    for l in sealed(manifest,h).decode().splitlines():
+        m=re.fullmatch(r'([a-f0-9]{64})  (.+)',l);assert m,(manifest,l); hh,n=m.groups();p=path_under(base,n);assert p!=manifest.resolve() and n not in rows;sealed(p,hh);rows[n]=hh
+    return rows
+
+def manifest_write(out):
+    p=out/'RAW-ONLY.sha256';assert not p.exists();files=sorted(x for x in out.iterdir() if x.is_file());p.write_text(''.join(f'{sha(x.read_bytes())}  {x.name}\n' for x in files))
+
+def mem_available_kib():return int(re.search(r'^MemAvailable:\s+(\d+)',Path('/proc/meminfo').read_text(),re.M).group(1))
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--workspace',type=Path,required=True);p.add_argument('--phase',choices=['census','compare'],required=True)
+    p.add_argument('--inventory-dir',type=Path,required=True);p.add_argument('--inventory-seal',type=Path,required=True);p.add_argument('--inventory-seal-sha256',required=True)
+    p.add_argument('--prep-dir',type=Path);p.add_argument('--prep-manifest-sha256');p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--timeout-s',type=int,default=60);p.add_argument('--cap-mib',type=int,choices=[1024,1536],default=1536)
+    p.add_argument('--authorization',required=True,choices=['actual-r219-original-root-accepted-and-parent-approved'])
+    n=p.parse_args();R=n.workspace.resolve();I=n.inventory_dir.resolve();W=n.output.resolve();assert I.is_relative_to(R) and W.is_relative_to(R) and not W.exists();assert 10<=n.timeout_s<=120
+    for x,h in RAW_PINS.items():sealed(path_under(R,x),h)
+    # Seal must be in inventory dir, with direct relative filenames. Exact
+    # source/header inventory and root evidence is required before raw read.
+    assert n.inventory_seal.resolve().parent==I
+    rows=manifest_verify(n.inventory_seal,n.inventory_seal_sha256)
+    required={'provider-census.json','providers.relative.tsv','providers.absolute.txt','accepted-terminal-map.tsv','roots.txt','LOCAL-ACTUAL-PROVIDER-MANIFESTS.json'};assert required<=rows.keys()
+    J=json.loads((I/'provider-census.json').read_text());assert 'No exact raw closure yet' in J['status']
+    exact_r219={'RectangularH3.FA2039S.R219Incidence2039.grid_r219'}
+    assert len(J['roots'])==1 and set(J['roots'])==exact_r219 and J['accepted_terminal_names']==4144
+    for q in J['root_exact_records']:
+        assert q['actual_root_status'] in {'strict0_K0_exact_type0_typeK0','strict0_K0_exact_type0_no_declarations_in_type_audit'}
+        for rel,h in q['root_evidence'].items():sealed(path_under(R,rel),h)
+    local=json.loads((I/'LOCAL-ACTUAL-PROVIDER-MANIFESTS.json').read_text());assert len(local)==67 and set(local)==set(J['local_source_modules'])
+    for name,x in local.items():
+        v=J['local_source_modules'][name];assert x['source_sha256']==v['source_sha256'] and x['object_sha256']==v['object_sha256']
+        manifest_verify(path_under(R,x['manifest']),x['sha256'])
+    rootnames=[x for x in (I/'roots.txt').read_text().splitlines() if x];assert rootnames==J['roots']
+    # Exact original unconditional R219 GridSpan proof root only.
+    assert set(rootnames)==exact_r219
+    assert {(q['root_module'],q['root_object_sha256']) for q in J['root_exact_records']}=={('FAV24R219IncidenceFinalLocalFillV4_2039','4c3b2d61482b593eaae366375e99d316cb9f715201740300e71c354d5a1f1216')}
+    f=path_under(R,J['accepted_F_object']);sealed(f,J['accepted_F_sha256'])
+    for x in J['accepted_terminal_stages']:
+        stage=path_under(R,x['stage_dir']);accepted=manifest_verify(stage/x['manifest'],x['manifest_sha256']);assert x['object'] in accepted;assert accepted[x['object']]==x['object_sha256']
+        assert {'strict_exit=0','K_exit=0'}<=set((stage/'stage.status.txt').read_text().splitlines())
+    inv=[];resolved=[];total=0
+    for z in csv.DictReader((I/'providers.relative.tsv').read_text().splitlines(),delimiter='\t'):
+        # Keep exact archived literal route for raw provider ordering. Check
+        # its symlink-resolved target separately, within authorized workspace.
+        obj=path_under(R,z['object_relative']);size=int(z['bytes']);assert len(sealed(obj,z['sha256']))==size;inv.append(str(R/z['object_relative']));resolved.append(str(obj));total+=size
+    assert sorted(inv)==sorted((I/'providers.absolute.txt').read_text().splitlines());assert total==J['provider_bytes']==38_646_616 and total<=100_000_000
+    assert len(inv)==J['total_provider_count']==127 and len(set(inv))==len(inv)==len(set(resolved))
+    prep=None
+    if n.phase=='compare':
+        assert n.prep_dir and n.prep_manifest_sha256
+        prep=n.prep_dir.resolve();assert prep.is_relative_to(R);pr=manifest_verify(prep/'SOURCE.sha256',n.prep_manifest_sha256);assert {'RAW-PREP.json','selected-names.txt','external-names.txt'}<=pr.keys();P=json.loads((prep/'RAW-PREP.json').read_text())
+        assert not P['known_project_name_hits'] and not P['suspicious_project_prefix_unresolved'];assert P['inventory_sha256']==rows['provider-census.json'];assert len(P['terminal_groups'])<=17
+    # All read-only gates done before creating output or acquiring shared lock.
+    # This V2 permits census only; separately authorize any later raw compare.
+    assert n.phase=='census'
+    out_cap=6*1024*1024
+    reserve=14*1024*1024
+    floor=1717986918
+    lock=open(R/'h3-dot-lean.lock','a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    assert mem_available_kib()>=3145728 and shutil.disk_usage(R).free>=floor+reserve
+    oldsoft,oldhard=resource.getrlimit(resource.RLIMIT_FSIZE)
+    assert oldhard==resource.RLIM_INFINITY or oldhard>=out_cap
+    resource.setrlimit(resource.RLIMIT_FSIZE,(out_cap,out_cap))
+    W.mkdir(parents=True);cfg={'phase':n.phase,'cap_mib':n.cap_mib,'hard_single_file_bytes':out_cap,'required_free_before_start_bytes':floor+reserve,'disk_floor_bytes':floor,'timeout_s':n.timeout_s,'mem_available_kib':mem_available_kib(),'free_disk_bytes':shutil.disk_usage(R).free,'inventory_seal_sha256':n.inventory_seal_sha256,'prep_manifest_sha256':n.prep_manifest_sha256,'raw_tool_sha256':RAW_PINS,'scope':'ReadModuleData only. No target project import, addDecl, original or selected proof replay, arithmetic evaluation.'};(W/'resource-gate.json').write_text(json.dumps(cfg,indent=2)+'\n')
+    B=R/'h3-dot-base-recovery/base/v';monitor=R/'h3-dot-integration-candidates/run_monitored.py';G=R/'h3-dot-fa-graft2039'
+    def run(tool,args,name):
+        assert mem_available_kib()>=3145728 and shutil.disk_usage(R).free>=floor+out_cap+1024*1024
+        logfile=W/(name+'.log');status=W/(name+'.status.txt')
+        cmd=['bash','-c','cd "$1";source env65.sh;shift;exec "$@"','raw-only',str(B),sys.executable,str(monitor),str(n.timeout_s),'lean','-j1','-M'+str(n.cap_mib),'--run',str(G/tool),*[str(x) for x in args]]
+        print('raw-only bounded phase',name,flush=True)
+        with logfile.open('x') as out:rc=subprocess.run(cmd,cwd=W,stdout=out,stderr=subprocess.STDOUT).returncode
+        status.write_text(f'raw_exit={rc}\n'); print('raw_exit',rc,flush=True)
+        assert logfile.stat().st_size<=out_cap and shutil.disk_usage(R).free>=floor
+        if rc!=0:manifest_write(W);raise SystemExit(rc or 6)
+        assert re.search(r'^monitored_exit=0(?:\s|$)',logfile.read_text(),re.M)
+        return logfile
+    try:
+        if n.phase=='census':
+            run('RawFA1335SelectedAgainstBase2039-v2.lean',[I/'roots.txt',I/'providers.absolute.txt',f,I/'accepted-terminal-map.tsv',R],'raw-census')
+        else:
+            reports=[]
+            for i,x in enumerate(P['terminal_groups'],1):
+                mp=prep/x['map'];sealed(mp,x['map_sha256']);obj=path_under(R,x['actual_object_relative']);sealed(obj,x['actual_object_sha256'])
+                log=run('RawFA1335DPTerminalsIdentity2039-v2.lean',[mp,obj],f'terminal-{i:02}-literal-compare')
+                txt=log.read_text();assert re.search(rf'^COMPARE_TOTAL\t{x["names"]}\tmismatches=0$',txt,re.M),'Actual raw comparison mismatch, stop before further stage'
+                reports.append({'map':x['map'],'log':str(log.relative_to(R)),'sha256':sha(log.read_bytes())})
+            (W/'COMPARISON-SPEC.json').write_text(json.dumps(reports,indent=2)+'\n')
+            run('RawFA1335GeneratedFamilyCensus2039.lean',[prep/'selected-names.txt',I/'providers.absolute.txt'],'generated-family-graph')
+    except BaseException:
+        if not (W/'RAW-ONLY.sha256').exists():manifest_write(W)
+        raise
+    manifest_write(W)
+    print('RAW ONLY complete, manifest',sha((W/'RAW-ONLY.sha256').read_bytes()),'; no selected proof checked',flush=True)
+if __name__=='__main__':main()
