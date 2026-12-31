@@ -10,9 +10,9 @@
 - Mathlib 0df444a360eaa60ab8c11dca51a86af692955474（リポジトリ本体の lake-manifest.json と依存の版も全て一致）。
   キャッシュ配布元に接続できないため、必要な 1,891 件を手元でビルドした。
 - 厳格設定 `lean -j1 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000` でコンパイル rc=0。
-- `leanchecker -v` で DuetU2.Degeneration、Interpolation、Generic、Lemma85First、Factorization、LeadingDegree、Strip、Orbit、StripDet、GoodBeta、ShiftBasis、Interp828、DivDiff828、StripCarry、SpanLimit、Combin85、Large85A、Large85B、Lemma85Large、Annihilator、Local72、Sys72、Count72、Main72、Eta72、Basis72、Conc72、Eigen72、EigenConc72 がいずれも rc=0、`replaying` あり、
+- `leanchecker -v` で DuetU2.Degeneration、Interpolation、Generic、Lemma85First、Factorization、LeadingDegree、Strip、Orbit、StripDet、GoodBeta、ShiftBasis、Interp828、DivDiff828、StripCarry、SpanLimit、Combin85、Large85A、Large85B、Lemma85Large、Annihilator、Local72、Sys72、Count72、Main72、Eta72、Basis72、Conc72、Eigen72、EigenConc72、Coloring72、SmallB、SmallPos、SmallA、SmallC、SmallD、SmallCore がいずれも rc=0、`replaying` あり、
   `error|sorryAx|warning|ofReduce|trustCompiler` なし（records/*.kernel.log）。
-- `#print axioms`（records/Verify.log）：全187定理が `[propext, Classical.choice, Quot.sound]` のみ。
+- `#print axioms`（records/Verify.log）：全243定理が `[propext, Classical.choice, Quot.sound]` のみ。
   sorry、admit、native_decide、追加公理なし。
 
 ## 成果1：退化の代数化（lean/DuetU2/Degeneration.lean）
@@ -295,6 +295,33 @@ theorem eigen72_bound (hw : w < v) (α : Fin (k + 1) → ℂ) (hα : Function.In
 `E` で係数を取り替えて `D₀` と `T` を同時に対角化した系（`N_e = N E`）でも同じ評価が成り立つ（`eigen72_bound`）。
 `E` は成分ごとに閉じるので `D₀` と可換。`det E = 1` はブロック三角（残り段数で分割）で示した。
 
+## 成果14：P < 2l の場合の列族の構成（Coloring72.lean、SmallB.lean、SmallPos.lean、SmallA.lean、SmallC.lean、SmallD.lean、SmallCore.lean、第11区切り）
+```lean
+theorem pathCond_scI (hk : 1 ≤ k) (hw : w < v) (hw0 : 0 < w) (ω : ℂ) (hω : IsPrimitiveRoot ω 3) :
+    PathCond (scI hw (gamC hk hw)) (DeltaC hk hw ω)
+theorem small_core (hK : K = startP b S + b S + 2) (hKp : K + 3 ≤ p)
+    (hbpos : ∀ j, j < S → 1 ≤ b j)
+    (ho : (o = 2 ∧ (S = 0 ∨ 1 ≤ b S)) ∨ (o = 3 ∧ b S = 0 ∧ 1 ≤ S))
+    (hθ : ∀ h, θ h ^ 3 = 1) (hlam : ∀ h, lam h ≠ 0) (Ne : Fin v → Fin P → ℂ)
+    (hζU : ∀ m c, ∑ h, Ne c h * ζ h m = 0)
+    (hζli : ∀ y : Fin l → ℂ, (∀ h, ∑ m, ζ h m * y m = 0) → y = 0) (B0 : ℕ)
+    (hB0 : finrank ℂ (Sol72 S (fun i c h => Ne c h * lam h ^ i)
+      (fun j c h => Ne c h * θ h * lam h ^ b j) b) ≤ B0) :
+    ∃ (s vv cc : Fin P → ℂ) (Y : Fin P → Fin K → ℂ) (z : Fin P → Fin l → ℂ)
+      (W : Submodule ℂ (Fin p → ℂ)),
+      Function.Injective s ∧ finrank ℂ W = cntP b S (Qm b S o) ∧
+      K * l - B0 ≤ finrank ℂ (span ℂ (family69 hp s vv cc Y z W))
+```
+第8.40節の構成をそのまま形式化した。傾き `s_h = τ_h − ε/(3λ_h) + ε² h`（`τ = θ²`、`θ³ = 1`）、速度 `s_h⁴ − s_h`、
+係数は指数 `o + 2 + q`（位置 `q ≤ K − o`）に `ε^{E(q)} e_q`、通常多項式は `Σ_{ρ<o} x^ρ e_{K−o+ρ}`
+（`b_s > 0` または区間が一つなら `o = 2`、`b_s = 0` なら `o = 3`）。番号付きの位置の第二因子 (71) を `ε^{E(q−1)}` で割った
+極限は `−τ²/λ e_q + τ² e_{q−1} + [q−1 は番号なし] τ e_{q−2}`（`FPp_eval0`）。基本点の積 `H_0` は `ε` の多項式を係数とする
+多項式として扱い（`Hb`、`PbE_eval`）、通常列の係数は `ε` を決めた後で `ord_coeffs` から取る。
+極限の消滅形式 `X` から評価ベクトル `x_q ∈ ker N_e` を作ると極限の関係を満たし（`limrel_of_ann`）、区間の初期ベクトル
+`Z_i = x_{start i} + [i ≥ 1] θ x_{start i − 1}` は固有基底の (72) の解で、`Z = 0` なら `X = 0`（`zof_mem`、`zof_inj`）。
+`b_s = 0` の場合は論文の「独立な二座標」の代わりに、通常多項式を二次にして同じ単射を得た。
+辺の色分けは各軌道の代表元からの位置の偶奇、対角成分は同色の道での深さに応じた `ω^{0,1,2}`（`pathCond_scI`）。
+
 ## U2 の残余との関係（逆算）
 - 残余 `secondPort1113 (after1326 S)`（S = trim1112 (tail1098 bounds1086 region1086 further1094)）のうち
   b≥25000 の無限域は a=5〜8 の高欠損中央域（第6段 README）で、論文では第8章補遺〜補遺九・定理X.2 による。
@@ -307,8 +334,10 @@ theorem eigen72_bound (hw : w < v) (α : Fin (k + 1) → ℂ) (hα : Function.In
 
 ## 未解決（正確に）
 1. 補題8.5 の第二主張のうち P < 2l の場合（第8.39〜8.43節）：η = 0 の連立系の次元（区間ごとの入出力と消滅空間の次元）は
-   成果12で済んだ。η の半連続性と固有基底も成果13で済んだ（道の条件を満たす色分けと三乗根の具体的な選び方、
-   `w = 0` の場合は未）。残りは傾きを三乗根に近づける ε の極限と (69) の族への組み立て（第8.40節）、K の縮小。P ≥ 2l の場合は成果11で済んだ。第8.31節の無限域（`M_i ≥ m ≥ 3ℓ_g`）では
+   成果12で済んだ。η の半連続性と固有基底は成果13、色分けと三乗根の選び方と ε の極限による (69) の族の構成は
+   成果14で済んだ（`small_core`）。残りは、(i) `w = 0` の場合（`T = ω` を第一成分に掛ける版）、(ii) `small_core` と
+   `eigen72_bound` を `Idx ≃ Fin P` で結び、`B₀ = u_s + l − (b_s + 1)v = (Kl − Pn)_+` の整数計算と区間の長さ
+   `b_j = ⌊jl/v⌋ − ⌊(j−1)l/v⌋` の選び方、K の縮小を合わせて補題8.5 の P < 2l の場合を述べること。P ≥ 2l の場合は成果11で済んだ。第8.31節の無限域（`M_i ≥ m ≥ 3ℓ_g`）では
    補題8.5 を呼ぶ場面は全て P ≥ 2l だが、補題8.10（`2A ≤ 5l`）は P < 2l の構成（第8.40〜8.43節）を使う。
 2. 補題8.7（第8.44〜8.51節）と定理X.2（第24版補遺）：補題8.5 を受け手ごとに組み合わせる部分。
 3. 第8.36〜8.70節の整数範囲の分割と、付録 T・U・V の整数検査（論文自身で a=25〜163 だけで約6.9億点）を、
@@ -329,6 +358,7 @@ theorem eigen72_bound (hw : w < v) (α : Fin (k + 1) → ℂ) (hα : Function.In
 ```
 383f6f16798b8b27cbf1c2a394c2536f4d80035347252333c852916f5b91e10e  lean/DuetU2/Annihilator.lean
 8d6d464d29fd115c81c026e832262dc5ab06ab2eff244f5706d6067443628c3c  lean/DuetU2/Basis72.lean
+cdf9f82449d3b3946fb8fdb4ea8ce7b0750abb45dbf550168a190d0f76d5e23b  lean/DuetU2/Coloring72.lean
 59d51307f40809ef8d84a28f19e90616de91cc96a3bd9ffb5b0b919de22f1928  lean/DuetU2/Combin85.lean
 a031999dbb5c2b255c39ce105010670be6bb282aae24f81d328ce329fb71dee1  lean/DuetU2/Conc72.lean
 e0da77f55e7f797ac0d6a9613ad22b87e5a4e9e2cee2bd500aeef2b5aa4cd488  lean/DuetU2/Count72.lean
@@ -351,6 +381,12 @@ f31666be2133c706cfdf5d951e12f39ce3f0144429831cf1bf37ff9a95886375  lean/DuetU2/In
 398cff73959f02d76bbca5d3215d0c6a8af03d79a59c1460b9534a126f3ff297  lean/DuetU2/Main72.lean
 e4c0c9ccea944708a7bcf8b511bfa15d4c60808b18720227b823cc66f7349f04  lean/DuetU2/Orbit.lean
 769b00744053d841223ecdd76eba3d1488decdf5818a5800a38e555483f6e549  lean/DuetU2/ShiftBasis.lean
+f3219764f5bf49519fa5527a3eeac3f32211eb34487632ddb5a58bb37f916525  lean/DuetU2/SmallA.lean
+b4ffddb8a43dc030ffa25f4c10b0f20b9a8fb8887e4344980269fad326471fae  lean/DuetU2/SmallB.lean
+e75bb9a5c657fa5a3f450611fa3a5db35c78769f5469746970a1a3b69c017e7f  lean/DuetU2/SmallC.lean
+639e25d253747a95aefe93cb26c28685536eb36b4196fc4e0e17d1011e38cd71  lean/DuetU2/SmallCore.lean
+0b32662ca8e214fade62bbbfbaf2dc8cca7b87186078e7539381fe0e0b7ccde7  lean/DuetU2/SmallD.lean
+a97bbf0283cd7e611b33e1815413131f86c03c212e27974b07b4af6ba61a3ae1  lean/DuetU2/SmallPos.lean
 95c74f69a29f9bf6af269ce33c30072bfc1dd00a957b6d0b609b6180feac260a  lean/DuetU2/SpanLimit.lean
 3842fec707ed6a7c2c8dc66ac4daa42463b71d3c0a935df693b5a5bba90a5604  lean/DuetU2/Strip.lean
 6cccbf88e2cc0344e58bba319d137beda4efc0fb4f984197be0d5e556680ec52  lean/DuetU2/StripCarry.lean

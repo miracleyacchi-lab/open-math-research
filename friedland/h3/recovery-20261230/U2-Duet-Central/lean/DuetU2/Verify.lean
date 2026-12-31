@@ -27,6 +27,13 @@ import DuetU2.Basis72
 import DuetU2.Conc72
 import DuetU2.Eigen72
 import DuetU2.EigenConc72
+import DuetU2.Coloring72
+import DuetU2.SmallB
+import DuetU2.SmallPos
+import DuetU2.SmallA
+import DuetU2.SmallC
+import DuetU2.SmallD
+import DuetU2.SmallCore
 
 /-! 型の照合と公理の確認。各定理が propext, Classical.choice, Quot.sound 以外の公理に
 依存しないことを `#print axioms` で記録する。 -/
@@ -220,3 +227,59 @@ open RectangularH3.DuetU2
 #print axioms mulRows_Arow
 #print axioms mulRows_OutN
 #print axioms eigen72_bound
+#print axioms pos_spec
+#print axioms orep_perm
+#print axioms pos_unique
+#print axioms pos_perm
+#print axioms two_le_period
+#print axioms col_lt
+#print axioms col_three
+#print axioms gamC_three
+#print axioms scI_some
+#print axioms pathCond_scI
+#print axioms DeltaC_cube
+#print axioms startP_succ
+#print axioms startP_ge
+#print axioms startP_mono
+#print axioms limrel_pow
+#print axioms zof_mem
+#print axioms zof_inj
+#print axioms not_isNum_start
+#print axioms isNum_mid
+#print axioms cntP_zero
+#print axioms cntP_succ
+#print axioms cntP_mono
+#print axioms cntP_start
+#print axioms exists_interval
+#print axioms isNum_pred_iff
+#print axioms isNum_decomp
+#print axioms not_two_nonnum
+#print axioms sP_eq
+#print axioms sP_cube
+#print axioms sP_eval0
+#print axioms QP_eval0
+#print axioms sP_injective
+#print axioms cP_eq
+#print axioms cP_low
+#print axioms Ee_ge_one
+#print axioms Ee_mono
+#print axioms Ee_num
+#print axioms num_pos
+#print axioms FP_eq
+#print axioms FPp_eval0
+#print axioms Hb_map
+#print axioms PbE_eval
+#print axioms cP_eval0
+#print axioms YP_eval0
+#print axioms YP_eval
+#print axioms ratio_quartic
+#print axioms card_NsetP
+#print axioms mem_NsetP
+#print axioms VP_eq
+#print axioms sum_fin_ite
+#print axioms dot_xOf
+#print axioms limrel_of_ann
+#print axioms wForm_li
+#print axioms small_lower
+#print axioms divDiff_one
+#print axioms small_core

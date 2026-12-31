@@ -27,3 +27,10 @@ import DuetU2.Basis72
 import DuetU2.Conc72
 import DuetU2.Eigen72
 import DuetU2.EigenConc72
+import DuetU2.Coloring72
+import DuetU2.SmallB
+import DuetU2.SmallPos
+import DuetU2.SmallA
+import DuetU2.SmallC
+import DuetU2.SmallD
+import DuetU2.SmallCore
