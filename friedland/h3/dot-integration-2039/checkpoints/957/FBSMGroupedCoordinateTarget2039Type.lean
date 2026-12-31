@@ -1,0 +1,3 @@
+import FBSMGroupedCoordinateTarget2039
+#check @RectangularH3.FBOriginalV24.smGroupTarget_coordinate_onto2039
+#print axioms RectangularH3.FBOriginalV24.smGroupTarget_coordinate_onto2039
