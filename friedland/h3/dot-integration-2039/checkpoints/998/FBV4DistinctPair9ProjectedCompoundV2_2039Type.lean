@@ -1,0 +1,46 @@
+import FBV4DistinctPair9ProjectedCompoundV2_2039
+#check @RectangularH3.FBOriginalV24.dp9RadialOrQ2039
+#print axioms RectangularH3.FBOriginalV24.dp9RadialOrQ2039
+#check @RectangularH3.FBOriginalV24.dp9Owner1Radials2039
+#print axioms RectangularH3.FBOriginalV24.dp9Owner1Radials2039
+#check @RectangularH3.FBOriginalV24.dp9GammaConormalZero2039
+#print axioms RectangularH3.FBOriginalV24.dp9GammaConormalZero2039
+#check @RectangularH3.FBOriginalV24.dp9RadialConormalSupport2039
+#print axioms RectangularH3.FBOriginalV24.dp9RadialConormalSupport2039
+#check @RectangularH3.FBOriginalV24.dp9OrdinaryRestrict2039
+#print axioms RectangularH3.FBOriginalV24.dp9OrdinaryRestrict2039
+#check @RectangularH3.FBOriginalV24.dp9PrivateATailRestrict2039
+#print axioms RectangularH3.FBOriginalV24.dp9PrivateATailRestrict2039
+#check @RectangularH3.FBOriginalV24.dp9PolyLOrdRead2039
+#print axioms RectangularH3.FBOriginalV24.dp9PolyLOrdRead2039
+#check @RectangularH3.FBOriginalV24.dp9PolyLMomentRead2039
+#print axioms RectangularH3.FBOriginalV24.dp9PolyLMomentRead2039
+#check @RectangularH3.FBOriginalV24.dp9ProjectedConormalZero2039
+#print axioms RectangularH3.FBOriginalV24.dp9ProjectedConormalZero2039
+
+#check @RectangularH3.FBOriginalV24.dp9ProjectedRadRead2039
+#print axioms RectangularH3.FBOriginalV24.dp9ProjectedRadRead2039
+#check @RectangularH3.FBOriginalV24.dp9ProjectedOrdRead2039
+#print axioms RectangularH3.FBOriginalV24.dp9ProjectedOrdRead2039
+#check @RectangularH3.FBOriginalV24.dp9ProjectedSingleCellRead2039
+#print axioms RectangularH3.FBOriginalV24.dp9ProjectedSingleCellRead2039
+#check @RectangularH3.FBOriginalV24.dp9ZConormalSum2039
+#print axioms RectangularH3.FBOriginalV24.dp9ZConormalSum2039
+#check @RectangularH3.FBOriginalV24.dp9ZConormalNonzeroBasis2039
+#print axioms RectangularH3.FBOriginalV24.dp9ZConormalNonzeroBasis2039
+#check @RectangularH3.FBOriginalV24.dp9ProjectedRadOrd2039
+#print axioms RectangularH3.FBOriginalV24.dp9ProjectedRadOrd2039
+#check @RectangularH3.FBOriginalV24.dp9ProjectedRadMark2039
+#print axioms RectangularH3.FBOriginalV24.dp9ProjectedRadMark2039
+#check @RectangularH3.FBOriginalV24.dp9OrdinaryBasisRead2039
+#print axioms RectangularH3.FBOriginalV24.dp9OrdinaryBasisRead2039
+#check @RectangularH3.FBOriginalV24.dp9PrivateBasisRead2039
+#print axioms RectangularH3.FBOriginalV24.dp9PrivateBasisRead2039
+#check @RectangularH3.FBOriginalV24.dp9ProjectedSurj2039
+#print axioms RectangularH3.FBOriginalV24.dp9ProjectedSurj2039
+
+#check @RectangularH3.FBOriginalV24.dp9GroupSumRead2039
+#print axioms RectangularH3.FBOriginalV24.dp9GroupSumRead2039
+
+#check @RectangularH3.FBOriginalV24.dp9GroupCorrRead2039
+#print axioms RectangularH3.FBOriginalV24.dp9GroupCorrRead2039

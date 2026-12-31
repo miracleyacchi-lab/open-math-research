@@ -1,0 +1,13 @@
+import FBV4DistinctPair9OriginalCompoundV2_2039
+#check @RectangularH3.FBOriginalV24.dp9OrigFreeRead2039
+#print axioms RectangularH3.FBOriginalV24.dp9OrigFreeRead2039
+#check @RectangularH3.FBOriginalV24.dp9OrigRadMarkRead2039
+#print axioms RectangularH3.FBOriginalV24.dp9OrigRadMarkRead2039
+#check @RectangularH3.FBOriginalV24.dp9OrigRadRead2039
+#print axioms RectangularH3.FBOriginalV24.dp9OrigRadRead2039
+
+#check @RectangularH3.FBOriginalV24.dp9OrigCorrRead2039
+#print axioms RectangularH3.FBOriginalV24.dp9OrigCorrRead2039
+
+#check @RectangularH3.FBOriginalV24.v4_local_pair9_distinct_structural2039
+#print axioms RectangularH3.FBOriginalV24.v4_local_pair9_distinct_structural2039

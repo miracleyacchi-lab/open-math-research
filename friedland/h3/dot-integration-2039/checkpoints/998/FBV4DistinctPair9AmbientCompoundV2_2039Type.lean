@@ -1,0 +1,14 @@
+import FBV4DistinctPair9AmbientCompoundV2_2039
+#check @RectangularH3.FBOriginalV24.dp9RankIndexOnto2039
+#print axioms RectangularH3.FBOriginalV24.dp9RankIndexOnto2039
+#check @RectangularH3.FBOriginalV24.dp9TopFreeActualOnto2039
+#print axioms RectangularH3.FBOriginalV24.dp9TopFreeActualOnto2039
+
+#check @RectangularH3.FBOriginalV24.dp9FreeActualNormal2039
+#print axioms RectangularH3.FBOriginalV24.dp9FreeActualNormal2039
+
+#check @RectangularH3.FBOriginalV24.dp9ProjectedSolution2039
+#print axioms RectangularH3.FBOriginalV24.dp9ProjectedSolution2039
+
+#check @RectangularH3.FBOriginalV24.dp9SemanticAmbient2039
+#print axioms RectangularH3.FBOriginalV24.dp9SemanticAmbient2039

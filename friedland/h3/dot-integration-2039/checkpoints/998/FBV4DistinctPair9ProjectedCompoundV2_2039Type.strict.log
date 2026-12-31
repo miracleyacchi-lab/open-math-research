@@ -1,0 +1,171 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4500 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o FBV4DistinctPair9ProjectedCompoundV2_2039Type.olean FBV4DistinctPair9ProjectedCompoundV2_2039Type.lean
+RectangularH3.FBOriginalV24.dp9RadialOrQ2039 : ∀ (a : RectangularH3.FBOriginalV24.DP9A2039)
+  (b : RectangularH3.FBOriginalV24.DP9B2039),
+  a = 0 ∨ a = 1 ∧ b = 0 ∨ (∃ j, RectangularH3.FBOriginalV24.dp9QAxis2039 b j = a) ∨ ∃ q, ↑q = (b, a)
+'RectangularH3.FBOriginalV24.dp9RadialOrQ2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9Owner1Radials2039 : ∀ (b : RectangularH3.FBOriginalV24.DP9B2039),
+  b ≠ 0 → ∃ q, ↑q = (b, 1)
+'RectangularH3.FBOriginalV24.dp9Owner1Radials2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9GammaConormalZero2039 : ∀ (point : RectangularH3.FBOriginalV24.DP9Var2039 → ℂ)
+  (V : RectangularH3.FBOriginalV24.DP9Conormal2039),
+  Function.Surjective (RectangularH3.FBOriginalV24.dp9GammaVal2039 point).mulVec →
+    (∀ (t : RectangularH3.FBOriginalV24.DP9Tail2039) (b : RectangularH3.FBOriginalV24.DP9B2039),
+        ∑ g, RectangularH3.FBOriginalV24.dp9GammaVal2039 point g t * V g 0 b = 0) →
+      ∀ (g : RectangularH3.FBOriginalV24.DP9Group2039) (b : RectangularH3.FBOriginalV24.DP9B2039), V g 0 b = 0
+'RectangularH3.FBOriginalV24.dp9GammaConormalZero2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9RadialConormalSupport2039 : ∀ (V : RectangularH3.FBOriginalV24.DP9Conormal2039),
+  (∀ (g : RectangularH3.FBOriginalV24.DP9Group2039) (b : RectangularH3.FBOriginalV24.DP9B2039), V g 0 b = 0) →
+    (∀ (g : RectangularH3.FBOriginalV24.DP9Group2039) (q : RectangularH3.FBOriginalV24.DP9ReceiverLabel2039),
+        V g (↑q).2 (↑q).1 = 0) →
+      (∀ (g : RectangularH3.FBOriginalV24.DP9Group2039), ∑ b, V g 1 b = 0) →
+        ∀ (g : RectangularH3.FBOriginalV24.DP9Group2039) (a : RectangularH3.FBOriginalV24.DP9A2039)
+          (b : RectangularH3.FBOriginalV24.DP9B2039),
+          (∀ (j : RectangularH3.FBOriginalV24.DP9QCoord2039 b), RectangularH3.FBOriginalV24.dp9QAxis2039 b j ≠ a) →
+            V g a b = 0
+'RectangularH3.FBOriginalV24.dp9RadialConormalSupport2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9OrdinaryRestrict2039 : ∀ (point : RectangularH3.FBOriginalV24.DP9Var2039 → ℂ)
+  (V : RectangularH3.FBOriginalV24.DP9Conormal2039),
+  (∀ (g : RectangularH3.FBOriginalV24.DP9Group2039) (a : RectangularH3.FBOriginalV24.DP9A2039)
+      (b : RectangularH3.FBOriginalV24.DP9B2039),
+      (∀ (j : RectangularH3.FBOriginalV24.DP9QCoord2039 b), RectangularH3.FBOriginalV24.dp9QAxis2039 b j ≠ a) →
+        V g a b = 0) →
+    (∀ (l : RectangularH3.FBOriginalV24.DP9Label2039) (b : RectangularH3.FBOriginalV24.DP9B2039),
+        ∑ a, RectangularH3.FBOriginalV24.dp9XVal2039 point l a * V (RectangularH3.FBOriginalV24.dp9GroupOf2039 l) a b =
+          0) →
+      ∀ (l : RectangularH3.FBOriginalV24.DP9Label2039) (b : RectangularH3.FBOriginalV24.DP9B2039),
+        ∑ j,
+            RectangularH3.FBOriginalV24.dp9XVal2039 point l (RectangularH3.FBOriginalV24.dp9QAxis2039 b j) *
+              V (RectangularH3.FBOriginalV24.dp9GroupOf2039 l) (RectangularH3.FBOriginalV24.dp9QAxis2039 b j) b =
+          0
+'RectangularH3.FBOriginalV24.dp9OrdinaryRestrict2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9PrivateATailRestrict2039 : ∀ (point : RectangularH3.FBOriginalV24.DP9Var2039 → ℂ)
+  (V : RectangularH3.FBOriginalV24.DP9Conormal2039),
+  (∀ (g : RectangularH3.FBOriginalV24.DP9Group2039) (a : RectangularH3.FBOriginalV24.DP9A2039)
+      (b : RectangularH3.FBOriginalV24.DP9B2039),
+      (∀ (j : RectangularH3.FBOriginalV24.DP9QCoord2039 b), RectangularH3.FBOriginalV24.dp9QAxis2039 b j ≠ a) →
+        V g a b = 0) →
+    (∀ (c : RectangularH3.FBOriginalV24.DP9Color2039) (a : RectangularH3.FBOriginalV24.DP9A2039),
+        ∑ g, RectangularH3.FBOriginalV24.dp9MomentVal2039 point g 1 c * ∑ b, V g a b = 0) →
+      ∀ (c : RectangularH3.FBOriginalV24.DP9Color2039) (b : RectangularH3.FBOriginalV24.DP9B2039)
+        (t : RectangularH3.FBOriginalV24.DP9TailPart2039 b),
+        ∑ g,
+            RectangularH3.FBOriginalV24.dp9MomentVal2039 point g 1 c *
+              V g (RectangularH3.FBOriginalV24.dp9TailAxis2039 b t) b =
+          0
+'RectangularH3.FBOriginalV24.dp9PrivateATailRestrict2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9PolyLOrdRead2039 : ∀ (point : RectangularH3.FBOriginalV24.DP9Var2039 → ℂ)
+  (b : RectangularH3.FBOriginalV24.DP9B2039) (z : RectangularH3.FBOriginalV24.DP9DualCol2039 b → ℂ)
+  (l : RectangularH3.FBOriginalV24.DP9Label2039),
+  ((RectangularH3.FBOriginalV24.dp9PolyL2039 b).map ⇑(MvPolynomial.eval point)).mulVec z (Sum.inl l) =
+    ∑ j,
+      RectangularH3.FBOriginalV24.dp9XVal2039 point l (RectangularH3.FBOriginalV24.dp9QAxis2039 b j) *
+        z (RectangularH3.FBOriginalV24.dp9GroupOf2039 l, j)
+'RectangularH3.FBOriginalV24.dp9PolyLOrdRead2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9PolyLMomentRead2039 : ∀ (point : RectangularH3.FBOriginalV24.DP9Var2039 → ℂ)
+  (b : RectangularH3.FBOriginalV24.DP9B2039) (z : RectangularH3.FBOriginalV24.DP9DualCol2039 b → ℂ)
+  (c : RectangularH3.FBOriginalV24.DP9Color2039) (s : RectangularH3.FBOriginalV24.DP9MomentSlot2039 b),
+  ((RectangularH3.FBOriginalV24.dp9PolyL2039 b).map ⇑(MvPolynomial.eval point)).mulVec z (Sum.inr (c, s)) =
+    ∑ g,
+      RectangularH3.FBOriginalV24.dp9MomentVal2039 point g (RectangularH3.FBOriginalV24.dp9SourceMomentAxis2039 b s) c *
+        z (g, RectangularH3.FBOriginalV24.dp9SlotCoord2039 b s)
+'RectangularH3.FBOriginalV24.dp9PolyLMomentRead2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9ProjectedConormalZero2039 : ∀ (point : RectangularH3.FBOriginalV24.DP9Var2039 → ℂ)
+  (V : RectangularH3.FBOriginalV24.DP9Conormal2039),
+  Function.Surjective (RectangularH3.FBOriginalV24.dp9GammaVal2039 point).mulVec →
+    (∀ (b : RectangularH3.FBOriginalV24.DP9B2039),
+        Function.Injective ((RectangularH3.FBOriginalV24.dp9PolyL2039 b).map ⇑(MvPolynomial.eval point)).mulVec) →
+      (∀ (g : RectangularH3.FBOriginalV24.DP9Group2039) (q : RectangularH3.FBOriginalV24.DP9ReceiverLabel2039),
+          V g (↑q).2 (↑q).1 = 0) →
+        (∀ (g : RectangularH3.FBOriginalV24.DP9Group2039), ∑ b, V g 1 b = 0) →
+          (∀ (l : RectangularH3.FBOriginalV24.DP9Label2039) (b : RectangularH3.FBOriginalV24.DP9B2039),
+              ∑ a,
+                  RectangularH3.FBOriginalV24.dp9XVal2039 point l a *
+                    V (RectangularH3.FBOriginalV24.dp9GroupOf2039 l) a b =
+                0) →
+            (∀ (t : RectangularH3.FBOriginalV24.DP9Tail2039) (b : RectangularH3.FBOriginalV24.DP9B2039),
+                ∑ g, RectangularH3.FBOriginalV24.dp9GammaVal2039 point g t * V g 0 b = 0) →
+              (∀ (i : RectangularH3.FBOriginalV24.DP9Mark2039) (c : RectangularH3.FBOriginalV24.DP9Color2039)
+                  (b : RectangularH3.FBOriginalV24.DP9B2039),
+                  ∑ g,
+                      RectangularH3.FBOriginalV24.dp9MomentVal2039 point g
+                          (RectangularH3.FBOriginalV24.dp9MarkLift2039 i) c *
+                        V g (RectangularH3.FBOriginalV24.dp9MarkLift2039 i) b =
+                    0) →
+                (∀ (c : RectangularH3.FBOriginalV24.DP9Color2039) (a : RectangularH3.FBOriginalV24.DP9A2039),
+                    ∑ g, RectangularH3.FBOriginalV24.dp9MomentVal2039 point g 1 c * ∑ b, V g a b = 0) →
+                  ∀ (g : RectangularH3.FBOriginalV24.DP9Group2039) (a : RectangularH3.FBOriginalV24.DP9A2039)
+                    (b : RectangularH3.FBOriginalV24.DP9B2039), V g a b = 0
+'RectangularH3.FBOriginalV24.dp9ProjectedConormalZero2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9ProjectedRadRead2039 : ∀ (point : RectangularH3.FBOriginalV24.DP9Var2039 → ℂ)
+  (z : RectangularH3.FBOriginalV24.DP9ProjRow2039 → ℂ) (g : RectangularH3.FBOriginalV24.DP9Group2039)
+  (q : RectangularH3.FBOriginalV24.DP9Rad2039),
+  (RectangularH3.FBOriginalV24.dp9ProjectedMatrix2039 point).transpose.mulVec z (Sum.inl (g, q)) =
+    ∑ d, RectangularH3.FBOriginalV24.dp9RadMatrix2039 q d * z (g, d)
+'RectangularH3.FBOriginalV24.dp9ProjectedRadRead2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9ProjectedOrdRead2039 : ∀ (point : RectangularH3.FBOriginalV24.DP9Var2039 → ℂ)
+  (z : RectangularH3.FBOriginalV24.DP9ProjRow2039 → ℂ) (l : RectangularH3.FBOriginalV24.DP9Label2039)
+  (b : RectangularH3.FBOriginalV24.DP9B2039),
+  (RectangularH3.FBOriginalV24.dp9ProjectedMatrix2039 point).transpose.mulVec z (Sum.inr (Sum.inl (l, b))) =
+    ∑ a, RectangularH3.FBOriginalV24.dp9XVal2039 point l a * z (RectangularH3.FBOriginalV24.dp9GroupOf2039 l, a, b)
+'RectangularH3.FBOriginalV24.dp9ProjectedOrdRead2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9ProjectedSingleCellRead2039 : ∀ (point : RectangularH3.FBOriginalV24.DP9Var2039 → ℂ)
+  (z : RectangularH3.FBOriginalV24.DP9ProjRow2039 → ℂ) (h : RectangularH3.FBOriginalV24.DP9Corr2039)
+  (a : RectangularH3.FBOriginalV24.DP9A2039) (b : RectangularH3.FBOriginalV24.DP9B2039)
+  (v : RectangularH3.FBOriginalV24.DP9Group2039 → ℂ),
+  (∀ (g : RectangularH3.FBOriginalV24.DP9Group2039) (d : RectangularH3.FBOriginalV24.DP9D2039),
+      RectangularH3.FBOriginalV24.dp9GroupCorrection2039 point h g d = if d.1 = a ∧ d.2 = b then v g else 0) →
+    (RectangularH3.FBOriginalV24.dp9ProjectedMatrix2039 point).transpose.mulVec z (Sum.inr h) = ∑ g, v g * z (g, a, b)
+'RectangularH3.FBOriginalV24.dp9ProjectedSingleCellRead2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9ZConormalSum2039 : ∀ (z : RectangularH3.FBOriginalV24.DP9ProjRow2039 → ℂ)
+  (g : RectangularH3.FBOriginalV24.DP9Group2039) (a : RectangularH3.FBOriginalV24.DP9A2039),
+  ∑ b, RectangularH3.FBOriginalV24.dp9ZConormal2039 z g a b = z (g, a, 0)
+'RectangularH3.FBOriginalV24.dp9ZConormalSum2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9ZConormalNonzeroBasis2039 : ∀ (z : RectangularH3.FBOriginalV24.DP9ProjRow2039 → ℂ)
+  (g : RectangularH3.FBOriginalV24.DP9Group2039) (a : RectangularH3.FBOriginalV24.DP9A2039)
+  (b : RectangularH3.FBOriginalV24.DP9B2039), b ≠ 0 → RectangularH3.FBOriginalV24.dp9ZConormal2039 z g a b = z (g, a, b)
+'RectangularH3.FBOriginalV24.dp9ZConormalNonzeroBasis2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9ProjectedRadOrd2039 : ∀ (z : RectangularH3.FBOriginalV24.DP9ProjRow2039 → ℂ)
+  (g : RectangularH3.FBOriginalV24.DP9Group2039) (q : RectangularH3.FBOriginalV24.DP9ReceiverLabel2039),
+  ∑ d, RectangularH3.FBOriginalV24.dp9RadMatrix2039 (Sum.inl q) d * z (g, d) =
+    RectangularH3.FBOriginalV24.dp9ZConormal2039 z g (↑q).2 (↑q).1
+'RectangularH3.FBOriginalV24.dp9ProjectedRadOrd2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9ProjectedRadMark2039 : ∀ (z : RectangularH3.FBOriginalV24.DP9ProjRow2039 → ℂ)
+  (g : RectangularH3.FBOriginalV24.DP9Group2039),
+  ∑ d, RectangularH3.FBOriginalV24.dp9RadMatrix2039 (Sum.inr ()) d * z (g, d) = z (g, 1, 0)
+'RectangularH3.FBOriginalV24.dp9ProjectedRadMark2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9OrdinaryBasisRead2039 : ∀ (point : RectangularH3.FBOriginalV24.DP9Var2039 → ℂ)
+  (z : RectangularH3.FBOriginalV24.DP9ProjRow2039 → ℂ),
+  (∀ (l : RectangularH3.FBOriginalV24.DP9Label2039) (j : RectangularH3.FBOriginalV24.DP9B2039),
+      ∑ a, RectangularH3.FBOriginalV24.dp9XVal2039 point l a * z (RectangularH3.FBOriginalV24.dp9GroupOf2039 l, a, j) =
+        0) →
+    ∀ (l : RectangularH3.FBOriginalV24.DP9Label2039) (b : RectangularH3.FBOriginalV24.DP9B2039),
+      ∑ a,
+          RectangularH3.FBOriginalV24.dp9XVal2039 point l a *
+            RectangularH3.FBOriginalV24.dp9ZConormal2039 z (RectangularH3.FBOriginalV24.dp9GroupOf2039 l) a b =
+        0
+'RectangularH3.FBOriginalV24.dp9OrdinaryBasisRead2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9PrivateBasisRead2039 : ∀ (z : RectangularH3.FBOriginalV24.DP9ProjRow2039 → ℂ)
+  (v : RectangularH3.FBOriginalV24.DP9Group2039 → ℂ) (a : RectangularH3.FBOriginalV24.DP9A2039),
+  (∀ (j : RectangularH3.FBOriginalV24.DP9B2039), ∑ g, v g * z (g, a, j) = 0) →
+    ∀ (b : RectangularH3.FBOriginalV24.DP9B2039), ∑ g, v g * RectangularH3.FBOriginalV24.dp9ZConormal2039 z g a b = 0
+'RectangularH3.FBOriginalV24.dp9PrivateBasisRead2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9ProjectedSurj2039 : ∀ (point : RectangularH3.FBOriginalV24.DP9Var2039 → ℂ),
+  Function.Surjective (RectangularH3.FBOriginalV24.dp9GammaVal2039 point).mulVec →
+    (∀ (b : RectangularH3.FBOriginalV24.DP9B2039),
+        Function.Injective ((RectangularH3.FBOriginalV24.dp9PolyL2039 b).map ⇑(MvPolynomial.eval point)).mulVec) →
+      Function.Surjective (RectangularH3.FBOriginalV24.dp9ProjectedMatrix2039 point).mulVec
+'RectangularH3.FBOriginalV24.dp9ProjectedSurj2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9GroupSumRead2039 : ∀
+  (T : Matrix RectangularH3.FBOriginalV24.DP9Label2039 RectangularH3.FBOriginalV24.DP9D2039 ℂ)
+  (g : RectangularH3.FBOriginalV24.DP9Group2039) (d : RectangularH3.FBOriginalV24.DP9D2039),
+  RectangularH3.FBOriginalV24.qrGroupSum2039 RectangularH3.FBOriginalV24.dp9GroupQ2039 T g d =
+    ∑ s, T (Sum.inl ⟨g, s⟩) d + T (Sum.inr g) d
+'RectangularH3.FBOriginalV24.dp9GroupSumRead2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9GroupCorrRead2039 : ∀ (point : RectangularH3.FBOriginalV24.DP9Var2039 → ℂ)
+  (h : RectangularH3.FBOriginalV24.DP9Corr2039) (g : RectangularH3.FBOriginalV24.DP9Group2039)
+  (d : RectangularH3.FBOriginalV24.DP9D2039),
+  RectangularH3.FBOriginalV24.qrGroupSum2039 RectangularH3.FBOriginalV24.dp9GroupQ2039
+      (RectangularH3.FBOriginalV24.dp9ActualC2039 point h) g d =
+    RectangularH3.FBOriginalV24.dp9GroupCorrection2039 point h g d
+'RectangularH3.FBOriginalV24.dp9GroupCorrRead2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=0 elapsed_s=3.412 peak_rss_kib=2381992 proc_sample_kib=2371968 rusage_peak_kib=2381992 user_s=2.238 system_s=1.168

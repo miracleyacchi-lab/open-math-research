@@ -1,0 +1,191 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4500 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o FBV4DistinctPair9ProjectedCompound2039.olean FBV4DistinctPair9ProjectedCompound2039.lean
+FBV4DistinctPair9ProjectedCompound2039.lean:141:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ x ∈ ?m.35, ?m.36 x
+in the target expression
+  ∑ x,
+      ∑ y,
+        ∑ x_1,
+          (eval point) (if dp9GroupOf2039 l = (x, y) then dp9PolyX2039 l (dp9QAxis2039 b x_1) else 0) *
+            z ((x, y), x_1) =
+    ∑ j, dp9XVal2039 point l (dp9QAxis2039 b j) * z (dp9GroupOf2039 l, j)
+
+point : DP9Var2039 → ℂ
+b : DP9B2039
+z : DP9DualCol2039 b → ℂ
+l : DP9Label2039
+⊢ ∑ x,
+      ∑ y,
+        ∑ x_1,
+          (eval point) (if dp9GroupOf2039 l = (x, y) then dp9PolyX2039 l (dp9QAxis2039 b x_1) else 0) *
+            z ((x, y), x_1) =
+    ∑ j, dp9XVal2039 point l (dp9QAxis2039 b j) * z (dp9GroupOf2039 l, j)
+FBV4DistinctPair9ProjectedCompound2039.lean:156:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ x ∈ ?m.51, ?m.52 x
+in the target expression
+  ∑ y,
+      ∑ x,
+        (eval point)
+            (if x = dp9SlotCoord2039 b s then dp9PolyMoment2039 (g, y) (dp9SourceMomentAxis2039 b s) c else 0) *
+          z ((g, y), x) =
+    ∑ y, dp9MomentVal2039 point (g, y) (dp9SourceMomentAxis2039 b s) c * z ((g, y), dp9SlotCoord2039 b s)
+
+point : DP9Var2039 → ℂ
+b : DP9B2039
+z : DP9DualCol2039 b → ℂ
+c : DP9Color2039
+s : DP9MomentSlot2039 b
+g : DP9Color2039
+a✝ : g ∈ Finset.univ
+⊢ ∑ y,
+      ∑ x,
+        (eval point)
+            (if x = dp9SlotCoord2039 b s then dp9PolyMoment2039 (g, y) (dp9SourceMomentAxis2039 b s) c else 0) *
+          z ((g, y), x) =
+    ∑ y, dp9MomentVal2039 point (g, y) (dp9SourceMomentAxis2039 b s) c * z ((g, y), dp9SlotCoord2039 b s)
+FBV4DistinctPair9ProjectedCompound2039.lean:202:25: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (DP9TailPart2039 1) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  DP9TailPart2039 1
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FBV4DistinctPair9ProjectedCompound2039.lean:203:25: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (DP9TailPart2039 1) 1
+numerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is
+  DP9TailPart2039 1
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FBV4DistinctPair9ProjectedCompound2039.lean:208:25: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (DP9TailPart2039 2) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  DP9TailPart2039 2
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FBV4DistinctPair9ProjectedCompound2039.lean:209:25: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (DP9TailPart2039 2) 1
+numerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is
+  DP9TailPart2039 2
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FBV4DistinctPair9ProjectedCompound2039.lean:214:25: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (DP9TailPart2039 3) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  DP9TailPart2039 3
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FBV4DistinctPair9ProjectedCompound2039.lean:215:25: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (DP9TailPart2039 3) 1
+numerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is
+  DP9TailPart2039 3
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FBV4DistinctPair9ProjectedCompound2039.lean:249:23: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (DP9TailPart2039 0) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  DP9TailPart2039 0
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FBV4DistinctPair9ProjectedCompound2039.lean:250:23: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (DP9TailPart2039 0) 1
+numerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is
+  DP9TailPart2039 0
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FBV4DistinctPair9ProjectedCompound2039.lean:251:23: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (DP9TailPart2039 0) 2
+numerals are polymorphic in Lean, but the numeral `2` cannot be used in a context where the expected type is
+  DP9TailPart2039 0
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+'RectangularH3.FBOriginalV24.dp9RadialOrQ2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp9Owner1Radials2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp9GammaConormalZero2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp9RadialConormalSupport2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp9OrdinaryRestrict2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp9PrivateATailRestrict2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp9PolyLOrdRead2039' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp9PolyLMomentRead2039' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp9ProjectedConormalZero2039' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+FBV4DistinctPair9ProjectedCompound2039.lean:328:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ x ∈ ?m.32, ?m.33 x
+in the target expression
+  ∑ x, ∑ y, ∑ x_1, ∑ y_1, (if (x, y) = g then dp9RadMatrix2039 q (x_1, y_1) else 0) * z ((x, y), x_1, y_1) =
+    ∑ x, ∑ y, dp9RadMatrix2039 q (x, y) * z (g, x, y)
+
+point : DP9Var2039 → ℂ
+z : DP9ProjRow2039 → ℂ
+g : DP9Group2039
+q : DP9Rad2039
+⊢ ∑ x, ∑ y, ∑ x_1, ∑ y_1, (if (x, y) = g then dp9RadMatrix2039 q (x_1, y_1) else 0) * z ((x, y), x_1, y_1) =
+    ∑ x, ∑ y, dp9RadMatrix2039 q (x, y) * z (g, x, y)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  function expected
+    dp9RadMatrix2039 q
+FBV4DistinctPair9ProjectedCompound2039.lean:342:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ x ∈ ?m.36, ?m.37 x
+in the target expression
+  ∑ x,
+      ∑ y,
+        ∑ x_1,
+          ∑ x_2, (if dp9GroupOf2039 l = (x, y) ∧ x_2 = b then dp9XVal2039 point l x_1 else 0) * z ((x, y), x_1, x_2) =
+    ∑ a, dp9XVal2039 point l a * z (dp9GroupOf2039 l, a, b)
+
+point : DP9Var2039 → ℂ
+z : DP9ProjRow2039 → ℂ
+l : DP9Label2039
+b : DP9B2039
+⊢ ∑ x,
+      ∑ y,
+        ∑ x_1,
+          ∑ x_2, (if dp9GroupOf2039 l = (x, y) ∧ x_2 = b then dp9XVal2039 point l x_1 else 0) * z ((x, y), x_1, x_2) =
+    ∑ a, dp9XVal2039 point l a * z (dp9GroupOf2039 l, a, b)
+FBV4DistinctPair9ProjectedCompound2039.lean:366:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ x ∈ ?m.60, ?m.61 x
+in the target expression
+  ∑ y, ∑ x, ∑ x_1, (if x = a ∧ x_1 = b then v (g, y) else 0) * z ((g, y), x, x_1) = ∑ y, v (g, y) * z ((g, y), a, b)
+
+point : DP9Var2039 → ℂ
+z : DP9ProjRow2039 → ℂ
+h : DP9Corr2039
+a : DP9A2039
+b : DP9B2039
+v : DP9Group2039 → ℂ
+eq : ∀ (g : DP9Group2039) (d : DP9D2039), dp9GroupCorrection2039 point h g d = if d.1 = a ∧ d.2 = b then v g else 0
+g : DP9Color2039
+a✝ : g ∈ Finset.univ
+⊢ ∑ y, ∑ x, ∑ x_1, (if x = a ∧ x_1 = b then v (g, y) else 0) * z ((g, y), x, x_1) = ∑ y, v (g, y) * z ((g, y), a, b)
+'RectangularH3.FBOriginalV24.dp9ProjectedRadRead2039' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FBOriginalV24.dp9ProjectedOrdRead2039' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FBOriginalV24.dp9ProjectedSingleCellRead2039' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FBOriginalV24.dp9ZConormalSum2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp9ZConormalNonzeroBasis2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp9ProjectedRadOrd2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp9ProjectedRadMark2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp9OrdinaryBasisRead2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp9PrivateBasisRead2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp9ProjectedSurj2039' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp9GroupSumRead2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp9GroupCorrRead2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=1 elapsed_s=9.445 peak_rss_kib=2553444 proc_sample_kib=2553444 rusage_peak_kib=2553444 user_s=7.668 system_s=1.658
