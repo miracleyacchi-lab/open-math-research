@@ -1,0 +1,21 @@
+@incDetCoord_exists : ∀ {a b r : ℕ} (P : IncPlan a b r) (i : Fin a) (j : Fin (P.M i)),
+  P.M i ≤ b →
+    (∀ (g : IncDFull P i), P.M ↑g < b) →
+      Fintype.card ((g : IncDFull P i) × Fin (b - P.M ↑g - 1)) = P.f i → Nonempty (IncDetCoord P i j)
+'RectangularH3.FA2039S.incDetCoord_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incDetRow : ∀ {a b r : ℕ} (P : IncPlan a b r) {i : Fin a} {j : Fin (P.M i)} (D : IncDetCoord P i j)
+  (x : IncRows P i → ℂ) (g : IncDFull P i) (k : Fin b),
+  (incLocalA P (incDetY P D) i j).mulVec x ⟨g, k⟩ =
+    ∑ t, (if k = D.source (incDPivot P i j t) then 1 else 0) * x ((P.piv i) (Sum.inl t)) +
+      ((if k = D.source j then 1 else 0) * x ((P.piv i) (Sum.inr ⟨g, Sum.inl ()⟩)) +
+        ∑ u, (if k = (D.own g) u then 1 else 0) * x ((P.piv i) (Sum.inr ⟨g, Sum.inr u⟩)))
+'RectangularH3.FA2039S.incDetRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incDetCoord_nonzero : ∀ {a b r : ℕ} (P : IncPlan a b r) {i : Fin a} {j : Fin (P.M i)} (D : IncDetCoord P i j),
+  (incLocalA P (incDetY P D) i j).det ≠ 0
+'RectangularH3.FA2039S.incDetCoord_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incDetWitness_coord : ∀ {a b r : ℕ} (P : IncPlan a b r),
+  (∀ (i : Fin a), P.M i ≤ b) →
+    (∀ (i : Fin a), P.M i < b) →
+      (∀ (i : Fin a), Fintype.card ((g : IncDFull P i) × Fin (b - P.M ↑g - 1)) = P.f i) →
+        ∀ (i : Fin a) (j : Fin (P.M i)), ∃ Y, (incLocalA P Y i j).det ≠ 0
+'RectangularH3.FA2039S.incDetWitness_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
