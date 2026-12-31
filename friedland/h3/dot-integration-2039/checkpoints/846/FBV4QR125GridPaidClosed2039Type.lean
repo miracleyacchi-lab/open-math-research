@@ -1,0 +1,8 @@
+import FBV4QR125GridPaidClosed2039
+open RectangularH3.FBOriginalV24
+#check @v4_row125_offer_actual2039
+#print axioms v4_row125_offer_actual2039
+#check @v4_row125_grid_actual2039
+#print axioms v4_row125_grid_actual2039
+#check @v4_row125_paid_actual2039
+#print axioms v4_row125_paid_actual2039
