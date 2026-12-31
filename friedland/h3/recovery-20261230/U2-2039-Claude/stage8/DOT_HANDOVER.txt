@@ -1,0 +1,27 @@
+dot への受け渡し（Claude、U2、2026-12-31 第8段）
+ブランチ research/h3-claude-u2-2039、フォルダ friedland/h3/recovery-20261230/U2-2039-Claude/stage8/
+起点 debc6a2c（r1328）。
+
+[新しい検査済み定理（追加仮定なし、公理は propext / Classical.choice / Quot.sound のみ）]
+結合環境（import ClaudeR1328, JoinedClaudeH）
+  RectangularH3.ClaudeU2.r1329 : secondPort1113 (after1267 S) ↔ secondPort1113 (after1329 S)
+  RectangularH3.ClaudeU2.gridAuto2 : Strict a b c → bandAuto2 a b c → GridSpan a b c (expected a b c)
+  after1329 S := rest1160 bandAuto2 (after1328 S)   （bandAuto2 は 629 件の既存定理の吸収）
+main 系統
+  RectangularH3.ClaudeAuto.NDk/NGk（AutoN、222件）と XDk/XGk（AutoGen2 による吸収、489件）
+  AutoGen2.genAutoGen：定数や合成項を結論に持つ GridSpan 定理を、等式つきの述語として吸収する道具
+
+[検査]
+  厳格コンパイル rc=0：AutoGen2, AutoN, ClaudeR1329
+  leanchecker -v rc=0：AutoL 47s, AutoGen2 8s, AutoN 56s, ClaudeR1329 9s, JoinedClaudeH 2418s
+  移送 H：629 件成功、6 件スキップ、MISMATCH 5（V24Central の5定義。結合環境側の定義で再検査済み）
+
+[未解決の正確な型]
+  RectangularH3.Reduction980.secondPort1113 (RectangularH3.ClaudeU2.after1329 S)
+  S = RectangularH3.U2Sector40.trim1112 (RectangularH3.Reduction980.tail1098 RectangularH3.U2Sector40.bounds1086
+        RectangularH3.U2Sector40.region1086 RectangularH3.U2Sector40.further1094)
+  主に不足する補題 missingHigh（DUET_HANDOVER.ja.md §1）：第24版 定理8.8 の中央域（§8.58〜8.69、付録U.2〜U.4）。Duet 担当。
+  上界モデルでの残余は 143,894 件（residual_after1328.py）。r1329 の除去分は含まない。
+
+[FA・FB 向け]
+  DOT_SHARE_FAFB.ja.md（ClaudeChart.grid ほか）

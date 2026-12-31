@@ -74,3 +74,11 @@ small 系統
   RectangularH3.ClaudeChart.grid（main 系統の一般定理、FA・FB でも利用可）
   未解決: secondPort1113 (after1328 S)。主な不足は a≤8 の高欠損域 L+b ≤ E ≤ 3b（stage7/README.ja.md §4 missingHigh）
   詳細は stage7/DOT_HANDOVER.txt、stage7/README.ja.md、対応表は stage7/tables/absorbed_main.md
+
+[第8段（stage8/）]
+  RectangularH3.ClaudeU2.r1329 : secondPort1113 (after1267 S) ↔ secondPort1113 (after1329 S)   仮定なし
+    after1329 = rest1160 bandAuto2（AutoN 222件、AutoGen2 で定数引数の定理 489件を吸収し、629件を移送）
+  JoinedClaudeH：leanchecker rc=0（2418秒）、MISMATCH 5（V24Central、結合環境の定義で再検査済み）
+  実残余の上界：143,894件（否定ヒット・StrongZ・hard を反映、stage8/tools/residual_after1328.py）
+  Duet への引き渡し：stage8/DUET_HANDOVER.ja.md（missingHigh と第24版 定理8.8 中央域 §8.58〜8.69・付録U.2〜U.4）
+  FA・FB 向けの共有：stage8/DOT_SHARE_FAFB.ja.md
