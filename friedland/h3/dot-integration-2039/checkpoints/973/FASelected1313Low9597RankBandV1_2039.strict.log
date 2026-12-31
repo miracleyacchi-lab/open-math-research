@@ -1,0 +1,11 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o FASelected1313Low9597RankBandV1_2039.olean FASelected1313Low9597RankBandV1_2039.lean
+'RectangularH3.DotFiniteNarrow2039.FA1313Low9597RankBand2039.bandCheck_true2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.FA1313Low9597RankBand2039.rankBandProof2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.DotFiniteNarrow2039.FA1313Low9597RankBand2039.rankBandCover2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+monitored_exit=0 elapsed_s=8.036 peak_rss_kib=3493284 proc_sample_kib=3465784 rusage_peak_kib=3493284 user_s=3.560 system_s=2.814
