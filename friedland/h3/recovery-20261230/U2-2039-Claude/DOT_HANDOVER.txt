@@ -107,3 +107,9 @@ small 系統
   訂正：G1（a=7、2b−4≤E≤2b+15）は b≥501 で既存の sevenComplete55／section755（band1325）により空。残りは b≤500 の有限部分だけ
   残り 4,031 形式（acceptsV で除去済みの 542 形式を除く。tables/g1_remaining_b_le_500.csv）
   不足：SharedBB.margin7 の b≤500 での代替（第24版 §7.53 の (40)(47) の形式ごとの整数判定）と、付録P.4 の消去（a=7 は 254 形式）
+
+[第12段（stage12/）]
+  Duet の入力を第24版 定理8.8 の中央域そのものに合わせた：
+    Central88 a b c := 5≤a ∧ a≤8 ∧ 41≤b ∧ L+5≤c ∧ c+6≤2L（E の条件なし）
+    claudeU2Closed_of88 (hC : Central88V24) (hRest : secondPort1113 (after1332 S)) : secondPort1113 (after1267 S)
+  上界モデルでは、Central88 の外の残余は有限（a=5〜11 で b≥501 は 0 件、a=12〜24 で 120≤b<300 は 0 件）
