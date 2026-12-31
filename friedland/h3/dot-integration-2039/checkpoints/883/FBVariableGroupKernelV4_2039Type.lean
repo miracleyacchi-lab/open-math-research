@@ -1,0 +1,15 @@
+import FBVariableGroupKernelV4_2039
+#check RectangularH3.FBOriginalV24.varGroupFree_ne_base
+#print axioms RectangularH3.FBOriginalV24.varGroupFree_ne_base
+#check RectangularH3.FBOriginalV24.varGroupBase_injective
+#print axioms RectangularH3.FBOriginalV24.varGroupBase_injective
+#check RectangularH3.FBOriginalV24.varGroupJ_eval
+#print axioms RectangularH3.FBOriginalV24.varGroupJ_eval
+#check RectangularH3.FBOriginalV24.varGroupA_free_eval
+#print axioms RectangularH3.FBOriginalV24.varGroupA_free_eval
+#check RectangularH3.FBOriginalV24.varGroupA_base_eval
+#print axioms RectangularH3.FBOriginalV24.varGroupA_base_eval
+#check RectangularH3.FBOriginalV24.varGroup_kernel
+#print axioms RectangularH3.FBOriginalV24.varGroup_kernel
+#check RectangularH3.FBOriginalV24.varGroupA_designated_row
+#print axioms RectangularH3.FBOriginalV24.varGroupA_designated_row
