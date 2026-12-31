@@ -1,0 +1,36 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4500 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o FAR98S4PackedCore2039Type.olean FAR98S4PackedCore2039Type.lean
+@s4PackedNatRead : ∀ {n B z : ℕ} (f : Fin n → ℕ),
+  0 < B →
+    (∀ (j : Fin n), f j < B) →
+      z < B ^ n →
+        RectangularH3.FBOriginalV24.qrPackFun B n f = z →
+          ∀ (j : Fin n), RectangularH3.FBOriginalV24.radixDigit B z j = f j
+@s4PackedRectMod : ∀ {m k n : ℕ} (B : ℕ) (ARow : Fin m → ℕ) (CRow : Fin k → ℕ) (RRow : Fin m → ℕ) (PC : Fin k → ℕ)
+  (PD : Fin m → ℕ),
+  1024 ≤ B →
+    k * 1023 * 1023 < B →
+      (∀ (i : Fin k), RectangularH3.FBOriginalV24.spreadDigits 1024 B n (CRow i) = PC i) →
+        (∀ (i : Fin k), PC i < B ^ n) →
+          (∀ (i : Fin m), PD i < B ^ n) →
+            (∀ (i : Fin m), RectangularH3.FBOriginalV24.packedRowDot 1024 k (ARow i) PC = PD i) →
+              (∀ (i : Fin m), RRow i < 1024 ^ n) →
+                (∀ (i : Fin m), RectangularH3.FBOriginalV24.residueSpread2039 B 1024 1009 n (PD i) = RRow i) →
+                  s4LowMat ARow * s4LowMat CRow = s4LowMat RRow
+@s4PackedSingleRowMod : ∀ {k n : ℕ} (B ARow RRow PD : ℕ) (CRow PC : Fin k → ℕ),
+  1024 ≤ B →
+    k * 1023 * 1023 < B →
+      (∀ (i : Fin k), RectangularH3.FBOriginalV24.spreadDigits 1024 B n (CRow i) = PC i) →
+        (∀ (i : Fin k), PC i < B ^ n) →
+          PD < B ^ n →
+            RectangularH3.FBOriginalV24.packedRowDot 1024 k ARow PC = PD →
+              RRow < 1024 ^ n →
+                RectangularH3.FBOriginalV24.residueSpread2039 B 1024 1009 n PD = RRow →
+                  ∀ (j : Fin n),
+                    ∑ t,
+                        ↑(RectangularH3.FBOriginalV24.radixDigit 1024 ARow t) *
+                          ↑(RectangularH3.FBOriginalV24.radixDigit 1024 (CRow t) j) =
+                      ↑(RectangularH3.FBOriginalV24.radixDigit 1024 RRow j)
+'RectangularH3.FA2039S.s4PackedNatRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.s4PackedRectMod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.s4PackedSingleRowMod' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=0 elapsed_s=2.809 peak_rss_kib=2274028 proc_sample_kib=2258880 rusage_peak_kib=2274028 user_s=1.730 system_s=1.024
