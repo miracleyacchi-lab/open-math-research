@@ -1,0 +1,13 @@
+import FBV4QR154GridPaidAndFTrimActual2039
+#check @RectangularH3.FBOriginalV24.v4_row154_offer_actual2039
+#print axioms RectangularH3.FBOriginalV24.v4_row154_offer_actual2039
+#check @RectangularH3.FBOriginalV24.v4_row154_grid_actual2039
+#print axioms RectangularH3.FBOriginalV24.v4_row154_grid_actual2039
+#check @RectangularH3.FBOriginalV24.v4_row154_paid_actual2039
+#print axioms RectangularH3.FBOriginalV24.v4_row154_paid_actual2039
+#check @RectangularH3.DotFiniteNarrow2039.PostDPFBMinusRows1241251542039
+#print axioms RectangularH3.DotFiniteNarrow2039.PostDPFBMinusRows1241251542039
+#check @RectangularH3.DotFiniteNarrow2039.FB_postDP_rows124125154_trim2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FB_postDP_rows124125154_trim2039
+#check @RectangularH3.DotFiniteNarrow2039.finite1275_postDP_rows124125154_width13211322_trim2039
+#print axioms RectangularH3.DotFiniteNarrow2039.finite1275_postDP_rows124125154_width13211322_trim2039
