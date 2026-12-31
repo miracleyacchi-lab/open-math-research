@@ -1,0 +1,3 @@
+import FBV4SingletonFreeLocalV8Candidate2039
+#check @RectangularH3.FBOriginalV24.v4_local_pair6_free
+#print axioms RectangularH3.FBOriginalV24.v4_local_pair6_free
