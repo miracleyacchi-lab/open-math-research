@@ -1,0 +1,6 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M6000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 --run /workspace/scratch/2ad3bf610b58/h3-dot-fa-graft2039/jdirect-compatible-light-owner-stages-source2039-v1/PreflightJDirectVerifiedModularLift2039.lean /workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa-jdirect-compatible-r9396-stage001-2039-v1/imports.txt /workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa-jdirect-compatible-r9396-stage001-2039-v1/external-names.txt /workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa-jdirect-compatible-r9396-stage001-2039-v1/expected-new.txt /workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa-jdirect-compatible-r9396-stage001-2039-v1/generated-extras.txt /workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/fa-jdirect-compatible-r9396-stage001-2039-v1/prior-base-names.txt
+EXTERNAL_ACTUAL	total=905	present=905	missing=0
+NEW_ACTUAL_ABSENT	total=169	absent=169	already=0
+BASE_ACTUAL	total=25	present=25	missing=0
+ACTUAL_IMPORTED_PREFLIGHT_PASS normalized_unique=169; NO_REPLAY
+monitored_exit=0 elapsed_s=6.212 peak_rss_kib=3646360 proc_sample_kib=3646360 rusage_peak_kib=3646360 user_s=1.972 system_s=3.002

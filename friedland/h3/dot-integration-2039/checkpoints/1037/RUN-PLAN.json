@@ -1,0 +1,67 @@
+{
+  "stage": 1,
+  "series": "JDirectCompat",
+  "module": "SelectedActualFAJDirectCompatStage0012039",
+  "audit": "SelectedActualFAJDirectCompatStage0012039ExactTypeAudit",
+  "cap_mib": 6000,
+  "strict_timeout_s": 180,
+  "independent_K_timeout_s": 240,
+  "accepted_imports": [
+    {
+      "dir": "h3-dot-integration-verified/selected-finite-core-2039-v1",
+      "manifest": "SELECTED-ACTUAL-FINITE-CORE.sha256",
+      "manifest_sha256": "314c11250df77e3f88e5927dafd14476d3d3b19fea0e54575822f277c1956e35",
+      "module": "SelectedActualFiniteCore2039",
+      "kind": "F"
+    },
+    {
+      "dir": "h3-dot-integration-verified/selected-DP29-stage-A2039-v1",
+      "manifest": "DP-STAGE-A-ACCEPTED.sha256",
+      "manifest_sha256": "cfaa75ee8c8bb998f1a3e81ef06d5b544524b26d68ea1f7f9875b02d73ffeb34",
+      "module": "SelectedActualDP29StageA2039",
+      "kind": "terminal"
+    },
+    {
+      "dir": "h3-dot-integration-verified/selected-DP29-stage-B2039-v1",
+      "manifest": "DP-STAGE-B-ACCEPTED.sha256",
+      "manifest_sha256": "dd3ea3689c1fea9cb97690b9574eb75fea42174e45e800ad1c37c62cf723c9ed",
+      "module": "SelectedActualDP29StageB2039",
+      "kind": "terminal"
+    },
+    {
+      "dir": "h3-dot-integration-verified/selected-DP29-stage-C2039-v1",
+      "manifest": "DP-STAGE-C-ACCEPTED.sha256",
+      "manifest_sha256": "5ab66a30d0908310ba01bfd8f1c546926fa0c0f9fd32c3b08986aa07dbb1b7d3",
+      "module": "SelectedActualDP29Core2039",
+      "kind": "terminal"
+    },
+    {
+      "dir": "h3-dot-integration-verified/strong49-selected-2039-v1",
+      "manifest": "STRONG49-SELECTED-ACCEPTED.sha256",
+      "manifest_sha256": "00e59683c04605f79de0c9d9e32a7a3cde33fda15ea102ed1f27c4cd50991748",
+      "module": "SelectedActualStrong49Core2039",
+      "kind": "terminal"
+    }
+  ],
+  "owner_object_relative": "h3-dot-base-recovery/base/v/recovered/H3Work/finish/M193/ModularLift.olean",
+  "owner_object_sha256": "f9d80b6df528f2d608268619e0c22c7f1306e27b16558fd0f685b2d0645d49b8",
+  "owner_receipt_sha256": "474e419450a13786afa5d97c041ed177fd8238833db997da8f839bc25da5d557",
+  "stage_source_manifest_sha256": "e6469a8773db976f4d7427b3d0ddd5495763acbdba12c64e2b1cf466bc17f090",
+  "inventory_sha256": "0d47db52e48b3903b922d86ab1334cc8e637c39b5b019087308a0c80b72ff496",
+  "prep_sha256": "62e07273e66130c788bb85b6de1038d12b13fffa17c3134f6c6c260fbbfe7ad7",
+  "prep_manifest_sha256": "073e543c9de6498cd2f215fc900936c45eb607c9d2e7600df0b1d5828949baf3",
+  "identity_sha256": "494cce62fde123f399a6dabead1de0387e4e203afff8f6308a62e0428a22cbdc",
+  "graph_sha256": "9ba0af125106c0ebb14884b582c33e165ab97cc80d2daef373d1a088901a7752",
+  "expected_count": 169,
+  "generated_count": 0,
+  "root_count": 41,
+  "nonrec_raw_identity_count": 169,
+  "provider_bytes": 8920984,
+  "source_pins": {
+    "h3-dot-fa-graft2039/jdirect-compatible-light-owner-stages-source2039-v1/BuildSelectedJDirectVerifiedModularLift2039.lean": "86dde0bad1290ab4a7d633de990699a8471b0206ca8dd90ab27c40f5ca960481",
+    "h3-dot-fa-graft2039/uniform-selected-stage-type-audit-source2039-v1/BuildUniformSelectedExactTypeAudit2039.lean": "e911d88a12dcd2d316af4e90d7fe1b298cb9d8f24bda7c76df37dfd53df4a369",
+    "h3-dot-fa-graft2039/jdirect-compatible-light-owner-stages-source2039-v1/PreflightJDirectVerifiedModularLift2039.lean": "ad5c82f9fde4421b429318cfc995651f161317ef15137721cca07e8ff06073a5",
+    "h3-dot-fa-graft2039/RawFA1335DPTerminalsIdentity2039-v2.lean": "2b3e2a5c6332739ebd9122a21ac7be05c1317a5d82eef2d2c33944415f797a15",
+    "h3-dot-integration-candidates/run_monitored.py": "30aad2a20a07c50fd460ac54a813f2ef009b88c08e1e6b0d9a74c8a65de47a66"
+  }
+}
