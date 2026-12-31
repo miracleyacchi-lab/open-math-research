@@ -1,0 +1,7 @@
+import FBV4QR154GridPaidOfPair9_2039
+#check @RectangularH3.FBOriginalV24.v4_row154_offer_of_pair9_2039
+#print axioms RectangularH3.FBOriginalV24.v4_row154_offer_of_pair9_2039
+#check @RectangularH3.FBOriginalV24.v4_row154_grid_of_pair9_2039
+#print axioms RectangularH3.FBOriginalV24.v4_row154_grid_of_pair9_2039
+#check @RectangularH3.FBOriginalV24.v4_row154_paid_of_pair9_2039
+#print axioms RectangularH3.FBOriginalV24.v4_row154_paid_of_pair9_2039
