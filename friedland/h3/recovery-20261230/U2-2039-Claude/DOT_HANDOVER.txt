@@ -1,4 +1,4 @@
-dot への受け渡し（Claude、U2、2026-12-31、第4段で更新）
+dot への受け渡し（Claude、U2、2026-12-31、第5段で更新）
 ブランチ research/h3-claude-u2-2039、フォルダ friedland/h3/recovery-20261230/U2-2039-Claude/
 
 [検査済みの定理（完全修飾名）]
@@ -21,9 +21,15 @@ small 系統
   RectangularH3.ClaudeU2.r1324 (g01 : GridSpan 5 18 30 53) : secondPort1113 (after1267 S) ↔ secondPort1113 (after1324 S)
   RectangularH3.ClaudeU2.portRest     範囲から格子述語を外す一般補題
   (ClaudeR1315, import JoinedClaudeA)
+  RectangularH3.ClaudeU2.r1324closed : secondPort1113 (after1267 S) ↔ secondPort1113 (after1324 S)   仮定なし（第5段）
+  RectangularH3.ClaudeU2.r1325 : secondPort1113 (after1267 S) ↔ secondPort1113 (after1325 S)        仮定なし（第5段）
+  RectangularH3.ClaudeU2.r1326 : secondPort1113 (after1267 S) ↔ secondPort1113 (after1326 S)        仮定なし（第5段）
+  RectangularH3.ClaudeU2.grid1325 / gridModel   範囲から外した帯の格子証明
+  (ClaudeR1325, ClaudeR1326, VerifyR1326; import JoinedClaudeB/C/D, BoxAA1317, BlockZSeven)
 
 [未解決の正確な型]
-  RectangularH3.Reduction980.secondPort1113 (RectangularH3.ClaudeU2.after1324 S)
+  RectangularH3.Reduction980.secondPort1113 (RectangularH3.ClaudeU2.after1326 S)
+  after1326 S = rest1160 bandModel (rest1160 band1325 (after1324 S))
   S = RectangularH3.U2Sector40.trim1112 (RectangularH3.Reduction980.tail1098 RectangularH3.U2Sector40.bounds1086 RectangularH3.U2Sector40.region1086 RectangularH3.U2Sector40.further1094)
 
 [再現]
@@ -41,5 +47,11 @@ small 系統
   ClaudeGaleFrame.group: 点数 n に b 以下の制限なしで、mod 251 の証明書から GaleDirect を出す。
   原始周期定理の各群を有限体証明書で直接与える用途に使える（データは tools/gen_gale.py で生成）。
   ClaudeGaleFrame.liftC: 整数係数連立系の mod p 単射 → ℂ 上単射。
-[注意]
-  g01 は main 系統。R で使うには JoinedClaudeA への追加移送（第5段で実施予定）が要る。
+[第5段の結合環境]
+  JoinedClaudeB = JoinedClaudeA ＋ g01 系（G13/G10 証明書を含む、457件、MISMATCH 0）
+  JoinedClaudeC = JoinedClaudeB ＋ BoxAA1317, BlockZSeven を土台に five98, sixMiddle, sevenMiddle,
+                  sixComplete55, sixLarge1316, SharedBB.allSix/allSevenExtra/allSeven（1144件、MISMATCH 0）
+  JoinedClaudeD = JoinedClaudeC ＋ gridModel（146件、MISMATCH 0）
+  公式側で使う場合も、この順に import すれば衝突しない（BoxAA1317, BlockZSeven は JoinedClaudeC が import 済み）。
+[残りの見取り図]
+  stage5/README.ja.md。b≥25000 の残りは a=5..8 のみ、中心は d≥b−1 の高欠損中央域（V24 第8章補遺〜補遺九）。
