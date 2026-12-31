@@ -1,0 +1,18 @@
+@incPerturbRelation_read : ∀ {a b c r : ℕ} (P : IncPlan a b r) (Y : Fin r → Fin b → ℂ) (Z : Fin r → Fin c → ℂ)
+  (i : Fin a) (j : Fin (P.M i)) (α : Fin (P.M i) → ℂ) (γ : (g : ↥(P.full i)) → Fin (P.M ↑g) → ℂ)
+  (t : RectangularH3.TensorIndex a b c),
+  (incPerturb P Y Z).mulVec
+      ((incLocalC P Z i j).mulVec (incRelationCoeff P i j α γ) + (incLocalTailD P i j).mulVec (incRelationTail P i j α))
+      t =
+    ∑ h, incSpecialPairs P Y Z t ⟨i, ⟨j, (P.split i j) (Sum.inl h)⟩⟩ * α ↑((P.split i j) (Sum.inl h)) +
+      ∑ h, incSpecialPairs P Y Z t ⟨i, ⟨j, (P.split i j) (Sum.inr h)⟩⟩ * α ↑((P.split i j) (Sum.inr h))
+'RectangularH3.FA2039S.incPerturbRelation_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incSpecialRelationBox : ∀ {a b c r : ℕ} (P : IncPlan a b r) (Y : Fin r → Fin b → ℂ) (Z : Fin r → Fin c → ℂ) (i : Fin a)
+  (j : Fin (P.M i)) (α : Fin (P.M i) → ℂ) (γ : (g : ↥(P.full i)) → Fin (P.M ↑g) → ℂ),
+  0 < P.d i →
+    (incLocalA P Y i j).det ≠ 0 →
+      (∀ (g : ↥(P.full i)) (k : Fin b), ∑ h, Y (incPoint P i h) k * α h + ∑ u, Y (incPoint P (↑g) u) k * γ g u = 0) →
+        RectangularH3.Packet.box (RectangularH3.Packet.axis (P.special i)) (fun k => ∑ h, Y (incPoint P i h) k * α h)
+            (Z (incPoint P i j)) ∈
+          (incIdeal P Y Z).mulVecLin.range
+'RectangularH3.FA2039S.incSpecialRelationBox' depends on axioms: [propext, Classical.choice, Quot.sound]
