@@ -10,9 +10,9 @@
 - Mathlib 0df444a360eaa60ab8c11dca51a86af692955474（リポジトリ本体の lake-manifest.json と依存の版も全て一致）。
   キャッシュ配布元に接続できないため、必要な 1,891 件を手元でビルドした。
 - 厳格設定 `lean -j1 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000` でコンパイル rc=0。
-- `leanchecker -v` で DuetU2.Degeneration、Interpolation、Generic、Lemma85First、Factorization、LeadingDegree、Strip、Orbit、StripDet、GoodBeta、ShiftBasis、Interp828 がいずれも rc=0、`replaying` あり、
+- `leanchecker -v` で DuetU2.Degeneration、Interpolation、Generic、Lemma85First、Factorization、LeadingDegree、Strip、Orbit、StripDet、GoodBeta、ShiftBasis、Interp828、DivDiff828、StripCarry、SpanLimit がいずれも rc=0、`replaying` あり、
   `error|sorryAx|warning|ofReduce|trustCompiler` なし（records/*.kernel.log）。
-- `#print axioms`（records/Verify.log）：全108定理が `[propext, Classical.choice, Quot.sound]` のみ。
+- `#print axioms`（records/Verify.log）：全116定理が `[propext, Classical.choice, Quot.sound]` のみ。
   sorry、admit、native_decide、追加公理なし。
 
 ## 成果1：退化の代数化（lean/DuetU2/Degeneration.lean）
@@ -201,6 +201,27 @@ theorem wForm_identity (ht : Function.Injective t) (s l a : ℕ) (hs : s < p) (h
 論文の恒等式 `Σ_h w_{a,h} t_h^l P_s(t_h) = 1_{s+l=a}` を評価の形でそのまま与える。`w_a` は値の列から
 補間多項式の `P_a` 係数を読む線形形式（`coord_sum` で線形性）。
 
+## 成果10：差商の第二因子、繰り越し版の区間定理、次元の二原理（DivDiff828.lean、StripCarry.lean、SpanLimit.lean、第7区切り）
+```lean
+def divDiff (u : ℕ) (x y : F) : F := if x = y then u * y^(u-1) else (x^u - y^u)/(x - y)
+theorem divDiff_eq_geom : divDiff u x y = ∑ l ∈ range u, x^l * y^(u-1-l)
+def Yat (c : ℕ → M) (x : F) : M := ∑ s ∈ range p, (Pb (H0 t) p s).eval x • c s
+theorem second_factor (ht : Injective t) (c : ℕ → M) (u a) (hu : u ≤ a+1) (ha : a < p) (x : F) :
+    ∑ j, wForm t a j • (divDiff u (t j) x • Yvec t c j) = ∑ l ∈ range u, x^(u-1-l) • c (a-l)
+def penultCol (ℓ v q m) := startCol ℓ (qℓ+v) m + width ℓ v q (startRow ℓ (qℓ+v) m) - 2
+theorem strip_penult : (∀ m' ≤ m, StripCond … m') → X (penultCol ℓ v q m) = 0
+theorem strip_zero_carry_of_eval … (hcheck : ∀ m < nI, (∀ m' < m, X (penultCol ℓ v q m') = 0) →
+    ∀ i, ζ i ⬝ᵥ F_m(t i) = 0) (hout : …) : ∀ c, X c = 0
+theorem exists_finrank_span_ge_of_limit (V V' : κ → ι → F[X]) (e) (hV : V k i = X^(e k) * V' k i) (S) :
+    ∃ ε ∉ S, ε ≠ 0 ∧ finrank (span {V'(0)}) ≤ finrank (span {V(ε)})
+theorem le_finrank_span_of_annihilator (S : Set (ι → F)) (C : Finset ι)
+    (h : ∀ x, (∀ i ∉ C, x i = 0) → (∀ s ∈ S, x ⬝ᵥ s = 0) → x = 0) : C.card ≤ finrank (span S)
+```
+第8.28節の第二因子 `Σ_{l<u} t_h^{u-1-l} c_{a-l}` を、追加点を含む任意の評価点で示した（`M` は任意の加群）。
+差商区間の極限の検査に前区間の「末尾の一つ前の係数」が一項余る点は、第8.27節の「その係数は零」を
+帰納で回す繰り越し版で処理する。最後の二つは、η の極限から戻す操作と、第8.27節末の解空間の次元の数え方を
+一般の形にしたもの。
+
 ## U2 の残余との関係（逆算）
 - 残余 `secondPort1113 (after1326 S)`（S = trim1112 (tail1098 bounds1086 region1086 further1094)）のうち
   b≥25000 の無限域は a=5〜8 の高欠損中央域（第6段 README）で、論文では第8章補遺〜補遺九・定理X.2 による。
@@ -216,8 +237,8 @@ theorem wForm_identity (ht : Function.Injective t) (s l a : ℕ) (hs : s < p) (h
    P≥2l の場合（第8.26〜8.28節）について：区間の帰納法（第8.27節）は成果6、根の選択（第6.12節）は成果7で済んだ。残りは
    (b) 最後の区間が短い場合（`K = k`、階数 `kℓ`）、
    (c) 第8.28節の差商による実現：`P_s` 基底と係数抽出の恒等式（評価の形）は成果8・9で済んだ。残りは、
-       速度 `v_h = t_h^u` での差商の第二因子の計算、`c_s` の配置、`η` の冪による連なりの極限と、
-       成果1の二段退化補題への接続、
+       `c_s` の配置（指数の割り当て）と、`η` の冪による連なりの極限を成果10の二原理で全体の階数につなぐ組み立て
+       （第二因子、繰り越しの帰納、極限と消滅形式の次元原理は成果10で済んだ）、
    (d) `K` を `min(K,⌈Pn/l⌉)` に下げる操作と追加点。
    P<2l の場合（第8.39〜8.43節）は三乗根の対角化（T³=I）と巡回行列の入出力計算が未着手。
    今回の枠組みに渡す「極限の行列 N₁」とその行列式の非零性を各場合で構成する必要がある。
@@ -239,6 +260,7 @@ theorem wForm_identity (ht : Function.Injective t) (s l a : ℕ) (hs : s < p) (h
 ## SHA-256（olean は手元ビルド）
 ```
 3afd72abead7f47e7e8bc85d403ba1923b5b7a7312582ca5455f8a550e6b1d73  lean/DuetU2/Degeneration.lean
+2b14a41f3c2f0a8b9f26f9d9b8cec30263f8d3912d502963c19bd865b56f3ec3  lean/DuetU2/DivDiff828.lean
 faa79a956a91762e112446889897492ced4f9271b94768b25668fd613bcc4c11  lean/DuetU2/Factorization.lean
 f30addc995ec60dfb7c394d394a63989b787d6da4ca2c34b9e88790232afc653  lean/DuetU2/Generic.lean
 95f0085b3f4cdf49209d58d81c98ff86bd2c3afd9ac9c2eadb9256554408f9cb  lean/DuetU2/GoodBeta.lean
@@ -248,10 +270,14 @@ f31666be2133c706cfdf5d951e12f39ce3f0144429831cf1bf37ff9a95886375  lean/DuetU2/In
 37c3926b856c2a1dc35cc9bd8fc1d3e20b98cc98435a28f632c12d46495b38f4  lean/DuetU2/Lemma85First.lean
 e4c0c9ccea944708a7bcf8b511bfa15d4c60808b18720227b823cc66f7349f04  lean/DuetU2/Orbit.lean
 769b00744053d841223ecdd76eba3d1488decdf5818a5800a38e555483f6e549  lean/DuetU2/ShiftBasis.lean
+95c74f69a29f9bf6af269ce33c30072bfc1dd00a957b6d0b609b6180feac260a  lean/DuetU2/SpanLimit.lean
 3842fec707ed6a7c2c8dc66ac4daa42463b71d3c0a935df693b5a5bba90a5604  lean/DuetU2/Strip.lean
+6cccbf88e2cc0344e58bba319d137beda4efc0fb4f984197be0d5e556680ec52  lean/DuetU2/StripCarry.lean
 fac7cc9f66c5fab42653020eb0d20123053cc2c4de83536c01798fdc353be4fa  lean/DuetU2/StripDet.lean
-12531c4bf5858e493ec040326c40d20ab4d49782cdb8d4ca7cd514a87af0e9fe  lean/DuetU2/Verify.lean
+e05121aee6ea79d2ecd1b48aa8c88ea6e54030bd3f08a64e109e45889b95cfe1  lean/DuetU2/Verify.lean
+8ac3b9d929fa78653a7a2429a3dc61f04398da2cd23a13d5f1c7caec74bf5b2e  lean/DuetU2.lean
 eba189636d817e4fe2efc2daea8f56edbd93d3196525831a0b7ceeeff11cdd41  Degeneration.olean
+97639ea79e7855ec81175f910b396cef5c070350e29e303c4430bd130af72303  DivDiff828.olean
 57e96c065a93cf84f7b7ea58cb314e06d48aa72c3266bbce0ed891d6fbaec454  Factorization.olean
 3cab17d9fbb38077e0c56052679850a97023eb873cedf912bcdcb7652e9d85ef  Generic.olean
 1b60763b7abf41925a870928d30cf24b4e8a8f7c1c91e8c7c9661ee7c978ee56  GoodBeta.olean
@@ -261,8 +287,8 @@ f11e36260a47686c2b1542cd839a319a44d22227ba96a302816adfece40ca59d  Interp828.olea
 dee9ff6fb10ccae5d80616d8081c23dda2ec6d5e2c01f3f39e9a9297e3510fc5  Lemma85First.olean
 21a04be308ced2d5c1b8b35b10873f389b10c765aa5a26493c07e7dae8c92c0f  Orbit.olean
 632cf81ade7e8e51dd7b239bbb721325dd2a9ff685e5339e9463e615c0ab1bf0  ShiftBasis.olean
+f138d4387811743ab4c9c85877d0ccd7d8ae03cf3ed5e33a18143a93602eca01  SpanLimit.olean
 2bdd597324d39318da4a0d5935475229fd7ee5369f497f8682b04e931e7066e3  Strip.olean
+4a3f66e78b439e15cad4e9a3e44a513f862860ea196dd911fd1c0d2497a9d6a5  StripCarry.olean
 ab4d87a040d224e425d880e305193f3db5271c5d52ec849b8a397273826f8b01  StripDet.olean
 ```
-取得元：research/h3-claude-u2-2039 b0c567be、research/h3-recovery-20261230 e84ba23c、
-research/h3-recovery-20261229 e09b5dff（第24版本文は H3_V24_Proof38.zip 内 references/Friedland-V24.tex）。

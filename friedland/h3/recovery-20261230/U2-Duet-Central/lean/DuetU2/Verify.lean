@@ -10,6 +10,9 @@ import DuetU2.StripDet
 import DuetU2.GoodBeta
 import DuetU2.ShiftBasis
 import DuetU2.Interp828
+import DuetU2.DivDiff828
+import DuetU2.StripCarry
+import DuetU2.SpanLimit
 
 /-! 型の照合と公理の確認。各定理が propext, Classical.choice, Quot.sound 以外の公理に
 依存しないことを `#print axioms` で記録する。 -/
@@ -124,3 +127,11 @@ open RectangularH3.DuetU2
 #print axioms mod_mod
 #print axioms interpolate_eq_mod
 #print axioms wForm_identity
+#print axioms divDiff_eq_geom
+#print axioms second_factor
+#print axioms strip_fwd
+#print axioms strip_penult
+#print axioms strip_zero_carry
+#print axioms strip_zero_carry_of_eval
+#print axioms exists_finrank_span_ge_of_limit
+#print axioms le_finrank_span_of_annihilator

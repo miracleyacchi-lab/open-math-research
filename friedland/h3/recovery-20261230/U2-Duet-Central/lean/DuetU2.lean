@@ -10,3 +10,6 @@ import DuetU2.StripDet
 import DuetU2.GoodBeta
 import DuetU2.ShiftBasis
 import DuetU2.Interp828
+import DuetU2.DivDiff828
+import DuetU2.StripCarry
+import DuetU2.SpanLimit
