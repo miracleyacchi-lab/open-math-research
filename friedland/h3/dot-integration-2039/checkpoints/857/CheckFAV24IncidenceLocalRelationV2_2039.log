@@ -1,0 +1,9 @@
+@incSplit_sum : ∀ {a b r : ℕ} (P : IncPlan a b r) {A : Type u_1} [inst : AddCommMonoid A] (i : Fin a) (j : Fin (P.M i))
+  (x : Fin (P.M i) → A), ∑ t, x ↑((P.split i j) (Sum.inl t)) + ∑ t, x ↑((P.split i j) (Sum.inr t)) + x j = ∑ h, x h
+'RectangularH3.FA2039S.incSplit_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incRelationCancel : ∀ {a b r : ℕ} (P : IncPlan a b r) (Y : Fin r → Fin b → ℂ) (i : Fin a) (j : Fin (P.M i))
+  (α : Fin (P.M i) → ℂ) (γ : (g : ↥(P.full i)) → Fin (P.M ↑g) → ℂ),
+  (∀ (g : ↥(P.full i)) (k : Fin b), ∑ h, Y (incPoint P i h) k * α h + ∑ u, Y (incPoint P (↑g) u) k * γ g u = 0) →
+    (incLocalA P Y i j).mulVec (incRelationCoeff P i j α γ) + (incLocalTailV P Y i j).mulVec (incRelationTail P i j α) =
+      0
+'RectangularH3.FA2039S.incRelationCancel' depends on axioms: [propext, Classical.choice, Quot.sound]
