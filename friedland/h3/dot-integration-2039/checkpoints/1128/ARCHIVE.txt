@@ -1,0 +1,7 @@
+Archive: H3-RuntimePatch65DuplicateSlices-1128.zip
+Bytes: 2370
+SHA256: 4fe252085f6bb6d133ba0b3462cb4f882c02edd535637b731c407c9e9818c03f
+Library: libfile_fde3_f-7da78524638c81919b6d8278016d3f43_d793ecd50af08191a0a41d7e23b43661
+Exact four redundant RuntimePatch65 split cache copies 008–011 removed under shared lock after canonical full ZIP SHA/CRC and byte slices/Git blob/external Library exact. 29,208,576 bytes reclaimed; original whole ZIP and installed runtime unchanged, restore script retained.
+Restore from archive (or concatenate parts in order); verify archive SHA256 and SHA256SUMS and predecessor pins.
+H3-RuntimePatch65DuplicateSlices-1128.zip 2370 bytes blob b3f3a915cc878ef5c92347ddf268c44d86c7c13b
