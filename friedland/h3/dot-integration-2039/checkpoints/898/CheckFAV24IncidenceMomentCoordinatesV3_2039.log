@@ -1,0 +1,34 @@
+@incMomentTarget : {b M f d k : ℕ} → M ≤ b → f + d + 1 = M → d + 1 ≤ k → k - d - 1 ≤ f → Fin k ↪ Fin b
+'RectangularH3.FA2039S.incMomentTarget' depends on axioms: [propext, Quot.sound]
+@incMomentGraph : {b M f d k q : ℕ} →
+  M ≤ b → f + d + 1 = M → k - d ≤ b - M → (sel : Fin q ↪ Fin b) → (∀ (u : Fin q), ↑(sel u) ≤ f) → IncGraph b q
+'RectangularH3.FA2039S.incMomentGraph' depends on axioms: [propext, Quot.sound]
+@incMomentGraphPivot : {b M f d k q : ℕ} →
+  (hm : M ≤ b) →
+    (mass : f + d + 1 = M) →
+      d + 1 ≤ k →
+        k - d - 1 ≤ f →
+          (low : k - d ≤ b - M) →
+            (sel : Fin q ↪ Fin b) →
+              (hsel : ∀ (u : Fin q), ↑(sel u) ≤ f) → Fin k ↪ IncGraphFree (incMomentGraph hm mass low sel hsel)
+'RectangularH3.FA2039S.incMomentGraphPivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incMomentGraphPivot_read : ∀ {b M f d k q : ℕ} (hm : M ≤ b) (mass : f + d + 1 = M) (dk : d + 1 ≤ k)
+  (fk : k - d - 1 ≤ f) (low : k - d ≤ b - M) (sel : Fin q ↪ Fin b) (hsel : ∀ (u : Fin q), ↑(sel u) ≤ f)
+  (w : IncGraphFree (incMomentGraph hm mass low sel hsel)) (j : Fin k),
+  incGraphBasis (incMomentGraph hm mass low sel hsel) w ((incMomentTarget hm mass dk fk) j) =
+    if w = (incMomentGraphPivot hm mass dk fk low sel hsel) j then 1 else 0
+'RectangularH3.FA2039S.incMomentGraphPivot_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incMomentY_axis : ∀ {M b : ℕ} (s : Fin M → ℂ),
+  Function.Injective s →
+    ∀ (u : Fin b), ↑u < M → ∃ α, (fun x => ∑ h, incMomentY s h x * α h) = RectangularH3.Packet.axis u
+'RectangularH3.FA2039S.incMomentY_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incMomentPivotVal_inside : ∀ {b M f d k q : ℕ} (hm : M ≤ b) (mass : f + d + 1 = M) (dk : d + 1 ≤ k)
+  (fk : k - d - 1 ≤ f) (low : k - d ≤ b - M) (sel : Fin q ↪ Fin b) (hsel : ∀ (u : Fin q), ↑(sel u) ≤ f) (j : Fin k),
+  (incMomentTarget hm mass dk fk) j ∈ Set.range ⇑sel →
+    ↑(incMomentPivotVal hm mass dk fk low sel hsel j) = M + ↑((incMomentTarget hm mass dk fk) j)
+'RectangularH3.FA2039S.incMomentPivotVal_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incMomentPivotVal_outside : ∀ {b M f d k q : ℕ} (hm : M ≤ b) (mass : f + d + 1 = M) (dk : d + 1 ≤ k)
+  (fk : k - d - 1 ≤ f) (low : k - d ≤ b - M) (sel : Fin q ↪ Fin b) (hsel : ∀ (u : Fin q), ↑(sel u) ≤ f) (j : Fin k),
+  (incMomentTarget hm mass dk fk) j ∉ Set.range ⇑sel →
+    incMomentPivotVal hm mass dk fk low sel hsel j = (incMomentTarget hm mass dk fk) j
+'RectangularH3.FA2039S.incMomentPivotVal_outside' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,12 @@
+pinned_card : ∀ (g i : Fin 13), Fintype.card (PinnedI g i) ≤ ell g - specialM g
+'RectangularH3.FA2039S.R219Incidence2039.pinned_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+avail_card : ∀ (g : Fin 13), Fintype.card ((i : OrdI g) × Fin (m ↑i)) = avail g
+'RectangularH3.FA2039S.R219Incidence2039.avail_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+full_le_four : ∀ (i : Fin 13), (full i).card ≤ 4
+'RectangularH3.FA2039S.R219Incidence2039.full_le_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+free_at_least_four : ∀ (g : Fin 13), 4 ≤ ell g - specialM g
+'RectangularH3.FA2039S.R219Incidence2039.free_at_least_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+positiveK : ∀ (g : Fin 13), 0 < K g
+'RectangularH3.FA2039S.R219Incidence2039.positiveK' does not depend on any axioms
+smallK_all : ∀ (g h : Fin 13), K g ≤ m h
+'RectangularH3.FA2039S.R219Incidence2039.smallK_all' does not depend on any axioms

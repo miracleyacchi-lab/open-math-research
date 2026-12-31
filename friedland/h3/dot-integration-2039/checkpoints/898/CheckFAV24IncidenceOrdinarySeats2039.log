@@ -1,0 +1,12 @@
+@incOrdCell_card : ∀ {e k m d : ℕ}, m ≤ e → d + 1 ≤ k → Fintype.card (IncOrdCell e k m d) = e * k - m * (d + 1)
+'RectangularH3.FA2039S.incOrdCell_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incOrdinarySeatPlan : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J] (M : I → ℕ)
+  (jOwner : J ↪ I) {e k m d : ℕ} (p0 : Fin k) (fit : ∀ (j : J), k ≤ M (jOwner j)),
+  m ≤ e →
+    d + 1 ≤ k →
+      Fintype.card J ≤ e - m →
+        e * k - m * (d + 1) ≤ Fintype.card ((i : I) × Fin (M i)) →
+          ∃ occ color,
+            (∀ (j : J) (p : Fin k), color ⟨jOwner j, (Fin.castLEEmb ⋯) p⟩ = p) ∧
+              ∀ (x : IncOrdCell e k m d), color (occ x) = (↑x).2
+'RectangularH3.FA2039S.incOrdinarySeatPlan' depends on axioms: [propext, Classical.choice, Quot.sound]
