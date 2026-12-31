@@ -34,6 +34,10 @@ import DuetU2.SmallA
 import DuetU2.SmallC
 import DuetU2.SmallD
 import DuetU2.SmallCore
+import DuetU2.Reindex72
+import DuetU2.Arith85S
+import DuetU2.Lemma85Small
+import DuetU2.Lemma85
 
 /-! 型の照合と公理の確認。各定理が propext, Classical.choice, Quot.sound 以外の公理に
 依存しないことを `#print axioms` で記録する。 -/
@@ -283,3 +287,20 @@ open RectangularH3.DuetU2
 #print axioms small_lower
 #print axioms divDiff_one
 #print axioms small_core
+#print axioms finrank_sol72_reindex
+#print axioms w0_bound
+#print axioms add_div_split
+#print axioms mul_div_l
+#print axioms bseq_lt
+#print axioms u_succ
+#print axioms sum_bseq_lt
+#print axioms sum_bseq
+#print axioms startP_bseq
+#print axioms B0_eq
+#print axioms floor_le_d
+#print axioms exists_zeta
+#print axioms family69_pad
+#print axioms eigen_fin
+#print axioms le_ceil_mul
+#print axioms lemma85_small
+#print axioms lemma85_second

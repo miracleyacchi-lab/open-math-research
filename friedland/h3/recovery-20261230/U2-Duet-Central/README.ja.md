@@ -10,9 +10,9 @@
 - Mathlib 0df444a360eaa60ab8c11dca51a86af692955474（リポジトリ本体の lake-manifest.json と依存の版も全て一致）。
   キャッシュ配布元に接続できないため、必要な 1,891 件を手元でビルドした。
 - 厳格設定 `lean -j1 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000` でコンパイル rc=0。
-- `leanchecker -v` で DuetU2.Degeneration、Interpolation、Generic、Lemma85First、Factorization、LeadingDegree、Strip、Orbit、StripDet、GoodBeta、ShiftBasis、Interp828、DivDiff828、StripCarry、SpanLimit、Combin85、Large85A、Large85B、Lemma85Large、Annihilator、Local72、Sys72、Count72、Main72、Eta72、Basis72、Conc72、Eigen72、EigenConc72、Coloring72、SmallB、SmallPos、SmallA、SmallC、SmallD、SmallCore がいずれも rc=0、`replaying` あり、
+- `leanchecker -v` で DuetU2.Degeneration、Interpolation、Generic、Lemma85First、Factorization、LeadingDegree、Strip、Orbit、StripDet、GoodBeta、ShiftBasis、Interp828、DivDiff828、StripCarry、SpanLimit、Combin85、Large85A、Large85B、Lemma85Large、Annihilator、Local72、Sys72、Count72、Main72、Eta72、Basis72、Conc72、Eigen72、EigenConc72、Coloring72、SmallB、SmallPos、SmallA、SmallC、SmallD、SmallCore、Reindex72、Arith85S、Lemma85Small、Lemma85 がいずれも rc=0、`replaying` あり、
   `error|sorryAx|warning|ofReduce|trustCompiler` なし（records/*.kernel.log）。
-- `#print axioms`（records/Verify.log）：全243定理が `[propext, Classical.choice, Quot.sound]` のみ。
+- `#print axioms`（records/Verify.log）：全260定理が `[propext, Classical.choice, Quot.sound]` のみ。
   sorry、admit、native_decide、追加公理なし。
 
 ## 成果1：退化の代数化（lean/DuetU2/Degeneration.lean）
@@ -322,6 +322,29 @@ theorem small_core (hK : K = startP b S + b S + 2) (hKp : K + 3 ≤ p)
 `b_s = 0` の場合は論文の「独立な二座標」の代わりに、通常多項式を二次にして同じ単射を得た。
 辺の色分けは各軌道の代表元からの位置の偶奇、対角成分は同色の道での深さに応じた `ω^{0,1,2}`（`pathCond_scI`）。
 
+## 成果15：補題8.5 第二主張の完成（Reindex72.lean、Arith85S.lean、Lemma85Small.lean、Lemma85.lean、第12区切り）
+```lean
+theorem lemma85_small {p P K l d : ℕ} (hp : p ≤ P) (hlP : l < P) (h2l : P < 2 * l)
+    (hnK : d + 1 < K) (h70 : min K ((P * (d + 1) + l - 1) / l) + 3 ≤ p) :
+    ∃ (s vv cc : Fin P → ℂ) (Y : Fin P → Fin K → ℂ) (z : Fin P → Fin l → ℂ)
+      (W : Submodule ℂ (Fin p → ℂ)),
+      Function.Injective s ∧ finrank ℂ W = d ∧
+      min (P * (d + 1)) (K * l) ≤ finrank ℂ (span ℂ (family69 hp s vv cc Y z W))
+theorem lemma85_second {p P K l d : ℕ} (hp : p ≤ P) (hl : 0 < l) (hlP : l < P) (hnK : d + 1 < K)
+    (h70 : min K ((P * (d + 1) + l - 1) / l) + 3 ≤ p) :
+    ∃ (s vv cc : Fin P → ℂ) (Y : Fin P → Fin K → ℂ) (z : Fin P → Fin l → ℂ)
+      (W : Submodule ℂ (Fin p → ℂ)),
+      Function.Injective s ∧ finrank ℂ W = d ∧
+      min (P * (d + 1)) (K * l) ≤ finrank ℂ (span ℂ (family69 hp s vv cc Y z W))
+```
+**補題8.5 の第二主張（`P > l`、`K > n` で一般の階数が `min(Pn, Kl)`）の下界が、`P ≥ 2l` と `P < 2l` の両方で
+Mathlib だけから証明された。** `P < 2l` の組み立て：`v = P − l`、`l = kv + w`、`K` を `min(K, ⌈Pn/l⌉)` に下げて
+（`family69_pad` で戻す）、`s = K − n` 個の区間に長さ `b_j = ⌊(j+1)l/v⌋ − ⌊jl/v⌋`、`b_S = d − ⌊Sl/v⌋` を与え
+（`bseq_lt` で `b_j = k + [u_j + w ≥ v]`）、`B₀ = u_S + l − (b_S+1)v = Kl − Pn`（`B0_eq`）。固有基底の (72) の評価
+（`w > 0` は成果13の `eigen72_bound`、`w = 0` は `w0_bound`：第一成分に `ω` を掛ける対角の `T`）を `Idx ≃ Fin P` で付け替え
+（`finrank_sol72_reindex`、`eigen_fin`）、`ker N_e` の `l` 個の独立なベクトルを第三ベクトルにして（`exists_zeta`）
+成果14の `small_core` を適用した。
+
 ## U2 の残余との関係（逆算）
 - 残余 `secondPort1113 (after1326 S)`（S = trim1112 (tail1098 bounds1086 region1086 further1094)）のうち
   b≥25000 の無限域は a=5〜8 の高欠損中央域（第6段 README）で、論文では第8章補遺〜補遺九・定理X.2 による。
@@ -333,12 +356,8 @@ theorem small_core (hK : K = startP b S + b S + 2) (hKp : K + 3 ≤ p)
   今回、③④の「極限から戻す」部分の一般枠組みと、⑤の線形代数の核心部分を Lean 化した。
 
 ## 未解決（正確に）
-1. 補題8.5 の第二主張のうち P < 2l の場合（第8.39〜8.43節）：η = 0 の連立系の次元（区間ごとの入出力と消滅空間の次元）は
-   成果12で済んだ。η の半連続性と固有基底は成果13、色分けと三乗根の選び方と ε の極限による (69) の族の構成は
-   成果14で済んだ（`small_core`）。残りは、(i) `w = 0` の場合（`T = ω` を第一成分に掛ける版）、(ii) `small_core` と
-   `eigen72_bound` を `Idx ≃ Fin P` で結び、`B₀ = u_s + l − (b_s + 1)v = (Kl − Pn)_+` の整数計算と区間の長さ
-   `b_j = ⌊jl/v⌋ − ⌊(j−1)l/v⌋` の選び方、K の縮小を合わせて補題8.5 の P < 2l の場合を述べること。P ≥ 2l の場合は成果11で済んだ。第8.31節の無限域（`M_i ≥ m ≥ 3ℓ_g`）では
-   補題8.5 を呼ぶ場面は全て P ≥ 2l だが、補題8.10（`2A ≤ 5l`）は P < 2l の構成（第8.40〜8.43節）を使う。
+1. 補題8.5 は第二主張（下界）まで完成（成果11・15）。第一主張の下界は成果4（一点）。上界（`min(Pn, Kl)` を超えないこと）は
+   次元の数え上げで自明。なお (70) は論文どおり `min(K, ⌈Pn/l⌉) + 3 ≤ p` を仮定している（P ≥ 2l では +2 で足りる）。
 2. 補題8.7（第8.44〜8.51節）と定理X.2（第24版補遺）：補題8.5 を受け手ごとに組み合わせる部分。
 3. 第8.36〜8.70節の整数範囲の分割と、付録 T・U・V の整数検査（論文自身で a=25〜163 だけで約6.9億点）を、
    単調性・周期性による一括証明に置き換えること。
@@ -357,6 +376,7 @@ theorem small_core (hK : K = startP b S + b S + 2) (hKp : K + 3 ≤ p)
 ## SHA-256（olean は手元ビルド）
 ```
 383f6f16798b8b27cbf1c2a394c2536f4d80035347252333c852916f5b91e10e  lean/DuetU2/Annihilator.lean
+406f9eca3ec2dd5cfbf2bc62436202286bc378dfd3dc133a6fb8370bc25b065d  lean/DuetU2/Arith85S.lean
 8d6d464d29fd115c81c026e832262dc5ab06ab2eff244f5706d6067443628c3c  lean/DuetU2/Basis72.lean
 cdf9f82449d3b3946fb8fdb4ea8ce7b0750abb45dbf550168a190d0f76d5e23b  lean/DuetU2/Coloring72.lean
 59d51307f40809ef8d84a28f19e90616de91cc96a3bd9ffb5b0b919de22f1928  lean/DuetU2/Combin85.lean
@@ -375,11 +395,14 @@ f31666be2133c706cfdf5d951e12f39ce3f0144429831cf1bf37ff9a95886375  lean/DuetU2/In
 7e07cd68a6350a964f5f657f36728bdc047c06dc0edcc25d094a35ee79d65f4b  lean/DuetU2/Large85A.lean
 3aa4efa56eb5942a7676b3afad69ce23bfdacd15dac96da4a404589601b50d53  lean/DuetU2/Large85B.lean
 008d0754dc2d5399dd95fea873693f65710ca9f7b75e796da83be50fb6a039df  lean/DuetU2/LeadingDegree.lean
+6938d9aa59302d5c213136c5d0b7b817296c79730ba0fb69fc327203cd2a3721  lean/DuetU2/Lemma85.lean
 37c3926b856c2a1dc35cc9bd8fc1d3e20b98cc98435a28f632c12d46495b38f4  lean/DuetU2/Lemma85First.lean
 8630fd3aab75d62ab5286a57562ec11a010cbe179d1b034f03bd7b7476ec64ee  lean/DuetU2/Lemma85Large.lean
+b3f1f9dd4d8d9b959f458327d1b04985d272ea5b1a4f7c9bd8379922ac6ef262  lean/DuetU2/Lemma85Small.lean
 3e9f5b3ab087c06c73e538f7f11d4bd16bc62e823465e46e72782d6d9586b2ad  lean/DuetU2/Local72.lean
 398cff73959f02d76bbca5d3215d0c6a8af03d79a59c1460b9534a126f3ff297  lean/DuetU2/Main72.lean
 e4c0c9ccea944708a7bcf8b511bfa15d4c60808b18720227b823cc66f7349f04  lean/DuetU2/Orbit.lean
+6bb6985ee3cf9eafa38e40db5c208dd8b3139a650f5add8b58b3dbd4ddfc5f13  lean/DuetU2/Reindex72.lean
 769b00744053d841223ecdd76eba3d1488decdf5818a5800a38e555483f6e549  lean/DuetU2/ShiftBasis.lean
 f3219764f5bf49519fa5527a3eeac3f32211eb34487632ddb5a58bb37f916525  lean/DuetU2/SmallA.lean
 b4ffddb8a43dc030ffa25f4c10b0f20b9a8fb8887e4344980269fad326471fae  lean/DuetU2/SmallB.lean
