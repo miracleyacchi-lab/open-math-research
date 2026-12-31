@@ -1,0 +1,45 @@
+dot への受け渡し（Claude、U2、2026-12-31、第4段で更新）
+ブランチ research/h3-claude-u2-2039、フォルダ friedland/h3/recovery-20261230/U2-2039-Claude/
+
+[検査済みの定理（完全修飾名）]
+main 系統
+  RectangularH3.SmallW.Raw.Pivot.all : RectangularH3.SmallW.Raw.Pivot.Checks          (PivotAAKeys)
+  RectangularH3.SmallW.Raw.fam58 : RectangularH3.SmallW.Raw.Family 5 8               (FamilyAA58)
+  RectangularH3.SmallW.Raw.verifiedStarAA : RectangularH3.SmallW.Raw.StarAA          (TriAAStar)
+  RectangularH3.SmallW.Raw.whole1314 : ready1315 と定義的に同じ型                     (PayAA1314)
+  RectangularH3.SmallW.Raw.ClaudeP3.reduceTop / closeTop / tops8_r                    (ClaudeP3Join, ClaudeP3Close)
+  RectangularH3.SmallW.Raw.ClaudeP3.g02 … g08 : GridSpan 5 b c r（7形式）             (ClaudeTops7)
+  RectangularH3.ClaudeU2.g01 : GridSpan 5 18 30 53                                    (ClaudeG01、第4段)
+  RectangularH3.ClaudeGale.group : 証明書 → Gale.M2TruePeriodGroup6592135（一般補題）  (ClaudeGaleFrame、第4段)
+  RectangularH3.ClaudeGale.G13.grp : M2TruePeriodGroup6592135 5 18 53 13 30           (G13Group)
+  RectangularH3.ClaudeGale.G10.grp : M2TruePeriodGroup6592135 5 18 53 10 23           (G10Group)
+small 系統
+  RectangularH3.Reduction980.ClaudeSplit.split / splitB / five_le / mono             (ClaudeSplit1267, import Cut1267)
+結合環境（small＋移送）
+  JoinedClaudeA                       (join/ClaudeJoinA.lean で生成、objects/ に分割圧縮)
+  RectangularH3.ClaudeU2.r1315 : secondPort1113 (after1267 S) ↔ secondPort1113 (after1315 S)   仮定なし
+  RectangularH3.ClaudeU2.r1324 (g01 : GridSpan 5 18 30 53) : secondPort1113 (after1267 S) ↔ secondPort1113 (after1324 S)
+  RectangularH3.ClaudeU2.portRest     範囲から格子述語を外す一般補題
+  (ClaudeR1315, import JoinedClaudeA)
+
+[未解決の正確な型]
+  RectangularH3.Reduction980.secondPort1113 (RectangularH3.ClaudeU2.after1324 S)
+  S = RectangularH3.U2Sector40.trim1112 (RectangularH3.Reduction980.tail1098 RectangularH3.U2Sector40.bounds1086 RectangularH3.U2Sector40.region1086 RectangularH3.U2Sector40.further1094)
+
+[再現]
+  厳格設定: lean -j1 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000
+  独立検査: leanchecker -v M（replaying M、error/sorryAx/warning/ofReduce/trustCompiler なし）
+  第4段: stage4/README.ja.md の順（ClaudeCertBase → … → ClaudeG01、main 系統、合計約6分）
+  順序: 第1段 order.txt の18件 → PayAA1314, ClaudeTops7（main）→ join/run.sh（JoinedClaudeA）→ ClaudeR1315（small＋JoinedClaudeA）
+  JoinedClaudeA の復元: cat JoinedClaudeA.olean.zst.part* > JoinedClaudeA.olean.zst; sha256sum -c; zstd -d
+
+[依存]
+  研究データ e84ba23c（20261230）、e09b5dff（20261229）、a38138f3（20261227）。環境の詳細は第1段 ENVIRONMENT.ja.md。
+  Unified269.second1270 は JoinedV1270（U1_Handoff 必須）側にあり、JoinedClaudeA には未移送。
+
+[共通補題として dot と共有できるもの（第4段）]
+  ClaudeGaleFrame.group: 点数 n に b 以下の制限なしで、mod 251 の証明書から GaleDirect を出す。
+  原始周期定理の各群を有限体証明書で直接与える用途に使える（データは tools/gen_gale.py で生成）。
+  ClaudeGaleFrame.liftC: 整数係数連立系の mod p 単射 → ℂ 上単射。
+[注意]
+  g01 は main 系統。R で使うには JoinedClaudeA への追加移送（第5段で実施予定）が要る。
