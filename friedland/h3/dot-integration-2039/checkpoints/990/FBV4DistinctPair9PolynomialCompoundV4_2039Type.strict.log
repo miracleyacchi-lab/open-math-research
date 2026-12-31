@@ -1,0 +1,108 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4500 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o FBV4DistinctPair9PolynomialCompoundV4_2039Type.olean FBV4DistinctPair9PolynomialCompoundV4_2039Type.lean
+RectangularH3.FBOriginalV24.dp9PolyXAux2039 : ∀ (b : RectangularH3.FBOriginalV24.DP9B2039)
+  (alpha : RectangularH3.FBOriginalV24.DP9Label2039 → ℂ) (l : RectangularH3.FBOriginalV24.DP9Label2039)
+  (a : RectangularH3.FBOriginalV24.DP9A2039),
+  (MvPolynomial.eval (RectangularH3.FBOriginalV24.dp9AuxPoint2039 b alpha))
+      (RectangularH3.FBOriginalV24.dp9PolyX2039 l a) =
+    RectangularH3.FBOriginalV24.dp9AuxX2039 b l a
+'RectangularH3.FBOriginalV24.dp9PolyXAux2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9PolyYAux2039 : ∀ (b : RectangularH3.FBOriginalV24.DP9B2039)
+  (alpha : RectangularH3.FBOriginalV24.DP9Label2039 → ℂ) (l : RectangularH3.FBOriginalV24.DP9Label2039)
+  (j : RectangularH3.FBOriginalV24.DP9B2039),
+  (MvPolynomial.eval (RectangularH3.FBOriginalV24.dp9AuxPoint2039 b alpha))
+      (RectangularH3.FBOriginalV24.dp9PolyY2039 l j) =
+    RectangularH3.FBOriginalV24.dp9AuxY2039 alpha l j
+'RectangularH3.FBOriginalV24.dp9PolyYAux2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9PolyTailGroupSum2039 : ∀ (g : RectangularH3.FBOriginalV24.DP9Group2039)
+  (t : RectangularH3.FBOriginalV24.DP9Tail2039),
+  ∑ s, RectangularH3.FBOriginalV24.dp9PolyX2039 (Sum.inl ⟨g, s⟩) (RectangularH3.FBOriginalV24.dp9TailLift2039 t) +
+      RectangularH3.FBOriginalV24.dp9PolyX2039 (Sum.inr g) (RectangularH3.FBOriginalV24.dp9TailLift2039 t) =
+    0
+'RectangularH3.FBOriginalV24.dp9PolyTailGroupSum2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9PolyYOrd2039 : ∀ (l : RectangularH3.FBOriginalV24.DP9Label2039)
+  (c : RectangularH3.FBOriginalV24.DP9Color2039),
+  RectangularH3.FBOriginalV24.dp9PolyY2039 l (RectangularH3.FBOriginalV24.dp9OrdLift2039 c) =
+    MvPolynomial.X (RectangularH3.FBOriginalV24.dp9ThetaVar2039 (RectangularH3.FBOriginalV24.dp9GroupOf2039 l) c)
+'RectangularH3.FBOriginalV24.dp9PolyYOrd2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9PolyAGroupZero2039 : ∀ (g : RectangularH3.FBOriginalV24.DP9Group2039)
+  (u : RectangularH3.FBOriginalV24.DP9Free2039),
+  ∑ s, RectangularH3.FBOriginalV24.dp9PolyAFull2039 (Sum.inl ⟨g, s⟩) u +
+      RectangularH3.FBOriginalV24.dp9PolyAFull2039 (Sum.inr g) u =
+    0
+'RectangularH3.FBOriginalV24.dp9PolyAGroupZero2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9PolyMomentAux2039 : ∀ (b : RectangularH3.FBOriginalV24.DP9B2039)
+  (alpha : RectangularH3.FBOriginalV24.DP9Label2039 → ℂ) (g : RectangularH3.FBOriginalV24.DP9Group2039)
+  (i : RectangularH3.FBOriginalV24.DP9A2039) (c : RectangularH3.FBOriginalV24.DP9Color2039),
+  (MvPolynomial.eval (RectangularH3.FBOriginalV24.dp9AuxPoint2039 b alpha))
+      (RectangularH3.FBOriginalV24.dp9PolyMoment2039 g i c) =
+    RectangularH3.FBOriginalV24.dp9AuxGroupMoment2039 b alpha g i c
+'RectangularH3.FBOriginalV24.dp9PolyMomentAux2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9PolyLAux2039 : ∀ (b : RectangularH3.FBOriginalV24.DP9B2039)
+  (alpha : RectangularH3.FBOriginalV24.DP9Label2039 → ℂ),
+  (RectangularH3.FBOriginalV24.dp9PolyL2039 b).map
+      ⇑(MvPolynomial.eval (RectangularH3.FBOriginalV24.dp9AuxPoint2039 b alpha)) =
+    RectangularH3.FBOriginalV24.dp9AuxL2039 b alpha
+'RectangularH3.FBOriginalV24.dp9PolyLAux2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9AuxLOrdRead2039 : ∀ (b : RectangularH3.FBOriginalV24.DP9B2039)
+  (alpha : RectangularH3.FBOriginalV24.DP9Label2039 → ℂ) (z : RectangularH3.FBOriginalV24.DP9DualCol2039 b → ℂ)
+  (l : RectangularH3.FBOriginalV24.DP9Label2039),
+  (RectangularH3.FBOriginalV24.dp9AuxL2039 b alpha).mulVec z (Sum.inl l) =
+    RectangularH3.FBOriginalV24.dp9RowDot2039 b (RectangularH3.FBOriginalV24.dp9AuxX2039 b l) fun j =>
+      z (RectangularH3.FBOriginalV24.dp9GroupOf2039 l, j)
+'RectangularH3.FBOriginalV24.dp9AuxLOrdRead2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9AuxLMomentRead2039 : ∀ (b : RectangularH3.FBOriginalV24.DP9B2039)
+  (alpha : RectangularH3.FBOriginalV24.DP9Label2039 → ℂ) (z : RectangularH3.FBOriginalV24.DP9DualCol2039 b → ℂ)
+  (c : RectangularH3.FBOriginalV24.DP9Color2039) (s : RectangularH3.FBOriginalV24.DP9MomentSlot2039 b),
+  (RectangularH3.FBOriginalV24.dp9AuxL2039 b alpha).mulVec z (Sum.inr (c, s)) =
+    ∑ g,
+      RectangularH3.FBOriginalV24.dp9AuxGroupMoment2039 b alpha g
+          (RectangularH3.FBOriginalV24.dp9SourceMomentAxis2039 b s) c *
+        z (g, RectangularH3.FBOriginalV24.dp9SlotCoord2039 b s)
+'RectangularH3.FBOriginalV24.dp9AuxLMomentRead2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9AuxLInjective2039 : ∀ (b : RectangularH3.FBOriginalV24.DP9B2039)
+  (alpha : RectangularH3.FBOriginalV24.DP9Label2039 → ℂ),
+  Function.Injective (RectangularH3.FBOriginalV24.dp9AuxL2039 b alpha).mulVec
+'RectangularH3.FBOriginalV24.dp9AuxLInjective2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9PolyLTransposeWitness2039 : ∀ (b : RectangularH3.FBOriginalV24.DP9B2039),
+  ∃ point,
+    Function.Surjective ((RectangularH3.FBOriginalV24.dp9PolyL2039 b).transpose.map ⇑(MvPolynomial.eval point)).mulVec
+'RectangularH3.FBOriginalV24.dp9PolyLTransposeWitness2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9RankTailBound2039 : ∀ (u : RectangularH3.FBOriginalV24.DP9Nonleader2039),
+  RectangularH3.FBOriginalV24.dp9RankTailNat2039 u < 21
+'RectangularH3.FBOriginalV24.dp9RankTailBound2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9RankIndexUnique2039 : ∀ (u v : RectangularH3.FBOriginalV24.DP9Nonleader2039),
+  RectangularH3.FBOriginalV24.dp9RankIndex2039 u = RectangularH3.FBOriginalV24.dp9RankIndex2039 v → u = v
+'RectangularH3.FBOriginalV24.dp9RankIndexUnique2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9RankAFreeEntry2039 : ∀ (u : RectangularH3.FBOriginalV24.DP9Nonleader2039)
+  (v : RectangularH3.FBOriginalV24.DP9Free2039),
+  (MvPolynomial.eval RectangularH3.FBOriginalV24.dp9RankAFreePoint2039)
+      (RectangularH3.FBOriginalV24.dp9PolyAFree2039 u v) =
+    if RectangularH3.FBOriginalV24.dp9RankIndex2039 u = v then 1 else 0
+'RectangularH3.FBOriginalV24.dp9RankAFreeEntry2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9PolyAFreeWitness2039 : ∃ point,
+  Function.Surjective (RectangularH3.FBOriginalV24.dp9PolyAFree2039.map ⇑(MvPolynomial.eval point)).mulVec
+'RectangularH3.FBOriginalV24.dp9PolyAFreeWitness2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9GammaSeatValid2039 : ∀ (g : RectangularH3.FBOriginalV24.DP9Group2039),
+  RectangularH3.FBOriginalV24.dp9Used2039 g (RectangularH3.FBOriginalV24.dp9GammaSeat2039 g) = false
+'RectangularH3.FBOriginalV24.dp9GammaSeatValid2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9GammaIndexUnique2039 : Function.Injective RectangularH3.FBOriginalV24.dp9GammaIndex2039
+'RectangularH3.FBOriginalV24.dp9GammaIndexUnique2039' depends on axioms: [propext, Quot.sound]
+RectangularH3.FBOriginalV24.dp9GammaEntry2039 : ∀ (g : RectangularH3.FBOriginalV24.DP9Group2039)
+  (t : RectangularH3.FBOriginalV24.DP9Tail2039),
+  (MvPolynomial.eval RectangularH3.FBOriginalV24.dp9RankGammaPoint2039)
+      (RectangularH3.FBOriginalV24.dp9PolyGamma2039 g t) =
+    if RectangularH3.FBOriginalV24.dp9GammaIndex2039 g = t then 1 else 0
+'RectangularH3.FBOriginalV24.dp9GammaEntry2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9PolyGammaWitness2039 : ∃ point,
+  Function.Surjective (RectangularH3.FBOriginalV24.dp9PolyGamma2039.map ⇑(MvPolynomial.eval point)).mulVec
+'RectangularH3.FBOriginalV24.dp9PolyGammaWitness2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9CommonRank2039 : ∀ (q : RectangularH3.FBOriginalV24.DP9Poly2039),
+  q ≠ 0 →
+    ∃ point,
+      (MvPolynomial.eval point) q ≠ 0 ∧
+        Function.Surjective (RectangularH3.FBOriginalV24.dp9PolyAFree2039.map ⇑(MvPolynomial.eval point)).mulVec ∧
+          Function.Surjective (RectangularH3.FBOriginalV24.dp9PolyGamma2039.map ⇑(MvPolynomial.eval point)).mulVec ∧
+            ∀ (b : RectangularH3.FBOriginalV24.DP9B2039),
+              Function.Injective ((RectangularH3.FBOriginalV24.dp9PolyL2039 b).map ⇑(MvPolynomial.eval point)).mulVec
+'RectangularH3.FBOriginalV24.dp9CommonRank2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=0 elapsed_s=3.213 peak_rss_kib=2379248 proc_sample_kib=2365636 rusage_peak_kib=2379248 user_s=1.986 system_s=1.082

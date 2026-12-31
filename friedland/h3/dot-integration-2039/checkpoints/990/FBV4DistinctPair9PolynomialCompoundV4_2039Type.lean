@@ -1,0 +1,43 @@
+import FBV4DistinctPair9PolynomialCompoundV4_2039
+#check @RectangularH3.FBOriginalV24.dp9PolyXAux2039
+#print axioms RectangularH3.FBOriginalV24.dp9PolyXAux2039
+#check @RectangularH3.FBOriginalV24.dp9PolyYAux2039
+#print axioms RectangularH3.FBOriginalV24.dp9PolyYAux2039
+#check @RectangularH3.FBOriginalV24.dp9PolyTailGroupSum2039
+#print axioms RectangularH3.FBOriginalV24.dp9PolyTailGroupSum2039
+#check @RectangularH3.FBOriginalV24.dp9PolyYOrd2039
+#print axioms RectangularH3.FBOriginalV24.dp9PolyYOrd2039
+#check @RectangularH3.FBOriginalV24.dp9PolyAGroupZero2039
+#print axioms RectangularH3.FBOriginalV24.dp9PolyAGroupZero2039
+#check @RectangularH3.FBOriginalV24.dp9PolyMomentAux2039
+#print axioms RectangularH3.FBOriginalV24.dp9PolyMomentAux2039
+
+#check @RectangularH3.FBOriginalV24.dp9PolyLAux2039
+#print axioms RectangularH3.FBOriginalV24.dp9PolyLAux2039
+#check @RectangularH3.FBOriginalV24.dp9AuxLOrdRead2039
+#print axioms RectangularH3.FBOriginalV24.dp9AuxLOrdRead2039
+#check @RectangularH3.FBOriginalV24.dp9AuxLMomentRead2039
+#print axioms RectangularH3.FBOriginalV24.dp9AuxLMomentRead2039
+#check @RectangularH3.FBOriginalV24.dp9AuxLInjective2039
+#print axioms RectangularH3.FBOriginalV24.dp9AuxLInjective2039
+#check @RectangularH3.FBOriginalV24.dp9PolyLTransposeWitness2039
+#print axioms RectangularH3.FBOriginalV24.dp9PolyLTransposeWitness2039
+
+#check @RectangularH3.FBOriginalV24.dp9RankTailBound2039
+#print axioms RectangularH3.FBOriginalV24.dp9RankTailBound2039
+#check @RectangularH3.FBOriginalV24.dp9RankIndexUnique2039
+#print axioms RectangularH3.FBOriginalV24.dp9RankIndexUnique2039
+#check @RectangularH3.FBOriginalV24.dp9RankAFreeEntry2039
+#print axioms RectangularH3.FBOriginalV24.dp9RankAFreeEntry2039
+#check @RectangularH3.FBOriginalV24.dp9PolyAFreeWitness2039
+#print axioms RectangularH3.FBOriginalV24.dp9PolyAFreeWitness2039
+#check @RectangularH3.FBOriginalV24.dp9GammaSeatValid2039
+#print axioms RectangularH3.FBOriginalV24.dp9GammaSeatValid2039
+#check @RectangularH3.FBOriginalV24.dp9GammaIndexUnique2039
+#print axioms RectangularH3.FBOriginalV24.dp9GammaIndexUnique2039
+#check @RectangularH3.FBOriginalV24.dp9GammaEntry2039
+#print axioms RectangularH3.FBOriginalV24.dp9GammaEntry2039
+#check @RectangularH3.FBOriginalV24.dp9PolyGammaWitness2039
+#print axioms RectangularH3.FBOriginalV24.dp9PolyGammaWitness2039
+#check @RectangularH3.FBOriginalV24.dp9CommonRank2039
+#print axioms RectangularH3.FBOriginalV24.dp9CommonRank2039
