@@ -1,0 +1,84 @@
+import FA1313CurrentFPartialTrimBase2039
+import FASelected1313InitialRankBandV22039
+import FA1313JDirect93ActualPaid2039
+import FASelected1313Low9597RankBandV1_2039
+import FASelected1313OtherShiftRankBand2039
+import FASelected1313MiddleRankBand2039
+import FA1313IncidenceSelected2039
+
+/-! SOURCE ONLY until all FIFTEEN exact selected adapters, all five old
+band/singleton producer objects and this final module have actual strict,
+independent K, exact type and independently checked type-audit evidence.
+Only 38 literal rank-window positions at (13,13) are removed (not a count
+of true residual points). The seven other rank-window positions stay.
+This proof must NOT import the original broad incidence objects. -/
+open RectangularH3 RectangularH3.Backwards107 RectangularH3.Backwards107.YearEnd
+open RectangularH3.Reduction980
+namespace RectangularH3.DotFiniteNarrow2039
+open RectangularH3.DotFiniteCoverage2039
+set_option maxRecDepth 100000
+set_option maxHeartbeats 2000000
+
+noncomputable def w1313Band932039 : RankBandProof2039 PostDPFA2039 13 13 :=
+  ⟨93,93,by
+    intro s lo hi
+    have eq : s=93 := Nat.le_antisymm hi lo
+    subst s
+    exact FA1313JDirect93ActualPaid2039.rowCover932039⟩
+
+def w1313RemovedRows2039 : List Nat :=
+  [85, 86, 87, 88, 89, 90, 91, 92, 93, 95, 96, 97, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 113, 114, 115, 116, 117, 118, 120, 121, 122, 125, 127, 128, 129]
+
+noncomputable def w1313AllAcceptedBands2039 : List (RankBandProof2039 PostDPFA2039 13 13) :=
+  [
+    FA1313InitialRankBand2039.rankBandProof2039,
+    w1313Band932039,
+    FA1313Low9597RankBand2039.rankBandProof2039,
+    FA1313OtherShiftRankBand2039.rankBandProof2039,
+    FA1313MiddleRankBand2039.rankBandProof2039,
+    FA1313IncidenceSelected2039.band1102039,
+    FA1313IncidenceSelected2039.band1112039,
+    FA1313IncidenceSelected2039.band1132039,
+    FA1313IncidenceSelected2039.band1142039,
+    FA1313IncidenceSelected2039.band1152039,
+    FA1313IncidenceSelected2039.band1162039,
+    FA1313IncidenceSelected2039.band1172039,
+    FA1313IncidenceSelected2039.band1182039,
+    FA1313IncidenceSelected2039.band1202039,
+    FA1313IncidenceSelected2039.band1212039,
+    FA1313IncidenceSelected2039.band1222039,
+    FA1313IncidenceSelected2039.band1252039,
+    FA1313IncidenceSelected2039.band1272039,
+    FA1313IncidenceSelected2039.band1282039,
+    FA1313IncidenceSelected2039.band1292039]
+
+/-- Endpoints and membership only; no repeat of old Hard/Flow/DP checks. -/
+theorem w1313PartialBandMetadata_true2039 :
+    w1313PartialBandMetadata2039 w1313RemovedRows2039 w1313AllAcceptedBands2039=true := by
+  decide +kernel
+
+theorem w1313RemovedRowsCover2039 :
+    ∀ r, r ∈ w1313RemovedRows2039 → ExactGridRowCover2039 PostDPFA2039 ⟨13,13,r⟩ :=
+  w1313PartialCover_of_metadata2039 w1313AllAcceptedBands2039 w1313PartialBandMetadata_true2039
+
+def PostDPFAMinus13211322And1313Partial2039 : Scope :=
+  PostDPFAMinus13211322And1313Rows2039 w1313RemovedRows2039
+
+theorem FA_postDP_width13211322_1313rows_partial_trim2039 :
+    Box193 PostDPFAMinus132113222039 ↔ Box193 PostDPFAMinus13211322And1313Partial2039 :=
+  FA_postDP_width13211322_1313rows_trimFromCovers2039 w1313RemovedRows2039 w1313RemovedRowsCover2039
+
+theorem finite1275_postDP_rows124125_width13211322_1313rows_partial_trim2039 :
+    finite1275 ↔ Box193 PostDPFAMinus13211322And1313Partial2039 ∧
+      Box193 PostDPFBMinusRows1241252039 :=
+  finite1275_postDP_rows124125_width13211322_1313rows_trimFromBands2039
+    w1313RemovedRows2039 w1313AllAcceptedBands2039 w1313PartialBandMetadata_true2039
+
+#print axioms w1313Band932039
+#print axioms w1313AllAcceptedBands2039
+#print axioms w1313PartialBandMetadata_true2039
+#print axioms w1313RemovedRowsCover2039
+#print axioms PostDPFAMinus13211322And1313Partial2039
+#print axioms FA_postDP_width13211322_1313rows_partial_trim2039
+#print axioms finite1275_postDP_rows124125_width13211322_1313rows_partial_trim2039
+end RectangularH3.DotFiniteNarrow2039

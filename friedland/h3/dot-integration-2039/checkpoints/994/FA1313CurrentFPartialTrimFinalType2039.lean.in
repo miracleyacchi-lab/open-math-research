@@ -1,0 +1,22 @@
+import FA1313CurrentFPartialTrimFinal2039
+open RectangularH3 RectangularH3.Backwards107 RectangularH3.Backwards107.YearEnd
+open RectangularH3.Reduction980 RectangularH3.DotFiniteNarrow2039 RectangularH3.DotFiniteCoverage2039
+
+example (a b r : Nat) :
+    PostDPFAMinus13211322And1313Partial2039 a b r ↔
+    (PostDPFAMinus132113222039 a b r ∧ ¬(a=13 ∧ b=13 ∧ r ∈ w1313RemovedRows2039)) :=
+  Iff.rfl
+
+example : w1313RemovedRows2039 = [85, 86, 87, 88, 89, 90, 91, 92, 93, 95, 96, 97, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 113, 114, 115, 116, 117, 118, 120, 121, 122, 125, 127, 128, 129] := rfl
+
+example : ∀ r, r ∈ w1313RemovedRows2039 → ExactGridRowCover2039 PostDPFA2039 ⟨13,13,r⟩ :=
+  w1313RemovedRowsCover2039
+
+example : finite1275 ↔ Box193 PostDPFAMinus13211322And1313Partial2039 ∧
+    Box193 PostDPFBMinusRows1241252039 :=
+  finite1275_postDP_rows124125_width13211322_1313rows_partial_trim2039
+
+#check @w1313RemovedRowsCover2039
+#print axioms w1313RemovedRowsCover2039
+#check @finite1275_postDP_rows124125_width13211322_1313rows_partial_trim2039
+#print axioms finite1275_postDP_rows124125_width13211322_1313rows_partial_trim2039
