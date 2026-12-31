@@ -113,3 +113,8 @@ small 系統
     Central88 a b c := 5≤a ∧ a≤8 ∧ 41≤b ∧ L+5≤c ∧ c+6≤2L（E の条件なし）
     claudeU2Closed_of88 (hC : Central88V24) (hRest : secondPort1113 (after1332 S)) : secondPort1113 (after1267 S)
   上界モデルでは、Central88 の外の残余は有限（a=5〜11 で b≥501 は 0 件、a=12〜24 で 120≤b<300 は 0 件）
+
+[第13段（stage13/）]
+  Duet の最小入力：CentralMinV24（CentralMin := 5≤a≤8、41≤b、L+5≤c≤2L−6、E≤3b、(L+b≤E ∨ (a=5 ∧ 4b+8<5d))）
+  RectangularH3.ClaudeU2.large567：b≥501・a=5,6,7 の残余は CentralMin に入る（outside1315 から直接導出。leanchecker rc=0）
+  claudeU2Closed_ofMin (hC : CentralMinV24) (hR : RestObligation) : secondPort1113 (after1267 S)
