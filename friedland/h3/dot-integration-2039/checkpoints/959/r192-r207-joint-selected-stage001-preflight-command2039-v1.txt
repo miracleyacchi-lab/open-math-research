@@ -1,0 +1,15 @@
+# SOURCE ONLY; explicit parent-approved import-only preflight after lock handoff.
+set -eu
+R=$PWD
+G=$R/h3-dot-fa-graft2039
+I=$G/r192-r207-joint-selected-inventory2039-v1/inventory
+P=$G/r192-r207-joint-selected-raw-prep2039-v1
+T=$G/r192-r207-joint-selected-raw-terminal-seal2039-v1
+C=$G/r192-r207-joint-selected-raw-compare2039-v1
+S=$G/r192-r207-joint-selected-stage-plan2039-v1
+N=$G/r192-r207-joint-selected-stage-runner-source2039-v1
+test "$(sha256sum "$N/SOURCE.sha256"|cut -d' ' -f1)" = 5f643b61c176025934995fe3c73e3628a0033b4c481c3bb40bd6817da8930a61
+(cd "$N";sha256sum -c SOURCE.sha256 >/dev/null)
+test "$(sha256sum "$S/SOURCE.sha256"|cut -d' ' -f1)" = ccb8247b80c21b2bd17fb5faf44a2773342f4fa7bb5d8e4f337412335b8f74c0
+(cd "$S";sha256sum -c SOURCE.sha256 >/dev/null)
+python "$N/replay_r192_r207_joint_selected_stage2039.py" --workspace "$R" --phase preflight --work "$R/h3-dot-integration-verified/fa-r192-r207-joint-selected-stage001-2039-v1" --stage 1 --series R192R207 --cap-mib 6000 --inventory "$I/provider-census.json" --inventory-sha256 2b098105253bfd16c4a71c7257e3cba0c6a15c27075c9d324c3cb338b6cfab9c --prep "$P/RAW-PREP.json" --prep-sha256 97fc17f1589d54e9ae38c110d5ca6d3f17bd4d444be650697c66308ebfc7e14a --prep-manifest-sha256 e344c9165c9c8e4c52a77bfa209f304d2cb9beeed16db36125bf9cf1f8db71e5 --identity "$T/TERMINAL-IDENTITY-REPORT.json" --identity-sha256 83f9343dbe2ba9660cef6c1eb5f9c686524bf6e54a5e982195deaff6ef315907 --graph "$C/generated-family-graph.log" --graph-sha256 ae8e5a5951eb7708f1b6196800a6374b504b29d2d350824fc5b32a6f68b0f91c --stage-source "$S/stage-001" --stage-source-manifest-sha256 a8e378c14708e9308781f0035f2795147b70f494e31bde4d0e61698f2aae6e52 --prior-stages "$N/prior-stages-stage001.json" --prior-stages-sha256 37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570 --authorization parent-approved-this-actual-phase
