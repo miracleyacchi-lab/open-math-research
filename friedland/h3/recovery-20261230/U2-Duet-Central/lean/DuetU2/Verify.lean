@@ -58,6 +58,8 @@ import DuetU2.IntBasisZ
 import DuetU2.IntBasisVec
 import DuetU2.GroupEmbed
 import DuetU2.GroupEmbed2
+import DuetU2.Fam85
+import DuetU2.Fam85P
 
 /-! 型の照合と公理の確認。各定理が propext, Classical.choice, Quot.sound 以外の公理に
 依存しないことを `#print axioms` で記録する。 -/
@@ -415,3 +417,15 @@ open RectangularH3.DuetU2
 #print axioms jvec_congr
 #print axioms group_embed'
 #print axioms fill_top
+#print axioms famJ_cc
+#print axioms famJ_lin
+#print axioms span_famCols
+#print axioms rank_of_cols
+#print axioms rank_famMat
+#print axioms famMat_trunc
+#print axioms exists_eval_ne_zero_finset
+#print axioms minor_of_genericRankGE
+#print axioms denomS_ne_zero
+#print axioms eval_coefP
+#print axioms colScale_ne_zero
+#print axioms eval_famColsP

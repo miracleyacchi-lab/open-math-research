@@ -58,3 +58,5 @@ import DuetU2.IntBasisZ
 import DuetU2.IntBasisVec
 import DuetU2.GroupEmbed
 import DuetU2.GroupEmbed2
+import DuetU2.Fam85
+import DuetU2.Fam85P
