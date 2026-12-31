@@ -13,3 +13,7 @@ import DuetU2.Interp828
 import DuetU2.DivDiff828
 import DuetU2.StripCarry
 import DuetU2.SpanLimit
+import DuetU2.Combin85
+import DuetU2.Large85A
+import DuetU2.Large85B
+import DuetU2.Lemma85Large

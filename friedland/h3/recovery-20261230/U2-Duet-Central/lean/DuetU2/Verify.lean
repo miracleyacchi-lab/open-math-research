@@ -13,6 +13,10 @@ import DuetU2.Interp828
 import DuetU2.DivDiff828
 import DuetU2.StripCarry
 import DuetU2.SpanLimit
+import DuetU2.Combin85
+import DuetU2.Large85A
+import DuetU2.Large85B
+import DuetU2.Lemma85Large
 
 /-! 型の照合と公理の確認。各定理が propext, Classical.choice, Quot.sound 以外の公理に
 依存しないことを `#print axioms` で記録する。 -/
@@ -135,3 +139,24 @@ open RectangularH3.DuetU2
 #print axioms strip_zero_carry_of_eval
 #print axioms exists_finrank_span_ge_of_limit
 #print axioms le_finrank_span_of_annihilator
+#print axioms next_col
+#print axioms div_add_ite
+#print axioms ceil_eq
+#print axioms ddPow_in
+#print axioms ddPow_prev_ne
+#print axioms ddPow_prev_eq
+#print axioms card_covered
+#print axioms reindex_sf
+#print axioms ord_coeffs
+#print axioms dot_tensor
+#print axioms sum_ecol
+#print axioms width_le_u
+#print axioms dPoly_eq
+#print axioms dScal_eval_zero
+#print axioms cPoly_eval_zero
+#print axioms dot_Fpoly
+#print axioms ratio_eq_divDiff
+#print axioms sum_range_ite_lt
+#print axioms sum_ecol_lin
+#print axioms large_core
+#print axioms lemma85_large
