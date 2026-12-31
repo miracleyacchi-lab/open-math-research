@@ -1,0 +1,15 @@
+@incOwnY : ∀ {a b c r : ℕ} (P : IncPlan a b r) (Y : Fin r → Fin b → ℂ) (Z : Fin r → Fin c → ℂ) (t : Fin r)
+  (w : Fin c → ℂ),
+  RectangularH3.Packet.box (RectangularH3.Packet.axis (incOwner P t)) (Y t) w ∈ (incIdeal P Y Z).mulVecLin.range
+'RectangularH3.FA2039S.incOwnY' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incOwnZ : ∀ {a b c r : ℕ} (P : IncPlan a b r) (Y : Fin r → Fin b → ℂ) (Z : Fin r → Fin c → ℂ) (t : Fin r)
+  (v : Fin b → ℂ),
+  RectangularH3.Packet.box (RectangularH3.Packet.axis (incOwner P t)) v (Z t) ∈ (incIdeal P Y Z).mulVecLin.range
+'RectangularH3.FA2039S.incOwnZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incOrdinary : ∀ {a b c r : ℕ} (P : IncPlan a b r) (Y : Fin r → Fin b → ℂ) (Z : Fin r → Fin c → ℂ) (t : Fin r)
+  (g : Fin a), RectangularH3.Packet.box (RectangularH3.Packet.axis g) (Y t) (Z t) ∈ (incIdeal P Y Z).mulVecLin.range
+'RectangularH3.FA2039S.incOrdinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incFullBox : ∀ {a b c r : ℕ} (P : IncPlan a b r) (Y : Fin r → Fin b → ℂ) (Z : Fin r → Fin c → ℂ) (i : Fin a)
+  (j : Fin (P.M i)) (g : ↥(P.full i)) (v : Fin b → ℂ),
+  RectangularH3.Packet.box (RectangularH3.Packet.axis ↑g) v (Z (incPoint P i j)) ∈ (incIdeal P Y Z).mulVecLin.range
+'RectangularH3.FA2039S.incFullBox' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,14 @@
+@incCoordinate_read : ∀ {n k : ℕ} (e : Fin k ↪ Fin n) (v : Fin n → ℂ) (j : Fin k),
+  Matrix.vecMul v (incCoordinateQ e) j = v (e j)
+'RectangularH3.FA2039S.incCoordinate_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incCoordinate_axis : ∀ {n k : ℕ} (e : Fin k ↪ Fin n) (j : Fin k),
+  Matrix.vecMul (RectangularH3.Packet.axis (e j)) (incCoordinateQ e) = 1 j
+'RectangularH3.FA2039S.incCoordinate_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incCoordinate_split : ∀ {n k : ℕ} (e : Fin k ↪ Fin n), ∃ L, L * incCoordinateQ e = 1
+'RectangularH3.FA2039S.incCoordinate_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incCoordinate_expand : ∀ {n k : ℕ} (e : Fin k ↪ Fin n) (v : Fin n → ℂ),
+  Matrix.vecMul v (incCoordinateQ e) = 0 → (Matrix.vecMul (fun u => v ↑u) fun u => RectangularH3.Packet.axis ↑u) = v
+'RectangularH3.FA2039S.incCoordinate_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incCoordinate_arrow_onto : ∀ {k : ℕ} (A : Matrix (Fin k) (Fin k) ℂ) (p : Fin k),
+  A p p = 1 → (∀ (i : Fin k), i ≠ p → ∀ (j : Fin k), A i j = if j = i then 1 else 0) → Function.Surjective A.mulVec
+'RectangularH3.FA2039S.incCoordinate_arrow_onto' depends on axioms: [propext, Classical.choice, Quot.sound]

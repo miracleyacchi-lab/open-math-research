@@ -1,0 +1,15 @@
+@incCoordinateReceiver : ∀ {a b c r k ell : ℕ} (P : IncPlan a b r) (Y : Fin r → Fin b → ℂ) (Z : Fin r → Fin c → ℂ)
+  (g : Fin a) (eB : Fin k ↪ Fin b) (eC : Fin ell ↪ Fin c) (p : Fin k),
+  (∀ u ∉ Set.range ⇑eB, ∃ h, Y (incPoint P g h) = RectangularH3.Packet.axis u) →
+    (∀ u ∉ Set.range ⇑eC,
+        (∃ h, Z (incPoint P g h) = RectangularH3.Packet.axis u) ∨
+          ∃ i h, g ∈ P.full i ∧ Z (incPoint P i h) = RectangularH3.Packet.axis u) →
+      ∀ (V : Fin ell → Matrix (Fin k) (Fin b) ℂ) (mark : Fin ell → Fin k → Fin r),
+        (∀ (s : Fin ell) (j : Fin k), Z (mark s j) = RectangularH3.Packet.axis (eC s)) →
+          (∀ (s : Fin ell), V s p (eB p) = 1) →
+            (∀ (s : Fin ell) (i : Fin k), i ≠ p → ∀ (j : Fin k), V s i (eB j) = if j = i then 1 else 0) →
+              (∀ (s : Fin ell) (i : Fin k),
+                  RectangularH3.Packet.box (RectangularH3.Packet.axis g) (V s i) (Z (mark s i)) ∈
+                    (incIdeal P Y Z).mulVecLin.range) →
+                Function.Surjective (receiverBlock2039 (incIdeal P Y Z) (incIdealTag P) g).mulVec
+'RectangularH3.FA2039S.incCoordinateReceiver' depends on axioms: [propext, Classical.choice, Quot.sound]
