@@ -1,0 +1,14 @@
+import FBV4Row125PaidTrim2039
+open RectangularH3.DotFiniteNarrow2039
+#check @gridPaidCheckResidual2039
+#print axioms gridPaidCheckResidual2039
+#check @box193_gridPaidCheckResidual_iff2039
+#print axioms box193_gridPaidCheckResidual_iff2039
+#check @gridPaidOrChecker2039
+#print axioms gridPaidOrChecker2039
+#check @PostDPFBMinusRow1252039
+#print axioms PostDPFBMinusRow1252039
+#check @FB_postDP_row125_trim2039
+#print axioms FB_postDP_row125_trim2039
+#check @finite1275_postDP_row125_trim2039
+#print axioms finite1275_postDP_row125_trim2039
