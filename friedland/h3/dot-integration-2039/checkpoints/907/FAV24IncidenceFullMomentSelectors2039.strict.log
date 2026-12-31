@@ -1,0 +1,17 @@
+FAV24IncidenceFullMomentSelectors2039.lean:33:5: error: unexpected token 'C('; expected '(', ',', ':=' or '|'
+FAV24IncidenceFullMomentSelectors2039.lean:33:5: error: Missing cases:
+FAV24IncidenceFullMomentSelectors2039.lean:13:64: error: unsolved goals
+a b r : ℕ
+P : IncPlan a b r
+i : Fin a
+hf : P.f i < b
+hM : ∀ (g : IncDFull P i), P.M ↑g < b
+hpart : Fintype.card ((g : IncDFull P i) × Fin (b - P.M ↑g - 1)) = P.f i
+E : Fin (P.f i) ≃ (g : IncDFull P i) × Fin (b - P.M ↑g - 1) := Fintype.equivOfCardEq ⋯
+raw : (g : IncDFull P i) → Unit ⊕ Fin (b - P.M ↑g - 1) → Fin b :=
+  fun g => Sum.elim (fun x => ⟨0, ⋯⟩) fun j => ⟨↑(E.symm ⟨g, j⟩) + 1, ⋯⟩
+rinj : ∀ (g : IncDFull P i), Function.Injective (raw g)
+⊢ ∃ sel,
+    (∀ (g : IncDFull P i) (j : Fin (b - P.M ↑g)), ↑((sel g) j) ≤ P.f i) ∧
+      (∀ (g : IncDFull P i), ∃ j, ↑((sel g) j) = 0) ∧ ∀ (t : Fin (P.f i)), ∃ g j, ↑((sel g) j) = ↑t + 1
+'RectangularH3.FA2039S.incFullMomentSelectors' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

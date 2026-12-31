@@ -1,0 +1,22 @@
+FAV24IncidenceMomentReadersV5_2039.lean:11:15: error: unsolved goals
+case some
+b M f d k q : ℕ
+G : IncGraph b q
+j : Fin q
+v w : Fin b → ℂ
+val✝ : Fin b
+he : G.extra j = some val✝
+⊢ v (G.sel j) + w (G.sel j) - (v val✝ + w val✝) = v (G.sel j) - v val✝ + (w (G.sel j) - w val✝)
+FAV24IncidenceMomentReadersV5_2039.lean:13:16: error: unsolved goals
+case some
+b M f d k q : ℕ
+G : IncGraph b q
+j : Fin q
+s : ℂ
+v : Fin b → ℂ
+val✝ : Fin b
+he : G.extra j = some val✝
+⊢ s * v (G.sel j) - s * v val✝ = s * (v (G.sel j) - v val✝)
+'RectangularH3.FA2039S.incGraphReader_eq' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.incMomentGraphReader_source' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.incMomentGraphHigh_axis' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
