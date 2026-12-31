@@ -1,0 +1,13 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M3350 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o FBPair5ActualAugmentationV5_2039Type.olean FBPair5ActualAugmentationV5_2039Type.lean
+@pair5_actual_projected_onto : ∀ {K : Type u_1} [inst : Field K] (T : Matrix Pair5Targets (Fin 6) K),
+  ∃ l, ∑ h, l h • (pair5J * outer (pair5DirV h) (pair5DirW h) * (receiverSelect pair5ReceiverSelect).transpose) = T
+@pair5_actual_augmented : ∀ {K : Type u_1} [inst : Field K] (T : Matrix Pair5Rows (Fin 25) K),
+  ∃ U V l,
+    pair5A0 * U + V * (receiverRadial pair5ReceiverSelect).transpose + ∑ h, l h • outer (pair5DirV h) (pair5DirW h) = T
+pair5_rows_exact : Fintype.card Pair5Rows = 71
+pair5_free_exact : Fintype.card Pair5Tails = 57
+'RectangularH3.FBOriginalV24.pair5_actual_projected_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.pair5_actual_augmented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.pair5_rows_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.pair5_free_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=0 elapsed_s=2.007 peak_rss_kib=2276168 proc_sample_kib=2261240 rusage_peak_kib=2276168 user_s=1.383 system_s=0.607
