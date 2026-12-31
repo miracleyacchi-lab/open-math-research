@@ -1,0 +1,23 @@
+import FBSM27MarkedSingletonSourceV2_2039
+#check @RectangularH3.FBOriginalV24.SM27Singleton.pick_group
+#print axioms RectangularH3.FBOriginalV24.SM27Singleton.pick_group
+#check @RectangularH3.FBOriginalV24.SM27Singleton.pick_nonbase
+#print axioms RectangularH3.FBOriginalV24.SM27Singleton.pick_nonbase
+#check @RectangularH3.FBOriginalV24.SM27Singleton.pick_injective
+#print axioms RectangularH3.FBOriginalV24.SM27Singleton.pick_injective
+#check @RectangularH3.FBOriginalV24.SM27Singleton.source_tail_read
+#print axioms RectangularH3.FBOriginalV24.SM27Singleton.source_tail_read
+#check @RectangularH3.FBOriginalV24.SM27Singleton.source_free_eq
+#print axioms RectangularH3.FBOriginalV24.SM27Singleton.source_free_eq
+#check @RectangularH3.FBOriginalV24.SM27Singleton.source_free_onto
+#print axioms RectangularH3.FBOriginalV24.SM27Singleton.source_free_onto
+#check @RectangularH3.FBOriginalV24.SM27Singleton.source_pick_read
+#print axioms RectangularH3.FBOriginalV24.SM27Singleton.source_pick_read
+#check @RectangularH3.FBOriginalV24.SM27Singleton.selectedSeat_read
+#print axioms RectangularH3.FBOriginalV24.SM27Singleton.selectedSeat_read
+#check @RectangularH3.FBOriginalV24.SM27Singleton.selectedVel_read
+#print axioms RectangularH3.FBOriginalV24.SM27Singleton.selectedVel_read
+#check @RectangularH3.FBOriginalV24.SM27Singleton.markedSingletonAmbient_onto
+#print axioms RectangularH3.FBOriginalV24.SM27Singleton.markedSingletonAmbient_onto
+#check @RectangularH3.FBOriginalV24.SM27Singleton.radialEquiv
+#print axioms RectangularH3.FBOriginalV24.SM27Singleton.radialEquiv
