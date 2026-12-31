@@ -1,0 +1,13 @@
+import FAV24R120IncidenceGrid2039
+open RectangularH3.FA2039S.R120Incidence2039
+#check @plan
+#print axioms plan
+#check @receiverGate
+#print axioms receiverGate
+#check @detWitness
+#print axioms detWitness
+#check @localFill
+#print axioms localFill
+#check @grid_r120
+#print axioms grid_r120
+example : RectangularH3.GridSpan 13 13 58 120 := grid_r120
