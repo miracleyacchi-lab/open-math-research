@@ -46,6 +46,8 @@ import DuetU2.Receiver
 import DuetU2.ReceiverYZ
 import DuetU2.GenericReceiver
 import DuetU2.Rado
+import DuetU2.ABound
+import DuetU2.Fill
 
 /-! 型の照合と公理の確認。各定理が propext, Classical.choice, Quot.sound 以外の公理に
 依存しないことを `#print axioms` で記録する。 -/
@@ -350,3 +352,7 @@ open RectangularH3.DuetU2
 #print axioms li_sum_of_quot
 #print axioms rado_aux
 #print axioms rado_linear
+#print axioms abound_realized
+#print axioms li_pick
+#print axioms finrank_sup_of_disjoint
+#print axioms fill_slots
