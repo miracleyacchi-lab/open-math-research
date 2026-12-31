@@ -1,0 +1,11 @@
+@incGraphColorRows : ∀ {b q k M : ℕ} (G : IncGraph b q) (eB : Fin k ↪ Fin b) (piv : Fin k ↪ IncGraphFree G),
+  (∀ (w : IncGraphFree G) (j : Fin k), incGraphBasis G w (eB j) = if w = piv j then 1 else 0) →
+    M + q = b →
+      ∀ (fit : k ≤ M) (color : Fin M → Fin k),
+        (∀ (p : Fin k), color ((Fin.castLEEmb fit) p) = p) →
+          ∃ Y,
+            (∀ (h : Fin M), Matrix.vecMul (Y h) (incGraphQ G) = 0) ∧
+              (∀ (v : Fin b → ℂ), Matrix.vecMul v (incGraphQ G) = 0 → ∃ α, ∑ h, α h • Y h = v) ∧
+                (∀ (α : Fin M → ℂ), ∑ h, α h • Y h = 0 → α = 0) ∧
+                  ∀ (h : Fin M) (j : Fin k), Y h (eB j) = if color h = j then 1 else 0
+'RectangularH3.FA2039S.incGraphColorRows' depends on axioms: [propext, Classical.choice, Quot.sound]
