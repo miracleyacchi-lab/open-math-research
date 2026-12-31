@@ -50,3 +50,4 @@ import DuetU2.ABound
 import DuetU2.Fill
 import DuetU2.JBound
 import DuetU2.ReceiverQuot
+import DuetU2.GenericReceiver2

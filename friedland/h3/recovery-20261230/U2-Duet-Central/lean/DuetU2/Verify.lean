@@ -50,6 +50,7 @@ import DuetU2.ABound
 import DuetU2.Fill
 import DuetU2.JBound
 import DuetU2.ReceiverQuot
+import DuetU2.GenericReceiver2
 
 /-! 型の照合と公理の確認。各定理が propext, Classical.choice, Quot.sound 以外の公理に
 依存しないことを `#print axioms` で記録する。 -/
@@ -368,3 +369,7 @@ open RectangularH3.DuetU2
 #print axioms jsplit_realized
 #print axioms ker_PQ_le
 #print axioms recv_of_quot
+#print axioms cramer_kernel
+#print axioms evV_jvecQ
+#print axioms recvColQ_span
+#print axioms receiver_generic2
