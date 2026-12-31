@@ -1,0 +1,7 @@
+import FBDirectSumKernelsV3_2039
+#check RectangularH3.FBOriginalV24.physicalDirectSum_left
+#print axioms RectangularH3.FBOriginalV24.physicalDirectSum_left
+#check RectangularH3.FBOriginalV24.physicalDirectSum_right
+#print axioms RectangularH3.FBOriginalV24.physicalDirectSum_right
+#check RectangularH3.FBOriginalV24.physicalDirectSum_kernel
+#print axioms RectangularH3.FBOriginalV24.physicalDirectSum_kernel
