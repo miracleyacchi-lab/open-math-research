@@ -10,9 +10,9 @@
 - Mathlib 0df444a360eaa60ab8c11dca51a86af692955474（リポジトリ本体の lake-manifest.json と依存の版も全て一致）。
   キャッシュ配布元に接続できないため、必要な 1,891 件を手元でビルドした。
 - 厳格設定 `lean -j1 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000` でコンパイル rc=0。
-- `leanchecker -v` で DuetU2.Degeneration、Interpolation、Generic、Lemma85First がいずれも rc=0、`replaying` あり、
+- `leanchecker -v` で DuetU2.Degeneration、Interpolation、Generic、Lemma85First、Factorization、LeadingDegree、Strip がいずれも rc=0、`replaying` あり、
   `error|sorryAx|warning|ofReduce|trustCompiler` なし（records/*.kernel.log）。
-- `#print axioms`（records/Verify.log）：全34定理が `[propext, Classical.choice, Quot.sound]` のみ。
+- `#print axioms`（records/Verify.log）：全49定理が `[propext, Classical.choice, Quot.sound]` のみ。
   sorry、admit、native_decide、追加公理なし。
 
 ## 成果1：退化の代数化（lean/DuetU2/Degeneration.lean）
@@ -105,6 +105,47 @@ theorem lemma85_first_lower [CharZero F] (hp : p ≤ P) (hdp : d + 1 ≤ p) :
 注意：ここは具体的な一点での下界である。第8.58節以降の二組を同時に動かす議論に使うには、
 その配置の列行列を多項式で書き、成果3の `genericRankGE_of_point` に渡す必要がある。
 
+## 成果5：第6.12節の分解定理と次数評価（Factorization.lean、LeadingDegree.lean、第3区切り）
+```lean
+theorem kernel_eval_iff_factor (M : Matrix (Fin ℓ) (Fin ℓ) K[X]) (t : ι → K) (ht : Function.Injective t) (c : K)
+    (hc : c ≠ 0) (hdet : M.det = C c * ∏ i, (X - C (t i))) (ζ : ι → Fin ℓ → K)
+    (hζ : ∀ i, ζ i ᵥ* (M.map (eval (t i))) = 0)
+    (hker : ∀ i (x : Fin ℓ → K), x ᵥ* (M.map (eval (t i))) = 0 → ∃ a : K, x = a • ζ i) (f : Fin ℓ → K[X]) :
+    (∀ i, ζ i ⬝ᵥ (fun k => (f k).eval (t i)) = 0) ↔ ∃ g : Fin ℓ → K[X], f = M *ᵥ g
+def monomialMatrix (π : Equiv.Perm n) (β : n → K) : Matrix n n K := Matrix.of fun i j => if i = π j then β j else 0
+def stripMatrix (π : Equiv.Perm n) (β : n → K) (e : n → ℕ) : Matrix n n K[X] :=
+  1 + (monomialMatrix π β).map C * diagonal (fun j => (X : K[X]) ^ e j)
+theorem coeff_eq_zero_of_strip (π) (β) (hβ : ∀ j, β j ≠ 0) (e) (he : ∀ j, 1 ≤ e j) (g : n → K[X]) (N : ℕ)
+    (hf : ∀ i m, N ≤ m → ((stripMatrix π β e *ᵥ g) i).coeff m = 0) :
+    ∀ j m, N ≤ m + e j → (g j).coeff m = 0
+theorem eq_zero_of_strip_short … (hN : ∀ j, N ≤ e j) … : g = 0
+```
+第6.12節の「余因子行列を掛けると各根で消え、各成分が det M で割り切れる」と
+「各列の最高次係数は独立だから deg g_U < N−q, deg g_W < N−q−1、幅 q 以下なら全係数が零」。
+左核が一次元であること（論文では単根から導く）は仮定 `hker` として受け取る。
+
+## 成果6：区間の帰納法（Strip.lean、第3区切り）
+`J(T) = I + S diag(T^q I_{ℓ−v}, T^{q+1} I_v)`（`S` は非零倍を伴い添字を `v` だけ巡回、`Jmat ℓ v q hv β`）、
+`p = qℓ + v`、区間 `m` は第 `⌊mp/ℓ⌋` 列の第 `mp mod ℓ` 行から始まる。
+```lean
+theorem interval_A … (h : IntervalEq ℓ v q hv β G Y (q + 1)) (_hov : o + v ≤ ℓ) (hY0 : ∀ i, (i : ℕ) < o → Y 0 i = 0) :
+    (∀ t, 0 < t → t < q → Y t = 0) ∧ (∀ i : Fin ℓ, (i : ℕ) < o + v → Y q i = 0) ∧ (Y q = 0 → Y 0 = 0)
+theorem interval_B … (h : IntervalEq ℓ v q hv β G Y (q + 2)) (hov : ℓ < o + v) (ho : o ≤ ℓ) (hY0 …) :
+    (∀ t, 2 ≤ t → t ≤ q → Y t = 0) ∧ (∀ i : Fin ℓ, (i : ℕ) < o + v - ℓ → Y (q + 1) i = 0) ∧
+    (Y (q + 1) = 0 → Y 0 = 0 ∧ Y 1 = 0)
+theorem strip_zero (hv : v < ℓ) (hq : 2 ≤ q) (β : Fin ℓ → K) (hβ : ∀ j, β j ≠ 0) (X : ℕ → Fin ℓ → K) (nI : ℕ)
+    (hcond : ∀ m, m < nI → StripCond ℓ v q hv β X m)
+    (hout : ∀ (c : ℕ) (i : Fin ℓ), nI * (q * ℓ + v) ≤ c * ℓ + i → X c i = 0) : ∀ c, X c = 0
+theorem strip_zero_of_eval … (hdet : (Jmat ℓ v q hv β).det = C c * ∏ i, (X - C (t i))) (ζ) (hζ) (hker) (X) (nI)
+    (hcheck : ∀ m, m < nI → ∀ i, ζ i ⬝ᵥ (fun k => (Fpoly X (startCol ℓ (q * ℓ + v) m)
+      (width ℓ v q (startRow ℓ (q * ℓ + v) m)) k).eval (t i)) = 0)
+    (hout …) : ∀ c, X c = 0
+```
+`interval_A` は第8.27節の (一)(二)（`s = ℓ − o ≥ v`、`s = v` なら区間全体が零）、`interval_B` は (三)（`0 < s < v`）、
+`interval_zero` は `v = 0`。`strip_zero` は「完全な列末で終わるごとに逆向きにたどれば全て零」で、
+覆われないマスの座標が零なら全ての列が零、すなわち区間の検査は独立で、解の次元は `Kℓ − nI·p` 以下。
+`q ≥ 2` で証明している（第8.38節の `q = 2` を含む）。第8.26節で区間を `p` マスずつ全て使う場合（`K = k+1`、階数 `pn`）に当たる。
+
 ## U2 の残余との関係（逆算）
 - 残余 `secondPort1113 (after1326 S)`（S = trim1112 (tail1098 bounds1086 region1086 further1094)）のうち
   b≥25000 の無限域は a=5〜8 の高欠損中央域（第6段 README）で、論文では第8章補遺〜補遺九・定理X.2 による。
@@ -116,8 +157,14 @@ theorem lemma85_first_lower [CharZero F] (hp : p ≤ P) (hdp : d + 1 ≤ p) :
   今回、③④の「極限から戻す」部分の一般枠組みと、⑤の線形代数の核心部分を Lean 化した。
 
 ## 未解決（正確に）
-1. 補題8.5 の第二主張（`P>l, K>n`、(70) の下で一般の階数 `min(Pn,Kl)`）と第一主張の上界：
-   ②④⑥の具体的な行列計算、三乗根の対角化（T³=I）の Lean 化。(69) の定義と第一主張の下界は成果4。
+1. 補題8.5 の第二主張（`P>l, K>n`、(70) の下で一般の階数 `min(Pn,Kl)`）と第一主張の上界。
+   P≥2l の場合（第8.26〜8.28節）について：区間の帰納法（第8.27節）は成果6で済んだ。残りは
+   (a) `det J` が相異なる `p` 個の非零根をもち各根の左核が一次元となる `β` の存在（第6.12節）、
+   (b) 最後の区間が短い場合（`K = k`、階数 `kℓ`）、
+   (c) 第8.28節の差商による実現（`P_s` 基底、`w_{a_j}` の係数抽出、`η` の冪による連なりの極限）と、
+       成果1の二段退化補題への接続、
+   (d) `K` を `min(K,⌈Pn/l⌉)` に下げる操作と追加点。
+   P<2l の場合（第8.39〜8.43節）は三乗根の対角化（T³=I）と巡回行列の入出力計算が未着手。
    今回の枠組みに渡す「極限の行列 N₁」とその行列式の非零性を各場合で構成する必要がある。
 2. 補題8.7（第8.44〜8.51節）と定理X.2（第24版補遺）：補題8.5 を受け手ごとに組み合わせる部分。
 3. 第8.36〜8.70節の整数範囲の分割と、付録 T・U・V の整数検査（論文自身で a=25〜163 だけで約6.9億点）を、
@@ -130,7 +177,7 @@ theorem lemma85_first_lower [CharZero F] (hp : p ≤ P) (hdp : d + 1 ≤ p) :
 1. Lean 4.33.1 を https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst から展開し、
    `elan toolchain link leanprover/lean4:v4.33.1 <展開先>`。
 2. `lean/` で `lake update` 後（キャッシュ取得は失敗してよい）、
-   `lake build Mathlib.LinearAlgebra.Lagrange Mathlib.LinearAlgebra.Vandermonde Mathlib.LinearAlgebra.Matrix.Rank Mathlib.Algebra.Polynomial.Roots Mathlib.Data.Complex.Basic Mathlib.LinearAlgebra.Matrix.Nondegenerate Mathlib.LinearAlgebra.Matrix.ToLinearEquiv Mathlib.LinearAlgebra.Matrix.NonsingularInverse Mathlib.Algebra.MvPolynomial.Funext`
+   `lake build Mathlib.LinearAlgebra.Lagrange Mathlib.LinearAlgebra.Vandermonde Mathlib.LinearAlgebra.Matrix.Rank Mathlib.Algebra.Polynomial.Roots Mathlib.Data.Complex.Basic Mathlib.LinearAlgebra.Matrix.Nondegenerate Mathlib.LinearAlgebra.Matrix.ToLinearEquiv Mathlib.LinearAlgebra.Matrix.NonsingularInverse Mathlib.Algebra.MvPolynomial.Funext Mathlib.LinearAlgebra.Matrix.Adjugate Mathlib.RingTheory.Coprime.Lemmas`
    （4コアで約40分）。
 3. `bash ../tools/check.sh`（lean/ で実行）。記録は records/、所要は records/check.times。
 
@@ -140,11 +187,17 @@ theorem lemma85_first_lower [CharZero F] (hp : p ≤ P) (hdp : d + 1 ≤ p) :
 06eaec2f2347ef6703c72474ee2b4fc560fbd9b03b89dc1251a3e8ef7256df89  lean/DuetU2/Interpolation.lean
 f30addc995ec60dfb7c394d394a63989b787d6da4ca2c34b9e88790232afc653  lean/DuetU2/Generic.lean
 37c3926b856c2a1dc35cc9bd8fc1d3e20b98cc98435a28f632c12d46495b38f4  lean/DuetU2/Lemma85First.lean
-1401f230204688a0ff722ca4435177a0f43ef80fbd0c9e18280d95ab82e69b62  lean/DuetU2/Verify.lean
+faa79a956a91762e112446889897492ced4f9271b94768b25668fd613bcc4c11  lean/DuetU2/Factorization.lean
+008d0754dc2d5399dd95fea873693f65710ca9f7b75e796da83be50fb6a039df  lean/DuetU2/LeadingDegree.lean
+3842fec707ed6a7c2c8dc66ac4daa42463b71d3c0a935df693b5a5bba90a5604  lean/DuetU2/Strip.lean
+7228ad3a68cfec297e4a2f9518d1e678bd85becc251faa8d9e0bd6600ac47d8b  lean/DuetU2/Verify.lean
 eba189636d817e4fe2efc2daea8f56edbd93d3196525831a0b7ceeeff11cdd41  Degeneration.olean（手元ビルド）
-60610e925d2c7401e9fb3e8eaf835719b14c87b25828e6f1ea762bf85bbf9e5a  Interpolation.olean（手元ビルド）
-3cab17d9fbb38077e0c56052679850a97023eb873cedf912bcdcb7652e9d85ef  Generic.olean（手元ビルド）
-dee9ff6fb10ccae5d80616d8081c23dda2ec6d5e2c01f3f39e9a9297e3510fc5  Lemma85First.olean（手元ビルド）
+60610e925d2c7401e9fb3e8eaf835719b14c87b25828e6f1ea762bf85bbf9e5a  Interpolation.olean
+3cab17d9fbb38077e0c56052679850a97023eb873cedf912bcdcb7652e9d85ef  Generic.olean
+dee9ff6fb10ccae5d80616d8081c23dda2ec6d5e2c01f3f39e9a9297e3510fc5  Lemma85First.olean
+57e96c065a93cf84f7b7ea58cb314e06d48aa72c3266bbce0ed891d6fbaec454  Factorization.olean
+6e21a2e321702f3783cd9c99f3c188ac3fa793e2352b366f47539439d15eb61d  LeadingDegree.olean
+2bdd597324d39318da4a0d5935475229fd7ee5369f497f8682b04e931e7066e3  Strip.olean
 ```
 取得元：research/h3-claude-u2-2039 b0c567be、research/h3-recovery-20261230 e84ba23c、
 research/h3-recovery-20261229 e09b5dff（第24版本文は H3_V24_Proof38.zip 内 references/Friedland-V24.tex）。

@@ -2,6 +2,9 @@ import DuetU2.Degeneration
 import DuetU2.Interpolation
 import DuetU2.Generic
 import DuetU2.Lemma85First
+import DuetU2.Factorization
+import DuetU2.LeadingDegree
+import DuetU2.Strip
 
 /-! 型の照合と公理の確認。各定理が propext, Classical.choice, Quot.sound 以外の公理に
 依存しないことを `#print axioms` で記録する。 -/
@@ -42,3 +45,18 @@ open RectangularH3.DuetU2
 #print axioms ratio_self_one
 #print axioms lemma85_first_lower_pos
 #print axioms lemma85_first_lower
+#print axioms eval_mulVec
+#print axioms kernel_eval_iff_factor
+#print axioms stripMatrix_mulVec_apply
+#print axioms coeff_eq_zero_of_strip
+#print axioms eq_zero_of_strip_short
+#print axioms shiftPerm_symm_val
+#print axioms interval_coeff
+#print axioms interval_deg
+#print axioms interval_A
+#print axioms interval_B
+#print axioms interval_zero
+#print axioms next_start
+#print axioms strip_zero
+#print axioms Fpoly_coeff
+#print axioms strip_zero_of_eval
