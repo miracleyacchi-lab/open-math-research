@@ -1,0 +1,59 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M3350 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o FBSM27MarkedSingletonSourceV2_2039Type.olean FBSM27MarkedSingletonSourceV2_2039Type.lean
+RectangularH3.FBOriginalV24.SM27Singleton.pick_group : ∀ (g : Fin 15) (e : Fin 4),
+  RectangularH3.FBOriginalV24.SM27.group (RectangularH3.FBOriginalV24.SM27Singleton.pick g e) = g
+'RectangularH3.FBOriginalV24.SM27Singleton.pick_group' depends on axioms: [propext, Quot.sound]
+RectangularH3.FBOriginalV24.SM27Singleton.pick_nonbase : ∀ (g : Fin 15) (e : Fin 4),
+  RectangularH3.FBOriginalV24.SM27Singleton.pick g e ≠ RectangularH3.FBOriginalV24.SM27.base g
+'RectangularH3.FBOriginalV24.SM27Singleton.pick_nonbase' depends on axioms: [propext, Quot.sound]
+RectangularH3.FBOriginalV24.SM27Singleton.pick_injective : ∀ (g : Fin 15),
+  Function.Injective (RectangularH3.FBOriginalV24.SM27Singleton.pick g)
+'RectangularH3.FBOriginalV24.SM27Singleton.pick_injective' depends on axioms: [propext, Quot.sound]
+RectangularH3.FBOriginalV24.SM27Singleton.source_tail_read : ∀ (l : Fin 78) (i : Fin 27),
+  ¬↑i < 4 →
+    RectangularH3.FBOriginalV24.SM27Singleton.sourceEval (Sum.inr (l, i)) =
+      RectangularH3.FBOriginalV24.smFreeEval RectangularH3.FBOriginalV24.SM27.exactLayout (Sum.inr (l, i))
+'RectangularH3.FBOriginalV24.SM27Singleton.source_tail_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.SM27Singleton.source_free_eq : (RectangularH3.FBOriginalV24.smAfreePoly
+        RectangularH3.FBOriginalV24.SM27.exactLayout).map
+    ⇑(MvPolynomial.eval RectangularH3.FBOriginalV24.SM27Singleton.sourceEval) =
+  (RectangularH3.FBOriginalV24.smAfreePoly RectangularH3.FBOriginalV24.SM27.exactLayout).map
+    ⇑(MvPolynomial.eval (RectangularH3.FBOriginalV24.smFreeEval RectangularH3.FBOriginalV24.SM27.exactLayout))
+'RectangularH3.FBOriginalV24.SM27Singleton.source_free_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.SM27Singleton.source_free_onto : Function.Surjective
+  ((RectangularH3.FBOriginalV24.smAfreePoly RectangularH3.FBOriginalV24.SM27.exactLayout).map
+      ⇑(MvPolynomial.eval RectangularH3.FBOriginalV24.SM27Singleton.sourceEval)).mulVec
+'RectangularH3.FBOriginalV24.SM27Singleton.source_free_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.SM27Singleton.source_pick_read : ∀ (g : Fin 15) (e f : Fin 4),
+  (MvPolynomial.eval RectangularH3.FBOriginalV24.SM27Singleton.sourceEval)
+      (RectangularH3.FBOriginalV24.smX RectangularH3.FBOriginalV24.SM27.exactLayout
+        (RectangularH3.FBOriginalV24.SM27Singleton.pick g e) ⟨↑f, ⋯⟩) =
+    if f = e then 1 else 0
+'RectangularH3.FBOriginalV24.SM27Singleton.source_pick_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RectangularH3.FBOriginalV24.SM27Singleton.selectedSeat_read : ∀ {q : ℕ} (hq : q ≤ 4) (h : Fin 15 × Fin q),
+  RectangularH3.FBOriginalV24.smGroupOf
+      (RectangularH3.FBOriginalV24.smGroupU RectangularH3.FBOriginalV24.SM27.exactLayout)
+      (RectangularH3.FBOriginalV24.SM27Singleton.selectedSeat hq h) =
+    h.1
+'RectangularH3.FBOriginalV24.SM27Singleton.selectedSeat_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RectangularH3.FBOriginalV24.SM27Singleton.selectedVel_read : ∀ {q : ℕ} (hq : q ≤ 4) (h : Fin 15 × Fin q) (e : Fin q),
+  RectangularH3.FBOriginalV24.SM27Singleton.selectedVel hq h
+      ((RectangularH3.FBOriginalV24.SM27Singleton.receiverSel hq) e) =
+    if e = h.2 then 1 else 0
+'RectangularH3.FBOriginalV24.SM27Singleton.selectedVel_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RectangularH3.FBOriginalV24.SM27Singleton.markedSingletonAmbient_onto : ∀ {q : ℕ} (hq : q ≤ 4),
+  Function.Surjective
+    (RectangularH3.FBOriginalV24.augmentMatrix
+        (RectangularH3.FBOriginalV24.smActualFree RectangularH3.FBOriginalV24.SM27.exactLayout
+          RectangularH3.FBOriginalV24.SM27Singleton.sourceEval)
+        (RectangularH3.FBOriginalV24.receiverRadial
+            (RectangularH3.FBOriginalV24.SM27Singleton.receiverSel hq)).transpose
+        (RectangularH3.FBOriginalV24.smGroupCorr (RectangularH3.FBOriginalV24.SM27Singleton.selectedSeat hq)
+          (RectangularH3.FBOriginalV24.SM27Singleton.selectedVel hq))).mulVec
+'RectangularH3.FBOriginalV24.SM27Singleton.markedSingletonAmbient_onto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RectangularH3.FBOriginalV24.SM27Singleton.radialEquiv : {q : ℕ} →
+  (hq : q ≤ 4) →
+    RectangularH3.FBOriginalV24.Unselected (RectangularH3.FBOriginalV24.SM27Singleton.receiverSel hq) ≃ Fin (27 - q)
+'RectangularH3.FBOriginalV24.SM27Singleton.radialEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=0 elapsed_s=1.808 peak_rss_kib=2067476 proc_sample_kib=2053676 rusage_peak_kib=2067476 user_s=1.256 system_s=0.556
