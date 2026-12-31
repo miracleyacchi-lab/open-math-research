@@ -1,0 +1,72 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4500 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o FBV4DistinctPair9SlotsV2_2039Type.olean FBV4DistinctPair9SlotsV2_2039Type.lean
+RectangularH3.FBOriginalV24.dp9UsedUnique2039 : ∀ (g h : RectangularH3.FBOriginalV24.DP9Group2039)
+  (s : RectangularH3.FBOriginalV24.DP9Slot2039),
+  RectangularH3.FBOriginalV24.dp9Color2039 g = RectangularH3.FBOriginalV24.dp9Color2039 h →
+    RectangularH3.FBOriginalV24.dp9Used2039 g s = true → RectangularH3.FBOriginalV24.dp9Used2039 h s = true → g = h
+'RectangularH3.FBOriginalV24.dp9UsedUnique2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9UsedCount2039 : ∀ (g : RectangularH3.FBOriginalV24.DP9Group2039),
+  {s | RectangularH3.FBOriginalV24.dp9Used2039 g s = true}.card = 6 - RectangularH3.FBOriginalV24.dp9Size2039 g
+'RectangularH3.FBOriginalV24.dp9UsedCount2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9NonleaderCard2039 : Fintype.card RectangularH3.FBOriginalV24.DP9Nonleader2039 = 63
+'RectangularH3.FBOriginalV24.dp9NonleaderCard2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9LabelCard2039 : Fintype.card RectangularH3.FBOriginalV24.DP9Label2039 = 78
+'RectangularH3.FBOriginalV24.dp9LabelCard2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9UnusedOrdinalBound2039 : ∀ (u : RectangularH3.FBOriginalV24.DP9Nonleader2039),
+  RectangularH3.FBOriginalV24.dp9UnusedOrdinal2039 u < if u.fst.2 = 4 then 5 else 4
+'RectangularH3.FBOriginalV24.dp9UnusedOrdinalBound2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9Q7CoordCover2039 : ∀ (g : RectangularH3.FBOriginalV24.DP9Group2039)
+  (j : RectangularH3.FBOriginalV24.DP9Q7Coord2039),
+  RectangularH3.FBOriginalV24.dp9Q7Kill2039 g j = true → ∃ s, RectangularH3.FBOriginalV24.dp9Q7RowCoord2039 ⟨g, s⟩ = j
+'RectangularH3.FBOriginalV24.dp9Q7CoordCover2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9LambdaNe2039 : ∀ (c : RectangularH3.FBOriginalV24.DP9Color2039) (s : Fin 3),
+  RectangularH3.FBOriginalV24.dp9Lambda2039 (c, RectangularH3.FBOriginalV24.dp9MarkOwnerA2039 s) ≠
+    RectangularH3.FBOriginalV24.dp9Lambda2039 (c, RectangularH3.FBOriginalV24.dp9MarkOwnerB2039 s)
+'RectangularH3.FBOriginalV24.dp9LambdaNe2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9Q7Zero2039 : ∀
+  (u : RectangularH3.FBOriginalV24.DP9Group2039 → RectangularH3.FBOriginalV24.DP9Q7Coord2039 → ℂ),
+  (∀ (g : RectangularH3.FBOriginalV24.DP9Group2039) (j : RectangularH3.FBOriginalV24.DP9Q7Coord2039),
+      RectangularH3.FBOriginalV24.dp9Q7Kill2039 g j = true → u g j = 0) →
+    (∀ (g : RectangularH3.FBOriginalV24.DP9Group2039), u g 0 + u g 1 + u g 2 + u g 3 = 0) →
+      (∀ (c : RectangularH3.FBOriginalV24.DP9Color2039) (s : Fin 3),
+          (∑ g,
+              if RectangularH3.FBOriginalV24.dp9Color2039 g = c then
+                u g (RectangularH3.FBOriginalV24.dp9TailCoord2039 s)
+              else 0) =
+            0) →
+        (∀ (c : RectangularH3.FBOriginalV24.DP9Color2039) (s : Fin 3),
+            (∑ g,
+                if RectangularH3.FBOriginalV24.dp9Color2039 g = c then
+                  u g (RectangularH3.FBOriginalV24.dp9MarkCoord2039 s)
+                else 0) =
+              0) →
+          (∀ (c : RectangularH3.FBOriginalV24.DP9Color2039) (s : Fin 3),
+              (∑ g,
+                  if RectangularH3.FBOriginalV24.dp9Color2039 g = c then
+                    RectangularH3.FBOriginalV24.dp9Lambda2039 g * u g (RectangularH3.FBOriginalV24.dp9MarkCoord2039 s)
+                  else 0) =
+                0) →
+            ∀ (g : RectangularH3.FBOriginalV24.DP9Group2039) (j : RectangularH3.FBOriginalV24.DP9Q7Coord2039), u g j = 0
+'RectangularH3.FBOriginalV24.dp9Q7Zero2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RectangularH3.FBOriginalV24.dp9SlotsZero2039 : ∀ {K : Type u_1} [inst : Field K]
+  (v : RectangularH3.FBOriginalV24.DP9Group2039 → RectangularH3.FBOriginalV24.DP9Slot2039 → K),
+  (∀ (g : RectangularH3.FBOriginalV24.DP9Group2039) (s : RectangularH3.FBOriginalV24.DP9Slot2039),
+      RectangularH3.FBOriginalV24.dp9Used2039 g s = false → v g s = 0) →
+    (∀ (c : RectangularH3.FBOriginalV24.DP9Color2039) (s : RectangularH3.FBOriginalV24.DP9Slot2039),
+        (∑ g, if RectangularH3.FBOriginalV24.dp9Color2039 g = c then v g s else 0) = 0) →
+      ∀ (g : RectangularH3.FBOriginalV24.DP9Group2039) (s : RectangularH3.FBOriginalV24.DP9Slot2039), v g s = 0
+'RectangularH3.FBOriginalV24.dp9SlotsZero2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RectangularH3.FBOriginalV24.dp9Q6Zero2039 : ∀ {K : Type u_1} [inst : Field K]
+  (u : RectangularH3.FBOriginalV24.DP9Group2039 → RectangularH3.FBOriginalV24.DP9Q6Coord2039 → K),
+  (∀ (g : RectangularH3.FBOriginalV24.DP9Group2039) (s : RectangularH3.FBOriginalV24.DP9Slot2039),
+      RectangularH3.FBOriginalV24.dp9Used2039 g s = false →
+        u g (RectangularH3.FBOriginalV24.dp9Q6SlotCoord2039 s) = 0) →
+    (∀ (g : RectangularH3.FBOriginalV24.DP9Group2039), u g 0 + u g 1 + u g 2 + u g 3 = 0) →
+      (∀ (c : RectangularH3.FBOriginalV24.DP9Color2039) (s : RectangularH3.FBOriginalV24.DP9Slot2039),
+          (∑ g,
+              if RectangularH3.FBOriginalV24.dp9Color2039 g = c then
+                u g (RectangularH3.FBOriginalV24.dp9Q6SlotCoord2039 s)
+              else 0) =
+            0) →
+        ∀ (g : RectangularH3.FBOriginalV24.DP9Group2039) (j : RectangularH3.FBOriginalV24.DP9Q6Coord2039), u g j = 0
+'RectangularH3.FBOriginalV24.dp9Q6Zero2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=0 elapsed_s=2.409 peak_rss_kib=2064412 proc_sample_kib=2027552 rusage_peak_kib=2064412 user_s=1.545 system_s=0.746

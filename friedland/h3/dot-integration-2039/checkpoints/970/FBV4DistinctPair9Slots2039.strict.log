@@ -1,0 +1,24 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4500 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o FBV4DistinctPair9Slots2039.olean FBV4DistinctPair9Slots2039.lean
+FBV4DistinctPair9Slots2039.lean:108:81: error: unsolved goals
+case «0»
+c : DP9Color2039
+⊢ ¬0 = 2 ∧ ¬1 = 2 ∧ ¬(if (if 0 = 2 then 2 else 1) = 3 then 3 else 1) = 2
+
+case «1»
+c : DP9Color2039
+⊢ ¬(if ¬1 = 2 → 1 = 2 then 2 else if (if 1 = 2 then 2 else 1) = 3 then 3 else 1) = if 3 = 2 then 2 else 3
+
+case «2»
+c : DP9Color2039
+⊢ ¬(if ¬⟨2, ⋯⟩ = 2 → 1 = 2 then 2 else if (if ⟨2, ⋯⟩ = 2 then 2 else 1) = 3 then 3 else 1) = if 3 = 2 then 2 else 3
+'RectangularH3.FBOriginalV24.dp9SlotsZero2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp9Q6Zero2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp9UsedUnique2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp9UsedCount2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp9NonleaderCard2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp9LabelCard2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp9UnusedOrdinalBound2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp9Q7CoordCover2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp9LambdaNe2039' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp9Q7Zero2039' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+monitored_exit=1 elapsed_s=4.208 peak_rss_kib=2089176 proc_sample_kib=2089176 rusage_peak_kib=2089176 user_s=2.801 system_s=1.287
