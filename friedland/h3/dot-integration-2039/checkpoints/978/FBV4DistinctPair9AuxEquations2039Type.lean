@@ -1,0 +1,13 @@
+import FBV4DistinctPair9AuxEquations2039
+#check @RectangularH3.FBOriginalV24.dp9RowDotBasis2039
+#print axioms RectangularH3.FBOriginalV24.dp9RowDotBasis2039
+#check @RectangularH3.FBOriginalV24.dp9RowDotGroupSum2039
+#print axioms RectangularH3.FBOriginalV24.dp9RowDotGroupSum2039
+#check @RectangularH3.FBOriginalV24.dp9AuxGroupMomentRead2039
+#print axioms RectangularH3.FBOriginalV24.dp9AuxGroupMomentRead2039
+#check @RectangularH3.FBOriginalV24.dp9QMarkAxisRead2039
+#print axioms RectangularH3.FBOriginalV24.dp9QMarkAxisRead2039
+#check @RectangularH3.FBOriginalV24.dp9QNonmarkTail2039
+#print axioms RectangularH3.FBOriginalV24.dp9QNonmarkTail2039
+#check @RectangularH3.FBOriginalV24.dp9RowDotMarkSum2039
+#print axioms RectangularH3.FBOriginalV24.dp9RowDotMarkSum2039

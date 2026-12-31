@@ -1,0 +1,21 @@
+import FBV4DistinctPair9AuxCoords2039
+#check @RectangularH3.FBOriginalV24.dp9QAxisInjective2039
+#print axioms RectangularH3.FBOriginalV24.dp9QAxisInjective2039
+#check @RectangularH3.FBOriginalV24.dp9OtherTailNotQ2039
+#print axioms RectangularH3.FBOriginalV24.dp9OtherTailNotQ2039
+#check @RectangularH3.FBOriginalV24.dp9AuxCoordQ7Read2039
+#print axioms RectangularH3.FBOriginalV24.dp9AuxCoordQ7Read2039
+#check @RectangularH3.FBOriginalV24.dp9AuxCoordQ6Read2039
+#print axioms RectangularH3.FBOriginalV24.dp9AuxCoordQ6Read2039
+#check @RectangularH3.FBOriginalV24.dp9AuxGroupSum2039
+#print axioms RectangularH3.FBOriginalV24.dp9AuxGroupSum2039
+#check @RectangularH3.FBOriginalV24.dp9AuxGroupTailSum2039
+#print axioms RectangularH3.FBOriginalV24.dp9AuxGroupTailSum2039
+#check @RectangularH3.FBOriginalV24.dp9AuxYMark2039
+#print axioms RectangularH3.FBOriginalV24.dp9AuxYMark2039
+#check @RectangularH3.FBOriginalV24.dp9AuxYOrd2039
+#print axioms RectangularH3.FBOriginalV24.dp9AuxYOrd2039
+#check @RectangularH3.FBOriginalV24.dp9ReceiverMarkSum2039
+#print axioms RectangularH3.FBOriginalV24.dp9ReceiverMarkSum2039
+#check @RectangularH3.FBOriginalV24.dp9ReceiverCard2039
+#print axioms RectangularH3.FBOriginalV24.dp9ReceiverCard2039
