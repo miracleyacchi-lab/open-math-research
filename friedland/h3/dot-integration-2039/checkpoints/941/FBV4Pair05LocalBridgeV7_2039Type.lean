@@ -1,0 +1,4 @@
+import FBV4Pair05LocalBridgeV7_2039
+open RectangularH3.FBOriginalV24
+#check @v4_local_pair5_marked_singleton
+#print axioms v4_local_pair5_marked_singleton
