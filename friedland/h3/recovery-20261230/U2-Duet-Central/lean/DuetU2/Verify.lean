@@ -22,6 +22,11 @@ import DuetU2.Local72
 import DuetU2.Sys72
 import DuetU2.Count72
 import DuetU2.Main72
+import DuetU2.Eta72
+import DuetU2.Basis72
+import DuetU2.Conc72
+import DuetU2.Eigen72
+import DuetU2.EigenConc72
 
 /-! 型の照合と公理の確認。各定理が propext, Classical.choice, Quot.sound 以外の公理に
 依存しないことを `#print axioms` で記録する。 -/
@@ -191,3 +196,27 @@ open RectangularH3.DuetU2
 #print axioms mod_tail
 #print axioms mod_head
 #print axioms count72
+#print axioms mem_sol72_iff
+#print axioms finrank_sol72_smul
+#print axioms ann_rowsP
+#print axioms finrank_sol72_semicont
+#print axioms sum_mulRows
+#print axioms blkMul_apply
+#print axioms blkMul_mul
+#print axioms blkMul_one
+#print axioms mem_sol72_mulRows
+#print axioms finrank_sol72_mulRows
+#print axioms OutNP_eval_zero
+#print axioms OutNP_eval
+#print axioms conc72_bound
+#print axioms sum_sc_mul
+#print axioms TE_apply
+#print axioms TE_eq
+#print axioms remS_sc
+#print axioms det_Em
+#print axioms nd_scI
+#print axioms Em_nd
+#print axioms sum_crd_Tm
+#print axioms mulRows_Arow
+#print axioms mulRows_OutN
+#print axioms eigen72_bound

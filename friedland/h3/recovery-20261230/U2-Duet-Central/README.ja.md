@@ -10,9 +10,9 @@
 - Mathlib 0df444a360eaa60ab8c11dca51a86af692955474（リポジトリ本体の lake-manifest.json と依存の版も全て一致）。
   キャッシュ配布元に接続できないため、必要な 1,891 件を手元でビルドした。
 - 厳格設定 `lean -j1 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000` でコンパイル rc=0。
-- `leanchecker -v` で DuetU2.Degeneration、Interpolation、Generic、Lemma85First、Factorization、LeadingDegree、Strip、Orbit、StripDet、GoodBeta、ShiftBasis、Interp828、DivDiff828、StripCarry、SpanLimit、Combin85、Large85A、Large85B、Lemma85Large、Annihilator、Local72、Sys72、Count72、Main72 がいずれも rc=0、`replaying` あり、
+- `leanchecker -v` で DuetU2.Degeneration、Interpolation、Generic、Lemma85First、Factorization、LeadingDegree、Strip、Orbit、StripDet、GoodBeta、ShiftBasis、Interp828、DivDiff828、StripCarry、SpanLimit、Combin85、Large85A、Large85B、Lemma85Large、Annihilator、Local72、Sys72、Count72、Main72、Eta72、Basis72、Conc72、Eigen72、EigenConc72 がいずれも rc=0、`replaying` あり、
   `error|sorryAx|warning|ofReduce|trustCompiler` なし（records/*.kernel.log）。
-- `#print axioms`（records/Verify.log）：全163定理が `[propext, Classical.choice, Quot.sound]` のみ。
+- `#print axioms`（records/Verify.log）：全187定理が `[propext, Classical.choice, Quot.sound]` のみ。
   sorry、admit、native_decide、追加公理なし。
 
 ## 成果1：退化の代数化（lean/DuetU2/Degeneration.lean）
@@ -266,6 +266,35 @@ theorem count72 (hw : w < v) (α : Fin (k + 1) → ℂ) (hα : Function.Injectiv
 限られること、後ろ向きに最後の区間が零なら全区間が零になることを示し、最後の区間の空間の次元を座標ごとに数えた。
 `k ≥ 1` は不要だった。
 
+## 成果13：η の半連続性・基底の取り替え・固有基底（Eta72.lean、Basis72.lean、Conc72.lean、Eigen72.lean、EigenConc72.lean、第10区切り）
+```lean
+theorem finrank_sol72_smul (A Out : ℕ → Fin v → ι → ℂ) (b : ℕ → ℕ) (ε : ℂ) (hε : ε ≠ 0) :
+    finrank ℂ (Sol72 S A (fun j t a => ε * Out j t a) b) = finrank ℂ (Sol72 S A Out b)
+theorem finrank_sol72_semicont (B : ℕ) (A : ℕ → Fin v → ι → ℂ) (OutP : ℕ → Fin v → ι → ℂ[X])
+    (b : ℕ → ℕ) (hB : ∀ j : Fin (S + 1), b j ≤ B) (T : Finset ℂ) :
+    ∃ ε, ε ∉ T ∧ ε ≠ 0 ∧ finrank ℂ (Sol72 S A (fun j t a => (OutP j t a).eval ε) b) ≤
+        finrank ℂ (Sol72 S A (fun j t a => (OutP j t a).eval 0) b)
+theorem finrank_sol72_mulRows (M : Matrix ι ι ℂ) (hM : IsUnit M.det) (A Out : ℕ → Fin v → ι → ℂ) (b : ℕ → ℕ) :
+    finrank ℂ (Sol72 S (mulRows M A) (mulRows M Out) b) = finrank ℂ (Sol72 S A Out b)
+theorem TE_eq (hP : PathCond sc Δ) (η : ℂ) : Tm sc Δ η * Em sc Δ η = Em sc Δ η * diagonal Δ
+theorem det_Em (hP : PathCond sc Δ) (η : ℂ) : (Em sc Δ η).det = 1
+theorem eigen72_bound (hw : w < v) (α : Fin (k + 1) → ℂ) (hα : Function.Injective α)
+    (hα0 : ∀ i, α i ≠ 0) (αs : ℂ) (hαs : ∀ i, α i ≠ αs) (hαs0 : αs ≠ 0)
+    (γ : Fin v → Fin (k + 1)) (Δ : Idx k v w → ℂ) (hP : PathCond (scI hw γ) Δ)
+    (S : ℕ) (b u : ℕ → ℕ) (hu0 : u 0 = 0) (hus : ∀ j, u (j + 1) = (u j + w) % v)
+    (hb : ∀ j, j < S → b j = k + if v ≤ u j + w then 1 else 0) (T' : Finset ℂ) :
+    ∃ η, η ∉ T' ∧ η ≠ 0 ∧
+      finrank ℂ (Sol72 S (fun i c a => Ne hw γ Δ η c a * nd α αs a ^ i)
+        (fun j c a => Ne hw γ Δ η c a * Δ a * nd α αs a ^ b j) b) ≤ u S + (k * v + w) - (b S + 1) * v
+```
+第8.41節の実際の行列 `T = Δ + η⁻¹B`（辺 `c → c+w` の色 `γ c` の成分で `e_{(γc,c)} ↦ η⁻¹ e_{(γc,c+w)}`）で、
+(72) の解空間の次元を成果12の評価以下に抑えた（有限個を除く η ≠ 0）。手順は論文どおり
+`Z_j = η^{1-j} Z̃_j`（`finrank_sol72_smul`）、`η N T D₀^b → C₀`（多項式の行と `finrank_sol72_semicont`）。
+さらに道の条件（同じ色の辺は三本続かない、道の上の対角成分は相異なる）の下で、固有ベクトル
+`f_a = e_a + c₁ e_{sc a} + c₂ e_{sc² a}` を並べた行列 `E` が `T E = E Δ`、`det E = 1` を満たすことを示し、
+`E` で係数を取り替えて `D₀` と `T` を同時に対角化した系（`N_e = N E`）でも同じ評価が成り立つ（`eigen72_bound`）。
+`E` は成分ごとに閉じるので `D₀` と可換。`det E = 1` はブロック三角（残り段数で分割）で示した。
+
 ## U2 の残余との関係（逆算）
 - 残余 `secondPort1113 (after1326 S)`（S = trim1112 (tail1098 bounds1086 region1086 further1094)）のうち
   b≥25000 の無限域は a=5〜8 の高欠損中央域（第6段 README）で、論文では第8章補遺〜補遺九・定理X.2 による。
@@ -278,8 +307,8 @@ theorem count72 (hw : w < v) (α : Fin (k + 1) → ℂ) (hα : Function.Injectiv
 
 ## 未解決（正確に）
 1. 補題8.5 の第二主張のうち P < 2l の場合（第8.39〜8.43節）：η = 0 の連立系の次元（区間ごとの入出力と消滅空間の次元）は
-   成果12で済んだ。残りは η の半連続性（`T = Δ + η^{-1}B`、`T³ = I` の固有基底）、傾きを三乗根に近づける ε の極限と
-   (69) の族への組み立て（第8.40節）。P ≥ 2l の場合は成果11で済んだ。第8.31節の無限域（`M_i ≥ m ≥ 3ℓ_g`）では
+   成果12で済んだ。η の半連続性と固有基底も成果13で済んだ（道の条件を満たす色分けと三乗根の具体的な選び方、
+   `w = 0` の場合は未）。残りは傾きを三乗根に近づける ε の極限と (69) の族への組み立て（第8.40節）、K の縮小。P ≥ 2l の場合は成果11で済んだ。第8.31節の無限域（`M_i ≥ m ≥ 3ℓ_g`）では
    補題8.5 を呼ぶ場面は全て P ≥ 2l だが、補題8.10（`2A ≤ 5l`）は P < 2l の構成（第8.40〜8.43節）を使う。
 2. 補題8.7（第8.44〜8.51節）と定理X.2（第24版補遺）：補題8.5 を受け手ごとに組み合わせる部分。
 3. 第8.36〜8.70節の整数範囲の分割と、付録 T・U・V の整数検査（論文自身で a=25〜163 だけで約6.9億点）を、
@@ -299,10 +328,15 @@ theorem count72 (hw : w < v) (α : Fin (k + 1) → ℂ) (hα : Function.Injectiv
 ## SHA-256（olean は手元ビルド）
 ```
 383f6f16798b8b27cbf1c2a394c2536f4d80035347252333c852916f5b91e10e  lean/DuetU2/Annihilator.lean
+8d6d464d29fd115c81c026e832262dc5ab06ab2eff244f5706d6067443628c3c  lean/DuetU2/Basis72.lean
 59d51307f40809ef8d84a28f19e90616de91cc96a3bd9ffb5b0b919de22f1928  lean/DuetU2/Combin85.lean
+a031999dbb5c2b255c39ce105010670be6bb282aae24f81d328ce329fb71dee1  lean/DuetU2/Conc72.lean
 e0da77f55e7f797ac0d6a9613ad22b87e5a4e9e2cee2bd500aeef2b5aa4cd488  lean/DuetU2/Count72.lean
 3afd72abead7f47e7e8bc85d403ba1923b5b7a7312582ca5455f8a550e6b1d73  lean/DuetU2/Degeneration.lean
 2b14a41f3c2f0a8b9f26f9d9b8cec30263f8d3912d502963c19bd865b56f3ec3  lean/DuetU2/DivDiff828.lean
+ff0c436044292d3a3c589e89e26d2cd95d59224e101b3edcb12aa652ee857de2  lean/DuetU2/Eigen72.lean
+bd4f58efa9b0ddc9d8f304d551bed4f04821bbf83249fa6e09b6d77eca8316e5  lean/DuetU2/EigenConc72.lean
+8029307297a237eb6d19f57c9f1f55c76df2082942b5a4b0f00f703019109ca8  lean/DuetU2/Eta72.lean
 faa79a956a91762e112446889897492ced4f9271b94768b25668fd613bcc4c11  lean/DuetU2/Factorization.lean
 f30addc995ec60dfb7c394d394a63989b787d6da4ca2c34b9e88790232afc653  lean/DuetU2/Generic.lean
 95f0085b3f4cdf49209d58d81c98ff86bd2c3afd9ac9c2eadb9256554408f9cb  lean/DuetU2/GoodBeta.lean
@@ -322,30 +356,4 @@ e4c0c9ccea944708a7bcf8b511bfa15d4c60808b18720227b823cc66f7349f04  lean/DuetU2/Or
 6cccbf88e2cc0344e58bba319d137beda4efc0fb4f984197be0d5e556680ec52  lean/DuetU2/StripCarry.lean
 fac7cc9f66c5fab42653020eb0d20123053cc2c4de83536c01798fdc353be4fa  lean/DuetU2/StripDet.lean
 0455a0b6b4829558348179ca717cbfd4aca7f3e79d61b07b4b4bb49a39ef184b  lean/DuetU2/Sys72.lean
-32022402cb1a3e4de8e72d98eecac72094e1afb7afcc4fd0835896706cbfaf0c  lean/DuetU2/Verify.lean
-19b87c438dd59113742fceb3b513e403df7379b42f3ee44ca029098f397232c1  lean/DuetU2.lean
-53356dc828d2c46df59de214ee178c3853e8a14100890e25114d11d1d667ee41  Annihilator.olean
-051233bb602f5156dd45e39ec9dd92ad46e7e14cfaf70246b2b74a19e4bf7644  Combin85.olean
-ccd9c90d7d4c8bc4cd9e4915424ea2f4113cddc87fb5f3a4459aac426f5839a5  Count72.olean
-eba189636d817e4fe2efc2daea8f56edbd93d3196525831a0b7ceeeff11cdd41  Degeneration.olean
-97639ea79e7855ec81175f910b396cef5c070350e29e303c4430bd130af72303  DivDiff828.olean
-57e96c065a93cf84f7b7ea58cb314e06d48aa72c3266bbce0ed891d6fbaec454  Factorization.olean
-3cab17d9fbb38077e0c56052679850a97023eb873cedf912bcdcb7652e9d85ef  Generic.olean
-1b60763b7abf41925a870928d30cf24b4e8a8f7c1c91e8c7c9661ee7c978ee56  GoodBeta.olean
-f11e36260a47686c2b1542cd839a319a44d22227ba96a302816adfece40ca59d  Interp828.olean
-60610e925d2c7401e9fb3e8eaf835719b14c87b25828e6f1ea762bf85bbf9e5a  Interpolation.olean
-832add1d02d4a2ed81849c079a618321ffa9b5fab06d87ca613946935b91ffb9  Large85A.olean
-bbbaa97c2fea7115a918bbd43e25f9ea23abe31bc4a4bb56c742eb19edf73a32  Large85B.olean
-6e21a2e321702f3783cd9c99f3c188ac3fa793e2352b366f47539439d15eb61d  LeadingDegree.olean
-dee9ff6fb10ccae5d80616d8081c23dda2ec6d5e2c01f3f39e9a9297e3510fc5  Lemma85First.olean
-8717260bf6519d76f58f5aacf89dce1728b805d2909411ee3c87101f565eb09a  Lemma85Large.olean
-b6e4ce9bbc86fdd2cf4e2df670ed3aca9083d60f65f423f11218d5e04987a116  Local72.olean
-073d95bf087f173e4613a375f0ae383744ce4771552fdf2a2415023d294623e2  Main72.olean
-21a04be308ced2d5c1b8b35b10873f389b10c765aa5a26493c07e7dae8c92c0f  Orbit.olean
-632cf81ade7e8e51dd7b239bbb721325dd2a9ff685e5339e9463e615c0ab1bf0  ShiftBasis.olean
-f138d4387811743ab4c9c85877d0ccd7d8ae03cf3ed5e33a18143a93602eca01  SpanLimit.olean
-2bdd597324d39318da4a0d5935475229fd7ee5369f497f8682b04e931e7066e3  Strip.olean
-4a3f66e78b439e15cad4e9a3e44a513f862860ea196dd911fd1c0d2497a9d6a5  StripCarry.olean
-ab4d87a040d224e425d880e305193f3db5271c5d52ec849b8a397273826f8b01  StripDet.olean
-97042a2fa7cbe2130b7155d181e83910ccf5e6a8ce3ef618961d2c328e7c380b  Sys72.olean
 ```

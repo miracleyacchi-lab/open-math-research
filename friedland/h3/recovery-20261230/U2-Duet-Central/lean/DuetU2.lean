@@ -22,3 +22,8 @@ import DuetU2.Local72
 import DuetU2.Sys72
 import DuetU2.Count72
 import DuetU2.Main72
+import DuetU2.Eta72
+import DuetU2.Basis72
+import DuetU2.Conc72
+import DuetU2.Eigen72
+import DuetU2.EigenConc72
