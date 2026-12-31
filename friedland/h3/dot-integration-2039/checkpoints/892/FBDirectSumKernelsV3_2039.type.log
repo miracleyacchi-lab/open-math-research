@@ -1,0 +1,20 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M3350 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o FBDirectSumKernelsV3_2039Type.olean FBDirectSumKernelsV3_2039Type.lean
+RectangularH3.FBOriginalV24.physicalDirectSum_left.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {N1 : Type u_2}
+  {N2 : Type u_3} {U1 : Type u_4} {U2 : Type u_5} [CommRing K] [Fintype U1] [Fintype U2] (A : Matrix N1 U1 K)
+  (B : Matrix N2 U2 K) (z : U1 ⊕ U2 → K) (i : N1) :
+  (RectangularH3.FBOriginalV24.physicalDirectSum A B).mulVec z (Sum.inl i) = A.mulVec (fun j => z (Sum.inl j)) i
+'RectangularH3.FBOriginalV24.physicalDirectSum_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.physicalDirectSum_right.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {N1 : Type u_2}
+  {N2 : Type u_3} {U1 : Type u_4} {U2 : Type u_5} [CommRing K] [Fintype U1] [Fintype U2] (A : Matrix N1 U1 K)
+  (B : Matrix N2 U2 K) (z : U1 ⊕ U2 → K) (i : N2) :
+  (RectangularH3.FBOriginalV24.physicalDirectSum A B).mulVec z (Sum.inr i) = B.mulVec (fun j => z (Sum.inr j)) i
+'RectangularH3.FBOriginalV24.physicalDirectSum_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.physicalDirectSum_kernel.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {K : Type u_1} {N1 : Type u_2}
+  {N2 : Type u_3} {U1 : Type u_4} {U2 : Type u_5} {W1 : Type u_6} {W2 : Type u_7} [CommRing K] [Fintype N1] [Fintype N2]
+  [Fintype U1] [Fintype U2] (A : Matrix N1 U1 K) (B : Matrix N2 U2 K) (J : Matrix W1 N1 K) (F : Matrix W2 N2 K)
+  (hA : ∀ (z : N1 → K), J.mulVec z = 0 → ∃ v, A.mulVec v = z)
+  (hB : ∀ (z : N2 → K), F.mulVec z = 0 → ∃ v, B.mulVec v = z) (z : N1 ⊕ N2 → K)
+  (hz : (RectangularH3.FBOriginalV24.physicalDirectSum J F).mulVec z = 0) :
+  ∃ v, (RectangularH3.FBOriginalV24.physicalDirectSum A B).mulVec v = z
+'RectangularH3.FBOriginalV24.physicalDirectSum_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=0 elapsed_s=1.811 peak_rss_kib=2035164 proc_sample_kib=2024016 rusage_peak_kib=2035164 user_s=1.061 system_s=0.646
