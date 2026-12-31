@@ -1,0 +1,14 @@
+import FA1321WidthFromGridsV2_2039
+import SelectedActualFAR192R207Stage0012039
+open RectangularH3 RectangularH3.Backwards107 RectangularH3.Backwards107.YearEnd RectangularH3.Reduction980
+namespace RectangularH3.DotFiniteNarrow2039
+
+theorem FA1321WidthClosedFinal2039 : Box193 (AtWidth2039 PostDPFA2039 13 21) :=
+  FA1321WidthFromGrids2039 RectangularH3.FA2039S.R192Incidence2039.grid_r192 RectangularH3.FA2039S.R207Incidence2039.grid_r207
+
+theorem finite1275_postDP_rows124125_width13211322_trim2039 :
+    finite1275 ↔ Box193 PostDPFAMinus132113222039 ∧ Box193 PostDPFBMinusRows1241252039 :=
+  finite1275_postDP_rows124125_width13211322_trimFromGrids2039 RectangularH3.FA2039S.R192Incidence2039.grid_r192 RectangularH3.FA2039S.R207Incidence2039.grid_r207
+#print axioms FA1321WidthClosedFinal2039
+#print axioms finite1275_postDP_rows124125_width13211322_trim2039
+end RectangularH3.DotFiniteNarrow2039

@@ -1,0 +1,8 @@
+import FA13211322FB124125FinalTrim2039
+open RectangularH3 RectangularH3.Backwards107 RectangularH3.Backwards107.YearEnd RectangularH3.Reduction980 RectangularH3.DotFiniteNarrow2039
+example : Box193 (AtWidth2039 PostDPFA2039 13 21) := FA1321WidthClosedFinal2039
+example : finite1275 ↔ Box193 PostDPFAMinus132113222039 ∧ Box193 PostDPFBMinusRows1241252039 := finite1275_postDP_rows124125_width13211322_trim2039
+#check @FA1321WidthClosedFinal2039
+#print axioms FA1321WidthClosedFinal2039
+#check @finite1275_postDP_rows124125_width13211322_trim2039
+#print axioms finite1275_postDP_rows124125_width13211322_trim2039
