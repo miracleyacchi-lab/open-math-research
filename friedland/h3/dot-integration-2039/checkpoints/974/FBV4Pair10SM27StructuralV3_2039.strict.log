@@ -1,0 +1,16 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M3350 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o FBV4Pair10SM27StructuralV3_2039.olean FBV4Pair10SM27StructuralV3_2039.lean
+FBV4Pair10SM27StructuralV3_2039.lean:98:28: error: unsolved goals
+h : Fin 15 × Fin 3
+r : SMFree 27 ⊕ Fin 15
+j : Fin 27
+er : r = selectedSeat hq h ↔ rowE r = selectedLabel hq h
+lab : corrE h = Sum.inl (selectedLabel hq h, b0)
+hs : r = selectedSeat hq h
+ht : rowE r = selectedLabel hq h
+left : smGroupCorr (selectedSeat hq) (selectedVel hq) h r j = selectedVel hq h j
+⊢ factors.X (selectedLabel hq h, b0).1 j = selectedVel hq h j
+'RectangularH3.FBOriginalV24.SM27Pair10.actual_marked_singleton' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+monitored_exit=1 elapsed_s=3.416 peak_rss_kib=2328592 proc_sample_kib=2328592 rusage_peak_kib=2328592 user_s=2.180 system_s=1.089
