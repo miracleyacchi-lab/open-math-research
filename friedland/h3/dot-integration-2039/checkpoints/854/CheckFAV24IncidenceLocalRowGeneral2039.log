@@ -1,0 +1,7 @@
+@incLocalRowGeneral : ∀ {a b r : ℕ} (P : IncPlan a b r) (Y : Fin r → Fin b → ℂ) (i : Fin a) (j : Fin (P.M i))
+  (x : IncRows P i → ℂ) (g : ↥(P.full i)) (k : Fin b),
+  (incLocalA P Y i j).mulVec x ⟨g, k⟩ =
+    ∑ t, Y (incPoint P i ↑((P.split i j) (Sum.inl t))) k * x ((P.piv i) (Sum.inl t)) +
+      (Y (incPoint P i j) k * x ((P.piv i) (Sum.inr ⟨g, Sum.inl ()⟩)) +
+        ∑ u, Y (incPoint P (↑g) u) k * x ((P.piv i) (Sum.inr ⟨g, Sum.inr u⟩)))
+'RectangularH3.FA2039S.incLocalRowGeneral' depends on axioms: [propext, Classical.choice, Quot.sound]
