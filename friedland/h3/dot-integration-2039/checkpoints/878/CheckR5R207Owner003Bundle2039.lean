@@ -1,0 +1,9 @@
+import R5R207Owner003Bundle2039
+#check @FACombo.R5.R5Packedr207_owner003Projected2039.data_valid
+#print axioms FACombo.R5.R5Packedr207_owner003Projected2039.data_valid
+#check @FACombo.R5.R5Packedr207_owner003Projected2039.data_sound
+#print axioms FACombo.R5.R5Packedr207_owner003Projected2039.data_sound
+#check @FACombo.R5.R5Packedr207_owner003DedicatedPaperA2039.data_valid
+#print axioms FACombo.R5.R5Packedr207_owner003DedicatedPaperA2039.data_valid
+#check @FACombo.R5.R5Packedr207_owner003DedicatedPaperA2039.data_sound
+#print axioms FACombo.R5.R5Packedr207_owner003DedicatedPaperA2039.data_sound
