@@ -50,3 +50,28 @@ theorem claudeU2Closed_ofMin (hC : CentralMinV24) (hR : RestObligation) :
   - 8b < 3E ≤ 8b+15 の境界帯。usableZ（pay8Z）か割り切りで除かれます。
 - **a ≥ 9、b ≥ 501**：上の a=8 と同じ型の被覆に加えて、a ≥ 12 では paid1127・keep1117 などが必要です。
 - **b ≤ 500 の有限部分**と **a ≥ 25**：未確定です。
+
+## 5. 追加：a = 8〜11、b ≥ 501 の残余消滅（lean/ClaudeLarge811.lean）
+
+- 厳格コンパイル rc=0、leanchecker rc=0、公理は3種のみです。
+
+```lean
+theorem corr_small (8 ≤ a) (a ≤ 11) (501 ≤ b) (L+2 = a+b) (E = L+d) (r+E = ab)
+    ((a-4)d < L) (E < d²) : ThirdV.Corr715 a b E r d L
+theorem large811 (st) (hP : after1329 S a b c) (right end) (E ≤ 3b) (L+5 ≤ c)
+    (8 ≤ a ∧ a ≤ 11) (501 ≤ b) : CentralMin a b c
+theorem claudeU2Closed_ofMin2 (hC : CentralMinV24) (hR : RestObligation2) : secondPort1113 (after1267 S)
+```
+
+- `corr_small` は第24版 定理7.12（一）の小さい d の領域を、スコープの判定 `ready1241`（Corr715）が覆うことを解析的に示したものです。
+  - K715 の天井付き除算から 4kd < 5L+16d を出し、d² > E から d ≥ 23 として k を線形に抑えます。
+  - t = ⌈k/(a−2)⌉ を評価して4条件を示します。
+- `large811`：middleZ の否定（usableStrongZ の一部）により、L ≤ (a−4)d なら a=8 かつ 14b < 5E です。このとき右端の評価で `CentralMin` に入ります。それ以外は `corr_small` と ready1241 の否定が矛盾します。
+- 統合：`RestObligation2` は、after1333 S の port のうち **5 ≤ a ≤ 11 かつ b ≥ 501 を除いた部分**です。
+
+## 6. 残る義務 `RestObligation2`
+
+- a ≥ 12、b ≥ 501
+  - band1325 の否定から 3d < L、keep1117（b≥600）から d ≤ E/8 が得られます。
+  - Corr715 の同じ評価は、b ≳ 3a のときに通る見込みです。a が b に近い範囲には、別の層（U4 系の帯など）が必要です。
+- b ≤ 500 の有限部分。

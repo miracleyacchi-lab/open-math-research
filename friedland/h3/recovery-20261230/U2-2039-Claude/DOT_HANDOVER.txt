@@ -118,3 +118,5 @@ small 系統
   Duet の最小入力：CentralMinV24（CentralMin := 5≤a≤8、41≤b、L+5≤c≤2L−6、E≤3b、(L+b≤E ∨ (a=5 ∧ 4b+8<5d))）
   RectangularH3.ClaudeU2.large567：b≥501・a=5,6,7 の残余は CentralMin に入る（outside1315 から直接導出。leanchecker rc=0）
   claudeU2Closed_ofMin (hC : CentralMinV24) (hR : RestObligation) : secondPort1113 (after1267 S)
+  RectangularH3.ClaudeU2.corr_small / large811：b≥501・a=8〜11 の残余も CentralMin に入る（ready1241／Corr715 を解析的に示し、middleZ の否定を使用）
+  claudeU2Closed_ofMin2 (hC : CentralMinV24) (hR : RestObligation2)：残る義務は、5≤a≤11 かつ b≥501 を除いた部分
