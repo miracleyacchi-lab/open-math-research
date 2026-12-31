@@ -10,9 +10,9 @@
 - Mathlib 0df444a360eaa60ab8c11dca51a86af692955474（リポジトリ本体の lake-manifest.json と依存の版も全て一致）。
   キャッシュ配布元に接続できないため、必要な 1,891 件を手元でビルドした。
 - 厳格設定 `lean -j1 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000` でコンパイル rc=0。
-- `leanchecker -v` で DuetU2.Degeneration、Interpolation、Generic、Lemma85First、Factorization、LeadingDegree、Strip、Orbit、StripDet、GoodBeta、ShiftBasis、Interp828、DivDiff828、StripCarry、SpanLimit、Combin85、Large85A、Large85B、Lemma85Large、Annihilator、Local72、Sys72、Count72、Main72、Eta72、Basis72、Conc72、Eigen72、EigenConc72、Coloring72、SmallB、SmallPos、SmallA、SmallC、SmallD、SmallCore、Reindex72、Arith85S、Lemma85Small、Lemma85、TangentLimit、Lemma733、Lemma733Q、GroupLimit、Receiver、ReceiverYZ、GenericReceiver、Rado、ABound、Fill、JBound、ReceiverQuot、GenericReceiver2、IntBasis、IntBasisPoint がいずれも rc=0、`replaying` あり、
+- `leanchecker -v` で DuetU2.Degeneration、Interpolation、Generic、Lemma85First、Factorization、LeadingDegree、Strip、Orbit、StripDet、GoodBeta、ShiftBasis、Interp828、DivDiff828、StripCarry、SpanLimit、Combin85、Large85A、Large85B、Lemma85Large、Annihilator、Local72、Sys72、Count72、Main72、Eta72、Basis72、Conc72、Eigen72、EigenConc72、Coloring72、SmallB、SmallPos、SmallA、SmallC、SmallD、SmallCore、Reindex72、Arith85S、Lemma85Small、Lemma85、TangentLimit、Lemma733、Lemma733Q、GroupLimit、Receiver、ReceiverYZ、GenericReceiver、Rado、ABound、Fill、JBound、ReceiverQuot、GenericReceiver2、IntBasis、IntBasisPoint、GroupMatrix、IntBasisZ がいずれも rc=0、`replaying` あり、
   `error|sorryAx|warning|ofReduce|trustCompiler` なし（records/*.kernel.log）。
-- `#print axioms`（records/Verify.log）：全330定理が `[propext, Classical.choice, Quot.sound]` のみ。
+- `#print axioms`（records/Verify.log）：全341定理が `[propext, Classical.choice, Quot.sound]` のみ。
   sorry、admit、native_decide、追加公理なし。
 
 ## 成果1：退化の代数化（lean/DuetU2/Degeneration.lean）
@@ -486,6 +486,24 @@ theorem mem_WspAt (x) (nxt) (u) (hdi : (CmE x u.1).det ≠ 0) (hdn : (CmE x (nxt
 `span X_i = U_i ∩ U_{nxt i}` に入る係数」全てである（`mem_WspAt`、余因子と `mul_adjugate` による）。
 受け手ごとの特殊化では、この条件だけを確かめればよい。
 
+## 成果25：組の行列と、第三因子も自由にした具体的な受け手の条件（GroupMatrix.lean、IntBasisZ.lean、第22区切り）
+```lean
+theorem group_matrix (Bw : Matrix (Fin d) (Fin (d + e)) ℂ) (hsurj : Surjective Bw.mulVec)
+    (hker : finrank (ker Bw) = e) :
+    ∃ G, G.det ≠ 0 ∧ ∀ r k, (Bw * G) r (Fin.natAdd d k) = 0
+theorem intbasis_concrete (hN : 2 ≤ N) (hc : 0 < c) (hpn : ∀ i, prv (nxt i) = i) (lc uo vsc dst)
+    (hdist) (hdst) (t3i g3)
+    (hFc : ∀ u, ∃ X F C, det C_{u.1} ≠ 0 ∧ det C_{nxt u.1} ≠ 0 ∧
+      span (基底 u.1) ⊔ span (基底 nxt u.1) = ⊤)
+    (hcc : ∀ g, ∃ X F C z, (∀ u, dst u = g → det ≠ 0 ∧ det ≠ 0 ∧ 基底 u.1 が一次独立) ∧
+      span (recvSet … (yC X F C) z (fun u => WspC (yC X F C) (X u.1) u.1) t3i g3 g) = ⊤) :
+    ComplexSpanD a b c (card 点)
+```
+変数に第三ベクトルの成分を加え（`ZVar`）、受け手の条件を多項式を使わない具体的な条件に書き換えた。
+受け手ごとに交わりの基底 `X`、自由なベクトル `F`、係数行列 `C`、第三ベクトル `z` を別々に選んでよく、
+`J` の列の係数は「番号 `u.1` に台をもち、第二ベクトルの結合が `span X_{u.1}` に入る係数」全体（`WspC`）を使える。
+`group_matrix` は、組の点の係数行列の組の部分を正則に取りつつ、補題8.5 の係数の空間をこの条件に収める道具である。
+
 ## U2 の残余との関係（逆算）
 - 残余 `secondPort1113 (after1326 S)`（S = trim1112 (tail1098 bounds1086 region1086 further1094)）のうち
   b≥25000 の無限域は a=5〜8 の高欠損中央域（第6段 README）で、論文では第8章補遺〜補遺九・定理X.2 による。
@@ -536,8 +554,10 @@ f30addc995ec60dfb7c394d394a63989b787d6da4ca2c34b9e88790232afc653  lean/DuetU2/Ge
 97b54d475531d346c16252a3607f91db46b98515806c5e5f8c48e23c53093a2e  lean/DuetU2/GenericReceiver2.lean
 95f0085b3f4cdf49209d58d81c98ff86bd2c3afd9ac9c2eadb9256554408f9cb  lean/DuetU2/GoodBeta.lean
 012061337821daf19e38a6cb99f35eb4481b4a2dace212250cac69a45a6fc03b  lean/DuetU2/GroupLimit.lean
+b7df47bc8c9b2fe661f9012cc917fa5d583ceb690503f9fb8457da312188f794  lean/DuetU2/GroupMatrix.lean
 91b56de1eb954a8c63c424eae0e82915fec8da7152a1b77c93f92cccd8b5a7ed  lean/DuetU2/IntBasis.lean
 afc9b59b03f074d79ef6e8b1fe4066b2bb871c962eec3d9c75e02a476052c270  lean/DuetU2/IntBasisPoint.lean
+64ac8c41127d2be7e196e7c5fa72f0598e886063853f2474479b73f1a646c1e0  lean/DuetU2/IntBasisZ.lean
 f31666be2133c706cfdf5d951e12f39ce3f0144429831cf1bf37ff9a95886375  lean/DuetU2/Interp828.lean
 06eaec2f2347ef6703c72474ee2b4fc560fbd9b03b89dc1251a3e8ef7256df89  lean/DuetU2/Interpolation.lean
 ae4f698cf731eed23a4a101152f2110a6b8027dbb7bc6aa75aaee325dc2e7c59  lean/DuetU2/JBound.lean
@@ -571,6 +591,6 @@ a97bbf0283cd7e611b33e1815413131f86c03c212e27974b07b4af6ba61a3ae1  lean/DuetU2/Sm
 fac7cc9f66c5fab42653020eb0d20123053cc2c4de83536c01798fdc353be4fa  lean/DuetU2/StripDet.lean
 0455a0b6b4829558348179ca717cbfd4aca7f3e79d61b07b4b4bb49a39ef184b  lean/DuetU2/Sys72.lean
 715dddcf815c127317065a5a2708c7d2b131a56e0a243c69d0b9aba473db8504  lean/DuetU2/TangentLimit.lean
-769881fa6ada355a6c190a069e0eae768f1adbca03e6e5c3926754a3e7164057  lean/DuetU2/Verify.lean
-665dbf1c851bcd30f1e2d09d21821ec98edb4f448c753e85947676e20bbc86a7  lean/DuetU2.lean
+3eef4d1828905af000449f3402551a2fe770b81a58a3a1b13fa6737409c33e3e  lean/DuetU2/Verify.lean
+c45ebe15f60d7bd6300554db4df6d50ba19b43ba8d94b2f15fbc9b14bdc5ad61  lean/DuetU2.lean
 ```

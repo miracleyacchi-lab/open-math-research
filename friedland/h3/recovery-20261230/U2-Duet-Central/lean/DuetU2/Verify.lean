@@ -53,6 +53,8 @@ import DuetU2.ReceiverQuot
 import DuetU2.GenericReceiver2
 import DuetU2.IntBasis
 import DuetU2.IntBasisPoint
+import DuetU2.GroupMatrix
+import DuetU2.IntBasisZ
 
 /-! 型の照合と公理の確認。各定理が propext, Classical.choice, Quot.sound 以外の公理に
 依存しないことを `#print axioms` で記録する。 -/
@@ -388,3 +390,14 @@ open RectangularH3.DuetU2
 #print axioms hF_of_basis
 #print axioms eval_wv
 #print axioms mem_WspAt
+#print axioms group_matrix
+#print axioms evV_yZ
+#print axioms WspAt_wZ
+#print axioms intbasisZ_generic
+#print axioms CmE_ptZ
+#print axioms basisE_ptZ
+#print axioms evV_ibY_ptZ
+#print axioms evV_yZ_ptZ
+#print axioms evV_zZ_ptZ
+#print axioms recvSet_mono
+#print axioms intbasis_concrete
