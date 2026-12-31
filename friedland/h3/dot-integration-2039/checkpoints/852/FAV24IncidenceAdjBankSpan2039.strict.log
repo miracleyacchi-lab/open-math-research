@@ -1,0 +1,35 @@
+FAV24IncidenceAdjBankSpan2039.lean:9:0: error: automatically included section variable(s) unused in theorem `RectangularH3.FA2039S.incAdjBankCols`:
+  [Fintype J]
+  [Fintype H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] [Fintype H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FAV24IncidenceAdjBankSpan2039.lean:46:7: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?A *ᵥ (?x - ?y)
+in the target expression
+  (A.det • D - C * A.adjugate * V) *ᵥ b = A.det • (C *ᵥ a + D *ᵥ b)
+
+I : Type u_1
+J : Type u_2
+H : Type u_3
+inst✝³ : Fintype I
+inst✝² : DecidableEq I
+inst✝¹ : Fintype J
+inst✝ : Fintype H
+A : Matrix I I ℂ
+C : Matrix J I ℂ
+D : Matrix J H ℂ
+V : Matrix I H ℂ
+a : I → ℂ
+b : H → ℂ
+hn : A.det ≠ 0
+cancel : A *ᵥ a + V *ᵥ b = 0
+hAdj : A.adjugate *ᵥ A *ᵥ a = A.det • a
+hsum : A.det • a + A.adjugate *ᵥ V *ᵥ b = 0
+hsumC : A.det • C *ᵥ a + C *ᵥ A.adjugate *ᵥ V *ᵥ b = 0
+hC : C *ᵥ A.adjugate *ᵥ V *ᵥ b = -(A.det • C *ᵥ a)
+hprod : (C * A.adjugate * V) *ᵥ b = C *ᵥ A.adjugate *ᵥ V *ᵥ b
+⊢ (A.det • D - C * A.adjugate * V) *ᵥ b = A.det • (C *ᵥ a + D *ᵥ b)
+'RectangularH3.FA2039S.incAdjBankCols' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.incAdjBankSpan' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
