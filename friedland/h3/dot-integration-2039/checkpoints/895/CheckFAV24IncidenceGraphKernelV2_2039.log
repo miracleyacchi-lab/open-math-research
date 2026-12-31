@@ -1,0 +1,16 @@
+@incGraphQ_read : ∀ {b k : ℕ} (G : IncGraph b k) (v : Fin b → ℂ) (i : Fin k),
+  Matrix.vecMul v (incGraphQ G) i =
+    v (G.sel i) -
+      match G.extra i with
+      | none => 0
+      | some u => v u
+'RectangularH3.FA2039S.incGraphQ_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incGraphBasis_kill : ∀ {b k : ℕ} (G : IncGraph b k) (w : IncGraphFree G),
+  Matrix.vecMul (incGraphBasis G w) (incGraphQ G) = 0
+'RectangularH3.FA2039S.incGraphBasis_kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incGraphBasis_expand : ∀ {b k : ℕ} (G : IncGraph b k) (v : Fin b → ℂ),
+  Matrix.vecMul v (incGraphQ G) = 0 → v = ∑ w, v ↑w • incGraphBasis G w
+'RectangularH3.FA2039S.incGraphBasis_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incGraphBasis_independent : ∀ {b k : ℕ} (G : IncGraph b k) (x : IncGraphFree G → ℂ),
+  ∑ w, x w • incGraphBasis G w = 0 → x = 0
+'RectangularH3.FA2039S.incGraphBasis_independent' depends on axioms: [propext, Classical.choice, Quot.sound]

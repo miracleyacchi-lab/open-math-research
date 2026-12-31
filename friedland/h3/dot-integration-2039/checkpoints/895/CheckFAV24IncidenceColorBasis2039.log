@@ -1,0 +1,13 @@
+@incColorBasis_change : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V] {k n : ℕ} (B : Fin k ⊕ Fin n → V)
+  (color : Fin n → Fin k) (α : Fin k ⊕ Fin n → ℂ),
+  ∑ x, α x • incColorBasis B color x = ∑ x, incColorChange color α x • B x
+'RectangularH3.FA2039S.incColorBasis_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incColorBasis_lift : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V] {k n : ℕ} (B : Fin k ⊕ Fin n → V)
+  (color : Fin n → Fin k) (α : Fin k ⊕ Fin n → ℂ),
+  ∑ x, incColorUnchange color α x • incColorBasis B color x = ∑ x, α x • B x
+'RectangularH3.FA2039S.incColorBasis_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incColorBasis_independent : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V] {k n : ℕ}
+  (B : Fin k ⊕ Fin n → V) (color : Fin n → Fin k),
+  (∀ (α : Fin k ⊕ Fin n → ℂ), ∑ x, α x • B x = 0 → α = 0) →
+    ∀ (α : Fin k ⊕ Fin n → ℂ), ∑ x, α x • incColorBasis B color x = 0 → α = 0
+'RectangularH3.FA2039S.incColorBasis_independent' depends on axioms: [propext, Classical.choice, Quot.sound]

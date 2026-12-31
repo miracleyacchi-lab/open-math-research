@@ -1,0 +1,11 @@
+@incSeatSplit : {U : Type u_1} → {C : Type u_2} → (place : U ↪ C) → U ⊕ { x // x ∉ Set.range ⇑place } ≃ C
+'RectangularH3.FA2039S.incSeatSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incSeatPinFill : ∀ {O : Type u_1} {R : Type u_2} {U : Type u_3} {C : Type u_4} [inst : Fintype O] [inst_1 : Fintype R]
+  [inst_2 : Fintype U] [inst_3 : Fintype C] {k : ℕ} (p0 : Fin k) (pin : R ↪ O) (used : U ↪ R) (place : U ↪ C)
+  (rcolor : R → Fin k) (ccolor : C → Fin k),
+  (∀ (u : U), ccolor (place u) = rcolor (used u)) →
+    Fintype.card R + (Fintype.card C - Fintype.card U) ≤ Fintype.card O →
+      ∃ occupy color,
+        (∀ (u : U), occupy (place u) = pin (used u)) ∧
+          (∀ (r : R), color (pin r) = rcolor r) ∧ ∀ (x : C), color (occupy x) = ccolor x
+'RectangularH3.FA2039S.incSeatPinFill' depends on axioms: [propext, Classical.choice, Quot.sound]
