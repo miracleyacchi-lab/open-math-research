@@ -1,0 +1,13 @@
+FAV24R219IncidenceOrdinaryArithmetic2039.lean:21:33: error: Application type mismatch: The argument
+  h
+has type
+  (fun h => ⟨↑↑h, ⋯⟩) x = (fun h => ⟨↑↑h, ⋯⟩) y
+but is expected to have type
+  ↑x = ↑y
+in the application
+  congrArg Subtype.val h
+'RectangularH3.FA2039S.R219Incidence2039.pinned_card' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FA2039S.R219Incidence2039.avail_card' depends on axioms: [propext, Classical.choice, Quot.sound]

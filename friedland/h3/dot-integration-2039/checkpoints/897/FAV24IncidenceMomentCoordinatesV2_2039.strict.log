@@ -1,0 +1,121 @@
+FAV24IncidenceMomentCoordinatesV2_2039.lean:163:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dite (E j ∈ Set.range ⇑sel) ?m.206 ?m.207
+in the target expression
+  ↑({
+          toFun := fun j =>
+            ⟨if hj : (incMomentTarget hm mass dk fk) j ∈ Set.range ⇑sel then
+                incMomentGraphExtra hm low ((incMomentTarget hm mass dk fk) j) ⋯
+              else (incMomentTarget hm mass dk fk) j,
+              ⋯⟩,
+          inj' := ⋯ }
+        j) =
+    incMomentGraphExtra hm low (E j) hl
+
+b M f d k q : ℕ
+hm : M ≤ b
+mass : f + d + 1 = M
+dk : d + 1 ≤ k
+fk : k - d - 1 ≤ f
+low : k - d ≤ b - M
+sel : Fin q ↪ Fin b
+hsel : ∀ (u : Fin q), ↑(sel u) ≤ f
+w : IncGraphFree (incMomentGraph hm mass low sel hsel)
+j : Fin k
+E : Fin k ↪ Fin b := incMomentTarget hm mass dk fk
+G : IncGraph b q := incMomentGraph hm mass low sel hsel
+J : Fin k ↪ IncGraphFree (incMomentGraph hm mass low sel hsel) := incMomentGraphPivot hm mass dk fk low sel hsel
+u : Fin q
+hu : sel u = E j
+hl : ↑(E j) < k - d
+hl' : ↑(sel u) < k - d
+hmem : E j ∈ Set.range ⇑sel
+⊢ ↑({
+          toFun := fun j =>
+            ⟨if hj : (incMomentTarget hm mass dk fk) j ∈ Set.range ⇑sel then
+                incMomentGraphExtra hm low ((incMomentTarget hm mass dk fk) j) ⋯
+              else (incMomentTarget hm mass dk fk) j,
+              ⋯⟩,
+          inj' := ⋯ }
+        j) =
+    incMomentGraphExtra hm low (E j) hl
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    incMomentGraphPivot._proof_3 hm mass dk fk low sel hsel j
+  has type
+    (if hj : (incMomentTarget hm mass dk fk) j ∈ Set.range ⇑sel then
+        incMomentGraphExtra hm low ((incMomentTarget hm mass dk fk) j) ⋯
+      else (incMomentTarget hm mass dk fk) j) ∉
+      Set.range ⇑sel
+  but is expected to have type
+    (if hj : (incMomentTarget hm mass dk fk) j ∈ Set.range ⇑sel then
+        incMomentGraphExtra hm low ((incMomentTarget hm mass dk fk) j) ⋯
+      else (incMomentTarget hm mass dk fk) j) ∉
+      Set.range ⇑(incMomentGraph hm mass low sel hsel).sel
+  in the application
+    ⟨if hj : (incMomentTarget hm mass dk fk) j ∈ Set.range ⇑sel then
+        incMomentGraphExtra hm low ((incMomentTarget hm mass dk fk) j) ⋯
+      else (incMomentTarget hm mass dk fk) j,
+      ⋯⟩
+FAV24IncidenceMomentCoordinatesV2_2039.lean:178:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dite (E j ∈ Set.range ⇑sel) ?m.304 ?m.305
+in the target expression
+  ↑({
+          toFun := fun j =>
+            ⟨if hj : (incMomentTarget hm mass dk fk) j ∈ Set.range ⇑sel then
+                incMomentGraphExtra hm low ((incMomentTarget hm mass dk fk) j) ⋯
+              else (incMomentTarget hm mass dk fk) j,
+              ⋯⟩,
+          inj' := ⋯ }
+        j) =
+    E j
+
+b M f d k q : ℕ
+hm : M ≤ b
+mass : f + d + 1 = M
+dk : d + 1 ≤ k
+fk : k - d - 1 ≤ f
+low : k - d ≤ b - M
+sel : Fin q ↪ Fin b
+hsel : ∀ (u : Fin q), ↑(sel u) ≤ f
+w : IncGraphFree (incMomentGraph hm mass low sel hsel)
+j : Fin k
+E : Fin k ↪ Fin b := incMomentTarget hm mass dk fk
+G : IncGraph b q := incMomentGraph hm mass low sel hsel
+J : Fin k ↪ IncGraphFree (incMomentGraph hm mass low sel hsel) := incMomentGraphPivot hm mass dk fk low sel hsel
+hj : E j ∉ Set.range ⇑sel
+⊢ ↑({
+          toFun := fun j =>
+            ⟨if hj : (incMomentTarget hm mass dk fk) j ∈ Set.range ⇑sel then
+                incMomentGraphExtra hm low ((incMomentTarget hm mass dk fk) j) ⋯
+              else (incMomentTarget hm mass dk fk) j,
+              ⋯⟩,
+          inj' := ⋯ }
+        j) =
+    E j
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    incMomentGraphPivot._proof_3 hm mass dk fk low sel hsel j
+  has type
+    (if hj : (incMomentTarget hm mass dk fk) j ∈ Set.range ⇑sel then
+        incMomentGraphExtra hm low ((incMomentTarget hm mass dk fk) j) ⋯
+      else (incMomentTarget hm mass dk fk) j) ∉
+      Set.range ⇑sel
+  but is expected to have type
+    (if hj : (incMomentTarget hm mass dk fk) j ∈ Set.range ⇑sel then
+        incMomentGraphExtra hm low ((incMomentTarget hm mass dk fk) j) ⋯
+      else (incMomentTarget hm mass dk fk) j) ∉
+      Set.range ⇑(incMomentGraph hm mass low sel hsel).sel
+  in the application
+    ⟨if hj : (incMomentTarget hm mass dk fk) j ∈ Set.range ⇑sel then
+        incMomentGraphExtra hm low ((incMomentTarget hm mass dk fk) j) ⋯
+      else (incMomentTarget hm mass dk fk) j,
+      ⋯⟩
+'RectangularH3.FA2039S.incMomentTarget' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FA2039S.incMomentGraph' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FA2039S.incMomentGraphPivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.incMomentGraphPivot_read' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.incMomentY_axis' depends on axioms: [propext, Classical.choice, Quot.sound]

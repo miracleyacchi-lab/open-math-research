@@ -1,0 +1,195 @@
+FAV24IncidenceMomentCoordinates2039.lean:16:9: error: unsolved goals
+case isTrue.isFalse
+b M f d k : ℕ
+hm : M ≤ b
+mass : f + d + 1 = M
+dk : d + 1 ≤ k
+fk : k - d - 1 ≤ f
+x y : Fin k
+h :
+  (fun j => ⟨if ↑j = 0 then 0 else if ↑j ≤ d then f + ↑j else ↑j - d, ⋯⟩) x =
+    (fun j => ⟨if ↑j = 0 then 0 else if ↑j ≤ d then f + ↑j else ↑j - d, ⋯⟩) y
+hx : ↑x < k
+hy : ↑y < k
+h✝¹ : ↑x = 0
+h✝ : ¬↑y = 0
+he : 0 = if ↑y ≤ d then f + ↑y else ↑y - d
+⊢ ↑x = ↑y
+
+case isFalse.isTrue
+b M f d k : ℕ
+hm : M ≤ b
+mass : f + d + 1 = M
+dk : d + 1 ≤ k
+fk : k - d - 1 ≤ f
+x y : Fin k
+h :
+  (fun j => ⟨if ↑j = 0 then 0 else if ↑j ≤ d then f + ↑j else ↑j - d, ⋯⟩) x =
+    (fun j => ⟨if ↑j = 0 then 0 else if ↑j ≤ d then f + ↑j else ↑j - d, ⋯⟩) y
+hx : ↑x < k
+hy : ↑y < k
+h✝¹ : ¬↑x = 0
+h✝ : ↑x ≤ d
+he : f + ↑x = if ↑y = 0 then 0 else if ↑y ≤ d then f + ↑y else ↑y - d
+⊢ ↑x = ↑y
+
+case isFalse.isFalse
+b M f d k : ℕ
+hm : M ≤ b
+mass : f + d + 1 = M
+dk : d + 1 ≤ k
+fk : k - d - 1 ≤ f
+x y : Fin k
+h :
+  (fun j => ⟨if ↑j = 0 then 0 else if ↑j ≤ d then f + ↑j else ↑j - d, ⋯⟩) x =
+    (fun j => ⟨if ↑j = 0 then 0 else if ↑j ≤ d then f + ↑j else ↑j - d, ⋯⟩) y
+hx : ↑x < k
+hy : ↑y < k
+h✝¹ : ¬↑x = 0
+h✝ : ¬↑x ≤ d
+he : ↑x - d = if ↑y = 0 then 0 else if ↑y ≤ d then f + ↑y else ↑y - d
+⊢ ↑x = ↑y
+FAV24IncidenceMomentCoordinates2039.lean:43:13: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  l ≥ 1
+  i ≥ 0
+  g ≥ 1
+  e ≥ 0
+  e - g ≥ 1
+  e - g - l ≥ 0
+  e - l ≥ 0
+  c ≥ 0
+  c - i ≥ 0
+  c - l ≥ -1
+  c + g - l ≥ 0
+  c + e - l ≥ -1
+  a ≥ 0
+  a - c - e + l ≥ 1
+where
+ a := ↑b
+ c := ↑f
+ e := ↑k
+ g := ↑↑j
+ i := ↑(if ↑j = 0 then 0 else if ↑j ≤ d then f + ↑j else ↑j - d)
+ l := ↑(k - d)
+FAV24IncidenceMomentCoordinates2039.lean:77:40: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  m ≥ 0
+  l ≥ 0
+  h ≥ 0
+  g ≥ 0
+  g - h ≤ -1
+  e ≥ 0
+  e - g ≥ 1
+  e - h ≥ 1
+  e - m ≤ 0
+  e ≥ 0
+  c ≥ 0
+  c - e ≥ 0
+  c ≥ 0
+  a ≥ 0
+  a - e + m ≥ -1
+  a + c - e - g + m ≥ 0
+  a + c - e - h + m ≥ 0
+  a + c - e - l + m ≥ 0
+  a + c - e + m ≥ -1
+where
+ a := ↑f
+ c := ↑(b - M)
+ e := ↑(k - d)
+ g := ↑↑(sel i)
+ h := ↑↑(sel j)
+ l := ↑↑⟨M + ↑(sel j), ⋯⟩
+ m := ↑k
+FAV24IncidenceMomentCoordinates2039.lean:88:7: error: declaration uses `sorry`
+FAV24IncidenceMomentCoordinates2039.lean:127:3: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  l ≥ 0
+  j ≥ 0
+  j - l ≤ -1
+  i ≥ 0
+  i + j - l ≤ -1
+  g ≥ 0
+  g + j - l ≤ -1
+  e ≥ 1
+  c ≥ 0
+  c - e ≥ 0
+  c - g - j + l ≥ 1
+  c - i - j + l ≥ 1
+  c - 2*j + l ≥ 1
+  c - j ≥ 1
+  c - j + l ≥ 0
+  c ≥ 0
+  a ≥ 0
+  a - e ≥ 0
+  a - e + j - l ≤ -1
+  a + j - l ≤ 0
+where
+ a := ↑k
+ c := ↑(b - M)
+ e := ↑(k - d)
+ g := ↑↑((incMomentTarget hm mass dk fk) x)
+ i := ↑↑((incMomentTarget hm mass dk fk) y)
+ j := ↑↑(E x)
+ l := ↑↑(E y)
+FAV24IncidenceMomentCoordinates2039.lean:129:3: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  l ≥ 0
+  j ≥ 0
+  j - l ≥ 1
+  i ≥ 0
+  i - j + l ≤ -1
+  g ≥ 0
+  g - j + l ≤ -1
+  e ≥ 1
+  c ≥ 0
+  c - e ≥ 0
+  c - g + j - l ≥ 1
+  c - i + j - l ≥ 1
+  c - l ≥ 1
+  c ≥ 0
+  c + j - 2*l ≥ 1
+  c + j - l ≥ 0
+  a ≥ 0
+  a - e ≥ 0
+  a - e - j + l ≤ -1
+  a - j + l ≤ 0
+where
+ a := ↑k
+ c := ↑(b - M)
+ e := ↑(k - d)
+ g := ↑↑((incMomentTarget hm mass dk fk) x)
+ i := ↑↑((incMomentTarget hm mass dk fk) y)
+ j := ↑↑(E x)
+ l := ↑↑(E y)
+FAV24IncidenceMomentCoordinates2039.lean:152:17: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+'RectangularH3.FA2039S.incMomentTarget' depends on axioms: [propext, sorryAx, Quot.sound]
+'RectangularH3.FA2039S.incMomentGraph' depends on axioms: [propext, sorryAx, Quot.sound]
+'RectangularH3.FA2039S.incMomentGraphPivot' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.incMomentGraphPivot_read' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+FAV24IncidenceMomentCoordinates2039.lean:186:64: error(lean.unknownIdentifier): Unknown identifier `Packet.axis`
+FAV24IncidenceMomentCoordinates2039.lean:189:43: error(lean.unknownIdentifier): Unknown identifier `Packet.axis`
+FAV24IncidenceMomentCoordinates2039.lean:196:37: error(lean.unknownIdentifier): Unknown identifier `Packet.axis`
+FAV24IncidenceMomentCoordinates2039.lean:203:23: error(lean.unknownIdentifier): Unknown identifier `Packet.axis`
+FAV24IncidenceMomentCoordinates2039.lean:202:1: error: unsolved goals
+case neg
+M b : ℕ
+s : Fin M → ℂ
+hs : Function.Injective s
+u : Fin b
+hu : ↑u < M
+u0 : Fin M := ⟨↑u, hu⟩
+α : Fin M → ℂ
+hα : ∀ (p : Fin M), ∑ j, s j ^ ↑p * α j = sorry p
+x : Fin b
+hx : ¬↑x < M
+hn : u ≠ x
+⊢ 0 = sorry () x
+FAV24IncidenceMomentCoordinates2039.lean:203:35: error: This simp argument is unused:
+  hn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [incMomentY, hx, Packet.axis]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.FA2039S.incMomentY_axis' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
