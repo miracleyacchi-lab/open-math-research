@@ -1,0 +1,108 @@
+# 長方形H3　U2 第8章中央領域の作業（Duet）　2026年12月31日
+
+**U2 の残余 `secondPort1113 (after1326 S)` は閉じていない。** この段で得たのは、第8章の中央領域・
+高欠損側の証明が全面的に頼っている「極限で次元を計算し、非零小行列式で ε, η を非零に戻す」議論を、
+極限を使わない代数的な補題に置き換えた Lean ライブラリと、第8.42節の補間の事実の Lean 証明である。
+どちらも Mathlib だけに依存し、まだ U2 の環境（JoinedClaudeA〜D、small／main 系統）には接続していない。
+
+## 検証
+- Lean 4.33.1（commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6、公式リリースの tar を直接取得）
+- Mathlib 0df444a360eaa60ab8c11dca51a86af692955474（リポジトリ本体の lake-manifest.json と依存の版も全て一致）。
+  キャッシュ配布元に接続できないため、必要な 1,891 件を手元でビルドした。
+- 厳格設定 `lean -j1 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000` でコンパイル rc=0。
+- `leanchecker -v DuetU2.Degeneration`、`leanchecker -v DuetU2.Interpolation` とも rc=0、`replaying` あり、
+  `error|sorryAx|warning|ofReduce|trustCompiler` なし（records/*.kernel.log）。
+- `#print axioms`（records/Verify.log）：全21定理が `[propext, Classical.choice, Quot.sound]` のみ。
+  sorry、admit、native_decide、追加公理なし。
+
+## 成果1：退化の代数化（lean/DuetU2/Degeneration.lean）
+名前空間 `RectangularH3.DuetU2`。K は無限体（ℂ を含む）、A は整域。
+
+```lean
+theorem exists_eval_ne_zero_avoid (p : K[X]) (hp : p ≠ 0) (S : Finset K) : ∃ x, x ∉ S ∧ p.eval x ≠ 0
+theorem exists_common_nonroot (s : Finset ι) (p : ι → K[X]) (hp : ∀ i ∈ s, p i ≠ 0) (S : Finset K) :
+    ∃ x, x ∉ S ∧ ∀ i ∈ s, (p i).eval x ≠ 0
+theorem exists_ne_zero_eval_ne_zero (p : K[X]) (hp : p ≠ 0) (S : Finset K) : ∃ x, x ∉ S ∧ x ≠ 0 ∧ p.eval x ≠ 0
+theorem ne_zero_of_eq_X_pow_mul {p q : A[X]} {k : ℕ} (h : p = X ^ k * q) (hq : q.eval 0 ≠ 0) : p ≠ 0
+theorem det_eq_of_scaled (M N : Matrix n n A[X]) (α β : n → ℕ)
+    (hMN : ∀ i j, M i j = X ^ (α i + β j) * N i j) : M.det = X ^ (∑ i, α i + ∑ j, β j) * N.det
+theorem det_ne_zero_of_limit (M N : Matrix n n A[X]) (α β : n → ℕ)
+    (hMN : ∀ i j, M i j = X ^ (α i + β j) * N i j) (h0 : (N.map (eval 0)).det ≠ 0) : M.det ≠ 0
+theorem det_ne_zero_of_two_step_limit (M N : Matrix n n A[X][X]) (α β : n → ℕ)
+    (hMN : ∀ i j, M i j = X ^ (α i + β j) * N i j) (N₁ : Matrix n n A[X]) (γ δ : n → ℕ)
+    (hN : ∀ i j, (N i j).eval 0 = X ^ (γ i + δ j) * N₁ i j) (h0 : (N₁.map (eval 0)).det ≠ 0) : M.det ≠ 0
+theorem exists_two_step_point (P : K[X][X]) (hP : P ≠ 0) (S : Finset K) :
+    ∃ ε η, ε ∉ S ∧ ε ≠ 0 ∧ η ∉ S ∧ η ≠ 0 ∧ ((P.map (Polynomial.evalRingHom ε)).eval η) ≠ 0
+theorem exists_det_ne_zero_of_limit … : ∃ ε, ε ∉ S ∧ ε ≠ 0 ∧ (M.map (eval ε)).det ≠ 0
+theorem exists_det_ne_zero_of_two_step_limit … :
+    ∃ ε η, ε ∉ S ∧ ε ≠ 0 ∧ η ∉ S ∧ η ≠ 0 ∧ (M.map (fun p => (p.map (evalRingHom ε)).eval η)).det ≠ 0
+theorem le_rank_of_det_submatrix_ne_zero (A : Matrix m n K) (r : k → m) (c : k → n)
+    (h : (A.submatrix r c).det ≠ 0) : Fintype.card k ≤ A.rank
+theorem exists_rank_ge_of_limit … : ∃ ε, ε ∉ S ∧ ε ≠ 0 ∧ Fintype.card k ≤ (M.map (eval ε)).rank
+theorem exists_rank_ge_simultaneous … : ∃ ε, ε ∉ S ∧ ε ≠ 0 ∧ ∀ i ∈ s, Fintype.card (k i) ≤ ((M i).map (eval ε)).rank
+theorem complex_exists_det_ne_zero_of_two_step_limit …   -- ℂ での具体形
+```
+`hMN` が論文の「行と列を ε の冪で割る」操作、`N.map (eval 0)` が「極限の行列」に当たる。
+二段の版（外側 η、内側 ε）は第8.43節末「非零小行列式で η、次に ε を非零に戻せる」をそのまま置き換える。
+論文で負の冪を掛ける再尺度（第8.41節の `Z_j = η^{1-j} Z̃_j` など）は、全体に共通の冪を掛けて非負にしてから使う。
+`exists_rank_ge_simultaneous` は第8.38節の「一位置ごとの非消滅条件を掛ければ全位置で成立する」に当たる。
+得た ℂ の点から整数格子の点へは、既存の `GridBase.nonvanishing`／`Target.grid_of_complex`
+（RECT-H3/2026-12-16/paper/Lean）で渡せる。
+
+## 成果2：第8.42節の補間（lean/DuetU2/Interpolation.lean）
+```lean
+theorem lagrange_coeff_ne_zero (β : Fin m → K) (hβ : Function.Injective β) (z : K) (hz : ∀ j, z ≠ β j) (i : Fin m) :
+    (∏ j ∈ univ.erase i, (z - β j) / (β i - β j)) ≠ 0
+theorem shifted_vandermonde_eq (β : Fin m → K) :
+    (Matrix.of fun i (j : Fin m) => β i ^ ((j : ℕ) + 1)) = diagonal β * vandermonde β
+theorem det_shifted_vandermonde_ne_zero (β : Fin m → K) (hβ : Function.Injective β) (h0 : ∀ i, β i ≠ 0) :
+    (Matrix.of fun i (j : Fin m) => β i ^ ((j : ℕ) + 1)).det ≠ 0
+def cond (β : Fin (m + 1) → K) : Matrix (Fin m) (Fin (m + 1)) K := Matrix.of fun e i => β i ^ (e : ℕ)
+theorem vandermonde_kernel_coord_ne_zero (β : Fin (m + 1) → K) (hβ : Function.Injective β) (w : Fin (m + 1) → K)
+    (hw : cond β *ᵥ w = 0) (hne : w ≠ 0) (i : Fin (m + 1)) : w i ≠ 0
+theorem vandermonde_kernel_exists (β : Fin (m + 1) → K) : ∃ w, w ≠ 0 ∧ cond β *ᵥ w = 0
+theorem vandermonde_kernel_unique (β : Fin (m + 1) → K) (hβ : Function.Injective β) (w w' : Fin (m + 1) → K)
+    (hw : cond β *ᵥ w = 0) (hne : w ≠ 0) (hw' : cond β *ᵥ w' = 0) : ∃ t : K, w' = t • w
+```
+それぞれ第8.42節の「z が節点と異なれば全係数は非零」「非零の k+1 節点で一次から k+1 次までの行列は可逆」
+「最初の r+2 成分で次数0から r までの核は一次元で、どの成分も零でない生成元をもつ（一成分でも零なら
+残りの正方行列により全て零）」に当たる（体 K は任意、無限性は不要）。
+
+## U2 の残余との関係（逆算）
+- 残余 `secondPort1113 (after1326 S)`（S = trim1112 (tail1098 bounds1086 region1086 further1094)）のうち
+  b≥25000 の無限域は a=5〜8 の高欠損中央域（第6段 README）で、論文では第8章補遺〜補遺九・定理X.2 による。
+- それらの証明は、最終的に補題8.5（一成分の階数）と補題8.7（二つの行き先への分割）に帰着する。
+  補題8.7 の証明も補題8.5 を各所で呼ぶ（V24 の該当行 4772, 4785, 4974, 5127, 5193）。
+- 補題8.5 の証明（第8.37〜8.43節）は ①射影前の次元計算、②差商区間と補間（第8.38節）、
+  ③傾きを三乗根に近づける ε 退化（第8.40節）、④巡回行列と η 退化（第8.41節）、
+  ⑤区間ごとの入出力（第8.42節）、⑥消滅空間の次元（第8.43節）から成る。
+  今回、③④の「極限から戻す」部分の一般枠組みと、⑤の線形代数の核心部分を Lean 化した。
+
+## 未解決（正確に）
+1. 補題8.5 そのもの：(69) の列族のテンソル表示、①②④⑥の具体的な行列計算、三乗根の対角化（T³=I）の Lean 化。
+   今回の枠組みに渡す「極限の行列 N₁」とその行列式の非零性を各場合で構成する必要がある。
+2. 補題8.7（第8.44〜8.51節）と定理X.2（第24版補遺）：補題8.5 を受け手ごとに組み合わせる部分。
+3. 第8.36〜8.70節の整数範囲の分割と、付録 T・U・V の整数検査（論文自身で a=25〜163 だけで約6.9億点）を、
+   単調性・周期性による一括証明に置き換えること。
+4. 上を GridSpan の形に直し、JoinedClaudeD の上で範囲から外して `secondPort1113 (after1326 S)` を縮めること。
+   U2 の olean 環境（第1段 ENVIRONMENT.ja.md の small／main 系統）の復元は今回行っていない。
+5. a=5, d=b−2 の対角に必要な第6.110節（Claude 担当）は対象外。
+
+## 再現
+1. Lean 4.33.1 を https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst から展開し、
+   `elan toolchain link leanprover/lean4:v4.33.1 <展開先>`。
+2. `lean/` で `lake update` 後（キャッシュ取得は失敗してよい）、
+   `lake build Mathlib.LinearAlgebra.Lagrange Mathlib.LinearAlgebra.Vandermonde Mathlib.LinearAlgebra.Matrix.Rank Mathlib.Algebra.Polynomial.Roots Mathlib.Data.Complex.Basic Mathlib.LinearAlgebra.Matrix.Nondegenerate Mathlib.LinearAlgebra.Matrix.ToLinearEquiv`
+   （4コアで約40分）。
+3. `bash ../tools/check.sh`（lean/ で実行）。記録は records/、所要は records/check.times。
+
+## SHA-256
+```
+3afd72abead7f47e7e8bc85d403ba1923b5b7a7312582ca5455f8a550e6b1d73  lean/DuetU2/Degeneration.lean
+06eaec2f2347ef6703c72474ee2b4fc560fbd9b03b89dc1251a3e8ef7256df89  lean/DuetU2/Interpolation.lean
+07c6b2d7df4bd75ea3c19037293283a29563d657948b764147893e9610fd5af7  lean/DuetU2/Verify.lean
+eba189636d817e4fe2efc2daea8f56edbd93d3196525831a0b7ceeeff11cdd41  Degeneration.olean（手元ビルド）
+60610e925d2c7401e9fb3e8eaf835719b14c87b25828e6f1ea762bf85bbf9e5a  Interpolation.olean（手元ビルド）
+```
+取得元：research/h3-claude-u2-2039 b0c567be、research/h3-recovery-20261230 e84ba23c、
+research/h3-recovery-20261229 e09b5dff（第24版本文は H3_V24_Proof38.zip 内 references/Friedland-V24.tex）。

@@ -1,0 +1,13 @@
+#!/bin/bash
+# 厳格コンパイルと独立検査（lean/ で実行）。Mathlib は lake-manifest.json の固定版。
+set -u
+S="-j1 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000"
+mkdir -p .lake/build/lib/lean/DuetU2 records
+for M in Degeneration Interpolation; do
+  lake env lean $S -o .lake/build/lib/lean/DuetU2/$M.olean -i .lake/build/lib/lean/DuetU2/$M.ilean DuetU2/$M.lean > records/$M.compile.log 2>&1; echo "$M compile rc=$?"
+done
+lake env lean $S DuetU2/Verify.lean > records/Verify.log 2>&1; echo "Verify rc=$?"
+for M in DuetU2.Degeneration DuetU2.Interpolation; do
+  lake env leanchecker -v $M > records/$M.kernel.log 2>&1; echo "$M leanchecker rc=$?"
+  grep -E 'error|sorryAx|warning|ofReduce|trustCompiler' records/$M.kernel.log && echo "NG $M" || echo "clean $M"
+done
