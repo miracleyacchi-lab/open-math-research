@@ -1,0 +1,5 @@
+import FBV3NativeBankOfferV5_2039
+#check @RectangularH3.PaperPencil.qrFullOwnedPoly_nativeAlias2039
+#print axioms RectangularH3.PaperPencil.qrFullOwnedPoly_nativeAlias2039
+#check @RectangularH3.PaperPencil.qrOriginalOrbitSeed_of_nativeBank2039
+#print axioms RectangularH3.PaperPencil.qrOriginalOrbitSeed_of_nativeBank2039
