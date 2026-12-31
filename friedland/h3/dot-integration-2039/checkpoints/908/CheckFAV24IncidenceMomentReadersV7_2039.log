@@ -1,0 +1,11 @@
+@incGraphReader_eq : ∀ {b q : ℕ} (G : IncGraph b q) (v : Fin b → ℂ) (j : Fin q),
+  (incGraphReader G j) v = Matrix.vecMul v (incGraphQ G) j
+'RectangularH3.FA2039S.incGraphReader_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incMomentGraphReader_source : ∀ {b M f d k q : ℕ} (hm : M ≤ b) (mass : f + d + 1 = M) (low : k - d ≤ b - M)
+  (sel : Fin q ↪ Fin b) (hsel : ∀ (u : Fin q), ↑(sel u) ≤ f) (s : Fin M → ℂ) (h : Fin M) (j : Fin q),
+  (incGraphReader (incMomentGraph hm mass low sel hsel) j) (incMomentY s h) = s h ^ ↑(sel j)
+'RectangularH3.FA2039S.incMomentGraphReader_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incMomentGraphHigh_axis : ∀ {b M f d k q : ℕ} (hm : M ≤ b) (mass : f + d + 1 = M) (low : k - d ≤ b - M)
+  (sel : Fin q ↪ Fin b) (hsel : ∀ (u : Fin q), ↑(sel u) ≤ f) (u : Fin b),
+  f < ↑u → ↑u < M → Matrix.vecMul (-RectangularH3.Packet.axis u) (incGraphQ (incMomentGraph hm mass low sel hsel)) = 0
+'RectangularH3.FA2039S.incMomentGraphHigh_axis' depends on axioms: [propext, Classical.choice, Quot.sound]

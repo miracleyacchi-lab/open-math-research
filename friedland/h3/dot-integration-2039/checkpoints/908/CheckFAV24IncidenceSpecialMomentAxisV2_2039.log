@@ -1,0 +1,13 @@
+@incSpecialMomentAxis : ∀ {a b c r : ℕ} (P : IncPlan a b r) (Y : Fin r → Fin b → ℂ) (i : Fin a) (s : Fin (P.M i) → ℂ),
+  Function.Injective s →
+    (∀ (h : Fin (P.M i)), Y (incPoint P i h) = incMomentY s h) →
+      ∀ (u : Fin b),
+        ↑u < P.M i →
+          0 < P.d i →
+            (∀ (g : ↥(P.full i)), ∃ γ, ∑ v, γ v • Y (incPoint P (↑g) v) = -RectangularH3.Packet.axis u) →
+              (∀ (j : Fin (P.M i)), (incLocalA P Y i j).det ≠ 0) →
+                ∀ (Z : Fin r → Fin c → ℂ) (j : Fin (P.M i)),
+                  RectangularH3.Packet.box (RectangularH3.Packet.axis (P.special i)) (RectangularH3.Packet.axis u)
+                      (Z (incPoint P i j)) ∈
+                    (incIdeal P Y Z).mulVecLin.range
+'RectangularH3.FA2039S.incSpecialMomentAxis' depends on axioms: [propext, Classical.choice, Quot.sound]

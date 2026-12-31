@@ -1,0 +1,4 @@
+import FAV24IncidenceFullMomentSelectorsV2_2039
+open RectangularH3.FA2039S
+#check @incFullMomentSelectors
+#print axioms incFullMomentSelectors

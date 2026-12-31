@@ -1,0 +1,8 @@
+@incFullMomentSelectors : ∀ {a b r : ℕ} (P : IncPlan a b r) (i : Fin a),
+  P.f i < b →
+    (∀ (g : IncDFull P i), P.M ↑g < b) →
+      Fintype.card ((g : IncDFull P i) × Fin (b - P.M ↑g - 1)) = P.f i →
+        ∃ sel,
+          (∀ (g : IncDFull P i) (j : Fin (b - P.M ↑g)), ↑((sel g) j) ≤ P.f i) ∧
+            (∀ (g : IncDFull P i), ∃ j, ↑((sel g) j) = 0) ∧ ∀ (t : Fin (P.f i)), ∃ g j, ↑((sel g) j) = ↑t + 1
+'RectangularH3.FA2039S.incFullMomentSelectors' depends on axioms: [propext, Classical.choice, Quot.sound]
