@@ -1,0 +1,8 @@
+FAV24R219DetWitnessV2_2039.lean:14:5: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i, ?f ↑i
+in the target expression
+  ∑ g, (K ↑g - 1) = f i
+
+i : Fin 13
+⊢ ∑ g, (K ↑g - 1) = f i
+'RectangularH3.FA2039S.R219Incidence2039.detWitness' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
