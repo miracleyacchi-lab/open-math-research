@@ -1,0 +1,13 @@
+import FBMarkedSingletonPartitionsV2_2039
+#check RectangularH3.FBOriginalV24.pair5_residual_class
+#print axioms RectangularH3.FBOriginalV24.pair5_residual_class
+#check RectangularH3.FBOriginalV24.pair5_rep_idem
+#print axioms RectangularH3.FBOriginalV24.pair5_rep_idem
+#check RectangularH3.FBOriginalV24.pair5_ordinary_class_solve
+#print axioms RectangularH3.FBOriginalV24.pair5_ordinary_class_solve
+#check RectangularH3.FBOriginalV24.pair5_third_residual_class
+#print axioms RectangularH3.FBOriginalV24.pair5_third_residual_class
+#check RectangularH3.FBOriginalV24.pair5_third_rep_idem
+#print axioms RectangularH3.FBOriginalV24.pair5_third_rep_idem
+#check RectangularH3.FBOriginalV24.pair5_third_ordinary_class_solve
+#print axioms RectangularH3.FBOriginalV24.pair5_third_ordinary_class_solve
