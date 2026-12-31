@@ -1,0 +1,81 @@
+{
+  "occupancy_pattern_count": 299,
+  "local_prerequisite_pass_count": 11,
+  "attempted_pattern_list": [
+    [
+      0,
+      3,
+      5,
+      5,
+      0,
+      0
+    ],
+    [
+      0,
+      4,
+      3,
+      6,
+      0,
+      0
+    ],
+    [
+      0,
+      5,
+      1,
+      7,
+      0,
+      0
+    ]
+  ],
+  "attempts": [
+    {
+      "occupancy_counts": [
+        0,
+        3,
+        5,
+        5,
+        0,
+        0
+      ],
+      "variables": 823,
+      "constraints": 508,
+      "solver_status": 2,
+      "elapsed_s": 0.05484750000323402,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "local_min_slack": 0
+    },
+    {
+      "occupancy_counts": [
+        0,
+        4,
+        3,
+        6,
+        0,
+        0
+      ],
+      "variables": 823,
+      "constraints": 508,
+      "solver_status": 2,
+      "elapsed_s": 0.06873027399706189,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "local_min_slack": 0
+    },
+    {
+      "occupancy_counts": [
+        0,
+        5,
+        1,
+        7,
+        0,
+        0
+      ],
+      "variables": 739,
+      "constraints": 508,
+      "solver_status": 2,
+      "elapsed_s": 0.04608932499832008,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "local_min_slack": 0
+    }
+  ],
+  "exact_candidate": null
+}

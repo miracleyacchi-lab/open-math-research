@@ -1,0 +1,178 @@
+{
+  "scope": "Two exact W13x13 keys only, scalar one-special occupancy feasibility.\nNo rank, matrix, seed, Lean or proof evaluation. SciPy MILP may return candidate\nonly; independent plain integer checker is mandatory. No infeasibility claim\nfrom solver statuses. Fixed finite occupancy list, bounded each attempt.\n",
+  "m_values": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "cases": {
+    "119": {
+      "occupancy_pattern_count": 299,
+      "local_prerequisite_pass_count": 11,
+      "attempted_pattern_list": [
+        [
+          0,
+          3,
+          5,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          3,
+          6,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          1,
+          7,
+          0,
+          0
+        ]
+      ],
+      "attempts": [
+        {
+          "occupancy_counts": [
+            0,
+            3,
+            5,
+            5,
+            0,
+            0
+          ],
+          "variables": 823,
+          "constraints": 508,
+          "solver_status": 2,
+          "elapsed_s": 0.05484750000323402,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "local_min_slack": 0
+        },
+        {
+          "occupancy_counts": [
+            0,
+            4,
+            3,
+            6,
+            0,
+            0
+          ],
+          "variables": 823,
+          "constraints": 508,
+          "solver_status": 2,
+          "elapsed_s": 0.06873027399706189,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "local_min_slack": 0
+        },
+        {
+          "occupancy_counts": [
+            0,
+            5,
+            1,
+            7,
+            0,
+            0
+          ],
+          "variables": 739,
+          "constraints": 508,
+          "solver_status": 2,
+          "elapsed_s": 0.04608932499832008,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "local_min_slack": 0
+        }
+      ],
+      "exact_candidate": null
+    },
+    "126": {
+      "occupancy_pattern_count": 317,
+      "local_prerequisite_pass_count": 17,
+      "attempted_pattern_list": [
+        [
+          0,
+          0,
+          4,
+          9,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          11,
+          0,
+          0
+        ]
+      ],
+      "attempts": [
+        {
+          "occupancy_counts": [
+            0,
+            0,
+            4,
+            9,
+            0,
+            0
+          ],
+          "variables": 730,
+          "constraints": 466,
+          "solver_status": 2,
+          "elapsed_s": 0.04121959099575179,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "local_min_slack": 0
+        },
+        {
+          "occupancy_counts": [
+            0,
+            1,
+            2,
+            10,
+            0,
+            0
+          ],
+          "variables": 826,
+          "constraints": 466,
+          "solver_status": 2,
+          "elapsed_s": 0.031170848000328988,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "local_min_slack": 0
+        },
+        {
+          "occupancy_counts": [
+            0,
+            2,
+            0,
+            11,
+            0,
+            0
+          ],
+          "variables": 614,
+          "constraints": 466,
+          "solver_status": 2,
+          "elapsed_s": 0.015612663999490906,
+          "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "local_min_slack": 0
+        }
+      ],
+      "exact_candidate": null
+    }
+  },
+  "prior_patterns_excluded": {},
+  "max_patterns_per_key": 3,
+  "seconds_per_pattern": 3.0
+}
