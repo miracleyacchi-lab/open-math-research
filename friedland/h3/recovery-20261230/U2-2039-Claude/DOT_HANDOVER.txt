@@ -1,4 +1,4 @@
-dot への受け渡し（Claude、U2、2026-12-31、第5段で更新）
+dot への受け渡し（Claude、U2、2026-12-31、第6段で更新）
 ブランチ research/h3-claude-u2-2039、フォルダ friedland/h3/recovery-20261230/U2-2039-Claude/
 
 [検査済みの定理（完全修飾名）]
@@ -55,3 +55,14 @@ small 系統
   公式側で使う場合も、この順に import すれば衝突しない（BoxAA1317, BlockZSeven は JoinedClaudeC が import 済み）。
 [残りの見取り図]
   stage5/README.ja.md。b≥25000 の残りは a=5..8 のみ、中心は d≥b−1 の高欠損中央域（V24 第8章補遺〜補遺九）。
+
+[第6段の一般補題（main 系統、FA・FB でも利用可）]
+  RectangularH3.U2Sector40.model1063e / owner1085e / starModel1104e / multiModel1110e
+    原本と同じ結論で、仮定 small を d<b-a+2 から d+a≤b+2 に緩めたもの        (ClaudeEdge)
+  RectangularH3.ClaudeU2.gridEdge : Strict a b c → bandEdge a b c → GridSpan a b c (expected a b c)   (ClaudeBandEdge)
+  RectangularH3.ClaudeU2.gridPartOf : Model1063 a b (expected a b c) d E w → b ≤ expected a b c →
+      (∑ t, wt t) = expected a b c → (∑ t, kt t) + c = expected a b c →
+      (∀ t, 0 < kt t ∧ wt t ≤ b ∧ wt t * d ≤ kt t * E) → GridSpan a b c (expected a b c)      (ClaudeBandPart)
+  依存: Axis1063, Bridge1084, All1085, StarGrid1104, MultiGrid1110, ClaudeBandModel。
+[第6段の判明事項]
+  d=b-a+2 は E=2b で hard により除外。mid の残余は全て自由行 A0≥1 を要する（stage6/README.ja.md）。
