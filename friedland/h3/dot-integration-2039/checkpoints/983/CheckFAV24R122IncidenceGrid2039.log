@@ -1,0 +1,22 @@
+plan : RectangularH3.FA2039S.IncPlan 13 13 122
+'RectangularH3.FA2039S.R122Incidence2039.plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+receiverGate : ∀ (g : Fin 13),
+  (sp g).card ≤ 1 ∧
+    T g ≤ 62 ∧
+      specialM g ≤ ell g ∧
+        (∀ i ∈ ordinary g, K g ≤ m i) ∧
+          (∀ i ∈ sp g, d i + 1 ≤ K g ∧ K g - d i - 1 ≤ f i ∧ K g - d i ≤ K i) ∧
+            need g ≤ avail g ∧
+              ((ordinary g).card ≤ ell g - specialM g ∨
+                0 < specialM g ∧ ell g - specialM g + 1 = (ordinary g).card ∧ need g + d0 g + 1 ≤ avail g)
+'RectangularH3.FA2039S.R122Incidence2039.receiverGate' depends on axioms: [propext, Classical.choice, Quot.sound]
+detWitness : ∀ (i : Fin 13) (j : Fin (plan.M i)), ∃ Y, (RectangularH3.FA2039S.incLocalA plan Y i j).det ≠ 0
+'RectangularH3.FA2039S.R122Incidence2039.detWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+localFill : ∀ (g : Fin 13),
+  ∃ Y Z,
+    Function.Surjective
+      (RectangularH3.FA2039S.receiverBlock2039 (RectangularH3.FA2039S.incIdeal plan Y Z)
+          (RectangularH3.FA2039S.incIdealTag plan) g).mulVec
+'RectangularH3.FA2039S.R122Incidence2039.localFill' depends on axioms: [propext, Classical.choice, Quot.sound]
+grid_r122 : RectangularH3.GridSpan 13 13 62 122
+'RectangularH3.FA2039S.R122Incidence2039.grid_r122' depends on axioms: [propext, Classical.choice, Quot.sound]
