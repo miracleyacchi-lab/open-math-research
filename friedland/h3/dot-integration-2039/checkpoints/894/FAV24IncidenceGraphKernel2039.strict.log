@@ -1,0 +1,79 @@
+FAV24IncidenceGraphKernel2039.lean:41:7: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ w, v w * if G.extra i = some w then 1 else 0
+in the target expression
+  (v (G.sel i) - ∑ x, v x * if some u = some x then 1 else 0) =
+    v (G.sel i) -
+      match some u with
+      | none => 0
+      | some u => v u
+
+case some
+b k : ℕ
+G : IncGraph b k
+v : Fin b → ℂ
+i : Fin k
+hsel : (∑ u, v u * if u = G.sel i then 1 else 0) = v (G.sel i)
+u : Fin b
+he : G.extra i = some u
+hx : (∑ w, v w * if G.extra i = some w then 1 else 0) = v u
+⊢ (v (G.sel i) - ∑ x, v x * if some u = some x then 1 else 0) =
+    v (G.sel i) -
+      match some u with
+      | none => 0
+      | some u => v u
+FAV24IncidenceGraphKernel2039.lean:32:17: error: This simp argument is unused:
+  he
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FAV24IncidenceGraphKernel2039.lean:67:3: error: 'change' tactic failed, pattern
+  (if G.extra i = some ↑w then 1 else 0) - incGraphBasis G w u = 0
+is not definitionally equal to target
+  ((if some u = some ↑w then 1 else 0) -
+      match some u with
+      | none => 0
+      | some u => incGraphBasis G w u) =
+    0
+FAV24IncidenceGraphKernel2039.lean:64:17: error: This simp argument is unused:
+  he
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FAV24IncidenceGraphKernel2039.lean:102:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ w, v ↑w * if G.extra i = some ↑w then 1 else 0
+in the target expression
+  v (G.sel i) = ∑ x, v ↑x * if some u = some ↑x then 1 else 0
+
+case pos.some
+b k : ℕ
+G : IncGraph b k
+v : Fin b → ℂ
+hv : v ᵥ* incGraphQ G = 0
+i : Fin k
+hz :
+  (v (G.sel i) -
+      match G.extra i with
+      | none => 0
+      | some u => v u) =
+    0
+u : Fin b
+he : G.extra i = some u
+hfree : u ∉ Set.range ⇑G.sel
+w0 : IncGraphFree G := ⟨u, hfree⟩
+hsum : (∑ w, v ↑w * if G.extra i = some ↑w then 1 else 0) = v u
+⊢ v (G.sel i) = ∑ x, v ↑x * if some u = some ↑x then 1 else 0
+FAV24IncidenceGraphKernel2039.lean:87:11: error: This simp argument is unused:
+  he
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hz']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.FA2039S.incGraphQ_read' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.incGraphBasis_kill' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.incGraphBasis_expand' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.incGraphBasis_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
