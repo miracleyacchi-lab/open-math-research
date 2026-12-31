@@ -82,3 +82,14 @@ small 系統
   実残余の上界：143,894件（否定ヒット・StrongZ・hard を反映、stage8/tools/residual_after1328.py）
   Duet への引き渡し：stage8/DUET_HANDOVER.ja.md（missingHigh と第24版 定理8.8 中央域 §8.58〜8.69・付録U.2〜U.4）
   FA・FB 向けの共有：stage8/DOT_SHARE_FAFB.ja.md
+
+[第9段（stage9/）]
+  Duet との接続：RectangularH3.ClaudeU2.r1330_of_central (h : CentralV24) :
+    secondPort1113 (after1267 S) ↔ secondPort1113 (after1330 S)   （ClaudeCentralPort、rc=0、leanchecker rc=0）
+    CentralBand a b c := 5≤a ∧ a≤8 ∧ 41≤b ∧ L+5≤c ∧ c+6≤2L ∧ L+b≤E ∧ E≤3b
+  V24Central の5件の不一致：最終命題（secondPort1113、after1328）は依存しない。
+    依存する49件も、補助証明名と衛生名を除けば同一の定義（証明無関係性）。対処は不要
+  FA・FB 向けの一般補題：RectangularH3.ClaudeUpper.upper（8≤a≤11、b≥57、2L≤E≤3b、3E≤ab、a=8→E+4<3b）
+    small 系統、厳格コンパイル rc=0、leanchecker rc=0
+  残る不足（正確な範囲）：G1 a=7 で 2b−4≤E≤2b+15（Feasible の s=6 版が必要）、
+    G2 a=8..11 で b≤56 等の有限部分、G3 b≤40 の有限部分、中央域（Duet）
