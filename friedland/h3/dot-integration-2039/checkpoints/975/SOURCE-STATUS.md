@@ -1,0 +1,1 @@
+SOURCE ONLY, no accepted final witness yet. Pair10 V3 exact diagnostic after explicit correction rewrite: sole goal factors.X (selectedLabel hq h,b0).1 j = selectedVel hq h j (identical definitions). Add single explicit rfl in both clones. No other change, all other V3 errors resolved. Pair11 V3 not executed.

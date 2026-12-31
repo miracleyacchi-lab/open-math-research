@@ -1,0 +1,3 @@
+import FBV4Pair10SM27StructuralV4_2039
+#check @RectangularH3.FBOriginalV24.SM27Pair10.actual_marked_singleton
+#print axioms RectangularH3.FBOriginalV24.SM27Pair10.actual_marked_singleton
