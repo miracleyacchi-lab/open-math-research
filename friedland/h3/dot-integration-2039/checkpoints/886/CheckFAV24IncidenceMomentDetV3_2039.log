@@ -1,0 +1,11 @@
+@incMomentA_nonzero : ∀ {a b r : ℕ} (P : IncPlan a b r) (Y : Fin r → Fin b → ℂ) (i : Fin a) (j : Fin (P.M i))
+  (s : Fin (P.M i) → ℂ),
+  Function.Injective s →
+    ∀ (G : Fin (P.f i) → ↥(P.full i)) (L0 : ↥(P.full i) → (Fin b → ℂ) →ₗ[ℂ] ℂ) (L1 : Fin (P.f i) → (Fin b → ℂ) →ₗ[ℂ] ℂ),
+      (∀ (g : ↥(P.full i)) (h : Fin (P.M i)), (L0 g) (Y (incPoint P i h)) = 1) →
+        (∀ (t : Fin (P.f i)) (h : Fin (P.M i)), (L1 t) (Y (incPoint P i h)) = s h ^ (↑t + 1)) →
+          (∀ (g : ↥(P.full i)) (u : Fin (P.M ↑g)), (L0 g) (Y (incPoint P (↑g) u)) = 0) →
+            (∀ (t : Fin (P.f i)) (u : Fin (P.M ↑(G t))), (L1 t) (Y (incPoint P (↑(G t)) u)) = 0) →
+              (∀ (g : ↥(P.full i)) (α : Fin (P.M ↑g) → ℂ), ∑ u, α u • Y (incPoint P (↑g) u) = 0 → α = 0) →
+                (incLocalA P Y i j).det ≠ 0
+'RectangularH3.FA2039S.incMomentA_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
