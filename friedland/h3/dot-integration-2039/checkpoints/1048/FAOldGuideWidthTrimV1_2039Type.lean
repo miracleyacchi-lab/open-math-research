@@ -1,0 +1,5 @@
+import FAOldGuideWidthTrimV1_2039
+open RectangularH3 RectangularH3.Backwards107 RectangularH3.Backwards107.YearEnd
+open RectangularH3.Reduction980 RectangularH3.DotFiniteNarrow2039
+#check @faOldGuideWidthTrim2039
+#print axioms faOldGuideWidthTrim2039
