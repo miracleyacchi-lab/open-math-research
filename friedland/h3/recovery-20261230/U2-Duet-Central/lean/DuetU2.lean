@@ -56,3 +56,4 @@ import DuetU2.IntBasisPoint
 import DuetU2.GroupMatrix
 import DuetU2.IntBasisZ
 import DuetU2.IntBasisVec
+import DuetU2.GroupEmbed
