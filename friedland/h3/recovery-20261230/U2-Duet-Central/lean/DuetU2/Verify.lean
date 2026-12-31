@@ -1,5 +1,7 @@
 import DuetU2.Degeneration
 import DuetU2.Interpolation
+import DuetU2.Generic
+import DuetU2.Lemma85First
 
 /-! 型の照合と公理の確認。各定理が propext, Classical.choice, Quot.sound 以外の公理に
 依存しないことを `#print axioms` で記録する。 -/
@@ -27,3 +29,16 @@ open RectangularH3.DuetU2
 #print axioms vandermonde_kernel_coord_ne_zero
 #print axioms vandermonde_kernel_exists
 #print axioms vandermonde_kernel_unique
+#print axioms exists_cols_of_le_rank
+#print axioms exists_minor_of_le_rank
+#print axioms le_rank_iff_exists_minor
+#print axioms det_map_eval
+#print axioms genericRankGE_of_point
+#print axioms exists_point_of_genericRankGE
+#print axioms tensor_sub
+#print axioms W0_linearIndependent
+#print axioms finrank_W0
+#print axioms W0_sum_zero
+#print axioms ratio_self_one
+#print axioms lemma85_first_lower_pos
+#print axioms lemma85_first_lower

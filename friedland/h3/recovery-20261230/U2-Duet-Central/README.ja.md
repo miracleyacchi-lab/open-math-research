@@ -10,9 +10,9 @@
 - Mathlib 0df444a360eaa60ab8c11dca51a86af692955474（リポジトリ本体の lake-manifest.json と依存の版も全て一致）。
   キャッシュ配布元に接続できないため、必要な 1,891 件を手元でビルドした。
 - 厳格設定 `lean -j1 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000` でコンパイル rc=0。
-- `leanchecker -v DuetU2.Degeneration`、`leanchecker -v DuetU2.Interpolation` とも rc=0、`replaying` あり、
+- `leanchecker -v` で DuetU2.Degeneration、Interpolation、Generic、Lemma85First がいずれも rc=0、`replaying` あり、
   `error|sorryAx|warning|ofReduce|trustCompiler` なし（records/*.kernel.log）。
-- `#print axioms`（records/Verify.log）：全21定理が `[propext, Classical.choice, Quot.sound]` のみ。
+- `#print axioms`（records/Verify.log）：全34定理が `[propext, Classical.choice, Quot.sound]` のみ。
   sorry、admit、native_decide、追加公理なし。
 
 ## 成果1：退化の代数化（lean/DuetU2/Degeneration.lean）
@@ -68,6 +68,43 @@ theorem vandermonde_kernel_unique (β : Fin (m + 1) → K) (hβ : Function.Injec
 「最初の r+2 成分で次数0から r までの核は一次元で、どの成分も零でない生成元をもつ（一成分でも零なら
 残りの正方行列により全て零）」に当たる（体 K は任意、無限性は不要）。
 
+## 成果3：一般の階数（lean/DuetU2/Generic.lean、第2区切り）
+```lean
+theorem exists_minor_of_le_rank (A : Matrix m n K) {k : ℕ} (hk : k ≤ A.rank) :
+    ∃ r : Fin k → m, ∃ c : Fin k → n, (A.submatrix r c).det ≠ 0
+theorem le_rank_iff_exists_minor (A : Matrix m n K) (k : ℕ) :
+    k ≤ A.rank ↔ ∃ r : Fin k → m, ∃ c : Fin k → n, (A.submatrix r c).det ≠ 0
+def GenericRankGE (M : Matrix m n (MvPolynomial σ K)) (k : ℕ) : Prop :=
+  ∃ r : Fin k → m, ∃ c : Fin k → n, (M.submatrix r c).det ≠ 0
+theorem genericRankGE_of_point (M : Matrix m n (MvPolynomial σ K)) (x : σ → K) {k : ℕ}
+    (h : k ≤ (M.map (MvPolynomial.eval x)).rank) : GenericRankGE M k
+theorem exists_point_of_genericRankGE [Infinite K] (s : Finset ι) (M : ∀ i, Matrix (m i) (n i) (MvPolynomial σ K))
+    (k : ι → ℕ) (h : ∀ i ∈ s, GenericRankGE (M i) (k i)) :
+    ∃ x : σ → K, ∀ i ∈ s, k i ≤ ((M i).map (MvPolynomial.eval x)).rank
+```
+論文が証明中に特別な値を選ぶ操作（例：補題8.5 の `v_j = s_j`）は `genericRankGE_of_point` で一般の階数に戻り、
+複数の受け手・位置での条件は `exists_point_of_genericRankGE` で同じ点にそろう。
+
+## 成果4：補題8.5 第一主張の下界（lean/DuetU2/Lemma85First.lean、第2区切り）
+```lean
+def tensor (y : Fin Kd → F) (z : Fin l → F) : Fin Kd → Fin l → F := fun a b => y a * z b
+def ratio (s v c : Fin P → F) (h j : Fin P) : F := if j = h then c h else (v j - v h) / (s j - s h)
+def family69 (hp : p ≤ P) (s v c : Fin P → F) (Y : Fin P → Fin Kd → F) (z : Fin P → Fin l → F)
+    (W : Submodule F (Fin p → F)) : Set (Fin Kd → Fin l → F) :=
+  {T | ∃ h, T = tensor (Y h) (z h)} ∪
+    {T | ∃ h, ∃ w ∈ W, T = tensor (∑ j : Fin p, (w j * ratio s v c h (Fin.castLE hp j)) • Y (Fin.castLE hp j)) (z h)}
+theorem lemma85_first_lower [CharZero F] (hp : p ≤ P) (hdp : d + 1 ≤ p) :
+    ∃ (s v c : Fin P → F) (Y : Fin P → Fin Kd → F) (z : Fin P → Fin l → F) (W : Submodule F (Fin p → F)),
+      Function.Injective s ∧ Function.Injective v ∧ finrank F W = d ∧ (∀ w ∈ W, ∑ j, w j = 0) ∧
+      min P l * min Kd (d + 1) ≤ finrank F (span F (family69 hp s v c Y z W))
+```
+`family69` は第8.37節の (69) をそのまま写した定義（追加点は係数を持たない）。証明は論文どおり `v_j = s_j`、
+`W = span{e_{i+1} − e_0}`（成分和零）とし、`Y`、`z` を単位ベクトルで具体的に取って、
+標準テンソル `min(K,n)·min(P,l)` 本が張る空間に入ることを示す。第8.58節の下界 `A(x,l;P,n)` の
+第一・第二行がこの形で使える。等号（上界）と第二主張（`P>l, K>n` で (70) の下で `min(Pn,Kl)`）は未着手。
+注意：ここは具体的な一点での下界である。第8.58節以降の二組を同時に動かす議論に使うには、
+その配置の列行列を多項式で書き、成果3の `genericRankGE_of_point` に渡す必要がある。
+
 ## U2 の残余との関係（逆算）
 - 残余 `secondPort1113 (after1326 S)`（S = trim1112 (tail1098 bounds1086 region1086 further1094)）のうち
   b≥25000 の無限域は a=5〜8 の高欠損中央域（第6段 README）で、論文では第8章補遺〜補遺九・定理X.2 による。
@@ -79,7 +116,8 @@ theorem vandermonde_kernel_unique (β : Fin (m + 1) → K) (hβ : Function.Injec
   今回、③④の「極限から戻す」部分の一般枠組みと、⑤の線形代数の核心部分を Lean 化した。
 
 ## 未解決（正確に）
-1. 補題8.5 そのもの：(69) の列族のテンソル表示、①②④⑥の具体的な行列計算、三乗根の対角化（T³=I）の Lean 化。
+1. 補題8.5 の第二主張（`P>l, K>n`、(70) の下で一般の階数 `min(Pn,Kl)`）と第一主張の上界：
+   ②④⑥の具体的な行列計算、三乗根の対角化（T³=I）の Lean 化。(69) の定義と第一主張の下界は成果4。
    今回の枠組みに渡す「極限の行列 N₁」とその行列式の非零性を各場合で構成する必要がある。
 2. 補題8.7（第8.44〜8.51節）と定理X.2（第24版補遺）：補題8.5 を受け手ごとに組み合わせる部分。
 3. 第8.36〜8.70節の整数範囲の分割と、付録 T・U・V の整数検査（論文自身で a=25〜163 だけで約6.9億点）を、
@@ -92,7 +130,7 @@ theorem vandermonde_kernel_unique (β : Fin (m + 1) → K) (hβ : Function.Injec
 1. Lean 4.33.1 を https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst から展開し、
    `elan toolchain link leanprover/lean4:v4.33.1 <展開先>`。
 2. `lean/` で `lake update` 後（キャッシュ取得は失敗してよい）、
-   `lake build Mathlib.LinearAlgebra.Lagrange Mathlib.LinearAlgebra.Vandermonde Mathlib.LinearAlgebra.Matrix.Rank Mathlib.Algebra.Polynomial.Roots Mathlib.Data.Complex.Basic Mathlib.LinearAlgebra.Matrix.Nondegenerate Mathlib.LinearAlgebra.Matrix.ToLinearEquiv`
+   `lake build Mathlib.LinearAlgebra.Lagrange Mathlib.LinearAlgebra.Vandermonde Mathlib.LinearAlgebra.Matrix.Rank Mathlib.Algebra.Polynomial.Roots Mathlib.Data.Complex.Basic Mathlib.LinearAlgebra.Matrix.Nondegenerate Mathlib.LinearAlgebra.Matrix.ToLinearEquiv Mathlib.LinearAlgebra.Matrix.NonsingularInverse Mathlib.Algebra.MvPolynomial.Funext`
    （4コアで約40分）。
 3. `bash ../tools/check.sh`（lean/ で実行）。記録は records/、所要は records/check.times。
 
@@ -100,9 +138,13 @@ theorem vandermonde_kernel_unique (β : Fin (m + 1) → K) (hβ : Function.Injec
 ```
 3afd72abead7f47e7e8bc85d403ba1923b5b7a7312582ca5455f8a550e6b1d73  lean/DuetU2/Degeneration.lean
 06eaec2f2347ef6703c72474ee2b4fc560fbd9b03b89dc1251a3e8ef7256df89  lean/DuetU2/Interpolation.lean
-07c6b2d7df4bd75ea3c19037293283a29563d657948b764147893e9610fd5af7  lean/DuetU2/Verify.lean
+f30addc995ec60dfb7c394d394a63989b787d6da4ca2c34b9e88790232afc653  lean/DuetU2/Generic.lean
+37c3926b856c2a1dc35cc9bd8fc1d3e20b98cc98435a28f632c12d46495b38f4  lean/DuetU2/Lemma85First.lean
+1401f230204688a0ff722ca4435177a0f43ef80fbd0c9e18280d95ab82e69b62  lean/DuetU2/Verify.lean
 eba189636d817e4fe2efc2daea8f56edbd93d3196525831a0b7ceeeff11cdd41  Degeneration.olean（手元ビルド）
 60610e925d2c7401e9fb3e8eaf835719b14c87b25828e6f1ea762bf85bbf9e5a  Interpolation.olean（手元ビルド）
+3cab17d9fbb38077e0c56052679850a97023eb873cedf912bcdcb7652e9d85ef  Generic.olean（手元ビルド）
+dee9ff6fb10ccae5d80616d8081c23dda2ec6d5e2c01f3f39e9a9297e3510fc5  Lemma85First.olean（手元ビルド）
 ```
 取得元：research/h3-claude-u2-2039 b0c567be、research/h3-recovery-20261230 e84ba23c、
 research/h3-recovery-20261229 e09b5dff（第24版本文は H3_V24_Proof38.zip 内 references/Friedland-V24.tex）。
