@@ -1,0 +1,2 @@
+4663d17f90b81466a19a968c3f57d34dff6316b106549e43ba4c67de4910d694  stage-runner/README_SCOPE.txt
+Full member retained in exact ZIP.
