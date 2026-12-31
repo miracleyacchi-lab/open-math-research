@@ -40,6 +40,9 @@ import DuetU2.Lemma85Small
 import DuetU2.Lemma85
 import DuetU2.TangentLimit
 import DuetU2.Lemma733
+import DuetU2.Lemma733Q
+import DuetU2.GroupLimit
+import DuetU2.Receiver
 
 /-! 型の照合と公理の確認。各定理が propext, Classical.choice, Quot.sound 以外の公理に
 依存しないことを `#print axioms` で記録する。 -/
@@ -314,3 +317,16 @@ open RectangularH3.DuetU2
 #print axioms complexSpan_of_rangeI
 #print axioms complexSpan_of_tanP
 #print axioms lemma733_limit
+#print axioms ker_PiQ_le
+#print axioms span_top_of_quot
+#print axioms lemma733_quotK
+#print axioms lemma733_quot
+#print axioms DP_eval0
+#print axioms relTerm_eval0
+#print axioms relTerm_eval
+#print axioms group_limit
+#print axioms PiQ_t3
+#print axioms span_top_of_components
+#print axioms lim0_wmJ
+#print axioms relOK_wmJ
+#print axioms receiver_assembly
