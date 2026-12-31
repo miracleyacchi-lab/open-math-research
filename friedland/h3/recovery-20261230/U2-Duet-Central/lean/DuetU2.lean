@@ -5,3 +5,6 @@ import DuetU2.Lemma85First
 import DuetU2.Factorization
 import DuetU2.LeadingDegree
 import DuetU2.Strip
+import DuetU2.Orbit
+import DuetU2.StripDet
+import DuetU2.GoodBeta

@@ -5,6 +5,9 @@ import DuetU2.Lemma85First
 import DuetU2.Factorization
 import DuetU2.LeadingDegree
 import DuetU2.Strip
+import DuetU2.Orbit
+import DuetU2.StripDet
+import DuetU2.GoodBeta
 
 /-! 型の照合と公理の確認。各定理が propext, Classical.choice, Quot.sound 以外の公理に
 依存しないことを `#print axioms` で記録する。 -/
@@ -60,3 +63,42 @@ open RectangularH3.DuetU2
 #print axioms strip_zero
 #print axioms Fpoly_coeff
 #print axioms strip_zero_of_eval
+#print axioms iterate_orderOf
+#print axioms minimalPeriod_perm_pos
+#print axioms exists_iterate_lt
+#print axioms iterate_inj_lt
+#print axioms sameCycle_iterate
+#print axioms rec_iterate
+#print axioms rec_prod_one
+#print axioms rec_iterate_eq
+#print axioms rec_zero_on_orbit
+#print axioms rec_exists
+#print axioms strip_apply
+#print axioms vecMul_strip_eval_apply
+#print axioms vecMul_strip_eq_zero_iff
+#print axioms strip_eval_zero
+#print axioms det_strip_ne_zero
+#print axioms natDegree_strip_le
+#print axioms natDegree_det_strip_le
+#print axioms rep_mk_sameCycle
+#print axioms mk_iterate_rep
+#print axioms orbH_pos
+#print axioms sum_orbH
+#print axioms idx_injective
+#print axioms lam_ne_zero
+#print axioms betaG_ne_zero
+#print axioms prod_orbit
+#print axioms orbH_ne_zero
+#print axioms lam_rootPt
+#print axioms rootPt_ne_zero
+#print axioms norm_of_lam
+#print axioms idx_eq_of_lam
+#print axioms rootPt_injective
+#print axioms kernel_iff
+#print axioms cG_ne_zero
+#print axioms kernel_exists
+#print axioms kernel_unique
+#print axioms card_rootSet
+#print axioms exists_good_beta
+#print axioms sum_stripExp
+#print axioms strip_rank_complex
