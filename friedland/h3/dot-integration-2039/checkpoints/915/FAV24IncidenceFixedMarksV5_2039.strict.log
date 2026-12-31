@@ -1,0 +1,174 @@
+'RectangularH3.FA2039S.incOwnerMarks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.incSubsetMarks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.incPlainLocalY' depends on axioms: [propext, Classical.choice, Quot.sound]
+FAV24IncidenceFixedMarksV5_2039.lean:98:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  incOwner ?P (incPoint ?P ?i ?h)
+in the target expression
+  incOwner plan (incPoint plan (↑x.fst) x.snd) = incOwner plan (incPoint plan g h)
+
+g : Fin 13
+own : Fin (plan.M g) ↪ Fin 219 := incOwnerMarks plan g
+inc : (i : ↥(incoming g)) × Fin (plan.M ↑i) ↪ Fin 219 := incSubsetMarks plan (incoming g)
+x : (i : ↥(incoming g)) × Fin (m ↑i)
+h : Fin (m g)
+he : inc x = own h
+hh : incOwner plan (incPoint plan (↑x.fst) x.snd) = incOwner plan (incPoint plan g h)
+⊢ ↑x.fst = g
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    x.snd
+  has type
+    Fin (m ↑x.fst)
+  but is expected to have type
+    Fin (plan.M ↑x.fst)
+  in the application
+    incPoint plan (↑x.fst) x.snd
+FAV24IncidenceFixedMarksV5_2039.lean:139:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  incOwner ?P (incPoint ?P ?i ?h)
+in the target expression
+  incOwner plan (incPoint plan (↑x.fst) x.snd) = incOwner plan (incPoint plan g u)
+
+g : Fin 13
+x : (h : OrdI g) × Fin (m ↑h)
+j : Fin (T g)
+he : (incSubsetMarks plan (ordinary g)) x = (fixedMarks g) j
+u : Fin (m g)
+hu : (fixedMarks g) j = incPoint plan g u
+hh : incOwner plan (incPoint plan (↑x.fst) x.snd) = incOwner plan (incPoint plan g u)
+⊢ ↑x.fst = g
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    x.snd
+  has type
+    Fin (m ↑x.fst)
+  but is expected to have type
+    Fin (plan.M ↑x.fst)
+  in the application
+    incPoint plan (↑x.fst) x.snd
+FAV24IncidenceFixedMarksV5_2039.lean:146:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  incOwner ?P (incPoint ?P ?i ?h)
+in the target expression
+  incOwner plan (incPoint plan (↑x.fst) x.snd) = incOwner plan (incPoint plan i u)
+
+g : Fin 13
+x : (h : OrdI g) × Fin (m ↑h)
+j : Fin (T g)
+he : (incSubsetMarks plan (ordinary g)) x = (fixedMarks g) j
+i : Fin 13
+u : Fin (m i)
+hi : g ∈ full i
+hu : (fixedMarks g) j = incPoint plan i u
+hh : incOwner plan (incPoint plan (↑x.fst) x.snd) = incOwner plan (incPoint plan i u)
+⊢ ↑x.fst = i
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    x.snd
+  has type
+    Fin (m ↑x.fst)
+  but is expected to have type
+    Fin (plan.M ↑x.fst)
+  in the application
+    incPoint plan (↑x.fst) x.snd
+FAV24IncidenceFixedMarksV5_2039.lean:161:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  incOwner ?P (incPoint ?P ?i ?h)
+in the target expression
+  incOwner plan (incPoint plan i hmark) = incOwner plan (incPoint plan g u)
+
+g i : Fin 13
+hi : i ∈ sp g
+hmark : Fin (m i)
+j : Fin (T g)
+hd : 0 < d i
+hg : special i = g
+haway : special i ≠ i ∧ special i ∉ full i
+he : (incOwnerMarks plan i) hmark = (fixedMarks g) j
+u : Fin (m g)
+hu : (fixedMarks g) j = incPoint plan g u
+hh : incOwner plan (incPoint plan i hmark) = incOwner plan (incPoint plan g u)
+⊢ i = g
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    hmark
+  has type
+    Fin (m i)
+  but is expected to have type
+    Fin (plan.M i)
+  in the application
+    incPoint plan i hmark
+FAV24IncidenceFixedMarksV5_2039.lean:168:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  incOwner ?P (incPoint ?P ?i ?h)
+in the target expression
+  incOwner plan (incPoint plan i hmark) = incOwner plan (incPoint plan k u)
+
+g i : Fin 13
+hi : i ∈ sp g
+hmark : Fin (m i)
+j : Fin (T g)
+hd : 0 < d i
+hg : special i = g
+haway : special i ≠ i ∧ special i ∉ full i
+he : (incOwnerMarks plan i) hmark = (fixedMarks g) j
+k : Fin 13
+u : Fin (m k)
+hk : g ∈ full k
+hu : (fixedMarks g) j = incPoint plan k u
+hh : incOwner plan (incPoint plan i hmark) = incOwner plan (incPoint plan k u)
+⊢ i = k
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    hmark
+  has type
+    Fin (m i)
+  but is expected to have type
+    Fin (plan.M i)
+  in the application
+    incPoint plan i hmark
+FAV24IncidenceFixedMarksV5_2039.lean:180:7: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  incOwner ?P (incPoint ?P ?i ?h)
+in the target expression
+  incOwner plan (incPoint plan (↑x.fst) x.snd) = incOwner plan (incPoint plan i j)
+
+g i : Fin 13
+hi : i ∈ sp g
+x : (h : OrdI g) × Fin (m ↑h)
+j : Fin (m i)
+he : (incSubsetMarks plan (ordinary g)) x = (incOwnerMarks plan i) j
+hh : incOwner plan (incPoint plan (↑x.fst) x.snd) = incOwner plan (incPoint plan i j)
+⊢ ↑x.fst = i
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    x.snd
+  has type
+    Fin (m ↑x.fst)
+  but is expected to have type
+    Fin (plan.M ↑x.fst)
+  in the application
+    incPoint plan (↑x.fst) x.snd
+'RectangularH3.FA2039S.R219Incidence2039.fixedMarks_provenance' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FA2039S.R219Incidence2039.ordinary_fixed_apart' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FA2039S.R219Incidence2039.special_fixed_apart' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FA2039S.R219Incidence2039.ordinary_special_apart' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

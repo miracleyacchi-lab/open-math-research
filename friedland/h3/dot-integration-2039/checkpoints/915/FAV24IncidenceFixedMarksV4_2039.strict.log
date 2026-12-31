@@ -1,0 +1,55 @@
+'RectangularH3.FA2039S.incOwnerMarks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.incSubsetMarks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.incPlainLocalY' depends on axioms: [propext, Classical.choice, Quot.sound]
+FAV24IncidenceFixedMarksV4_2039.lean:95:25: error: Type mismatch: After simplification, term
+  congrArg (incOwner plan) he
+ has type
+  incOwner plan ((incSubsetMarks plan (incoming g)) x) = incOwner plan ((incOwnerMarks plan g) h)
+but is expected to have type
+  ↑x.fst = g
+FAV24IncidenceFixedMarksV4_2039.lean:132:25: error: Type mismatch: After simplification, term
+  congrArg (incOwner plan) he
+ has type
+  incOwner plan ((incSubsetMarks plan (ordinary g)) x) = incOwner plan (incPoint plan g u)
+but is expected to have type
+  ↑x.fst = g
+FAV24IncidenceFixedMarksV4_2039.lean:135:25: error: Type mismatch: After simplification, term
+  congrArg (incOwner plan) he
+ has type
+  incOwner plan ((incSubsetMarks plan (ordinary g)) x) = incOwner plan (incPoint plan i u)
+but is expected to have type
+  ↑x.fst = i
+FAV24IncidenceFixedMarksV4_2039.lean:146:20: error: Type mismatch: After simplification, term
+  congrArg (incOwner plan) he
+ has type
+  incOwner plan ((incOwnerMarks plan i) h) = incOwner plan (incPoint plan g u)
+but is expected to have type
+  i = g
+FAV24IncidenceFixedMarksV4_2039.lean:149:20: error: Type mismatch: After simplification, term
+  congrArg (incOwner plan) he
+ has type
+  incOwner plan ((incOwnerMarks plan i) h) = incOwner plan (incPoint plan k u)
+but is expected to have type
+  i = k
+FAV24IncidenceFixedMarksV4_2039.lean:157:24: error: Type mismatch: After simplification, term
+  congrArg (incOwner plan) he
+ has type
+  incOwner plan ((incSubsetMarks plan (ordinary g)) x) = incOwner plan ((incOwnerMarks plan i) j)
+but is expected to have type
+  ↑x.fst = i
+'RectangularH3.FA2039S.R219Incidence2039.fixedMarks_provenance' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FA2039S.R219Incidence2039.ordinary_fixed_apart' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FA2039S.R219Incidence2039.special_fixed_apart' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FA2039S.R219Incidence2039.ordinary_special_apart' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
