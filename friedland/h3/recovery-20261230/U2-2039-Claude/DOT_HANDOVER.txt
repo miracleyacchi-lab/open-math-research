@@ -93,3 +93,12 @@ small 系統
     small 系統、厳格コンパイル rc=0、leanchecker rc=0
   残る不足（正確な範囲）：G1 a=7 で 2b−4≤E≤2b+15（Feasible の s=6 版が必要）、
     G2 a=8..11 で b≤56 等の有限部分、G3 b≤40 の有限部分、中央域（Duet）
+
+[第10段（stage10/）]
+  V24Central の5定義：Kernel.isDefEq がすべて true。Eq.refl による等式定理5件を JoinedClaudeAudit に保存し、leanchecker rc=0
+  統合定理：RectangularH3.ClaudeU2.claudeU2Closed_of (hC : CentralV24) (hRest : secondPort1113 (after1330 S)) :
+              secondPort1113 (after1267 S)
+            claudeU2Closed_of3 (hC) (hG1 : G1Band → GridSpan) (hRest : secondPort1113 (after1331 S))
+            S_eq_S0 : S = trim1112 (tail1098 bounds1086 region1086 further1094) := rfl
+  G1（a=7、2b−4≤E≤2b+15）：(89)／補題8.14 と ThirdV.Corr715 はどちらも構造的な制約で届かない（stage10/README.ja.md §3）。
+    第24版 §7.43 の構成を新たに Lean 化する必要がある
