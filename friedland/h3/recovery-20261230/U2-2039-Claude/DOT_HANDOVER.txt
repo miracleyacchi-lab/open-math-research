@@ -102,3 +102,8 @@ small 系統
             S_eq_S0 : S = trim1112 (tail1098 bounds1086 region1086 further1094) := rfl
   G1（a=7、2b−4≤E≤2b+15）：(89)／補題8.14 と ThirdV.Corr715 はどちらも構造的な制約で届かない（stage10/README.ja.md §3）。
     第24版 §7.43 の構成を新たに Lean 化する必要がある
+
+[第11段（stage11/）]
+  訂正：G1（a=7、2b−4≤E≤2b+15）は b≥501 で既存の sevenComplete55／section755（band1325）により空。残りは b≤500 の有限部分だけ
+  残り 4,031 形式（acceptsV で除去済みの 542 形式を除く。tables/g1_remaining_b_le_500.csv）
+  不足：SharedBB.margin7 の b≤500 での代替（第24版 §7.53 の (40)(47) の形式ごとの整数判定）と、付録P.4 の消去（a=7 は 254 形式）
