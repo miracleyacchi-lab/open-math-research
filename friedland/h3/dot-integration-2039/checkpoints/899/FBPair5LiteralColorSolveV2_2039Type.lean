@@ -1,0 +1,17 @@
+import FBPair5LiteralColorSolveV2_2039
+#check RectangularH3.FBOriginalV24.pair5_tail_count
+#print axioms RectangularH3.FBOriginalV24.pair5_tail_count
+#check RectangularH3.FBOriginalV24.pair5_third_tail_count
+#print axioms RectangularH3.FBOriginalV24.pair5_third_tail_count
+#check RectangularH3.FBOriginalV24.pair5_row_count
+#print axioms RectangularH3.FBOriginalV24.pair5_row_count
+#check RectangularH3.FBOriginalV24.pair5_third_row_count
+#print axioms RectangularH3.FBOriginalV24.pair5_third_row_count
+#check RectangularH3.FBOriginalV24.pair5_actual_class_sum
+#print axioms RectangularH3.FBOriginalV24.pair5_actual_class_sum
+#check RectangularH3.FBOriginalV24.pair5_third_actual_class_sum
+#print axioms RectangularH3.FBOriginalV24.pair5_third_actual_class_sum
+#check RectangularH3.FBOriginalV24.pair5_color_projected_exact
+#print axioms RectangularH3.FBOriginalV24.pair5_color_projected_exact
+#check RectangularH3.FBOriginalV24.pair5_third_projected_exact
+#print axioms RectangularH3.FBOriginalV24.pair5_third_projected_exact
