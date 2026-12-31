@@ -1,0 +1,10 @@
+@incAdjBankCols : ∀ {I : Type u_1} {J : Type u_2} {H : Type u_3} [inst : Fintype I] [inst_1 : DecidableEq I]
+  (A : Matrix I I ℂ) (C : Matrix J I ℂ) (D : Matrix J H ℂ) (V : Matrix I H ℂ),
+  (fun j h => incKernel A C (fun k => D k h) (fun k => V k h) j) = A.det • D - C * A.adjugate * V
+'RectangularH3.FA2039S.incAdjBankCols' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incAdjBankSpan : ∀ {I : Type u_1} {J : Type u_2} {H : Type u_3} [inst : Fintype I] [inst_1 : DecidableEq I]
+  [inst_2 : Fintype H] (A : Matrix I I ℂ) (C : Matrix J I ℂ) (D : Matrix J H ℂ) (V : Matrix I H ℂ) (a : I → ℂ)
+  (b : H → ℂ),
+  A.det ≠ 0 →
+    A.mulVec a + V.mulVec b = 0 → (A.det • D - C * A.adjugate * V).mulVec (A.det⁻¹ • b) = C.mulVec a + D.mulVec b
+'RectangularH3.FA2039S.incAdjBankSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
