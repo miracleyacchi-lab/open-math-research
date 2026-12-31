@@ -1,0 +1,8 @@
+@incPowerMatrix_unit : ∀ {n : ℕ} (s : Fin n → ℂ), Function.Injective s → IsUnit (incPowerMatrix s)
+'RectangularH3.FA2039S.incPowerMatrix_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incPowerMatrix_kernel : ∀ {n : ℕ} (s : Fin n → ℂ),
+  Function.Injective s → ∀ (x : Fin n → ℂ), (∀ (p : Fin n), ∑ j, s j ^ ↑p * x j = 0) → x = 0
+'RectangularH3.FA2039S.incPowerMatrix_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incPowerMatrix_solve : ∀ {n : ℕ} (s : Fin n → ℂ),
+  Function.Injective s → ∀ (z : Fin n → ℂ), ∃ x, ∀ (p : Fin n), ∑ j, s j ^ ↑p * x j = z p
+'RectangularH3.FA2039S.incPowerMatrix_solve' depends on axioms: [propext, Classical.choice, Quot.sound]
