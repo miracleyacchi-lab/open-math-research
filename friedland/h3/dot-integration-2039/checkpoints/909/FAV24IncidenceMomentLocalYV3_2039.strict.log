@@ -1,0 +1,95 @@
+FAV24IncidenceMomentLocalYV3_2039.lean:24:5: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?e ((Equiv.symm ?e) ?x)
+in the target expression
+  (fun h => Packet.axis ↑(E h)) (E.symm ⟨u, hu⟩) = Packet.axis u
+
+b k M : ℕ
+eB : Fin k ↪ Fin b
+mass : M + k = b
+W : Type := { u // u ∉ Set.range ⇑eB }
+hW : Fintype.card W = M
+E : Fin M ≃ W := (Fintype.equivFinOfCardEq hW).symm
+u : Fin b
+hu : u ∉ Set.range ⇑eB
+⊢ (fun h => Packet.axis ↑(E h)) (E.symm ⟨u, hu⟩) = Packet.axis u
+FAV24IncidenceMomentLocalYV3_2039.lean:163:1: error: unsolved goals
+case refine_2
+a b c r k : ℕ
+P : IncPlan a b r
+i g : Fin a
+hg : P.special i = g
+hd : 0 < P.d i
+p0 : Fin k
+hp0 : ↑p0 = 0
+hm : P.M i ≤ b
+hgMass : P.M g + k = b
+mass : P.f i + P.d i + 1 = P.M i
+dk : P.d i + 1 ≤ k
+fk : k - P.d i - 1 ≤ P.f i
+low : k - P.d i ≤ b - P.M i
+hM : ∀ (h : IncDFull P i), P.M ↑h < b
+fit : ∀ (h : IncDFull P i), k ≤ P.M ↑h
+hpart : Fintype.card ((h : IncDFull P i) × Fin (b - P.M ↑h - 1)) = P.f i
+O : Finset (Fin a)
+away : ∀ h ∈ O, h ≠ g ∧ h ≠ i
+color : (h : ↥O) × Fin (P.M ↑h) → Fin k
+pins : ∀ (h : IncDFull P i) (ho : ↑h ∈ O) (p : Fin k), color ⟨⟨↑h, ho⟩, (Fin.castLEEmb ⋯) p⟩ = p
+gi : g ≠ i
+gn : g ∉ P.full i
+fbound : P.f i < b
+eB : Fin k ↪ Fin b := incMomentTarget hm mass dk fk
+U : Fin (P.M g) → Fin b → ℂ
+hU : ∀ u ∉ Set.range ⇑eB, ∃ h, U h = Packet.axis u
+sel : (g : IncDFull P i) → Fin (b - P.M ↑g) ↪ Fin b
+selEarly : ∀ (g : IncDFull P i) (j : Fin (b - P.M ↑g)), ↑((sel g) j) ≤ P.f i
+G : (h : IncDFull P i) → IncGraph b (b - P.M ↑h) := fun h => incMomentGraph hm mass low (sel h) ⋯
+fc : (h : IncDFull P i) → Fin (P.M ↑h) → Fin k :=
+  fun h u => if ho : ↑h ∈ O then color ⟨⟨↑h, ho⟩, u⟩ else if hu : ↑u < k then ⟨↑u, hu⟩ else p0
+fpin : ∀ (h : IncDFull P i) (p : Fin k), fc h ((Fin.castLEEmb ⋯) p) = p
+V : (h : IncDFull P i) → Fin (P.M ↑h) → Fin b → ℂ
+hV :
+  ∀ (h : IncDFull P i),
+    (∀ (u : Fin (P.M ↑h)), V h u ᵥ* incGraphQ (G h) = 0) ∧
+      (∀ (v : Fin b → ℂ), v ᵥ* incGraphQ (G h) = 0 → ∃ α, ∑ u, α u • V h u = v) ∧
+        (∀ (α : Fin (P.M ↑h) → ℂ), ∑ u, α u • V h u = 0 → α = 0) ∧
+          ∀ (u : Fin (P.M ↑h)) (j : Fin k), V h u (eB j) = if fc h u = j then 1 else 0
+hkill : ∀ (h : IncDFull P i) (u : Fin (P.M ↑h)), V h u ᵥ* incGraphQ (G h) = 0
+hspan : ∀ (h : IncDFull P i) (v : Fin b → ℂ), v ᵥ* incGraphQ (G h) = 0 → ∃ α, ∑ u, α u • V h u = v
+hind : ∀ (h : IncDFull P i) (α : Fin (P.M ↑h) → ℂ), ∑ u, α u • V h u = 0 → α = 0
+hread : ∀ (h : IncDFull P i) (u : Fin (P.M ↑h)) (j : Fin k), V h u (eB j) = if fc h u = j then 1 else 0
+s : Fin (P.M i) → ℂ := fun h => ↑(↑h + 1)
+hs : Function.Injective s
+YA : (h : Fin a) × Fin (P.M h) → Fin b → ℂ :=
+  fun p =>
+    if he : p.fst = g then U (Fin.cast ⋯ p.snd)
+    else
+      if he : p.fst = i then incMomentY s (Fin.cast ⋯ p.snd)
+      else
+        if hf : p.fst ∈ P.full i then V ⟨p.fst, hf⟩ p.snd
+        else if ho : p.fst ∈ O then Packet.axis (eB (color ⟨⟨p.fst, ho⟩, p.snd⟩)) else 0
+Y : Fin r → Fin b → ℂ := fun t => YA (P.labels.symm t)
+Ysource : ∀ (h : Fin (P.M i)), Y (incPoint P i h) = incMomentY s h
+Yown : ∀ (h : Fin (P.M g)), Y (incPoint P g h) = U h
+Yfull : ∀ (h : IncDFull P i) (u : Fin (P.M ↑h)), Y (incPoint P (↑h) u) = V h u
+Yord : ∀ (x : (h : ↥O) × Fin (P.M ↑h)) (j : Fin k), Y (incPoint P (↑x.fst) x.snd) (eB j) = if color x = j then 1 else 0
+z0 : (g : IncDFull P i) → Fin (b - P.M ↑g)
+hz0 : ∀ (g : IncDFull P i), ↑((sel g) (z0 g)) = 0
+H : Fin (P.f i) → IncDFull P i
+z1 : (t : Fin (P.f i)) → Fin (b - P.M ↑(H t))
+hz1 : ∀ (t : Fin (P.f i)), ↑((sel (H t)) (z1 t)) = ↑t + 1
+L0 : IncDFull P i → (Fin b → ℂ) →ₗ[ℂ] ℂ := fun h => incGraphReader (G h) (z0 h)
+L1 : Fin (P.f i) → (Fin b → ℂ) →ₗ[ℂ] ℂ := fun t => incGraphReader (G (H t)) (z1 t)
+Aunit : ∀ (j : Fin (P.M i)), (incLocalA P Y i j).det ≠ 0
+j : Fin (P.M i)
+he : ↑(eB p0) = 0
+hlt : ↑(eB p0) < P.M i
+⊢ ¬P.M i = 0
+FAV24IncidenceMomentLocalYV3_2039.lean:167:20: error: This simp argument is unused:
+  hlt
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [incMomentY, he]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.FA2039S.incOwnCoordinateRows' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.incMomentLocalY' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
