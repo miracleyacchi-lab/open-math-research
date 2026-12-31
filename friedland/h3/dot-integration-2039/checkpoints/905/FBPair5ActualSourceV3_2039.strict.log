@@ -1,0 +1,259 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M3350 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o FBPair5ActualSourceV3_2039.olean FBPair5ActualSourceV3_2039.lean
+FBPair5ActualSourceV3_2039.lean:99:55: error: unsolved goals
+case inl.inl
+K : Type u_1
+inst✝ : CommRing K
+l : VarGroupRow Pair5Nonbase
+t : VarGroupTail Pair5Nonbase
+⊢ varGroupA Pair5Nonbase l t =
+    if
+        ({
+                toFun := fun t =>
+                  match t with
+                  | Sum.inl t => (pair5Tail1 t, 0)
+                  | Sum.inr (Sum.inl t) => (pair5Tail2 t, 1)
+                  | Sum.inr (Sum.inr t) => (pair5Tail3 t, 2),
+                inj' := pair5TailCell._proof_1 }
+              (Sum.inl t)).2 =
+          0 then
+      varGroupA Pair5Nonbase l
+        (pair5Tail1.symm
+          ({
+                toFun := fun t =>
+                  match t with
+                  | Sum.inl t => (pair5Tail1 t, 0)
+                  | Sum.inr (Sum.inl t) => (pair5Tail2 t, 1)
+                  | Sum.inr (Sum.inr t) => (pair5Tail3 t, 2),
+                inj' := pair5TailCell._proof_1 }
+              (Sum.inl t)).1)
+    else 0
+
+case inl.inr.inl
+K : Type u_1
+inst✝ : CommRing K
+l : VarGroupRow Pair5Nonbase
+t : VarGroupTail Pair5Nonbase
+⊢ ({
+            toFun := fun t =>
+              match t with
+              | Sum.inl t => (pair5Tail1 t, 0)
+              | Sum.inr (Sum.inl t) => (pair5Tail2 t, 1)
+              | Sum.inr (Sum.inr t) => (pair5Tail3 t, 2),
+            inj' := pair5TailCell._proof_1 }
+          (Sum.inr (Sum.inl t))).2 =
+      0 →
+    0 =
+      varGroupA Pair5Nonbase l
+        (pair5Tail1.symm
+          ({
+                toFun := fun t =>
+                  match t with
+                  | Sum.inl t => (pair5Tail1 t, 0)
+                  | Sum.inr (Sum.inl t) => (pair5Tail2 t, 1)
+                  | Sum.inr (Sum.inr t) => (pair5Tail3 t, 2),
+                inj' := pair5TailCell._proof_1 }
+              (Sum.inr (Sum.inl t))).1)
+
+case inl.inr.inr
+K : Type u_1
+inst✝ : CommRing K
+l : VarGroupRow Pair5Nonbase
+t : VarGroupTail Pair5ThirdNonbase
+⊢ ({
+            toFun := fun t =>
+              match t with
+              | Sum.inl t => (pair5Tail1 t, 0)
+              | Sum.inr (Sum.inl t) => (pair5Tail2 t, 1)
+              | Sum.inr (Sum.inr t) => (pair5Tail3 t, 2),
+            inj' := pair5TailCell._proof_1 }
+          (Sum.inr (Sum.inr t))).2 =
+      0 →
+    0 =
+      varGroupA Pair5Nonbase l
+        (pair5Tail1.symm
+          ({
+                toFun := fun t =>
+                  match t with
+                  | Sum.inl t => (pair5Tail1 t, 0)
+                  | Sum.inr (Sum.inl t) => (pair5Tail2 t, 1)
+                  | Sum.inr (Sum.inr t) => (pair5Tail3 t, 2),
+                inj' := pair5TailCell._proof_1 }
+              (Sum.inr (Sum.inr t))).1)
+
+case inr.inl.inl
+K : Type u_1
+inst✝ : CommRing K
+l : VarGroupRow Pair5Nonbase
+t : VarGroupTail Pair5Nonbase
+⊢ ↑({
+              toFun := fun t =>
+                match t with
+                | Sum.inl t => (pair5Tail1 t, 0)
+                | Sum.inr (Sum.inl t) => (pair5Tail2 t, 1)
+                | Sum.inr (Sum.inr t) => (pair5Tail3 t, 2),
+              inj' := pair5TailCell._proof_1 }
+            (Sum.inl t)).2 =
+      1 →
+    0 =
+      varGroupA Pair5Nonbase l
+        (pair5Tail2.symm
+          ({
+                toFun := fun t =>
+                  match t with
+                  | Sum.inl t => (pair5Tail1 t, 0)
+                  | Sum.inr (Sum.inl t) => (pair5Tail2 t, 1)
+                  | Sum.inr (Sum.inr t) => (pair5Tail3 t, 2),
+                inj' := pair5TailCell._proof_1 }
+              (Sum.inl t)).1)
+
+case inr.inl.inr.inl
+K : Type u_1
+inst✝ : CommRing K
+l : VarGroupRow Pair5Nonbase
+t : VarGroupTail Pair5Nonbase
+⊢ varGroupA Pair5Nonbase l t =
+    if
+        ↑({
+                  toFun := fun t =>
+                    match t with
+                    | Sum.inl t => (pair5Tail1 t, 0)
+                    | Sum.inr (Sum.inl t) => (pair5Tail2 t, 1)
+                    | Sum.inr (Sum.inr t) => (pair5Tail3 t, 2),
+                  inj' := pair5TailCell._proof_1 }
+                (Sum.inr (Sum.inl t))).2 =
+          1 then
+      varGroupA Pair5Nonbase l
+        (pair5Tail2.symm
+          ({
+                toFun := fun t =>
+                  match t with
+                  | Sum.inl t => (pair5Tail1 t, 0)
+                  | Sum.inr (Sum.inl t) => (pair5Tail2 t, 1)
+                  | Sum.inr (Sum.inr t) => (pair5Tail3 t, 2),
+                inj' := pair5TailCell._proof_1 }
+              (Sum.inr (Sum.inl t))).1)
+    else 0
+
+case inr.inl.inr.inr
+K : Type u_1
+inst✝ : CommRing K
+l : VarGroupRow Pair5Nonbase
+t : VarGroupTail Pair5ThirdNonbase
+⊢ ↑({
+              toFun := fun t =>
+                match t with
+                | Sum.inl t => (pair5Tail1 t, 0)
+                | Sum.inr (Sum.inl t) => (pair5Tail2 t, 1)
+                | Sum.inr (Sum.inr t) => (pair5Tail3 t, 2),
+              inj' := pair5TailCell._proof_1 }
+            (Sum.inr (Sum.inr t))).2 =
+      1 →
+    0 =
+      varGroupA Pair5Nonbase l
+        (pair5Tail2.symm
+          ({
+                toFun := fun t =>
+                  match t with
+                  | Sum.inl t => (pair5Tail1 t, 0)
+                  | Sum.inr (Sum.inl t) => (pair5Tail2 t, 1)
+                  | Sum.inr (Sum.inr t) => (pair5Tail3 t, 2),
+                inj' := pair5TailCell._proof_1 }
+              (Sum.inr (Sum.inr t))).1)
+
+case inr.inr.inl
+K : Type u_1
+inst✝ : CommRing K
+l : VarGroupRow Pair5ThirdNonbase
+t : VarGroupTail Pair5Nonbase
+⊢ ↑({
+              toFun := fun t =>
+                match t with
+                | Sum.inl t => (pair5Tail1 t, 0)
+                | Sum.inr (Sum.inl t) => (pair5Tail2 t, 1)
+                | Sum.inr (Sum.inr t) => (pair5Tail3 t, 2),
+              inj' := pair5TailCell._proof_1 }
+            (Sum.inl t)).2 =
+      2 →
+    0 =
+      varGroupA Pair5ThirdNonbase l
+        (pair5Tail3.symm
+          ({
+                toFun := fun t =>
+                  match t with
+                  | Sum.inl t => (pair5Tail1 t, 0)
+                  | Sum.inr (Sum.inl t) => (pair5Tail2 t, 1)
+                  | Sum.inr (Sum.inr t) => (pair5Tail3 t, 2),
+                inj' := pair5TailCell._proof_1 }
+              (Sum.inl t)).1)
+
+case inr.inr.inr.inl
+K : Type u_1
+inst✝ : CommRing K
+l : VarGroupRow Pair5ThirdNonbase
+t : VarGroupTail Pair5Nonbase
+⊢ ↑({
+              toFun := fun t =>
+                match t with
+                | Sum.inl t => (pair5Tail1 t, 0)
+                | Sum.inr (Sum.inl t) => (pair5Tail2 t, 1)
+                | Sum.inr (Sum.inr t) => (pair5Tail3 t, 2),
+              inj' := pair5TailCell._proof_1 }
+            (Sum.inr (Sum.inl t))).2 =
+      2 →
+    0 =
+      varGroupA Pair5ThirdNonbase l
+        (pair5Tail3.symm
+          ({
+                toFun := fun t =>
+                  match t with
+                  | Sum.inl t => (pair5Tail1 t, 0)
+                  | Sum.inr (Sum.inl t) => (pair5Tail2 t, 1)
+                  | Sum.inr (Sum.inr t) => (pair5Tail3 t, 2),
+                inj' := pair5TailCell._proof_1 }
+              (Sum.inr (Sum.inl t))).1)
+
+case inr.inr.inr.inr
+K : Type u_1
+inst✝ : CommRing K
+l : VarGroupRow Pair5ThirdNonbase
+t : VarGroupTail Pair5ThirdNonbase
+⊢ varGroupA Pair5ThirdNonbase l t =
+    if
+        ↑({
+                  toFun := fun t =>
+                    match t with
+                    | Sum.inl t => (pair5Tail1 t, 0)
+                    | Sum.inr (Sum.inl t) => (pair5Tail2 t, 1)
+                    | Sum.inr (Sum.inr t) => (pair5Tail3 t, 2),
+                  inj' := pair5TailCell._proof_1 }
+                (Sum.inr (Sum.inr t))).2 =
+          2 then
+      varGroupA Pair5ThirdNonbase l
+        (pair5Tail3.symm
+          ({
+                toFun := fun t =>
+                  match t with
+                  | Sum.inl t => (pair5Tail1 t, 0)
+                  | Sum.inr (Sum.inl t) => (pair5Tail2 t, 1)
+                  | Sum.inr (Sum.inr t) => (pair5Tail3 t, 2),
+                inj' := pair5TailCell._proof_1 }
+              (Sum.inr (Sum.inr t))).1)
+    else 0
+FBPair5ActualSourceV3_2039.lean:102:89: error: This simp argument is unused:
+  Function.Embedding.coeFn_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [pair5A0, physicalDirectSum, pair5X, pair5XTail, pair5Y, pair5TailCell, pair5RowColor]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.FBOriginalV24.pair5_tail1_design' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.pair5_tail2_design' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.pair5_free_physical_read' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FBOriginalV24.pair5_kernel_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.pair5J_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.pair5_extra0_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.pair5_extra1_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=1 elapsed_s=4.013 peak_rss_kib=2056316 proc_sample_kib=2056316 rusage_peak_kib=2055988 user_s=3.049 system_s=0.946
