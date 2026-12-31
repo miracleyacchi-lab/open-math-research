@@ -10,9 +10,9 @@
 - Mathlib 0df444a360eaa60ab8c11dca51a86af692955474（リポジトリ本体の lake-manifest.json と依存の版も全て一致）。
   キャッシュ配布元に接続できないため、必要な 1,891 件を手元でビルドした。
 - 厳格設定 `lean -j1 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000` でコンパイル rc=0。
-- `leanchecker -v` で DuetU2.Degeneration、Interpolation、Generic、Lemma85First、Factorization、LeadingDegree、Strip、Orbit、StripDet、GoodBeta、ShiftBasis、Interp828、DivDiff828、StripCarry、SpanLimit、Combin85、Large85A、Large85B、Lemma85Large、Annihilator、Local72、Sys72、Count72、Main72、Eta72、Basis72、Conc72、Eigen72、EigenConc72、Coloring72、SmallB、SmallPos、SmallA、SmallC、SmallD、SmallCore、Reindex72、Arith85S、Lemma85Small、Lemma85、TangentLimit、Lemma733、Lemma733Q、GroupLimit、Receiver、ReceiverYZ、GenericReceiver、Rado、ABound、Fill がいずれも rc=0、`replaying` あり、
+- `leanchecker -v` で DuetU2.Degeneration、Interpolation、Generic、Lemma85First、Factorization、LeadingDegree、Strip、Orbit、StripDet、GoodBeta、ShiftBasis、Interp828、DivDiff828、StripCarry、SpanLimit、Combin85、Large85A、Large85B、Lemma85Large、Annihilator、Local72、Sys72、Count72、Main72、Eta72、Basis72、Conc72、Eigen72、EigenConc72、Coloring72、SmallB、SmallPos、SmallA、SmallC、SmallD、SmallCore、Reindex72、Arith85S、Lemma85Small、Lemma85、TangentLimit、Lemma733、Lemma733Q、GroupLimit、Receiver、ReceiverYZ、GenericReceiver、Rado、ABound、Fill、JBound、ReceiverQuot がいずれも rc=0、`replaying` あり、
   `error|sorryAx|warning|ofReduce|trustCompiler` なし（records/*.kernel.log）。
-- `#print axioms`（records/Verify.log）：全303定理が `[propext, Classical.choice, Quot.sound]` のみ。
+- `#print axioms`（records/Verify.log）：全313定理が `[propext, Classical.choice, Quot.sound]` のみ。
   sorry、admit、native_decide、追加公理なし。
 
 ## 成果1：退化の代数化（lean/DuetU2/Degeneration.lean）
@@ -431,6 +431,20 @@ theorem fill_slots (S : Submodule K V) (D : A → Set V) (hD : ∀ α, (D α).No
 - `fill_slots`：補題8.9 の証明の核。補助空間 `K^e` との直積で補題6.24 を使い、系6.27 で候補集合そのものから選び、
   補助成分を捨てる（論文の「一時的に W−h 次元の補助空間を直和し…」）。
 
+## 成果21：二組の下界（第二空間の直和分割）と、受け手の条件の商による表示（JBound.lean、ReceiverQuot.lean、第18区切り）
+```lean
+theorem jsplit_realized {P Q v w l d d' : ℕ} (hdP : d + 1 ≤ P) (hdQ : d' + 1 ≤ Q) :
+    ∃ s1 v1 c1 (Y1 : Fin P → Fin (v + w) → ℂ) z1 W1 s2 v2 c2 (Y2 : Fin Q → Fin (v + w) → ℂ) z2 W2, ... ∧
+      Abound v l P (d + 1) + Abound w l Q (d' + 1) ≤ finrank ℂ (span ℂ (family69 .. Y1 .. ∪ family69 .. Y2 ..))
+theorem recv_of_quot ... (P : Matrix (Fin k) (Fin b) ℂ) (Q : Matrix (Fin l) (Fin c) ℂ) (hQ : surjective Q)
+    (hPk : ker P ⊆ span {y_t : blk t = g}) (hQk : ker Q ⊆ span {z_t : blk t = g ∨ nxt (blk t) = g})
+    (hspan : span ({P y_α ⊗ Q z_α} ∪ {P jvec ⊗ Q z_u}) = ⊤) : span ℂ (recvSet ... g) = ⊤
+```
+- `jsplit_realized`：第8.58節 `J(x,l)` の第三の場合 `A(v,l;P,n) + A(x−v,l;Q,n')`。第一組を前の座標、第二組を後の座標に置く
+  （`rowMap`、`embL`、`embR`）。
+- `recv_of_quot`：受け手の条件を商 `V_g = C^K ⊗ C^ℓ` での張りに直す（`ker_PQ_le`：一成分の核の分解）。
+  これで受け手ごとの計算は論文どおり `V_g` の中の列族 (69) と通常列の階数の問題になった。
+
 ## U2 の残余との関係（逆算）
 - 残余 `secondPort1113 (after1326 S)`（S = trim1112 (tail1098 bounds1086 region1086 further1094)）のうち
   b≥25000 の無限域は a=5〜8 の高欠損中央域（第6段 README）で、論文では第8章補遺〜補遺九・定理X.2 による。
@@ -482,6 +496,7 @@ f30addc995ec60dfb7c394d394a63989b787d6da4ca2c34b9e88790232afc653  lean/DuetU2/Ge
 012061337821daf19e38a6cb99f35eb4481b4a2dace212250cac69a45a6fc03b  lean/DuetU2/GroupLimit.lean
 f31666be2133c706cfdf5d951e12f39ce3f0144429831cf1bf37ff9a95886375  lean/DuetU2/Interp828.lean
 06eaec2f2347ef6703c72474ee2b4fc560fbd9b03b89dc1251a3e8ef7256df89  lean/DuetU2/Interpolation.lean
+ae4f698cf731eed23a4a101152f2110a6b8027dbb7bc6aa75aaee325dc2e7c59  lean/DuetU2/JBound.lean
 7e07cd68a6350a964f5f657f36728bdc047c06dc0edcc25d094a35ee79d65f4b  lean/DuetU2/Large85A.lean
 3aa4efa56eb5942a7676b3afad69ce23bfdacd15dac96da4a404589601b50d53  lean/DuetU2/Large85B.lean
 008d0754dc2d5399dd95fea873693f65710ca9f7b75e796da83be50fb6a039df  lean/DuetU2/LeadingDegree.lean
@@ -496,6 +511,7 @@ b3f1f9dd4d8d9b959f458327d1b04985d272ea5b1a4f7c9bd8379922ac6ef262  lean/DuetU2/Le
 e4c0c9ccea944708a7bcf8b511bfa15d4c60808b18720227b823cc66f7349f04  lean/DuetU2/Orbit.lean
 e3d4e04f76cb88e05264732bf40a7fdc8d3b95ce64f19f1e9644e3278353687d  lean/DuetU2/Rado.lean
 973e0bd0450244d8f9b0263072cfa15fbcf07cf95e1c904540e439195b99fd3a  lean/DuetU2/Receiver.lean
+48626e9c3908be3d13549a6d75a56203b64c8d0cec2b9a62ee601e9a607d177d  lean/DuetU2/ReceiverQuot.lean
 d563de2f45769a2b05a6cdf3688df0e2af75c49d6fffa7b9eda7004ce60d2d63  lean/DuetU2/ReceiverYZ.lean
 6bb6985ee3cf9eafa38e40db5c208dd8b3139a650f5add8b58b3dbd4ddfc5f13  lean/DuetU2/Reindex72.lean
 769b00744053d841223ecdd76eba3d1488decdf5818a5800a38e555483f6e549  lean/DuetU2/ShiftBasis.lean
@@ -511,6 +527,6 @@ a97bbf0283cd7e611b33e1815413131f86c03c212e27974b07b4af6ba61a3ae1  lean/DuetU2/Sm
 fac7cc9f66c5fab42653020eb0d20123053cc2c4de83536c01798fdc353be4fa  lean/DuetU2/StripDet.lean
 0455a0b6b4829558348179ca717cbfd4aca7f3e79d61b07b4b4bb49a39ef184b  lean/DuetU2/Sys72.lean
 715dddcf815c127317065a5a2708c7d2b131a56e0a243c69d0b9aba473db8504  lean/DuetU2/TangentLimit.lean
-8b7c3d6663d1815b333a68adc44519c04fc169198bcdfbe9444d8350d3b00538  lean/DuetU2/Verify.lean
-9e95bdf9be70250cd4eaa8fdf4e0cbde1467ccff80967891acf54c580171e794  lean/DuetU2.lean
+09d0adb0ee85a80d60be256377a609597b808f68ea4e1dfb6a90ae2ffd71aff8  lean/DuetU2/Verify.lean
+e2a0db9306de2246580bd03450e1d540dbd020168c5fa921f150f654dcde14f1  lean/DuetU2.lean
 ```

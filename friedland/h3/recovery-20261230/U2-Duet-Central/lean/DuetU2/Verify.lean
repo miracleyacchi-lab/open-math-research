@@ -48,6 +48,8 @@ import DuetU2.GenericReceiver
 import DuetU2.Rado
 import DuetU2.ABound
 import DuetU2.Fill
+import DuetU2.JBound
+import DuetU2.ReceiverQuot
 
 /-! 型の照合と公理の確認。各定理が propext, Classical.choice, Quot.sound 以外の公理に
 依存しないことを `#print axioms` で記録する。 -/
@@ -356,3 +358,13 @@ open RectangularH3.DuetU2
 #print axioms li_pick
 #print axioms finrank_sup_of_disjoint
 #print axioms fill_slots
+#print axioms rowMap_tensor
+#print axioms rowMap_injective
+#print axioms family69_rowMap
+#print axioms finrank_family69_rowMap
+#print axioms embL_injective
+#print axioms embR_injective
+#print axioms range_rowMap_disjoint
+#print axioms jsplit_realized
+#print axioms ker_PQ_le
+#print axioms recv_of_quot
