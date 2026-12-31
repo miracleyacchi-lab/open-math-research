@@ -1,0 +1,15 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4500 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o FAR98S4G00PackedV2SplitA_2039.olean FAR98S4G00PackedV2SplitA_2039.lean
+'RectangularH3.FA2039S.R98S4.G00.ProjectYProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.R98S4.G00.ProjectZProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.R98S4.G00.YPivotProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.R98S4.G00.ZPivotProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+FAR98S4G00PackedV2SplitA_2039.lean:707:2: error: Unused tactic linter: `change radixDigit 1024 _ _ < 1024` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'RectangularH3.FA2039S.R98S4.G00.FPivotProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+FAR98S4G00PackedV2SplitA_2039.lean:759:2: error: Unused tactic linter: `change radixDigit 1024 _ _ < 1024` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'RectangularH3.FA2039S.R98S4.G00.WAnnProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.R98S4.G00.CombinedPivotInverseProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=1 elapsed_s=15.839 peak_rss_kib=2612280 proc_sample_kib=2612280 rusage_peak_kib=2612280 user_s=12.507 system_s=3.612
