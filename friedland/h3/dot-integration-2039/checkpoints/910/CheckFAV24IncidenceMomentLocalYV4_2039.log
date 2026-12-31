@@ -1,0 +1,34 @@
+@incOwnCoordinateRows : ∀ {b k M : ℕ} (eB : Fin k ↪ Fin b),
+  M + k = b → ∃ U, ∀ u ∉ Set.range ⇑eB, ∃ h, U h = RectangularH3.Packet.axis u
+'RectangularH3.FA2039S.incOwnCoordinateRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incMomentLocalY : ∀ {a b c r k : ℕ} (P : IncPlan a b r) (i g : Fin a),
+  P.special i = g →
+    0 < P.d i →
+      ∀ (p0 : Fin k),
+        ↑p0 = 0 →
+          P.M i ≤ b →
+            P.M g + k = b →
+              P.f i + P.d i + 1 = P.M i →
+                P.d i + 1 ≤ k →
+                  k - P.d i - 1 ≤ P.f i →
+                    k - P.d i ≤ b - P.M i →
+                      (∀ (h : IncDFull P i), P.M ↑h < b) →
+                        ∀ (fit : ∀ (h : IncDFull P i), k ≤ P.M ↑h),
+                          Fintype.card ((h : IncDFull P i) × Fin (b - P.M ↑h - 1)) = P.f i →
+                            ∀ (O : Finset (Fin a)),
+                              (∀ h ∈ O, h ≠ g ∧ h ≠ i) →
+                                ∀ (color : (h : ↥O) × Fin (P.M ↑h) → Fin k),
+                                  (∀ (h : IncDFull P i) (ho : ↑h ∈ O) (p : Fin k),
+                                      color ⟨⟨↑h, ho⟩, (Fin.castLEEmb ⋯) p⟩ = p) →
+                                    ∃ Y eB,
+                                      (∀ u ∉ Set.range ⇑eB, ∃ h, Y (incPoint P g h) = RectangularH3.Packet.axis u) ∧
+                                        (∀ (x : (h : ↥O) × Fin (P.M ↑h)) (j : Fin k),
+                                            Y (incPoint P (↑x.fst) x.snd) (eB j) = if color x = j then 1 else 0) ∧
+                                          (∀ (j : Fin (P.M i)), Y (incPoint P i j) (eB p0) = 1) ∧
+                                            ∀ (Z : Fin r → Fin c → ℂ) (j : Fin (P.M i)) (p : Fin k),
+                                              0 < ↑p →
+                                                ↑p ≤ P.d i →
+                                                  RectangularH3.Packet.box (RectangularH3.Packet.axis g)
+                                                      (RectangularH3.Packet.axis (eB p)) (Z (incPoint P i j)) ∈
+                                                    (incIdeal P Y Z).mulVecLin.range
+'RectangularH3.FA2039S.incMomentLocalY' depends on axioms: [propext, Classical.choice, Quot.sound]
