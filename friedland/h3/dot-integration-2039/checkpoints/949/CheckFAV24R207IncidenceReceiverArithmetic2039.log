@@ -1,0 +1,14 @@
+receiverGate : ∀ (g : Fin 13),
+  (sp g).card ≤ 1 ∧
+    T g ≤ 100 ∧
+      specialM g ≤ ell g ∧
+        (∀ i ∈ ordinary g, K g ≤ m i) ∧
+          (∀ i ∈ sp g, d i + 1 ≤ K g ∧ K g - d i - 1 ≤ f i ∧ K g - d i ≤ K i) ∧
+            need g ≤ avail g ∧
+              ((ordinary g).card ≤ ell g - specialM g ∨
+                0 < specialM g ∧ ell g - specialM g + 1 = (ordinary g).card ∧ need g + d0 g + 1 ≤ avail g)
+'RectangularH3.FA2039S.R207Incidence2039.receiverGate' depends on axioms: [propext, Classical.choice, Quot.sound]
+incomingBudget : ∀ (i : Fin 13), ∑ g ∈ full i, (K g - 1) + d i = m i - 1
+'RectangularH3.FA2039S.R207Incidence2039.incomingBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+sourceDims : ∀ (i : Fin 13), 0 < m i ∧ m i ≤ 21 ∧ m i + K i = 21
+'RectangularH3.FA2039S.R207Incidence2039.sourceDims' does not depend on any axioms
