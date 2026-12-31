@@ -1,0 +1,18 @@
+FAV24IncidenceBaselineBoxes2039.lean:79:16: error: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [true_and, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FAV24IncidenceBaselineBoxes2039.lean:79:36: error: This simp argument is unused:
+  one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [if_pos rfl, true_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.FA2039S.incOwnY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.incOwnZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.incOrdinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FA2039S.incFullBox' depends on axioms: [propext, Classical.choice, Quot.sound]

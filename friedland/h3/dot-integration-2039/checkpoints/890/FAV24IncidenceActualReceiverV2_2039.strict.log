@@ -1,0 +1,86 @@
+FAV24IncidenceActualReceiverV2_2039.lean:28:37: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Packet.box ?x (?v ᵥ* ?Y) ?z
+in the target expression
+  Packet.box (Packet.axis g) ((fun u => v ↑u) ᵥ* fun u => Packet.axis ↑u) w ∈ T.mulVecLin.range
+
+a b c r k ell : ℕ
+P : IncPlan a b r
+Y : Fin r → Fin b → ℂ
+Z : Fin r → Fin c → ℂ
+g : Fin a
+eB : Fin k ↪ Fin b
+eC : Fin ell ↪ Fin c
+p : Fin k
+own : ∀ u ∉ Set.range ⇑eB, ∃ h, Y (incPoint P g h) = Packet.axis u
+fixed :
+  ∀ u ∉ Set.range ⇑eC,
+    (∃ h, Z (incPoint P g h) = Packet.axis u) ∨ ∃ i h, g ∈ P.full i ∧ Z (incPoint P i h) = Packet.axis u
+V : Fin ell → Matrix (Fin k) (Fin b) ℂ
+mark : Fin ell → Fin k → Fin r
+onZ : ∀ (s : Fin ell) (j : Fin k), Z (mark s j) = Packet.axis (eC s)
+diag : ∀ (s : Fin ell), V s p (eB p) = 1
+other : ∀ (s : Fin ell) (i : Fin k), i ≠ p → ∀ (j : Fin k), V s i (eB j) = if j = i then 1 else 0
+actual :
+  ∀ (s : Fin ell) (i : Fin k), Packet.box (Packet.axis g) (V s i) (Z (mark s i)) ∈ (incIdeal P Y Z).mulVecLin.range
+T : Matrix (TensorIndex a b c) ((ArmIndex a b c r ⊕ IncF P) ⊕ IncK P) ℂ := incIdeal P Y Z
+B : Matrix (Fin b) (Fin k) ℂ := incCoordinateQ eB
+C : Matrix (Fin c) (Fin ell) ℂ := incCoordinateQ eC
+v : Fin b → ℂ
+hv : v ᵥ* B = 0
+w : Packet.Coords c
+⊢ Packet.box (Packet.axis g) ((fun u => v ↑u) ᵥ* fun u => Packet.axis ↑u) w ∈ T.mulVecLin.range
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    fun u => Packet.axis ↑u
+  has type
+    { u // u ∉ Set.range ⇑eB } → Packet.Coords b
+  but is expected to have type
+    Matrix { u // u ∉ Set.range ⇑eB } (Fin b) ℂ
+  in the application
+    (fun u => v ↑u) ᵥ* fun u => Packet.axis ↑u
+FAV24IncidenceActualReceiverV2_2039.lean:38:37: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Packet.box ?x ?y (?v ᵥ* ?Z)
+in the target expression
+  Packet.box (Packet.axis g) v ((fun u => w ↑u) ᵥ* fun u => Packet.axis ↑u) ∈ T.mulVecLin.range
+
+a b c r k ell : ℕ
+P : IncPlan a b r
+Y : Fin r → Fin b → ℂ
+Z : Fin r → Fin c → ℂ
+g : Fin a
+eB : Fin k ↪ Fin b
+eC : Fin ell ↪ Fin c
+p : Fin k
+own : ∀ u ∉ Set.range ⇑eB, ∃ h, Y (incPoint P g h) = Packet.axis u
+fixed :
+  ∀ u ∉ Set.range ⇑eC,
+    (∃ h, Z (incPoint P g h) = Packet.axis u) ∨ ∃ i h, g ∈ P.full i ∧ Z (incPoint P i h) = Packet.axis u
+V : Fin ell → Matrix (Fin k) (Fin b) ℂ
+mark : Fin ell → Fin k → Fin r
+onZ : ∀ (s : Fin ell) (j : Fin k), Z (mark s j) = Packet.axis (eC s)
+diag : ∀ (s : Fin ell), V s p (eB p) = 1
+other : ∀ (s : Fin ell) (i : Fin k), i ≠ p → ∀ (j : Fin k), V s i (eB j) = if j = i then 1 else 0
+actual :
+  ∀ (s : Fin ell) (i : Fin k), Packet.box (Packet.axis g) (V s i) (Z (mark s i)) ∈ (incIdeal P Y Z).mulVecLin.range
+T : Matrix (TensorIndex a b c) ((ArmIndex a b c r ⊕ IncF P) ⊕ IncK P) ℂ := incIdeal P Y Z
+B : Matrix (Fin b) (Fin k) ℂ := incCoordinateQ eB
+C : Matrix (Fin c) (Fin ell) ℂ := incCoordinateQ eC
+killY : ∀ (v : Fin b → ℂ), v ᵥ* B = 0 → ∀ (w : Packet.Coords c), Packet.box (Packet.axis g) v w ∈ T.mulVecLin.range
+w : Fin c → ℂ
+hw : w ᵥ* C = 0
+v : Packet.Coords b
+⊢ Packet.box (Packet.axis g) v ((fun u => w ↑u) ᵥ* fun u => Packet.axis ↑u) ∈ T.mulVecLin.range
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    fun u => Packet.axis ↑u
+  has type
+    { u // u ∉ Set.range ⇑eC } → Packet.Coords c
+  but is expected to have type
+    Matrix { u // u ∉ Set.range ⇑eC } (Fin c) ℂ
+  in the application
+    (fun u => w ↑u) ᵥ* fun u => Packet.axis ↑u
+'RectangularH3.FA2039S.incCoordinateReceiver' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

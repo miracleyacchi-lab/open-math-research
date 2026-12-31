@@ -1,0 +1,4 @@
+import FAV24IncidenceActualReceiverV2_2039
+open RectangularH3.FA2039S
+#check @incCoordinateReceiver
+#print axioms incCoordinateReceiver
