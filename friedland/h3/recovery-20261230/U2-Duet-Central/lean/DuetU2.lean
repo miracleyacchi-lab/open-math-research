@@ -52,3 +52,4 @@ import DuetU2.JBound
 import DuetU2.ReceiverQuot
 import DuetU2.GenericReceiver2
 import DuetU2.IntBasis
+import DuetU2.IntBasisPoint
