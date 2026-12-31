@@ -1,0 +1,33 @@
+@incOwnerMarks : {a b r : ℕ} → (P : IncPlan a b r) → (i : Fin a) → Fin (P.M i) ↪ Fin r
+'RectangularH3.FA2039S.incOwnerMarks' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incSubsetMarks : {a b r : ℕ} → (P : IncPlan a b r) → (S : Finset (Fin a)) → (i : ↥S) × Fin (P.M ↑i) ↪ Fin r
+'RectangularH3.FA2039S.incSubsetMarks' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incPlainLocalY : ∀ {a b r k : ℕ} (P : IncPlan a b r) (g : Fin a) (p0 : Fin k),
+  P.M g + k = b →
+    ∀ (O : Finset (Fin a)),
+      (∀ h ∈ O, h ≠ g) →
+        ∀ (color : (h : ↥O) × Fin (P.M ↑h) → Fin k),
+          ∃ Y eB,
+            (∀ u ∉ Set.range ⇑eB, ∃ h, Y (incPoint P g h) = RectangularH3.Packet.axis u) ∧
+              ∀ (x : (h : ↥O) × Fin (P.M ↑h)) (j : Fin k),
+                Y (incPoint P (↑x.fst) x.snd) (eB j) = if color x = j then 1 else 0
+'RectangularH3.FA2039S.incPlainLocalY' depends on axioms: [propext, Classical.choice, Quot.sound]
+fixedMarks_provenance : ∀ (g : Fin 13) (j : Fin (T g)),
+  (∃ h, (fixedMarks g) j = incPoint plan g h) ∨ ∃ i h, g ∈ full i ∧ (fixedMarks g) j = incPoint plan i h
+'RectangularH3.FA2039S.R219Incidence2039.fixedMarks_provenance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ordinary_fixed_apart : ∀ (g : Fin 13) (x : (h : OrdI g) × Fin (m ↑h)) (j : Fin (T g)),
+  (incSubsetMarks plan (ordinary g)) x ≠ (fixedMarks g) j
+'RectangularH3.FA2039S.R219Incidence2039.ordinary_fixed_apart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+special_fixed_apart : ∀ (g i : Fin 13),
+  i ∈ sp g → ∀ (hmark : Fin (m i)) (j : Fin (T g)), (incOwnerMarks plan i) hmark ≠ (fixedMarks g) j
+'RectangularH3.FA2039S.R219Incidence2039.special_fixed_apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+ordinary_special_apart : ∀ (g i : Fin 13),
+  i ∈ sp g →
+    ∀ (x : (h : OrdI g) × Fin (m ↑h)) (j : Fin (m i)), (incSubsetMarks plan (ordinary g)) x ≠ (incOwnerMarks plan i) j
+'RectangularH3.FA2039S.R219Incidence2039.ordinary_special_apart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

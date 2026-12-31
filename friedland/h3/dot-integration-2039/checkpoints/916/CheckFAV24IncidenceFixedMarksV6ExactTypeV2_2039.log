@@ -1,0 +1,5 @@
+fixedMarks_provenance : ∀ (g : Fin 13) (j : Fin (T g)),
+  (∃ h, (fixedMarks g) j = incPoint plan g h) ∨ ∃ i h, g ∈ full i ∧ (fixedMarks g) j = incPoint plan i h
+'RectangularH3.FA2039S.R219Incidence2039.fixedMarks_provenance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

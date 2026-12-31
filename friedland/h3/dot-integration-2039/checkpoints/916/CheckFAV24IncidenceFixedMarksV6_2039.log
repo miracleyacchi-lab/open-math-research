@@ -1,0 +1,28 @@
+CheckFAV24IncidenceFixedMarksV6_2039.lean:3:8: error(lean.unknownIdentifier): Unknown identifier `incOwnerMarks`
+CheckFAV24IncidenceFixedMarksV6_2039.lean:4:14: error(lean.unknownIdentifier): Unknown constant `incOwnerMarks`
+CheckFAV24IncidenceFixedMarksV6_2039.lean:5:8: error(lean.unknownIdentifier): Unknown identifier `incSubsetMarks`
+CheckFAV24IncidenceFixedMarksV6_2039.lean:6:14: error(lean.unknownIdentifier): Unknown constant `incSubsetMarks`
+CheckFAV24IncidenceFixedMarksV6_2039.lean:7:8: error(lean.unknownIdentifier): Unknown identifier `incPlainLocalY`
+CheckFAV24IncidenceFixedMarksV6_2039.lean:8:14: error(lean.unknownIdentifier): Unknown constant `incPlainLocalY`
+fixedMarks_provenance : ∀ (g : Fin 13) (j : Fin (T g)),
+  (∃ h, (fixedMarks g) j = RectangularH3.FA2039S.incPoint plan g h) ∨
+    ∃ i h, g ∈ full i ∧ (fixedMarks g) j = RectangularH3.FA2039S.incPoint plan i h
+'RectangularH3.FA2039S.R219Incidence2039.fixedMarks_provenance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ordinary_fixed_apart : ∀ (g : Fin 13) (x : (h : OrdI g) × Fin (m ↑h)) (j : Fin (T g)),
+  (RectangularH3.FA2039S.incSubsetMarks plan (ordinary g)) x ≠ (fixedMarks g) j
+'RectangularH3.FA2039S.R219Incidence2039.ordinary_fixed_apart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+special_fixed_apart : ∀ (g i : Fin 13),
+  i ∈ sp g →
+    ∀ (hmark : Fin (m i)) (j : Fin (T g)), (RectangularH3.FA2039S.incOwnerMarks plan i) hmark ≠ (fixedMarks g) j
+'RectangularH3.FA2039S.R219Incidence2039.special_fixed_apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+ordinary_special_apart : ∀ (g i : Fin 13),
+  i ∈ sp g →
+    ∀ (x : (h : OrdI g) × Fin (m ↑h)) (j : Fin (m i)),
+      (RectangularH3.FA2039S.incSubsetMarks plan (ordinary g)) x ≠ (RectangularH3.FA2039S.incOwnerMarks plan i) j
+'RectangularH3.FA2039S.R219Incidence2039.ordinary_special_apart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
