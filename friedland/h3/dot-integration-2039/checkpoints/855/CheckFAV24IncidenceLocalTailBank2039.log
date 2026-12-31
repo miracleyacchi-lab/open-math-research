@@ -1,0 +1,21 @@
+@incLocalTailBank_eq : ∀ {a b c r : ℕ} (P : IncPlan a b r) (Y : Fin r → Fin b → ℂ) (Z : Fin r → Fin c → ℂ) (i : Fin a)
+  (j : Fin (P.M i)),
+  incLocalTailBank P Y Z i j =
+    (incLocalA P Y i j).det • incLocalTailD P i j -
+      incLocalC P Z i j * (incLocalA P Y i j).adjugate * incLocalTailV P Y i j
+'RectangularH3.FA2039S.incLocalTailBank_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incLocalTailBank_span : ∀ {a b c r : ℕ} (P : IncPlan a b r) (Y : Fin r → Fin b → ℂ) (Z : Fin r → Fin c → ℂ) (i : Fin a)
+  (j : Fin (P.M i)) (x : IncRows P i → ℂ) (w : Fin (P.d i) → ℂ),
+  (incLocalA P Y i j).det ≠ 0 →
+    (incLocalA P Y i j).mulVec x + (incLocalTailV P Y i j).mulVec w = 0 →
+      (incLocalTailBank P Y Z i j).mulVec ((incLocalA P Y i j).det⁻¹ • w) =
+        (incLocalC P Z i j).mulVec x + (incLocalTailD P i j).mulVec w
+'RectangularH3.FA2039S.incLocalTailBank_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incLocalSpecialBank_read : ∀ {a b c r : ℕ} (P : IncPlan a b r) (Y : Fin r → Fin b → ℂ) (Z : Fin r → Fin c → ℂ)
+  (i : Fin a) (j : Fin (P.M i)) (t : RectangularH3.TensorIndex a b c) (h : Fin (P.d i)),
+  (incPerturb P Y Z * incLocalTailBank P Y Z i j) t h = incSpecialCols P Y Z t ⟨i, ⟨j, h⟩⟩
+'RectangularH3.FA2039S.incLocalSpecialBank_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incLocalSpecialCombination_mem : ∀ {a b c r : ℕ} (P : IncPlan a b r) (Y : Fin r → Fin b → ℂ) (Z : Fin r → Fin c → ℂ)
+  (i : Fin a) (j : Fin (P.M i)) (w : Fin (P.d i) → ℂ),
+  (incPerturb P Y Z).mulVec ((incLocalTailBank P Y Z i j).mulVec w) ∈ (incIdeal P Y Z).mulVecLin.range
+'RectangularH3.FA2039S.incLocalSpecialCombination_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
