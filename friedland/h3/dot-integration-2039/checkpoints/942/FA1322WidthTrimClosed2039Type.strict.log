@@ -1,0 +1,10 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4000 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o FA1322WidthTrimClosed2039Type.olean FA1322WidthTrimClosed2039Type.lean
+FA1322WidthClosedFinal2039 : Box193 (AtWidth2039 PostDPFA2039 13 22)
+'RectangularH3.DotFiniteNarrow2039.FA1322WidthClosedFinal2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+finite1275_postDP_row125_width1322_trim2039 : finite1275 ↔ Box193 PostDPFAMinus13222039 ∧ Box193 PostDPFBMinusRow1252039
+'RectangularH3.DotFiniteNarrow2039.finite1275_postDP_row125_width1322_trim2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+monitored_exit=0 elapsed_s=6.629 peak_rss_kib=3604724 proc_sample_kib=3591056 rusage_peak_kib=3604724 user_s=3.509 system_s=2.944
