@@ -1,0 +1,104 @@
+import FAOldGuideBy89BatchBV1_2039
+open RectangularH3 RectangularH3.Backwards107 RectangularH3.Backwards107.YearEnd
+open RectangularH3.Reduction980 RectangularH3.DotFiniteCoverage2039
+open RectangularH3.DotFiniteNarrow2039
+example : Box193 (AtWidth2039 PostDPFA2039 13 54) := RectangularH3.DotFiniteNarrow2039.FAOldGuideW13_542039.width2039
+noncomputable example : WidthBoxProof2039 PostDPFA2039 := RectangularH3.DotFiniteNarrow2039.FAOldGuideW13_542039.widthRecord2039
+#check @RectangularH3.DotFiniteNarrow2039.FAOldGuideW13_542039.bandCheck0_true2039
+#check @RectangularH3.DotFiniteNarrow2039.FAOldGuideW13_542039.bandProof0_2039
+#check @RectangularH3.DotFiniteNarrow2039.FAOldGuideW13_542039.bandCheck1_true2039
+#check @RectangularH3.DotFiniteNarrow2039.FAOldGuideW13_542039.bandProof1_2039
+#check @RectangularH3.DotFiniteNarrow2039.FAOldGuideW13_542039.bandCheck2_true2039
+#check @RectangularH3.DotFiniteNarrow2039.FAOldGuideW13_542039.bandProof2_2039
+#check @RectangularH3.DotFiniteNarrow2039.FAOldGuideW13_542039.bands2039
+#check @RectangularH3.DotFiniteNarrow2039.FAOldGuideW13_542039.width2039
+#check @RectangularH3.DotFiniteNarrow2039.FAOldGuideW13_542039.widthRecord2039
+example : Box193 (AtWidth2039 PostDPFA2039 14 44) := RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_442039.width2039
+noncomputable example : WidthBoxProof2039 PostDPFA2039 := RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_442039.widthRecord2039
+#check @RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_442039.bandCheck0_true2039
+#check @RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_442039.bandProof0_2039
+#check @RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_442039.bandCheck1_true2039
+#check @RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_442039.bandProof1_2039
+#check @RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_442039.bandCheck2_true2039
+#check @RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_442039.bandProof2_2039
+#check @RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_442039.bands2039
+#check @RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_442039.width2039
+#check @RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_442039.widthRecord2039
+example : Box193 (AtWidth2039 PostDPFA2039 14 46) := RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_462039.width2039
+noncomputable example : WidthBoxProof2039 PostDPFA2039 := RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_462039.widthRecord2039
+#check @RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_462039.bandCheck0_true2039
+#check @RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_462039.bandProof0_2039
+#check @RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_462039.bandCheck1_true2039
+#check @RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_462039.bandProof1_2039
+#check @RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_462039.bandCheck2_true2039
+#check @RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_462039.bandProof2_2039
+#check @RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_462039.bands2039
+#check @RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_462039.width2039
+#check @RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_462039.widthRecord2039
+example : Box193 (AtWidth2039 PostDPFA2039 14 47) := RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_472039.width2039
+noncomputable example : WidthBoxProof2039 PostDPFA2039 := RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_472039.widthRecord2039
+#check @RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_472039.bandCheck0_true2039
+#check @RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_472039.bandProof0_2039
+#check @RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_472039.bandCheck1_true2039
+#check @RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_472039.bandProof1_2039
+#check @RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_472039.bandCheck2_true2039
+#check @RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_472039.bandProof2_2039
+#check @RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_472039.bands2039
+#check @RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_472039.width2039
+#check @RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_472039.widthRecord2039
+example : Box193 (AtWidth2039 PostDPFA2039 14 49) := RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_492039.width2039
+noncomputable example : WidthBoxProof2039 PostDPFA2039 := RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_492039.widthRecord2039
+#check @RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_492039.bandCheck0_true2039
+#check @RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_492039.bandProof0_2039
+#check @RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_492039.bandCheck1_true2039
+#check @RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_492039.bandProof1_2039
+#check @RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_492039.bandCheck2_true2039
+#check @RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_492039.bandProof2_2039
+#check @RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_492039.bands2039
+#check @RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_492039.width2039
+#check @RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_492039.widthRecord2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FAOldGuideW13_542039.bandCheck0_true2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FAOldGuideW13_542039.bandProof0_2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FAOldGuideW13_542039.bandCheck1_true2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FAOldGuideW13_542039.bandProof1_2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FAOldGuideW13_542039.bandCheck2_true2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FAOldGuideW13_542039.bandProof2_2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FAOldGuideW13_542039.bands2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FAOldGuideW13_542039.width2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FAOldGuideW13_542039.widthRecord2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_442039.bandCheck0_true2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_442039.bandProof0_2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_442039.bandCheck1_true2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_442039.bandProof1_2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_442039.bandCheck2_true2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_442039.bandProof2_2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_442039.bands2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_442039.width2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_442039.widthRecord2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_462039.bandCheck0_true2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_462039.bandProof0_2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_462039.bandCheck1_true2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_462039.bandProof1_2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_462039.bandCheck2_true2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_462039.bandProof2_2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_462039.bands2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_462039.width2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_462039.widthRecord2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_472039.bandCheck0_true2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_472039.bandProof0_2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_472039.bandCheck1_true2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_472039.bandProof1_2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_472039.bandCheck2_true2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_472039.bandProof2_2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_472039.bands2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_472039.width2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_472039.widthRecord2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_492039.bandCheck0_true2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_492039.bandProof0_2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_492039.bandCheck1_true2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_492039.bandProof1_2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_492039.bandCheck2_true2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_492039.bandProof2_2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_492039.bands2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_492039.width2039
+#print axioms RectangularH3.DotFiniteNarrow2039.FAOldGuideW14_492039.widthRecord2039
