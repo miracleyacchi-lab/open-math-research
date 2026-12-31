@@ -1,0 +1,5 @@
+import SelectedActualFBV3SupplyStage0022039
+#check @RectangularH3.Bank29.ratios
+#print axioms RectangularH3.Bank29.ratios
+#check @RectangularH3.PaperPencil.wide814_original_rows_kill_each_phi1054
+#print axioms RectangularH3.PaperPencil.wide814_original_rows_kill_each_phi1054
