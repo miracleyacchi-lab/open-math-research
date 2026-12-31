@@ -120,3 +120,8 @@ small 系統
   claudeU2Closed_ofMin (hC : CentralMinV24) (hR : RestObligation) : secondPort1113 (after1267 S)
   RectangularH3.ClaudeU2.corr_small / large811：b≥501・a=8〜11 の残余も CentralMin に入る（ready1241／Corr715 を解析的に示し、middleZ の否定を使用）
   claudeU2Closed_ofMin2 (hC : CentralMinV24) (hR : RestObligation2)：残る義務は、5≤a≤11 かつ b≥501 を除いた部分
+  stage14（作業記録）：新しい定理はありません。
+    - 1241版（a≥9・b≥25000）は after1267 の連鎖に定義として反映済みです。
+    - a≥12 の残余は、第24版 定理7.12（二）→（一）→ 定理7.6（b≤2a）の範囲に絞られました。
+    - 定理7.6 と系7.5 は、まだ Lean 化されていません。
+    - 正確な残余評価器 tools/Eval3.lean（探索専用）を追加しました。

@@ -1,0 +1,3062 @@
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+[timeout]
+ROW 100 100 9054: Probe.TV.u steps=67430
+  ?? RectangularH3.Strict 100 100 9054
+  ?? ∃ k n B,
+  k = 3 + n ∧
+    k + B = 100 ∧
+      3 + 2 * n < 100 ∧
+        k ≤ B / 3 ∧
+          (100 - 1) * k ≤ (100 - (3 + 2 * n)) * (B / 3) ∧
+            2 * B ≤ RectangularH3.deficit 100 100 9054 ∧
+              RectangularH3.deficit 100 100 9054 ≤ 3 * B ∧
+                2 * k + RectangularH3.deficit 100 100 9054 < 2 * RectangularH3.L 100 100 ∧
+                  RectangularH3.L 100 100 < RectangularH3.deficit 100 100 9054 ∧
+                    RectangularH3.deficit 100 100 9054 ≤ 2 * RectangularH3.L 100 100 ∧
+                      RectangularH3.deficit 100 100 9054 < 9054 ∧
+                        have Lq := ↑(RectangularH3.L 100 100);
+                        have f := ↑(RectangularH3.deficit 100 100 9054 - RectangularH3.L 100 100);
+                        (1 + f / Lq) * (1 / (1 - Lq / ↑9054) + f / Lq) ≤ ↑k * (f / Lq)
+  ?? ∃ u q v t,
+  RectangularH3.expected 100 100 9054 = u + (t - q) + v * t ∧
+    9054 = u + 1 + v ∧
+      6 ≤ t ∧
+        1 ≤ q ∧
+          q ≤ t - 2 ∧
+            (RectangularH3.L 100 100 - t + 1) / 2 ≤ v ∧
+              2 * t + 1 ≤ 100 ∧
+                100 ≤ 100 ∧
+                  t ≤ RectangularH3.expected 100 100 9054 ∧
+                    RectangularH3.L 100 100 + 2 = 100 + 100 ∧
+                      4 * t ≤ RectangularH3.L 100 100 ∧
+                        RectangularH3.expected 100 100 9054 + t * (RectangularH3.L 100 100 - t + 1) = 100 * 100 ∧
+                          100 * 100 * 9054 ≤ RectangularH3.expected 100 100 9054 * (RectangularH3.L 100 100 + 9054) ∧
+                            (t - 1) * (RectangularH3.L 100 100 - t) % 2 = 0
+  ?? ∃ u q v t,
+  RectangularH3.expected 100 100 9054 = u + (t - q) + v * t ∧
+    9054 = u + 1 + v ∧
+      6 ≤ t ∧
+        1 ≤ q ∧
+          q ≤ t - 2 ∧
+            (RectangularH3.L 100 100 - t + 1) / 2 ≤ v ∧
+              2 * t + 1 ≤ 100 ∧
+                100 ≤ 100 ∧
+                  t ≤ RectangularH3.expected 100 100 9054 ∧
+                    RectangularH3.L 100 100 + 2 = 100 + 100 ∧
+                      4 * t ≤ RectangularH3.L 100 100 ∧
+                        RectangularH3.expected 100 100 9054 + t * (RectangularH3.L 100 100 - t + 1) = 100 * 100 ∧
+                          100 * 100 * 9054 ≤ RectangularH3.expected 100 100 9054 * (RectangularH3.L 100 100 + 9054) ∧
+                            (t - 1) * (RectangularH3.L 100 100 - t) % 2 = 1 ∧ u % 2 = 0 ∧ 2 ≤ u / 2
+  ?? ∃ u q v t,
+  RectangularH3.expected 100 100 9054 = u + (t - q) + (v + 1) * t ∧
+    9054 = u + 1 + (v + 1) ∧
+      6 ≤ t ∧
+        1 ≤ q ∧
+          q ≤ t - 2 ∧
+            (RectangularH3.L 100 100 - t + 1) / 2 ≤ v + 1 ∧
+              2 * t + 1 ≤ 100 ∧
+                100 ≤ 100 ∧
+                  100 < 9054 ∧
+                    t ≤ RectangularH3.expected 100 100 9054 ∧
+                      RectangularH3.L 100 100 + 2 = 100 + 100 ∧
+                        4 * t ≤ RectangularH3.L 100 100 ∧
+                          RectangularH3.expected 100 100 9054 + t * (RectangularH3.L 100 100 - t + 1) = 100 * 100 ∧
+                            100 * 100 * 9054 ≤ RectangularH3.expected 100 100 9054 * (RectangularH3.L 100 100 + 9054) ∧
+                              (t - 1) * (RectangularH3.L 100 100 - t) % 2 = 1 ∧ u % 2 = 1
+  ?? ∃ n m0 m1 q0 q1,
+  100 = n * 2 ∧
+    RectangularH3.EarlyTransport46.EvenPureQuota1858 n 100 9054 (RectangularH3.expected 100 100 9054) m0 m1 q0 q1
+  ?? Nonempty (RectangularH3.EarlyTransport46.PureNumericRoster1858 100 100 9054 (RectangularH3.expected 100 100 9054))
+  ?? ∃ m,
+  7 ≤ 100 ∧ 5 ≤ m ∧ 100 = 2 * m ∧ 9054 = 2 * m + 100 - 1 ∧ RectangularH3.expected 100 100 9054 = 100 * m + (100 + 3) / 4
+  ?? ∃ m, 7 ≤ 100 ∧ 7 ≤ m ∧ 100 = 2 * m ∧ 9054 = 2 * m + 100 ∧ RectangularH3.expected 100 100 9054 = 100 * m + (100 + 1) / 2
+  ?? ∃ h m,
+  2 ≤ h ∧
+    2 * h + 1 ≤ m ∧
+      m ≤ 2 * h * h + 2 * h ∧ (h - 1) * (8 * h - 1) < 5 * m ∧ 100 = 4 * h + 1 ∧ 100 = 2 * m ∧ 9054 = 2 * m + 4 * h
+  ?? ∃ h e m,
+  2 ≤ h ∧
+    1 ≤ e ∧
+      e ≤ 3 ∧
+        h + 1 ≤ m ∧
+          (h * 4 + e) * (2 * (h * 4 + e) - 3) < (4 - e) * (4 * m + 2 * (h * 4 + e) - 1) ∧
+            100 = h * 4 + e ∧ 100 = 2 * m + 1 ∧ 9054 = 2 * m + (h * 4 + e)
+  ?? ∃ h m, 2 ≤ h ∧ h + 1 ≤ m ∧ (h - 1) * (8 * h - 1) < 4 * m + 2 * h ∧ 100 = h * 4 ∧ 100 = 2 * m + 1 ∧ 9054 = 2 * m + h * 4
+  ?? ∃ h m,
+  2 ≤ h ∧
+    2 * h + 1 ≤ m ∧
+      m ≤ h * h + h ∧ (h - 1) * (8 * h + 1) < 6 * m ∧ 100 = 4 * h + 2 ∧ 100 = 2 * m ∧ 9054 = 2 * m + 4 * h + 1
+  ?? ∃ h m, 2 ≤ h ∧ 7 ≤ m ∧ 100 = 2 * h ∧ 100 = 2 * m ∧ 9054 = 2 * m + 2 * h ∧ (2 * h - 1) * (2 * h - 2) < 4 * m
+  ?? ∃ h m, 3 ≤ h ∧ m + 1 = h * (h - 1) ∧ 100 = 2 * h + 1 ∧ 100 = 2 * m + 1 ∧ 9054 = 2 * m + 2 * h
+  ?? ∃ M, RectangularH3.EarlyTransport46.CyclicShiftNativeGate0338 100 100 9054 (RectangularH3.expected 100 100 9054) M
+  ?? ∃ M ρ,
+  ∑ i, M i = RectangularH3.expected 100 100 9054 ∧
+    (∀ (i : Fin 100), i ≠ ρ i ∧ (finRotate 100) i ≠ ρ i) ∧
+      (∀ (i : Fin 100), RectangularH3.Backwards107.activeWidth0338 M 100 i + 1 ≤ M i) ∧
+        (∀ (g : Fin 100), M g ≤ 100) ∧
+          (∀ (g : Fin 100), M g + M ((Equiv.symm (finRotate 100)) g) < 9054) ∧
+            (∀ (g : Fin 100), 100 ≤ M g + M ((Equiv.symm (finRotate 100)) g)) ∧
+              (∀ (g : Fin 100),
+                  2 * RectangularH3.Backwards107.activeWidth0338 M 100 (ρ.symm g) + 1 ≤
+                    9054 - (M g + M ((Equiv.symm (finRotate 100)) g))) ∧
+                (∀ (g : Fin 100),
+                    have i := ρ.symm g;
+                    have t := 9054 - (M g + M ((Equiv.symm (finRotate 100)) g));
+                    (RectangularH3.Backwards107.activeWidth0338 M 100 i + 1) * ((M i + t - 1) / t) ≤ 100 - M g) ∧
+                  ∀ (g : Fin 100),
+                    have i := ρ.symm g;
+                    have t := 9054 - (M g + M ((Equiv.symm (finRotate 100)) g));
+                    ↑((100 - M g) * t) -
+                        ↑(RectangularH3.expected 100 100 9054 - M g - M ((Equiv.symm (finRotate 100)) g)) ≤
+                      ↑(RectangularH3.Backwards107.activeWidth0338 M 100 i * M i)
+  ?? ∃ M n d A, RectangularH3.Backwards107.GroupedBudget0411 100 9054 (RectangularH3.expected 100 100 9054) M d A
+  ?? ∃ t,
+  6 ≤ t ∧
+    2 * t + 1 ≤ 100 ∧
+      RectangularH3.deficit 100 100 9054 = t * (RectangularH3.L 100 100 - t + 1) ∧
+        (RectangularH3.expected 100 100 9054 - 9054) % (t - 1) = 0
+  ?? ∃ m p t,
+  7 ≤ 100 ∧
+    p ≤ 1 ∧ 6 ≤ t ∧ 100 = 2 * m + p ∧ 9054 = 100 + 100 - 2 + t ∧ 100 * t * (2 * 100 - 4 + t) + 4 * (100 * 100) ≤ m
+  ?? ∃ m p t,
+  7 ≤ 100 ∧
+    p ≤ 1 ∧
+      6 ≤ t ∧
+        100 = 2 * m + p ∧
+          9054 = 100 + 100 - 2 + t ∧
+            4 * ((100 + t) * (100 + t)) ≤ m ∧
+              RectangularH3.expected 100 100 9054 = 100 * m + (100 * (2 * p + t) + 3) / 4
+  ?? ∃ m s k p,
+  3 ≤ k ∧
+    2 ≤ s ∧
+      2 ≤ p ∧
+        p < k ∧
+          k + p + 2 ≤ m ∧
+            p * s ≤ m ∧
+              k * m + p ≤ 100 ∧
+                RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + k * s ∧
+                  s * (k * m + p) ≤ RectangularH3.L 100 100 + k * s ∧
+                    k * RectangularH3.expected 100 100 9054 ≤ (k * m + p) * (RectangularH3.expected 100 100 9054 - 9054)
+  ?? ∃ m k p S,
+  0 < k ∧
+    0 < p ∧
+      p < k ∧
+        2 * k + 1 ≤ 16 ∧
+          k + p + 3 ≤ m ∧
+            S ≤ m ∧
+              16 * p ≤ k * S ∧
+                16 + 1 ≤ 100 ∧
+                  k * m + p ≤ 100 ∧
+                    RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + 16 ∧
+                      16 * m + S ≤ RectangularH3.L 100 100 + 16 ∧
+                        k * RectangularH3.expected 100 100 9054 ≤
+                          (k * m + p) * (RectangularH3.expected 100 100 9054 - 9054)
+  ?? ∃ m k p,
+  0 < k ∧
+    0 < 16 ∧
+      16 + 1 ≤ 100 ∧
+        RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + 16 ∧
+          k * RectangularH3.expected 100 100 9054 ≤ (k * m + p) * (RectangularH3.expected 100 100 9054 - 9054) ∧
+            RectangularH3.AxisGraph.twoSlotClassGate2135 100 100 16 (k * m + p) k ∧
+              have j := (RectangularH3.expected 100 100 9054 - 9054) % k;
+              j = 0 ∨ RectangularH3.AxisGraph.twoSlotClassGate2135 100 100 16 (j * m + p * j / k) j
+  ?? ∃ q s k T U,
+  3 ≤ 16 ∧
+    16 + 1 ≤ 100 ∧
+      RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + 16 ∧
+        q * k + s + 9054 = RectangularH3.expected 100 100 9054 ∧
+          RectangularH3.expected 100 100 9054 ≤ q * T + s * U ∧
+            3 ≤ U ∧ 16 * (U - 1) ≤ RectangularH3.L 100 100 ∧ RectangularH3.AxisGraph.twoSlotClassGate2135 100 100 16 T k
+  ?? ∃ q w j,
+  16 + 1 ≤ 100 ∧
+    RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + 16 ∧
+      RectangularH3.expected 100 100 9054 ≤ ∑ i, w i ∧
+        ∑ i, j i + 9054 = RectangularH3.expected 100 100 9054 ∧
+          ∀ (i : Fin q), RectangularH3.AxisGraph.canonicalEmptySlot2135 100 100 16 (w i) (j i)
+  ?? <big (some Exists) depth=72>
+  ?? <big (some Exists) depth=72>
+  ?? ∃ M G,
+  have N := finRotate 100;
+  have d := fun i => M i + M (N i) - 100;
+  have t := fun g => 9054 - (M g + M ((Equiv.symm N) g));
+  ∑ i, M i = RectangularH3.expected 100 100 9054 ∧
+    (∀ (i : Fin 100), i ≠ G i ∧ N i ≠ G i) ∧
+      (∀ (i : Fin 100), d i + 1 ≤ M i) ∧
+        (∀ (g : Fin 100), M g ≤ 100) ∧
+          (∀ (g : Fin 100), M g + M ((Equiv.symm N) g) < 9054) ∧
+            (∀ (g : Fin 100), 100 ≤ M g + M ((Equiv.symm N) g)) ∧
+              (∀ (g : Fin 100),
+                  have i := G.symm g;
+                  M i ≤ M i / (d i + 1) * t g) ∧
+                (∀ (g : Fin 100),
+                    have i := G.symm g;
+                    (d i + 1) * ((M i + t g - 1) / t g) ≤ 100 - M g) ∧
+                  ∀ (g : Fin 100),
+                    have i := G.symm g;
+                    ↑((100 - M g) * t g) - ↑(RectangularH3.expected 100 100 9054 - M g - M ((Equiv.symm N) g)) ≤
+                      ↑(d i * M i)
+  ?? ∃ M n d A,
+  have N := finRotate 100;
+  have e := fun g => 9054 - (M g + M ((Equiv.symm N) g));
+  have Q := RectangularH3.Backwards107.groupedQuota0411 d A;
+  ∑ i, M i = RectangularH3.expected 100 100 9054 ∧
+    (∀ (i : Fin 100), ∑ g, A i g = M i) ∧
+      (∀ (i g : Fin 100), A i g = 0 ∨ ↑(d i) + 1 ≤ A i g) ∧
+        (∀ (i g : Fin 100), 0 < A i g → i ≠ g ∧ N i ≠ g) ∧
+          (∀ (g : Fin 100), M g ≤ 100) ∧
+            (∀ (g : Fin 100), M g + M ((Equiv.symm N) g) < 9054) ∧
+              (∀ (g : Fin 100), 100 ≤ M g + M ((Equiv.symm N) g)) ∧
+                (∀ (i : Fin 100), 100 - M (N i) + ↑(d i) = M i) ∧
+                  (∀ (i g : Fin 100), A i g ≤ A i g / (↑(d i) + 1) * e g) ∧
+                    (∀ (g : Fin 100), ∑ j, (↑j + 1) * ((Q j g + e g - 1) / e g) ≤ 100 - M g) ∧
+                      ∀ (g : Fin 100),
+                        ↑((100 - M g) * e g) - ↑(RectangularH3.expected 100 100 9054 - M g - M ((Equiv.symm N) g)) ≤
+                          ↑(∑ j, ↑j * Q j g)
+  ?? ∃ k m p prime,
+  0 < k ∧
+    Nat.Prime prime ∧
+      9054 ≤ RectangularH3.expected 100 100 9054 ∧
+        k * RectangularH3.expected 100 100 9054 ≤ (k * m + p) * (RectangularH3.expected 100 100 9054 - 9054) ∧
+          ∃ e G x y,
+            RectangularH3.Gale.M2FloorSupport2135 k m p G ∧
+              RectangularH3.Gale.RawFieldDirect2135 (⇑e) (fun i t => ↑(G i t)) (fun u i => ↑(x u i)) fun u j => ↑(y u j)
+  ?? ∃ k u,
+  0 < k ∧
+    k ≤ 100 ∧
+      k ≤ 100 ∧
+        100 ≤ RectangularH3.expected 100 100 9054 ∧
+          100 ≤ RectangularH3.expected 100 100 9054 ∧
+            RectangularH3.expected 100 100 9054 ≤ 100 * 100 ∧
+              9054 ≤ RectangularH3.expected 100 100 9054 ∧
+                0 < 100 * 100 - RectangularH3.expected 100 100 9054 ∧
+                  100 * 100 - RectangularH3.expected 100 100 9054 ≤ k * (100 - k) ∧
+                    (k - 1) * (100 - k) ≤ 100 * 100 - RectangularH3.expected 100 100 9054 ∧
+                      (k + u) * k ≤ 100 - k ∧
+                        k * (k - 1) ≤ (100 - k) * u ∧
+                          ∀ (p w : ℕ),
+                            p ≤ 100 * 100 - RectangularH3.expected 100 100 9054 →
+                              w ≤ p →
+                                p ≤ 9054 →
+                                  have z := 100 * 100 - RectangularH3.expected 100 100 9054 - p;
+                                  have g := p - w;
+                                  have d :=
+                                    1 + (RectangularH3.expected 100 100 9054 - 9054) * p -
+                                      RectangularH3.expected 100 100 9054 * g;
+                                  have B := 100 - k;
+                                  have X := 100 - k;
+                                  have s := k - 1;
+                                  d ≤ p * z →
+                                    d + k * (B + X + s) * g ≤ p * z + k * w * g →
+                                      (∀ (m : ℕ),
+                                          s + (100 - 1) ≤ w →
+                                            m ≤ B → m + w = B + X + (s + s) → d + k * m * p ≤ p * z + k * w * m) →
+                                        False
+  ?? ∃ j, RectangularH3.Bank29.Accept48 100 100 9054 j
+  ?? ∃ j d x p X Y u v s t,
+  RectangularH3.Bank29.Fan49.accepts 100 99 9054 (RectangularH3.expected 100 100 9054) j d x p X Y u v s t
+  ?? ∃ j, RectangularH3.Bank29.Accept31 100 100 9054 j
+  ?? ∃ k s,
+  7 ≤ 100 ∧
+    k < 100 ∧
+      RectangularH3.Endpoint47.Test 100 100 9054 (RectangularH3.expected 100 100 9054) k s ∧
+        RectangularH3.Bank29.Feasible 100 100 (RectangularH3.deficit 100 100 9054) (k - 1)
+  ?? 7 * RectangularH3.V24Central.cap28 100 100 9054 + 4 ≤ RectangularH3.expected 100 100 9054 / 100
+  ?? 3 * RectangularH3.V24Central.cap28 100 100 9054 + 1 ≤ 9054 - 100
+  ?? RectangularH3.expected 100 100 9054 - 100 - (2 * RectangularH3.expected 100 100 9054 / 100 - 100) ≤
+  (100 - (RectangularH3.expected 100 100 9054 / 100 + 1)) * (9054 - 100 - RectangularH3.V24Central.cap28 100 100 9054)
+  ?? ∀ (i : Fin 100),
+  RectangularH3.expected 100 100 9054 - 100 -
+      RectangularH3.EarlyTransport46.thirdDegree100 100 100 (RectangularH3.expected 100 100 9054) i ≤
+    (100 -
+        RectangularH3.EarlyTransport46.balancedOwner100 100 (RectangularH3.expected 100 100 9054) ((finRotate 100) i)) *
+      (9054 - 100 - RectangularH3.EarlyTransport46.thirdDegree100 100 100 (RectangularH3.expected 100 100 9054) i)
+  ?? 4 * (RectangularH3.expected 100 100 9054 / 100 + 1) +
+      (9054 - 100 - (2 * RectangularH3.expected 100 100 9054 / 100 - 100) - 1) *
+        RectangularH3.V24Central.cap28 100 100 9054 +
+    ((RectangularH3.expected 100 100 9054 * (RectangularH3.L 100 100 + 9054) - 100 * 100 * 9054) / 100 + 1) ≤
+  RectangularH3.expected 100 100 9054 - 100 - RectangularH3.V24Central.cap28 100 100 9054
+  ?? ∃ j d x p X Y u v s t,
+  RectangularH3.Bank29.Fan49.acceptsPartial 100 99 9054 (RectangularH3.expected 100 100 9054) j d x p X Y u v s t
+  ?? List.instMembership.1 RectangularH3.Reduced40.cases49F (100, 100, 9054)
+  ?? ∃ j d x p X Y u v s t W Nw,
+  RectangularH3.Bank29.Fan49.cert51 100 99 9054 (RectangularH3.expected 100 100 9054) j d x p X Y u v s t W Nw
+  ?? ∃ j d x p X Y u v s t W Nw,
+  RectangularH3.Bank29.Fan49.cert52 100 99 9054 (RectangularH3.expected 100 100 9054) j d x p X Y u v s t W Nw
+  ?? ∃ j x W Nw,
+  100 = 99 + 1 ∧ RectangularH3.Bank29.Fan49.bandTest55 100 99 9054 (RectangularH3.expected 100 100 9054) j x W Nw
+  ?? ∃ j d x p X Y u v s t W Nw,
+  100 = 99 + 1 ∧
+    RectangularH3.Bank29.Fan49.cert55 100 99 9054 (RectangularH3.expected 100 100 9054) j d x p X Y u v s t W Nw
+  ?? 1 ≤
+  RectangularH3.Flow66.quota 100 9054 (RectangularH3.expected 100 100 9054) (RectangularH3.expected 100 100 9054 / 9054)
+    1
+  ?? RectangularH3.Flow66.quota 100 9054 (RectangularH3.expected 100 100 9054) (RectangularH3.expected 100 100 9054 / 9054)
+    1 ≤
+  RectangularH3.expected 100 100 9054 / 9054
+  ?? 2 * (RectangularH3.expected 100 100 9054 / 9054 + 1) +
+    RectangularH3.Flow66.quota 100 9054 (RectangularH3.expected 100 100 9054)
+      (RectangularH3.expected 100 100 9054 / 9054) 1 ≤
+  100
+  ?? 2 * RectangularH3.expected 100 100 9054 +
+    9054 *
+      (1 +
+        RectangularH3.Flow66.quota 100 9054 (RectangularH3.expected 100 100 9054)
+          (RectangularH3.expected 100 100 9054 / 9054) 1) ≤
+  9054 * (100 + 1)
+  ?? 2 *
+    (H3Flow66.scale (RectangularH3.L 100 100) (100 * 100 - RectangularH3.expected 100 100 9054)
+        (RectangularH3.expected 100 100 9054 / 9054) -
+      1) ≤
+  RectangularH3.Flow66.quota 100 9054 (RectangularH3.expected 100 100 9054) (RectangularH3.expected 100 100 9054 / 9054)
+      1 *
+    (RectangularH3.Flow66.quota 100 9054 (RectangularH3.expected 100 100 9054)
+        (RectangularH3.expected 100 100 9054 / 9054) 1 -
+      1)
+  ?? 1 ≤
+  RectangularH3.Flow66.quota 100 9054 (RectangularH3.expected 100 100 9054) (RectangularH3.expected 100 100 9054 / 9054)
+    2
+  ?? RectangularH3.Flow66.quota 100 9054 (RectangularH3.expected 100 100 9054) (RectangularH3.expected 100 100 9054 / 9054)
+    2 ≤
+  RectangularH3.expected 100 100 9054 / 9054
+  ?? 2 * (RectangularH3.expected 100 100 9054 / 9054 + 2) +
+    RectangularH3.Flow66.quota 100 9054 (RectangularH3.expected 100 100 9054)
+      (RectangularH3.expected 100 100 9054 / 9054) 2 ≤
+  100
+  ?? 2 * RectangularH3.expected 100 100 9054 +
+    9054 *
+      (2 +
+        RectangularH3.Flow66.quota 100 9054 (RectangularH3.expected 100 100 9054)
+          (RectangularH3.expected 100 100 9054 / 9054) 2) ≤
+  9054 * (100 + 1)
+  ?? 2 * RectangularH3.L 100 100 ≤
+  RectangularH3.Flow66.quota 100 9054 (RectangularH3.expected 100 100 9054) (RectangularH3.expected 100 100 9054 / 9054)
+      2 *
+    (RectangularH3.Flow66.quota 100 9054 (RectangularH3.expected 100 100 9054)
+        (RectangularH3.expected 100 100 9054 / 9054) 2 -
+      1)
+  ?? 1 ≤
+  RectangularH3.Flow66.quota 100 9054 (RectangularH3.expected 100 100 9054)
+    (RectangularH3.expected 100 100 9054 / 9054 - 1) 2
+  ?? RectangularH3.Flow66.quota 100 9054 (RectangularH3.expected 100 100 9054)
+    (RectangularH3.expected 100 100 9054 / 9054 - 1) 2 ≤
+  RectangularH3.expected 100 100 9054 / 9054 - 1
+  ?? 2 * (RectangularH3.expected 100 100 9054 / 9054 - 1 + 2) +
+    RectangularH3.Flow66.quota 100 9054 (RectangularH3.expected 100 100 9054)
+      (RectangularH3.expected 100 100 9054 / 9054 - 1) 2 ≤
+  100
+  ?? 2 * RectangularH3.expected 100 100 9054 +
+    9054 *
+      (2 +
+        RectangularH3.Flow66.quota 100 9054 (RectangularH3.expected 100 100 9054)
+          (RectangularH3.expected 100 100 9054 / 9054 - 1) 2) ≤
+  9054 * (100 + 1)
+  ?? 2 * RectangularH3.L 100 100 ≤
+  RectangularH3.Flow66.quota 100 9054 (RectangularH3.expected 100 100 9054)
+      (RectangularH3.expected 100 100 9054 / 9054 - 1) 2 *
+    (RectangularH3.Flow66.quota 100 9054 (RectangularH3.expected 100 100 9054)
+        (RectangularH3.expected 100 100 9054 / 9054 - 1) 2 -
+      1)
+  ?? 1 ≤
+  RectangularH3.Flow66.quota 100 9054 (RectangularH3.expected 100 100 9054) (RectangularH3.expected 100 100 9054 / 9054)
+    2
+  ?? RectangularH3.Flow66.quota 100 9054 (RectangularH3.expected 100 100 9054) (RectangularH3.expected 100 100 9054 / 9054)
+    2 ≤
+  RectangularH3.expected 100 100 9054 / 9054
+  ?? 2 * (RectangularH3.expected 100 100 9054 / 9054 + 2) +
+    RectangularH3.Flow66.quota 100 9054 (RectangularH3.expected 100 100 9054)
+      (RectangularH3.expected 100 100 9054 / 9054) 2 ≤
+  100
+  ?? 2 * RectangularH3.expected 100 100 9054 +
+    9054 *
+      (2 +
+        RectangularH3.Flow66.quota 100 9054 (RectangularH3.expected 100 100 9054)
+          (RectangularH3.expected 100 100 9054 / 9054) 2) ≤
+  9054 * (100 + 1)
+  ?? 1 ≤
+  RectangularH3.Flow66.quota 100 9054 (RectangularH3.expected 100 100 9054)
+    (RectangularH3.expected 100 100 9054 / 9054 - 1) 2
+  ?? RectangularH3.Flow66.quota 100 9054 (RectangularH3.expected 100 100 9054)
+    (RectangularH3.expected 100 100 9054 / 9054 - 1) 2 ≤
+  RectangularH3.expected 100 100 9054 / 9054 - 1
+  ?? 2 * (RectangularH3.expected 100 100 9054 / 9054 - 1 + 2) +
+    RectangularH3.Flow66.quota 100 9054 (RectangularH3.expected 100 100 9054)
+      (RectangularH3.expected 100 100 9054 / 9054 - 1) 2 ≤
+  100
+  ?? 2 * RectangularH3.expected 100 100 9054 +
+    9054 *
+      (2 +
+        RectangularH3.Flow66.quota 100 9054 (RectangularH3.expected 100 100 9054)
+          (RectangularH3.expected 100 100 9054 / 9054 - 1) 2) ≤
+  9054 * (100 + 1)
+  ?? 1 ≤
+  RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054) (RectangularH3.expected 100 100 9054 / 100) 1
+  ?? RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054) (RectangularH3.expected 100 100 9054 / 100) 1 ≤
+  RectangularH3.expected 100 100 9054 / 100
+  ?? 2 * (RectangularH3.expected 100 100 9054 / 100 + 1) +
+    RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054) (RectangularH3.expected 100 100 9054 / 100)
+      1 ≤
+  100
+  ?? 2 * RectangularH3.expected 100 100 9054 +
+    100 *
+      (1 +
+        RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054)
+          (RectangularH3.expected 100 100 9054 / 100) 1) ≤
+  100 * (100 + 1)
+  ?? 2 *
+    (H3Flow66.scale (RectangularH3.L 100 9054) (100 * 9054 - RectangularH3.expected 100 100 9054)
+        (RectangularH3.expected 100 100 9054 / 100) -
+      1) ≤
+  RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054) (RectangularH3.expected 100 100 9054 / 100)
+      1 *
+    (RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054)
+        (RectangularH3.expected 100 100 9054 / 100) 1 -
+      1)
+  ?? 1 ≤
+  RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054) (RectangularH3.expected 100 100 9054 / 100) 2
+  ?? RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054) (RectangularH3.expected 100 100 9054 / 100) 2 ≤
+  RectangularH3.expected 100 100 9054 / 100
+  ?? 2 * (RectangularH3.expected 100 100 9054 / 100 + 2) +
+    RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054) (RectangularH3.expected 100 100 9054 / 100)
+      2 ≤
+  100
+  ?? 2 * RectangularH3.expected 100 100 9054 +
+    100 *
+      (2 +
+        RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054)
+          (RectangularH3.expected 100 100 9054 / 100) 2) ≤
+  100 * (100 + 1)
+  ?? 2 * RectangularH3.L 100 9054 ≤
+  RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054) (RectangularH3.expected 100 100 9054 / 100)
+      2 *
+    (RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054)
+        (RectangularH3.expected 100 100 9054 / 100) 2 -
+      1)
+  ?? 1 ≤
+  RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054)
+    (RectangularH3.expected 100 100 9054 / 100 - 1) 2
+  ?? RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054) (RectangularH3.expected 100 100 9054 / 100 - 1)
+    2 ≤
+  RectangularH3.expected 100 100 9054 / 100 - 1
+  ?? 2 * (RectangularH3.expected 100 100 9054 / 100 - 1 + 2) +
+    RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054)
+      (RectangularH3.expected 100 100 9054 / 100 - 1) 2 ≤
+  100
+  ?? 2 * RectangularH3.expected 100 100 9054 +
+    100 *
+      (2 +
+        RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054)
+          (RectangularH3.expected 100 100 9054 / 100 - 1) 2) ≤
+  100 * (100 + 1)
+  ?? 2 * RectangularH3.L 100 9054 ≤
+  RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054)
+      (RectangularH3.expected 100 100 9054 / 100 - 1) 2 *
+    (RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054)
+        (RectangularH3.expected 100 100 9054 / 100 - 1) 2 -
+      1)
+  ?? 1 ≤
+  RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054) (RectangularH3.expected 100 100 9054 / 100) 2
+  ?? RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054) (RectangularH3.expected 100 100 9054 / 100) 2 ≤
+  RectangularH3.expected 100 100 9054 / 100
+  ?? 2 * (RectangularH3.expected 100 100 9054 / 100 + 2) +
+    RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054) (RectangularH3.expected 100 100 9054 / 100)
+      2 ≤
+  100
+  ?? 2 * RectangularH3.expected 100 100 9054 +
+    100 *
+      (2 +
+        RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054)
+          (RectangularH3.expected 100 100 9054 / 100) 2) ≤
+  100 * (100 + 1)
+  ?? 1 ≤
+  RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054)
+    (RectangularH3.expected 100 100 9054 / 100 - 1) 2
+  ?? RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054) (RectangularH3.expected 100 100 9054 / 100 - 1)
+    2 ≤
+  RectangularH3.expected 100 100 9054 / 100 - 1
+  ?? 2 * (RectangularH3.expected 100 100 9054 / 100 - 1 + 2) +
+    RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054)
+      (RectangularH3.expected 100 100 9054 / 100 - 1) 2 ≤
+  100
+  ?? 2 * RectangularH3.expected 100 100 9054 +
+    100 *
+      (2 +
+        RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054)
+          (RectangularH3.expected 100 100 9054 / 100 - 1) 2) ≤
+  100 * (100 + 1)
+  ?? 1 ≤
+  RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054) (RectangularH3.expected 100 100 9054 / 100) 1
+  ?? RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054) (RectangularH3.expected 100 100 9054 / 100) 1 ≤
+  RectangularH3.expected 100 100 9054 / 100
+  ?? 2 * (RectangularH3.expected 100 100 9054 / 100 + 1) +
+    RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054) (RectangularH3.expected 100 100 9054 / 100)
+      1 ≤
+  100
+  ?? 2 * RectangularH3.expected 100 100 9054 +
+    100 *
+      (1 +
+        RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054)
+          (RectangularH3.expected 100 100 9054 / 100) 1) ≤
+  100 * (100 + 1)
+  ?? 2 *
+    (H3Flow66.scale (RectangularH3.L 100 9054) (100 * 9054 - RectangularH3.expected 100 100 9054)
+        (RectangularH3.expected 100 100 9054 / 100) -
+      1) ≤
+  RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054) (RectangularH3.expected 100 100 9054 / 100)
+      1 *
+    (RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054)
+        (RectangularH3.expected 100 100 9054 / 100) 1 -
+      1)
+  ?? 1 ≤
+  RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054) (RectangularH3.expected 100 100 9054 / 100) 2
+  ?? RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054) (RectangularH3.expected 100 100 9054 / 100) 2 ≤
+  RectangularH3.expected 100 100 9054 / 100
+  ?? 2 * (RectangularH3.expected 100 100 9054 / 100 + 2) +
+    RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054) (RectangularH3.expected 100 100 9054 / 100)
+      2 ≤
+  100
+  ?? 2 * RectangularH3.expected 100 100 9054 +
+    100 *
+      (2 +
+        RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054)
+          (RectangularH3.expected 100 100 9054 / 100) 2) ≤
+  100 * (100 + 1)
+  ?? 2 * RectangularH3.L 100 9054 ≤
+  RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054) (RectangularH3.expected 100 100 9054 / 100)
+      2 *
+    (RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054)
+        (RectangularH3.expected 100 100 9054 / 100) 2 -
+      1)
+  ?? 1 ≤
+  RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054)
+    (RectangularH3.expected 100 100 9054 / 100 - 1) 2
+  ?? RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054) (RectangularH3.expected 100 100 9054 / 100 - 1)
+    2 ≤
+  RectangularH3.expected 100 100 9054 / 100 - 1
+  ?? 2 * (RectangularH3.expected 100 100 9054 / 100 - 1 + 2) +
+    RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054)
+      (RectangularH3.expected 100 100 9054 / 100 - 1) 2 ≤
+  100
+  ?? 2 * RectangularH3.expected 100 100 9054 +
+    100 *
+      (2 +
+        RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054)
+          (RectangularH3.expected 100 100 9054 / 100 - 1) 2) ≤
+  100 * (100 + 1)
+  ?? 2 * RectangularH3.L 100 9054 ≤
+  RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054)
+      (RectangularH3.expected 100 100 9054 / 100 - 1) 2 *
+    (RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054)
+        (RectangularH3.expected 100 100 9054 / 100 - 1) 2 -
+      1)
+  ?? 1 ≤
+  RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054) (RectangularH3.expected 100 100 9054 / 100) 2
+  ?? RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054) (RectangularH3.expected 100 100 9054 / 100) 2 ≤
+  RectangularH3.expected 100 100 9054 / 100
+  ?? 2 * (RectangularH3.expected 100 100 9054 / 100 + 2) +
+    RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054) (RectangularH3.expected 100 100 9054 / 100)
+      2 ≤
+  100
+  ?? 2 * RectangularH3.expected 100 100 9054 +
+    100 *
+      (2 +
+        RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054)
+          (RectangularH3.expected 100 100 9054 / 100) 2) ≤
+  100 * (100 + 1)
+  ?? 1 ≤
+  RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054)
+    (RectangularH3.expected 100 100 9054 / 100 - 1) 2
+  ?? RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054) (RectangularH3.expected 100 100 9054 / 100 - 1)
+    2 ≤
+  RectangularH3.expected 100 100 9054 / 100 - 1
+  ?? 2 * (RectangularH3.expected 100 100 9054 / 100 - 1 + 2) +
+    RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054)
+      (RectangularH3.expected 100 100 9054 / 100 - 1) 2 ≤
+  100
+  ?? 2 * RectangularH3.expected 100 100 9054 +
+    100 *
+      (2 +
+        RectangularH3.Flow66.quota 100 100 (RectangularH3.expected 100 100 9054)
+          (RectangularH3.expected 100 100 9054 / 100 - 1) 2) ≤
+  100 * (100 + 1)
+  ?? ∀ (j : ℕ),
+  5 ≤ j →
+    j + 8 ≤ 100 →
+      3 * j * j + 5 * j ≤ 2 * 100 →
+        (j - 2) * (RectangularH3.deficit 100 100 9054 - RectangularH3.L 100 100) < RectangularH3.L 100 100
+  ?? ∃ j, RectangularH3.Bank29.Accept89 100 100 9054 j
+  ?? ∃ j, RectangularH3.Upper.Ridge.at1126 100 100 9054 j = true
+  ?? ∃ j t, RectangularH3.Upper.Ridge.WideV24.acceptsV 100 100 9054 j t = true
+  ?? ∃ e h,
+  (100, 100, e, 9054, RectangularH3.expected 100 100 9054, h) ∈ RectangularH3.AppendixV.Table.rows ∧
+    (100, 100, e, 9054, RectangularH3.expected 100 100 9054, h) ∉ RectangularH3.AppendixV.Table.last3
+  ?? ∃ e j t z,
+  RectangularH3.AppendixR.Plans.checkPlan ((100, 100, 9054, RectangularH3.expected 100 100 9054, e), j, t, z) = true
+  ?? ∃ mark,
+  25 ≤ 100 ∧
+    100 ≤ 47 ∧
+      400 * 100 ≤ 100 ∧
+        2 * (100 + 100 - 2) ≤ 9054 + 5 ∧
+          9054 ≤ (100 - 1) * (100 - 1) ∧
+            3 * 100 < RectangularH3.deficit 100 100 9054 ∧
+              ∀
+                (q :
+                  MvPolynomial
+                    (RectangularH3.PaperPencil.HighRealRows2227
+                        (Fin
+                          (⌈↑(RectangularH3.deficit 100 100 9054) / ↑(100 + 100 - 2) + 5 / (↑(100 + 100 - 2) - 5)⌉₊ +
+                            2))
+                        (Fin
+                          (100 -
+                            (⌈↑(RectangularH3.deficit 100 100 9054) / ↑(100 + 100 - 2) + 5 / (↑(100 + 100 - 2) - 5)⌉₊ +
+                              2)))
+                        (Fin
+                          (100 -
+                            (⌈↑(RectangularH3.deficit 100 100 9054) / ↑(100 + 100 - 2) + 5 / (↑(100 + 100 - 2) - 5)⌉₊ +
+                              2))) ×
+                      Fin (100 * 100 - RectangularH3.expected 100 100 9054))
+                    ℂ),
+                q ≠ 0 →
+                  ∃ dy dx v N,
+                    (RectangularH3.SharedSpine.highRadial2135 (RectangularH3.PaperPencil.paperRawX1716 v)
+                            (RectangularH3.PaperPencil.paperRawY1716 v)).rank =
+                        RectangularH3.expected 100 100 9054 ∧
+                      Function.Injective N.mulVec ∧
+                        N.mulVecLin.range =
+                            (RectangularH3.SharedSpine.highRadial2135 (RectangularH3.PaperPencil.paperRawX1716 v)
+                                  (RectangularH3.PaperPencil.paperRawY1716 v)).mulVecLin.ker ∧
+                          (MvPolynomial.eval fun t =>
+                                ((RectangularH3.PaperPencil.high_real_alias_poly2227 mark dy dx).map
+                                      ⇑(MvPolynomial.eval v) *
+                                    N)
+                                  t.1 t.2)
+                              q ≠
+                            0
+  ?? ∃ m s k,
+  3 ≤ k ∧
+    2 ≤ s ∧
+      k + 3 ≤ m ∧
+        s ≤ m ∧
+          k * m + 1 ≤ 100 ∧
+            RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + k * s ∧
+              s * (k * m + 1) = RectangularH3.L 100 100 + k * s
+  ?? ∃ mark,
+  9 ≤ 100 ∧
+    3 * 100 ≤ 100 ∧
+      2 * (100 + 100 - 2) ≤ 9054 + 5 ∧
+        9054 ≤ (100 - 1) * (100 - 1) ∧
+          3 * 100 < 100 * 100 - RectangularH3.expected 100 100 9054 ∧
+            100 * 100 - RectangularH3.expected 100 100 9054 + 12 ≤ 4 * (100 + 100 - 2) ∧
+              9054 + (100 * 100 - RectangularH3.expected 100 100 9054) + 30 ≤ 6 * (100 + 100 - 2) ∧
+                9054 + (100 * 100 - RectangularH3.expected 100 100 9054) + 3 * (100 + 3) ≤
+                    RectangularH3.expected 100 100 9054 ∧
+                  RectangularH3.PaperPencil.Paper721ActualWholeAliasedBank1753 100 100
+                    (RectangularH3.expected 100 100 9054) (Fin (RectangularH3.expected 100 100 9054 - 9054)) (Fin 6)
+                    (Fin (100 - 6)) (Fin (100 - 6)) mark
+  ?? ∃ Q, RectangularH3.ReducedLeafInputs0013 Q ∧ Q 100 100 9054
+  ?? ∃ p,
+  0 < ↑p ∧
+    ↑p * (RectangularH3.deficit 100 100 9054 - RectangularH3.L 100 100) ⌈/⌉ RectangularH3.deficit 100 100 9054 *
+        RectangularH3.expected 100 100 9054 ≤
+      ↑p * (RectangularH3.expected 100 100 9054 - 9054)
+  ?? ∃ p,
+  5 ≤ 100 ∧
+    RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + 16 ∧
+      2 ≤ 16 ∧
+        16 + 2 ≤ 100 ∧
+          p ≤ 100 ∧
+            p * 16 ≤ RectangularH3.deficit 100 100 9054 ∧
+              RectangularH3.expected 100 100 9054 ≤ p * (RectangularH3.expected 100 100 9054 - 9054)
+  ?? ∃ mark,
+  9 ≤ 100 ∧
+    3 * 100 ≤ 100 ∧
+      100 + 100 - 2 ≤ 9054 ∧
+        5 * (100 + 100 - 2) ≤ 2 * (100 * 100 - RectangularH3.expected 100 100 9054) ∧
+          9054 ≤ (100 - 1) * (100 - 1) ∧
+            3 * 100 < 100 * 100 - RectangularH3.expected 100 100 9054 ∧
+              100 * 100 - RectangularH3.expected 100 100 9054 + 12 ≤ 4 * (100 + 100 - 2) ∧
+                (100 + 100 - 2) ^ 2 ≤
+                    (9054 - (100 + 100 - 2)) * (100 * 100 - RectangularH3.expected 100 100 9054 - (100 + 100 - 2)) ∧
+                  (100 + 100 - 2) ^ 2 ≤
+                      (9054 - (100 + 100 - 2)) *
+                        (5 * (100 + 100 - 2) - (100 * 100 - RectangularH3.expected 100 100 9054)) ∧
+                    9054 + (100 * 100 - RectangularH3.expected 100 100 9054) + 30 ≤ 6 * (100 + 100 - 2) ∧
+                      9054 + (100 * 100 - RectangularH3.expected 100 100 9054) + 3 * (100 + 3) ≤
+                          RectangularH3.expected 100 100 9054 ∧
+                        RectangularH3.PaperPencil.Paper721ActualWholeAliasedBank1753 100 100
+                          (RectangularH3.expected 100 100 9054) (Fin (RectangularH3.expected 100 100 9054 - 9054))
+                          (Fin 6) (Fin (100 - 6)) (Fin (100 - 6)) mark
+  ?? ∃ mark,
+  9 ≤ 100 ∧
+    3 * 100 ≤ 100 ∧
+      100 + 100 - 2 ≤ 9054 ∧
+        3 * (100 + 100 - 2) ≤ 100 * 100 - RectangularH3.expected 100 100 9054 ∧
+          (100 + 100 - 2) * (100 + 100 - 2) ≤
+              (9054 - (100 + 100 - 2)) * (5 * (100 + 100 - 2) - (100 * 100 - RectangularH3.expected 100 100 9054)) ∧
+            9054 ≤ (100 - 1) * (100 - 1) ∧
+              3 * 100 < 100 * 100 - RectangularH3.expected 100 100 9054 ∧
+                100 * 100 - RectangularH3.expected 100 100 9054 + 12 ≤ 4 * (100 + 100 - 2) ∧
+                  9054 + (100 * 100 - RectangularH3.expected 100 100 9054) + 30 ≤ 6 * (100 + 100 - 2) ∧
+                    9054 + (100 * 100 - RectangularH3.expected 100 100 9054) + 3 * (100 + 3) ≤
+                        RectangularH3.expected 100 100 9054 ∧
+                      RectangularH3.PaperPencil.Paper721ActualWholeAliasedBank1753 100 100
+                        (RectangularH3.expected 100 100 9054) (Fin (RectangularH3.expected 100 100 9054 - 9054)) (Fin 6)
+                        (Fin (100 - 6)) (Fin (100 - 6)) mark
+  ?? ∀ {n : ℕ} {I J : Type} [inst : Fintype I] [Fintype J],
+  n ≤ 100 →
+    ∀ (label : Fin n ↪ Fin (RectangularH3.expected 100 100 9054)) (rep : I → Fin n),
+      ∃ T,
+        (∀ (S : Finset (Fin n)), Module.finrank ℂ ↥(S.sup T) = min (S.card * (16 + (100 - 3))) 214) ∧
+          (∀ (q : ℕ),
+              0 < q →
+                ∃ g,
+                  ∀ (S : Finset (Fin n)),
+                    S.Nonempty →
+                      min (q * 214) (S.card * 16 + (100 - 3)) ≤
+                        Module.finrank ℂ
+                          ↥(S.sup fun i => Submodule.map (RectangularH3.U2Sector40.spread1016 g i) (T i))) ∧
+            ∀ (W : Fin n → Submodule ℂ (Fin 214 → ℂ)) (G : J → I → ℂ),
+              (∀ (i : Fin n), W i ≤ T i) →
+                (∀ (i : Fin n), Module.finrank ℂ ↥(W i) = 16) →
+                  (∀ (Y : I → Fin 214 → ℂ),
+                      (∀ (i : I), Y i ∈ W (rep i)) → (∀ (a : J), ∑ i, G a i • Y i = 0) → ∀ (i : I), Y i = 0) →
+                    ∃ x y, RectangularH3.Gale.GaleDirect (fun i => label (rep i)) G x y
+  ?? ∃ p q k,
+  RectangularH3.U2Sector40.Model1048 100 100 (RectangularH3.expected 100 100 9054) 16 214 ∧
+    5 ≤ 100 ∧
+      RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + 16 ∧
+        RectangularH3.deficit 100 100 9054 = 214 ∧
+          5 ≤ 16 ∧
+            2 ≤ k ∧
+              0 < q ∧
+                k * q < 16 ∧
+                  (q * 214 = p * 16 + 1 ∨ p * 16 = q * 214 + 1) ∧
+                    214 - 100 ≤ (k - 1) * p ∧
+                      k * (16 + (100 - 3)) ≤ 214 ∧ k ≤ p ∧ k ≤ 214 - k * p ∧ (p * 16 = q * 214 + 1 → k ≤ 100 - 3)
+  ?? ∀ {n : ℕ} {I J : Type} [inst : Fintype I] [Fintype J],
+  n ≤ 100 →
+    ∀ (label : Fin n ↪ Fin (RectangularH3.expected 100 100 9054)) (rep : I → Fin n),
+      ∃ T,
+        (∀ (S : Finset (Fin n)), Module.finrank ℂ ↥(S.sup T) = min (S.card * (16 + (100 - 3))) 214) ∧
+          (∀ (q : ℕ),
+              0 < q →
+                ∃ g,
+                  ∀ (S : Finset (Fin n)),
+                    S.Nonempty →
+                      min (q * 214) (S.card * 16 + (100 - 3)) ≤
+                        Module.finrank ℂ
+                          ↥(S.sup fun i => Submodule.map (RectangularH3.U2Sector40.spread1016 g i) (T i))) ∧
+            ∀ (W : Fin n → Submodule ℂ (Fin 214 → ℂ)) (G : J → I → ℂ),
+              (∀ (i : Fin n), W i ≤ T i) →
+                (∀ (i : Fin n), Module.finrank ℂ ↥(W i) = 16) →
+                  (∀ (Y : I → Fin 214 → ℂ),
+                      (∀ (i : I), Y i ∈ W (rep i)) → (∀ (a : J), ∑ i, G a i • Y i = 0) → ∀ (i : I), Y i = 0) →
+                    ∃ x y, RectangularH3.Gale.GaleDirect (fun i => label (rep i)) G x y
+  ?? ∃ x y z,
+  ∀
+    (T :
+      Fin 100 →
+        Fin 100 →
+          Fin (min (RectangularH3.Upper 100 100 - 1) (9786 * RectangularH3.L 100 100 / (100 * 100 - 9786))) → ℂ),
+    ∃ u v w,
+      ∀ (i j : Fin 100)
+        (k : Fin (min (RectangularH3.Upper 100 100 - 1) (9786 * RectangularH3.L 100 100 / (100 * 100 - 9786)))),
+        T i j k = ∑ t, (u t i * (y t j * z t k) + x t i * (v t j * z t k) + x t i * (y t j * w t k))
+  ?? ∃ Q,
+  RectangularH3.ReducedLeafInputs0013 Q ∧
+    Q 100 100 9054 ∧
+      RectangularH3.L 100 100 + 5 ≤ 9054 ∧
+        3 * 100 < RectangularH3.deficit 100 100 9054 ∧ 25 ≤ 100 ∧ 100 ≤ 47 ∧ 400 * 100 ≤ 100
+  ?? ∃ k t z,
+  5 ≤ 100 ∧
+    RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + 16 ∧
+      1 ≤ t ∧
+        k * 2 ≤ k * t ∧
+          16 = RectangularH3.deficit 100 100 9054 % 16 + t ∧
+            RectangularH3.deficit 100 100 9054 % 16 = k * t + (z + 1) ∧
+              2 * 100 ≤ RectangularH3.deficit 100 100 9054 ∧
+                16 + 3 ≤ 100 ∧
+                  RectangularH3.deficit 100 100 9054 % 16 < RectangularH3.deficit 100 100 9054 / 16 ∧
+                    k + (t + z) ≤ RectangularH3.deficit 100 100 9054 / 16 ∧
+                      z + 1 ≤ 100 - 1 - 16 ∧ (k + 2) * (RectangularH3.deficit 100 100 9054 / 16) + k + 1 ≤ 100
+  ?? ∃ m k p,
+  0 < k ∧
+    0 < 16 ∧
+      16 + 1 ≤ 100 ∧
+        RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + 16 ∧
+          k * RectangularH3.expected 100 100 9054 ≤ (k * m + p) * (RectangularH3.expected 100 100 9054 - 9054) ∧
+            RectangularH3.AxisGraph.twoSlotClassGate2135 100 100 16 (k * m + p) k ∧
+              have j := (RectangularH3.expected 100 100 9054 - 9054) % k;
+              j = 0 ∨ RectangularH3.AxisGraph.twoSlotClassGate2135 100 100 16 (j * m + p * j / k) j
+  ?? ∃ q,
+  3 ≤ 16 ∧
+    RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + 16 ∧
+      2 ≤ q ∧ 16 * q ≤ RectangularH3.L 100 100 ∧ 9054 ≤ (RectangularH3.expected 100 100 9054 - 9054) * q
+  ?? ∃ q s k T U,
+  3 ≤ 16 ∧
+    16 + 1 ≤ 100 ∧
+      RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + 16 ∧
+        q * k + s + 9054 = RectangularH3.expected 100 100 9054 ∧
+          RectangularH3.expected 100 100 9054 ≤ q * T + s * U ∧
+            3 ≤ U ∧ 16 * (U - 1) ≤ RectangularH3.L 100 100 ∧ RectangularH3.AxisGraph.twoSlotClassGate2135 100 100 16 T k
+  ?? ∃ Q,
+  RectangularH3.ReducedLeafInputs0013 Q ∧
+    Q 100 100 9054 ∧
+      RectangularH3.L 100 100 + 5 ≤ 9054 ∧
+        3 * 100 < RectangularH3.deficit 100 100 9054 ∧
+          25 ≤ 100 ∧ 100 ≤ 47 ∧ 100 < 4 * 100 ∧ 9054 + 6 ≤ 2 * RectangularH3.L 100 100
+  ?? ∀
+  (Q :
+    MvPolynomial
+      (RectangularH3.ThirdV.AIndex714
+        (RectangularH3.ThirdV.K715 (RectangularH3.deficit 100 100 9054) (RectangularH3.expected 100 100 9054) 16
+          (RectangularH3.L 100 100))
+        (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054))
+      ℂ),
+  Q ≠ 0 →
+    ∃ u e B s W,
+      (RectangularH3.ThirdV.frame714 u e B).det ≠ 0 ∧
+        (MvPolynomial.eval (RectangularH3.ThirdV.marks714 u e B s W)) Q ≠ 0
+  ?? ∀ {n : ℕ} {I J : Type} [inst : Fintype I] [Fintype J],
+  n ≤ 100 →
+    ∀ (label : Fin n ↪ Fin (RectangularH3.expected 100 100 9054)) (rep : I → Fin n),
+      ∃ T,
+        (∀ (S : Finset (Fin n)), Module.finrank ℂ ↥(S.sup T) = min (S.card * (16 + (100 - 3))) 214) ∧
+          (∀ (q : ℕ),
+              0 < q →
+                ∃ g,
+                  ∀ (S : Finset (Fin n)),
+                    S.Nonempty →
+                      min (q * 214) (S.card * 16 + 1) ≤
+                        Module.finrank ℂ
+                          ↥(S.sup fun i => Submodule.map (RectangularH3.U2Sector40.spread1016 g i) (T i))) ∧
+            ∀ (W : Fin n → Submodule ℂ (Fin 214 → ℂ)) (G : J → I → ℂ),
+              (∀ (i : Fin n), W i ≤ T i) →
+                (∀ (i : Fin n), Module.finrank ℂ ↥(W i) = 16) →
+                  (∀ (Y : I → Fin 214 → ℂ),
+                      (∀ (i : I), Y i ∈ W (rep i)) → (∀ (a : J), ∑ i, G a i • Y i = 0) → ∀ (i : I), Y i = 0) →
+                    ∃ x y, RectangularH3.Gale.GaleDirect (fun i => label (rep i)) G x y
+  ?? ∃ p q k m extra,
+  1 ≤ extra ∧
+    RectangularH3.U2Sector40.Model1079 100 100 (RectangularH3.expected 100 100 9054) 16 214 extra ∧
+      RectangularH3.U2Sector40.Model1063 100 100 (RectangularH3.expected 100 100 9054) 16 214 1 ∧
+        4 ≤ 100 ∧
+          RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + 16 ∧
+            RectangularH3.deficit 100 100 9054 = 214 ∧
+              3 ≤ 16 ∧
+                2 ≤ k ∧
+                  0 < q ∧
+                    k * q < 16 ∧
+                      (q * 214 = p * 16 + 1 ∨ p * 16 = q * 214 + 1) ∧
+                        214 - 100 ≤ (k - 1) * p ∧
+                          k * (16 + extra) ≤ 214 ∧ k ≤ p ∧ k ≤ 214 - k * p ∧ 214 ≤ m * (16 + extra) ∧ m * 16 + k ≤ 214
+  ?? ∃ t, 2 * t ≤ 100 ∧ 2 * t ≤ 100 ∧ RectangularH3.deficit 100 100 9054 = t * RectangularH3.L 100 100
+  ?? ∃ m s k p,
+  3 ≤ k ∧
+    2 ≤ s ∧
+      2 ≤ p ∧
+        p < k ∧
+          k + p + 2 ≤ m ∧
+            p * s ≤ m ∧
+              k * m + p ≤ 100 ∧
+                RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + k * s ∧
+                  s * (k * m + p) = RectangularH3.L 100 100 + k * s
+  ?? ∃ q w k,
+  RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + 16 ∧
+    16 + 1 ≤ 100 ∧
+      ∑ t, w t = RectangularH3.expected 100 100 9054 ∧
+        ∑ t, k t + 9054 = RectangularH3.expected 100 100 9054 ∧
+          ∀ (t : Fin q), w t ≤ 100 ∧ RectangularH3.AxisGraph.MultiColourBudget1338 100 100 16 (w t) (k t)
+  ?? ∃ m, 3 ≤ m ∧ 100 = 4 * (2 * m) ∧ 100 = 4 * (2 * m) ∧ 9054 = 8 * (2 * m)
+  ?? ∃ m,
+  ∃ s ≤ m,
+    2 ≤ s ∧
+      5 ≤ m ∧
+        2 * m + 2 ≤ 100 ∧
+          RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + (2 * s + 1) ∧
+            (2 * s + 1) * m + s + 1 ≤ RectangularH3.L 100 100 + (2 * s + 1) ∧
+              2 * RectangularH3.expected 100 100 9054 ≤ (2 * m + 1) * (RectangularH3.expected 100 100 9054 - 9054)
+  ?? ∃ n m k o j B u T,
+  k = n + 2 + m ∧
+    o = n + 2 + m * (n + 1) ∧
+      RectangularH3.deficit 100 100 9054 = (n + 1) * B + u ∧
+        u ≤ B ∧
+          o + j = 100 ∧
+            B + k = 100 ∧
+              k ≤ 100 ∧
+                k ≤ T ∧
+                  (100 - 1) * k ≤ j * T ∧
+                    T * (n + 2) ≤ B ∧
+                      k - 1 ≤ 100 - (k - 1) ∧
+                        RectangularH3.deficit 100 100 9054 + 3 ≤ RectangularH3.expected 100 100 9054 ∧
+                          RectangularH3.deficit 100 100 9054 ^ 2 ≤ RectangularH3.expected 100 100 9054 * 16 ∧
+                            (100 - (k - 1)) * RectangularH3.deficit 100 100 9054 ^ 2 ≤
+                              k * (100 - (k - 1) - (k - 1)) * 16 * RectangularH3.L 100 100
+  ?? RectangularH3.Backwards107.U1AllOwner.exactSparseSeamTest 100 100 9054 = true
+  ?? ∃ t u, 100 = 5 + 3 * t ∧ 100 = 6 + 3 * u ∧ 9054 = 3 * (15 + 13 * t + 10 * u + 9 * t * u) / 5
+  ?? ∃ m,
+  ∃ s ≤ m,
+    2 ≤ s ∧
+      5 ≤ m ∧
+        2 * m + 1 ≤ 100 ∧
+          RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + 2 * s ∧
+            s * (2 * m + 1) ≤ RectangularH3.L 100 100 + 2 * s ∧
+              2 * RectangularH3.expected 100 100 9054 ≤ (2 * m + 1) * (RectangularH3.expected 100 100 9054 - 9054)
+  ?? ∃ p,
+  0 < 16 ∧
+    RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + 16 ∧
+      RectangularH3.deficit 100 100 9054 = p * 16 + (16 + 1) ∧
+        100 + 2 ≤ 100 + 16 ∧
+          16 + 2 ≤ 100 ∧
+            p + 16 + 1 ≤ 100 ∧ (16 - 1) * (p + 1) + (p + 1 + 16 - 1) ≤ RectangularH3.expected 100 100 9054 - 1
+  ?? <big none depth=60>
+  ?? ∃ d extra E m z p q P Q x y,
+  RectangularH3.U2Sector40.ReceiverClaim1071 ∧
+    1 ≤ extra ∧
+      RectangularH3.U2Sector40.Model1079 100 100 (RectangularH3.expected 100 100 9054) d E extra ∧
+        4 ≤ 100 ∧
+          E = RectangularH3.L 100 100 + d ∧
+            RectangularH3.deficit 100 100 9054 = E ∧
+              p + P ≤ 100 ∧
+                2 ≤ p ∧
+                  0 < q ∧
+                    0 < P ∧
+                      0 < Q ∧
+                        0 < 1 ∧
+                          1 < d ∧
+                            E ≤ m * (d + extra) ∧
+                              m * d + (z + 1) ≤ E ∧
+                                p * d = q * E + 1 ∧
+                                  Q * E = P * d + (z + 1) ∧
+                                    (1 + z) * (d + extra) ≤ E ∧
+                                      1 + z ≤ p ∧
+                                        0 < x ∧
+                                          0 < y ∧
+                                            x * 1 ≤ y * (z + 1) ∧
+                                              RectangularH3.expected 100 100 9054 = x * p + y * P ∧
+                                                RectangularH3.expected 100 100 9054 - 9054 = x * q + y * Q
+  ?? ∃ Q,
+  RectangularH3.ReducedLeafInputs0013 Q ∧
+    Q 100 100 9054 ∧
+      RectangularH3.L 100 100 + 5 ≤ 9054 ∧
+        3 * 100 < RectangularH3.deficit 100 100 9054 ∧
+          13 ≤ 100 ∧ 100 ≤ 24 ∧ 100 ≤ 64 ∧ 9054 + 6 ≤ 2 * RectangularH3.L 100 100
+  ?? ∃ H N n m A p k u,
+  RectangularH3.Backwards107.U1AllOwner.HeteroWhole.Flow.actualPackedIndependentStockGradePaymentsDec26 100 100 9054
+      (RectangularH3.expected 100 100 9054) H N n m A p k u =
+    true
+  ?? ∃ m s k p,
+  3 ≤ k ∧
+    2 ≤ s ∧
+      2 ≤ p ∧
+        p < k ∧
+          k + p + 2 ≤ m ∧
+            p * s ≤ m ∧
+              k * m + p ≤ 100 ∧
+                RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + k * s ∧
+                  s * (k * m + p) = RectangularH3.L 100 100 + k * s ∧
+                    p * ((RectangularH3.expected 100 100 9054 - 9054) % k) < k
+  ?? ∃ Q, RectangularH3.ReducedLeafInputs0013 Q ∧ Q 100 100 9054 ∧ RectangularH3.deficit 100 100 9054 ≤ 3 * 100
+  ?? ∀ {a b c d m E t z p q P Q x y : ℕ},
+  RectangularH3.Strict a b c →
+    5 ≤ a →
+      2 ≤ d →
+        d < b - a + 2 →
+          E = RectangularH3.L a b + d →
+            RectangularH3.deficit a b c = E →
+              p + P ≤ b →
+                2 ≤ p →
+                  0 < q →
+                    0 < P →
+                      0 < Q →
+                        0 < t →
+                          t < d →
+                            z + 1 ≤ 2 →
+                              E ≤ m * (d + (a - 3)) →
+                                m * d + 2 ≤ E →
+                                  p * d = q * E + t →
+                                    Q * E = P * d + (z + 1) →
+                                      (t + z) * (d + (a - 3)) ≤ E →
+                                        t + z ≤ p →
+                                          0 < x →
+                                            0 < y →
+                                              x * t ≤ y * (z + 1) →
+                                                RectangularH3.expected a b c = x * p + y * P →
+                                                  RectangularH3.expected a b c - c = x * q + y * Q →
+                                                    RectangularH3.GridSpan a b c (RectangularH3.expected a b c)
+  ?? ∃ t, 2 * t ≤ 100 ∧ RectangularH3.deficit 100 100 9054 = t * RectangularH3.L 100 100
+  ?? ∃ q width rows,
+  16 + 1 ≤ 100 ∧
+    RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + 16 ∧
+      RectangularH3.expected 100 100 9054 ≤ ∑ i, width i ∧
+        ∑ i, rows i + 9054 = RectangularH3.expected 100 100 9054 ∧
+          ∀ (i : Fin q), RectangularH3.AxisGraph.canonicalEmptySlot2135 100 100 16 (width i) (rows i)
+  ?? ∀ {a b c d m E t z p q P Q x y : ℕ},
+  RectangularH3.Strict a b c →
+    5 ≤ a →
+      2 ≤ d →
+        d < b - a + 2 →
+          E = RectangularH3.L a b + d →
+            RectangularH3.deficit a b c = E →
+              p + P ≤ b →
+                2 ≤ p →
+                  0 < q →
+                    0 < P →
+                      0 < Q →
+                        0 < t →
+                          t < d →
+                            z + 1 ≤ 2 →
+                              E ≤ m * (d + (a - 3)) →
+                                m * d + 2 ≤ E →
+                                  p * d = q * E + t →
+                                    Q * E = P * d + (z + 1) →
+                                      (t + z) * (d + (a - 3)) ≤ E →
+                                        t + z ≤ p →
+                                          0 < x →
+                                            0 < y →
+                                              x * t ≤ y * (z + 1) →
+                                                RectangularH3.expected a b c = x * p + y * P →
+                                                  RectangularH3.expected a b c - c = x * q + y * Q →
+                                                    RectangularH3.GridSpan a b c (RectangularH3.expected a b c)
+  ?? ∃ m s k p,
+  3 ≤ k ∧
+    2 ≤ s ∧
+      2 ≤ p ∧
+        p < k ∧
+          k + p + 2 ≤ m ∧
+            p * s ≤ m ∧
+              k * m + p ≤ 100 ∧
+                RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + k * s ∧
+                  s * (k * m + p) ≤ RectangularH3.L 100 100 + k * s ∧
+                    k * RectangularH3.expected 100 100 9054 ≤
+                        (k * m + p) * (RectangularH3.expected 100 100 9054 - 9054) ∧
+                      p * ((RectangularH3.expected 100 100 9054 - 9054) % k) < k
+  ?? ∃ t u, t ≤ u ∧ 100 = 7 + 3 * t ∧ 100 = 7 + 3 * u ∧ 9054 = 3 * (29 + 16 * (t + u) + 9 * t * u) / 5
+  ?? ∃ k,
+  RectangularH3.L 100 100 < RectangularH3.deficit 100 100 9054 ∧
+    RectangularH3.deficit 100 100 9054 ≤ 2 * RectangularH3.L 100 100 ∧
+      RectangularH3.deficit 100 100 9054 < 9054 ∧
+        (have Lq := ↑(RectangularH3.L 100 100);
+          have f := ↑(RectangularH3.deficit 100 100 9054 - RectangularH3.L 100 100);
+          (1 + f / Lq) * (1 / (1 - Lq / ↑9054) + f / Lq) ≤ ↑k * (f / Lq)) ∧
+          have r := RectangularH3.expected 100 100 9054;
+          have E := RectangularH3.deficit 100 100 9054;
+          have f := E - RectangularH3.L 100 100;
+          let Z := (Fin r × Fin 100 ⊕ Fin r × Fin 100) ⊕ Fin r × Fin 9054;
+          ∀ (pa pb : Fin 100) (Q : MvPolynomial (Fin k × Fin E × Fin f) ℂ),
+            Q ≠ 0 → Nonempty (RectangularH3.LowDeficit.HigherActualRawGS1732 pa pb { toFun := Sum.inl, inj' := ⋯ } Q)
+  ?? ∃ Q, RectangularH3.ReducedLeafInputs0013 Q ∧ Q 100 100 9054 ∧ 9054 ≤ RectangularH3.L 100 100 + 4
+  ?? ∃ cap,
+  9054 ≤ cap ∧
+    cap < RectangularH3.Upper 100 100 ∧
+      ∀ (r : ℕ),
+        0 < r →
+          r < 100 * 100 →
+            have top := RectangularH3.plateauTop 100 100 r cap;
+            RectangularH3.Strict 100 100 top →
+              RectangularH3.expected 100 100 top = r → RectangularH3.GridSpan 100 100 top r
+  ?? ∃ k mark,
+  0 < 16 ∧
+    RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + 16 ∧
+      16 + 2 ≤ RectangularH3.L 100 100 ∧
+        2 ≤ k ∧
+          k ≤ 100 ∧
+            k ≤ 100 ∧
+              RectangularH3.deficit 100 100 9054 + 3 ≤ RectangularH3.expected 100 100 9054 ∧
+                RectangularH3.deficit 100 100 9054 ^ 2 ≤ RectangularH3.expected 100 100 9054 * 16 ∧
+                  (100 - (k - 1)) * RectangularH3.deficit 100 100 9054 ^ 2 ≤
+                      k * (100 - (k - 1) - (k - 1)) * 16 * RectangularH3.L 100 100 ∧
+                    k - 1 ≤ 100 - (k - 1) ∧
+                      RectangularH3.PaperPencil.Paper721ActualWholeAliasedBank1753 100 100
+                        (RectangularH3.expected 100 100 9054) (Fin (RectangularH3.expected 100 100 9054 - 9054)) (Fin k)
+                        (Fin (100 - k)) (Fin (100 - k)) mark
+  ?? ∀ {a b c : ℕ},
+  RectangularH3.Backwards107.YearEnd.Remaining195 a b c → RectangularH3.GridSpan a b c (RectangularH3.expected a b c)
+  ?? ∃ k n B,
+  k = 3 + n ∧
+    k + B = 100 ∧
+      3 + 2 * n < 100 ∧
+        k ≤ B / 3 ∧
+          (100 - 1) * k ≤ (100 - (3 + 2 * n)) * (B / 3) ∧
+            2 * B ≤ RectangularH3.deficit 100 100 9054 ∧
+              RectangularH3.deficit 100 100 9054 ≤ 3 * B ∧
+                2 * k + RectangularH3.deficit 100 100 9054 < 2 * RectangularH3.L 100 100 ∧
+                  RectangularH3.L 100 100 < RectangularH3.deficit 100 100 9054 ∧
+                    RectangularH3.deficit 100 100 9054 ≤ 2 * RectangularH3.L 100 100 ∧
+                      RectangularH3.deficit 100 100 9054 < 9054 ∧
+                        have Lq := ↑(RectangularH3.L 100 100);
+                        have f := ↑(RectangularH3.deficit 100 100 9054 - RectangularH3.L 100 100);
+                        (1 + f / Lq) * (1 / (1 - Lq / ↑9054) + f / Lq) ≤ ↑k * (f / Lq)
+  ?? ∃ u q v t,
+  RectangularH3.expected 100 100 9054 = u + (t - q) + v * t ∧
+    9054 = u + 1 + v ∧
+      6 ≤ t ∧
+        1 ≤ q ∧
+          q ≤ t - 2 ∧
+            (RectangularH3.L 100 100 - t + 1) / 2 ≤ v ∧
+              2 * t + 1 ≤ 100 ∧
+                100 ≤ 100 ∧
+                  t ≤ RectangularH3.expected 100 100 9054 ∧
+                    RectangularH3.L 100 100 + 2 = 100 + 100 ∧
+                      4 * t ≤ RectangularH3.L 100 100 ∧
+                        RectangularH3.expected 100 100 9054 + t * (RectangularH3.L 100 100 - t + 1) = 100 * 100 ∧
+                          100 * 100 * 9054 ≤ RectangularH3.expected 100 100 9054 * (RectangularH3.L 100 100 + 9054) ∧
+                            (t - 1) * (RectangularH3.L 100 100 - t) % 2 = 0
+  ?? ∃ u q v t,
+  RectangularH3.expected 100 100 9054 = u + (t - q) + v * t ∧
+    9054 = u + 1 + v ∧
+      6 ≤ t ∧
+        1 ≤ q ∧
+          q ≤ t - 2 ∧
+            (RectangularH3.L 100 100 - t + 1) / 2 ≤ v ∧
+              2 * t + 1 ≤ 100 ∧
+                100 ≤ 100 ∧
+                  t ≤ RectangularH3.expected 100 100 9054 ∧
+                    RectangularH3.L 100 100 + 2 = 100 + 100 ∧
+                      4 * t ≤ RectangularH3.L 100 100 ∧
+                        RectangularH3.expected 100 100 9054 + t * (RectangularH3.L 100 100 - t + 1) = 100 * 100 ∧
+                          100 * 100 * 9054 ≤ RectangularH3.expected 100 100 9054 * (RectangularH3.L 100 100 + 9054) ∧
+                            (t - 1) * (RectangularH3.L 100 100 - t) % 2 = 1 ∧ u % 2 = 0 ∧ 2 ≤ u / 2
+  ?? ∃ u q v t,
+  RectangularH3.expected 100 100 9054 = u + (t - q) + (v + 1) * t ∧
+    9054 = u + 1 + (v + 1) ∧
+      6 ≤ t ∧
+        1 ≤ q ∧
+          q ≤ t - 2 ∧
+            (RectangularH3.L 100 100 - t + 1) / 2 ≤ v + 1 ∧
+              2 * t + 1 ≤ 100 ∧
+                100 ≤ 100 ∧
+                  100 < 9054 ∧
+                    t ≤ RectangularH3.expected 100 100 9054 ∧
+                      RectangularH3.L 100 100 + 2 = 100 + 100 ∧
+                        4 * t ≤ RectangularH3.L 100 100 ∧
+                          RectangularH3.expected 100 100 9054 + t * (RectangularH3.L 100 100 - t + 1) = 100 * 100 ∧
+                            100 * 100 * 9054 ≤ RectangularH3.expected 100 100 9054 * (RectangularH3.L 100 100 + 9054) ∧
+                              (t - 1) * (RectangularH3.L 100 100 - t) % 2 = 1 ∧ u % 2 = 1
+  ?? ∃ n m0 m1 q0 q1,
+  100 = n * 2 ∧
+    RectangularH3.EarlyTransport46.EvenPureQuota1858 n 100 9054 (RectangularH3.expected 100 100 9054) m0 m1 q0 q1
+  ?? Nonempty (RectangularH3.EarlyTransport46.PureNumericRoster1858 100 100 9054 (RectangularH3.expected 100 100 9054))
+  ?? ∃ m,
+  7 ≤ 100 ∧ 5 ≤ m ∧ 100 = 2 * m ∧ 9054 = 2 * m + 100 - 1 ∧ RectangularH3.expected 100 100 9054 = 100 * m + (100 + 3) / 4
+  ?? ∃ m, 7 ≤ 100 ∧ 7 ≤ m ∧ 100 = 2 * m ∧ 9054 = 2 * m + 100 ∧ RectangularH3.expected 100 100 9054 = 100 * m + (100 + 1) / 2
+  ?? ∃ h m,
+  2 ≤ h ∧
+    2 * h + 1 ≤ m ∧
+      m ≤ 2 * h * h + 2 * h ∧ (h - 1) * (8 * h - 1) < 5 * m ∧ 100 = 4 * h + 1 ∧ 100 = 2 * m ∧ 9054 = 2 * m + 4 * h
+  ?? ∃ h e m,
+  2 ≤ h ∧
+    1 ≤ e ∧
+      e ≤ 3 ∧
+        h + 1 ≤ m ∧
+          (h * 4 + e) * (2 * (h * 4 + e) - 3) < (4 - e) * (4 * m + 2 * (h * 4 + e) - 1) ∧
+            100 = h * 4 + e ∧ 100 = 2 * m + 1 ∧ 9054 = 2 * m + (h * 4 + e)
+  ?? ∃ h m, 2 ≤ h ∧ h + 1 ≤ m ∧ (h - 1) * (8 * h - 1) < 4 * m + 2 * h ∧ 100 = h * 4 ∧ 100 = 2 * m + 1 ∧ 9054 = 2 * m + h * 4
+  ?? ∃ h m,
+  2 ≤ h ∧
+    2 * h + 1 ≤ m ∧
+      m ≤ h * h + h ∧ (h - 1) * (8 * h + 1) < 6 * m ∧ 100 = 4 * h + 2 ∧ 100 = 2 * m ∧ 9054 = 2 * m + 4 * h + 1
+  ?? ∃ h m, 2 ≤ h ∧ 7 ≤ m ∧ 100 = 2 * h ∧ 100 = 2 * m ∧ 9054 = 2 * m + 2 * h ∧ (2 * h - 1) * (2 * h - 2) < 4 * m
+  ?? ∃ h m, 3 ≤ h ∧ m + 1 = h * (h - 1) ∧ 100 = 2 * h + 1 ∧ 100 = 2 * m + 1 ∧ 9054 = 2 * m + 2 * h
+  ?? ∃ M, RectangularH3.EarlyTransport46.CyclicShiftNativeGate0338 100 100 9054 (RectangularH3.expected 100 100 9054) M
+  ?? ∃ M ρ,
+  ∑ i, M i = RectangularH3.expected 100 100 9054 ∧
+    (∀ (i : Fin 100), i ≠ ρ i ∧ (finRotate 100) i ≠ ρ i) ∧
+      (∀ (i : Fin 100), RectangularH3.Backwards107.activeWidth0338 M 100 i + 1 ≤ M i) ∧
+        (∀ (g : Fin 100), M g ≤ 100) ∧
+          (∀ (g : Fin 100), M g + M ((Equiv.symm (finRotate 100)) g) < 9054) ∧
+            (∀ (g : Fin 100), 100 ≤ M g + M ((Equiv.symm (finRotate 100)) g)) ∧
+              (∀ (g : Fin 100),
+                  2 * RectangularH3.Backwards107.activeWidth0338 M 100 (ρ.symm g) + 1 ≤
+                    9054 - (M g + M ((Equiv.symm (finRotate 100)) g))) ∧
+                (∀ (g : Fin 100),
+                    have i := ρ.symm g;
+                    have t := 9054 - (M g + M ((Equiv.symm (finRotate 100)) g));
+                    (RectangularH3.Backwards107.activeWidth0338 M 100 i + 1) * ((M i + t - 1) / t) ≤ 100 - M g) ∧
+                  ∀ (g : Fin 100),
+                    have i := ρ.symm g;
+                    have t := 9054 - (M g + M ((Equiv.symm (finRotate 100)) g));
+                    ↑((100 - M g) * t) -
+                        ↑(RectangularH3.expected 100 100 9054 - M g - M ((Equiv.symm (finRotate 100)) g)) ≤
+                      ↑(RectangularH3.Backwards107.activeWidth0338 M 100 i * M i)
+  ?? ∃ M n d A, RectangularH3.Backwards107.GroupedBudget0411 100 9054 (RectangularH3.expected 100 100 9054) M d A
+  ?? ∃ t,
+  6 ≤ t ∧
+    2 * t + 1 ≤ 100 ∧
+      RectangularH3.deficit 100 100 9054 = t * (RectangularH3.L 100 100 - t + 1) ∧
+        (RectangularH3.expected 100 100 9054 - 9054) % (t - 1) = 0
+  ?? ∃ m p t,
+  7 ≤ 100 ∧
+    p ≤ 1 ∧ 6 ≤ t ∧ 100 = 2 * m + p ∧ 9054 = 100 + 100 - 2 + t ∧ 100 * t * (2 * 100 - 4 + t) + 4 * (100 * 100) ≤ m
+  ?? ∃ m p t,
+  7 ≤ 100 ∧
+    p ≤ 1 ∧
+      6 ≤ t ∧
+        100 = 2 * m + p ∧
+          9054 = 100 + 100 - 2 + t ∧
+            4 * ((100 + t) * (100 + t)) ≤ m ∧
+              RectangularH3.expected 100 100 9054 = 100 * m + (100 * (2 * p + t) + 3) / 4
+  ?? ∃ m s k p,
+  3 ≤ k ∧
+    2 ≤ s ∧
+      2 ≤ p ∧
+        p < k ∧
+          k + p + 2 ≤ m ∧
+            p * s ≤ m ∧
+              k * m + p ≤ 100 ∧
+                RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + k * s ∧
+                  s * (k * m + p) ≤ RectangularH3.L 100 100 + k * s ∧
+                    k * RectangularH3.expected 100 100 9054 ≤ (k * m + p) * (RectangularH3.expected 100 100 9054 - 9054)
+  ?? ∃ m k p S,
+  0 < k ∧
+    0 < p ∧
+      p < k ∧
+        2 * k + 1 ≤ 16 ∧
+          k + p + 3 ≤ m ∧
+            S ≤ m ∧
+              16 * p ≤ k * S ∧
+                16 + 1 ≤ 100 ∧
+                  k * m + p ≤ 100 ∧
+                    RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + 16 ∧
+                      16 * m + S ≤ RectangularH3.L 100 100 + 16 ∧
+                        k * RectangularH3.expected 100 100 9054 ≤
+                          (k * m + p) * (RectangularH3.expected 100 100 9054 - 9054)
+  ?? ∃ m k p,
+  0 < k ∧
+    0 < 16 ∧
+      16 + 1 ≤ 100 ∧
+        RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + 16 ∧
+          k * RectangularH3.expected 100 100 9054 ≤ (k * m + p) * (RectangularH3.expected 100 100 9054 - 9054) ∧
+            RectangularH3.AxisGraph.twoSlotClassGate2135 100 100 16 (k * m + p) k ∧
+              have j := (RectangularH3.expected 100 100 9054 - 9054) % k;
+              j = 0 ∨ RectangularH3.AxisGraph.twoSlotClassGate2135 100 100 16 (j * m + p * j / k) j
+  ?? ∃ q s k T U,
+  3 ≤ 16 ∧
+    16 + 1 ≤ 100 ∧
+      RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + 16 ∧
+        q * k + s + 9054 = RectangularH3.expected 100 100 9054 ∧
+          RectangularH3.expected 100 100 9054 ≤ q * T + s * U ∧
+            3 ≤ U ∧ 16 * (U - 1) ≤ RectangularH3.L 100 100 ∧ RectangularH3.AxisGraph.twoSlotClassGate2135 100 100 16 T k
+  ?? ∃ q w j,
+  16 + 1 ≤ 100 ∧
+    RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + 16 ∧
+      RectangularH3.expected 100 100 9054 ≤ ∑ i, w i ∧
+        ∑ i, j i + 9054 = RectangularH3.expected 100 100 9054 ∧
+          ∀ (i : Fin q), RectangularH3.AxisGraph.canonicalEmptySlot2135 100 100 16 (w i) (j i)
+  ?? <big (some Exists) depth=72>
+  ?? <big (some Exists) depth=72>
+  ?? ∃ M G,
+  have N := finRotate 100;
+  have d := fun i => M i + M (N i) - 100;
+  have t := fun g => 9054 - (M g + M ((Equiv.symm N) g));
+  ∑ i, M i = RectangularH3.expected 100 100 9054 ∧
+    (∀ (i : Fin 100), i ≠ G i ∧ N i ≠ G i) ∧
+      (∀ (i : Fin 100), d i + 1 ≤ M i) ∧
+        (∀ (g : Fin 100), M g ≤ 100) ∧
+          (∀ (g : Fin 100), M g + M ((Equiv.symm N) g) < 9054) ∧
+            (∀ (g : Fin 100), 100 ≤ M g + M ((Equiv.symm N) g)) ∧
+              (∀ (g : Fin 100),
+                  have i := G.symm g;
+                  M i ≤ M i / (d i + 1) * t g) ∧
+                (∀ (g : Fin 100),
+                    have i := G.symm g;
+                    (d i + 1) * ((M i + t g - 1) / t g) ≤ 100 - M g) ∧
+                  ∀ (g : Fin 100),
+                    have i := G.symm g;
+                    ↑((100 - M g) * t g) - ↑(RectangularH3.expected 100 100 9054 - M g - M ((Equiv.symm N) g)) ≤
+                      ↑(d i * M i)
+  ?? ∃ M n d A,
+  have N := finRotate 100;
+  have e := fun g => 9054 - (M g + M ((Equiv.symm N) g));
+  have Q := RectangularH3.Backwards107.groupedQuota0411 d A;
+  ∑ i, M i = RectangularH3.expected 100 100 9054 ∧
+    (∀ (i : Fin 100), ∑ g, A i g = M i) ∧
+      (∀ (i g : Fin 100), A i g = 0 ∨ ↑(d i) + 1 ≤ A i g) ∧
+        (∀ (i g : Fin 100), 0 < A i g → i ≠ g ∧ N i ≠ g) ∧
+          (∀ (g : Fin 100), M g ≤ 100) ∧
+            (∀ (g : Fin 100), M g + M ((Equiv.symm N) g) < 9054) ∧
+              (∀ (g : Fin 100), 100 ≤ M g + M ((Equiv.symm N) g)) ∧
+                (∀ (i : Fin 100), 100 - M (N i) + ↑(d i) = M i) ∧
+                  (∀ (i g : Fin 100), A i g ≤ A i g / (↑(d i) + 1) * e g) ∧
+                    (∀ (g : Fin 100), ∑ j, (↑j + 1) * ((Q j g + e g - 1) / e g) ≤ 100 - M g) ∧
+                      ∀ (g : Fin 100),
+                        ↑((100 - M g) * e g) - ↑(RectangularH3.expected 100 100 9054 - M g - M ((Equiv.symm N) g)) ≤
+                          ↑(∑ j, ↑j * Q j g)
+  ?? ∃ k m p prime,
+  0 < k ∧
+    Nat.Prime prime ∧
+      9054 ≤ RectangularH3.expected 100 100 9054 ∧
+        k * RectangularH3.expected 100 100 9054 ≤ (k * m + p) * (RectangularH3.expected 100 100 9054 - 9054) ∧
+          ∃ e G x y,
+            RectangularH3.Gale.M2FloorSupport2135 k m p G ∧
+              RectangularH3.Gale.RawFieldDirect2135 (⇑e) (fun i t => ↑(G i t)) (fun u i => ↑(x u i)) fun u j => ↑(y u j)
+  ?? ∃ k u,
+  0 < k ∧
+    k ≤ 100 ∧
+      k ≤ 100 ∧
+        100 ≤ RectangularH3.expected 100 100 9054 ∧
+          100 ≤ RectangularH3.expected 100 100 9054 ∧
+            RectangularH3.expected 100 100 9054 ≤ 100 * 100 ∧
+              9054 ≤ RectangularH3.expected 100 100 9054 ∧
+                0 < 100 * 100 - RectangularH3.expected 100 100 9054 ∧
+                  100 * 100 - RectangularH3.expected 100 100 9054 ≤ k * (100 - k) ∧
+                    (k - 1) * (100 - k) ≤ 100 * 100 - RectangularH3.expected 100 100 9054 ∧
+                      (k + u) * k ≤ 100 - k ∧
+                        k * (k - 1) ≤ (100 - k) * u ∧
+                          ∀ (p w : ℕ),
+                            p ≤ 100 * 100 - RectangularH3.expected 100 100 9054 →
+                              w ≤ p →
+                                p ≤ 9054 →
+                                  have z := 100 * 100 - RectangularH3.expected 100 100 9054 - p;
+                                  have g := p - w;
+                                  have d :=
+                                    1 + (RectangularH3.expected 100 100 9054 - 9054) * p -
+                                      RectangularH3.expected 100 100 9054 * g;
+                                  have B := 100 - k;
+                                  have X := 100 - k;
+                                  have s := k - 1;
+                                  d ≤ p * z →
+                                    d + k * (B + X + s) * g ≤ p * z + k * w * g →
+                                      (∀ (m : ℕ),
+                                          s + (100 - 1) ≤ w →
+                                            m ≤ B → m + w = B + X + (s + s) → d + k * m * p ≤ p * z + k * w * m) →
+                                        False
+  ?? ∀ {n : ℕ} {I J : Type} [inst : Fintype I] [Fintype J],
+  n ≤ 100 →
+    ∀ (label : Fin n ↪ Fin (RectangularH3.expected 100 100 9054)) (rep : I → Fin n),
+      ∃ T,
+        (∀ (S : Finset (Fin n)), Module.finrank ℂ ↥(S.sup T) = min (S.card * (16 + (100 - 3))) 214) ∧
+          (∀ (q : ℕ),
+              0 < q →
+                ∃ g,
+                  ∀ (S : Finset (Fin n)),
+                    S.Nonempty →
+                      min (q * 214) (S.card * 16 + min S.card (q + 1)) ≤
+                        Module.finrank ℂ
+                          ↥(S.sup fun i => Submodule.map (RectangularH3.U2Sector40.spread1016 g i) (T i))) ∧
+            ∀ (W : Fin n → Submodule ℂ (Fin 214 → ℂ)) (G : J → I → ℂ),
+              (∀ (i : Fin n), W i ≤ T i) →
+                (∀ (i : Fin n), Module.finrank ℂ ↥(W i) = 16) →
+                  (∀ (Y : I → Fin 214 → ℂ),
+                      (∀ (i : I), Y i ∈ W (rep i)) → (∀ (a : J), ∑ i, G a i • Y i = 0) → ∀ (i : I), Y i = 0) →
+                    ∃ x y, RectangularH3.Gale.GaleDirect (fun i => label (rep i)) G x y
+  ?? ∃ p q k,
+  RectangularH3.U2Sector40.Model1084 100 100 (RectangularH3.expected 100 100 9054) 16 214 ∧
+    4 ≤ 100 ∧
+      RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + 16 ∧
+        RectangularH3.deficit 100 100 9054 = 214 ∧
+          3 ≤ 16 ∧
+            2 ≤ k ∧
+              0 < q ∧
+                k * q < 16 ∧
+                  (q * 214 = p * 16 + 1 ∨ p * 16 = q * 214 + 1) ∧
+                    214 - 100 ≤ (k - 1) * p ∧ k * (16 + (100 - 3)) ≤ 214 ∧ k ≤ p ∧ k ≤ 214 - k * p ∧ k - 1 ≤ 16 - k * q
+  ?? <big (some Exists) depth=72>
+  ?? <big none depth=60>
+  ?? ∃ d E m z p q P Q x y,
+  RectangularH3.U2Sector40.ReceiverClaim1071 ∧
+    RectangularH3.U2Sector40.Model1063 100 100 (RectangularH3.expected 100 100 9054) d E 1 ∧
+      4 ≤ 100 ∧
+        E = RectangularH3.L 100 100 + d ∧
+          RectangularH3.deficit 100 100 9054 = E ∧
+            p + P ≤ 100 ∧
+              2 ≤ p ∧
+                0 < q ∧
+                  0 < P ∧
+                    0 < Q ∧
+                      0 < 1 ∧
+                        1 < d ∧
+                          E ≤ m * (d + (100 - 3)) ∧
+                            m * d + (z + 1) ≤ E ∧
+                              p * d = q * E + 1 ∧
+                                Q * E = P * d + (z + 1) ∧
+                                  (1 + z) * (d + (100 - 3)) ≤ E ∧
+                                    1 + z ≤ p ∧
+                                      0 < x ∧
+                                        0 < y ∧
+                                          x * 1 ≤ y * (z + 1) ∧
+                                            RectangularH3.expected 100 100 9054 = x * p + y * P ∧
+                                              RectangularH3.expected 100 100 9054 - 9054 = x * q + y * Q
+  ?? ∀ {a b k E d : ℕ} (p : Fin k → RectangularH3.ThirdV.Rows714 a) (U P : RectangularH3.ThirdV.Ymap733 b k E)
+  (lam : Fin k → ℂ),
+  RectangularH3.ThirdV.HasTests733 p U P lam →
+    ∀ (r : RectangularH3.ThirdV.Rows714 a),
+      RectangularH3.Contact.Generic fun z => RectangularH3.ThirdV.Later733 p U P z lam r
+  ?? ∃ H N n m A p k u,
+  RectangularH3.Backwards107.U1AllOwner.HeteroWhole.Flow.actualIndependentStockUniformDonorsDec26 100 100 9054
+      (RectangularH3.expected 100 100 9054) H N n m A p k u =
+    true
+  ?? ∃ q, RectangularH3.deficit 100 100 9054 ≤ 3 * 100 ∧ 2 ^ RectangularH3.U2Sector40.exp40 q + 6 ≤ 100 ∧ 100 ≤ q * 100
+  ?? ∀ {n : ℕ} {I J : Type} [inst : Fintype I] [Fintype J],
+  n ≤ 100 →
+    ∀ (label : Fin n ↪ Fin (RectangularH3.expected 100 100 9054)) (rep : I → Fin n),
+      ∃ T,
+        (∀ (S : Finset (Fin n)), Module.finrank ℂ ↥(S.sup T) = min (S.card * (16 + (100 - 3))) 214) ∧
+          (∀ (q : ℕ),
+              0 < q →
+                ∃ g,
+                  ∀ (S : Finset (Fin n)),
+                    S.Nonempty →
+                      min (q * 214) (S.card * 16 + 1) ≤
+                        Module.finrank ℂ
+                          ↥(S.sup fun i => Submodule.map (RectangularH3.U2Sector40.spread1016 g i) (T i))) ∧
+            ∀ (W : Fin n → Submodule ℂ (Fin 214 → ℂ)) (G : J → I → ℂ),
+              (∀ (i : Fin n), W i ≤ T i) →
+                (∀ (i : Fin n), Module.finrank ℂ ↥(W i) = 16) →
+                  (∀ (Y : I → Fin 214 → ℂ),
+                      (∀ (i : I), Y i ∈ W (rep i)) → (∀ (a : J), ∑ i, G a i • Y i = 0) → ∀ (i : I), Y i = 0) →
+                    ∃ x y, RectangularH3.Gale.GaleDirect (fun i => label (rep i)) G x y
+  ?? ∃ p q k m,
+  RectangularH3.U2Sector40.Model1063 100 100 (RectangularH3.expected 100 100 9054) 16 214 1 ∧
+    4 ≤ 100 ∧
+      RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + 16 ∧
+        RectangularH3.deficit 100 100 9054 = 214 ∧
+          3 ≤ 16 ∧
+            2 ≤ k ∧
+              0 < q ∧
+                k * q < 16 ∧
+                  (q * 214 = p * 16 + 1 ∨ p * 16 = q * 214 + 1) ∧
+                    214 - 100 ≤ (k - 1) * p ∧
+                      k * (16 + (100 - 3)) ≤ 214 ∧
+                        k ≤ p ∧ k ≤ 214 - k * p ∧ 214 ≤ m * (16 + (100 - 3)) ∧ m * 16 + k ≤ 214
+  ?? ∃ H N n m A p k u,
+  RectangularH3.Backwards107.U1AllOwner.HeteroWhole.Flow.actualPackedIndependentStockGradePaymentsDec26 100 100 9054
+      (RectangularH3.expected 100 100 9054) H N n m A p k u =
+    true
+  ?? ∃ H N n m k w u v x,
+  H + N = 9054 ∧
+    H * (m + 1) + N * n = RectangularH3.expected 100 100 9054 ∧
+      2 ≤ H ∧
+        2 ≤ N ∧
+          n ≤ m + 1 ∧
+            100 ≤ 100 ∧
+              2 * (m + 1) ≤ 100 ∧
+                k ≤ m + 1 ∧
+                  (w = RectangularH3.Backwards107.U1AllOwner.HeteroWhole.Flow.realNativeTriangleTotalDec26 k ∨
+                      8 ≤ k ∧
+                        10 ≤ w ∧
+                          w + 3 ≤
+                            RectangularH3.Backwards107.U1AllOwner.HeteroWhole.Flow.realNativeTriangleTotalDec26 k) ∧
+                    (∀ (l : Fin N), (2 * n + ∑ h, if l = u h ∨ l = v h then k else 0) ≤ 100) ∧
+                      (∀ (l : Fin N),
+                          (100 - n) * (100 - n) ≤
+                            RectangularH3.expected 100 100 9054 - n + n * (n - 1) +
+                              ∑ h, ((if l = u h then 2 * ↑(x h) else 0) + if l = v h then 2 * (w - ↑(x h)) else 0)) ∧
+                        (100 - (m + 1)) * (100 - (m + 1)) ≤
+                          RectangularH3.expected 100 100 9054 - (m + 1) + ((m + 1) * m - 2 * w)
+  ?? <big (some Exists) depth=72>
+  ?? ∃ n m k o j B u T,
+  k = n + 2 + m ∧
+    o = n + 2 + m * (n + 1) ∧
+      RectangularH3.deficit 100 100 9054 = (n + 1) * B + u ∧
+        u ≤ B ∧
+          o + j = 100 ∧
+            B + k = 100 ∧
+              k ≤ 100 ∧
+                k ≤ T ∧
+                  (100 - 1) * k ≤ j * T ∧
+                    T * (n + 2) ≤ B ∧
+                      k - 1 ≤ 100 - (k - 1) ∧
+                        RectangularH3.deficit 100 100 9054 + 3 ≤ RectangularH3.expected 100 100 9054 ∧
+                          RectangularH3.deficit 100 100 9054 ^ 2 ≤ RectangularH3.expected 100 100 9054 * 16 ∧
+                            (100 - (k - 1)) * RectangularH3.deficit 100 100 9054 ^ 2 ≤
+                              k * (100 - (k - 1) - (k - 1)) * 16 * RectangularH3.L 100 100
+  ?? ∃ M G,
+  have N := finRotate 100;
+  have d := fun i => M i + M (N i) - 100;
+  have t := fun g => 9054 - (M g + M ((Equiv.symm N) g));
+  ∑ i, M i = RectangularH3.expected 100 100 9054 ∧
+    (∀ (i : Fin 100), i ≠ G i ∧ N i ≠ G i) ∧
+      (∀ (i : Fin 100), d i + 1 ≤ M i) ∧
+        (∀ (g : Fin 100), M g ≤ 100) ∧
+          (∀ (g : Fin 100), M g + M ((Equiv.symm N) g) < 9054) ∧
+            (∀ (g : Fin 100), 100 ≤ M g + M ((Equiv.symm N) g)) ∧
+              (∀ (g : Fin 100),
+                  have i := G.symm g;
+                  M i ≤ M i / (d i + 1) * t g) ∧
+                (∀ (g : Fin 100),
+                    have i := G.symm g;
+                    (d i + 1) * ((M i + t g - 1) / t g) ≤ 100 - M g) ∧
+                  ∀ (g : Fin 100),
+                    have i := G.symm g;
+                    ↑((100 - M g) * t g) - ↑(RectangularH3.expected 100 100 9054 - M g - M ((Equiv.symm N) g)) ≤
+                      ↑(d i * M i)
+  ?? ∃ Q,
+  RectangularH3.ReducedLeafInputs0013 Q ∧
+    Q 100 100 9054 ∧
+      RectangularH3.L 100 100 + 5 ≤ 9054 ∧
+        3 * 100 < RectangularH3.deficit 100 100 9054 ∧
+          25 ≤ 100 ∧ 100 ≤ 47 ∧ 4 * 100 ≤ 100 ∧ 100 < 400 * 100 ∧ RectangularH3.L 100 100 + 100 < 9054
+  ?? ∀ {a b c d m E t z p q P Q x y : ℕ},
+  RectangularH3.Strict a b c →
+    5 ≤ a →
+      2 ≤ d →
+        d < b - a + 2 →
+          E = RectangularH3.L a b + d →
+            RectangularH3.deficit a b c = E →
+              p + P ≤ b →
+                2 ≤ p →
+                  0 < q →
+                    0 < P →
+                      0 < Q →
+                        0 < t →
+                          t < d →
+                            z + 1 ≤ 2 →
+                              E ≤ m * (d + (a - 3)) →
+                                m * d + 2 ≤ E →
+                                  p * d = q * E + t →
+                                    Q * E = P * d + (z + 1) →
+                                      (t + z) * (d + (a - 3)) ≤ E →
+                                        t + z ≤ p →
+                                          0 < x →
+                                            0 < y →
+                                              x * t ≤ y * (z + 1) →
+                                                RectangularH3.expected a b c = x * p + y * P →
+                                                  RectangularH3.expected a b c - c = x * q + y * Q →
+                                                    RectangularH3.GridSpan a b c (RectangularH3.expected a b c)
+  ?? ∃ H N n m k w u v x,
+  H + N = 9054 ∧
+    H * (m + 1) + N * n = RectangularH3.expected 100 100 9054 ∧
+      2 ≤ H ∧
+        2 ≤ N ∧
+          n ≤ m + 1 ∧
+            100 ≤ 100 ∧
+              2 * (m + 1) ≤ 100 ∧
+                k ≤ m + 1 ∧
+                  (w = RectangularH3.Backwards107.U1AllOwner.HeteroWhole.Flow.realNativeTriangleTotalDec26 k ∨
+                      8 ≤ k ∧
+                        10 ≤ w ∧
+                          w + 3 ≤
+                            RectangularH3.Backwards107.U1AllOwner.HeteroWhole.Flow.realNativeTriangleTotalDec26 k) ∧
+                    (∀ (l : Fin N), (2 * n + ∑ h, if l = u h ∨ l = v h then k else 0) ≤ 100) ∧
+                      (∀ (l : Fin N),
+                          (100 - n) * (100 - n) ≤
+                            RectangularH3.expected 100 100 9054 - n + n * (n - 1) +
+                              ∑ h, ((if l = u h then 2 * ↑(x h) else 0) + if l = v h then 2 * (w - ↑(x h)) else 0)) ∧
+                        (100 - (m + 1)) * (100 - (m + 1)) ≤
+                          RectangularH3.expected 100 100 9054 - (m + 1) + ((m + 1) * m - 2 * w)
+  ?? ∃ q s k T U,
+  3 ≤ 16 ∧
+    16 + 1 ≤ 100 ∧
+      RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + 16 ∧
+        q * k + s + 9054 = RectangularH3.expected 100 100 9054 ∧
+          RectangularH3.expected 100 100 9054 ≤ q * T + s * U ∧
+            3 ≤ U ∧ 16 * (U - 1) ≤ RectangularH3.L 100 100 ∧ RectangularH3.AxisGraph.twoSlotClassGate2135 100 100 16 T k
+  ?? ∃ Q,
+  RectangularH3.ReducedLeafInputs0013 Q ∧
+    Q 100 100 9054 ∧ RectangularH3.L 100 100 + 5 ≤ 9054 ∧ 3 * 100 < RectangularH3.deficit 100 100 9054 ∧ 48 ≤ 100
+  ?? ∃ u r, 9054 ≤ u ∧ RectangularH3.expected 100 100 9054 = r ∧ RectangularH3.GridSpan 100 100 u r
+  ?? ∃ m, 3 ≤ m ∧ 100 = 4 * (2 * m) ∧ 100 = 4 * (2 * m) ∧ 9054 = 8 * (2 * m)
+  ?? RectangularH3.Backwards107.actualOriginalFull75RollingDPDec25 100 100 9054 = true
+  ?? ∃ A,
+  RectangularH3.Backwards107.U1AllOwner.HeteroWhole.Multi.optimalTrueFanInUnrestrictedWholeBudget 100 100 9054
+      (RectangularH3.expected 100 100 9054) A =
+    true
+  ?? ∃ m k p S,
+  0 < k ∧
+    0 < p ∧
+      p < k ∧
+        2 * k + 1 ≤ 16 ∧
+          k + p + 3 ≤ m ∧
+            S ≤ m ∧
+              16 * p ≤ k * S ∧
+                16 + 1 ≤ 100 ∧
+                  k * m + p ≤ 100 ∧
+                    RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + 16 ∧
+                      16 * m + S ≤ RectangularH3.L 100 100 + 16 ∧
+                        k * RectangularH3.expected 100 100 9054 ≤
+                          (k * m + p) * (RectangularH3.expected 100 100 9054 - 9054)
+  ?? ∃ m k p,
+  0 < k ∧
+    0 < 16 ∧
+      16 + 1 ≤ 100 ∧
+        RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + 16 ∧
+          k * RectangularH3.expected 100 100 9054 ≤ (k * m + p) * (RectangularH3.expected 100 100 9054 - 9054) ∧
+            RectangularH3.AxisGraph.twoSlotClassGate2135 100 100 16 (k * m + p) k ∧
+              have j := (RectangularH3.expected 100 100 9054 - 9054) % k;
+              j = 0 ∨ RectangularH3.AxisGraph.twoSlotClassGate2135 100 100 16 (j * m + p * j / k) j
+  ?? ∃ m s k p,
+  3 ≤ k ∧
+    2 ≤ s ∧
+      2 ≤ p ∧
+        p < k ∧
+          k + p + 2 ≤ m ∧
+            p * s ≤ m ∧
+              k * m + p ≤ 100 ∧
+                RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + k * s ∧
+                  s * (k * m + p) ≤ RectangularH3.L 100 100 + k * s ∧
+                    k * RectangularH3.expected 100 100 9054 ≤ (k * m + p) * (RectangularH3.expected 100 100 9054 - 9054)
+  ?? ∃ m s k p,
+  3 ≤ k ∧
+    2 ≤ s ∧
+      2 ≤ p ∧
+        p < k ∧
+          k + p + 2 ≤ m ∧
+            p * s ≤ m ∧
+              k * m + p ≤ 100 ∧
+                RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + k * s ∧
+                  s * (k * m + p) ≤ RectangularH3.L 100 100 + k * s ∧
+                    k * RectangularH3.expected 100 100 9054 ≤ (k * m + p) * (RectangularH3.expected 100 100 9054 - 9054)
+  ?? <big none depth=60>
+  ?? ∃ d E z p q P Q x y,
+  RectangularH3.U2Sector40.ReceiverClaim1071 ∧
+    RectangularH3.U2Sector40.Model1084 100 100 (RectangularH3.expected 100 100 9054) d E ∧
+      4 ≤ 100 ∧
+        E = RectangularH3.L 100 100 + d ∧
+          RectangularH3.deficit 100 100 9054 = E ∧
+            p + P ≤ 100 ∧
+              2 ≤ p ∧
+                0 < q ∧
+                  0 < P ∧
+                    0 < Q ∧
+                      0 < 1 ∧
+                        1 < d ∧
+                          z ≤ Q ∧
+                            p * d = q * E + 1 ∧
+                              Q * E = P * d + (z + 1) ∧
+                                (1 + z) * (d + (100 - 3)) ≤ E ∧
+                                  1 + z ≤ p ∧
+                                    0 < x ∧
+                                      0 < y ∧
+                                        x * 1 ≤ y * (z + 1) ∧
+                                          RectangularH3.expected 100 100 9054 = x * p + y * P ∧
+                                            RectangularH3.expected 100 100 9054 - 9054 = x * q + y * Q
+  ?? ∃ q w j,
+  16 + 1 ≤ 100 ∧
+    RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + 16 ∧
+      RectangularH3.expected 100 100 9054 ≤ ∑ i, w i ∧
+        ∑ i, j i + 9054 = RectangularH3.expected 100 100 9054 ∧
+          ∀ (i : Fin q), RectangularH3.AxisGraph.canonicalEmptySlot2135 100 100 16 (w i) (j i)
+  ?? ∃ Q,
+  RectangularH3.ReducedLeafInputs0013 Q ∧
+    Q 100 100 9054 ∧
+      RectangularH3.L 100 100 + 5 ≤ 9054 ∧ 3 * 100 < RectangularH3.deficit 100 100 9054 ∧ 7 ≤ 100 ∧ 100 ≤ 12
+  ?? ∀ {a b c d m E t z p q P Q x y : ℕ},
+  RectangularH3.Strict a b c →
+    5 ≤ a →
+      2 ≤ d →
+        d < b - a + 2 →
+          E = RectangularH3.L a b + d →
+            RectangularH3.deficit a b c = E →
+              p + P ≤ b →
+                2 ≤ p →
+                  0 < q →
+                    0 < P →
+                      0 < Q →
+                        0 < t →
+                          t < d →
+                            z + 1 ≤ 2 →
+                              E ≤ m * (d + (a - 3)) →
+                                m * d + 2 ≤ E →
+                                  p * d = q * E + t →
+                                    Q * E = P * d + (z + 1) →
+                                      (t + z) * (d + (a - 3)) ≤ E →
+                                        t + z ≤ p →
+                                          0 < x →
+                                            0 < y →
+                                              x * t ≤ y * (z + 1) →
+                                                RectangularH3.expected a b c = x * p + y * P →
+                                                  RectangularH3.expected a b c - c = x * q + y * Q →
+                                                    RectangularH3.GridSpan a b c (RectangularH3.expected a b c)
+  ?? ∃ d extra E t z p q P Q x y,
+  RectangularH3.U2Sector40.Model1079 100 100 (RectangularH3.expected 100 100 9054) d E extra ∧
+    4 ≤ 100 ∧
+      E = RectangularH3.L 100 100 + d ∧
+        RectangularH3.deficit 100 100 9054 = E ∧
+          p + P ≤ 100 ∧
+            2 ≤ p ∧
+              0 < q ∧
+                0 < P ∧
+                  0 < Q ∧
+                    0 < t ∧
+                      t < d ∧
+                        z + 1 ≤ 1 ∧
+                          p * d = q * E + t ∧
+                            Q * E = P * d + (z + 1) ∧
+                              (t + z) * (d + extra) ≤ E ∧
+                                t + z ≤ p ∧
+                                  0 < x ∧
+                                    0 < y ∧
+                                      x * t ≤ y * (z + 1) ∧
+                                        RectangularH3.expected 100 100 9054 = x * p + y * P ∧
+                                          RectangularH3.expected 100 100 9054 - 9054 = x * q + y * Q
+  ?? ∀ {n : ℕ} {I J : Type} [inst : Fintype I] [Fintype J],
+  n ≤ 100 →
+    ∀ (label : Fin n ↪ Fin (RectangularH3.expected 100 100 9054)) (rep : I → Fin n),
+      ∃ T,
+        (∀ (S : Finset (Fin n)), Module.finrank ℂ ↥(S.sup T) = min (S.card * (16 + (100 - 3))) 214) ∧
+          (∀ (q : ℕ),
+              0 < q →
+                ∃ g,
+                  ∀ (S : Finset (Fin n)),
+                    S.Nonempty →
+                      min (q * 214) (S.card * 16 + 0) ≤
+                        Module.finrank ℂ
+                          ↥(S.sup fun i => Submodule.map (RectangularH3.U2Sector40.spread1016 g i) (T i))) ∧
+            ∀ (W : Fin n → Submodule ℂ (Fin 214 → ℂ)) (G : J → I → ℂ),
+              (∀ (i : Fin n), W i ≤ T i) →
+                (∀ (i : Fin n), Module.finrank ℂ ↥(W i) = 16) →
+                  (∀ (Y : I → Fin 214 → ℂ),
+                      (∀ (i : I), Y i ∈ W (rep i)) → (∀ (a : J), ∑ i, G a i • Y i = 0) → ∀ (i : I), Y i = 0) →
+                    ∃ x y, RectangularH3.Gale.GaleDirect (fun i => label (rep i)) G x y
+  ?? ∃ m, 9 ≤ m ∧ 100 = 4 * (2 * m + 1) ∧ 100 = 4 * (2 * m + 1) ∧ 9054 = 8 * (2 * m + 1)
+  ?? ∃ Q,
+  RectangularH3.ReducedLeafInputs0013 Q ∧
+    Q 100 100 9054 ∧
+      RectangularH3.L 100 100 + 5 ≤ 9054 ∧
+        3 * 100 < RectangularH3.deficit 100 100 9054 ∧
+          13 ≤ 100 ∧ 100 ≤ 24 ∧ 100 ≤ 34 ∧ 2 * RectangularH3.L 100 100 ≤ 9054 + 5
+  ?? ∃ k m p prime,
+  0 < k ∧
+    Nat.Prime prime ∧
+      9054 ≤ RectangularH3.expected 100 100 9054 ∧
+        k * RectangularH3.expected 100 100 9054 ≤ (k * m + p) * (RectangularH3.expected 100 100 9054 - 9054) ∧
+          ∃ e G x y,
+            RectangularH3.Gale.M2FloorSupport2135 k m p G ∧
+              RectangularH3.Gale.RawFieldDirect2135 (⇑e) (fun i t => ↑(G i t)) (fun u i => ↑(x u i)) fun u j => ↑(y u j)
+  ?? ∃ s t,
+  have r := 40 + 20 * (s + t) + 9 * s * t;
+  100 = 10 + 3 * s ∧
+    100 = 10 + 3 * t ∧ 9054 = 3 * r / 10 ∧ r % 10 ≠ 7 ∧ 3 * r % 10 * (6 + s + t) < 3 * (6 + s + t) + 9054
+  ?? <big (some Exists) depth=72>
+  ?? ∃ p,
+  0 < ↑p ∧
+    ↑p * (RectangularH3.deficit 100 100 9054 - RectangularH3.L 100 100) ⌈/⌉ RectangularH3.deficit 100 100 9054 *
+        RectangularH3.expected 100 100 9054 ≤
+      ↑p * (RectangularH3.expected 100 100 9054 - 9054)
+  ?? ∃ m, 3 ≤ m ∧ 100 = 4 * (2 * m) ∧ 100 = 4 * (2 * m) ∧ 9054 = 8 * (2 * m)
+  ?? RectangularH3.Backwards107.actualOriginalFull75RollingDPDec25 100 100 9054 = true
+  ?? RectangularH3.Backwards107.U1AllOwner.HeteroWhole.Flow.someOriginalIndividualFlow 100 100 9054
+    (RectangularH3.expected 100 100 9054) =
+  true
+  ?? ∃ m k p S,
+  0 < k ∧
+    0 < p ∧
+      p < k ∧
+        2 * k + 1 ≤ 16 ∧
+          k + p + 3 ≤ m ∧
+            S ≤ m ∧
+              16 * p ≤ k * S ∧
+                16 + 1 ≤ 100 ∧
+                  k * m + p ≤ 100 ∧
+                    RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + 16 ∧
+                      16 * m + S ≤ RectangularH3.L 100 100 + 16 ∧
+                        k * RectangularH3.expected 100 100 9054 ≤
+                          (k * m + p) * (RectangularH3.expected 100 100 9054 - 9054)
+  ?? ∃ k n B,
+  k = 3 + n ∧
+    k + B = 100 ∧
+      3 + 2 * n < 100 ∧
+        k ≤ B / 3 ∧
+          (100 - 1) * k ≤ (100 - (3 + 2 * n)) * (B / 3) ∧
+            2 * B ≤ RectangularH3.deficit 100 100 9054 ∧
+              RectangularH3.deficit 100 100 9054 ≤ 3 * B ∧
+                2 * k + RectangularH3.deficit 100 100 9054 < 2 * RectangularH3.L 100 100 ∧
+                  RectangularH3.L 100 100 < RectangularH3.deficit 100 100 9054 ∧
+                    RectangularH3.deficit 100 100 9054 ≤ 2 * RectangularH3.L 100 100 ∧
+                      RectangularH3.deficit 100 100 9054 < 9054 ∧
+                        have Lq := ↑(RectangularH3.L 100 100);
+                        have f := ↑(RectangularH3.deficit 100 100 9054 - RectangularH3.L 100 100);
+                        (1 + f / Lq) * (1 / (1 - Lq / ↑9054) + f / Lq) ≤ ↑k * (f / Lq)
+  ?? ∃ d E t z p q P Q x y,
+  RectangularH3.U2Sector40.Model1063 100 100 (RectangularH3.expected 100 100 9054) d E 1 ∧
+    4 ≤ 100 ∧
+      E = RectangularH3.L 100 100 + d ∧
+        RectangularH3.deficit 100 100 9054 = E ∧
+          p + P ≤ 100 ∧
+            2 ≤ p ∧
+              0 < q ∧
+                0 < P ∧
+                  0 < Q ∧
+                    0 < t ∧
+                      t < d ∧
+                        z + 1 ≤ 1 ∧
+                          p * d = q * E + t ∧
+                            Q * E = P * d + (z + 1) ∧
+                              (t + z) * (d + (100 - 3)) ≤ E ∧
+                                t + z ≤ p ∧
+                                  0 < x ∧
+                                    0 < y ∧
+                                      x * t ≤ y * (z + 1) ∧
+                                        RectangularH3.expected 100 100 9054 = x * p + y * P ∧
+                                          RectangularH3.expected 100 100 9054 - 9054 = x * q + y * Q
+  ?? ∃ P Q,
+  0 < 16 ∧
+    100 - 100 + 2 ≤ 16 ∧
+      16 < 100 ∧
+        RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + 16 ∧
+          0 < Q ∧
+            P ≤ 100 ∧
+              P * 16 ≤ Q * RectangularH3.deficit 100 100 9054 ∧
+                Q * RectangularH3.expected 100 100 9054 ≤ P * (RectangularH3.expected 100 100 9054 - 9054)
+  ?? ∃ m,
+  ∃ s ≤ m,
+    2 ≤ s ∧
+      5 ≤ m ∧
+        2 * m + 1 ≤ 100 ∧
+          RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + 2 * s ∧
+            s * (2 * m + 1) = RectangularH3.L 100 100 + 2 * s
+  ?? ∃ H n m k u,
+  H + H * 2 = 9054 ∧
+    H * (m + 1) + H * 2 * n = RectangularH3.expected 100 100 9054 ∧
+      2 ≤ H ∧
+        100 ≤ 100 ∧
+          n ≤ m + 1 ∧
+            2 * (m + 1) ≤ 100 ∧
+              2 * n + k ≤ 100 ∧
+                k ≤ m + 1 ∧
+                  3 ≤ u ∧
+                    4 * u ≤ k * (k - 1) ∧
+                      (100 - n) * (100 - n) ≤ RectangularH3.expected 100 100 9054 - n + n * (n - 1) + 2 * u ∧
+                        (100 - (m + 1)) * (100 - (m + 1)) ≤
+                          RectangularH3.expected 100 100 9054 - (m + 1) + ((m + 1) * m - 4 * u)
+  ?? ∀ q ∈ RectangularH3.SmallW.Layout.queries RectangularH3.SmallW.Raw.plain, RectangularH3.SmallW.Raw.Verified q
+  ?? ∀ q ∈ RectangularH3.SmallW.Layout.tests RectangularH3.SmallW.Layout.p1,
+  q.a = 5 → q.k = 7 → RectangularH3.SmallW.Raw.Verified q
+  ?? ∀ q ∈ RectangularH3.SmallW.Layout.tests RectangularH3.SmallW.Layout.p1,
+  q.a = 5 → q.k = 9 → RectangularH3.SmallW.Raw.Verified q
+  ?? ∀ q ∈ RectangularH3.SmallW.Layout.tests RectangularH3.SmallW.Layout.p1,
+  q.a = 6 → q.k = 7 → RectangularH3.SmallW.Raw.Verified q
+  ?? ∃ c, 9054 ≤ c ∧ RectangularH3.expected 100 100 9054 = RectangularH3.expected 100 100 c ∧ RectangularH3.SpanAt 100 100 c
+  ?? ∃ P,
+  (∀ {a b c : ℕ}, P a b c → RectangularH3.GridSpan a b c (RectangularH3.expected a b c)) ∧
+    RectangularH3.Backwards107.YearEnd.OriginalMarkSupplyInAnyAxisOrder P 100 100 9054
+  ?? ∃ cap,
+  9054 ≤ cap ∧ RectangularH3.SpanAt 100 100 (RectangularH3.plateauTop 100 100 (RectangularH3.expected 100 100 9054) cap)
+  ?? ∀ {a b c d m E t z p q P Q x y : ℕ},
+  RectangularH3.Strict a b c →
+    5 ≤ a →
+      2 ≤ d →
+        d < b - a + 2 →
+          E = RectangularH3.L a b + d →
+            RectangularH3.deficit a b c = E →
+              p + P ≤ b →
+                2 ≤ p →
+                  0 < q →
+                    0 < P →
+                      0 < Q →
+                        0 < t →
+                          t < d →
+                            z + 1 ≤ 2 →
+                              E ≤ m * (d + (a - 3)) →
+                                m * d + 2 ≤ E →
+                                  p * d = q * E + t →
+                                    Q * E = P * d + (z + 1) →
+                                      (t + z) * (d + (a - 3)) ≤ E →
+                                        t + z ≤ p →
+                                          0 < x →
+                                            0 < y →
+                                              x * t ≤ y * (z + 1) →
+                                                RectangularH3.expected a b c = x * p + y * P →
+                                                  RectangularH3.expected a b c - c = x * q + y * Q →
+                                                    RectangularH3.GridSpan a b c (RectangularH3.expected a b c)
+  ?? RectangularH3.Backwards107.actualOriginalFull75RollingDPDec25 100 100 9054 = true
+  ?? ∃ m s k p,
+  3 ≤ k ∧
+    2 ≤ s ∧
+      2 ≤ p ∧
+        p < k ∧
+          k + p + 2 ≤ m ∧
+            p * s ≤ m ∧
+              k * m + p ≤ 100 ∧
+                RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + k * s ∧
+                  s * (k * m + p) ≤ RectangularH3.L 100 100 + k * s ∧
+                    k * RectangularH3.expected 100 100 9054 ≤
+                        (k * m + p) * (RectangularH3.expected 100 100 9054 - 9054) ∧
+                      p * ((RectangularH3.expected 100 100 9054 - 9054) % k) < k
+  ?? ∃ g n m v,
+  g * 5 + g * 4 = 9054 ∧
+    g * 5 * (m + 1) + g * 4 * n = RectangularH3.expected 100 100 9054 ∧
+      0 < g ∧
+        0 < v ∧
+          20 * v ≤ m ∧
+            n ≤ m + 1 ∧
+              100 ≤ 100 ∧
+                2 * (m + 1) ≤ 100 ∧
+                  2 * n + 40 * v + 2 ≤ 100 ∧
+                    (100 - n) * (100 - n) ≤ RectangularH3.expected 100 100 9054 - n + n * (n - 1) + 490 * v ∧
+                      (100 - (m + 1)) * (100 - (m + 1)) ≤
+                        RectangularH3.expected 100 100 9054 - (m + 1) + ((m + 1) * m - 392 * v)
+  ?? ∃ Q,
+  RectangularH3.ReducedLeafInputs0013 Q ∧
+    Q 100 100 9054 ∧
+      RectangularH3.L 100 100 + 5 ≤ 9054 ∧ 3 * 100 < RectangularH3.deficit 100 100 9054 ∧ 13 ≤ 100 ∧ 100 ≤ 24 ∧ 65 ≤ 100
+  ?? ∃ t u, t ≤ u ∧ 100 = 7 + 3 * t ∧ 100 = 7 + 3 * u ∧ 9054 = 3 * (29 + 16 * (t + u) + 9 * t * u) / 5
+  ?? ∃ t,
+  9054 = RectangularH3.Backwards107.smallRankHigh0225 100 100 (RectangularH3.expected 100 100 9054) ∧
+    RectangularH3.L 100 100 ≤ 9054 ∧
+      6 ≤ t ∧
+        2 * t + 1 ≤ 100 ∧
+          RectangularH3.deficit 100 100 9054 = t * (RectangularH3.L 100 100 - t + 1) ∧
+            (RectangularH3.expected 100 100 9054 - 9054) % (t - 1) = 0 ∧ (t - 1) * (RectangularH3.L 100 100 - t) % 2 = 0
+  ?? ∃ p s j q,
+  5 ≤ 100 ∧
+    2 ≤ 16 ∧
+      16 + 2 ≤ 100 ∧
+        RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + 16 ∧
+          p * 16 + (16 + s) = RectangularH3.deficit 100 100 9054 ∧
+            0 < s ∧
+              s < 16 ∧
+                s ≤ min (100 - 3) (100 - 16 - 1) ∧
+                  0 < j ∧
+                    p + (q + j) ≤ 100 ∧
+                      q * 16 ≤ j * s ∧
+                        j * RectangularH3.expected 100 100 9054 ≤
+                            (j * (p + 1) + q) * (RectangularH3.expected 100 100 9054 - 9054) ∧
+                          (j * (p + 1) + q + if s / Nat.gcd 16 s = 1 then Nat.choose 16 s else (2 * 16).choose s) - 1 ≤
+                            RectangularH3.expected 100 100 9054
+  ?? ∀ {p e l q v K d : ℕ},
+  0 < l →
+    1 ≤ q →
+      0 < v →
+        v < l →
+          p + e = q * l + v →
+            K + 3 ≤ p → (p + e) * (d + 1) ≤ K * l → RectangularH3.X2.OriginalLongLiteralSeed1528 p e l K d
+  ?? <big (some Exists) depth=72>
+  ?? <big (some Exists) depth=72>
+  ?? ∀ {a b c d m E t z p q P Q x y : ℕ},
+  RectangularH3.Strict a b c →
+    5 ≤ a →
+      2 ≤ d →
+        d < b - a + 2 →
+          E = RectangularH3.L a b + d →
+            RectangularH3.deficit a b c = E →
+              p + P ≤ b →
+                2 ≤ p →
+                  0 < q →
+                    0 < P →
+                      0 < Q →
+                        0 < t →
+                          t < d →
+                            z + 1 ≤ 2 →
+                              E ≤ m * (d + (a - 3)) →
+                                m * d + 2 ≤ E →
+                                  p * d = q * E + t →
+                                    Q * E = P * d + (z + 1) →
+                                      (t + z) * (d + (a - 3)) ≤ E →
+                                        t + z ≤ p →
+                                          0 < x →
+                                            0 < y →
+                                              x * t ≤ y * (z + 1) →
+                                                RectangularH3.expected a b c = x * p + y * P →
+                                                  RectangularH3.expected a b c - c = x * q + y * Q →
+                                                    RectangularH3.GridSpan a b c (RectangularH3.expected a b c)
+  ?? ∃ mark,
+  9 ≤ 100 ∧
+    3 * 100 ≤ 100 ∧
+      15 * (100 + 100 - 2) ≤ 8 * 9054 ∧
+        5 * (100 + 100 - 2) ≤ 2 * (100 * 100 - RectangularH3.expected 100 100 9054) ∧
+          23 * (100 * 100 - RectangularH3.expected 100 100 9054) ≤ 88 * (100 + 100 - 2) ∧
+            9054 ≤ (100 - 1) * (100 - 1) ∧
+              3 * 100 < 100 * 100 - RectangularH3.expected 100 100 9054 ∧
+                100 * 100 - RectangularH3.expected 100 100 9054 + 12 ≤ 4 * (100 + 100 - 2) ∧
+                  9054 + (100 * 100 - RectangularH3.expected 100 100 9054) + 30 ≤ 6 * (100 + 100 - 2) ∧
+                    9054 + (100 * 100 - RectangularH3.expected 100 100 9054) + 3 * (100 + 3) ≤
+                        RectangularH3.expected 100 100 9054 ∧
+                      RectangularH3.PaperPencil.Paper721ActualWholeAliasedBank1753 100 100
+                        (RectangularH3.expected 100 100 9054) (Fin (RectangularH3.expected 100 100 9054 - 9054)) (Fin 6)
+                        (Fin (100 - 6)) (Fin (100 - 6)) mark
+  ?? ∃ Q,
+  RectangularH3.ReducedLeafInputs0013 Q ∧
+    Q 100 100 9054 ∧
+      RectangularH3.L 100 100 + 5 ≤ 9054 ∧
+        3 * 100 < RectangularH3.deficit 100 100 9054 ∧
+          13 ≤ 100 ∧ 100 ≤ 24 ∧ 35 ≤ 100 ∧ 100 ≤ 64 ∧ 2 * RectangularH3.L 100 100 ≤ 9054 + 5
+  ?? ∀ {p e l v K d : ℕ},
+  0 < l →
+    0 < v →
+      v < l →
+        p + e = l + v → K + 3 ≤ p → (p + e) * (d + 1) ≤ K * l → RectangularH3.X2.OriginalLongLiteralSeed1528 p e l K d
+  ?? <big (some Exists) depth=72>
+  ?? ∃ m s k,
+  3 ≤ k ∧
+    2 ≤ s ∧
+      k + 3 ≤ m ∧
+        s ≤ m ∧
+          k * m + 1 ≤ 100 ∧
+            RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + k * s ∧
+              s * (k * m + 1) ≤ RectangularH3.L 100 100 + k * s ∧
+                k * RectangularH3.expected 100 100 9054 ≤ (k * m + 1) * (RectangularH3.expected 100 100 9054 - 9054)
+  ?? <big (some Exists) depth=72>
+  ?? ∃ Q,
+  RectangularH3.ReducedLeafInputs0013 Q ∧
+    Q 100 100 9054 ∧
+      RectangularH3.L 100 100 + 5 ≤ 9054 ∧
+        3 * 100 < RectangularH3.deficit 100 100 9054 ∧
+          25 ≤ 100 ∧ 100 ≤ 47 ∧ 100 < 4 * 100 ∧ 2 * RectangularH3.L 100 100 ≤ 9054 + 5
+  ?? ∃ p,
+  0 < ↑p ∧
+    ↑p * 16 ⌈/⌉ RectangularH3.deficit 100 100 9054 * RectangularH3.expected 100 100 9054 ≤
+      ↑p * (RectangularH3.expected 100 100 9054 - 9054)
+  ?? ∃ p,
+  0 < ↑p ∧
+    ↑p * (RectangularH3.deficit 100 100 9054 - RectangularH3.L 100 100) ⌈/⌉ RectangularH3.deficit 100 100 9054 *
+        RectangularH3.expected 100 100 9054 ≤
+      ↑p * (RectangularH3.expected 100 100 9054 - 9054)
+  ?? ∃ P,
+  RectangularH3.Backwards107.YearEnd.SixUpper P ∧
+    RectangularH3.Backwards107.YearEnd.SixLow P ∧
+      RectangularH3.Backwards107.ScopeRankTopGuard0711 P 100 100 9054 ∧
+        RectangularH3.L 100 100 + 5 ≤ 9054 ∧
+          3 * 100 < RectangularH3.deficit 100 100 9054 ∧
+            25 ≤ 100 ∧
+              100 ≤ 47 ∧
+                400 * 100 ≤ 100 ∧
+                  ¬RectangularH3.PaperPencil.highAllNatGate0218 100 100 9054 (RectangularH3.expected 100 100 9054) ∧
+                    RectangularH3.Backwards107.CurrentP71.hard 100 100 9054 (RectangularH3.expected 100 100 9054)
+  ?? ∃ d E t z p q P Q x y,
+  RectangularH3.U2Sector40.Model1048 100 100 (RectangularH3.expected 100 100 9054) d E ∧
+    5 ≤ 100 ∧
+      E = RectangularH3.L 100 100 + d ∧
+        RectangularH3.deficit 100 100 9054 = E ∧
+          p + P ≤ 100 ∧
+            2 ≤ p ∧
+              0 < q ∧
+                0 < P ∧
+                  0 < Q ∧
+                    0 < t ∧
+                      t < d ∧
+                        z + 1 ≤ 100 - 3 ∧
+                          p * d = q * E + t ∧
+                            Q * E = P * d + (z + 1) ∧
+                              (t + z) * (d + (100 - 3)) ≤ E ∧
+                                t + z ≤ p ∧
+                                  0 < x ∧
+                                    0 < y ∧
+                                      x * t ≤ y * (z + 1) ∧
+                                        RectangularH3.expected 100 100 9054 = x * p + y * P ∧
+                                          RectangularH3.expected 100 100 9054 - 9054 = x * q + y * Q
+  ?? ∃ n m k T,
+  12 ≤ 100 ∧
+    RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + 16 ∧
+      4 * 16 < 100 ∧
+        3 ≤ k ∧
+          2 * k ≤ 100 + 1 ∧
+            5 * k ≤ 100 ∧
+              0 < m ∧
+                n ≤ m ∧
+                  n * (100 - (k - 1)) ≤ m * (100 - (k - 1) - (k - 1)) ∧
+                    m * (RectangularH3.L 100 100 + 3 * 16) ≤ n * k * 16 ∧
+                      k ≤ T ∧ (100 - 1) * k ≤ (100 - (2 * k - 3)) * T ∧ 3 * T ≤ 100 - k
+  ?? ∃ P Q,
+  0 < 16 ∧
+    100 - 100 + 2 ≤ 16 ∧
+      16 + 2 ≤ 100 ∧
+        RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + 16 ∧
+          0 < Q ∧
+            P ≤ 100 ∧
+              P * 16 ≤ Q * RectangularH3.deficit 100 100 9054 ∧
+                Q * RectangularH3.expected 100 100 9054 ≤ P * (RectangularH3.expected 100 100 9054 - 9054)
+  ?? ∃ n, 48 ≤ n ∧ 100 = 4 * n ∧ 100 = 4 * n ∧ 9054 = 8 * n
+  ?? ∀ {a b c d m E t z p q P Q x y : ℕ},
+  RectangularH3.Strict a b c →
+    5 ≤ a →
+      2 ≤ d →
+        d < b - a + 2 →
+          E = RectangularH3.L a b + d →
+            RectangularH3.deficit a b c = E →
+              p + P ≤ b →
+                2 ≤ p →
+                  0 < q →
+                    0 < P →
+                      0 < Q →
+                        0 < t →
+                          t < d →
+                            z + 1 ≤ 2 →
+                              E ≤ m * (d + (a - 3)) →
+                                m * d + 2 ≤ E →
+                                  p * d = q * E + t →
+                                    Q * E = P * d + (z + 1) →
+                                      (t + z) * (d + (a - 3)) ≤ E →
+                                        t + z ≤ p →
+                                          0 < x →
+                                            0 < y →
+                                              x * t ≤ y * (z + 1) →
+                                                RectangularH3.expected a b c = x * p + y * P →
+                                                  RectangularH3.expected a b c - c = x * q + y * Q →
+                                                    RectangularH3.GridSpan a b c (RectangularH3.expected a b c)
+  ?? RectangularH3.Backwards107.U1AllOwner.scanNativeFanout 100 100 9054 (RectangularH3.expected 100 100 9054) = true
+  ?? ∃ m, 3 ≤ m ∧ 100 = 4 * (2 * m) ∧ 100 = 4 * (2 * m) ∧ 9054 = 8 * (2 * m)
+  ?? RectangularH3.Backwards107.actualOriginalFull75RollingDPDec25 100 100 9054 = true
+  ?? RectangularH3.Backwards107.U1AllOwner.anySizeTightPairTest 100 100 9054 (RectangularH3.expected 100 100 9054) = true
+  ?? RectangularH3.Backwards107.U1AllOwner.eligibleTruncatedSolo 100 100 9054 (RectangularH3.expected 100 100 9054) = true
+  ?? ∀ {a b c d m E t z p q P Q x y u : ℕ},
+  RectangularH3.Strict a b c →
+    5 ≤ a →
+      2 ≤ d →
+        d < b - a + 2 →
+          E = RectangularH3.L a b + d →
+            RectangularH3.deficit a b c = E →
+              p + P ≤ b →
+                2 ≤ p →
+                  0 < q →
+                    0 < P →
+                      0 < Q →
+                        0 < t →
+                          t < d →
+                            2 ≤ u →
+                              u ≤ a - 3 →
+                                z + 1 ≤ u →
+                                  E ≤ m * (d + (a - 3)) →
+                                    m * d + u ≤ E →
+                                      p * d = q * E + t →
+                                        Q * E = P * d + (z + 1) →
+                                          (t + z) * (d + (a - 3)) ≤ E →
+                                            t + z ≤ p →
+                                              0 < x →
+                                                0 < y →
+                                                  x * t ≤ y * (z + 1) →
+                                                    RectangularH3.expected a b c = x * p + y * P →
+                                                      RectangularH3.expected a b c - c = x * q + y * Q →
+                                                        RectangularH3.GridSpan a b c (RectangularH3.expected a b c)
+  ?? ∃ Q,
+  RectangularH3.ReducedLeafInputs0013 Q ∧
+    Q 100 100 9054 ∧
+      RectangularH3.L 100 100 + 5 ≤ 9054 ∧
+        3 * 100 < RectangularH3.deficit 100 100 9054 ∧
+          25 ≤ 100 ∧ 100 ≤ 47 ∧ 4 * 100 ≤ 100 ∧ 100 < 400 * 100 ∧ 9054 ≤ RectangularH3.L 100 100 + 100
+  ?? ∃ m s k,
+  3 ≤ k ∧
+    2 ≤ s ∧
+      k + 3 ≤ m ∧
+        s ≤ m ∧
+          k * m + 1 ≤ 100 ∧
+            RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + k * s ∧
+              s * (k * m + 1) ≤ RectangularH3.L 100 100 + k * s ∧
+                k * RectangularH3.expected 100 100 9054 ≤ (k * m + 1) * (RectangularH3.expected 100 100 9054 - 9054)
+  ?? ∃ k n m i o T,
+  12 ≤ 100 ∧
+    RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + 16 ∧
+      16 ≤ 100 ∧
+        2 * k ≤ 100 + 1 ∧
+          5 * k ≤ 100 ∧
+            0 < m ∧
+              n ≤ m ∧
+                n * (100 - (k - 1)) ≤ m * (100 - (k - 1) - (k - 1)) ∧
+                  m * (RectangularH3.L 100 100 + 3 * 16) ≤ n * k * 16 ∧
+                    i + 2 ≤ k ∧
+                      o = i + 2 + (k - (i + 2)) * (i + 1) ∧
+                        o ≤ 100 ∧
+                          k ≤ T ∧
+                            (100 - 1) * k ≤ (100 - o) * T ∧
+                              T * (i + 2) ≤ 100 - k ∧
+                                (i + 1) * (100 - k) ≤ RectangularH3.deficit 100 100 9054 ∧
+                                  RectangularH3.deficit 100 100 9054 ≤ (i + 2) * (100 - k)
+  ?? ∃ M n d A,
+  have N := finRotate 100;
+  have e := fun g => 9054 - (M g + M ((Equiv.symm N) g));
+  have Q := RectangularH3.Backwards107.groupedQuota0411 d A;
+  ∑ i, M i = RectangularH3.expected 100 100 9054 ∧
+    (∀ (i : Fin 100), ∑ g, A i g = M i) ∧
+      (∀ (i g : Fin 100), A i g = 0 ∨ ↑(d i) + 1 ≤ A i g) ∧
+        (∀ (i g : Fin 100), 0 < A i g → i ≠ g ∧ N i ≠ g) ∧
+          (∀ (g : Fin 100), M g ≤ 100) ∧
+            (∀ (g : Fin 100), M g + M ((Equiv.symm N) g) < 9054) ∧
+              (∀ (g : Fin 100), 100 ≤ M g + M ((Equiv.symm N) g)) ∧
+                (∀ (i : Fin 100), 100 - M (N i) + ↑(d i) = M i) ∧
+                  (∀ (i g : Fin 100), A i g ≤ A i g / (↑(d i) + 1) * e g) ∧
+                    (∀ (g : Fin 100), ∑ j, (↑j + 1) * ((Q j g + e g - 1) / e g) ≤ 100 - M g) ∧
+                      ∀ (g : Fin 100),
+                        ↑((100 - M g) * e g) - ↑(RectangularH3.expected 100 100 9054 - M g - M ((Equiv.symm N) g)) ≤
+                          ↑(∑ j, ↑j * Q j g)
+  ?? ∃ j, RectangularH3.Bank29.Accept89 100 100 9054 j
+  ?? <big (some Exists) depth=70>
+  ?? ∃ k mark,
+  0 < 16 ∧
+    RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + 16 ∧
+      RectangularH3.deficit 100 100 9054 ≤ 3 * 100 ∧
+        3 ≤ k ∧
+          k ≤ 100 ∧
+            k ≤ 100 ∧
+              RectangularH3.deficit 100 100 9054 + 4 ≤ RectangularH3.expected 100 100 9054 ∧
+                RectangularH3.deficit 100 100 9054 ^ 2 ≤ RectangularH3.expected 100 100 9054 * 16 ∧
+                  RectangularH3.deficit 100 100 9054 ^ 2 ≤
+                      RectangularH3.expected 100 100 9054 * RectangularH3.L 100 100 ∧
+                    (100 - (k - 1)) * RectangularH3.deficit 100 100 9054 ^ 2 ≤
+                        k * (100 - (k - 1) - (k - 1)) * 16 * RectangularH3.L 100 100 ∧
+                      k - 1 ≤ 100 - (k - 1) ∧
+                        RectangularH3.PaperPencil.Paper721ActualWholeAliasedBank1753 100 100
+                          (RectangularH3.expected 100 100 9054) (Fin (RectangularH3.expected 100 100 9054 - 9054))
+                          (Fin k) (Fin (100 - k)) (Fin (100 - k)) mark
+  ?? ∃ n m k o j B u T d,
+  RectangularH3.deficit 100 100 9054 = RectangularH3.L 100 100 + d ∧
+    0 < d ∧
+      RectangularH3.deficit 100 100 9054 ≤ 3 * 100 ∧
+        3 ≤ k ∧
+          k ≤ 100 ∧
+            k ≤ 100 ∧
+              RectangularH3.deficit 100 100 9054 + 4 ≤ RectangularH3.expected 100 100 9054 ∧
+                RectangularH3.deficit 100 100 9054 ^ 2 ≤ RectangularH3.expected 100 100 9054 * d ∧
+                  RectangularH3.deficit 100 100 9054 ^ 2 ≤
+                      RectangularH3.expected 100 100 9054 * RectangularH3.L 100 100 ∧
+                    (100 - (k - 1)) * RectangularH3.deficit 100 100 9054 ^ 2 ≤
+                        k * (100 - (k - 1) - (k - 1)) * d * RectangularH3.L 100 100 ∧
+                      k - 1 ≤ 100 - (k - 1) ∧
+                        k = n + 2 + m ∧
+                          o = n + 2 + m * (n + 1) ∧
+                            RectangularH3.deficit 100 100 9054 = (n + 1) * B + u ∧
+                              u ≤ B ∧ o + j = 100 ∧ B + k = 100 ∧ k ≤ T ∧ (100 - 1) * k ≤ j * T ∧ T * (n + 2) ≤ B
+  ?? ∃ j, RectangularH3.Bank29.Cycle40.Single40.Accept31 100 100 9054 j
+  ?? List.instMembership.1
+  (RectangularH3.Backwards107.YearEnd.Pencil40.keys RectangularH3.Backwards107.YearEnd.Pencil40.table) (100, 100, 9054)
+  ?? ∃ mark,
+  25 ≤ 100 ∧
+    RectangularH3.V24Third.threshold (100 ^ 2) ≤ 100 ∧
+      2 * (100 + 100 - 2) ≤ 9054 + 5 ∧
+        9054 ≤ (100 - 1) * (100 - 1) ∧
+          3 * 100 < RectangularH3.deficit 100 100 9054 ∧
+            ∀
+              (q :
+                MvPolynomial
+                  (RectangularH3.PaperPencil.HighRealRows2227
+                      (Fin
+                        (⌈↑(RectangularH3.deficit 100 100 9054) / ↑(100 + 100 - 2) + 5 / (↑(100 + 100 - 2) - 5)⌉₊ + 2))
+                      (Fin
+                        (100 -
+                          (⌈↑(RectangularH3.deficit 100 100 9054) / ↑(100 + 100 - 2) + 5 / (↑(100 + 100 - 2) - 5)⌉₊ +
+                            2)))
+                      (Fin
+                        (100 -
+                          (⌈↑(RectangularH3.deficit 100 100 9054) / ↑(100 + 100 - 2) + 5 / (↑(100 + 100 - 2) - 5)⌉₊ +
+                            2))) ×
+                    Fin (100 * 100 - RectangularH3.expected 100 100 9054))
+                  ℂ),
+              q ≠ 0 →
+                ∃ dy dx v N,
+                  (RectangularH3.SharedSpine.highRadial2135 (RectangularH3.PaperPencil.paperRawX1716 v)
+                          (RectangularH3.PaperPencil.paperRawY1716 v)).rank =
+                      RectangularH3.expected 100 100 9054 ∧
+                    Function.Injective N.mulVec ∧
+                      N.mulVecLin.range =
+                          (RectangularH3.SharedSpine.highRadial2135 (RectangularH3.PaperPencil.paperRawX1716 v)
+                                (RectangularH3.PaperPencil.paperRawY1716 v)).mulVecLin.ker ∧
+                        (MvPolynomial.eval fun t =>
+                              ((RectangularH3.PaperPencil.high_real_alias_poly2227 mark dy dx).map
+                                    ⇑(MvPolynomial.eval v) *
+                                  N)
+                                t.1 t.2)
+                            q ≠
+                          0
+  ?? RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) < 100
+  ?? 3 ≤ RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054)
+  ?? RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) ≤ 100
+  ?? 100 * 100 - RectangularH3.expected 100 100 9054 +
+    (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) + 1) ≤
+  RectangularH3.expected 100 100 9054
+  ?? 100 * 100 - RectangularH3.expected 100 100 9054 ≤
+  RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) *
+    (RectangularH3.L 100 100 -
+        RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) +
+      1)
+  ?? (100 * 100 - RectangularH3.expected 100 100 9054) ^ 2 ≤
+  RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) *
+      RectangularH3.L 100 100 *
+    (100 * 100 - RectangularH3.expected 100 100 9054 - RectangularH3.L 100 100)
+  ?? 100 * 100 - RectangularH3.expected 100 100 9054 + RectangularH3.L 100 100 <
+  RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) *
+    RectangularH3.L 100 100
+  ?? (9054 * RectangularH3.L 100 100 -
+      (9054 - RectangularH3.L 100 100) *
+        (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) *
+            RectangularH3.L 100 100 -
+          (100 * 100 - RectangularH3.expected 100 100 9054))) ^
+    2 ≤
+  4 * (9054 - RectangularH3.L 100 100) *
+      (RectangularH3.expected 100 100 9054 * RectangularH3.L 100 100 -
+          9054 * (100 * 100 - RectangularH3.expected 100 100 9054) +
+        1) *
+    (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) *
+          RectangularH3.L 100 100 -
+        (100 * 100 - RectangularH3.expected 100 100 9054) -
+      RectangularH3.L 100 100)
+  ?? 0 < RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1 + 100 - 2
+  ?? RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1 + 100 - 2 <
+  RectangularH3.L 100 100
+  ?? RectangularH3.Endpoint47.price (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) 9054
+    (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054))
+    (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1 + 100 - 2) ≤
+  9054
+  ?? RectangularH3.Endpoint47.price (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) 9054
+    (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054))
+    (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1 + 100 - 2) ≤
+  100 * 100 - RectangularH3.expected 100 100 9054
+  ?? (100 * 100 - RectangularH3.expected 100 100 9054) * RectangularH3.L 100 100 ≤
+  RectangularH3.Endpoint47.price (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) 9054
+      (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054))
+      (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1 + 100 - 2) *
+    (100 * 100 - RectangularH3.expected 100 100 9054 - RectangularH3.L 100 100)
+  ?? ((100 * 100 - RectangularH3.expected 100 100 9054 -
+          RectangularH3.Endpoint47.price (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) 9054
+            (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054))
+            (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1 + 100 -
+              2)) *
+        (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1 + 100 - 2) -
+      (9054 -
+          RectangularH3.Endpoint47.price (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) 9054
+            (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054))
+            (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1 + 100 -
+              2)) *
+        RectangularH3.L 100 100) ^
+    2 ≤
+  4 *
+        (RectangularH3.Endpoint47.price (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) 9054
+              (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054))
+              (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1 +
+                  100 -
+                2) *
+            (100 * 100 - RectangularH3.expected 100 100 9054 - RectangularH3.L 100 100) -
+          (100 * 100 - RectangularH3.expected 100 100 9054) * RectangularH3.L 100 100) *
+      (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1 + 100 - 2) *
+    (RectangularH3.L 100 100 -
+      (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1 + 100 - 2))
+  ?? 100 * 100 - RectangularH3.expected 100 100 9054 +
+    RectangularH3.Endpoint47.price (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) 9054
+      (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054))
+      (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1 + 100 - 2) ≤
+  RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) *
+    RectangularH3.L 100 100
+  ?? (100 * 100 - RectangularH3.expected 100 100 9054 +
+        RectangularH3.Endpoint47.price (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) 9054
+          (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054))
+          (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1 + 100 -
+            2)) *
+      (RectangularH3.L 100 100 -
+        (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1 + 100 -
+          2)) +
+    RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) *
+        (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1) *
+      RectangularH3.L 100 100 ≤
+  RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) *
+      RectangularH3.L 100 100 *
+    (RectangularH3.L 100 100 -
+      (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1 + 100 - 2))
+  ?? 2 ≤
+  (RectangularH3.deficit 100 100 9054 +
+        (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)) /
+      100 +
+    1
+  ?? (RectangularH3.deficit 100 100 9054 +
+        (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)) /
+      100 +
+    1 ≤
+  100
+  ?? 1 +
+    (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1 + 1 -
+        ((RectangularH3.deficit 100 100 9054 +
+              (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)) /
+            100 +
+          1)) *
+      ((RectangularH3.deficit 100 100 9054 +
+              (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)) /
+            100 +
+          1 -
+        1) ≤
+  100
+  ?? 0 <
+  100 -
+    ((RectangularH3.deficit 100 100 9054 +
+          (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)) %
+        100 +
+      1)
+  ?? 1 +
+    (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1 + 1 -
+        ((RectangularH3.deficit 100 100 9054 +
+                (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)) /
+              100 +
+            1 -
+          1)) *
+      ((RectangularH3.deficit 100 100 9054 +
+              (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)) /
+            100 +
+          1 -
+        1) ≤
+  100
+  ?? (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1) *
+    (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1) ≤
+  RectangularH3.Bank29.after
+    ((RectangularH3.deficit 100 100 9054 +
+          (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)) /
+        100 +
+      1)
+    ((RectangularH3.deficit 100 100 9054 +
+        (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)) %
+      100)
+    (100 -
+      ((RectangularH3.deficit 100 100 9054 +
+            (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)) %
+          100 +
+        1))
+    (RectangularH3.Bank29.P 100
+      (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)
+      ((RectangularH3.deficit 100 100 9054 +
+            (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)) /
+          100 +
+        1))
+  ?? (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1) *
+      ((RectangularH3.deficit 100 100 9054 +
+            (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)) /
+          100 +
+        1) *
+    (100 - (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1 + 1)) ≤
+  RectangularH3.Bank29.after
+    ((RectangularH3.deficit 100 100 9054 +
+          (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)) /
+        100 +
+      1)
+    ((RectangularH3.deficit 100 100 9054 +
+        (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)) %
+      100)
+    (100 -
+      ((RectangularH3.deficit 100 100 9054 +
+            (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)) %
+          100 +
+        1))
+    (RectangularH3.Bank29.U 100
+      (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)
+      ((RectangularH3.deficit 100 100 9054 +
+            (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)) /
+          100 +
+        1))
+  ?? (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1) *
+      (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1) +
+    (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1) *
+        ((RectangularH3.deficit 100 100 9054 +
+              (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)) /
+            100 +
+          1) *
+      (100 - (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1 + 1)) ≤
+  RectangularH3.Bank29.after
+    ((RectangularH3.deficit 100 100 9054 +
+          (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)) /
+        100 +
+      1)
+    ((RectangularH3.deficit 100 100 9054 +
+        (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)) %
+      100)
+    (100 -
+      ((RectangularH3.deficit 100 100 9054 +
+            (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)) %
+          100 +
+        1))
+    (RectangularH3.Bank29.H 100
+      (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)
+      ((RectangularH3.deficit 100 100 9054 +
+            (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)) /
+          100 +
+        1))
+  ?? List.instMembership.1
+  (RectangularH3.Backwards107.YearEnd.Grouped40.keys RectangularH3.Backwards107.YearEnd.Grouped40.Twelve.table)
+  (100, 100, 9054)
+  ?? 7 * RectangularH3.V24Central.cap28 100 100 9054 + 4 ≤ RectangularH3.expected 100 100 9054 / 100
+  ?? 3 * RectangularH3.V24Central.cap28 100 100 9054 + 1 ≤ 9054 - 100
+  ?? RectangularH3.expected 100 100 9054 - 100 - (2 * RectangularH3.expected 100 100 9054 / 100 - 100) ≤
+  (100 - (RectangularH3.expected 100 100 9054 / 100 + 1)) * (9054 - 100 - RectangularH3.V24Central.cap28 100 100 9054)
+  ?? ∀ (i : Fin 100),
+  RectangularH3.expected 100 100 9054 - 100 -
+      RectangularH3.EarlyTransport46.thirdDegree100 100 100 (RectangularH3.expected 100 100 9054) i ≤
+    (100 -
+        RectangularH3.EarlyTransport46.balancedOwner100 100 (RectangularH3.expected 100 100 9054) ((finRotate 100) i)) *
+      (9054 - 100 - RectangularH3.EarlyTransport46.thirdDegree100 100 100 (RectangularH3.expected 100 100 9054) i)
+  ?? 4 * (RectangularH3.expected 100 100 9054 / 100 + 1) +
+      (9054 - 100 - (2 * RectangularH3.expected 100 100 9054 / 100 - 100) - 1) *
+        RectangularH3.V24Central.cap28 100 100 9054 +
+    ((RectangularH3.expected 100 100 9054 * (RectangularH3.L 100 100 + 9054) - 100 * 100 * 9054) / 100 + 1) ≤
+  RectangularH3.expected 100 100 9054 - 100 - RectangularH3.V24Central.cap28 100 100 9054
+  ?? 7 * RectangularH3.V24Central.cap28 100 100 9054 + 4 ≤ RectangularH3.expected 100 100 9054 / 100
+  ?? 3 * RectangularH3.V24Central.cap28 100 100 9054 + 1 ≤ 9054 - 100
+  ?? RectangularH3.expected 100 100 9054 - 100 - (2 * RectangularH3.expected 100 100 9054 / 100 - 100) ≤
+  (100 - (RectangularH3.expected 100 100 9054 / 100 + 1)) * (9054 - 100 - RectangularH3.V24Central.cap28 100 100 9054)
+  ?? ∀ (i : Fin 100),
+  RectangularH3.expected 100 100 9054 - 100 -
+      RectangularH3.EarlyTransport46.thirdDegree100 100 100 (RectangularH3.expected 100 100 9054) i ≤
+    (100 -
+        RectangularH3.EarlyTransport46.balancedOwner100 100 (RectangularH3.expected 100 100 9054) ((finRotate 100) i)) *
+      (9054 - 100 - RectangularH3.EarlyTransport46.thirdDegree100 100 100 (RectangularH3.expected 100 100 9054) i)
+  ?? 4 * (RectangularH3.expected 100 100 9054 / 100 + 1) +
+      (9054 - 100 - (2 * RectangularH3.expected 100 100 9054 / 100 - 100) - 1) *
+        RectangularH3.V24Central.cap28 100 100 9054 +
+    ((RectangularH3.expected 100 100 9054 * (RectangularH3.L 100 100 + 9054) - 100 * 100 * 9054) / 100 + 1) ≤
+  RectangularH3.expected 100 100 9054 - 100 - RectangularH3.V24Central.cap28 100 100 9054
+  ?? List.instMembership.1 RectangularH3.Bank29.Cycle40.Single40.keys (100, 100, 9054)
+  ?? RectangularH3.V24Central.cap28 100 100 9054 ≤ 15
+  ?? 7 * RectangularH3.V24Central.cap28 100 100 9054 + 4 ≤ RectangularH3.expected 100 100 9054 / 100
+  ?? 3 * RectangularH3.V24Central.cap28 100 100 9054 + 1 ≤ 9054 - 100
+  ?? RectangularH3.expected 100 100 9054 - 100 - (2 * RectangularH3.expected 100 100 9054 / 100 - 100) ≤
+  (100 - (RectangularH3.expected 100 100 9054 / 100 + 1)) * (9054 - 100 - RectangularH3.V24Central.cap28 100 100 9054)
+  ?? 4 * (RectangularH3.expected 100 100 9054 / 100 + 1) +
+      (9054 - 100 - (2 * RectangularH3.expected 100 100 9054 / 100 - 100) - 1) *
+        RectangularH3.V24Central.cap28 100 100 9054 +
+    ((RectangularH3.expected 100 100 9054 * (RectangularH3.L 100 100 + 9054) - 100 * 100 * 9054) / 100 + 1) ≤
+  RectangularH3.expected 100 100 9054 - 100 - RectangularH3.V24Central.cap28 100 100 9054
+  ?? RectangularH3.V24Central.cap28 100 100 9054 ≤ 15
+  ?? ∀ (i : Fin 100),
+  1 ≤ RectangularH3.EarlyTransport46.thirdDegree100 100 100 (RectangularH3.expected 100 100 9054) i ∧
+    RectangularH3.EarlyTransport46.thirdDegree100 100 100 (RectangularH3.expected 100 100 9054) i ≤
+        RectangularH3.V24Central.cap28 100 100 9054 ∧
+      RectangularH3.expected 100 100 9054 / 100 ≤
+          RectangularH3.EarlyTransport46.balancedOwner100 100 (RectangularH3.expected 100 100 9054) i ∧
+        RectangularH3.EarlyTransport46.balancedOwner100 100 (RectangularH3.expected 100 100 9054) i ≤
+          RectangularH3.expected 100 100 9054 / 100 + 1
+  ?? ∃ A B C D,
+  (∀ (i : Fin 100),
+      A i + B i + C i + D i =
+        RectangularH3.PaperPencil.nativeSupplyU6 100 100 (RectangularH3.expected 100 100 9054) i) ∧
+    ∀ (i : Fin 100),
+      A i + B ((Equiv.symm (finRotate 100)) i) + C ((Equiv.symm (finRotate 100)) ((Equiv.symm (finRotate 100)) i)) +
+          D ((Equiv.symm (finRotate 100)) ((Equiv.symm (finRotate 100)) ((Equiv.symm (finRotate 100)) i))) =
+        RectangularH3.PaperPencil.nativeZtoTwoU6 100 100 9054 (RectangularH3.expected 100 100 9054)
+          (RectangularH3.expected 100 100 9054 * (RectangularH3.L 100 100 + 9054) - 100 * 100 * 9054) i
+  ?? ∀ (i : Fin 100),
+  7 * RectangularH3.EarlyTransport46.thirdDegree100 100 100 (RectangularH3.expected 100 100 9054) i + 4 ≤
+    RectangularH3.EarlyTransport46.balancedOwner100 100 (RectangularH3.expected 100 100 9054) i
+  ?? ∀ (i g : Fin 100),
+  have dp :=
+    RectangularH3.EarlyTransport46.thirdDegree100 100 100 (RectangularH3.expected 100 100 9054)
+      ((Equiv.symm (finRotate 100)) g);
+  have ell := 9054 - 100 - dp;
+  have cells := RectangularH3.expected 100 100 9054 - 100 - dp;
+  2 * RectangularH3.EarlyTransport46.thirdDegree100 100 100 (RectangularH3.expected 100 100 9054) i + 1 ≤ ell ∧
+    cells ≤ (100 - RectangularH3.EarlyTransport46.balancedOwner100 100 (RectangularH3.expected 100 100 9054) g) * ell ∧
+      4 * (RectangularH3.expected 100 100 9054 / 100 + 1) + (ell - 1) * RectangularH3.V24Central.cap28 100 100 9054 +
+          RectangularH3.EarlyTransport46.balancedOwner100 100
+            (RectangularH3.expected 100 100 9054 * (RectangularH3.L 100 100 + 9054) - 100 * 100 * 9054) g ≤
+        cells
+  ?? RectangularH3.V24Central.cap28 100 100 9054 ≤ 15
+  ?? ∀ (i : Fin 100),
+  1 ≤ RectangularH3.EarlyTransport46.thirdDegree100 100 100 (RectangularH3.expected 100 100 9054) i ∧
+    RectangularH3.EarlyTransport46.thirdDegree100 100 100 (RectangularH3.expected 100 100 9054) i ≤
+        RectangularH3.V24Central.cap28 100 100 9054 ∧
+      RectangularH3.expected 100 100 9054 / 100 ≤
+          RectangularH3.EarlyTransport46.balancedOwner100 100 (RectangularH3.expected 100 100 9054) i ∧
+        RectangularH3.EarlyTransport46.balancedOwner100 100 (RectangularH3.expected 100 100 9054) i ≤
+          RectangularH3.expected 100 100 9054 / 100 + 1
+  ?? ∃ A B C D,
+  (∀ (i : Fin 100),
+      A i + B i + C i + D i =
+        RectangularH3.PaperPencil.nativeSupplyU6 100 100 (RectangularH3.expected 100 100 9054) i) ∧
+    ∀ (i : Fin 100),
+      A i + B ((Equiv.symm (finRotate 100)) i) + C ((Equiv.symm (finRotate 100)) ((Equiv.symm (finRotate 100)) i)) +
+          D ((Equiv.symm (finRotate 100)) ((Equiv.symm (finRotate 100)) ((Equiv.symm (finRotate 100)) i))) =
+        RectangularH3.PaperPencil.nativeZtoTwoU6 100 100 9054 (RectangularH3.expected 100 100 9054)
+          (RectangularH3.expected 100 100 9054 * (RectangularH3.L 100 100 + 9054) - 100 * 100 * 9054) i
+  ?? ∀ (i : Fin 100),
+  7 * RectangularH3.EarlyTransport46.thirdDegree100 100 100 (RectangularH3.expected 100 100 9054) i + 4 ≤
+    RectangularH3.EarlyTransport46.balancedOwner100 100 (RectangularH3.expected 100 100 9054) i
+  ?? ∀ (i g : Fin 100),
+  have dp :=
+    RectangularH3.EarlyTransport46.thirdDegree100 100 100 (RectangularH3.expected 100 100 9054)
+      ((Equiv.symm (finRotate 100)) g);
+  have ell := 9054 - 100 - dp;
+  have cells := RectangularH3.expected 100 100 9054 - 100 - dp;
+  2 * RectangularH3.EarlyTransport46.thirdDegree100 100 100 (RectangularH3.expected 100 100 9054) i + 1 ≤ ell ∧
+    cells ≤ (100 - RectangularH3.EarlyTransport46.balancedOwner100 100 (RectangularH3.expected 100 100 9054) g) * ell ∧
+      4 * (RectangularH3.expected 100 100 9054 / 100 + 1) + (ell - 1) * RectangularH3.V24Central.cap28 100 100 9054 +
+          RectangularH3.EarlyTransport46.balancedOwner100 100
+            (RectangularH3.expected 100 100 9054 * (RectangularH3.L 100 100 + 9054) - 100 * 100 * 9054) g ≤
+        cells
+  ?? List.instMembership.1 RectangularH3.Divide44.known (100, 100, 9054)
+  ?? List.instMembership.1
+  (RectangularH3.Backwards107.YearEnd.Grouped40.keys RectangularH3.Backwards107.YearEnd.Grouped40.First8.table)
+  (100, 100, 9054)
+  ?? RectangularH3.Mini40.prior 100 100 9054 = true
+  ?? List.instMembership.1
+  (RectangularH3.Backwards107.YearEnd.Grouped40.keys RectangularH3.Backwards107.YearEnd.Grouped40.More.table)
+  (100, 100, 9054)
+  ?? ∃ F, F.LocalRows
+  ?? ∃ k w, RectangularH3.V24Central.DP29.fast 100 100 9054 k w = true
+  ?? ∃ F auth, F.Banks auth ∧ F.Admissible auth
+  ?? RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) < 100
+  ?? 3 ≤ RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054)
+  ?? RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) ≤ 100
+  ?? 100 * 100 - RectangularH3.expected 100 100 9054 +
+    (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) + 1) ≤
+  RectangularH3.expected 100 100 9054
+  ?? 100 * 100 - RectangularH3.expected 100 100 9054 ≤
+  RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) *
+    (RectangularH3.L 100 100 -
+        RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) +
+      1)
+  ?? (100 * 100 - RectangularH3.expected 100 100 9054) ^ 2 ≤
+  RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) *
+      RectangularH3.L 100 100 *
+    (100 * 100 - RectangularH3.expected 100 100 9054 - RectangularH3.L 100 100)
+  ?? 100 * 100 - RectangularH3.expected 100 100 9054 + RectangularH3.L 100 100 <
+  RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) *
+    RectangularH3.L 100 100
+  ?? (9054 * RectangularH3.L 100 100 -
+      (9054 - RectangularH3.L 100 100) *
+        (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) *
+            RectangularH3.L 100 100 -
+          (100 * 100 - RectangularH3.expected 100 100 9054))) ^
+    2 ≤
+  4 * (9054 - RectangularH3.L 100 100) *
+      (RectangularH3.expected 100 100 9054 * RectangularH3.L 100 100 -
+          9054 * (100 * 100 - RectangularH3.expected 100 100 9054) +
+        1) *
+    (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) *
+          RectangularH3.L 100 100 -
+        (100 * 100 - RectangularH3.expected 100 100 9054) -
+      RectangularH3.L 100 100)
+  ?? 0 < RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1 + 100 - 2
+  ?? RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1 + 100 - 2 <
+  RectangularH3.L 100 100
+  ?? RectangularH3.Endpoint47.price (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) 9054
+    (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054))
+    (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1 + 100 - 2) ≤
+  9054
+  ?? RectangularH3.Endpoint47.price (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) 9054
+    (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054))
+    (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1 + 100 - 2) ≤
+  100 * 100 - RectangularH3.expected 100 100 9054
+  ?? (100 * 100 - RectangularH3.expected 100 100 9054) * RectangularH3.L 100 100 ≤
+  RectangularH3.Endpoint47.price (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) 9054
+      (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054))
+      (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1 + 100 - 2) *
+    (100 * 100 - RectangularH3.expected 100 100 9054 - RectangularH3.L 100 100)
+  ?? ((100 * 100 - RectangularH3.expected 100 100 9054 -
+          RectangularH3.Endpoint47.price (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) 9054
+            (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054))
+            (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1 + 100 -
+              2)) *
+        (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1 + 100 - 2) -
+      (9054 -
+          RectangularH3.Endpoint47.price (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) 9054
+            (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054))
+            (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1 + 100 -
+              2)) *
+        RectangularH3.L 100 100) ^
+    2 ≤
+  4 *
+        (RectangularH3.Endpoint47.price (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) 9054
+              (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054))
+              (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1 +
+                  100 -
+                2) *
+            (100 * 100 - RectangularH3.expected 100 100 9054 - RectangularH3.L 100 100) -
+          (100 * 100 - RectangularH3.expected 100 100 9054) * RectangularH3.L 100 100) *
+      (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1 + 100 - 2) *
+    (RectangularH3.L 100 100 -
+      (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1 + 100 - 2))
+  ?? 100 * 100 - RectangularH3.expected 100 100 9054 +
+    RectangularH3.Endpoint47.price (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) 9054
+      (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054))
+      (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1 + 100 - 2) ≤
+  RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) *
+    RectangularH3.L 100 100
+  ?? (100 * 100 - RectangularH3.expected 100 100 9054 +
+        RectangularH3.Endpoint47.price (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) 9054
+          (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054))
+          (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1 + 100 -
+            2)) *
+      (RectangularH3.L 100 100 -
+        (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1 + 100 -
+          2)) +
+    RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) *
+        (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1) *
+      RectangularH3.L 100 100 ≤
+  RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) *
+      RectangularH3.L 100 100 *
+    (RectangularH3.L 100 100 -
+      (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1 + 100 - 2))
+  ?? 2 ≤
+  (RectangularH3.deficit 100 100 9054 +
+        (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)) /
+      100 +
+    1
+  ?? (RectangularH3.deficit 100 100 9054 +
+        (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)) /
+      100 +
+    1 ≤
+  100
+  ?? 1 +
+    (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1 + 1 -
+        ((RectangularH3.deficit 100 100 9054 +
+              (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)) /
+            100 +
+          1)) *
+      ((RectangularH3.deficit 100 100 9054 +
+              (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)) /
+            100 +
+          1 -
+        1) ≤
+  100
+  ?? 0 <
+  100 -
+    ((RectangularH3.deficit 100 100 9054 +
+          (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)) %
+        100 +
+      1)
+  ?? 1 +
+    (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1 + 1 -
+        ((RectangularH3.deficit 100 100 9054 +
+                (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)) /
+              100 +
+            1 -
+          1)) *
+      ((RectangularH3.deficit 100 100 9054 +
+              (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)) /
+            100 +
+          1 -
+        1) ≤
+  100
+  ?? (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1) *
+    (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1) ≤
+  RectangularH3.Bank29.after
+    ((RectangularH3.deficit 100 100 9054 +
+          (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)) /
+        100 +
+      1)
+    ((RectangularH3.deficit 100 100 9054 +
+        (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)) %
+      100)
+    (100 -
+      ((RectangularH3.deficit 100 100 9054 +
+            (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)) %
+          100 +
+        1))
+    (RectangularH3.Bank29.P 100
+      (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)
+      ((RectangularH3.deficit 100 100 9054 +
+            (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)) /
+          100 +
+        1))
+  ?? (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1) *
+      ((RectangularH3.deficit 100 100 9054 +
+            (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)) /
+          100 +
+        1) *
+    (100 - (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1 + 1)) ≤
+  RectangularH3.Bank29.after
+    ((RectangularH3.deficit 100 100 9054 +
+          (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)) /
+        100 +
+      1)
+    ((RectangularH3.deficit 100 100 9054 +
+        (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)) %
+      100)
+    (100 -
+      ((RectangularH3.deficit 100 100 9054 +
+            (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)) %
+          100 +
+        1))
+    (RectangularH3.Bank29.U 100
+      (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)
+      ((RectangularH3.deficit 100 100 9054 +
+            (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)) /
+          100 +
+        1))
+  ?? (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1) *
+      (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1) +
+    (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1) *
+        ((RectangularH3.deficit 100 100 9054 +
+              (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)) /
+            100 +
+          1) *
+      (100 - (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1 + 1)) ≤
+  RectangularH3.Bank29.after
+    ((RectangularH3.deficit 100 100 9054 +
+          (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)) /
+        100 +
+      1)
+    ((RectangularH3.deficit 100 100 9054 +
+        (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)) %
+      100)
+    (100 -
+      ((RectangularH3.deficit 100 100 9054 +
+            (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)) %
+          100 +
+        1))
+    (RectangularH3.Bank29.H 100
+      (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)
+      ((RectangularH3.deficit 100 100 9054 +
+            (RectangularH3.Endpoint47.height (RectangularH3.L 100 100) (RectangularH3.deficit 100 100 9054) - 1)) /
+          100 +
+        1))
+  ?? ∃ j, RectangularH3.Bank29.Accept31 100 100 9054 j
+  ?? RectangularH3.V28Fifth.threshold (100 ^ 2) ≤ 100
+  ?? ∃ F, F.LocalRows
+  ?? ∃ h, RectangularH3.Bank29.dualTest 100 100 9054 (RectangularH3.expected 100 100 9054) h
+  ?? ∃ j d x p X Y u v s t,
+  RectangularH3.Bank29.Fan49.acceptsPartial 100 99 9054 (RectangularH3.expected 100 100 9054) j d x p X Y u v s t
+  ?? ∃ j W Nw,
+  (100, 100, RectangularH3.Backwards107.smallRankHigh0225 100 100 (RectangularH3.expected 100 100 9054),
+      RectangularH3.expected 100 100 9054, j, W, Nw) ∈
+    RectangularH3.Backwards107.YearEnd.OnlyTrueFifthWideUpperCycleDec27.selected134
+  ?? RectangularH3.Dyn37.accept 100 100 9054 (RectangularH3.expected 100 100 9054) = true
+  ?? ∃ mark,
+  25 ≤ 100 ∧
+    RectangularH3.V24Peak.threshold (100 ^ 2) ≤ 100 ∧
+      2 * (100 + 100 - 2) ≤ 9054 + 5 ∧
+        9054 ≤ (100 - 1) * (100 - 1) ∧
+          3 * 100 < RectangularH3.deficit 100 100 9054 ∧
+            ∀
+              (q :
+                MvPolynomial
+                  (RectangularH3.PaperPencil.HighRealRows2227
+                      (Fin
+                        (⌈↑(RectangularH3.deficit 100 100 9054) / ↑(100 + 100 - 2) + 5 / (↑(100 + 100 - 2) - 5)⌉₊ + 2))
+                      (Fin
+                        (100 -
+                          (⌈↑(RectangularH3.deficit 100 100 9054) / ↑(100 + 100 - 2) + 5 / (↑(100 + 100 - 2) - 5)⌉₊ +
+                            2)))
+                      (Fin
+                        (100 -
+                          (⌈↑(RectangularH3.deficit 100 100 9054) / ↑(100 + 100 - 2) + 5 / (↑(100 + 100 - 2) - 5)⌉₊ +
+                            2))) ×
+                    Fin (100 * 100 - RectangularH3.expected 100 100 9054))
+                  ℂ),
+              q ≠ 0 →
+                ∃ dy dx v N,
+                  (RectangularH3.SharedSpine.highRadial2135 (RectangularH3.PaperPencil.paperRawX1716 v)
+                          (RectangularH3.PaperPencil.paperRawY1716 v)).rank =
+                      RectangularH3.expected 100 100 9054 ∧
+                    Function.Injective N.mulVec ∧
+                      N.mulVecLin.range =
+                          (RectangularH3.SharedSpine.highRadial2135 (RectangularH3.PaperPencil.paperRawX1716 v)
+                                (RectangularH3.PaperPencil.paperRawY1716 v)).mulVecLin.ker ∧
+                        (MvPolynomial.eval fun t =>
+                              ((RectangularH3.PaperPencil.high_real_alias_poly2227 mark dy dx).map
+                                    ⇑(MvPolynomial.eval v) *
+                                  N)
+                                t.1 t.2)
+                            q ≠
+                          0
+  ?? ∃ F auth, F.Banks auth ∧ F.Admissible auth
+  ?? ∀ (i : Fin 100),
+  2 *
+          RectangularH3.EarlyTransport46.thirdDegree100 100 100
+            (RectangularH3.expected 100 100 (RectangularH3.L 100 100 + (9054 - RectangularH3.L 100 100))) i +
+        1 ≤
+      (fun g =>
+          RectangularH3.L 100 100 + (9054 - RectangularH3.L 100 100) - 100 -
+            RectangularH3.EarlyTransport46.thirdDegree100 100 100
+              (RectangularH3.expected 100 100 (RectangularH3.L 100 100 + (9054 - RectangularH3.L 100 100)))
+              ((Equiv.symm (finRotate 100)) g))
+        ((finRotate 100) ((finRotate 100) i)) ∧
+    2 *
+          RectangularH3.EarlyTransport46.thirdDegree100 100 100
+            (RectangularH3.expected 100 100 (RectangularH3.L 100 100 + (9054 - RectangularH3.L 100 100))) i +
+        1 ≤
+      (fun g =>
+          RectangularH3.L 100 100 + (9054 - RectangularH3.L 100 100) - 100 -
+            RectangularH3.EarlyTransport46.thirdDegree100 100 100
+              (RectangularH3.expected 100 100 (RectangularH3.L 100 100 + (9054 - RectangularH3.L 100 100)))
+              ((Equiv.symm (finRotate 100)) g))
+        ((finRotate 100) ((finRotate 100) ((finRotate 100) i)))
+  ?? ∀ (g : Fin 100),
+  (0 <
+        RectangularH3.EarlyTransport46.thirdDegree100 100 100
+          (RectangularH3.expected 100 100 (RectangularH3.L 100 100 + (9054 - RectangularH3.L 100 100))) g ∧
+      3 *
+            RectangularH3.EarlyTransport46.thirdDegree100 100 100
+              (RectangularH3.expected 100 100 (RectangularH3.L 100 100 + (9054 - RectangularH3.L 100 100))) g +
+          2 ≤
+        RectangularH3.EarlyTransport46.balancedOwner100 100
+          (RectangularH3.expected 100 100 (RectangularH3.L 100 100 + (9054 - RectangularH3.L 100 100))) g) ∧
+    1 ≤
+      RectangularH3.L 100 100 + (9054 - RectangularH3.L 100 100) - 100 -
+        RectangularH3.EarlyTransport46.thirdDegree100 100 100
+          (RectangularH3.expected 100 100 (RectangularH3.L 100 100 + (9054 - RectangularH3.L 100 100)))
+          ((Equiv.symm (finRotate 100)) g)
+  ?? ∃ w, RectangularH3.Backwards107.YearEnd.Flex40.accept 100 100 9054 w
+  ?? ∃ j d x p X Y u v s t W Nw,
+  RectangularH3.Bank29.Fan49.cert52 100 99 9054 (RectangularH3.expected 100 100 9054) j d x p X Y u v s t W Nw
+  ?? ∃ F, F.Covers
+  ?? ∃ j d x p X Y u v s t W Nw,
+  RectangularH3.Bank29.Fan49.cert51 100 99 9054 (RectangularH3.expected 100 100 9054) j d x p X Y u v s t W Nw
+  ?? ∃ mark,
+  25 ≤ 100 ∧
+    RectangularH3.V24Outer.threshold (100 ^ 2) ≤ 100 ∧
+      2 * (100 + 100 - 2) ≤ 9054 + 5 ∧
+        9054 ≤ (100 - 1) * (100 - 1) ∧
+          3 * 100 < RectangularH3.deficit 100 100 9054 ∧
+            ∀
+              (q :
+                MvPolynomial
+                  (RectangularH3.PaperPencil.HighRealRows2227
+                      (Fin
+                        (⌈↑(RectangularH3.deficit 100 100 9054) / ↑(100 + 100 - 2) + 5 / (↑(100 + 100 - 2) - 5)⌉₊ + 2))
+                      (Fin
+                        (100 -
+                          (⌈↑(RectangularH3.deficit 100 100 9054) / ↑(100 + 100 - 2) + 5 / (↑(100 + 100 - 2) - 5)⌉₊ +
+                            2)))
+                      (Fin
+                        (100 -
+                          (⌈↑(RectangularH3.deficit 100 100 9054) / ↑(100 + 100 - 2) + 5 / (↑(100 + 100 - 2) - 5)⌉₊ +
+                            2))) ×
+                    Fin (100 * 100 - RectangularH3.expected 100 100 9054))
+                  ℂ),
+              q ≠ 0 →
+                ∃ dy dx v N,
+                  (RectangularH3.SharedSpine.highRadial2135 (RectangularH3.PaperPencil.paperRawX1716 v)
+                          (RectangularH3.PaperPencil.paperRawY1716 v)).rank =
+                      RectangularH3.expected 100 100 9054 ∧
+                    Function.Injective N.mulVec ∧
+                      N.mulVecLin.range =
+                          (RectangularH3.SharedSpine.highRadial2135 (RectangularH3.PaperPencil.paperRawX1716 v)
+                                (RectangularH3.PaperPencil.paperRawY1716 v)).mulVecLin.ker ∧
+                        (MvPolynomial.eval fun t =>
+                              ((RectangularH3.PaperPencil.high_real_alias_poly2227 mark dy dx).map
+                                    ⇑(MvPolynomial.eval v) *
+                                  N)
+                                t.1 t.2)
+                            q ≠
+                          0
