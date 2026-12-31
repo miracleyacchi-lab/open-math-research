@@ -1,0 +1,27 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4500 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o FBV4DistinctPair9OriginalCompoundV3_2039Type.olean FBV4DistinctPair9OriginalCompoundV3_2039Type.lean
+RectangularH3.FBOriginalV24.dp9OrigFreeRead2039 : ∀ (point : RectangularH3.FBOriginalV24.DP9Var2039 → ℂ),
+  (RectangularH3.FBOriginalV24.dp9FullFreeActual2039 point).submatrix ⇑RectangularH3.FBOriginalV24.dp9OrigSrcEquiv2039
+      ⇑RectangularH3.FBOriginalV24.dp9OrigFreeEquiv2039 =
+    RectangularH3.FBOriginalV24.v4localA 9 (RectangularH3.FBOriginalV24.dp9OrigFactors2039 point)
+'RectangularH3.FBOriginalV24.dp9OrigFreeRead2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9OrigRadMarkRead2039 : ∀ (j : RectangularH3.FBOriginalV24.LD 9),
+  (RectangularH3.FBOriginalV24.dp9OrigD2039 j).1 = 1 ∧ (RectangularH3.FBOriginalV24.dp9OrigD2039 j).2 = 0 ↔
+    ↑j = RectangularH3.FBOriginalV24.v4lCp 9 * (RectangularH3.FBOriginalV24.v4lt 9).width
+'RectangularH3.FBOriginalV24.dp9OrigRadMarkRead2039' depends on axioms: [propext, Quot.sound]
+RectangularH3.FBOriginalV24.dp9OrigRadRead2039 : ∀ (point : RectangularH3.FBOriginalV24.DP9Var2039 → ℂ),
+  RectangularH3.FBOriginalV24.dp9RadMatrix2039.submatrix ⇑RectangularH3.FBOriginalV24.dp9OrigRadEquiv2039
+      ⇑RectangularH3.FBOriginalV24.dp9OrigD2039 =
+    RectangularH3.FBOriginalV24.v4localB 9 (RectangularH3.FBOriginalV24.dp9OrigFactors2039 point)
+'RectangularH3.FBOriginalV24.dp9OrigRadRead2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.dp9OrigCorrRead2039 : ∀ (point : RectangularH3.FBOriginalV24.DP9Var2039 → ℂ)
+  (h : RectangularH3.FBOriginalV24.DP9Corr2039),
+  (RectangularH3.FBOriginalV24.dp9ActualC2039 point h).submatrix ⇑RectangularH3.FBOriginalV24.dp9OrigSrcEquiv2039
+      ⇑RectangularH3.FBOriginalV24.dp9OrigD2039 =
+    RectangularH3.FBOriginalV24.v4localCorr 9 (RectangularH3.FBOriginalV24.dp9OrigFactors2039 point)
+      (RectangularH3.FBOriginalV24.dp9OrigCorrLabel2039 h)
+'RectangularH3.FBOriginalV24.dp9OrigCorrRead2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.v4_local_pair9_distinct_structural2039 : RectangularH3.FBOriginalV24.V4LocalWitness 9
+'RectangularH3.FBOriginalV24.v4_local_pair9_distinct_structural2039' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+monitored_exit=0 elapsed_s=3.009 peak_rss_kib=2384028 proc_sample_kib=2371932 rusage_peak_kib=2384028 user_s=1.759 system_s=1.092

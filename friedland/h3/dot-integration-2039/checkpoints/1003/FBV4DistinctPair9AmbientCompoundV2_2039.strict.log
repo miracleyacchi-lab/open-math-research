@@ -1,0 +1,12 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4500 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o FBV4DistinctPair9AmbientCompoundV2_2039.olean FBV4DistinctPair9AmbientCompoundV2_2039.lean
+'RectangularH3.FBOriginalV24.dp9RankIndexOnto2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp9TopFreeActualOnto2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp9FreeActualNormal2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+FBV4DistinctPair9AmbientCompoundV2_2039.lean:105:9: error(lean.unknownIdentifier): Unknown identifier `dp9ProjectedSolutionGeneric2039`
+FBV4DistinctPair9AmbientCompoundV2_2039.lean:107:2: error: No goals to be solved
+'RectangularH3.FBOriginalV24.dp9ProjectedSolution2039' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FBOriginalV24.dp9SemanticAmbient2039' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+monitored_exit=1 elapsed_s=4.217 peak_rss_kib=2385792 proc_sample_kib=2385332 rusage_peak_kib=2385792 user_s=2.687 system_s=1.441
