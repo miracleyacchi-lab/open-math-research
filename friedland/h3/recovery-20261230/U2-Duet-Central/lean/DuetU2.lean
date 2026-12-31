@@ -38,3 +38,5 @@ import DuetU2.Reindex72
 import DuetU2.Arith85S
 import DuetU2.Lemma85Small
 import DuetU2.Lemma85
+import DuetU2.TangentLimit
+import DuetU2.Lemma733

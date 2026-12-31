@@ -38,6 +38,8 @@ import DuetU2.Reindex72
 import DuetU2.Arith85S
 import DuetU2.Lemma85Small
 import DuetU2.Lemma85
+import DuetU2.TangentLimit
+import DuetU2.Lemma733
 
 /-! 型の照合と公理の確認。各定理が propext, Classical.choice, Quot.sound 以外の公理に
 依存しないことを `#print axioms` で記録する。 -/
@@ -304,3 +306,11 @@ open RectangularH3.DuetU2
 #print axioms le_ceil_mul
 #print axioms lemma85_small
 #print axioms lemma85_second
+#print axioms complexSpan_of_range
+#print axioms complexSpan_of_limit
+#print axioms tanP_pair
+#print axioms tanP_pairs
+#print axioms tanP_rel
+#print axioms complexSpan_of_rangeI
+#print axioms complexSpan_of_tanP
+#print axioms lemma733_limit
