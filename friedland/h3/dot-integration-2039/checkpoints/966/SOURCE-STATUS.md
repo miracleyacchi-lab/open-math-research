@@ -1,0 +1,1 @@
+SOURCE ONLY: V1 exact source failed only implicit Function.Injective → implication in selectedVel_read, as recorded in sealed failed log. V2 replaces that single line by explicit equality branches; all remaining math and types unchanged; final physical source clones import-only. No current verification.
