@@ -1,0 +1,303 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M4500 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -DmaxHeartbeats=6000000 -o FBV4DistinctPair9AuxEqZero2039.olean FBV4DistinctPair9AuxEqZero2039.lean
+FBV4DistinctPair9AuxEqZero2039.lean:81:12: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ d ≤ 5
+  c ≥ 0
+  a ≥ 4
+  a - c ≤ 3
+where
+ a := ↑↑j
+ c := ↑(dp9TailCount2039 b)
+ d := ↑↑⟨6 + ↑⟨↑j - 4, ⋯⟩, ⋯⟩
+FBV4DistinctPair9AuxEqZero2039.lean:81:12: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ d ≤ 5
+  c ≥ 0
+  a ≥ 4
+  a - c ≤ 3
+where
+ a := ↑↑j
+ c := ↑(dp9TailCount2039 b)
+ d := ↑↑⟨7 + 2 * ↑b + ↑⟨↑j - 4, ⋯⟩, ⋯⟩
+'RectangularH3.FBOriginalV24.dp9RowDotBasis2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp9RowDotGroupSum2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp9AuxGroupMomentRead2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp9QMarkAxisRead2039' depends on axioms: [propext, Quot.sound]
+'RectangularH3.FBOriginalV24.dp9QNonmarkTail2039' depends on axioms: [propext, sorryAx, Quot.sound]
+'RectangularH3.FBOriginalV24.dp9RowDotMarkSum2039' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+FBV4DistinctPair9AuxEqZero2039.lean:128:67: error: unsolved goals
+f : Fin 4 → ℂ
+eq : Finset.univ = {0, 1, 2, 3}
+⊢ ∑ i ∈ {0, 1, 2, 3}, f i = f 0 + (f 1 + (f 2 + f 3))
+FBV4DistinctPair9AuxEqZero2039.lean:166:2: error: failed to synthesize
+  Decidable (∀ (s : DP9Slot2039), dp9SlotCoord2039 1 s = dp9Q6SlotCoord2039 s)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+FBV4DistinctPair9AuxEqZero2039.lean:194:23: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dp9RowDot2039 ?b (dp9ABasis2039 (dp9QAxis2039 ?b ?j)) ?u
+in the target expression
+  dp9RowDot2039 1 (fun a => dp9ABasis2039 (dp9QAxis2039 1 (dp9Q6SlotCoord2039 s)) a)
+      (u (dp9GroupOf2039 (Sum.inl ⟨g, ⟨s, hs⟩⟩))) =
+    0
+
+case zeroUnused
+alpha : DP9Label2039 → ℂ
+u : DP9Group2039 → DP9QCoord2039 1 → ℂ
+ordinary : ∀ (l : DP9Label2039), dp9RowDot2039 1 (dp9AuxX2039 1 l) (u (dp9GroupOf2039 l)) = 0
+moments :
+  ∀ (c : DP9Color2039) (s : DP9MomentSlot2039 1),
+    ∑ g, dp9AuxGroupMoment2039 1 alpha g (dp9SourceMomentAxis2039 1 s) c * u g (dp9SlotCoord2039 1 s) = 0
+g : DP9Group2039
+s : DP9Slot2039
+hs : dp9Used2039 g s = false
+h :
+  dp9RowDot2039 1 (fun a => dp9ABasis2039 (dp9QAxis2039 1 (dp9Q6SlotCoord2039 s)) a)
+      (u (dp9GroupOf2039 (Sum.inl ⟨g, ⟨s, hs⟩⟩))) =
+    0
+eq : dp9AuxRowCoord2039 1 ⟨g, ⟨s, hs⟩⟩ = dp9Q6SlotCoord2039 s
+⊢ u g (dp9Q6SlotCoord2039 s) = 0
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    dp9Q6SlotCoord2039 s
+  has type
+    DP9Q6Coord2039
+  but is expected to have type
+    DP9QCoord2039 1
+  in the application
+    dp9QAxis2039 1 (dp9Q6SlotCoord2039 s)
+FBV4DistinctPair9AuxEqZero2039.lean:203:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ g, dp9AuxGroupMoment2039 ?b ?alpha g (dp9SourceMomentAxis2039 ?b ?s) ?c * ?u g (dp9SlotCoord2039 ?b ?s)
+in the target expression
+  ∑ g, dp9AuxGroupMoment2039 1 alpha g (dp9SourceMomentAxis2039 1 s) c * u g (dp9SlotCoord2039 1 s) = 0
+
+case moments
+alpha : DP9Label2039 → ℂ
+u : DP9Group2039 → DP9QCoord2039 1 → ℂ
+ordinary : ∀ (l : DP9Label2039), dp9RowDot2039 1 (dp9AuxX2039 1 l) (u (dp9GroupOf2039 l)) = 0
+moments :
+  ∀ (c : DP9Color2039) (s : DP9MomentSlot2039 1),
+    ∑ g, dp9AuxGroupMoment2039 1 alpha g (dp9SourceMomentAxis2039 1 s) c * u g (dp9SlotCoord2039 1 s) = 0
+c : DP9Color2039
+s : DP9Slot2039
+h : ∑ g, dp9AuxGroupMoment2039 1 alpha g (dp9SourceMomentAxis2039 1 s) c * u g (dp9SlotCoord2039 1 s) = 0
+⊢ (∑ g, if dp9Color2039 g = c then u g (dp9Q6SlotCoord2039 s) else 0) = 0
+FBV4DistinctPair9AuxEqZero2039.lean:212:2: error: failed to synthesize
+  Decidable (∀ (s : DP9Slot2039), dp9SlotCoord2039 2 s = dp9Q6SlotCoord2039 s)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+FBV4DistinctPair9AuxEqZero2039.lean:240:23: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dp9RowDot2039 ?b (dp9ABasis2039 (dp9QAxis2039 ?b ?j)) ?u
+in the target expression
+  dp9RowDot2039 2 (fun a => dp9ABasis2039 (dp9QAxis2039 2 (dp9Q6SlotCoord2039 s)) a)
+      (u (dp9GroupOf2039 (Sum.inl ⟨g, ⟨s, hs⟩⟩))) =
+    0
+
+case zeroUnused
+alpha : DP9Label2039 → ℂ
+u : DP9Group2039 → DP9QCoord2039 2 → ℂ
+ordinary : ∀ (l : DP9Label2039), dp9RowDot2039 2 (dp9AuxX2039 2 l) (u (dp9GroupOf2039 l)) = 0
+moments :
+  ∀ (c : DP9Color2039) (s : DP9MomentSlot2039 2),
+    ∑ g, dp9AuxGroupMoment2039 2 alpha g (dp9SourceMomentAxis2039 2 s) c * u g (dp9SlotCoord2039 2 s) = 0
+g : DP9Group2039
+s : DP9Slot2039
+hs : dp9Used2039 g s = false
+h :
+  dp9RowDot2039 2 (fun a => dp9ABasis2039 (dp9QAxis2039 2 (dp9Q6SlotCoord2039 s)) a)
+      (u (dp9GroupOf2039 (Sum.inl ⟨g, ⟨s, hs⟩⟩))) =
+    0
+eq : dp9AuxRowCoord2039 2 ⟨g, ⟨s, hs⟩⟩ = dp9Q6SlotCoord2039 s
+⊢ u g (dp9Q6SlotCoord2039 s) = 0
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    dp9Q6SlotCoord2039 s
+  has type
+    DP9Q6Coord2039
+  but is expected to have type
+    DP9QCoord2039 2
+  in the application
+    dp9QAxis2039 2 (dp9Q6SlotCoord2039 s)
+FBV4DistinctPair9AuxEqZero2039.lean:249:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ g, dp9AuxGroupMoment2039 ?b ?alpha g (dp9SourceMomentAxis2039 ?b ?s) ?c * ?u g (dp9SlotCoord2039 ?b ?s)
+in the target expression
+  ∑ g, dp9AuxGroupMoment2039 2 alpha g (dp9SourceMomentAxis2039 2 s) c * u g (dp9SlotCoord2039 2 s) = 0
+
+case moments
+alpha : DP9Label2039 → ℂ
+u : DP9Group2039 → DP9QCoord2039 2 → ℂ
+ordinary : ∀ (l : DP9Label2039), dp9RowDot2039 2 (dp9AuxX2039 2 l) (u (dp9GroupOf2039 l)) = 0
+moments :
+  ∀ (c : DP9Color2039) (s : DP9MomentSlot2039 2),
+    ∑ g, dp9AuxGroupMoment2039 2 alpha g (dp9SourceMomentAxis2039 2 s) c * u g (dp9SlotCoord2039 2 s) = 0
+c : DP9Color2039
+s : DP9Slot2039
+h : ∑ g, dp9AuxGroupMoment2039 2 alpha g (dp9SourceMomentAxis2039 2 s) c * u g (dp9SlotCoord2039 2 s) = 0
+⊢ (∑ g, if dp9Color2039 g = c then u g (dp9Q6SlotCoord2039 s) else 0) = 0
+FBV4DistinctPair9AuxEqZero2039.lean:258:2: error: failed to synthesize
+  Decidable (∀ (s : DP9Slot2039), dp9SlotCoord2039 3 s = dp9Q6SlotCoord2039 s)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+FBV4DistinctPair9AuxEqZero2039.lean:286:23: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dp9RowDot2039 ?b (dp9ABasis2039 (dp9QAxis2039 ?b ?j)) ?u
+in the target expression
+  dp9RowDot2039 3 (fun a => dp9ABasis2039 (dp9QAxis2039 3 (dp9Q6SlotCoord2039 s)) a)
+      (u (dp9GroupOf2039 (Sum.inl ⟨g, ⟨s, hs⟩⟩))) =
+    0
+
+case zeroUnused
+alpha : DP9Label2039 → ℂ
+u : DP9Group2039 → DP9QCoord2039 3 → ℂ
+ordinary : ∀ (l : DP9Label2039), dp9RowDot2039 3 (dp9AuxX2039 3 l) (u (dp9GroupOf2039 l)) = 0
+moments :
+  ∀ (c : DP9Color2039) (s : DP9MomentSlot2039 3),
+    ∑ g, dp9AuxGroupMoment2039 3 alpha g (dp9SourceMomentAxis2039 3 s) c * u g (dp9SlotCoord2039 3 s) = 0
+g : DP9Group2039
+s : DP9Slot2039
+hs : dp9Used2039 g s = false
+h :
+  dp9RowDot2039 3 (fun a => dp9ABasis2039 (dp9QAxis2039 3 (dp9Q6SlotCoord2039 s)) a)
+      (u (dp9GroupOf2039 (Sum.inl ⟨g, ⟨s, hs⟩⟩))) =
+    0
+eq : dp9AuxRowCoord2039 3 ⟨g, ⟨s, hs⟩⟩ = dp9Q6SlotCoord2039 s
+⊢ u g (dp9Q6SlotCoord2039 s) = 0
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    dp9Q6SlotCoord2039 s
+  has type
+    DP9Q6Coord2039
+  but is expected to have type
+    DP9QCoord2039 3
+  in the application
+    dp9QAxis2039 3 (dp9Q6SlotCoord2039 s)
+FBV4DistinctPair9AuxEqZero2039.lean:295:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ g, dp9AuxGroupMoment2039 ?b ?alpha g (dp9SourceMomentAxis2039 ?b ?s) ?c * ?u g (dp9SlotCoord2039 ?b ?s)
+in the target expression
+  ∑ g, dp9AuxGroupMoment2039 3 alpha g (dp9SourceMomentAxis2039 3 s) c * u g (dp9SlotCoord2039 3 s) = 0
+
+case moments
+alpha : DP9Label2039 → ℂ
+u : DP9Group2039 → DP9QCoord2039 3 → ℂ
+ordinary : ∀ (l : DP9Label2039), dp9RowDot2039 3 (dp9AuxX2039 3 l) (u (dp9GroupOf2039 l)) = 0
+moments :
+  ∀ (c : DP9Color2039) (s : DP9MomentSlot2039 3),
+    ∑ g, dp9AuxGroupMoment2039 3 alpha g (dp9SourceMomentAxis2039 3 s) c * u g (dp9SlotCoord2039 3 s) = 0
+c : DP9Color2039
+s : DP9Slot2039
+h : ∑ g, dp9AuxGroupMoment2039 3 alpha g (dp9SourceMomentAxis2039 3 s) c * u g (dp9SlotCoord2039 3 s) = 0
+⊢ (∑ g, if dp9Color2039 g = c then u g (dp9Q6SlotCoord2039 s) else 0) = 0
+FBV4DistinctPair9AuxEqZero2039.lean:300:61: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  0 ≤ a ≤ 2
+  a - b ≥ 0
+where
+ a := ↑↑s
+ b := ↑(dp9MomentCount2039 0)
+FBV4DistinctPair9AuxEqZero2039.lean:301:63: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  0 ≤ a ≤ 2
+  a - b ≥ -3
+where
+ a := ↑↑s
+ b := ↑(dp9MomentCount2039 0)
+FBV4DistinctPair9AuxEqZero2039.lean:302:63: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  0 ≤ a ≤ 2
+  a - b ≥ -6
+where
+ a := ↑↑s
+ b := ↑(dp9MomentCount2039 0)
+FBV4DistinctPair9AuxEqZero2039.lean:307:2: error: failed to synthesize
+  Decidable
+    (∀ (s : Fin 3),
+      dp9SlotCoord2039 0 (dp9Q7PBSlot2039 s) = dp9MarkCoord2039 s ∧
+        ↑(dp9SourceMomentAxis2039 0 (dp9Q7PBSlot2039 s)) = 2 + ↑s)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+FBV4DistinctPair9AuxEqZero2039.lean:312:2: error: failed to synthesize
+  Decidable
+    (∀ (s : Fin 3),
+      dp9SlotCoord2039 0 (dp9Q7PTSlot2039 s) = dp9TailCoord2039 s ∧
+        ↑(dp9SourceMomentAxis2039 0 (dp9Q7PTSlot2039 s)) = 1)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+FBV4DistinctPair9AuxEqZero2039.lean:317:2: error: failed to synthesize
+  Decidable
+    (∀ (s : Fin 3),
+      dp9SlotCoord2039 0 (dp9Q7PMSlot2039 s) = dp9MarkCoord2039 s ∧
+        ↑(dp9SourceMomentAxis2039 0 (dp9Q7PMSlot2039 s)) = 1)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+FBV4DistinctPair9AuxEqZero2039.lean:351:42: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dp9RowDot2039 ?b (dp9ABasis2039 (dp9QAxis2039 ?b ?j)) ?u
+in the target expression
+  dp9RowDot2039 0 (fun a => dp9ABasis2039 (dp9QAxis2039 0 (dp9Q7RowCoord2039 ⟨g, s⟩)) a)
+      (u (dp9GroupOf2039 (Sum.inl ⟨g, s⟩))) =
+    0
+
+case zeroKill
+alpha : DP9Label2039 → ℂ
+u : DP9Group2039 → DP9QCoord2039 0 → ℂ
+ordinary : ∀ (l : DP9Label2039), dp9RowDot2039 0 (dp9AuxX2039 0 l) (u (dp9GroupOf2039 l)) = 0
+moments :
+  ∀ (c : DP9Color2039) (s : DP9MomentSlot2039 0),
+    ∑ g, dp9AuxGroupMoment2039 0 alpha g (dp9SourceMomentAxis2039 0 s) c * u g (dp9SlotCoord2039 0 s) = 0
+g : DP9Group2039
+j : DP9Q7Coord2039
+hj : dp9Q7Kill2039 g j = true
+s : DP9Unused2039 g
+hs : dp9Q7RowCoord2039 ⟨g, s⟩ = j
+h :
+  dp9RowDot2039 0 (fun a => dp9ABasis2039 (dp9QAxis2039 0 (dp9Q7RowCoord2039 ⟨g, s⟩)) a)
+      (u (dp9GroupOf2039 (Sum.inl ⟨g, s⟩))) =
+    0
+⊢ u g j = 0
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    dp9Q7RowCoord2039 ⟨g, s⟩
+  has type
+    DP9Q7Coord2039
+  but is expected to have type
+    DP9QCoord2039 0
+  in the application
+    dp9QAxis2039 0 (dp9Q7RowCoord2039 ⟨g, s⟩)
+'RectangularH3.FBOriginalV24.dp9SumFour2039' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp9AuxMomentEq2039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.dp9AuxOrdMarkBalance2039' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FBOriginalV24.DP9Q6B1.auxPhysicalZero' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FBOriginalV24.DP9Q6B2.auxPhysicalZero' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FBOriginalV24.DP9Q6B3.auxPhysicalZero' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FBOriginalV24.dp9Q7PBRead2039' depends on axioms: [propext, sorryAx, Quot.sound]
+'RectangularH3.FBOriginalV24.dp9Q7PTRead2039' depends on axioms: [propext, sorryAx, Quot.sound]
+'RectangularH3.FBOriginalV24.dp9Q7PMRead2039' depends on axioms: [propext, sorryAx, Quot.sound]
+'RectangularH3.FBOriginalV24.dp9AuxPhysicalQ7Zero2039' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FBOriginalV24.dp9AuxPhysicalQZero2039' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+monitored_exit=1 elapsed_s=4.608 peak_rss_kib=2095248 proc_sample_kib=2095248 rusage_peak_kib=2094716 user_s=3.301 system_s=1.323
