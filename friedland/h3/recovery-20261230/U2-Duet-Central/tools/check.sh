@@ -3,11 +3,11 @@
 set -u
 S="-j1 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000"
 mkdir -p .lake/build/lib/lean/DuetU2 records
-for M in Degeneration Interpolation Generic Lemma85First Factorization LeadingDegree Strip Orbit StripDet GoodBeta ShiftBasis Interp828 DivDiff828 StripCarry SpanLimit Combin85 Large85A Large85B Lemma85Large; do
+for M in Degeneration Interpolation Generic Lemma85First Factorization LeadingDegree Strip Orbit StripDet GoodBeta ShiftBasis Interp828 DivDiff828 StripCarry SpanLimit Combin85 Large85A Large85B Lemma85Large Annihilator Local72 Sys72 Count72 Main72; do
   lake env lean $S -o .lake/build/lib/lean/DuetU2/$M.olean -i .lake/build/lib/lean/DuetU2/$M.ilean DuetU2/$M.lean > records/$M.compile.log 2>&1; echo "$M compile rc=$?"
 done
 lake env lean $S DuetU2/Verify.lean > records/Verify.log 2>&1; echo "Verify rc=$?"
-for M in DuetU2.Degeneration DuetU2.Interpolation DuetU2.Generic DuetU2.Lemma85First DuetU2.Factorization DuetU2.LeadingDegree DuetU2.Strip DuetU2.Orbit DuetU2.StripDet DuetU2.GoodBeta DuetU2.ShiftBasis DuetU2.Interp828 DuetU2.DivDiff828 DuetU2.StripCarry DuetU2.SpanLimit DuetU2.Combin85 DuetU2.Large85A DuetU2.Large85B DuetU2.Lemma85Large; do
+for M in DuetU2.Degeneration DuetU2.Interpolation DuetU2.Generic DuetU2.Lemma85First DuetU2.Factorization DuetU2.LeadingDegree DuetU2.Strip DuetU2.Orbit DuetU2.StripDet DuetU2.GoodBeta DuetU2.ShiftBasis DuetU2.Interp828 DuetU2.DivDiff828 DuetU2.StripCarry DuetU2.SpanLimit DuetU2.Combin85 DuetU2.Large85A DuetU2.Large85B DuetU2.Lemma85Large DuetU2.Annihilator DuetU2.Local72 DuetU2.Sys72 DuetU2.Count72 DuetU2.Main72; do
   lake env leanchecker -v $M > records/$M.kernel.log 2>&1; echo "$M leanchecker rc=$?"
   grep -E 'error|sorryAx|warning|ofReduce|trustCompiler' records/$M.kernel.log && echo "NG $M" || echo "clean $M"
 done

@@ -17,3 +17,8 @@ import DuetU2.Combin85
 import DuetU2.Large85A
 import DuetU2.Large85B
 import DuetU2.Lemma85Large
+import DuetU2.Annihilator
+import DuetU2.Local72
+import DuetU2.Sys72
+import DuetU2.Count72
+import DuetU2.Main72

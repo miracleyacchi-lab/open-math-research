@@ -17,6 +17,11 @@ import DuetU2.Combin85
 import DuetU2.Large85A
 import DuetU2.Large85B
 import DuetU2.Lemma85Large
+import DuetU2.Annihilator
+import DuetU2.Local72
+import DuetU2.Sys72
+import DuetU2.Count72
+import DuetU2.Main72
 
 /-! 型の照合と公理の確認。各定理が propext, Classical.choice, Quot.sound 以外の公理に
 依存しないことを `#print axioms` で記録する。 -/
@@ -160,3 +165,29 @@ open RectangularH3.DuetU2
 #print axioms sum_ecol_lin
 #print axioms large_core
 #print axioms lemma85_large
+#print axioms finrank_span_add_finrank_ann
+#print axioms finrank_ann_le
+#print axioms le_finrank_span
+#print axioms sum_poly_vrow
+#print axioms vrow_zero
+#print axioms vrow_zero_unit
+#print axioms vrow_unit_li
+#print axioms dot_blk
+#print axioms sol72_init
+#print axioms sol72_mid
+#print axioms sol72_link
+#print axioms sol72_last
+#print axioms rot_val
+#print axioms sum_Arow
+#print axioms sum_Orow
+#print axioms card_Fib
+#print axioms nd_injective
+#print axioms nd_ne_zero
+#print axioms sum_range_ge
+#print axioms sum_range_lt
+#print axioms sum72_bound
+#print axioms fib_zero
+#print axioms fib_zero_unit
+#print axioms mod_tail
+#print axioms mod_head
+#print axioms count72
