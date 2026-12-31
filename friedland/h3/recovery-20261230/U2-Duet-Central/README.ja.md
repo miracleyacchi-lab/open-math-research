@@ -10,9 +10,9 @@
 - Mathlib 0df444a360eaa60ab8c11dca51a86af692955474（リポジトリ本体の lake-manifest.json と依存の版も全て一致）。
   キャッシュ配布元に接続できないため、必要な 1,891 件を手元でビルドした。
 - 厳格設定 `lean -j1 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000` でコンパイル rc=0。
-- `leanchecker -v` で DuetU2.Degeneration、Interpolation、Generic、Lemma85First、Factorization、LeadingDegree、Strip、Orbit、StripDet、GoodBeta がいずれも rc=0、`replaying` あり、
+- `leanchecker -v` で DuetU2.Degeneration、Interpolation、Generic、Lemma85First、Factorization、LeadingDegree、Strip、Orbit、StripDet、GoodBeta、ShiftBasis がいずれも rc=0、`replaying` あり、
   `error|sorryAx|warning|ofReduce|trustCompiler` なし（records/*.kernel.log）。
-- `#print axioms`（records/Verify.log）：全88定理が `[propext, Classical.choice, Quot.sound]` のみ。
+- `#print axioms`（records/Verify.log）：全98定理が `[propext, Classical.choice, Quot.sound]` のみ。
   sorry、admit、native_decide、追加公理なし。
 
 ## 成果1：退化の代数化（lean/DuetU2/Degeneration.lean）
@@ -171,6 +171,23 @@ theorem strip_rank_complex (hv : v < ℓ) (hq : 2 ≤ q) :
 `1+βT^h`」の分解は経由しない。`strip_rank_complex` は第6.12〜6.13節（第8.26〜8.27節で再利用）の
 「区間の検査は独立」という階数の主張を、条件なしに複素数上で与える（区間を `p` マスずつ全て使う場合）。
 
+## 成果8：補間の基底 `P_s` と係数抽出の恒等式（ShiftBasis.lean、第5区切り）
+`H` を次数 `p` のモニック多項式（第8.28節では `H_0 = ∏_h (T − t_h)`）、`P_s` を `H / T^{p−s}` の多項式部分とする。
+```lean
+def Pb (H : K[X]) (p s : ℕ) : K[X] := ∑ i ∈ range (s + 1), C (H.coeff (p - s + i)) * X ^ i
+theorem Pb_top (hdeg : H.natDegree = p) : Pb H p p = H
+theorem X_mul_Pb (hs : s < p) : X * Pb H p s = Pb H p (s + 1) - C (H.coeff (p - s - 1))
+theorem X_pow_mul_Pb : ∀ l, s + l ≤ p → ∃ R, X ^ l * Pb H p s = Pb H p (s + l) + R ∧ (R = 0 ∨ R.natDegree < l)
+theorem expand_Pb (hH : H.Monic) (hdeg) : ∀ m, m ≤ p → ∀ f, (f = 0 ∨ f.natDegree < m) →
+    ∃ c : ℕ → K, f = ∑ b ∈ range m, c b • Pb H p b ∧ ∀ b, m ≤ b → c b = 0
+theorem Pb_coord_unique (hH) (hdeg) : ∀ m, m ≤ p → ∀ d : ℕ → K, ∑ b ∈ range m, d b • Pb H p b = 0 → ∀ b, b < m → d b = 0
+theorem coeff_extraction (hH) (hdeg) (s l a : ℕ) (hs : s < p) (hla : l ≤ a) (ha : a < p) :
+    ∃ c : ℕ → K, (X ^ l * Pb H p s) %ₘ H = ∑ b ∈ range p, c b • Pb H p b ∧ c a = if s + l = a then 1 else 0
+```
+`coeff_extraction` と `Pb_coord_unique` を合わせたものが、論文の恒等式
+`Σ_h w_{a,h} t_h^l P_s(t_h) = 1_{s+l=a}`（`0 ≤ l ≤ a`、`w_a` は補間多項式の `P_a` 係数を読む形式）である
+（評価値の補間多項式は `H_0` を法とした剰余に等しい）。第6.15節、第8.28節、第8.40節、第8.60節で使われる。
+
 ## U2 の残余との関係（逆算）
 - 残余 `secondPort1113 (after1326 S)`（S = trim1112 (tail1098 bounds1086 region1086 further1094)）のうち
   b≥25000 の無限域は a=5〜8 の高欠損中央域（第6段 README）で、論文では第8章補遺〜補遺九・定理X.2 による。
@@ -185,7 +202,8 @@ theorem strip_rank_complex (hv : v < ℓ) (hq : 2 ≤ q) :
 1. 補題8.5 の第二主張（`P>l, K>n`、(70) の下で一般の階数 `min(Pn,Kl)`）と第一主張の上界。
    P≥2l の場合（第8.26〜8.28節）について：区間の帰納法（第8.27節）は成果6、根の選択（第6.12節）は成果7で済んだ。残りは
    (b) 最後の区間が短い場合（`K = k`、階数 `kℓ`）、
-   (c) 第8.28節の差商による実現（`P_s` 基底、`w_{a_j}` の係数抽出、`η` の冪による連なりの極限）と、
+   (c) 第8.28節の差商による実現：`P_s` 基底と係数抽出の恒等式は成果8で済んだ。残りは、評価値の補間との対応、
+       速度 `v_h = t_h^u` での差商の第二因子の計算、`c_s` の配置、`η` の冪による連なりの極限と、
        成果1の二段退化補題への接続、
    (d) `K` を `min(K,⌈Pn/l⌉)` に下げる操作と追加点。
    P<2l の場合（第8.39〜8.43節）は三乗根の対角化（T³=I）と巡回行列の入出力計算が未着手。
@@ -215,9 +233,10 @@ f30addc995ec60dfb7c394d394a63989b787d6da4ca2c34b9e88790232afc653  lean/DuetU2/Ge
 008d0754dc2d5399dd95fea873693f65710ca9f7b75e796da83be50fb6a039df  lean/DuetU2/LeadingDegree.lean
 37c3926b856c2a1dc35cc9bd8fc1d3e20b98cc98435a28f632c12d46495b38f4  lean/DuetU2/Lemma85First.lean
 e4c0c9ccea944708a7bcf8b511bfa15d4c60808b18720227b823cc66f7349f04  lean/DuetU2/Orbit.lean
+769b00744053d841223ecdd76eba3d1488decdf5818a5800a38e555483f6e549  lean/DuetU2/ShiftBasis.lean
 3842fec707ed6a7c2c8dc66ac4daa42463b71d3c0a935df693b5a5bba90a5604  lean/DuetU2/Strip.lean
 fac7cc9f66c5fab42653020eb0d20123053cc2c4de83536c01798fdc353be4fa  lean/DuetU2/StripDet.lean
-a59dd13b2d39337100f2c453c302b8518ad1b2e65b7c168bf4e9813d5a14eb17  lean/DuetU2/Verify.lean
+6854c870948dd09b793baadd0ccd942c2eed4c6a37ff6dd890185c7dc5ce9853  lean/DuetU2/Verify.lean
 eba189636d817e4fe2efc2daea8f56edbd93d3196525831a0b7ceeeff11cdd41  Degeneration.olean
 57e96c065a93cf84f7b7ea58cb314e06d48aa72c3266bbce0ed891d6fbaec454  Factorization.olean
 3cab17d9fbb38077e0c56052679850a97023eb873cedf912bcdcb7652e9d85ef  Generic.olean
@@ -226,6 +245,7 @@ eba189636d817e4fe2efc2daea8f56edbd93d3196525831a0b7ceeeff11cdd41  Degeneration.o
 6e21a2e321702f3783cd9c99f3c188ac3fa793e2352b366f47539439d15eb61d  LeadingDegree.olean
 dee9ff6fb10ccae5d80616d8081c23dda2ec6d5e2c01f3f39e9a9297e3510fc5  Lemma85First.olean
 21a04be308ced2d5c1b8b35b10873f389b10c765aa5a26493c07e7dae8c92c0f  Orbit.olean
+632cf81ade7e8e51dd7b239bbb721325dd2a9ff685e5339e9463e615c0ab1bf0  ShiftBasis.olean
 2bdd597324d39318da4a0d5935475229fd7ee5369f497f8682b04e931e7066e3  Strip.olean
 ab4d87a040d224e425d880e305193f3db5271c5d52ec849b8a397273826f8b01  StripDet.olean
 ```
