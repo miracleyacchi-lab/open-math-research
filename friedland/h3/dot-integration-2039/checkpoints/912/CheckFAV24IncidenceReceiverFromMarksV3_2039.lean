@@ -1,0 +1,4 @@
+import FAV24IncidenceReceiverFromMarksV3_2039
+open RectangularH3.FA2039S
+#check @incReceiver_from_marks
+#print axioms incReceiver_from_marks

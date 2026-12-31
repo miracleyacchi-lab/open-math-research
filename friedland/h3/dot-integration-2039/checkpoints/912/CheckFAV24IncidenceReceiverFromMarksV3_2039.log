@@ -1,0 +1,21 @@
+@incReceiver_from_marks : ∀ {a b c r k T e m d : ℕ} (P : IncPlan a b r) (Y : Fin r → Fin b → ℂ) (g : Fin a)
+  (eB : Fin k ↪ Fin b) (p0 : Fin k),
+  ↑p0 = 0 →
+    T + e = c →
+      m ≤ e →
+        ∀ (fixed : Fin T ↪ Fin r) (sp : Fin m ↪ Fin r) (ord : IncOrdCell e k m d ↪ Fin r),
+          (∀ (j : Fin m) (h : Fin T), sp j ≠ fixed h) →
+            (∀ (x : IncOrdCell e k m d) (h : Fin T), ord x ≠ fixed h) →
+              (∀ (x : IncOrdCell e k m d) (h : Fin m), ord x ≠ sp h) →
+                (∀ u ∉ Set.range ⇑eB, ∃ h, Y (incPoint P g h) = RectangularH3.Packet.axis u) →
+                  (∀ (j : Fin T), (∃ h, fixed j = incPoint P g h) ∨ ∃ i h, g ∈ P.full i ∧ fixed j = incPoint P i h) →
+                    (∀ (x : IncOrdCell e k m d) (j : Fin k), Y (ord x) (eB j) = if (↑x).2 = j then 1 else 0) →
+                      (∀ (h : Fin m), Y (sp h) (eB p0) = 1) →
+                        (∀ (Z : Fin r → Fin c → ℂ) (j : Fin m) (p : Fin k),
+                            0 < ↑p →
+                              ↑p ≤ d →
+                                RectangularH3.Packet.box (RectangularH3.Packet.axis g)
+                                    (RectangularH3.Packet.axis (eB p)) (Z (sp j)) ∈
+                                  (incIdeal P Y Z).mulVecLin.range) →
+                          ∃ Z, Function.Surjective (receiverBlock2039 (incIdeal P Y Z) (incIdealTag P) g).mulVec
+'RectangularH3.FA2039S.incReceiver_from_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
