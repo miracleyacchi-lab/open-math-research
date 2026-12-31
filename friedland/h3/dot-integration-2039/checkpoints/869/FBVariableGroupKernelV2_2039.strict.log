@@ -1,0 +1,47 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M3350 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o FBVariableGroupKernelV2_2039.olean FBVariableGroupKernelV2_2039.lean
+FBVariableGroupKernelV2_2039.lean:27:0: error: automatically included section variable(s) unused in theorem `RectangularH3.FBOriginalV24.varGroupFree_ne_base`:
+  [Fintype G]
+  [(g : G) → Fintype (P g)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [(g : G) → Fintype (P g)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FBVariableGroupKernelV2_2039.lean:32:0: error: automatically included section variable(s) unused in theorem `RectangularH3.FBOriginalV24.varGroupBase_injective`:
+  [Fintype G]
+  [(g : G) → Fintype (P g)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [(g : G) → Fintype (P g)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FBVariableGroupKernelV2_2039.lean:96:37: error: Application type mismatch: The argument
+  h
+has type
+  ∑ t, z ⟨g, Sum.inl t⟩ + z (varGroupBase P g) = 0 g
+but is expected to have type
+  z (varGroupBase P g) + ∑ t, v ⟨g, t⟩ = 0
+in the application
+  neg_eq_of_add_eq_zero_left h
+FBVariableGroupKernelV2_2039.lean:102:46: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (t = u)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FBVariableGroupKernelV2_2039.lean:102:70: error: unsolved goals
+K : Type u_1
+G : Type u_2
+inst✝² : CommRing K
+inst✝¹ : Fintype G
+P : G → Type u_3
+inst✝ : (g : G) → Fintype (P g)
+t u : VarGroupTail P
+⊢ (if t = u then 1 else 0) = sorry ()
+'RectangularH3.FBOriginalV24.varGroupFree_ne_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.varGroupBase_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.varGroupJ_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.varGroupA_free_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.varGroupA_base_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.varGroup_kernel' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.varGroupA_designated_row' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+monitored_exit=1 elapsed_s=3.206 peak_rss_kib=2045280 proc_sample_kib=2040988 rusage_peak_kib=2045280 user_s=2.161 system_s=0.939
