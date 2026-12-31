@@ -1,0 +1,25 @@
+import FBPair5ProjectedPhysicalV5_2039
+#check RectangularH3.FBOriginalV24.pair5_indicator_sum
+#print axioms RectangularH3.FBOriginalV24.pair5_indicator_sum
+#check RectangularH3.FBOriginalV24.pair5_third_indicator_sum
+#print axioms RectangularH3.FBOriginalV24.pair5_third_indicator_sum
+#check RectangularH3.FBOriginalV24.pair5_groupSum1
+#print axioms RectangularH3.FBOriginalV24.pair5_groupSum1
+#check RectangularH3.FBOriginalV24.pair5_groupSum2
+#print axioms RectangularH3.FBOriginalV24.pair5_groupSum2
+#check RectangularH3.FBOriginalV24.pair5_groupSum3
+#print axioms RectangularH3.FBOriginalV24.pair5_groupSum3
+#check RectangularH3.FBOriginalV24.pair5_J_ord
+#print axioms RectangularH3.FBOriginalV24.pair5_J_ord
+#check RectangularH3.FBOriginalV24.pair5_J_private
+#print axioms RectangularH3.FBOriginalV24.pair5_J_private
+#check RectangularH3.FBOriginalV24.pair5_J_extra
+#print axioms RectangularH3.FBOriginalV24.pair5_J_extra
+#check RectangularH3.FBOriginalV24.pair5_F_ord
+#print axioms RectangularH3.FBOriginalV24.pair5_F_ord
+#check RectangularH3.FBOriginalV24.pair5_F_private
+#print axioms RectangularH3.FBOriginalV24.pair5_F_private
+#check RectangularH3.FBOriginalV24.pair5_F_extra
+#print axioms RectangularH3.FBOriginalV24.pair5_F_extra
+#check RectangularH3.FBOriginalV24.pair5_projected_column
+#print axioms RectangularH3.FBOriginalV24.pair5_projected_column

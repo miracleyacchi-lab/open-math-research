@@ -1,0 +1,78 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M3350 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o FBPair5ProjectedPhysicalV5_2039Type.olean FBPair5ProjectedPhysicalV5_2039Type.lean
+RectangularH3.FBOriginalV24.pair5_indicator_sum.{u_1} {K : Type u_1} [Field K] (g : Fin 5) (i : Fin 6) :
+  (∑ j,
+      if
+          RectangularH3.FBOriginalV24.pair5Rep g i =
+            ↑((RectangularH3.FBOriginalV24.actualClassSplit (RectangularH3.FBOriginalV24.pair5BaseClass g)) j) then
+        1
+      else 0) =
+    1
+'RectangularH3.FBOriginalV24.pair5_indicator_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.pair5_third_indicator_sum.{u_1} {K : Type u_1} [Field K] (g : Fin 4) (i : Fin 6) :
+  (∑ j,
+      if
+          RectangularH3.FBOriginalV24.pair5ThirdRep g i =
+            ↑((RectangularH3.FBOriginalV24.actualClassSplit (RectangularH3.FBOriginalV24.pair5ThirdBaseClass g)) j) then
+        1
+      else 0) =
+    1
+'RectangularH3.FBOriginalV24.pair5_third_indicator_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.pair5_groupSum1.{u_1} {K : Type u_1} [Field K]
+  (v : RectangularH3.FBOriginalV24.Pair5Rows → K) (g : Fin 5) :
+  RectangularH3.FBOriginalV24.pair5J.mulVec v (Sum.inl g) = ∑ l, v (Sum.inl ⟨g, l⟩)
+'RectangularH3.FBOriginalV24.pair5_groupSum1' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.pair5_groupSum2.{u_1} {K : Type u_1} [Field K]
+  (v : RectangularH3.FBOriginalV24.Pair5Rows → K) (g : Fin 5) :
+  RectangularH3.FBOriginalV24.pair5J.mulVec v (Sum.inr (Sum.inl g)) = ∑ l, v (Sum.inr (Sum.inl ⟨g, l⟩))
+'RectangularH3.FBOriginalV24.pair5_groupSum2' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.pair5_groupSum3.{u_1} {K : Type u_1} [Field K]
+  (v : RectangularH3.FBOriginalV24.Pair5Rows → K) (g : Fin 4) :
+  RectangularH3.FBOriginalV24.pair5J.mulVec v (Sum.inr (Sum.inr g)) = ∑ l, v (Sum.inr (Sum.inr ⟨g, l⟩))
+'RectangularH3.FBOriginalV24.pair5_groupSum3' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.pair5_J_ord.{u_1} {K : Type u_1} [Field K] (l : RectangularH3.FBOriginalV24.Pair5Rows)
+  (g : RectangularH3.FBOriginalV24.Pair5Targets) :
+  RectangularH3.FBOriginalV24.pair5J.mulVec (RectangularH3.FBOriginalV24.pair5DirV (Sum.inl l)) g =
+    if g = RectangularH3.FBOriginalV24.pair5RowGroup l then 1 else 0
+'RectangularH3.FBOriginalV24.pair5_J_ord' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.pair5_J_private.{u_1} {K : Type u_1} [Field K] (c : Fin 3) (i : Fin 6)
+  (g : RectangularH3.FBOriginalV24.Pair5Targets) :
+  RectangularH3.FBOriginalV24.pair5J.mulVec (RectangularH3.FBOriginalV24.pair5DirV (Sum.inr (Sum.inl (c, i)))) g =
+    if RectangularH3.FBOriginalV24.pair5TargetColor g = c then 1 else 0
+'RectangularH3.FBOriginalV24.pair5_J_private' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.pair5_J_extra.{u_1} {K : Type u_1} [Field K] (b : Bool)
+  (g : RectangularH3.FBOriginalV24.Pair5Targets) :
+  RectangularH3.FBOriginalV24.pair5J.mulVec (RectangularH3.FBOriginalV24.pair5DirV (Sum.inr (Sum.inr b))) g =
+    if g = RectangularH3.FBOriginalV24.pair5ExtraGroup b then 1 else 0
+'RectangularH3.FBOriginalV24.pair5_J_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.pair5_F_ord.{u_1} {K : Type u_1} [Field K] (l : RectangularH3.FBOriginalV24.Pair5Rows)
+  (i : Fin 6) :
+  (RectangularH3.FBOriginalV24.receiverSelect RectangularH3.FBOriginalV24.pair5ReceiverSelect).mulVec
+      (RectangularH3.FBOriginalV24.pair5DirW (Sum.inl l)) i =
+    RectangularH3.FBOriginalV24.pair5XMark l i
+'RectangularH3.FBOriginalV24.pair5_F_ord' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.pair5_F_private.{u_1} {K : Type u_1} [Field K] (c : Fin 3) (i j : Fin 6) :
+  (RectangularH3.FBOriginalV24.receiverSelect RectangularH3.FBOriginalV24.pair5ReceiverSelect).mulVec
+      (RectangularH3.FBOriginalV24.pair5DirW (Sum.inr (Sum.inl (c, i)))) j =
+    if j = i then 1 else 0
+'RectangularH3.FBOriginalV24.pair5_F_private' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.pair5_F_extra.{u_1} {K : Type u_1} [Field K] (b : Bool) (i : Fin 6) :
+  (RectangularH3.FBOriginalV24.receiverSelect RectangularH3.FBOriginalV24.pair5ReceiverSelect).mulVec
+      (RectangularH3.FBOriginalV24.pair5DirW (Sum.inr (Sum.inr b))) i =
+    if i = 0 then 1 else 0
+'RectangularH3.FBOriginalV24.pair5_F_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.FBOriginalV24.pair5_projected_column.{u_1} {K : Type u_1} [Field K]
+  (h : RectangularH3.FBOriginalV24.Pair5Directions) (g : RectangularH3.FBOriginalV24.Pair5Targets) (i : Fin 6) :
+  (RectangularH3.FBOriginalV24.pair5J *
+          RectangularH3.FBOriginalV24.outer (RectangularH3.FBOriginalV24.pair5DirV h)
+            (RectangularH3.FBOriginalV24.pair5DirW h) *
+        (RectangularH3.FBOriginalV24.receiverSelect RectangularH3.FBOriginalV24.pair5ReceiverSelect).transpose)
+      g i =
+    match h with
+    | Sum.inl l =>
+      (if g = RectangularH3.FBOriginalV24.pair5RowGroup l then 1 else 0) * RectangularH3.FBOriginalV24.pair5XMark l i
+    | Sum.inr (Sum.inl ci) =>
+      (if RectangularH3.FBOriginalV24.pair5TargetColor g = ci.1 then 1 else 0) * if i = ci.2 then 1 else 0
+    | Sum.inr (Sum.inr b) =>
+      (if g = RectangularH3.FBOriginalV24.pair5ExtraGroup b then 1 else 0) * if i = 0 then 1 else 0
+'RectangularH3.FBOriginalV24.pair5_projected_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+monitored_exit=0 elapsed_s=2.006 peak_rss_kib=2270552 proc_sample_kib=2256832 rusage_peak_kib=2270552 user_s=1.404 system_s=0.597
