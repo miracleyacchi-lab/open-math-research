@@ -45,6 +45,7 @@ import DuetU2.GroupLimit
 import DuetU2.Receiver
 import DuetU2.ReceiverYZ
 import DuetU2.GenericReceiver
+import DuetU2.Rado
 
 /-! 型の照合と公理の確認。各定理が propext, Classical.choice, Quot.sound 以外の公理に
 依存しないことを `#print axioms` で記録する。 -/
@@ -344,3 +345,8 @@ open RectangularH3.DuetU2
 #print axioms recvColP_span
 #print axioms fColP_span
 #print axioms receiver_generic
+#print axioms finrank_map_mkQ_add
+#print axioms map_finset_sup
+#print axioms li_sum_of_quot
+#print axioms rado_aux
+#print axioms rado_linear

@@ -10,9 +10,9 @@
 - Mathlib 0df444a360eaa60ab8c11dca51a86af692955474（リポジトリ本体の lake-manifest.json と依存の版も全て一致）。
   キャッシュ配布元に接続できないため、必要な 1,891 件を手元でビルドした。
 - 厳格設定 `lean -j1 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000` でコンパイル rc=0。
-- `leanchecker -v` で DuetU2.Degeneration、Interpolation、Generic、Lemma85First、Factorization、LeadingDegree、Strip、Orbit、StripDet、GoodBeta、ShiftBasis、Interp828、DivDiff828、StripCarry、SpanLimit、Combin85、Large85A、Large85B、Lemma85Large、Annihilator、Local72、Sys72、Count72、Main72、Eta72、Basis72、Conc72、Eigen72、EigenConc72、Coloring72、SmallB、SmallPos、SmallA、SmallC、SmallD、SmallCore、Reindex72、Arith85S、Lemma85Small、Lemma85、TangentLimit、Lemma733、Lemma733Q、GroupLimit、Receiver、ReceiverYZ、GenericReceiver がいずれも rc=0、`replaying` あり、
+- `leanchecker -v` で DuetU2.Degeneration、Interpolation、Generic、Lemma85First、Factorization、LeadingDegree、Strip、Orbit、StripDet、GoodBeta、ShiftBasis、Interp828、DivDiff828、StripCarry、SpanLimit、Combin85、Large85A、Large85B、Lemma85Large、Annihilator、Local72、Sys72、Count72、Main72、Eta72、Basis72、Conc72、Eigen72、EigenConc72、Coloring72、SmallB、SmallPos、SmallA、SmallC、SmallD、SmallCore、Reindex72、Arith85S、Lemma85Small、Lemma85、TangentLimit、Lemma733、Lemma733Q、GroupLimit、Receiver、ReceiverYZ、GenericReceiver、Rado がいずれも rc=0、`replaying` あり、
   `error|sorryAx|warning|ofReduce|trustCompiler` なし（records/*.kernel.log）。
-- `#print axioms`（records/Verify.log）：全293定理が `[propext, Classical.choice, Quot.sound]` のみ。
+- `#print axioms`（records/Verify.log）：全298定理が `[propext, Classical.choice, Quot.sound]` のみ。
   sorry、admit、native_decide、追加公理なし。
 
 ## 成果1：退化の代数化（lean/DuetU2/Degeneration.lean）
@@ -402,6 +402,17 @@ theorem receiver_generic ... (yP : ι → Fin b → MvPolynomial σ ℂ) (zP : �
   `exists_common_span_top`（非零小行列式の積）で共通の点がとれ、`S_r` が従う。
   **これで、受け手ごとに別々の特殊化（標準基底の選択など）で計算してよいという論文の手続きが Lean で使える。**
 
+## 成果19：補題6.24（独立な代表元）（Rado.lean、第16区切り）
+```lean
+theorem rado_linear {V : Type u} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
+    {ι : Type v} [Fintype ι] [DecidableEq ι] (U : ι → Submodule K V)
+    (h : ∀ I : Finset ι, I.card ≤ finrank K ↥(I.sup U)) :
+    ∃ w : ι → V, (∀ i, w i ∈ U i) ∧ LinearIndependent K w
+```
+論文の証明どおり個数の帰納法（等号の真部分集合があれば `U(I)` で割る、なければ一点の直線で割る）。
+補助：`finrank_map_mkQ_add`（商の像の次元）、`li_sum_of_quot`（部分空間内の独立族と商で独立な族の和）。
+第8.44節「独立な列を補う手順」、第8.48節、第8.59節（補題8.9）の数え上げで使う。
+
 ## U2 の残余との関係（逆算）
 - 残余 `secondPort1113 (after1326 S)`（S = trim1112 (tail1098 bounds1086 region1086 further1094)）のうち
   b≥25000 の無限域は a=5〜8 の高欠損中央域（第6段 README）で、論文では第8章補遺〜補遺九・定理X.2 による。
@@ -463,6 +474,7 @@ b3f1f9dd4d8d9b959f458327d1b04985d272ea5b1a4f7c9bd8379922ac6ef262  lean/DuetU2/Le
 3e9f5b3ab087c06c73e538f7f11d4bd16bc62e823465e46e72782d6d9586b2ad  lean/DuetU2/Local72.lean
 398cff73959f02d76bbca5d3215d0c6a8af03d79a59c1460b9534a126f3ff297  lean/DuetU2/Main72.lean
 e4c0c9ccea944708a7bcf8b511bfa15d4c60808b18720227b823cc66f7349f04  lean/DuetU2/Orbit.lean
+e3d4e04f76cb88e05264732bf40a7fdc8d3b95ce64f19f1e9644e3278353687d  lean/DuetU2/Rado.lean
 973e0bd0450244d8f9b0263072cfa15fbcf07cf95e1c904540e439195b99fd3a  lean/DuetU2/Receiver.lean
 d563de2f45769a2b05a6cdf3688df0e2af75c49d6fffa7b9eda7004ce60d2d63  lean/DuetU2/ReceiverYZ.lean
 6bb6985ee3cf9eafa38e40db5c208dd8b3139a650f5add8b58b3dbd4ddfc5f13  lean/DuetU2/Reindex72.lean
@@ -479,6 +491,6 @@ a97bbf0283cd7e611b33e1815413131f86c03c212e27974b07b4af6ba61a3ae1  lean/DuetU2/Sm
 fac7cc9f66c5fab42653020eb0d20123053cc2c4de83536c01798fdc353be4fa  lean/DuetU2/StripDet.lean
 0455a0b6b4829558348179ca717cbfd4aca7f3e79d61b07b4b4bb49a39ef184b  lean/DuetU2/Sys72.lean
 715dddcf815c127317065a5a2708c7d2b131a56e0a243c69d0b9aba473db8504  lean/DuetU2/TangentLimit.lean
-9cac30a85c66a48f4d78d2db4a7db972810efa35854699fc8089677a8c3e5d06  lean/DuetU2/Verify.lean
-15e4fbe969f78d74752c3eb7d05dc9c075a38597514cee4341a0f9435681166c  lean/DuetU2.lean
+30bfe14d0f3a3423a96119b0345ec902ddd2c4ab25e05e445ed0dbbfda7de3ef  lean/DuetU2/Verify.lean
+7ca93bb8c23d01d9bb77cb617990e26ab6bdbb72efd85ef8eacc82371b659f1b  lean/DuetU2.lean
 ```

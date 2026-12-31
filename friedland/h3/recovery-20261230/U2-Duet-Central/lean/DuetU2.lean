@@ -45,3 +45,4 @@ import DuetU2.GroupLimit
 import DuetU2.Receiver
 import DuetU2.ReceiverYZ
 import DuetU2.GenericReceiver
+import DuetU2.Rado
