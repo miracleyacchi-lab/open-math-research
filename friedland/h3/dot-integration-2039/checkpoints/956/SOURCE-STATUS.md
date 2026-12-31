@@ -1,0 +1,2 @@
+# Source only, not accepted
+Exact floor coordinate-group route, literal pairs10/11 using actual SM27 grouping and ordinary B only. No rank scan or Lean execution. Generic instance removal and hker explicit goal as floor's addendum. Physical radial read uses explicit branch split (prevents Decidable wrappers seen in pair5). Pair11 specialization only namespace, pair id, q. Type audits fully-qualified. Runtime actual stage1 only after parent approval.
