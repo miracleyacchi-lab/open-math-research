@@ -1,0 +1,22 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M3350 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o FBPair5ProjectedPhysicalV4_2039.olean FBPair5ProjectedPhysicalV4_2039.lean
+FBPair5ProjectedPhysicalV4_2039.lean:1:0: error: unknown module prefix 'ModularLift'
+
+No directory 'ModularLift' or file 'ModularLift.olean' in the search path entries:
+/workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/row124-pair5-projectedphysical-v4-2039-v1
+/workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/row124-pair5-actualsource-v4-2039-v1
+/workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/row124-pair5-literalsolve-v2-2039-v1
+/workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/row124-pair5-directsum-v3-2039-v1
+/workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/row124-pair5-variable-v5-2039-v1
+/workspace/scratch/2ad3bf610b58/h3-dot-integration-verified/row124-pair5-partitions-v3-2039-v1
+/workspace/scratch/2ad3bf610b58/h3-dot-fb-lead
+/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/old/math-full
+/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/math/.lake/build/lib/lean
+/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/math/.lake/packages/LeanSearchClient/.lake/build/lib/lean
+/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/math/.lake/packages/Qq/.lake/build/lib/lean
+/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/math/.lake/packages/aesop/.lake/build/lib/lean
+/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/math/.lake/packages/batteries/.lake/build/lib/lean
+/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/math/.lake/packages/importGraph/.lake/build/lib/lean
+/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/math/.lake/packages/plausible/.lake/build/lib/lean
+/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/math/.lake/packages/proofwidgets/.lake/build/lib/lean
+/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/lib/lean
+monitored_exit=1 elapsed_s=1.002 peak_rss_kib=669312 proc_sample_kib=525816 rusage_peak_kib=669312 user_s=0.208 system_s=0.594
