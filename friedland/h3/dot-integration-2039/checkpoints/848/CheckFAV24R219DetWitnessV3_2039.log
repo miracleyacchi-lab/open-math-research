@@ -1,0 +1,4 @@
+RectangularH3.FA2039S.R219Incidence2039.detWitness : ∀ (i : Fin 13)
+  (j : Fin (RectangularH3.FA2039S.R219Incidence2039.plan.M i)),
+  ∃ Y, (RectangularH3.FA2039S.incLocalA RectangularH3.FA2039S.R219Incidence2039.plan Y i j).det ≠ 0
+'RectangularH3.FA2039S.R219Incidence2039.detWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
