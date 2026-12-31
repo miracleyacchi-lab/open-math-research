@@ -1,0 +1,1 @@
+Source-only final guarded adapters consuming exact compatible selected stage3 or9 after each group actual all five, no old incompatible Stage001–003 import. Actual strict/K/type/typeK and exact producer original cHigh 93→29,94→30,96→31 required. No official F cut until composed into exact latest root.

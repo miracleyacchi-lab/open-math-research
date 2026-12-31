@@ -1,0 +1,15 @@
+# SOURCE ONLY; explicit parent authorization and actual two-owner PASS first.
+set -eu
+R=$PWD
+G=$R/h3-dot-fa-graft2039
+N=$G/jdirect-compatible-light-owner-stages-source2039-v1
+S=$G/jdirect-compatible-current-F36-restricted-stages2039-v1
+P=$R/h3-dot-integration-verified/jdirect-compatible-F36-two-owner-literal2039-v2
+W=$R/h3-dot-integration-verified/fa-jdirect-compatible-r9396-stage001-2039-v1
+test "$(sha256sum "$N/SOURCE.sha256"|cut -d' ' -f1)" = 782c5162cf9cd1ece9b44381594a68665d1658e56cf09324e05f10712d3688f2
+(cd "$N";sha256sum -c SOURCE.sha256 >/dev/null)
+test "$(sha256sum "$S/SOURCE.sha256"|cut -d' ' -f1)" = c4191c244bc10582cb9962feb4468405fc6761b24e0c679e63603e4f98718b0a
+(cd "$S";sha256sum -c SOURCE.sha256 >/dev/null)
+# HOWNER MUST be the literal parent-approved actual owner receipt SHA.
+test -n "${HOWNER:-}"
+python "$N/replay_jdirect_compatible_light_owner_stage2039.py" --workspace "$R" --phase preflight --work "$W" --stage 1 --series JDirectCompat --cap-mib 6000 --inventory "$G/jdirect-low-three-source-plan2039-v5/metadata/provider-census.json" --inventory-sha256 0d47db52e48b3903b922d86ab1334cc8e637c39b5b019087308a0c80b72ff496 --prep "$G/jdirect-low-three-raw-prep2039-v5/RAW-PREP.json" --prep-sha256 62e07273e66130c788bb85b6de1038d12b13fffa17c3134f6c6c260fbbfe7ad7 --prep-manifest-sha256 073e543c9de6498cd2f215fc900936c45eb607c9d2e7600df0b1d5828949baf3 --identity "$G/jdirect-low-three-terminal-identity2039-v1/TERMINAL-IDENTITY-REPORT.json" --identity-sha256 494cce62fde123f399a6dabead1de0387e4e203afff8f6308a62e0428a22cbdc --graph "$G/jdirect-low-three-compare2039-v1/generated-family-graph.log" --graph-sha256 9ba0af125106c0ebb14884b582c33e165ab97cc80d2daef373d1a088901a7752 --stage-source "$S/stage-001" --stage-source-manifest-sha256 e6469a8773db976f4d7427b3d0ddd5495763acbdba12c64e2b1cf466bc17f090 --prior-stages "$N/EMPTY-PRIOR.json" --prior-stages-sha256 37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570 --owner-receipt "$P" --owner-receipt-sha256 "$HOWNER" --authorization parent-approved-this-actual-phase
