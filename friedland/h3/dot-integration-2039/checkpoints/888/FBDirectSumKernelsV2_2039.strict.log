@@ -1,0 +1,136 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M3350 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o FBDirectSumKernelsV2_2039.olean FBDirectSumKernelsV2_2039.lean
+FBDirectSumKernelsV2_2039.lean:20:0: error: automatically included section variable(s) unused in theorem `RectangularH3.FBOriginalV24.physicalDirectSum_left`:
+  [Fintype N1]
+  [Fintype N2]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype N1] [Fintype N2] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FBDirectSumKernelsV2_2039.lean:25:0: error: automatically included section variable(s) unused in theorem `RectangularH3.FBOriginalV24.physicalDirectSum_right`:
+  [Fintype N1]
+  [Fintype N2]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype N1] [Fintype N2] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FBDirectSumKernelsV2_2039.lean:40:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype W1
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FBDirectSumKernelsV2_2039.lean:40:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype W2
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FBDirectSumKernelsV2_2039.lean:37:44: error: unsolved goals
+K : Type u_1
+N1 : Type u_2
+N2 : Type u_3
+U1 : Type u_4
+U2 : Type u_5
+W1 : Type u_6
+W2 : Type u_7
+inst✝⁴ : CommRing K
+inst✝³ : Fintype N1
+inst✝² : Fintype N2
+inst✝¹ : Fintype U1
+inst✝ : Fintype U2
+A : Matrix N1 U1 K
+B : Matrix N2 U2 K
+J : Matrix W1 N1 K
+F : Matrix W2 N2 K
+hA : ∀ (z : N1 → K), J *ᵥ z = 0 → ∃ v, A *ᵥ v = z
+hB : ∀ (z : N2 → K), F *ᵥ z = 0 → ∃ v, B *ᵥ v = z
+z : N1 ⊕ N2 → K
+hz : physicalDirectSum J F *ᵥ z = 0
+j : W1
+e : (physicalDirectSum J F *ᵥ z) (Sum.inl j) = 0 (Sum.inl j)
+⊢ Fintype W1
+
+K : Type u_1
+N1 : Type u_2
+N2 : Type u_3
+U1 : Type u_4
+U2 : Type u_5
+W1 : Type u_6
+W2 : Type u_7
+inst✝⁴ : CommRing K
+inst✝³ : Fintype N1
+inst✝² : Fintype N2
+inst✝¹ : Fintype U1
+inst✝ : Fintype U2
+A : Matrix N1 U1 K
+B : Matrix N2 U2 K
+J : Matrix W1 N1 K
+F : Matrix W2 N2 K
+hA : ∀ (z : N1 → K), J *ᵥ z = 0 → ∃ v, A *ᵥ v = z
+hB : ∀ (z : N2 → K), F *ᵥ z = 0 → ∃ v, B *ᵥ v = z
+z : N1 ⊕ N2 → K
+hz : physicalDirectSum J F *ᵥ z = 0
+j : W1
+e : (physicalDirectSum J F *ᵥ z) (Sum.inl j) = 0 (Sum.inl j)
+⊢ Fintype W2
+FBDirectSumKernelsV2_2039.lean:44:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype W1
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FBDirectSumKernelsV2_2039.lean:44:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype W2
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+FBDirectSumKernelsV2_2039.lean:41:44: error: unsolved goals
+K : Type u_1
+N1 : Type u_2
+N2 : Type u_3
+U1 : Type u_4
+U2 : Type u_5
+W1 : Type u_6
+W2 : Type u_7
+inst✝⁴ : CommRing K
+inst✝³ : Fintype N1
+inst✝² : Fintype N2
+inst✝¹ : Fintype U1
+inst✝ : Fintype U2
+A : Matrix N1 U1 K
+B : Matrix N2 U2 K
+J : Matrix W1 N1 K
+F : Matrix W2 N2 K
+hA : ∀ (z : N1 → K), J *ᵥ z = 0 → ∃ v, A *ᵥ v = z
+hB : ∀ (z : N2 → K), F *ᵥ z = 0 → ∃ v, B *ᵥ v = z
+z : N1 ⊕ N2 → K
+hz : physicalDirectSum J F *ᵥ z = 0
+h1 : (J *ᵥ fun i => z (Sum.inl i)) = 0
+j : W2
+e : (physicalDirectSum J F *ᵥ z) (Sum.inr j) = 0 (Sum.inr j)
+⊢ Fintype W1
+
+K : Type u_1
+N1 : Type u_2
+N2 : Type u_3
+U1 : Type u_4
+U2 : Type u_5
+W1 : Type u_6
+W2 : Type u_7
+inst✝⁴ : CommRing K
+inst✝³ : Fintype N1
+inst✝² : Fintype N2
+inst✝¹ : Fintype U1
+inst✝ : Fintype U2
+A : Matrix N1 U1 K
+B : Matrix N2 U2 K
+J : Matrix W1 N1 K
+F : Matrix W2 N2 K
+hA : ∀ (z : N1 → K), J *ᵥ z = 0 → ∃ v, A *ᵥ v = z
+hB : ∀ (z : N2 → K), F *ᵥ z = 0 → ∃ v, B *ᵥ v = z
+z : N1 ⊕ N2 → K
+hz : physicalDirectSum J F *ᵥ z = 0
+h1 : (J *ᵥ fun i => z (Sum.inl i)) = 0
+j : W2
+e : (physicalDirectSum J F *ᵥ z) (Sum.inr j) = 0 (Sum.inr j)
+⊢ Fintype W2
+'RectangularH3.FBOriginalV24.physicalDirectSum_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.physicalDirectSum_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FBOriginalV24.physicalDirectSum_kernel' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+monitored_exit=1 elapsed_s=2.809 peak_rss_kib=2044204 proc_sample_kib=2037620 rusage_peak_kib=2044204 user_s=1.836 system_s=0.871
