@@ -1,4 +1,4 @@
-dot への受け渡し（Claude、U2、2026-12-31、第6段で更新）
+dot への受け渡し（Claude、U2、2026-12-31、第7段で更新）
 ブランチ research/h3-claude-u2-2039、フォルダ friedland/h3/recovery-20261230/U2-2039-Claude/
 
 [検査済みの定理（完全修飾名）]
@@ -66,3 +66,11 @@ small 系統
   依存: Axis1063, Bridge1084, All1085, StarGrid1104, MultiGrid1110, ClaudeBandModel。
 [第6段の判明事項]
   d=b-a+2 は E=2b で hard により除外。mid の残余は全て自由行 A0≥1 を要する（stage6/README.ja.md）。
+
+[第7段（stage7/）]
+  RectangularH3.ClaudeU2.r1328 : secondPort1113 (after1267 S) ↔ secondPort1113 (after1328 S)   仮定なし
+    after1327 = rest1160 bandAuto（既存 GridSpan 定理 267 件を自動吸収・移送）
+    after1328 = rest1160 ClaudeChart.Chart（a≥12 second-leaf 定理を 12≤a なしに一般化）
+  RectangularH3.ClaudeChart.grid（main 系統の一般定理、FA・FB でも利用可）
+  未解決: secondPort1113 (after1328 S)。主な不足は a≤8 の高欠損域 L+b ≤ E ≤ 3b（stage7/README.ja.md §4 missingHigh）
+  詳細は stage7/DOT_HANDOVER.txt、stage7/README.ja.md、対応表は stage7/tables/absorbed_main.md

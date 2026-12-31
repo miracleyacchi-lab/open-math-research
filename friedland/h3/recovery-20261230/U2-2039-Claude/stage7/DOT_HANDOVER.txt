@@ -1,0 +1,41 @@
+dot への受け渡し（Claude、U2、2026-12-31 第7段）
+ブランチ research/h3-claude-u2-2039、フォルダ friedland/h3/recovery-20261230/U2-2039-Claude/stage7/
+起点 b0c567be。
+
+[新しい検査済み定理（完全修飾名、追加仮定なし、公理は propext / Classical.choice / Quot.sound のみ）]
+結合環境（small＋移送、import ClaudeR1326・JoinedClaudeE・JoinedClaudeF）
+  RectangularH3.ClaudeU2.r1327 : secondPort1113 (after1267 S) ↔ secondPort1113 (after1327 S)
+  RectangularH3.ClaudeU2.r1328 : secondPort1113 (after1267 S) ↔ secondPort1113 (after1328 S)
+  RectangularH3.ClaudeU2.gridAuto : Strict a b c → bandAuto a b c → GridSpan a b c (expected a b c)
+  after1327 S := rest1160 bandAuto (after1326 S)
+  after1328 S := rest1160 ClaudeChart.Chart (after1327 S)
+main 系統（FA・FB でも利用可能な一般定理）
+  RectangularH3.ClaudeChart.grid : Strict a b c → ClaudeChart.Chart a b c → GridSpan a b c (expected a b c)
+    依存: PaperPencil.u2_arbitrary_original_native_pivot_rectangle_pays_the_all_q_physical_bank
+          PaperPencil.u2_any_unrounded_integral_bank_pays_original_Gale_grid_throughout_the_low_defect_range_at_both_true_rank_denominators
+          Gale.m2_true_ceil_pays_712_1011, Gale.u2_original_rank_supplies_the_exact_physical_period_slack
+    import: CanonicalJointU2ActualRectangleAndU3ElevenTwelveSegment2Dec25,
+            U2CanonicalTruePositiveRankDenominatorsOfAllSecondLeafIntegerRectanglesDec25, U2ActualP71FiveSixGate1011E
+    a≥12 の second-leaf 定理から 12≤a を外し、E+4≤r と E²≤rL を仮定として残した版。
+  RectangularH3.ClaudeAuto.MDk / MGk（k=1..294、AutoMain）: 既存の GridSpan 定理それぞれについて
+    MDk a b c := ∃ データ, 仮定 と、MGk : ∀ a b c, Strict a b c → MDk a b c → GridSpan …
+    元定理との対応は tables/M.items と tables/absorbed_main.md（正確な型つき）。
+  AutoGen.genAuto（メタプログラム）: 任意の環境で同じ吸収を行う道具。FA・FB 側の GridSpan 以外の結論にも流用できる。
+
+[検査]
+  厳格: lean -j1 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000
+  leanchecker -v（rc=0、replaying あり、禁止語なし）:
+    AutoMain 9s, ClaudeChart 12s, JoinedClaudeE 1804s, JoinedClaudeF 10s, ClaudeR1327 29s, ClaudeR1328 7s
+  移送: JoinedClaudeE 267件成功・MISMATCH 0・4件スキップ（private 名重複）、JoinedClaudeF 1件・MISMATCH 0
+  AutoL（env65 349 モジュールの吸収 222 件）は厳格コンパイル rc=0 のみ。移送・独立検査・使用はいずれもまだ。
+
+[未解決の正確な型]
+  RectangularH3.Reduction980.secondPort1113 (RectangularH3.ClaudeU2.after1328 S)
+  S = RectangularH3.U2Sector40.trim1112 (RectangularH3.Reduction980.tail1098 RectangularH3.U2Sector40.bounds1086
+        RectangularH3.U2Sector40.region1086 RectangularH3.U2Sector40.further1094)
+  主に不足する補題（README.ja.md §4 の missingHigh）: a≤8, L+b ≤ E ≤ 3b の高欠損域（V24 第8章、m=1 域）。
+  E²≤rL を使う既存の系統（Chart、a≥12 定理）は、a=5..7 ではこの域に原理的に届かない（a=5 では E≤1.79b しか出ない）。
+
+[再現]
+  README.ja.md §5。JoinedClaudeE.olean（420MB）は GitHub に置いていない。join/runE.sh で再生成し、
+  records/joined_olean.sha256 で照合する（実行約45分、メモリ8GBの機械で leanchecker と並行させないこと）。
