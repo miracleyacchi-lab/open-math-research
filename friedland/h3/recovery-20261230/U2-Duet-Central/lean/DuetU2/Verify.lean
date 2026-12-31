@@ -57,6 +57,7 @@ import DuetU2.GroupMatrix
 import DuetU2.IntBasisZ
 import DuetU2.IntBasisVec
 import DuetU2.GroupEmbed
+import DuetU2.GroupEmbed2
 
 /-! 型の照合と公理の確認。各定理が propext, Classical.choice, Quot.sound 以外の公理に
 依存しないことを `#print axioms` で記録する。 -/
@@ -411,3 +412,6 @@ open RectangularH3.DuetU2
 #print axioms P_jvec_group
 #print axioms group_embed
 #print axioms group_lower
+#print axioms jvec_congr
+#print axioms group_embed'
+#print axioms fill_top
