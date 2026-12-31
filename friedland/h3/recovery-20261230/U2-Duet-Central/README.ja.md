@@ -10,9 +10,9 @@
 - Mathlib 0df444a360eaa60ab8c11dca51a86af692955474（リポジトリ本体の lake-manifest.json と依存の版も全て一致）。
   キャッシュ配布元に接続できないため、必要な 1,891 件を手元でビルドした。
 - 厳格設定 `lean -j1 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000` でコンパイル rc=0。
-- `leanchecker -v` で DuetU2.Degeneration、Interpolation、Generic、Lemma85First、Factorization、LeadingDegree、Strip、Orbit、StripDet、GoodBeta、ShiftBasis がいずれも rc=0、`replaying` あり、
+- `leanchecker -v` で DuetU2.Degeneration、Interpolation、Generic、Lemma85First、Factorization、LeadingDegree、Strip、Orbit、StripDet、GoodBeta、ShiftBasis、Interp828 がいずれも rc=0、`replaying` あり、
   `error|sorryAx|warning|ofReduce|trustCompiler` なし（records/*.kernel.log）。
-- `#print axioms`（records/Verify.log）：全98定理が `[propext, Classical.choice, Quot.sound]` のみ。
+- `#print axioms`（records/Verify.log）：全108定理が `[propext, Classical.choice, Quot.sound]` のみ。
   sorry、admit、native_decide、追加公理なし。
 
 ## 成果1：退化の代数化（lean/DuetU2/Degeneration.lean）
@@ -188,6 +188,19 @@ theorem coeff_extraction (hH) (hdeg) (s l a : ℕ) (hs : s < p) (hla : l ≤ a) 
 `Σ_h w_{a,h} t_h^l P_s(t_h) = 1_{s+l=a}`（`0 ≤ l ≤ a`、`w_a` は補間多項式の `P_a` 係数を読む形式）である
 （評価値の補間多項式は `H_0` を法とした剰余に等しい）。第6.15節、第8.28節、第8.40節、第8.60節で使われる。
 
+## 成果9：係数抽出の形式 `w_a` と第8.28節の恒等式（Interp828.lean、第6区切り）
+```lean
+def H0 (t : Fin p → F) : F[X] := nodal univ t                      -- ∏_h (T - t_h)
+def coord (a : ℕ) (g : F[X]) : F                                    -- g mod H_0 の P_a 係数
+def wForm (a : ℕ) (h : Fin p) : F := coord t a (Lagrange.basis univ t h)
+theorem interpolate_eq_mod (ht : Function.Injective t) (f : F[X]) :
+    interpolate univ t (fun h => f.eval (t h)) = f %ₘ H0 t
+theorem wForm_identity (ht : Function.Injective t) (s l a : ℕ) (hs : s < p) (hla : l ≤ a) (ha : a < p) :
+    ∑ h, wForm t a h * (t h ^ l * (Pb (H0 t) p s).eval (t h)) = if s + l = a then 1 else 0
+```
+論文の恒等式 `Σ_h w_{a,h} t_h^l P_s(t_h) = 1_{s+l=a}` を評価の形でそのまま与える。`w_a` は値の列から
+補間多項式の `P_a` 係数を読む線形形式（`coord_sum` で線形性）。
+
 ## U2 の残余との関係（逆算）
 - 残余 `secondPort1113 (after1326 S)`（S = trim1112 (tail1098 bounds1086 region1086 further1094)）のうち
   b≥25000 の無限域は a=5〜8 の高欠損中央域（第6段 README）で、論文では第8章補遺〜補遺九・定理X.2 による。
@@ -202,7 +215,7 @@ theorem coeff_extraction (hH) (hdeg) (s l a : ℕ) (hs : s < p) (hla : l ≤ a) 
 1. 補題8.5 の第二主張（`P>l, K>n`、(70) の下で一般の階数 `min(Pn,Kl)`）と第一主張の上界。
    P≥2l の場合（第8.26〜8.28節）について：区間の帰納法（第8.27節）は成果6、根の選択（第6.12節）は成果7で済んだ。残りは
    (b) 最後の区間が短い場合（`K = k`、階数 `kℓ`）、
-   (c) 第8.28節の差商による実現：`P_s` 基底と係数抽出の恒等式は成果8で済んだ。残りは、評価値の補間との対応、
+   (c) 第8.28節の差商による実現：`P_s` 基底と係数抽出の恒等式（評価の形）は成果8・9で済んだ。残りは、
        速度 `v_h = t_h^u` での差商の第二因子の計算、`c_s` の配置、`η` の冪による連なりの極限と、
        成果1の二段退化補題への接続、
    (d) `K` を `min(K,⌈Pn/l⌉)` に下げる操作と追加点。
@@ -229,6 +242,7 @@ theorem coeff_extraction (hH) (hdeg) (s l a : ℕ) (hs : s < p) (hla : l ≤ a) 
 faa79a956a91762e112446889897492ced4f9271b94768b25668fd613bcc4c11  lean/DuetU2/Factorization.lean
 f30addc995ec60dfb7c394d394a63989b787d6da4ca2c34b9e88790232afc653  lean/DuetU2/Generic.lean
 95f0085b3f4cdf49209d58d81c98ff86bd2c3afd9ac9c2eadb9256554408f9cb  lean/DuetU2/GoodBeta.lean
+f31666be2133c706cfdf5d951e12f39ce3f0144429831cf1bf37ff9a95886375  lean/DuetU2/Interp828.lean
 06eaec2f2347ef6703c72474ee2b4fc560fbd9b03b89dc1251a3e8ef7256df89  lean/DuetU2/Interpolation.lean
 008d0754dc2d5399dd95fea873693f65710ca9f7b75e796da83be50fb6a039df  lean/DuetU2/LeadingDegree.lean
 37c3926b856c2a1dc35cc9bd8fc1d3e20b98cc98435a28f632c12d46495b38f4  lean/DuetU2/Lemma85First.lean
@@ -236,11 +250,12 @@ e4c0c9ccea944708a7bcf8b511bfa15d4c60808b18720227b823cc66f7349f04  lean/DuetU2/Or
 769b00744053d841223ecdd76eba3d1488decdf5818a5800a38e555483f6e549  lean/DuetU2/ShiftBasis.lean
 3842fec707ed6a7c2c8dc66ac4daa42463b71d3c0a935df693b5a5bba90a5604  lean/DuetU2/Strip.lean
 fac7cc9f66c5fab42653020eb0d20123053cc2c4de83536c01798fdc353be4fa  lean/DuetU2/StripDet.lean
-6854c870948dd09b793baadd0ccd942c2eed4c6a37ff6dd890185c7dc5ce9853  lean/DuetU2/Verify.lean
+12531c4bf5858e493ec040326c40d20ab4d49782cdb8d4ca7cd514a87af0e9fe  lean/DuetU2/Verify.lean
 eba189636d817e4fe2efc2daea8f56edbd93d3196525831a0b7ceeeff11cdd41  Degeneration.olean
 57e96c065a93cf84f7b7ea58cb314e06d48aa72c3266bbce0ed891d6fbaec454  Factorization.olean
 3cab17d9fbb38077e0c56052679850a97023eb873cedf912bcdcb7652e9d85ef  Generic.olean
 1b60763b7abf41925a870928d30cf24b4e8a8f7c1c91e8c7c9661ee7c978ee56  GoodBeta.olean
+f11e36260a47686c2b1542cd839a319a44d22227ba96a302816adfece40ca59d  Interp828.olean
 60610e925d2c7401e9fb3e8eaf835719b14c87b25828e6f1ea762bf85bbf9e5a  Interpolation.olean
 6e21a2e321702f3783cd9c99f3c188ac3fa793e2352b366f47539439d15eb61d  LeadingDegree.olean
 dee9ff6fb10ccae5d80616d8081c23dda2ec6d5e2c01f3f39e9a9297e3510fc5  Lemma85First.olean

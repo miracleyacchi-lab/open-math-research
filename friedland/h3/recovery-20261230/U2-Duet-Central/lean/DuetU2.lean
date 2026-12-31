@@ -9,3 +9,4 @@ import DuetU2.Orbit
 import DuetU2.StripDet
 import DuetU2.GoodBeta
 import DuetU2.ShiftBasis
+import DuetU2.Interp828

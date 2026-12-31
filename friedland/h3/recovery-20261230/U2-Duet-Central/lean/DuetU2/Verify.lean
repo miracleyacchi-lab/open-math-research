@@ -9,6 +9,7 @@ import DuetU2.Orbit
 import DuetU2.StripDet
 import DuetU2.GoodBeta
 import DuetU2.ShiftBasis
+import DuetU2.Interp828
 
 /-! 型の照合と公理の確認。各定理が propext, Classical.choice, Quot.sound 以外の公理に
 依存しないことを `#print axioms` で記録する。 -/
@@ -113,3 +114,13 @@ open RectangularH3.DuetU2
 #print axioms expand_Pb
 #print axioms Pb_coord_unique
 #print axioms coeff_extraction
+#print axioms H0_monic
+#print axioms H0_natDegree
+#print axioms mod_degree_lt
+#print axioms exists_coord
+#print axioms coord_spec
+#print axioms coord_eq
+#print axioms coord_sum
+#print axioms mod_mod
+#print axioms interpolate_eq_mod
+#print axioms wForm_identity
