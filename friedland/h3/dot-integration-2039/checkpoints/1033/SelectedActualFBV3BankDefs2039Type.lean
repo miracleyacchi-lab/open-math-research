@@ -1,0 +1,5 @@
+import SelectedActualFBV3BankDefs2039
+#check @RectangularH3.PaperPencil.Paper721ActualWholeAliasedBank1753
+#print axioms RectangularH3.PaperPencil.Paper721ActualWholeAliasedBank1753
+#check @RectangularH3.PaperPencil.high_real_alias_poly2227
+#print axioms RectangularH3.PaperPencil.high_real_alias_poly2227
