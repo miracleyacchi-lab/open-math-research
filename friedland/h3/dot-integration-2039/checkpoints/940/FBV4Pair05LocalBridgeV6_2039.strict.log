@@ -1,0 +1,228 @@
+monitored_command=lean --load-dynlib=/workspace/scratch/2ad3bf610b58/h3-dot-base-recovery/base/v/runtime/n.so -j1 -M3350 -DwarningAsError=true -Ddebug.skipKernelTC=false -Dexponentiation.threshold=32000000 -o FBV4Pair05LocalBridgeV6_2039.olean FBV4Pair05LocalBridgeV6_2039.lean
+FBV4Pair05LocalBridgeV6_2039.lean:46:79: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  0 ≤ a ≤ 18
+  a - b ≥ -6
+where
+ a := ↑↑(pair5TailCell t).1
+ b := ↑(v4la 5)
+FBV4Pair05LocalBridgeV6_2039.lean:50:79: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  0 ≤ a ≤ 2
+  a - b ≥ -1
+where
+ a := ↑↑(pair5TailCell t).2
+ b := ↑(v4ls 5).width
+FBV4Pair05LocalBridgeV6_2039.lean:59:2: error: unsolved goals
+case aRead
+x✝ : Fintype (Unselected pair5ReceiverSelect) := Fintype.ofFinite (Unselected pair5ReceiverSelect)
+cRad : Fintype.card (Unselected pair5ReceiverSelect) = 19
+row : Pair5Rows ≃ Fin 71 := Fintype.equivOfCardEq ⋯
+rRad : Unselected pair5ReceiverSelect ≃ Fin 19 := Fintype.equivOfCardEq ⋯
+D : V4LocalFactors 5 :=
+  { X := fun l a => pair5X (row.symm l) a, Y := fun l b => pair5Y (row.symm l) b,
+    RX := fun l j => if j = ↑(rRad.symm l) then 1 else 0, RY := fun x x_1 => 1, sameX := ⋯, sameY := ⋯ }
+u : Pair5Tails → LU 5 := fun t => ⟨↑(pair5TailCell t).1 * 3 + ↑(pair5TailCell t).2, ⋯⟩
+b0 : LBdst 5 := ⟨0, ⋯⟩
+h : Pair5Directions → LCorr 5 :=
+  fun x =>
+    match x with
+    | Sum.inl l => Sum.inl (row l, b0)
+    | Sum.inr (Sum.inl ci) => Sum.inr (Sum.inr (Sum.inl (Sum.inl (ci.2, ci.1), b0)))
+    | Sum.inr (Sum.inr b) => Sum.inr (Sum.inr (Sum.inl (Sum.inr (⟨if b = true then 1 else 0, ⋯⟩, ⟨0, ⋯⟩), b0)))
+recvA : ∀ (j : Fin 25), v4localRecvA 5 j = j
+recvB : ∀ (j : Fin 25), v4localRecvB 5 j = b0
+freeA : ∀ (t : Pair5Tails), v4localFreeA 5 (u t) = ⟨↑(pair5TailCell t).1 + 6, ⋯⟩
+freeB : ∀ (t : Pair5Tails), v4localFreeB 5 (u t) = ⟨↑(pair5TailCell t).2 + 1, ⋯⟩
+l : Pair5Rows
+t : Pair5Tails
+⊢ pair5X l ⟨↑(pair5TailCell t).1 + 6, ⋯⟩ * pair5Y l ⟨↑(pair5TailCell t).2 + 1, ⋯⟩ =
+    pair5X l ⟨↑(pair5TailCell t).1 + 6, ⋯⟩ * pair5Y l ⟨↑(pair5TailCell t).2 + 1, ⋯⟩
+FBV4Pair05LocalBridgeV6_2039.lean:62:2: error: unsolved goals
+case bRead
+x✝ : Fintype (Unselected pair5ReceiverSelect) := Fintype.ofFinite (Unselected pair5ReceiverSelect)
+cRad : Fintype.card (Unselected pair5ReceiverSelect) = 19
+row : Pair5Rows ≃ Fin 71 := Fintype.equivOfCardEq ⋯
+rRad : Unselected pair5ReceiverSelect ≃ Fin 19 := Fintype.equivOfCardEq ⋯
+D : V4LocalFactors 5 :=
+  { X := fun l a => pair5X (row.symm l) a, Y := fun l b => pair5Y (row.symm l) b,
+    RX := fun l j => if j = ↑(rRad.symm l) then 1 else 0, RY := fun x x_1 => 1, sameX := ⋯, sameY := ⋯ }
+u : Pair5Tails → LU 5 := fun t => ⟨↑(pair5TailCell t).1 * 3 + ↑(pair5TailCell t).2, ⋯⟩
+b0 : LBdst 5 := ⟨0, ⋯⟩
+h : Pair5Directions → LCorr 5 :=
+  fun x =>
+    match x with
+    | Sum.inl l => Sum.inl (row l, b0)
+    | Sum.inr (Sum.inl ci) => Sum.inr (Sum.inr (Sum.inl (Sum.inl (ci.2, ci.1), b0)))
+    | Sum.inr (Sum.inr b) => Sum.inr (Sum.inr (Sum.inl (Sum.inr (⟨if b = true then 1 else 0, ⋯⟩, ⟨0, ⋯⟩), b0)))
+recvA : ∀ (j : Fin 25), v4localRecvA 5 j = j
+recvB : ∀ (j : Fin 25), v4localRecvB 5 j = b0
+freeA : ∀ (t : Pair5Tails), v4localFreeA 5 (u t) = ⟨↑(pair5TailCell t).1 + 6, ⋯⟩
+freeB : ∀ (t : Pair5Tails), v4localFreeB 5 (u t) = ⟨↑(pair5TailCell t).2 + 1, ⋯⟩
+l : Unselected pair5ReceiverSelect
+j : Fin 25
+hl : ↑(rRad l) < v4lNr 5
+⊢ (if j = ↑l then 1 else 0) = if j = ↑(rRad.symm ⟨↑(rRad l), ⋯⟩) then 1 else 0
+FBV4Pair05LocalBridgeV6_2039.lean:67:4: error: unsolved goals
+case pos
+x✝ : Fintype (Unselected pair5ReceiverSelect) := Fintype.ofFinite (Unselected pair5ReceiverSelect)
+cRad : Fintype.card (Unselected pair5ReceiverSelect) = 19
+row : Pair5Rows ≃ Fin 71 := Fintype.equivOfCardEq ⋯
+rRad : Unselected pair5ReceiverSelect ≃ Fin 19 := Fintype.equivOfCardEq ⋯
+D : V4LocalFactors 5 :=
+  { X := fun l a => pair5X (row.symm l) a, Y := fun l b => pair5Y (row.symm l) b,
+    RX := fun l j => if j = ↑(rRad.symm l) then 1 else 0, RY := fun x x_1 => 1, sameX := ⋯, sameY := ⋯ }
+u : Pair5Tails → LU 5 := fun t => ⟨↑(pair5TailCell t).1 * 3 + ↑(pair5TailCell t).2, ⋯⟩
+b0 : LBdst 5 := ⟨0, ⋯⟩
+h : Pair5Directions → LCorr 5 :=
+  fun x =>
+    match x with
+    | Sum.inl l => Sum.inl (row l, b0)
+    | Sum.inr (Sum.inl ci) => Sum.inr (Sum.inr (Sum.inl (Sum.inl (ci.2, ci.1), b0)))
+    | Sum.inr (Sum.inr b) => Sum.inr (Sum.inr (Sum.inl (Sum.inr (⟨if b = true then 1 else 0, ⋯⟩, ⟨0, ⋯⟩), b0)))
+recvA : ∀ (j : Fin 25), v4localRecvA 5 j = j
+recvB : ∀ (j : Fin 25), v4localRecvB 5 j = b0
+freeA : ∀ (t : Pair5Tails), v4localFreeA 5 (u t) = ⟨↑(pair5TailCell t).1 + 6, ⋯⟩
+freeB : ∀ (t : Pair5Tails), v4localFreeB 5 (u t) = ⟨↑(pair5TailCell t).2 + 1, ⋯⟩
+l : Pair5Rows
+a : Fin 25
+q : Pair5Rows
+eq : row l = row q ↔ l = q
+e : l = q
+⊢ ¬row q = row q → pair5X q a = 0
+
+case neg
+x✝ : Fintype (Unselected pair5ReceiverSelect) := Fintype.ofFinite (Unselected pair5ReceiverSelect)
+cRad : Fintype.card (Unselected pair5ReceiverSelect) = 19
+row : Pair5Rows ≃ Fin 71 := Fintype.equivOfCardEq ⋯
+rRad : Unselected pair5ReceiverSelect ≃ Fin 19 := Fintype.equivOfCardEq ⋯
+D : V4LocalFactors 5 :=
+  { X := fun l a => pair5X (row.symm l) a, Y := fun l b => pair5Y (row.symm l) b,
+    RX := fun l j => if j = ↑(rRad.symm l) then 1 else 0, RY := fun x x_1 => 1, sameX := ⋯, sameY := ⋯ }
+u : Pair5Tails → LU 5 := fun t => ⟨↑(pair5TailCell t).1 * 3 + ↑(pair5TailCell t).2, ⋯⟩
+b0 : LBdst 5 := ⟨0, ⋯⟩
+h : Pair5Directions → LCorr 5 :=
+  fun x =>
+    match x with
+    | Sum.inl l => Sum.inl (row l, b0)
+    | Sum.inr (Sum.inl ci) => Sum.inr (Sum.inr (Sum.inl (Sum.inl (ci.2, ci.1), b0)))
+    | Sum.inr (Sum.inr b) => Sum.inr (Sum.inr (Sum.inl (Sum.inr (⟨if b = true then 1 else 0, ⋯⟩, ⟨0, ⋯⟩), b0)))
+recvA : ∀ (j : Fin 25), v4localRecvA 5 j = j
+recvB : ∀ (j : Fin 25), v4localRecvB 5 j = b0
+freeA : ∀ (t : Pair5Tails), v4localFreeA 5 (u t) = ⟨↑(pair5TailCell t).1 + 6, ⋯⟩
+freeB : ∀ (t : Pair5Tails), v4localFreeB 5 (u t) = ⟨↑(pair5TailCell t).2 + 1, ⋯⟩
+l : Pair5Rows
+a : Fin 25
+q : Pair5Rows
+eq : row l = row q ↔ l = q
+e : ¬l = q
+⊢ row l = row q → 0 = pair5X q a
+FBV4Pair05LocalBridgeV6_2039.lean:69:4: error: unsolved goals
+case cRead.inr.inl
+x✝ : Fintype (Unselected pair5ReceiverSelect) := Fintype.ofFinite (Unselected pair5ReceiverSelect)
+cRad : Fintype.card (Unselected pair5ReceiverSelect) = 19
+row : Pair5Rows ≃ Fin 71 := Fintype.equivOfCardEq ⋯
+rRad : Unselected pair5ReceiverSelect ≃ Fin 19 := Fintype.equivOfCardEq ⋯
+D : V4LocalFactors 5 :=
+  { X := fun l a => pair5X (row.symm l) a, Y := fun l b => pair5Y (row.symm l) b,
+    RX := fun l j => if j = ↑(rRad.symm l) then 1 else 0, RY := fun x x_1 => 1, sameX := ⋯, sameY := ⋯ }
+u : Pair5Tails → LU 5 := fun t => ⟨↑(pair5TailCell t).1 * 3 + ↑(pair5TailCell t).2, ⋯⟩
+b0 : LBdst 5 := ⟨0, ⋯⟩
+h : Pair5Directions → LCorr 5 :=
+  fun x =>
+    match x with
+    | Sum.inl l => Sum.inl (row l, b0)
+    | Sum.inr (Sum.inl ci) => Sum.inr (Sum.inr (Sum.inl (Sum.inl (ci.2, ci.1), b0)))
+    | Sum.inr (Sum.inr b) => Sum.inr (Sum.inr (Sum.inl (Sum.inr (⟨if b = true then 1 else 0, ⋯⟩, ⟨0, ⋯⟩), b0)))
+recvA : ∀ (j : Fin 25), v4localRecvA 5 j = j
+recvB : ∀ (j : Fin 25), v4localRecvB 5 j = b0
+freeA : ∀ (t : Pair5Tails), v4localFreeA 5 (u t) = ⟨↑(pair5TailCell t).1 + 6, ⋯⟩
+freeB : ∀ (t : Pair5Tails), v4localFreeB 5 (u t) = ⟨↑(pair5TailCell t).2 + 1, ⋯⟩
+l : Pair5Rows
+a : Fin 25
+ci : Fin 3 × Fin 6
+old : (Fin.castLEEmb ⋯) ci.2 = v4localPrivateOwner 5 (Sum.inl (ci.2, ci.1))
+xa : (Fin.castLEEmb ⋯) ci.2 = v4localPrivateA 5 (Sum.inl (ci.2, ci.1))
+yb : ⟨↑ci.1 + 1, ⋯⟩ = v4localPrivateB 5 (Sum.inl (ci.2, ci.1))
+⊢ (if a = v4localPrivateOwner 5 (Sum.inl (ci.2, ci.1)) then
+      pair5X l (v4localPrivateOwner 5 (Sum.inl (ci.2, ci.1))) * pair5Y l (v4localPrivateB 5 (Sum.inl (ci.2, ci.1)))
+    else 0) =
+    if a = v4localPrivateOwner 5 (Sum.inl (ci.2, ci.1)) then
+      pair5X l (v4localPrivateA 5 (Sum.inl (ci.2, ci.1))) * pair5Y l (v4localPrivateB 5 (Sum.inl (ci.2, ci.1)))
+    else 0
+FBV4Pair05LocalBridgeV6_2039.lean:76:4: error: unsolved goals
+case cRead.inr.inr.false
+x✝ : Fintype (Unselected pair5ReceiverSelect) := Fintype.ofFinite (Unselected pair5ReceiverSelect)
+cRad : Fintype.card (Unselected pair5ReceiverSelect) = 19
+row : Pair5Rows ≃ Fin 71 := Fintype.equivOfCardEq ⋯
+rRad : Unselected pair5ReceiverSelect ≃ Fin 19 := Fintype.equivOfCardEq ⋯
+D : V4LocalFactors 5 :=
+  { X := fun l a => pair5X (row.symm l) a, Y := fun l b => pair5Y (row.symm l) b,
+    RX := fun l j => if j = ↑(rRad.symm l) then 1 else 0, RY := fun x x_1 => 1, sameX := ⋯, sameY := ⋯ }
+u : Pair5Tails → LU 5 := fun t => ⟨↑(pair5TailCell t).1 * 3 + ↑(pair5TailCell t).2, ⋯⟩
+b0 : LBdst 5 := ⟨0, ⋯⟩
+h : Pair5Directions → LCorr 5 :=
+  fun x =>
+    match x with
+    | Sum.inl l => Sum.inl (row l, b0)
+    | Sum.inr (Sum.inl ci) => Sum.inr (Sum.inr (Sum.inl (Sum.inl (ci.2, ci.1), b0)))
+    | Sum.inr (Sum.inr b) => Sum.inr (Sum.inr (Sum.inl (Sum.inr (⟨if b = true then 1 else 0, ⋯⟩, ⟨0, ⋯⟩), b0)))
+recvA : ∀ (j : Fin 25), v4localRecvA 5 j = j
+recvB : ∀ (j : Fin 25), v4localRecvB 5 j = b0
+freeA : ∀ (t : Pair5Tails), v4localFreeA 5 (u t) = ⟨↑(pair5TailCell t).1 + 6, ⋯⟩
+freeB : ∀ (t : Pair5Tails), v4localFreeB 5 (u t) = ⟨↑(pair5TailCell t).2 + 1, ⋯⟩
+l : Pair5Rows
+a : Fin 25
+⊢ (if a = 0 then pair5X l 6 * pair5Y l 0 else 0) = if a = ⟨0, ⋯⟩ then pair5X l ⟨6, ⋯⟩ * pair5Y l ⟨0, ⋯⟩ else 0
+
+case cRead.inr.inr.true
+x✝ : Fintype (Unselected pair5ReceiverSelect) := Fintype.ofFinite (Unselected pair5ReceiverSelect)
+cRad : Fintype.card (Unselected pair5ReceiverSelect) = 19
+row : Pair5Rows ≃ Fin 71 := Fintype.equivOfCardEq ⋯
+rRad : Unselected pair5ReceiverSelect ≃ Fin 19 := Fintype.equivOfCardEq ⋯
+D : V4LocalFactors 5 :=
+  { X := fun l a => pair5X (row.symm l) a, Y := fun l b => pair5Y (row.symm l) b,
+    RX := fun l j => if j = ↑(rRad.symm l) then 1 else 0, RY := fun x x_1 => 1, sameX := ⋯, sameY := ⋯ }
+u : Pair5Tails → LU 5 := fun t => ⟨↑(pair5TailCell t).1 * 3 + ↑(pair5TailCell t).2, ⋯⟩
+b0 : LBdst 5 := ⟨0, ⋯⟩
+h : Pair5Directions → LCorr 5 :=
+  fun x =>
+    match x with
+    | Sum.inl l => Sum.inl (row l, b0)
+    | Sum.inr (Sum.inl ci) => Sum.inr (Sum.inr (Sum.inl (Sum.inl (ci.2, ci.1), b0)))
+    | Sum.inr (Sum.inr b) => Sum.inr (Sum.inr (Sum.inl (Sum.inr (⟨if b = true then 1 else 0, ⋯⟩, ⟨0, ⋯⟩), b0)))
+recvA : ∀ (j : Fin 25), v4localRecvA 5 j = j
+recvB : ∀ (j : Fin 25), v4localRecvB 5 j = b0
+freeA : ∀ (t : Pair5Tails), v4localFreeA 5 (u t) = ⟨↑(pair5TailCell t).1 + 6, ⋯⟩
+freeB : ∀ (t : Pair5Tails), v4localFreeB 5 (u t) = ⟨↑(pair5TailCell t).2 + 1, ⋯⟩
+l : Pair5Rows
+a : Fin 25
+⊢ (if a = 0 then pair5X l 7 * pair5Y l 0 else 0) = if a = ⟨0, ⋯⟩ then pair5X l ⟨7, ⋯⟩ * pair5Y l ⟨0, ⋯⟩ else 0
+FBV4Pair05LocalBridgeV6_2039.lean:64:45: error: This simp argument is unused:
+  recvB
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [v4localB, hl, D, receiverRadial, recvA]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FBV4Pair05LocalBridgeV6_2039.lean:68:85: error: This simp argument is unused:
+  eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h, outer, pair5DirV, pair5DirW, v4localCorr, D, recvA, recvB, e]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FBV4Pair05LocalBridgeV6_2039.lean:75:70: error: This simp argument is unused:
+  xa
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h, outer, pair5DirV, pair5DirW, v4localCorr, D, recvA, recvB, old, yb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.FBOriginalV24.v4_local_pair5_marked_singleton' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+monitored_exit=1 elapsed_s=3.615 peak_rss_kib=2328932 proc_sample_kib=2328932 rusage_peak_kib=2328932 user_s=2.589 system_s=1.131
