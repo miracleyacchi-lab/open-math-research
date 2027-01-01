@@ -1,0 +1,2 @@
+Actual low-pop ordinary (2,2,A,B), 2<=t<=B<=A, arbitrary counts of true binary-direction auxiliaries u,v, exact expected rank. Actual flexible nonfree pairs and same-type freefree, independent mathematical PASS. No arbitrary P/Q or t0/1.
+Actual even high-pop width4 marked all radial rank, 2B<=t<=C, t even and prior s>=6/core guards. Genuine terminal paired head/free triple/plane pure row/col, exact all u incl ambient; independent PASS. No odd t extension. Later long-aspect consumers not included yet. Universal AOP OPEN, H3/Lean frozen.
