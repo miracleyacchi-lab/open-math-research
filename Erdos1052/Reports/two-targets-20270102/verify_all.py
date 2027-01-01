@@ -25,5 +25,5 @@ if __name__=='__main__':
     for name in ['verify','continuation','sharpen']:
         reproduce(prior,name,'counts' if name=='verify' else name)
     for name in ['parents','pair','count','outside','three','rare','seed23',
-                 'eleven','robust','columns','seven']:
+                 'eleven','robust','columns','seven','simples']:
         reproduce(here,name)
