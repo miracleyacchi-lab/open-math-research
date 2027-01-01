@@ -1,0 +1,1 @@
+Exact width4 high-pop lower-rank extension for d=0..5 saved only as CANDIDATE pending independent peer of both main CP1417 candidate and this finite remainder packing. Conditional terminal slack≤24; no upper, no actual new ordinary scope counted. Universal AOP OPEN, H3/Lean frozen.
