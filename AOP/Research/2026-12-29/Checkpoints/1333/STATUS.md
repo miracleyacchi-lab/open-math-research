@@ -1,0 +1,1 @@
+2027-01-02 00:39 JST. RESET-SAFETY CANDIDATE SNAPSHOT ONLY. New lower width/low-product actual families, local Cauchy and true routing guard improvements, prescribed threefactor Farey dispatcher. Pending independent checks, no new accepted theorem/rank or universal scope. CP1332 and earlier accepted scopes unchanged. No Lean/H3 changes.
