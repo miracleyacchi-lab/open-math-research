@@ -1,0 +1,42 @@
+# Perfect FOUR-factor ranks divisible by actual minimum: variable binary/ternary slabs and true colored mixed transfer
+
+2027-01-02 JST. Additive generalization of actual perfect uniform d-cell colored mixed theorem SHA82c3da2fc269f333bf6c361940f17b5589bfe83f87e397e7ecc12f9ced03e05f. That proof used equal q-width outer slabs; here widths 2 and3 may vary, with actual local CP0883, CP0899 and CP0935 ternary middle-count oracle (SHA5cb5bb4df12baa3fd0344e60068f77005cacd633d431f29798a808785dd3e8d7). Actual scalar d-arm projection and same-label rate opens still valid between different physical outer widths. No tensor rank enumeration, no H3/PAPER. Independent audit requested. No all perfect formats or all AOP claim.
+
+## 1. Theorem
+
+Actual sorted four dimensions 3<=d<=A<=B<=C, A>=7. Let
+    P=dAB, G=d+A+B−3, S=G+C,
+    r=PC/S, rho=AB/S.
+Assume r is integral and divisible by d (r/d=C rho integer). Assume two simple scalar guards
+    rho>=1,           d floor(2 rho)>=2G.             (I)
+Then all ordinary ranks expected in actual (d,A,B,C). Need NOT C divisible by any specific outer width, nor r divisible C, nor any fixed mixed room ratio or aspect ratio. The condition r divisible actual smallest d matters; no claim when false. A sufficient replacement of (I) is rho>=1 and d rho>=G+d/2 (because floor(2rho)>=2rho−1). 
+
+## 2. Exact outer allocation and truthful variable-width local ranks
+
+Partition ACTUAL C-dimensional factor into width2 subspaces if even; if odd one width3 and rest width2 (C>=3). Denote widths h_j in {2,3}. For each choose integer v_j either floor(h_j rho) or ceil(h_j rho), so total sum v_j = C rho=r/d. This is possible because total floors<=integer C rho<=sum ceils, each nonintegral individual contributes difference1. Assign exactly d v_j ordinary original marks to slab j. Further support its actual d-factor on d coordinate lines, uniformly owning v_j marks per internal cell. Thus EVERY actual internal d-cell overall owner count n'=r/d, independently of the outer slab mix.
+
+Each slab's true local cell is (h_j,A,B) with v_j own ordinary tangents, n'−v_j actual h_j-radial exterior labels from all other slabs at the same internal line, and (d−1)v_j actual pure h_j,A,B products from the SAME slab's other internal d-line owners. This is the exact physical arm decomposition of prior colored theorem. True local marked exact ranks before external pure products:
+- h=2: 2<=v_j<=A from rho>=1 and S>2B, so 2rho<A. CP0883 true rank all radial counts.
+- h=3: 3<=v_j<=ceil(1.5A) and v_j<=B since S>=3A (d>=3, B,C>=A). If v_j<=A, CP0899 exact; if A<v_j<=ceil(1.5A), CP0935 true middle theorem covers A>=7,t=v_j<=B (doubled count and singleton count gates as independently accepted). No extrapolation from independent row owners when v_j>A.
+Hence own ordinary and exterior radial local rank expected at actual counts; adding freely generic pure d-arm products (distinct original label variables and pure spanning of actual local tensor quotient) gives true expected rank of full cell. All actual local rank opens nonempty on same irreducible q-type/d-supported label variables; intersect. 
+
+Raw local width h_j A B and columns h_j n'+G v_j. Perfect P/(G+C)=r/C gives AB−n'=G rho. Thus true local room G(h_j rho−v_j), same for ALL d internal slots of a fixed outer slab. Neutral integral slabs room0, independent and full already. Rounded-up nonintegral slabs have donor kernel kappa_j=G(v_j−h_j rho), positive integer <G; rounded-down slabs receiver coker delta_s=G(h_s rho−v_s), positive integer <G. Sum kappa = sum delta exactly because sum v_j=n'. If all neutral, direct actual rank full at perfect r, done.
+
+## 3. Exact colored scalar transfer still works when outer widths differ
+
+Choose any nonnegative INTEGER transport m_{js} from donor slabs to receivers with row sums kappa_j and column sums delta_s (exists because equal totals). The actual donor has d v_j original owners, v_j>=floor(2 rho)>=1. Set number original labels colored for receiver s within this donor
+    ell_{js} = ceil(d m_{js}/(d−1)).
+Then sum ell<=2 kappa_j <2G<=d floor(2rho)<=d v_j by (I). Thus true donor label supply sufficient. Assign these distinct color sets cyclically across actual d slots (consecutive list for each target, cycle through d internal indices). Each internal slot uses at most ceil(sum ell/d)<=v_j originals; every color has at most ceil(ell/d)<=ell−m labels in any slot, hence at least m of that color OUTSIDE every chosen source slot. This is one common physical label coloring across all d cells.
+
+Fix an internal cell i. For each donor choose exactly m_{js} distinct colored labels for each receiver s among those outside i. The literal d-direction arm from each selected outside-label into i is a scalar pure product x_l⊗a_l⊗b_l in that donor's actual h_j,A,B cell. There are exactly kappa_j such chosen scalar domain coefficients, and deletion of them leaves actual local expected raw rank equal ambient (own actual marked and remaining pure products unchanged). Thus true donor kernel projection onto selected list iso, by actual kernel deletion. In receiver cell i selected donor marks absent from its own input labels: exterior h_s-axis radial from l supported in its original different d-line, so contributes nothing in i; only receiver OWN marks outside i contribute pure d-arm products. Actual selected labels' A,B factors freely variable relative receiver i constraints and recipient vectors x'_l can be any actual vectors in that recipient's h_s-dimensional physical outer slab. Hence their delta_s pure products span actual receiver i-coker by actual generic pure spanning and independent chosen original indices. Varying donor width h_j may differ receiver h_s, but selected source coefficient scalar, target x'_l independent recipient vector in its proper actual physical slab; no matching vector-space width assumption. All true deletion/promotion rank witness opens live on SAME irreducible supported actual label chart, finite intersection.
+
+Each potential colored donor label is physically tilted in its actual original C-factor toward its ONE target recipient subspace via independent vector variable x'_l. Outer-arm radial columns unchanged; other ordinary arms are linear in actual C vector. Perturbation preserves real internal d-cell for each source column, including own A,B arms and literal d-arm at each other coordinate, hence the first-order kernel-to-coker map block diagonal by d physical cells. For fixed i, set all colored rates outside its chosen witness lists to zero, allow exactly its selected rates, giving an isomorphism of true donor kernel and receiver coker at that cell via scalar projection/pure span. Rates for a specific original label may occur in witnesses for different i, but its target slab fixed and its actual recipient vector variable same. We do NOT require same witness values per cell: each full-rank cell condition is a nonempty rank-open in SAME common original label and colored rate variable space, even when witnesses choose zeros differently. Finite intersection yields ONE original physical supported tuple and ONE tied actual rate assignment attaining full rank ALL internal cell blocks. This is exact same common-open argument in prior colored theorem, no arbitrary rank map or independent rate per cell substituted.
+
+Thus actual entire first-order mixed kernel→coker iso. True physical CP0806 Schur pivot gains that full rank at nearby original pure labels. At true perfect r, raw ordinary dimension equals ambient, so full/independent. All smaller/larger by actual subset/append. This proves theorem for ALL literal mixed room ratios under (I), not a same-sign/Farey arithmetic approximation.
+
+## 4. Explicit comparable aspect consequence with perfect d-divisibility
+
+Let sorted actual four dimensions in [N,L N], fixed L>=1, N>=max(7,ceil(12 L²+2L)), and suppose exact r is integer divisible by smallest physical d. Then theorem applies, since
+    rho=AB/S>=N²/(4LN)=N/(4L)>=1,
+    d floor(2rho)>=N(N/(2L)−1)>=6 L N>=2G.
+The middle-count CP0935 applies because A>=7; other dimensions true sorted. In particular N>=24 for aspect at most4/3, N>=52 for aspect at most2. With exact d-divisibility but C arbitrary, all ranks. This is a sufficient proof family; previous broader near-balanced all-rank proofs may overlap some dimensions, and no claim novelty for every shape. It does not settle perfect roots with no physical axis dividing r or nonperfect root, which require nonuniform row allocation or a new true inter-d-row repair.
