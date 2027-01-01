@@ -1,0 +1,21 @@
+tail seed count floor(1e6*crossing_margin) floor(1e6*linear_margin)
+tail None 98 11326 191693
+tail 19 164 4065 38267
+tail 79 116 21814 158801
+tail 109 104 25498 182793
+forced Y candidates survivors
+forced 16 6 3
+forced 32 8 3
+forced 64 6 3
+forced 128 24 5
+forced 256 5 5
+forced 512 13 8
+forced 1024 66 7
+forced 2048 21 5
+forced 4096 15 12
+patterns: 1=simple *=repeated -=absent, in order 127 1951 3967
+*** **- **1 *-* *-1 *1* *1- *11 -*1 -1* -1- -11
+forbidden prime divisors for 4 3 5 7 11 13 17 19 23
+forbidden prime divisors for 31 3 5 7 11 13 17 19 23 29 31
+forbidden prime divisors for 61 3 5 7 11 13
+OK
