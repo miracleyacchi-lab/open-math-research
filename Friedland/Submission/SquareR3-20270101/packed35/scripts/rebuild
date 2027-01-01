@@ -1,0 +1,14 @@
+namespace H2Numbers
+def mulrow (a w x y : Nat) : Nat := Id.run do
+  let mut r := 0
+  for i in [:a] do
+    let v := (x >>> (10*i))%1024
+    if v != 0 then
+      for j in [:w] do
+        let u := (y >>> (10*j))%1024
+        r := r + (((u*v)%1009) <<< (10*(i*w+j)))
+  return r
+def rebuild (a w h t : Nat) : Nat :=
+  let y := t >>> (10*a)
+  mulrow a w t (if h==0 then y else mulrow h h y (y >>> (10*h)))
+end H2Numbers

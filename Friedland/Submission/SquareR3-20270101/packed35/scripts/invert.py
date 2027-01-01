@@ -1,0 +1,59 @@
+from pathlib import Path
+import sys
+exec(Path('../split35/inspect35.py').read_text().split('seen=set')[0])
+i=int(sys.argv[1])
+key,ps=list(json.load(open('left.json')).items())[i]
+assert len(ps)==1
+pair=ps[0][1:-1].replace(',','_')
+parent,n=key.rsplit('.',1)
+stem,=Path('check/reductions').glob('*.R3.'+parent+'.lean')
+mod='R_'+stem.stem.replace('.','_')
+b=Path('Restore35.lean').read_text()
+seen=set()
+parts=[]
+def rec(k):
+ if k in seen:return
+ seen.add(k)
+ t=src(k)
+ if k.startswith('Unit'+pair+'_') and 'def expand ' in t:
+  m=re.search(r'check (\d+) a x',t)
+  if m:
+   t,cnt=re.subn(r'(?s)def x : Array Nat := \(#\[.*?\] : Array Nat\).map expand',f'def x : Array Nat := eval% (H2Numbers.inverseRows {m[1]} a expand)',t)
+   if not cnt:t,cnt=re.subn(r"(?s)def x : Array Nat := Array.mk \[.*?\]",f"def x : Array Nat := eval% (H2Numbers.inverseRows {m[1]} a expand)",t)
+   assert cnt==1,k
+ if k=='SquareNew':
+  t=t.split('-- ResearchVerification.Friedland.SquareH2.SimplifiedSubmissionProjectedHead')[0]
+ if k=='SquarePivot':
+  t=re.sub(r'\bF\b','(ZMod 1009)',t.replace('local notation "F" => ZMod 1009',''))
+ deps=D[k]['dependencies']
+ if k=='Square61':
+  deps=['SeedFamily']
+  t='namespace ResearchVerification.Friedland.SquareH2.Square61\nopen SquareWidthAnchors PivotWitness\nset_option maxRecDepth 50000\nset_option maxHeartbeats 6500000\nstructure Format'+t.split('structure Format')[1].split('def smallMap')[0]+'\nend ResearchVerification.Friedland.SquareH2.Square61\n'
+ if k=='Bundle8_33':return rec('PanelSound')
+ for d in deps:rec(d)
+ t=re.sub(r'(?ms)^theorem square_from_(?:blocks|compact|packed) .*?(?=^#print)', '',t)
+ if 'OtherBlocks' in k:
+  t=re.sub(r'(?ms)^(?:def|theorem) c(?!'+pair+r'_)[0-9].*?(?=^(?:def |theorem |end |#print)|\Z)','',t)
+ t='\n'.join(l for l in t.splitlines() if not l.startswith(('import ','#print','#oma_guard')))
+ parts.append('section\n'+t+'\nend\n')
+rec(C[pair]['root'])
+body=b.split(f'theorem checked{i} : goal{i} := by')[1].split('#print')[0]
+s=f'import OMAReductions.{mod}\nimport Mathlib\n'+''.join(parts)+b.split('\n',1)[1].split('-- R3')[0]+'end RestoredH2\nopen RestoredH2\n'+f'theorem OMA.solution : OMA.{mod}.{n} := by'+body
+s=s.replace('import Mathlib\n','import Mathlib\n'+Path('../split35/Invert.lean').read_text().split('\n',1)[1],1)
+s=s.replace("Array.mk [\n0x","#[\n0x")
+pool={}
+def poolarr(m):
+ raw=m.group()
+ if len(raw)<1000:return raw
+ if raw not in pool:pool[raw]='H2Numbers.rows'+str(len(pool))
+ return pool[raw]
+s=re.sub(r'#\[\s*0x[\da-f]+(?:,\s*0x[\da-f]+)*\s*\]',poolarr,s)
+s=re.sub(r"(?m)^--[^\n]*\n","",s)
+idx=s.index('section')
+s=s[:idx]+''.join('def '+name+' : Array Nat := '+a+'\n' for a,name in pool.items())+s[idx:]
+s=re.sub(r'(?m)^set_option (maxHeartbeats|maxRecDepth) [0-9]+ *$','',s).replace('/--','/-')
+s=re.sub(r'(?m)^(?=(?:(?:noncomputable|private|protected) )*(?:theorem|lemma|def|instance|abbrev) )','set_option maxRecDepth 50000 in\nset_option maxHeartbeats 0 in\n',s)
+s=s.replace("set_option maxRecDepth 50000 in\nset_option maxHeartbeats 0 in\ndef H2Numbers.", "def H2Numbers.").replace("set_option maxRecDepth 50000 in\nset_option maxHeartbeats 0 in\ndef expand ", "def expand ")
+p=Path('check/proofs')/(stem.stem+'.'+n+'.lean')
+if len(sys.argv)==2:p.write_text(s)
+print(i,pair,len(seen),len(s.encode()),p)

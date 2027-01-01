@@ -1,0 +1,153 @@
+from pathlib import Path
+import sys
+exec(Path('../split35/inspect35.py').read_text().split('seen=set')[0])
+i=int(sys.argv[1])
+key,ps=list(json.load(open('left.json')).items())[i]
+if i==12:ps=[ps[int(sys.argv[2])]]
+pair=ps[0][1:-1].replace(',','_')
+parent,n=key.rsplit('.',1)
+stem,=Path('check/reductions').glob('*.R3.'+parent+'.lean')
+mod='R_'+stem.stem.replace('.','_')
+b=Path('Restore35.lean').read_text()
+seen=set()
+parts=[]
+def rec(k):
+ if k in seen:return
+ seen.add(k)
+ t=src(k)
+ if k=='Binary':t='\n'.join(t.splitlines()[:104])
+ if k.startswith('Unit'+pair+'_') and 'def expand ' in t:
+  m=re.search(r'check (\d+) a x',t)
+  if m:
+   t,cnt=re.subn(r'(?s)def x : Array Nat := \(#\[.*?\] : Array Nat\).map expand',f'def x : Array Nat := eval% (H2Numbers.inverseRows {m[1]} a expand)',t)
+   if not cnt:t,cnt=re.subn(r"(?s)def x : Array Nat := Array.mk \[.*?\]",f"def x : Array Nat := eval% (H2Numbers.inverseRows {m[1]} a expand)",t)
+   assert cnt==1,k
+ if k=='SquareNew':
+  t=t.split('-- ResearchVerification.Friedland.SquareH2.SimplifiedSubmissionProjectedHead')[0]
+ if k=='SquarePivot':
+  t=re.sub(r'\bF\b','(ZMod 1009)',t.replace('local notation "F" => ZMod 1009',''))
+ deps=D[k]['dependencies']
+ if k=='Square61':
+  deps=['SeedFamily']
+  t='namespace ResearchVerification.Friedland.SquareH2.Square61\nopen SquareWidthAnchors PivotWitness\nset_option maxRecDepth 50000\nset_option maxHeartbeats 6500000\nstructure Format'+t.split('structure Format')[1].split('def smallMap')[0]+'\nend ResearchVerification.Friedland.SquareH2.Square61\n'
+ if k=='Bundle8_33':return rec('PanelSound')
+ for d in deps:rec(d)
+ t=re.sub(r'(?ms)^theorem square_from_(?:blocks|compact|packed) .*?(?=^#print)', '',t)
+ if 'OtherBlocks' in k:
+  t=re.sub(r'(?ms)^(?:def|theorem) c(?!'+pair+r'_)[0-9].*?(?=^(?:def |theorem |end |#print)|\Z)','',t)
+ t='\n'.join(l for l in t.splitlines() if not l.startswith(('import ','#print','#oma_guard')))
+ parts.append('section\n'+t+'\nend\n')
+rec(C[pair]['root'])
+body=b.split(f'theorem checked{i} : goal{i} := by')[1].split('#print')[0]
+if i==12:
+ j=int(sys.argv[2])
+ g=(j+1)//4
+ n='H'+str((j if g==0 else (j+1)%4)+1)
+ stem=Path('check')/Path('../split35/files').read_text().splitlines()[g+1]
+ assert ps[0] in stem.read_text().split('def '+n+' : Prop :=')[1].split('def H')[0].split('theorem main')[0]
+ mod='R_'+stem.stem.replace('.','_')
+ body=body.split('  rcases')[0]+'  · obtain ⟨rfl, rfl⟩ := Prod.mk.inj h\n'+next(l for l in body.splitlines() if l.endswith('verified_'+pair))+'\n'
+s=f'import OMAReductions.{mod}\nimport Mathlib\n'+''.join(parts)+b.split('\n',1)[1].split('-- R3')[0]+'end RestoredH2\nopen RestoredH2\n'+f'theorem OMA.solution : OMA.{mod}.{n} := by'+body
+s=s.replace('import Mathlib\n','import Mathlib\n'+Path('../split35/Invert.lean').read_text().split('\n',1)[1],1)
+s=s.replace("Array.mk [\n0x","#[\n0x")
+pool={}
+expdefs={}
+def intern(m):
+ code=m[0].rstrip()
+ name='H2Numbers.spread'+str(len(expdefs))
+ if code not in expdefs:expdefs[code]=name
+ return 'def expand := '+expdefs[code]+'\n'
+s=re.sub(r'(?ms)^def expand \(y:Nat\) : Nat :=\n.*?(?=^def a )',intern,s)
+s=s.replace('import Mathlib\n','import Mathlib\n'+''.join(t.replace('def expand ', 'def '+n+' ',1)+'\n' for t,n in expdefs.items()),1)
+def convert(m):
+ return '(#['+m[1].replace('expand ','')+'] : Array Nat).map expand'
+s=re.sub(r'Array.mk \[(\s*expand 0x[a-f0-9]+(?:,\s*expand 0x[a-f0-9]+)*\s*)\]',convert,s)
+s=s.replace('import Mathlib\n','import Mathlib\n'+Path('../split35/unpack').read_text(),1)
+def packed(h):
+ a=h[2:]; nums=[];pos=0;r=0
+ for m in re.finditer('0{8,}|$',a):
+  b=a[pos:m.start()]
+  for i in range(0,len(b),1000):
+   chunk=b[i:i+1000];n=len(chunk)*4;z=skip if i==0 and pos else 0
+   while z>4095:nums.append((0,4095,0));z-=4095
+   nums.append((n,z,int(chunk,16)))
+  skip=4*len(m[0]);pos=m.end()
+ if skip:raise ValueError()
+ if pos and a.endswith('0'*8):
+  z=4*(len(a)-len(a.rstrip('0')))
+  while z>4095:nums.append((0,4095,0));z-=4095
+  nums.append((0,z,0))
+ for n,z,x in nums:r=(r<<(n+z))+x
+ assert r==int(h,16)
+ out=0
+ for n,z,x in reversed(nums):out=(((out<<n)+x)<<24)+(z<<12)+n
+ return hex(out)
+def pooldef(raw,name):
+ vs=re.findall('0x[0-9a-f]+',raw)
+ alt='eval% ((#['+','.join(map(packed,vs))+'] : Array Nat).map H2Numbers.unpack)'
+ return 'def '+name+' : Array Nat := '+min([raw,alt],key=len)+'\n'
+def poolarr(m):
+ raw=m.group()
+ if len(raw)<1000:return raw
+ if raw not in pool:pool[raw]='H2Numbers.rows'+str(len(pool))
+ return pool[raw]
+s=re.sub(r'#\[\s*0x[\da-f]+(?:,\s*0x[\da-f]+)*\s*\]',poolarr,s)
+s=re.sub(r"(?m)^--[^\n]*\n","",s)
+idx=s.index('section')
+def weighted():
+ import ast
+ def values(p):return ast.literal_eval(re.search('def '+p+r': [^\n]*? := #(\[.*?\])',s)[1])
+ labels=values('labels')
+ idxs=values('indices')
+ N=len(labels)
+ t=int(re.search(r'def template \(t:Fin \d+\) : Fin (\d+)',s)[1])
+ step=max(y for x,y in idxs)+1
+ groups=re.findall(r'H2Numbers.rows\d+',s.split('def blocks: Array (Array ℕ) := ')[1].split(']')[0])
+ assert len(groups)==t
+ last=s.split('namespace Friedland.Word.Numeric.Unit'+pair+'_last\n')[1].split('end Friedland.Word.Numeric.Unit')[0]
+ name=re.search('def a : Array Nat := (H2Numbers.rows[0-9]+)',last)[1]
+ def nums(q):
+  a=next(x for x,y in pool.items() if y==q)
+  return [int(x,16) for x in re.findall('0x[0-9a-f]+',a)]
+ blocks=[nums(q) for q in groups]
+ out=nums(name)
+ assert len(idxs)==N==len(out)
+ coeff={}
+ for (x,y),v in zip(idxs,out):
+  u=blocks[x%t][y]
+  for l in labels:
+   a,b=u&1023,v&1023
+   if a and (x,l) not in coeff:coeff[x,l]=(b*pow(a,-1,1009))%1009
+   assert a*coeff.get((x,l),0)%1009==b
+   u>>=10;v>>=10
+  assert not (u or v)
+ def arr(xs):return '#['+','.join(map(str,xs))+']'
+ width=max(labels)+1
+ c=arr([coeff.get((i,l),0) for i in range(max(x for x,y in idxs)+1) for l in range(width)])
+ code=f"""def {name} : Array Nat := eval% (Id.run do
+  let blocks : Array (Array Nat) := {arr(groups)}
+  let labels : Array Nat := {arr(labels)}
+  let ix : Array (Nat × Nat) := {arr(idxs)}
+  let cs : Array Nat := {c}
+  let mut rows : Array Nat := #[]
+  for (x,y) in ix do
+    let mut u := ((blocks[x%{t}]?).getD #[])[y]?.getD 0
+    let mut v := 0
+    let mut shift := 0
+    for l in labels do
+      let a := ((u%1024)*(cs[x*{width}+l]?.getD 0))%1009
+      v := v + (a <<< shift)
+      shift := shift + 10
+      u := u >>> 10
+    rows := rows.push v
+  return rows)
+"""
+ return name,code
+lastName,lastCode=weighted()
+s=s[:idx]+''.join(pooldef(a,name) for a,name in pool.items() if name!=lastName)+lastCode+s[idx:]
+s=re.sub(r'(?m)^set_option (maxHeartbeats|maxRecDepth) [0-9]+ *$','',s).replace('/--','/-')
+s=re.sub(r'(?m)^(?=(?:(?:noncomputable|private|protected) )*(?:theorem|lemma|def|instance|abbrev) )','set_option maxRecDepth 50000 in\nset_option maxHeartbeats 0 in\n',s)
+s=s.replace("set_option maxRecDepth 50000 in\nset_option maxHeartbeats 0 in\ndef H2Numbers.", "def H2Numbers.").replace("set_option maxRecDepth 50000 in\nset_option maxHeartbeats 0 in\ndef expand ", "def expand ")
+p=Path('check/proofs')/(stem.stem+'.'+n+'.lean')
+if len(s.encode()) <= 1894400:p.write_text(s)
+print(i,pair,len(seen),len(s.encode()),p)

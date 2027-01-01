@@ -1,0 +1,13 @@
+namespace H2Numbers
+def unpack (v : Nat) : Nat := Id.run do
+  let mut x := v
+  let mut r := 0
+  for _ in [:v.log2 / 24 + 1] do
+    if x == 0 then break
+    let n := x % 4096
+    let z := (x >>> 12) % 4096
+    x := x >>> 24
+    r := ((r <<< z) <<< n) + (x % (1 <<< n))
+    x := x >>> n
+  return r
+end H2Numbers

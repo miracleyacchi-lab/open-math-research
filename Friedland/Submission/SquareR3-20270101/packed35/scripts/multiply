@@ -1,0 +1,16 @@
+namespace H2Numbers
+def negProduct (w : Nat) (a x : Array Nat) : Array Nat := Id.run do
+  let mut out := #[]
+  for row in a do
+    let mut v := row
+    let mut sum := 0
+    for u in x do
+      sum := sum + (v%1024)*u
+      v := v >>> 10
+    let mut y := 0
+    for j in [:w] do
+      let t := (sum >>> (39*j)) % (1 <<< 39)
+      y := y + (((1009 - t%1009)%1009) <<< (10*j))
+    out := out.push y
+  return out
+end H2Numbers
