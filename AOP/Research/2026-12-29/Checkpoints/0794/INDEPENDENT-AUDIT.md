@@ -1,0 +1,17 @@
+# Independent mathematical audit: both mixed-sign critical ranks for one five-factor format
+
+Reviewed 2027-01-01 04:33 UTC. Fixed source SHA256 138788ef4365fd77a230549b5e25c1dc9aed4479e306b90d6f5cddfd10b7b71f. Dependency CrossWordActualTransfer separately independently audited SHA f5dd94320186206785d4d476c03e2fea36edb8c7c52aae727ee5faf0230d63f5.
+
+**Verdict:** PASS. All ordinary ranks of exact format (10,38,331,3,4), by actual two critical rank theorems, not just integer allocations or arbitrary factor-count classification. No Lean.
+
+Ambient N=1509360, tangent width D=382, N/D=754680/191 lies between 3951 and3952, floor gap78 and ceil excess304. Local parameters for r_w329 and330 are computed exactly from original CP0773 definitions. For329: v13,d5,B0=25,q51,n10,δ1,U5,V5,w0=0,k4,t1,e1,J11, every listed gate holds (including V=δk+e=5); for330: v12,d4,B0=26,q50,n12,δ2,U6,V6,w0=2,k2,t1,e0,J13, all gates hold. Neither relies on another format theorem for all ranks.
+
+At floor, actual 3×4 words with three high counts330 in col0 and nine lows329. Their I=1647 and1646 respectively, actual b=27 high packets of q50 and b=32 low packets of q51 leave R297/14. Core h_w high26,s_w18 and low30,s_w29 both strict mixed. Hence high room36−16−297=−277, low116−1−14=101. Each physical E2-size4 fiber (fixed E1) has high source and three low targets. Select 277 distinct incoming high owner labels from the cyclic next E1 high word in col0, available 330>=277 and R=297>=277. Their owner word differs from the source only by E1; moving only actual E2 means destination low differs from owner by two axes, so the CrossWord actual distant-probe condition holds. Partition these labels into 101/101/75. Origin words are a permutation, therefore chosen labels distinct across all fibers too. Exact source kernels all used: transfer831, global K831,C909, remaining conormal78. Thus actual independent floor.
+
+At ceil use four high words in row0, counts330; eight lows329. I high1648,low1646; same packet choices leave R298/14 and high room−278, low101. Designate instead the physical E1-size3 factor. For each of its four fibers select 202 actual labels from the cyclic next high E2 index, available330,R298>=202; this time origin differs solely E2. Route101 to each low in that fiber, again actual distant from owner and distinct labels across all fibers by cyclic permutation. Exact global K1112,C808, transfer808, clearing all low conormals. Thus true upper spanning. Different designated factors at two independently verified critical ranks are allowed: within each proof one actual factor moves and the true common AB/G and rate-opens intersect. No common marks across the two ranks required. Smaller rank independence by deleting actual tangent blocks and larger rank span by appending actual marks. All ordinaries follow for this specified format.
+
+Independent readback/execute embedded exact script SHA c1cef9d70a411acc644022526c424257de556ce2bac9fadcd0973b653d57ae0c; exit0:
+PASS floor 3951 axis 2 K 831 C 909 distinct movers 831
+PASS ceil 3952 axis 1 K 1112 C 808 distinct movers 808
+critical 754680/191 ambient 1509360 affine dimension 382
+This is exact arithmetic and explicit distinct actual label allocation, not computation of the ambient matrix. The actual rank follows from the independently proved CrossWordActualTransfer hypotheses and genuine physical moves. No all-format extrapolation or source modifications.
