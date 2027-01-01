@@ -44,7 +44,7 @@ Universal AOP OPEN. H3 frozen; no Lean/official submission. Mathematical proof a
 - CP1589 candidate snapshot only except subsequently separately accepted sources, no promotion. Universal AOP remains open; no Lean.
 
 
-## Verified additions through CP1630, 2027-01-02 06:18 JSTnominator4 all marked aux counts q4,a even≥4,b≥a+2 or odd≥3,b≥a+4,r=2a−1; exact perfect τ4/8 rays with a≥22 using actual bases and stable transfer. Nonperfect mixed hub remains.
+## Verified additions through CP1640, 2027-01-02 06:27 JST
 - CP1597 ACTUAL two-binary nonquadratic natural parametric h1 and h2 both signs every p≥1, including perfect, via true parity/owner and GOOD graphs with prior accepted opposite even. No arbitrary h or nonmixed extrapolation.
 - CP1598 MAJOR ACTUAL arbitrary a≥4, B≥4096a²,B≤A≤4B, floor((aAB−2G)/2)≤C≤aAB−G−1 with G=a+A+B−3, all ordinary ranks; exact physical dimension substitution, a-way eigen reserve and short old residual seam. Equality end C=P−G separately direct q0, not original interval. Min4 broader low B threshold CP1585 retained.
 - CP1599 MAJOR ACTUAL all m≥2 including3 for all last C≥B with comparable A≥10^300,A≤B≤2A,m+D_ex≤A/100 and actual disjoint mixed alphabet flags/markers/payload/outer code capacity. Full balanced all rank and exact unbalanced defects P−G<n<min(P,C). Explicit factor-count improvement 2h1+h2+r+6 under exact payload/code constraints; no arbitrary factor count. Actual common singleton crop m3 high word L_ex≥30 itself.
@@ -82,3 +82,13 @@ Universal AOP OPEN. H3 frozen; no Lean/official submission. Mathematical proof a
 - CP1629 ACTUAL arbitrary aspect k>=64 every fixed H=hG+r, integer h>=1,r>=0,h+r<=k−2, actual binary start and unit growth; ordinary C islands from consecutive r only.
 - CP1630 MAJOR ACTUAL arbitrary q equal-width multi-slab actual shared-d physical scalar first order with true residue/caps, pκ<=b(δ−d+1) lower or p min(κ−d+1,t−U)>=bδ upper and literal owner capacity; actual deletion and receiver promotion, no perfect/zero slack or unrestricted global adjacent proof.
 - All exact source receipts and immutable/live indexes. Universal AOP OPEN, no Lean.
+
+
+## Verified additions through CP1640
+- CP1631 ACTUAL p3 natural mixed all 26 cases and actual high baseline a>=2, fixed arithmetic 17+6 and3 manual. CP1635 ACTUAL low general baseline complete moment per-class exact gate. CP1639 ACTUAL scalar-class general multiple own masks with e_i<a, actual Hall and high0/1 low1/2 residual, no global allocation.
+- CP1632 ACTUAL all-own symbolic min4 binary outer, CP1633 ACTUAL arbitrary m>=2 binary outer local (2,m,A,B),2<=t<=min(A,B),all-u external2-only, exact parity pure Fourier and +2 growth. Not global mixed, t1 real local obstruction.
+- CP1634 MAJOR ACTUAL perfect zero-slack rotating physical d-slot transfer at κ=d or δ=d and exact residue/cap gates, infinite genuine mixed family. CP1637 MAJOR ACTUAL arbitrary mixed ratio at perfect under physical repeated d-cell r divisible d, q|C, true local q,A,B count and color capacity; actual tied-rate common opens, explicit arbitrary ratio families. No all perfect or r not divisible d conclusion.
+- CP1636 ACTUAL low-pop singleton true one-column residual MDS Farey primitive straddle under exact packet/one-col guard, away from small denom, not all primitive.
+- CP1638 ACTUAL odd-a half-deficit cyclic actual hub, odd a>=400, odd q>=3a/4 and exact capacity, true constrained label product and 4×3 same move, together CP1623 both parity large odd denominator cone. No small odd q or nonperfect.
+- CP1640 ACTUAL lower high-excess slack k<=k0<=d<=M under exact prior real relay and complement independence gates, extra high coker harmless full-column. No new arbitrary packet or upper implication.
+- Universal AOP open; actual proof guards retained, no Lean/official.
