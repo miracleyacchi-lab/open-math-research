@@ -1,0 +1,7 @@
+Archive: AOP-1607-FixedQConcavity.zip
+Bytes: 3214
+SHA256: f9067c6e3bf48dc339b85c45f790cfbbf11caa1fb50ce222f7d4f266e6e30d8d
+Library: libfile_fde3_f-8e74485f95e48191a443025c8125dd96_d793ecd50af08191a0a41d7e23b43661
+ACTUAL contiguous fixed-q up to half G by concavity from CP1603, Q=floor(G/2),vmax<=Q−2, q_min3 if k>=6, q_min4 for k4/5 with sum min(v,2)>=8; general q_min=ceil(2k/(k−2)), all v>=q_min−2 incl three core widths>=5. Explicit ordinary C interval and exact f-endpoint generalization. Root arithmetic independent PASS b7df57...382c7f... audit5892bd...; no q1/2 or q>Q/all-C claim.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-1607-FixedQConcavity.zip 3214 bytes blob ab39bd249f64cfca15ce1158b0c1ed126e73e889
