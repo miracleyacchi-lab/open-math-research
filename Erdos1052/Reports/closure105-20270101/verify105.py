@@ -52,10 +52,10 @@ def scan(d,limit):
         L=max(last+1,B//A+1)
         # Necessary log contribution of the remaining odd rows
         need=ceil(S*A,W)-ceil(S,2*B)
-        if need<=0: pending.append((b,last));return
+        if need<=1: pending.append((b,last));return
         tokens=[p for p,v in f for _ in range(v)]
         n=len(tokens)
-        R=max(L,ceil(2*S*(n+5),need)+4)
+        R=max(L,ceil(2*S*(n+5),need-1)+4)
         if R<=L:return
         # enumerate starts below R; larger starts bounded using free tokens
         opts=[]
