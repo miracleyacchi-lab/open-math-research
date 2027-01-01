@@ -1,0 +1,7 @@
+# Independent integrated audit — all (4,b,b,b), integer b≥4
+
+PASS source ab7029d3289be08f440c7e4c4360a5bc6eecfbb5959697465c866fb50abfe812. Large b≥50 symbolic all-parity graph theorem independently accepted (9ec576db…), consumes previous physical same-line graph, mirrored binary and terminal exact caps. No extra theorem hypothesis.
+
+Boundary 4≤b≤49: replayed actual integer verification only, output all fixed small literal critical flags checked {'direct':24,'fixed_minor':4,'graph':64}. 92 entries are exactly ordered Cartesian product b=4..49 × (False,True), true floor and ceil. Graph verifier binds actual b,upper,n,m,e,p, donor s and actual residual counts, source capacities, true core and independent AB/BC slots; direct route verifies sorted actual dimensions, true n and side, actual full core R=ceil(n/k), appropriate all-slot same sign, not a loose core provider. Pinned source SHA00389610… and 4ff43ee… verified. Fixed minor routes bind exact n, expected rank, nonzero determinant, identities matched to actual files: b5L d4f547e2…, b6L d090c9a6…, b6U f67ef523…, b7L 5e2e9ec4…. All four previously actually replayed by me, exact mod1009 determinants629,592,838,36. Lower-only b5/b7 paired with direct upper in roster; no unsupported extrapolation.
+
+Together all finite boundary and genuine symbolic tail prove actual expected rank min(4b³,r(3b+1)) every ordinary rank b≥4, by Terracini and lower deletion/upper appending. No odd threshold gap, no h4 lower dependency, no general marked or AOP conclusion. No new tensor search or rank replay in integration.
