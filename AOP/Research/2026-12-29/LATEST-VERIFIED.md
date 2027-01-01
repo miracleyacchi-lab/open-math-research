@@ -1,248 +1,247 @@
-# AOP verified recovery index through CP1320 — 2027-01-02 00:26 JST
+# AOP verified recovery index through CP1340 — 2027-01-02 00:53 JST
 
-AOP universal conjecture remains OPEN. This is a recovery index, not a proof of all AOP, nor a Lean verification. Candidate-only snapshots remain explicitly labeled. H3 not modified.
+Universal AOP remains OPEN. Mathematical sources and independent checks only, no Lean or official submission. H3 is frozen. Candidate snapshots are not accepted proofs.
 
-Exact parent containing all checkpoints: 567bcb074fcc629465a139df266b112f698b758f
-Previous immutable index: Recovery-Index-1300.md blob 6c9a42fbf68b12f23a77e436bc05fb993a1af4bf (read back on exact parent). Retrieve it recursively to restore previous chains.
+Exact parent: 2b8146bad8e60b0623374af32d6e7c5db7c372bb
+Previous immutable index: Recovery-Index-1320.md blob 390afa75fb3780c3ee62e95942d5c498bde86d25 (exact readback at parent). Restore recursively; retrieve ZIP or ordered parts at exact parent, concatenate, verify size and SHA256 before extraction to new directory, verify all internal SHA256SUMS. Library copy recorded per checkpoint. No full offline replay claimed.
 
-For every archive fetch ZIP or ordered parts at the exact parent, concatenate parts as indicated, verify SHA256/size, extract into a new directory, verify included SHA256SUMS. Library copies and GitHub records give restoration routes. Candidate-only snapshots require separate acceptance receipts; no silent change. CP1306 nested original tar.gz includes concrete fixed bit labels and chosen minors; verify original archive hash/manifest before replay, no new random seed.
-
-### CP1301
-Archive record blob d78d50ea1b8b3978586e06bba83779b9a3424458
+### CP1321
+Archive record blob ca523bb11639c35d1cfe0675bdfb1671578eee85
 ```text
-Archive: AOP-CP1301.zip
-Bytes: 3997
-SHA256: 30ac1aaffd3e80f2cf495ba7384c06d354d941115e29d7224933406cba101f8b
-Library: libfile_fde3_f-4aa2ecf46ef08191ac47dc6e9eee17b2_d793ecd50af08191a0a41d7e23b43661
-MAJOR symmetric all-rank criterion for every ordinary Segre r>=4, total Q>=5F^3 with F affine tangent width; arbitrary aspect and all residues. Actual CP1300 corollary root+peer PASS, equal4 ALL N>=318 by exact arithmetic. General Q below cubic and 3factor remain, no Lean.
+Archive: AOP-CP1321.zip
+Bytes: 4066
+SHA256: 250ce1222a937814ad5ab0e42e028b351e5ed6c1a8b50c47ab88d2254cf027e3
+Library: libfile_fde3_f-61a880bef6148191861d0b3ddf9a8382_d793ecd50af08191a0a41d7e23b43661
+Primary AOP known-exception exact convention and 2026 contemporary open status, plus independent peer recheck of complete equal4 elementary known binary exception. No new rank count or global claim.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1301.zip 3997 bytes blob 495735842d6890ebb2d3dcaf392ea8f7a9816f2b
+AOP-CP1321.zip 4066 bytes blob 1f93fcbcdf3d0e2109ab1d0a03b8ebf2c4a4a6f0
 ```
 
-### CP1302
-Archive record blob 421340ab7929ed5a38fab4549402163b3ad29394
+### CP1322
+Archive record blob 576c0b5bc024627657f163f97a0e7de96f98f9a8
 ```text
-Archive: AOP-CP1302.zip
-Bytes: 20689
-SHA256: d73a2c40c7adbf69ea6134e85ab331d615e760a8abcecd524a9dc87d2f113053
-Library: libfile_fde3_f-829c5ea6bc848191a3abd8eacf542ff1_d793ecd50af08191a0a41d7e23b43661
-Actual all-arm forest arbitrary coordinate normal incidence, true two-flag mixed alphabet/Hamming guard, exact marked ALL ranks and adjacent ordinary near-unbalanced bands under physical conditions. Root+peer PASS. No all shapes or Lean.
+Archive: AOP-CP1322.zip
+Bytes: 6632
+SHA256: 172a70f0b29d0a8df0854db0b72b8a935c28c666c282a970259b707313d48a11
+Library: libfile_fde3_f-80416cf55c788191ae07730b72b0ecb5_d793ecd50af08191a0a41d7e23b43661
+Actual arbitrary-order exterior-crop BC rank interval and broad rectangle4 sorted a>=42,b,c<=2a,last d>=c up to P/(K+1)−G all ranks, root+peer PASS exact capacity and source arithmetic. No universal AOP/Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1302.zip 20689 bytes blob 85b785d39d3fd052189a7640e7c3ad8eae8478a3
+AOP-CP1322.zip 6632 bytes blob f9ed2b125b836374c0778bfeec8bdfb74332aa92
 ```
 
-### CP1303
-Archive record blob d1ad0e6633b20624f1352c9b7eca57d15d58df73
+### CP1323
+Archive record blob 422f502ced1d6a5d39756e004380b70cf2b06daa
 ```text
-Archive: AOP-CP1303.zip
-Bytes: 2586
-SHA256: 9f1ec8397b07bf8c1b02d8e38ac5fa86c07ca93ffe4062ec9b04101cef2ddfbc
-Library: libfile_fde3_f-02e2d79b3de08191abc91d17c9c575ef_d793ecd50af08191a0a41d7e23b43661
-Root exact independently PASS arithmetic consumer CP1300: ALL equal fourth-order ordinary ranks EVERY integer N>=108, all residues. No N<108 or universal AOP/Lean.
+Archive: AOP-CP1323.zip
+Bytes: 12070
+SHA256: e154d146622ba4a993834568cecb75bbe2c3f6710d5e98a78713ab4fe6bd7e68
+Library: libfile_fde3_f-102ee1d7e6008191965814c690b26dc6_d793ecd50af08191a0a41d7e23b43661
+Actual threefactor mixed matrix overlap small multiresidue e<=floor(m/32), exact sorted a/m/G/B gates, root+peer PASS true vector-output scalar strata and physical two Schurs. Fixed-n signs, adjacent all ranks only when both gates; no universal AOP/Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1303.zip 2586 bytes blob 5d723be7e46536a242dffe55b3358b453b218f73
+AOP-CP1323.zip 12070 bytes blob ec3071abb48d0f12b35e27913d7ec28f749fa55c
 ```
 
-### CP1304
-Archive record blob eb973f6e187dac239b68ceeb42295025c72a47c0
+### CP1324
+Archive record blob e5e947b6e2662b7c9b3f82af5c78142637e83184
 ```text
-Archive: AOP-CP1304.zip
-Bytes: 5716
-SHA256: b5bdd012c47fd88276f4d8d23730252dbcadcd71dd186e28cc81e6e7dc46afa0
-Library: libfile_fde3_f-3e4dac299b488191b9a6047554795a3c_d793ecd50af08191a0a41d7e23b43661
-Actual one-small-donor incidence refinement and weaker graph arithmetic criterion, independently PASS, exact equal4 ALL ordinary ranks every integer N>=107 verified polynomial consumer. Remaining N<107/other shape and general AOP open, no Lean.
+Archive: AOP-CP1324.zip
+Bytes: 1816
+SHA256: cb7980310e157b4adda84b88c08c13a7dff40c765ed77cd13ebfa7ee6bbfa5bc
+Library: libfile_fde3_f-b0f432c4eb088191ad9bf9bf9b4a54ee_d793ecd50af08191a0a41d7e23b43661
+Exact independently authored/root checked arithmetic consumer CP1323, actual parametric threefactor both/all ranks with growing positive residue e, exact m,α,β constraints; no universal AOP/Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1304.zip 5716 bytes blob ab0a5280d7868d2e09602b7f1258ad454e504dc5
+AOP-CP1324.zip 1816 bytes blob 3d273974b9ef867a15128386173ca2e17b8989ff
 ```
 
-### CP1305
-Archive record blob fab0568a3d5cd1cb69eb00c83e35a9b13b8a652f
+### CP1325
+Archive record blob 76d6461f102ad340c23d8fab644d927732be5edb
 ```text
-Archive: AOP-CP1305.zip
-Bytes: 9417
-SHA256: 9334353b2d27cbfd3e3b5e4652b225ccac6d9117f12cd10912b9c4670e073ed7
-Library: libfile_fde3_f-eb35473399488191ad8566bc8dff31e7_d793ecd50af08191a0a41d7e23b43661
-Actual all-arm forest no-flags/no-markers directed first-step guard, genuine physical mixed-alphabet addresses/corridors, root+peer PASS. Fixed n marked plus adjacent consumers only, no general ordinary AOP or Lean.
+Archive: AOP-CP1325.zip
+Bytes: 9057
+SHA256: fa3d2e06c709aadf5ac0343a0cb7e0fc0d5f71cd1fbc66d0cd681e3d96f6eda7
+Library: libfile_fde3_f-35ba3dc0d6a4819188de98e3b2796b31_d793ecd50af08191a0a41d7e23b43661
+Actual local mixed-last Cauchy common intersection and explicit (2,2,15h+13,35h+30) h>=0 BOTH critical dimensions, root+peer PASS precise rank/mixed block gates. Not all aspects/universal AOP/Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1305.zip 9417 bytes blob 33daec3f7a5c5a53f1cda701e50f69179a2a03fb
+AOP-CP1325.zip 9057 bytes blob db8853331e0ea28ce5aea3a6cb616779713e2d95
 ```
 
-### CP1306
-Archive record blob 137429feb26fb2ecc4e25648633b62928a357bc5
+### CP1326
+Archive record blob e4b257bdfe58ca5a9d3bba8e6d6f0c8b20541d5a
 ```text
-Archive: AOP-CP1306.zip
-Bytes: 99863
-SHA256: 0c5be971e1226cf355cac9d259ec982aea5a96f7474da843219e5836199062ff
-Library: libfile_fde3_f-164e3d88d8d081918c343587988c7689_d793ecd50af08191a0a41d7e23b43661
-Actual two exact fixed GF2 integer minor witnesses equal4 N9/r199 rank6561 and N11/r357 rank14637, independent literal selected row verifier exact once, source and archived original immutable. With Gesmundo primary all N3..11 ordinary ranks, no novelty/numerical-only or universal AOP/Lean.
+Archive: AOP-CP1326.zip
+Bytes: 9611
+SHA256: b8c0146876c11b60bf6e4d01ece1f1328cfb0f4d7abd5ce9d891c21cc03be6df
+Library: libfile_fde3_f-903fd1e591848191a00e4875794af0cc_d793ecd50af08191a0a41d7e23b43661
+MAJOR actual complete ordinary rank classification ANY last width for guarded core k>=6, P>=6(G+1)^2(G+3), M>=G(ceil3G/2+1)<P and genuine code pools; graph+forest no gap plus exact unbalanced known defect ranks. Root+peer PASS. Bounded core sufficiently numerous, not all shapes/Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1306.zip 99863 bytes blob 508347bba6f4c2606d816873e5e9f18fba4fd425
+AOP-CP1326.zip 9611 bytes blob e00af8593c077c5a58b9ec08592fbb4ac168c09a
 ```
 
-### CP1307
-Archive record blob 3ff2af98db1fc0d567d22bdabb661db2f051ceb1
+### CP1327
+Archive record blob 7b95dfcfeef4f072c3535e1378450d01b102bd70
 ```text
-Archive: AOP-CP1307.zip
-Bytes: 8866
-SHA256: 4b345f6f630b3b3892fe51b3160cfa9ae12d08a1d19b902257087d6f7514e74e
-Library: libfile_fde3_f-89081dfd69cc819184a9695c2b2ac406_d793ecd50af08191a0a41d7e23b43661
-Actual (2,2,b,b+d), every d>=2,b>=(d+2)(3d+4), both criticals/all ordinary ranks. Genuine matrix overlap and independent physical cross derivative, root+peer PASS. Outside cubic criterion, no all gaps/universal AOP/Lean.
+Archive: AOP-CP1327.zip
+Bytes: 12903
+SHA256: 85196b56c39f8c1c93e80471483f7423f04b73dd8720c6e65778dca8d4cd6430
+Library: libfile_fde3_f-330e3b80ae448191bff2e6c3432329b5_d793ecd50af08191a0a41d7e23b43661
+Actual mixed threefactor variable packet and exact finite capacity relaxation under precise physical/section/rankdrop guards; both critical explicit (3m+1,3m+2,3m+8),m>=10. Root+peer PASS mandatory residue clarification. Not general 3factor/AOP/Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1307.zip 8866 bytes blob 3928c7ac14e325edbaf28e461512228b31d1ef43
+AOP-CP1327.zip 12903 bytes blob a9a560a02ac0aae563bacc68554a53d076c7a94f
 ```
 
-### CP1308
-Archive record blob 323aa58024b54f7361ac915985f775dec0b40dcc
+### CP1328
+Archive record blob 0a15865c6b8e04842b0a777962f0d39e1f917bfb
 ```text
-Archive: AOP-CP1308.zip
-Bytes: 9839
-SHA256: cf8173f86b0b9712a2867947e32db004221a2ff0ccef546c61f32ab09c939259
-Library: libfile_fde3_f-6b639abc53008191a439d4e20512a09b_d793ecd50af08191a0a41d7e23b43661
-Actual embedded center/class alphabets two physical 2-factor pools, true four-core adjacent ordinary all-rank near-unbalanced band outside Q>=5F³; root+peer PASS exact guards. Not all giant C or 3-core. No Lean.
+Archive: AOP-CP1328.zip
+Bytes: 2079
+SHA256: ec8a9140545aec277c92de727848474966873a4ae2776fd71b0ce009a688409c
+Library: libfile_fde3_f-e42ecb7b9e948191a9c19a6833c1ab34_d793ecd50af08191a0a41d7e23b43661
+Immutable author clarification of CP1327 independent audit actual source-probe disjointness detail, no additional rank scope/count. No Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1308.zip 9839 bytes blob 0926e448ef1393604b67b189004cd927b362c083
+AOP-CP1328.zip 2079 bytes blob 14bf7866d51d16802463a2bb99a41def9924be9c
 ```
 
-### CP1309
-Archive record blob eace7ed531ee2115bad0bd011699dba70fb3a3b6
+### CP1329
+Archive record blob 60b3d2811b1a6320073a2276fd4564b370948f55
 ```text
-Archive: AOP-CP1309.zip
-Bytes: 6667
-SHA256: 812f5b57e73627e64612452b9eeefd0a4037aa161758697ceb8f52d925f6d08a
-Library: libfile_fde3_f-4089ac0c59788191859b9be72f6a2d4e_d793ecd50af08191a0a41d7e23b43661
-Actual homogeneous threefactor matrix overlap-cycle n=mc,2m<=min(a,b), and one-unit upper exact all ranks P=m(G+c)+1; root+independent cert PASS. May overlap perfect families, no mixed population or universal AOP/Lean.
+Archive: AOP-CP1329.zip
+Bytes: 9641
+SHA256: c762c3c7e14fbde27dacd1cc180e4adf25c9592c296505c1be17f3022b278802
+Library: libfile_fde3_f-0df82633b75c8191a88fb95449a15d62_d793ecd50af08191a0a41d7e23b43661
+Actual sparse two-cropped core jet all-rank fourfactor low-min elongated family a>=13,b>=17a,b<=c<=2b,c<=d,3d+3<=2G. Root+peer PASS exact physical gates and scalar replay; not all shapes/AOP/Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1309.zip 6667 bytes blob 65f2bbcfdecf1a5f95d20f9a1ca8394128988105
+AOP-CP1329.zip 9641 bytes blob f24ed8745dadcf8e0b58a572898869ee52266da6
 ```
 
-### CP1310
-Archive record blob 509971927a4fee46e24315943aa51ebc0a6a3045
+### CP1330
+Archive record blob 36a1967b34fabdbacaf8ca828f8916c228222eb0
 ```text
-Archive: AOP-CP1310.zip
-Bytes: 54427
-SHA256: be11b4af7b391fe0bd59091f9f2f476d321bb95161425798721099d8e1715168
-Library: libfile_fde3_f-84c8ba84270c81919724a2098fe4bb24_d793ecd50af08191a0a41d7e23b43661
-RESET-SAFETY CANDIDATE SOURCE SNAPSHOT ONLY: smaller equal4 ruling partial-jet, three-axis tagged chain, low-min linear gap, all parity/unequal X/singleton, remaining physical local oracles. Independent review pending, no accepted count or Lean.
+Archive: AOP-CP1330.zip
+Bytes: 8694
+SHA256: 294f77701f64157ed9d48904c96130097c7f75d020bc98fd622b29fcc0652d33
+Library: libfile_fde3_f-fdc9417533108191a22700e80dcf59fb_d793ecd50af08191a0a41d7e23b43661
+Actual 3factor shared packet general rational profiles and odd donor parity, explicit additional both-critical ray and exact CRT/finite gates. Root+peer PASS, not arbitrary 3factor/AOP/Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1310.zip 54427 bytes blob 5b3e300ef458b069b6c073ff42a24044376e8f3a
+AOP-CP1330.zip 8694 bytes blob 766d98d317c7dbd0dbf7b6d6a427a4d27a67d711
 ```
 
-### CP1311
-Archive record blob d622fff22906350a9dd5c83d93a1c04a342013db
+### CP1331
+Archive record blob a582c6a7ac935aa033704661f7eaafb10e8f90b2
 ```text
-Archive: AOP-CP1311.zip
-Bytes: 9897
-SHA256: 9870cccc1e3f331c061f80e07fbd9792b8310e0da863da1d78d27b43cb53fd16
-Library: libfile_fde3_f-891ab5bd43748191bdb94fc1ec818906_d793ecd50af08191a0a41d7e23b43661
-Actual ruling partial-jet graph theorem plus 41 complete small equal4 widths N12..106, two individual criticals; root+peer PASS exact integer table. No tensor rank scan/all finite widths/universal AOP/Lean.
+Archive: AOP-CP1331.zip
+Bytes: 3732
+SHA256: d828b39445bfe1fbd0de4c91c58eb35085844d51a5cca767224db79bcfd1e981
+Library: libfile_fde3_f-a50361e66c9881918c9aac55c73ba470_d793ecd50af08191a0a41d7e23b43661
+Actual growing-offset threefactor finite-capacity all-rank family both mixed criticals, exact 3<=K<=m/16 and K3,m>=16, root+peer PASS arithmetic. Not arbitrary threefactor/AOP/Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1311.zip 9897 bytes blob d1257c592b8d11a2259e714887daac63b921c9c9
+AOP-CP1331.zip 3732 bytes blob 2faf56329b0d01fb6d064abc471e3887a171b27d
 ```
 
-### CP1312
-Archive record blob c27e4fe6c26db1dde218b6c7f5309579f5c54899
+### CP1332
+Archive record blob 4255e5dbb26ef3046698d16a19d41ae3ddc3c29e
 ```text
-Archive: AOP-CP1312.zip
-Bytes: 11297
-SHA256: b4b8dc2b0410ea04b7564fe99ade419a93bd35f3c752eb7eb25e12f72291b594
-Library: libfile_fde3_f-921288a8a2fc81918830edf17f9f62d3_d793ecd50af08191a0a41d7e23b43661
-Actual three-active-axis pair-tagged forest and core3 (four total factor) adjacent all-ranks near-unbalanced band outside Q>=5F³, root+peer PASS exact guards. No arbitrary giant-C or 3-total-factor, no universal AOP/Lean.
+Archive: AOP-CP1332.zip
+Bytes: 13761
+SHA256: 73a3ec5410cd66e979b36b25799edb5619f542245ca2dbecc0e4ff7face779ab
+Library: libfile_fde3_f-87fccdfc683881918bb8a9823fb5804a_d793ecd50af08191a0a41d7e23b43661
+Actual 3factor shared multibin variable-column room theorem, every fixed rational fraction under exact CRT/shape gates, explicit high fraction8/11 all-rank ray, root+peer PASS. Not arbitrary prescribed shapes/AOP/Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1312.zip 11297 bytes blob 37922518b778d5ee38de6d8cd2bd2b310bd16766
+AOP-CP1332.zip 13761 bytes blob 71dc5c04d47bb4abeb5a1b862d50abfc80020177
 ```
 
-### CP1313
-Archive record blob 06801d04ca61c2854020b99afb49a51776d48142
+### CP1333
+Archive record blob 04460975408fe745ae117be890310cdd214d16be
 ```text
-Archive: AOP-CP1313.zip
-Bytes: 7492
-SHA256: 3f2f12fc500301ea2ef34a57d6141fecd05586336722261094504ed024a7738f
-Library: libfile_fde3_f-100c08083ea88191917154faa21a5aec_d793ecd50af08191a0a41d7e23b43661
-Actual arbitrary critical group gates and explicit (2,2,b,c) linearly growing positive-gap families BOTH criticals all ranks; root+peer PASS exact congruences. Outside cubic criterion, not all b,c or universal AOP/Lean.
+Archive: AOP-CP1333.zip
+Bytes: 41240
+SHA256: 8be9c0ed84b70dcffc28274aa82dd3b4125ee3036c82b2fe515f56dbce456a62
+Library: libfile_fde3_f-f5b7c5fc7ffc8191b98e8c3fde8ad53b_d793ecd50af08191a0a41d7e23b43661
+RESET-SAFETY CANDIDATE SOURCE SNAPSHOT ONLY: new lower width actual proposed near-equal/min and high-order code guards, prescribed threefactor dispatcher, local Cauchy arbitrary blocks. Pending independent review, no accepted count or Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1313.zip 7492 bytes blob eeae6333e193d9fa254dda44e5eae42748e56885
+AOP-CP1333.zip 41240 bytes blob 8e2c51a889ca0be967b0e8f45d3193cd0461a271
 ```
 
-### CP1314
-Archive record blob fc216d640d78d920e2ce2607e986eccfc882e404
+### CP1334
+Archive record blob af9a51d3ddfe702abf11cf316fd2b781e8e0724c
 ```text
-Archive: AOP-CP1314.zip
-Bytes: 10152
-SHA256: cb101567e5de1038aee55f7a07d060827d97b599ea5901977dca77510f744000
-Library: libfile_fde3_f-b4e74ec6da8c8191821c2af639e0f54d_d793ecd50af08191a0a41d7e23b43661
-MAJOR actual exterior cropped-core partial-jet proof ALL 95 N12..106 both criticals; root+peer PASS exact scalar table. Combined CP1306 N3..11 and CP1304 N>=107 gives complete equal4 ordinary nondefective N>=3, known N2 rank3 exception. Not general AOP or Lean.
+Archive: AOP-CP1334.zip
+Bytes: 2532
+SHA256: 29577ffd8c93e6118eda7ad31f683b05d4ae90bd765b800cce86baff0827f6c6
+Library: libfile_fde3_f-61a901af46388191b1bb4ef24f1f480f_d793ecd50af08191a0a41d7e23b43661
+Actual ordinary all ranks (12,b,c,d), b>=512, b<=c<=2b, c<=d, d-b>=100, 3d+3<=2G, arithmetic consumer of accepted sparse two-crop geometry; reviewer authored and root independent PASS. No new geometry or unrestricted min12 claim.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1314.zip 10152 bytes blob eccd2e2a2ae86d19a19a8b3a6a484e7e414e00b3
+AOP-CP1334.zip 2532 bytes blob 459d56d081a95b4190601200e656163a61f32315
 ```
 
-### CP1315
-Archive record blob fd886374a0efb58f1736c573821a0f11c59a1e08
+### CP1335
+Archive record blob 36cb2353039a0d47d6f5e9edfe5db149a7f30c67
 ```text
-Archive: AOP-CP1315.zip
-Bytes: 11707
-SHA256: 797271e65453a30546ff284c8c5e00f5f61f8a75ffc186bce034b133c01c4863
-Library: libfile_fde3_f-0b8d83bf0fc48191997aa664e5663eec_d793ecd50af08191a0a41d7e23b43661
-Actual mixed threefactor matrix-overlap scalar e1 theorem under exact guards; BOTH criticals/all ranks explicit (3m+1,3m+2,3m+8), m>=100. Root+peer PASS true shared section/Rado/two Schurs. No general 3factor/AOP/Lean.
+Archive: AOP-CP1335.zip
+Bytes: 3016
+SHA256: 567f5bd10b7a3b9267c697a663b7d1d48ac2bc38a5479b5a2243cac6d0dcadd0
+Library: libfile_fde3_f-77c75b29ca788191b11ce08f13de091f_d793ecd50af08191a0a41d7e23b43661
+Actual ordinary all ranks (5,b,b,b) b=3j+2 j>=7 and (6,b,b,b+3) b>=16. Exact arithmetic using accepted homogeneous threefactor actual lower supplier and sparse two-crop geometry. Reviewer authored and root independent PASS, no unrestricted min5/6 claim.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1315.zip 11707 bytes blob bb22c17600a07fcc49f0a64799341c5b6f02793b
+AOP-CP1335.zip 3016 bytes blob 01ddc9bcc8ad7e0ec7a841f4a63e6b95299ebdb5
 ```
 
-### CP1316
-Archive record blob 3f461eaaee1ff6bd0c2fa1a59ea897b115097964
+### CP1336
+Archive record blob 2d2529c48f07df2197aa33f859bdce29ce7f8ddf
 ```text
-Archive: AOP-CP1316.zip
-Bytes: 6191
-SHA256: 84a29dc19859515ea4e063776ac928324d0c39aaa4f00385ed1e769979fa38e2
-Library: libfile_fde3_f-68a91495bd308191a78b4103852d2e93_d793ecd50af08191a0a41d7e23b43661
-Complete equal-fourfactor ordinary classification assembly and explicit elementary N2 rank3 defect proof; root independent check of reviewer proof. Primary-vs-actual threefactor scope survey. All equal N>=3 expected, N2 r3 dim13; no arbitrary unequal/general AOP or Lean.
+Archive: AOP-CP1336.zip
+Bytes: 11630
+SHA256: 427b3622e83a377efe8c338d2204e56f96efe19d8326a9ce653ef2472d750afc
+Library: libfile_fde3_f-ec1a954714bc8191b3afaefacf6073e7_d793ecd50af08191a0a41d7e23b43661
+Actual complete any-last-width ordinary rank classification under six-core balanced cyclic incidence coloring, exact physical guard; fixed k>=6 comparable core a>=12000k^3 and arbitrary last, known unbalanced defects classified. Root and independent peer PASS; not arbitrary incidences or low widths.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1316.zip 6191 bytes blob ee9c3261b2edd2e073a4415fcd58bb1b1976ed8e
+AOP-CP1336.zip 11630 bytes blob 46f5303d4c6e2deea63587f5fbf3710baf1f974b
 ```
 
-### CP1317
-Archive record blob 323da9ecf9a744bc607f7c7d3df26518e62ccee7
+### CP1337
+Archive record blob 98cb2b01faef8bdbd2055551b751753b16b39300
 ```text
-Archive: AOP-CP1317.zip
-Bytes: 8647
-SHA256: fa5c6a73f498fe7d8749491c757e56d6454df591c5ded7220e455a5ecd2e43c3
-Library: libfile_fde3_f-fc4f17dd26e08191b67e93be85524f30_d793ecd50af08191a0a41d7e23b43661
-Actual three-active-axis hub/outside tag reuse hybrid outer proof, sharper adjacent ordinary noncubic near-unbalanced bands for exact families; root+peer PASS. Other shapes/Lean/universal AOP remain.
+Archive: AOP-CP1337.zip
+Bytes: 13498
+SHA256: 3d4a40a8b227074dff270972194d79425ecef15e6f04579b19396357971acc52
+Library: libfile_fde3_f-e269759fd3ac8191a520ffefcf0ee37a_d793ecd50af08191a0a41d7e23b43661
+Actual width2/3 core ordinary lower provider, min10 elongated fourfactor a>=10 b>=17a b<=c<=4b/3 c<=d<=floor(P/(K+1)-G), effective-rank upper-only graph lemma and actual (a,b,b,b) b>=300 a=5 mod b2, a6 all, a7 b0/1, a8 b1/2, a9 all modulo3. Root+peer PASS, exact symbolic arithmetic replay. No other scope or lower claim for undersized effective rank.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1317.zip 8647 bytes blob 396395c8815dd99fa6e1efee43601de7f4b3f5e2
+AOP-CP1337.zip 13498 bytes blob 20410a4d615ffd73dc7dc61c6b0dfa763001f557
 ```
 
-### CP1318
-Archive record blob 04040732cd34283c539b6c869c77413a2e4546c4
+### CP1338
+Archive record blob b76d3d769e7daba8434935ec210e2b4fadbb03d6
 ```text
-Archive: AOP-CP1318.zip
-Bytes: 7483
-SHA256: 57886d63d17948209b1190c6302e30da54ff4fb14811ccbb9b97c849d4d0d1df
-Library: libfile_fde3_f-38e4b6fc781881919ffc4236890f8835_d793ecd50af08191a0a41d7e23b43661
-Actual arbitrary rectangular fourfactor exterior-cube criterion and ALL a>=21 sorted d<=1.1a ordinary ranks, root+peer PASS exact genuine block geometry and polynomial checks. Beyond small equal widths, no all shapes/AOP/Lean.
+Archive: AOP-CP1338.zip
+Bytes: 19663
+SHA256: 4845c832eca09e2b2aca2d11e93aa36926b3eab4330e92a16bce922574abb47b
+Library: libfile_fde3_f-fd71af0266b081918b1c83423d47f2b2_d793ecd50af08191a0a41d7e23b43661
+Actual threefactor cross-column parity repair with physical exterior labels, literal BRIDGE+reserve+two Schur, and correct-sign Farey small-packet dispatcher for prescribed A>=1024,A<=B<=C<=2A,C even,kappa,delta>=A/4. Root+peer PASS; no parity-margin at singleton P+Q<=A/512; failed bracket/low rooms/odd C not covered.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1318.zip 7483 bytes blob 5f6b5a4f60715054c84d927bb27fb8ba46583c0c
+AOP-CP1338.zip 19663 bytes blob 6132cf562042d8e12c68d5ec6e2a1949022019a9
 ```
 
-### CP1319
-Archive record blob fd5950940a484be41ea2ec3aff44fff5ac840b50
+### CP1339
+Archive record blob 147b28f423246b34dc66d2eafef68233c95ddb1b
 ```text
-Archive: AOP-CP1319.zip
-Bytes: 15455
-SHA256: 0c47e484ac83fe1d0df2bf5fab44a85f996319cfb8c658fc2977c9b824f926ea
-Library: libfile_fde3_f-e2ab59d887748191808905dfef46f876_d793ecd50af08191a0a41d7e23b43661
-Actual threefactor binary many-to-many common special-column packets under exact even/odd gates, and explicit two all-rank nonperfect infinite rays, root+peer PASS exact polynomial guards. No universal 3factor/AOP/Lean.
+Archive: AOP-CP1339.zip
+Bytes: 12883
+SHA256: ea6f484af924c0735fc43496b1e4800962eea4b0666880db49ac794ab8ce30d7
+Library: libfile_fde3_f-8fae947436c88191923944a162f60dec_d793ecd50af08191a0a41d7e23b43661
+Actual five-active-core tagged triple balanced incidence, complete arbitrary last width/rank classification with known unbalanced defects, uniform fixed k>=5 comparable core [a,2a] a>=310000k^3. Root+peer PASS; not arbitrary normals, k4 or small/unequal core.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1319.zip 15455 bytes blob 2839fa5a8062481fd223f76f2f970556978d5586
+AOP-CP1339.zip 12883 bytes blob 89e0d1fbc1ef8ca9e1b9a93588a34a4417a03160
 ```
 
-### CP1320
-Archive record blob e15597d20742dc79fcd90ba086cc7682e4b297e6
+### CP1340
+Archive record blob f1da2a90a63d32ce7958b4e7ef50c6d9fbae5c79
 ```text
-Archive: AOP-CP1320.zip
-Bytes: 21673
-SHA256: 2a2a214a08f18f6bf233edf0c52d60b85c99309c1c87fe39d1a30817f9512033
-Library: libfile_fde3_f-504deae4e86081919a5ce3d81fc53780_d793ecd50af08191a0a41d7e23b43661
-RESET-SAFETY CANDIDATE SOURCE SNAPSHOT ONLY: actual new 3factor multiple residue, wider cropped fourfactor, lone binary perfect family, local Cauchy rounding and asymmetric routing. Peer pending, no accepted count or Lean.
+Archive: AOP-CP1340.zip
+Bytes: 34256
+SHA256: 16aeaaac063887533ad6c646daca0279d4cf1bd1187f4f759162fb9887a8fc2c
+Library: libfile_fde3_f-19ea422ed7748191b1d9895cb19ba10e_d793ecd50af08191a0a41d7e23b43661
+CANDIDATE ONLY reset snapshot: weighted matrix packet / secondary pair, half-integer two-binary local and central family, exact whitelist dispatcher V2 pending independent review. Zero accepted new rank at this snapshot.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1320.zip 21673 bytes blob de9d5ea407b0eef8c0683c00a784871c26b75199
+AOP-CP1340.zip 34256 bytes blob 1cce6b2f7bff77d9e1c68795ee45d5dde4383642
 ```
+
