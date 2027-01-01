@@ -1,0 +1,4 @@
+
+# Peer audit status (first independent reviewer)
+The separate mixed-repair research lane independently checked the analytic threshold k>=11 extension and returned mathematical PASS. It verified special-pair tile capacity and the one-matching-cell survival; full exclusive Hall assignment with one forbidden pair per label and sufficient population for every subset; both parity formulas for the shared leftover and all unused tile simple capacities; the exact C0 counts and the conservative bound still fitting k>=11. This first peer receipt concerns this threshold extension only; the earlier local and complete multi-owner source proofs were already separately audited. Independent literature-lane second review is requested/pending at initial archive creation. k4..10 are separate finite obligations at this point.
+
