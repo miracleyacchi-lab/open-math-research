@@ -1,226 +1,265 @@
-# Latest verified AOP continuation (2027-01-01 21:03 JST)
+# AOP research recovery index through CP1180
 
-The universal AOP conjecture remains unproved. This is mathematical research, not Lean certification or official submission. Rectangular H3 is frozen/read-only. Do not roll back existing accepted commits or count a conditional rank lower bound as universal proof.
+2027-01-01 21:25 JST. Mathematical research, universal AOP remains OPEN. No general Lean certification. H3 research kept frozen. Previous immutable index: [Recovery-Index-1160.md](Recovery-Index-1160.md), Git blob 43b50b699c6c8be2eaf2cb32a9dfba537007569b, commit 2dd8e2c1d6d758ac170a0880bd5a6d860f0960b1. This supplement is incremental; preserve that index for all CPs through 1160. All entries below read back from the actual branch. Exact immutable content at parent 75524f72c5452ff8cc71c12b47bfb367e1ab4687.
 
-**Most recent verified checkpoint CP1160:** immutable commit `f91cdf7815101a1ac9730942634aca8ad7c059b0`, [manifest](Checkpoints/1160/ARCHIVE.txt). All source objects remain under `Checkpoints/` with individual ARCHIVE.txt, SHA256 and exact Git/Library retrieval. No earlier files removed. This pointer is a recovery aid, not a new result.
+Restore: select desired CP, fetch its ARCHIVE.txt and every ZIP part, concatenate in exact listed order (if parts), verify SHA256, extract to new directory, verify supplied SHA256SUMS. Library IDs are alternate archival copies. Do not overwrite old versions. Math acceptance only in explicit stated gates; conditional/local results do not imply unrestricted root. No official submission.
 
-**Current residual ledger:** [CP0952 independent V10 delta](Checkpoints/0952/RESIDUAL-DELTA.md) at `e92df570dd4e819f94c41fd62c403e32b44bd117`; includes CP0915–0947 and verified post-cutoff 0948–0950. Earlier V9 [CP0916 archive](Checkpoints/0916/ARCHIVE.txt), prior checkpoints and legacy README/RESIDUALS preserve the full historical baseline. Do not infer older live index 0554 is current.
+## CP1161
+[Archive manifest](Checkpoints/1161/ARCHIVE.txt) (Git blob 7749d0a2dc935a3207d753ee063008fcc31d3cba).
 
-### Recent verified mathematical milestones
+```
+Archive: AOP-CP1161.zip
+Bytes: 15803
+SHA256: 0984744f5795ed3723dff3d1f3c31786a95fd2a2b6c4350ba3b2e5978ff2644c
+Library: libfile_fde3_f-da5f32ade0bc8191bd01b1d05ebbea5b_d793ecd50af08191a0a41d7e23b43661
+All balanced THREE actual retained axes (four-factor parent), m<=min widths true Gale blocks any D,c; avoid only third-ball shared-central symbol via exact physical assignment. Large C>=7 axis-wise Hall, small C<=6 34/34 literal combinatorial symbol rosters root+peer no-search verifier, no tensor rank sweep. Prior pair geometry actual. Root/peer PASS; no over-min/general marked other axes/whole AOP.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1161.zip 15803 bytes blob 3dc602db53551dc393f22d712eafdd03c8df83cf
+```
 
-- [CP0947](Checkpoints/0947/PROOF.md), `49beea11313708a37d10108dd66d307c196af932`: actual all ordinary ranks (5,7,7,7,7), 49 true cells and tied physical derivative rank183; full raw data independently replayed.
-- [CP0941](Checkpoints/0941/HIGH-SCALAR-PROOF.md): actual arbitrary-order high-scalar all auxiliary rank, and separate [free-slot exact gate](Checkpoints/0941/FREE-SLOT-PROOF.md); do not extrapolate beyond predicates.
-- [CP0949](Checkpoints/0949/PROOF.md), `45dd7aa276bf86a667e05324a3c9be36a3b6726d`: ordinary unbounded even-min upper critical, lower remains when k>2.
-- [CP0950](Checkpoints/0950/PROOF.md), `3e904f27a289c5a80533591823581f8b2861646a`: complete actual marked (3,3,C) for all C and all ordinary and auxiliary counts; exact defects, independently audited.
-- [CP0951](Checkpoints/0951/PROOF.md): actual arbitrary-order bundled slot independence and saturation gate.
-- [CP0953](Checkpoints/0953/PROOF.md), `803fdaa708072818d0340b22c46ac6760ba03f6f`: actual GF-free perfect families with arbitrary minimum h>=5 and order>=4, all ranks, exact predicates. The explicit four-factor family (h,h+1,2h(h−1)+2,2h) has all dimensions growing.
-- CP0954 relative physical pure-span dominance (scope overlaps earlier rank gate), CP0955 multiordinary same-direction exact local slot and actual allocation consumer.
+## CP1162
+[Archive manifest](Checkpoints/1162/ARCHIVE.txt) (Git blob a267b584d216a6eb53f5aa70dbe6f5c59a64329c).
 
-### Verified delta since previous recovery pointer (CP0955)
-- [CP0957](Checkpoints/0957/PROOF.md), `7eb15b1927d5cf5bb6c5f0b65912854a985ba4dd`: nonperfect ordinary Diophantine family with arbitrary minimum and order, actual both adjacent criticals, exact dP=mS±1 and private flow conditions.
-- [CP0959](Checkpoints/0959/H-GENERAL-PROOF.md): actual nested h-mode lower repair closes exact odd-min two-parameter ordinary family (both critical ranks, combined with old offset family).
-- [CP0961](Checkpoints/0961/PROOF.md): actual low ell1/2 one-copy MDS leftover-first both signs under strict prime-box conditions, t>=2.
-- [CP0963](Checkpoints/0963/PROOF.md), `7e87f83410f84cb33d1b14c1182156d09210152d`: arbitrary marked types two-physical-axis private flow sufficient actual theorem (independent certified base max tuple, fiber sign/capacity, not all marked).
-- [CP0965](Checkpoints/0965/PROOF.md), `2ab807c3c29c87898c72d6d6cb1870acebbf0e57`: actual fixed seven-factor (5,6,7,8,9,10,11) all ordinary ranks, perfect r33264, ambient1663200, independent structural validation of every 2301 DAG record, no huge matrix.
-- [CP0966](Checkpoints/0966/MULTICOLUMN-PROOF.md): multicolumn actual sufficient repair with mandatory scope addendum; kappa2 new independent lower only, earlier PAPER ceiling separate dependency.
-- [CP0968](Checkpoints/0968/PROOF.md): exact weighted whole actual owner blocks, recipient promotion and common shared rates, independent fixed control replay.
-- [CP0969](Checkpoints/0969/PROOF.md): two-stage D/E actual no-spill residual K/Q localization, joint deletion/probes, separate η and τ Schur. Sufficient, not general.
-- [CP0970](Checkpoints/0970/GENERAL-PROOF.md): arbitrary width low-row-owner true inner/outer short sequence and exact gates, remaining intermediate coupled rank unknown.
-- CP0956 pair binary slab; CP0958 and CP0962 bundled diagonal and Cauchy sunflower conditional exact rank lower; CP0960/0964 target/source true visibility partial only, meaning source product detection is NOT scalar-sum injection; CP0967 low ternary special. 
-All 0956–0970 archive manifests record exact bytes and Library locations. This delta is only a pointer. See V10 for prior detailed residual classification. 
+```
+Archive: AOP-CP1162.zip
+Bytes: 10903
+SHA256: 0f7443da72c90e88b39e651cfc30e99d70ffa389bf4d49499dc3db6643390c46
+Library: libfile_fde3_f-32f0486406f48191a3c7d11fe91704d7_d793ecd50af08191a0a41d7e23b43661
+Corrected literal general n,A oriented exact prior multipole and typed-donor predicates. Full independent L stack with real spare/pseudo degree, CP0455 t>=P; typed full-base and below-seam Rado exact E≥(n+1)(d+1) etc and k interval tests. Mandatory true Delta clarification. Peer exact eleven old proof/audit Git blob receipts and root guard PASS. No rank reruns or claim outside predicates/whole AOP.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1162.zip 10903 bytes blob 799bd2b908a612e3292a9b5ef30418efba9349c4
+```
 
-### Verified delta CP0971–0990
-- [CP0983 V11 residual synthesis](Checkpoints/0983/RESIDUAL-DELTA.md), `5f99c3ee8dd46e57bd1896a7eac3cda8e087adf0`, covers independent accepted CP0948–0978 and CP0979 appendix. No duplicate count.
-- CP0971 nearperfect D0±2 both ordinary allrank families, CP0978 growing signed D0±2s band, CP0988 many critical-rank phase families.
-- [CP0990](Checkpoints/0990/ALLINTEGER-PROOF.md), `a4b72922bbe2bf3bca34e8694c7ed28c64e83cc6`: continuous every integer signed width band, exact P>=100e^4, e even>=16, δ<=a. Even proof independently audited and parity addendum independently reviewed by root; explicit actual integer maxflow and physical two-stage transfer. Not arbitrary dimensions or v>a. 
-- [CP0977](Checkpoints/0977/PROOF.md), `c4c9be154a5cf452f61e8ea8e4ee53e144549e61`: fixed ordinary sixfactor (6,7,8,9,10,12) exact both critical ranks 7720/7721 (362840/362880), structural independent 42-node proof, no GF.
-- [CP0987](Checkpoints/0987/PARITY-FREE-PROOF.md), `49cc0a8f63741fd0d689c0937fec591827ebc5cb`: actual parity-free perfect threefactor family all integer R>=2,L>=3, actual D cycles and E residual, no PAPER upper. Includes odd-min family without double count.
-- [CP0989](Checkpoints/0989/PROOF.md): actual even-min one-more independent rank, A6/A8 true floor with separately accepted CP0949 upper and B threshold, A>=10 not full lower.
-- CP0979, CP0982, CP0985, CP0986 actual exact marked (3,4,C) n=t+w=3..6 and t<=C plus n0, C1 exact matrix; together high CP0941 leaves only other exact scopes, complete table not yet claimed. CP0950 all (3,3,C) remains exact.
-- CP0973 arbitrary-order actual perfect marked family; CP0974, CP0976 full fixed low ell1/2 t,κ>=1 both signs under strict primebox conditions; CP0975 Caux true marked pole/Hall; no arbitrary ordinary claim.
-- CP0972 weighted flow/overshoot typed dispatcher, CP0980 common filtered flags conditional, CP0981 exact old-perfect restricted last-axis obstruction not tensor defect, CP0984 low-row inner exact addendum. 
-All originals and independent evidence in exact manifests. Keep source/actual evidence/conditional distinctions. Pending work beyond newest verified checkpoint includes variable-width ell3 finite checker (math audit required), multi-h general floor, and additional near-perfect phases beyond a; not accepted by this index.
+## CP1163
+[Archive manifest](Checkpoints/1163/ARCHIVE.txt) (Git blob 49540881b79895384091b490e5fb9fce422d14b8).
 
-### Verified delta CP0991–1004
-- [CP0991](Checkpoints/0991/GEOMETRY-PROOF.md), `488c31e09490b0898c062fdf4a355009eefb0ec6`: actual finite prescribed ell3 variable-width giant fourfactor (319509554,3901940,4645920,452412), true upper r=7976675389740034687 and one actual point deletion lower. V1/V2 exact integer raw logs and independent mathematical proof; CP0993 second independent audit. Do not parse raw integers as binary64 or infer rank from software predicates alone.
-- [CP0992](Checkpoints/0992/PROOF.md), `b50bf0a54c7084f976e0991e1a73427ed318b430`: actual multi-new ordinary lower for every even minimum with explicit sufficiently large B=4N and C=A+B−1. CP0997 odd minimum lower [source](Checkpoints/0997/PROOF.md), `51306d5c385189c1d64f7401940992c7b2b88f24`. [CP1001](Checkpoints/1001/UPPER-BASE-PROOF.md) independently proven actual upper all min on B4N, and lone B4N+2 addendum for A>=5. Combined lower+upper exact only where both precise gates (B4N complete); lower B4N+2 remains a separate pending audit.
-- [CP0995](Checkpoints/0995/CRT-PROOF.md): actual nonperfect ordinary direct D/E all ranks CRT family; [CP1002](Checkpoints/1002/PROOF.md) every odd minimum >=5 one explicit balanced nonperfect triple all ranks, not every shape with that minimum.
-- [CP0998](Checkpoints/0998/PROOF.md), `35694a9b833d3f4abbd1a52a5d5b918678778192`: COMPLETE marked (3,4,C) every positive C and all ordinary/full auxiliary counts, true rank & exact defect evaluator, all individual sources separately audited CP0994/0996 etc, independent final dispatcher+archive hash check. No universal AOP claim.
-- CP0999 actual two-aux no-ordinary reduction and C3 conditional forest/Cauchy transfer, not general C3 closure.
-- CP1000 direct exact two-active-pop dispatcher V1/V2 within stated pattern and empty non-surplus; V2 whole-F implementation subsequently pending. CP1004 extends actual direct D/E geometry to active empty surplus under exact caps, triangular leakage, same signed gap; new arithmetic dispatcher pending.
-- CP1003 actual Johnson seven-column wide phases under exact fractional and capacity gates; not all phases or general aspect. New CP1004: `f29d6c592a639dd63093393ec5a988f2e3633b5c`.
-All source, inputs, exact hashes, logs and independent audits located in checkpoint manifests. No unstored local result counted. Latest accepted result is not completion of AOP. 
+```
+Archive: AOP-CP1163.zip
+Bytes: 6311
+SHA256: a99a2c139942ca43f93f8803cad66761628e258ec97735393f62f6ff87d8f362
+Library: libfile_fde3_f-c3edc718f9148191a3c31226a4be17aa_d793ecd50af08191a0a41d7e23b43661
+Actual multiframe t=h+j,M,N>=t, h=jm+r,m>=2, same-sign exact slab gate vmax floor(jL/h)<=L<=vmin ceil(jL/h); each slab v+1 actual ordinary plus outside genuine radial, CP1159 exact, parent all u. Explicit large enough h vs j²+strips; equal m case always. Root/peer PASS, no mixed perfect arbitrary closure or Lean.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1163.zip 6311 bytes blob e2a31e1a254996af996f905184c3587483c5a5fd
+```
 
-### Verified delta CP1005–1017
-- CP1005 actual fixed ordinary (7,8,9,10,11,12) all ranks, true adjacent 12793/12794, independent structural DAG482, no huge GF.
-- CP1006 actual shared-center bundle rank formula and honest negative diagnostic, no new shape closure.
-- [CP1007](Checkpoints/1007/PROOF.md): actual arbitrary-aspect connected incidence exact gates and broad whole density interval [1/3,2/3] for sufficiently large explicit base size, every d integer, no parity/fraction gaps. Not all shape sizes.
-- CP1008 actual no-caps direct D/E ordinary roster theorem, signed gaps sufficient; CP1011 exact dispatcher V3/V4/V5 for two active column populations and exact integer interval searches.
-- CP1009 finite exterior witness elementary one-quotient formalization supplement, no added rank closure.
-- [CP1010](Checkpoints/1010/PROOF.md): actual C3 cross-tree two-aux second-level bridge (prior strict-rounding intermediate).
-- [CP1012](Checkpoints/1012/GEOMETRY-PROOF.md): actual nonfused ordinary giant fivefactor example, true physical Hamming base masks and exact 114 predicates independently audited, whole-point unique relation argument. Not giant numeric rank computation.
-- CP1013 fixed ordinary (6,7,8,8,9) all ranks via actual layered repeated-rate bundle, CP1014 (8,9,10,11,12) all ranks via literal two-stage D/E route; base marked proofs and exact owner ID maps independently audited.
-- [CP1015](Checkpoints/1015/PROOF.md): **complete arbitrary three-factor two-axis auxiliary-only no-ordinary rank**, exact Cauchy-sum generic full rank by strict Euclidean dimension recursion, actual physical C3 pullback and heavy/central reduction, no arbitrary ordinary statement.
-- [CP1016](Checkpoints/1016/ARBITRARY-ROOM-PROOF.md): actual fixed nonunit room both signs with whole original-point deletion/addition, independently audited explicit room−3 ell3 variable width shape, exact checker111/111 and genuine shared radial.
-- [CP1017](Checkpoints/1017/PROOF.md), `f486661be2be87aba49e05edd700b816f928e3a0`: **complete actual arbitrary-order marked rank with no ordinary owners and only TWO available auxiliary axes (a,b≥2), all other physical factor dimensions arbitrary positive, all auxiliary counts**, exact heavy and central formulas. Nonfused physical coordinate tiles and literal 3-line or binary square filled-corner product projection, independently audited. Not full AOP.
-All originals, exact proofs, raw/typed certificates and audits preserved per checkpoint. Pending broader ordinary mixed repair, arbitrary-order neutral Hamming matching, general layered aspect windows and other exact source audits not accepted by this pointer.
+## CP1164
+[Archive manifest](Checkpoints/1164/ARCHIVE.txt) (Git blob 878289155fa9330a27bd5b6f7d38349ba0deffdf).
 
-### Verified delta CP1018–1030
-- [CP1018](Checkpoints/1018/ARCHIVE.txt), commit 8b52c210893bd466e5833308873c540e01dd9a35: even minimum A≥6 both odd B sufficiently large upper/lower, and all A≥5 B≡2 mod4 sufficiently large lower. Together earlier, all parity boundary C=A+B−1 with at least one even axis have both sides for sufficiently large B under exact guards.
-- CP1019 actual K1 own-pole and perfect-method obstruction classification, not tensor defect.
-- [CP1020](Checkpoints/1020/PROOF.md) actual global all-active weighted Sylvester, arbitrary physical axes, repeated literal source coordinates and actual union target probes; sufficient gain not arbitrary exact generic rank, no generic independent residual localization.
-- [CP1021](Checkpoints/1021/LATTICE-HULL.md) actual three-aux t=0 perfect coordinate-slot arithmetic incl heavy pure endpoints, arbitrary two-weight central lower/upper hull method iff, ≤3 types from 2D lattice IDP; CP1022 exact code and independent small382214/27171 verification. Method only, not full three-aux classification.
-- [CP1023](Checkpoints/1023/PROOF.md) actual true upper all odd A≥5 and odd B with explicit sufficiently large guard; now ALL parity upper boundary families under exact guards. CP1024 exact finite A5 odd lower 13 widths; superseded by CP1028 analytically.
-- [CP1025](Checkpoints/1025/PROOF.md) unconditional multilayer ordinary aspect windows with arbitrary mu, true both criticals under explicit strong growth and interior density, no general arbitrary dimension claim.
-- [CP1026](Checkpoints/1026/MULTI-RECIPIENT.md) actual arbitrary-k (k may greatly exceed G, no k|m) full-row multi-recipient ordinary transport with physical owner assignment and rate tests, true both criticals for perfect or Hk−Lm=±1; CP1027 genuine multiple whole-point one-sided extension only, larger room other endpoint cannot be inferred (explicit unbalanced flattening obstruction).
-- [CP1028](Checkpoints/1028/PROOF.md) actual true lower for EVERY odd B≥5 at (5,B,B+4), no size guard.
-- [CP1029](Checkpoints/1029/ROOT-PROOF.md), 0f75c7ae08ef88494ae1ee759a2b7d52904e721b: **unconditional actual ORDINARY-ONLY all-rank perfect family at arbitrary prescribed minimum M≥5 and arbitrary factor count≥4**, actual A/B/C split lifting from genuine supported local mixed ordinary and two-aux theorem; example (210,230,208,5), r77280. No marked hypothesis remains at root, not general all formats.
-- [CP1030](Checkpoints/1030/PROOF.md), f3001a5a4444989180e33c2d027dd4227a4efdb9: **COMPLETE true ordinary rank classification (5,B,B+4), every odd B≥5, every rank**. CP1028 all lower and CP1023 upper exact large guard; exactly ten missing upper cases actual accepted-only split DAG335 records, locked47/47, independent replay. Even B beyond existing guarded families still requires exact complement; higher odd minima lower unresolved.
-All exact sources, archive SHA256, independent evidence, Git and Library retrieval are in immutable checkpoints. Hamming own-roster higher-order candidate and new all-grow capacity arithmetic are pending full independent integration; no new closure attributed to them by this pointer.
+```
+Archive: AOP-CP1164.zip
+Bytes: 11445
+SHA256: 0f46fc270be08dec5d543febef80ef18a8847a42b178b6cf49600fb33ef1b4d8
+Library: libfile_fde3_f-44238bffbe0c81918a5a307b53fe0e5d_d793ecd50af08191a0a41d7e23b43661
+Actual comparable perfect odd first-width four-factor (2J+1,2L2,2L3,4J+4), q=3^h>=9,L=2q,J=3L+1,L2+L3=J+1. Wide3 vs narrow2, actual THREE donor C coeff isomorphism, actual active X spill vanishes on literal reserved rows via linear-form partition and Hall, complete per-fiber rank-open Schur yields all ranks. Root/peer PASS; exact family only, no arbitrary comparable/nonperfect/Lean.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1164.zip 11445 bytes blob f0ed210701deeee0207101bd795d61f740e40acd
+```
 
-### Verified delta CP1031–1044
-- [CP1031](Checkpoints/1031/GEOMETRY.md): actual Hamming own-roster nonfused extension, exact fixed fivefactor (319509554,3913634,100003,4486629,500007), actual upper r=853935304917700375481275 room−1 and whole-point deletion lower. Actual math, root independent 109/109 operand and local raw replay. Wider matched sites span multiple physical rest fibers; no fused directions. Not giant numeric matrix.
-- [CP1032](Checkpoints/1032/PROOF.md), 32e36a3f25fb0461295f99aff261501ea1419f54: **COMPLETE actual ordinary rank classification (5,B,B+4) for EVERY integer B≥5, every rank.** CP1030 odd plus exact even analytic + finite19: 17 actual structural DAG690, 2 fixed GF1009 literal minors. Independent full replay.
-- [CP1033](Checkpoints/1033/GENERAL-INVERSE.md): any true perfect marked local t>0 with t dividing each aux population lifts by actual physical splits to true ordinary perfect parent widths (1+a_i/t)d_i, all ranks. Unequal inner root extension explicit. CP1035 uses this to derive new symbolic three-factor every-min family (M,3M+6+12j,8M−4−12j) M≥5, 1≤j≤floor((M−3)/2), and 34 exact existing marked receipts →27 normalized actual parent shapes, 17 not in tested V5 leaves/root list (not novelty assertion). No universal all shapes.
-- [CP1034](Checkpoints/1034/PROOF-OF-REGISTRY.md), 61525cc41513c9311f1b74c45d80307c07c5ba54: immutable accepted-only V6 registry, actual fixed ordinary sixfactor (9,10,11,12,13,14) both true critical33783/33784, no-search DAG2008 verified. Prior V5 retained, actual new leaves consumed.
-- CP1036 internal core3 odd group pure q absorber uniform in odd width, actual span3 and simultaneous literal f rows, independent local proof/replay; **outer odd/odd multiple-new compensation h>1 still unproved**.
-- [CP1037](Checkpoints/1037/PROOF.md), 41f4fc76234a2415785aca44401638fef7d7e3b9: **COMPLETE actual ordinary all ranks (6,B,B+5), EVERY B≥6**. Analytic tails, finite46/46 (32 DAG1820,3 direct fixed GF1009,11 actual small-block old J/Schur GF65521), mathematical actual root independent, source178/178.
-- CP1038 and CP1041 actual mixed binary-block perfect marked t1 and multiordinary t=s≥2, gcd/divisibility exact, actual inverse ordinary roots with all dimensions growing. CP1039 standard coordinate mixed-alphabet complete partition code actual allrank, truncated lower only.
-- [CP1040](Checkpoints/1040/PROOF.md), 42120178b4f503654a8bbcd436ed472d2eeff285: **COMPLETE actual ordinary all ranks (8,B,B+7), EVERY B≥8**. Exact analytic parity tails and finite61/61:59 DAG6144 +2 actual physical old J Schur GF65521 witnesses. Source211/211 root exact replay. All three boundary minima5,6,8 closed, not all A or C.
-- [CP1042](Checkpoints/1042/QUANTITATIVE-ARITHMETIC.md) actual whole physical factor growing Hamming scoped infinite families (CP1031/CP1016), exact fixed n/room + growing polynomial room via quantitative least prime and smooth cubic/Fourier; true uniform capacity cone only conditional on exact integer inputs. Independent arithmetic proof audit and primary source conditions.
-- CP1043 actual perfect supported binary-block allocation for arbitrary marked counts in paired-strip class, exact affine rank2 lattice IDP, ≤3 slot types, optional unit matrix slot; t-divisible aux leads to actual ordinary inverse. Not nonperfect 3D IDP, not unrestricted marked.
-- [CP1044](Checkpoints/1044/LINEAR-ROOM.md), 1dda21f437ef6d80f20cdd33d136c37cc31ba6ce: stronger actual prime-first arithmetic, n and room grow near u^(1/3−δ); high physical order≥18 both signs actual n,|room| proportional u via exact mixed Burgess character sums and orthogonality. Independently primary theorem conditions/inequality audit, consumes CP1031/1016 uniform capacity CP1042. True scoped infinite families, not all prescribed dimensions or lower-order linear room.
-All originals exact readback and Library copies. Older index statements reflect scope at their historical cutoff; this delta supersedes narrower ones without changing originals. No proof of universal AOP.
+## CP1165
+[Archive manifest](Checkpoints/1165/ARCHIVE.txt) (Git blob e0846ee2a10f9fd01dd3d39248ec139d7399d045).
 
-### Verified delta CP1045–1061
-- CP1045 immutable V6b all-B A5 wrapper, CP1046 independent exact perfect binary-block implementation arithmetic checks2239, CP1047 conditional true own relative Jacobian/Grassmann dominance with mandatory actual K_O quota correction, CP1048 actual mixed slot support fixed9 ILP, CP1049 local actual private4 pole and spare row lemma (not global odd h).
-- [CP1050](Checkpoints/1050/PROOF.md) explicit polynomial order8 actual all-growth ordinary allrank families, both room signs proportional u, no prime assumption. Root independent physical and arithmetic review.
-- CP1051 immutable V7 strict ambient descent actual inverse rule; fixed ordinary perfect (10,11,12,13,14,15) exact r51480 via 3 actual proof records, not rank sweep.
-- CP1052 exact all binary+unit perfect support allocation including CP0883 defects, each integer hull separately. CP1053 nonperfect paired width2 exact same-sign arithmetic with finite parity categories, no false 3D normality.
-- [CP1054](Checkpoints/1054/PROOF.md) actual fixed strict balanced ordinary perfect (25,33,49) all ranks, true mixed2+3 CP0883/0950 inverse, earlier method obstruction bypassed.
-- CP1055 actual nonperfect single-axis inverse both adjacent under exact local marked rank conditions, explicit every prescribed min≥4 threefactor nonperfect families δ±1,±2.
-- [CP1056](Checkpoints/1056/PROOF.md) true structured even boundary B→B+4 induction, needs actual old-perfect+h repaired seed, not arbitrary rank witness. Consumes CP0992 A10B36 seed, all B≥36 divisible4 C=B+9 both criticals.
-- CP1057 symbolic actual mixed2+3 ordinary inverse C≡1 mod3 and arbitrary-order/min≥2 unit-pure-padding inverse perfect family. CP1060 complementary C≡0,2 residue mixed inverse families. Prior direct method nonoverlap only, no novelty assertion.
-- [CP1058](Checkpoints/1058/PROOF.md), 4625964a52559fead45a52af2dc5cdfbab5f92fb: **explicit polynomial ORDER5** true ordinary allrank families, all physical dims growing, both signs n,room proportional u; independent strict same-degree C0 capacity proof under new slopes and exact arithmetic, no prime assumptions. No arbitrary order4 or all shapes claim.
-- [CP1059](Checkpoints/1059/PROOF.md) arbitrary-order actual t3 binary Hamming-star local family for at least3 core dims≥3; one fixed true 36×36 determinant, symbolic physical extensions, own and aux deletion; CP1033/1055 give actual ordinary allrank roots any prescribed min≥3 order≥4 with explicit D and congruence `δ≡2P mod3,δ≡G mod2, |δ|≤2`; P divisible3/G odd excluded. No full aspect closure.
-- [CP1061](Checkpoints/1061/PROOF.md), a495ba6dd22a97fc2ea71d41cef1ef2ab5a34f97: **major actual odd/odd general lower** A=4h±1≥7, h≥2, odd B≥8h(A+2)+8, C=A+B−1, true floor (AB−1)/2+h. Actual joint t-adic detector, no unsupported old cokernel isomorphism; independent mathematics PASS with [both](Checkpoints/1061/CLARIFICATION.md) [mandatory corrections](Checkpoints/1061/POTENTIAL-PLANE-CLARIFICATION.md). [Integration](Checkpoints/1061/BOUNDARY-INTEGRATION.md) with actual CP1023 upper under automatically satisfied guard. Consequently **ALL parity cases, EVERY fixed A≥5, sufficient B under explicit guards, C=A+B−1 all ordinary ranks**. Exact all B for A5,6,8 only in this latest boundary classification. Remaining finite B outside guards for larger A and other offsets/orders; do not infer universal AOP.
-All latest source archives independent proof audit and Git/Library hash readback. Previous index entries historical and superseded where narrower. Older threshold161 PAPER source chain separately under audit, not counted as newly independently accepted blanket rank. No official submission or Lean work.
+```
+Archive: AOP-CP1165.zip
+Bytes: 7233
+SHA256: ea206efbab71981326f2d63482bb9654d30a4e42424b081a62f899d6677bf41c
+Library: libfile_fde3_f-737709e83e38819191b707759fd7ec98_d793ecd50af08191a0a41d7e23b43661
+Exact accepted old CP0468 rounded typed ratio finite predicate, CP0480 actual n2 private poles/dense basis, actual h0 integer-degree coefficient theorem with exact signs/guards, avoids divide by zero and no disparity bound. Seven immutable prior blobs read and exact hashes, root/peer PASS. No blanket all integer seams or AOP/Lean.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1165.zip 7233 bytes blob f0419bc3a64398d3f10bc4d02195b31aecaec4b2
+```
 
+## CP1166
+[Archive manifest](Checkpoints/1166/ARCHIVE.txt) (Git blob 18090f79df253dae26c121d3ac9f3176a5ae63a1).
 
-### Verified post-CP1061 delta through CP1083
+```
+Archive: AOP-CP1166.zip
+Bytes: 7167
+SHA256: bb0815924fcb96b11b61dba7a28891829e64f4a465eb53e42da5ec4bf81d5d63
+Library: libfile_fde3_f-c53a86ae95fc8191bf6c194ef6dacf8d_d793ecd50af08191a0a41d7e23b43661
+General actual residual s>=2 pair compounds, literal s−2 spare same-axis words, true one-extra rank sm under explicit q>=s,D>=s−1,clean chunk capacity and n. All-C marked fixed-count only s|q and full block capacity, ordinary lower only with separate actual n−1 exact. Root/peer PASS; not arbitrary nondivisible/all s or whole AOP.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1166.zip 7167 bytes blob 646b24a4115a7fe31d26834f740a02780602c777
+```
 
-All links have immutable archive manifests with SHA256 and Library IDs. Independent mathematical review, not Lean. These are scoped actual theorems or certified tools, not a count of complete AOP regions.
+## CP1167
+[Archive manifest](Checkpoints/1167/ARCHIVE.txt) (Git blob 214d796250439c0bd35a43d6847b1dc296177cd9).
 
-- [CP1062](Checkpoints/1062/ARCHIVE.txt): exact central binary perfect lattice convexity plus isolated pure high cases.
-- [CP1063](Checkpoints/1063/ARCHIVE.txt): actual even local paired-star formula.
-- [CP1064](Checkpoints/1064/ARCHIVE.txt): conditional bounded actual leftover-component transfer consuming CP1016; strict physical capacity hypotheses required.
-- [CP1065](Checkpoints/1065/ARCHIVE.txt): arbitrary odd t>=3 actual binary local star signed ranks at required room.
-- [CP1066](Checkpoints/1066/ARCHIVE.txt): independently audited enlarged odd-boundary rank-floor guard; e.g. A9 beyond B53 instead of previous B185, not every smaller B.
-- [CP1067](Checkpoints/1067/ARCHIVE.txt): all perfect boundary C=A+B−1, arbitrary minimum A>=3.
-- [CP1068](Checkpoints/1068/ARCHIVE.txt), [CP1069](Checkpoints/1069/ARCHIVE.txt): actual arbitrary-width d,t=dm grouped stars, signed rooms and actual negative repair under stated physical/inverse parameters.
-- [CP1070](Checkpoints/1070/ARCHIVE.txt): actual order4 sublinear nonunit room explicit growing rays both signs.
-- [CP1071](Checkpoints/1071/ARCHIVE.txt): exact grouped capacity arithmetic, not new rank proof.
-- [CP1072](Checkpoints/1072/ARCHIVE.txt), [CP1075](Checkpoints/1075/ARCHIVE.txt) (commit 3fbdba11949edaf3963bfc4dabbca2326bec4031): complete arbitrary sorted three-factor perfect with ell=AB/(A+B+C−2)>=1 and reduced denominator<=3, both small ternary omissions closed and independently audited.
-- [CP1073](Checkpoints/1073/ARCHIVE.txt): local t=dm−1 actual signed |δ|<=d, true inverse gates.
-- [CP1074](Checkpoints/1074/ARCHIVE.txt): all-binary perfect support exact code, independent replay; supported feasibility only.
-- [CP1076](Checkpoints/1076/ARCHIVE.txt) c413af87484445e45397816dee1413dd563cc093: actual mixed 1/2/3/4-width perfect affine lattice allocation, exact for certified category library only.
-- [CP1077](Checkpoints/1077/ARCHIVE.txt) d9cbb4ab459246d2f75f8f7255b6aeea16678ac3: actual unequal slab one-home add/delete both adjacent under exact gates.
-- [CP1078](Checkpoints/1078/ARCHIVE.txt) 44ea38507e734bf243542c47b4f6939cf4338aac: any chosen axis perfect q<=4 dispatcher under exact conditions; explicit unbounded largest-axis denominator family; all perfect C=A+B−2.
-- [CP1079](Checkpoints/1079/ARCHIVE.txt) 3491e79990f7b38a4f461cad8ab408b044752ccc and [CP1082](Checkpoints/1082/ARCHIVE.txt) 7f45d49777bb484cfbd4d214c4785b89230183ea: **all local owner residues** t=dm−s, 0<=s<d,m>=2, three core widths>=dm, G>=10d² and |δ|<=d. Actual shared graph geometry, genuine full/independent/whole-owner deletion and inverse integer gate; neither arbitrary imposed parent widths nor arbitrary rooms.
-- [CP1080](Checkpoints/1080/ARCHIVE.txt) 28899a09a59c354680d32e7ff2990e6224868f3f and [CP1083](Checkpoints/1083/ARCHIVE.txt) faac8fe5317ecab817d384a9c7e97131ef4b68cb: **actual order4 linear-room rays, all fixed packet parameters** ell>=1,t>=2,kappa>=2 incl noncoprime, every 0<|Delta|<T; actual four factors all growing, both signs under CP1064 capacity. |room|/D→0 on each fixed ray; no assertion room comparable to D or every format.
-- [CP1081](Checkpoints/1081/ARCHIVE.txt) a4d97b9914993a0c63d7d2840660c48a91dcaf00: **actual arbitrary-aspect near-unbalanced three-factor all-ranks theorem** A>=4,B>=max(A,6), r=(A−1)(B−1), G=A+B−2,H=G+1. Fixed rank r exact any C>=1; all ordinary ranks in floor(rG/H)<=C<=r. Genuine cyclic Fourier normal-span derivative, physical Gale rank/deletion/addition; main and arbitrary-large-B supplement each peer math PASS and independent diagnostics. Other balanced C remain, no blanket claim.
+```
+Archive: AOP-CP1167.zip
+Bytes: 22785
+SHA256: 1a699452c46b3d5aa1dc81f7520c9e373838d6d3e23ad9532af01831075b3f0c
+Library: libfile_fde3_f-077e1030d30c8191859faa335d607dfa_d793ecd50af08191a0a41d7e23b43661
+Actual deep near-equilateral four-factor perfect (2J,2J,2J,2J+3), J=9L+3,L>=2, below-threshold true t2/t3 local matrices, exact 28 literal 8/16 determinants root replay and independent matrix reconstruction Bareiss 28/28, all inputs/logs/scripts. Physical 9 donors, actual complete fiber block rank via outside y=0 only witness, structural fiber preservation and common opens, Schur all ordinary ranks. Root/peer math+computational PASS. Exact family only, no whole AOP/Lean.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1167.zip 22785 bytes blob 4d31b0ed7265768b5b75f7bfc9da9e858f8ef4bc
+```
 
-Current six roles active at 19:35 JST. AOP universal classification (including its exceptional defective families) is not complete; no official submission. H3 remains read-only.
+## CP1168
+[Archive manifest](Checkpoints/1168/ARCHIVE.txt) (Git blob 0c474e41dba5dfd27f8d79b25cc12c7dad50a332).
 
+```
+Archive: AOP-CP1168.zip
+Bytes: 8631
+SHA256: b2591bab4a7e4759d2a6f19bdcaf844a72f9071c70d7beb7ac60106addf50f72
+Library: libfile_fde3_f-fa34db6559708191becc31500ffbef2a_d793ecd50af08191a0a41d7e23b43661
+CONDITIONAL actual vector Gale/product-grid perfect coefficient extension by h new free labels any row/col split, exact valuation proof and true jet Vandermonde/Pascal LGV. Requires genuine product coefficient isomorphism base; generic actual base/jet opens intersect, not a missing base theorem or nonperfect closure. Root/peer PASS, no finite seed or Lean.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1168.zip 8631 bytes blob 165d084fee3c2d63c0036e6594502ec739d9674c
+```
 
-### Verified post-CP1083 delta through CP1101
+## CP1169
+[Archive manifest](Checkpoints/1169/ARCHIVE.txt) (Git blob 5dadffffa5e69100c11ec510248bfefc81f2509f).
 
-- [CP1084](Checkpoints/1084/ARCHIVE.txt) b4e865ca096c78cd064aa36cb7fc417b7ae00cbd: complete true ordinary boundary C=A+B−2, every 3<=A<=B, perfect and nonperfect, exact small ternary upper included.
-- [CP1085](Checkpoints/1085/ARCHIVE.txt) 93aacdad20c287dca3e7b59341f75adbe3a7741b: explicit CRT consumers of actual signed inverse all residues with prescribed minimum guards; arbitrary order and independently growing actual core widths.
-- [CP1086](Checkpoints/1086/ARCHIVE.txt) ea392d60afbc92baeb14df6ef4bce644a1a16b35: actual simultaneous two-neutral local full Hom dominance at one receiver; no global rank.
-- [CP1087](Checkpoints/1087/ARCHIVE.txt) f9b8fb3e5846ab0cbb9673178a3d104555b0dac0: actual mixed C-axis-only marked terminal t+w=(A−1)(B−1), qualifying pair cores, any C.
-- [CP1088](Checkpoints/1088/ARCHIVE.txt), [CP1090](Checkpoints/1090/ARCHIVE.txt), [CP1093](Checkpoints/1093/ARCHIVE.txt), [CP1099](Checkpoints/1099/ARCHIVE.txt) ab3a659660963242625520e3f51585a38d181c97: **ALL perfect ordinary sorted 3<=A<=B<=C with AB/(A+B+C−2)>=1 and |C−(A+B−2)|<=4, all ranks** (CP1075 q<=3 and exact new even-d width4 local gates, including small singleton and head-only residues). Central C=A+B−2 also nonperfect complete CP1084. Other nonperfect offsets not inferred. Integer raw physical bounded seeds with independent reconstruction, no broad scan.
-- [CP1089](Checkpoints/1089/ARCHIVE.txt) 9cdc134ecaa29fbc384d6ab5b0d1e2f46be2261d: actual group tags >=m and inner distance3 code d, t=dm, δ0,+d and −d with G_in guard; inverse including arbitrarily many binary retained core factors, not allbinary original D2.
-- [CP1091](Checkpoints/1091/ARCHIVE.txt) 4f12908028bdc0da8fff519139765730f18406fb: **arithmetic only**, explicit nonnearperfect true upper-critical polynomial formats with room/D positive; geometry-candidate remains unaccepted, no rank closure.
-- [CP1092](Checkpoints/1092/ARCHIVE.txt) b8e669f19c729b47c5b8735bf02fee552d4f1d66 and [CP1101](Checkpoints/1101/ARCHIVE.txt) f4e124f97932333f98c41d6c12c4638b06fb4f89: actual common triple literal pooling and exact pair/triple residue group counts and finite q gates; lower true floor only; older PAPER upper not newly audited.
-- [CP1094](Checkpoints/1094/ARCHIVE.txt) da90f779cb0137f9e5b688cea723df0f92368517: V8 actual fixed six-factor (11,12,13,14,15,16) all ordinary ranks, critical 75865/75866, independently no-search 3135 reachable proof records and 28 typed fixtures. Not all min11.
-- [CP1095](Checkpoints/1095/ARCHIVE.txt), [CP1096](Checkpoints/1096/ARCHIVE.txt), **[CP1097](Checkpoints/1097/ARCHIVE.txt) e2a0cf8836808f75984c3937c4b7eddfed9c5060**, and [CP1098](Checkpoints/1098/ARCHIVE.txt) de6967683266aeab233c12fd0c24c3e75695437f: **Universal actual NormalFrame for ALL Segre cores with >=3 physical factors of arbitrary integer dimensions >=2.** Genuine base pair proofs, fixed small actual witnesses, variable (2,2,B) conic geometry, arbitrary-D actual factor extension via true linear sections and shifted-owner Schur. Full independent mathematical audit and additional exact rational rank replay of all 7 raw small bases (not modular only). Set P=product(core widths), G=sum(core widths−1), H=G+1, r=P−H. For **every order>=4, all ordinary ranks on floor(rG/H)<=C<=r**, regardless of order, minimum dimension or other widths; ANY C>=1 fixed mixed t+w=r only C-axis auxiliary rank min(PC,Cr+tG). Known unbalanced C>=r+1 separate. Balanced C below band and general mixed auxiliaries remain. No full AOP or Lean.
-- [CP1100](Checkpoints/1100/ARCHIVE.txt) 12c200b1b7138778f55797ec8c59258c1f1ca3e3: V8b actual generic CP1055 signed inverse rule via saved smaller actual marked children; fixed literal roots (4,6,7,87) and (4,6,7,120) all ordinary ranks, exact structural no-search 13 and 17 nodes, both signs, not arbitrary roots.
+```
+Archive: AOP-CP1169.zip
+Bytes: 9338
+SHA256: 0d688ea01e9e35c6dcd36c907fc4279dc1af47a6c233da723d03769a8b7d69ef
+Library: libfile_fde3_f-f388f9f13de881918ab9a4f3b5110591_d793ecd50af08191a0a41d7e23b43661
+Actual genuinely MIXED j=2 coefficient base every odd h>=3, t=h+2,M=t,N=2h,L=3h,d=6. True product deformation Fourier-folded moments and dual monotone ratio prove iso, no seeds. Via CP1168 exact extension all A>=h+2,B>=2h,L=kh,all u and stated perfect ordinary q=h family, all ranks. Root/peer PASS; not general j>=3/nonperfect/AOP.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1169.zip 9338 bytes blob 3b39dccc63d8f1a432d2f42dd5daa07a62799db6
+```
 
-6 real roles active at 19:50 JST (one earlier audit role failed, replacement independently PASS entire NormalFrame chain). Current research moves toward interior balanced regions and arbitrary mixed inputs, not further sequential fixed widths. 
+## CP1170
+[Archive manifest](Checkpoints/1170/ARCHIVE.txt) (Git blob b1c0d0b6844410786a2ab89d92d57d8ac89f5374).
 
+```
+Archive: AOP-CP1170.zip
+Bytes: 17577
+SHA256: 44d36e2bd21255385664f75196f1fd167b2ddf3866c482dfd709264e3db7bbc3
+Library: libfile_fde3_f-15a0ea0d54108191b840f8ab77cd4609_d793ecd50af08191a0a41d7e23b43661
+Three-factor literal residual REGISTRY at CP1156 baseline, exact elementary §1 r<=c/unbalanced and boundary upper, §2 width2/1 same-sign exact thresholds, §3 actual coordinate row/col transport; independent peer PASS these three only. Old normal-frame CP1087/1095 near-unbalanced addendum and root scope review, historical §§4+ references not new audit, later CP1162/1165 separately accepted. No completion percentage or global residual claim/Lean.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1170.zip 17577 bytes blob 3e2bfb42286941854846ce6bf6f54d430b2b1961
+```
 
-### Verified post-CP1101 delta through CP1120
+## CP1171
+[Archive manifest](Checkpoints/1171/ARCHIVE.txt) (Git blob 6211e0a3bd1c1eba3d528f49e486ade06b2d17b6).
 
-- [CP1102](Checkpoints/1102/ARCHIVE.txt) 25c638c55b286b6ed58adcaf2b311798bb74e429: all-residue actual group-tag+pair-separating inner code+external-block signed graph under exact code/E/G gates, no three-width≥T constraint, true inverse with retained binary cores.
-- [CP1103](Checkpoints/1103/ARCHIVE.txt) 739ba7704d608dddebed79ebbaf88ad2d47c9ddc: same-target actual triple shared b=1 block, exact small/idle groups and compact h<=e0 floor(E/T) finite lower criterion. Not upper.
-- [CP1104](Checkpoints/1104/ARCHIVE.txt), [CP1105](Checkpoints/1105/ARCHIVE.txt): actual odd doubled width4 and d1 Q1 exact local gates.
-- [CP1106](Checkpoints/1106/ARCHIVE.txt) de2341e23aa7dd99fb63148e903dbee9da34463d: at universal NormalFrame threshold t+w=P−G−1, all other aux types arbitrary if t>=C, or t<C and B=sum(d_i a_i)<=max(t,G(C−t)). Physical Gale restriction and shared normal slots, not arbitrary subspaces.
-- [CP1107](Checkpoints/1107/ARCHIVE.txt) dfd18965dc9b9dbda43f6fb140390dca798dc0e6: true both nonperfect adjacent widths4 odd neighbor with |4AB−TS|<=4; explicit both-sign ordinary infinite families every min>=6, no PAPER ceiling.
-- [CP1108](Checkpoints/1108/ARCHIVE.txt) 3d1f85bcf0eaf062eb7d8c1a7566a84c48f06273 and [CP1109](Checkpoints/1109/ARCHIVE.txt) f59e87614cd0f1cecc1afa3f46da7de56f7635d4: **actual rank adoption** comparable normalized room, previous arithmetic-only CP1091 upper now true physical dummy/mandatory clarification and independent proof; lower one actual prior portal, all fixed ell>=1,t>=2,kappa>=2, exact strict capacities. Both adjacent ordinary ranks. [CP1110](Checkpoints/1110/ARCHIVE.txt) 4c2012c581ad3ef701edc24ae9d0cd093dcc204a: multi-vertex lower actual SAME pure new point, t>=2; constructed four-factor all-rank rays with lower normalized room s/D limits dense in (0,1) across parameters (upper complementary same formats). This is a theorem on constructed shapes, not each prescribed shape or t1.
-- [CP1111](Checkpoints/1111/ARCHIVE.txt) e406bbdbab78da173826ae63012226765115a41c: actual StrongTwoFrame, all core>=3 except binary cube; even H=G+2 exact C-axis marked threshold n=P−H and stronger all-rank band floor(nG/H)..P−G−1. Two base rational exact 20+120 triple blocks. [CP1115](Checkpoints/1115/ARCHIVE.txt) 2f9eec71fd24a8b36c0392bdfd866a32ea66baf1 and [CP1120](Checkpoints/1120/ARCHIVE.txt) e860b5017c77d68e9a2adc4e6ff421ce8b48096a: **any core with >=4 factors, all parity, ALL ordinary ranks in floor((P−G−2)G/(G+2))<=C<=P−G−1**, exact marked only C-axis aux t+w=P−G−2 every C; actual odd PairReady two-donor poles and exceptional full-S quotient restored radial killed by q3 frame on same n−1 actual labels. No exceptional endpoint in that exact band. Odd H core exactly3 not closed by this result.
-- [CP1112](Checkpoints/1112/ARCHIVE.txt): actual empty-row all-type Hamming star lower plus exact conditions and pure-type block peeling; not blanket exact.
-- [CP1113](Checkpoints/1113/ARCHIVE.txt), [CP1116](Checkpoints/1116/ARCHIVE.txt), [CP1117](Checkpoints/1117/ARCHIVE.txt) 6bb64c582ad6dad58b640f4b355041fcc72147e2: **ALL prescribed perfect ordinary sorted minimum A>=18, ell=AB/S>=1 with reduced denominator4, all ranks**. Actual two-core duplicate bridging even/odd and small-singleton odd local gates, independent bounded physical residue kernels; prior q<=3 separately complete with ell>=1. Smaller A and other denominators not asserted here.
-- [CP1114](Checkpoints/1114/ARCHIVE.txt) 6b1d299a13cc52e2501148c5b06eaada8a2179cf: at normal-frame threshold ANY counts of ONE other actual auxiliary axis, all C, exact rounding via single physical crossing label and actual K_e restriction. Stronger ordinary signed/perfect inverse into deep balanced families with arbitrary retained dims/order, exact integer C and |δ|<=d; no arbitrary shape claim.
-- [CP1118](Checkpoints/1118/ARCHIVE.txt) 536f649092bd1f3587c48e6d08d73a2e898aba71: **actual independent upper** for positive odd half-density under exact finite gates. Fixed odd min>=7 and fixed q>=1 eventual noninteger-L0 parity, integer parity only listed residue. No previous PAPER ceiling consumed. Separate actual lower required.
-- **[CP1119](Checkpoints/1119/ARCHIVE.txt) eb579dc96e55e7abfe8a9dc3b4940b7aa9d2cf37**: uniform actual StrongQFrame for every core>=3 and integer 3<=q<=G; symbolic two disjoint actual tangent star base, arbitrary physical factor enlargement, all parity residues of strong subset span. If q|G then exact C-axis-only mixed at n=t+w=P−G−q, every C, and ALL ordinary ranks at the isolated width C*=floor(nG/(G+q)). In particular q=G gives C*=floor((P−2G)/2) for every core>=3, no finite scans. For q∤G intermediate mixed GPA rank not inferred, safe group regimes only. **Not a continuum assertion** between divisor endpoints. Actual mathematics independently audited; no Lean.
+```
+Archive: AOP-CP1171.zip
+Bytes: 7312
+SHA256: c12277c77331e74aaae5dffafe5eb13b64e6376f66cb8f77449b7619963895e7
+Library: libfile_fde3_f-5534f659e6708191b38aaa849cd78336_d793ecd50af08191a0a41d7e23b43661
+Actual mixed j=3 perfect coefficient base all EVEN h>=4, physical product derivative Fourier-folded reduction and true strict convex weighted second moment dual proves full (no seeds). CP1168 extension exact A>=h+3,B>=2h−1,L=kh and explicit perfect ordinary roots reduced h/gcd(h,3), all ranks. Root/peer PASS, not arbitrary j/h parity or nonperfect AOP.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1171.zip 7312 bytes blob 95be250a413703f2f05b2057d1594d7aa923fe4b
+```
 
-The previous "arbitrary factor/minimum" goal now genuinely reached in multiple explicit ranges, but the interior balanced region and general mixed residue profile proofs still open. All-rank exceptions/globally AOP conjecture classification not resolved. Six roles actually active at 20:05 JST. 
+## CP1172
+[Archive manifest](Checkpoints/1172/ARCHIVE.txt) (Git blob 7a52f198669b04470e276d274a8d3dea5db4c9c6).
 
-### Verified CP1121–1140 (20:39 JST)
+```
+Archive: AOP-CP1172.zip
+Bytes: 9588
+SHA256: 12f0d83c1e257810698e27a8991e93a7ac4f688ffe0aa4b4a612dc3266842634
+Library: libfile_fde3_f-671905b0781081918a3ba07815240b2e_d793ecd50af08191a0a41d7e23b43661
+Two broad actual four-factor perfect row-block families: A t2/3, odd H>=1,J>=4H+1, C=2J+H,T=(4J−H+3)/2,L2,L3>=J−H+1; H1 gives ALL J>=5 near-equal (2J,2J,2J+2,2J+1). B t3/4,H>=1,J>=3H+1,J+H odd,C=3J+H,T=(3J−H+3)/2, positive splits. Exact shared movement row/pair rank opens and actual old 28 minors, all ordinary ranks, comparable proportional splits. Root/peer PASS, not arbitrary nonperfect/AOP/Lean.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1172.zip 9588 bytes blob 323dfa2930c99cb1b587f5f2da1763bee9a70167
+```
 
-- [CP1121](Checkpoints/1121/ARCHIVE.txt): literal pure-covector threshold gate, superseded in scope by CP1123.
-- [CP1122](Checkpoints/1122/ARCHIVE.txt) `4dd8682584a42a026c7c3d643273122c1cc6aa05`: actual upper for fixed odd minimum >=7 and fixed q>=1 sufficiently large width, both parities; lower separate.
-- [CP1123](Checkpoints/1123/ARCHIVE.txt) `bb5027366769e3fa27a284b352dc7b61cc2fe6e3`: ALL actual marked profiles at exact t+w=P-G-1 for core >=3 and arbitrary core-axis auxiliary counts, any C, exact rank. Empty heavy circuit/one real crossing; no other threshold claim.
-- [CP1124](Checkpoints/1124/ARCHIVE.txt) `6b59de8b750acbd1d78ae3e0b404f66bbac8485a`: multiaxis perfect inverse and uneven-grid same-sign criterion; mixed signs lower only.
-- [CP1125](Checkpoints/1125/ARCHIVE.txt) `677624f4ed8bc0e48051a2299868d4f304e6b6b3`: actual nondivisible-q multi-residual and continuous ordinary band floor((P-G-Q)G/(G+Q))..P-G-1 with >=4 core factors, one width D>=Q^2+2Q-1, rest tau>=Q>=3. C-axis aux only.
-- [CP1126](Checkpoints/1126/ARCHIVE.txt) `c61a9f250cc9e6edc61fc10b77397b850f7f86f0`: structural SPD equal-grid integer-roster obstruction, NOT a tensor defect.
-- [CP1127](Checkpoints/1127/ARCHIVE.txt) `216edcfa67b89a3b22ecd50346e182ac849c3271`: all sorted perfect 3-factor A>=3, ell>=1, reduced denominator q<=4, every rank exact. Six remaining small-min infinite families, 8 exact physical GF1009 kernels and audited arithmetic/reconstruction.
-- [CP1128](Checkpoints/1128/ARCHIVE.txt) `08528a17e626431924b9c2cce32cbd423c59e757`: arbitrary h, independent owner t<=min cores, unconditional h|t; nondivisible bounded literal reduction only.
-- [CP1129](Checkpoints/1129/ARCHIVE.txt) `2154a27b76a838b583a79186058fcda3d548b8b9`: V2 corrected actual simultaneous multifactor enlargement. Continuous band as CP1125 with Q=3 k>=6 G>=14, or Q>=4 k>=max(6,Q) G>=Q^2+Q-1; no large individual width. V1 immutable but stronger corollary only V2.
-- [CP1130](Checkpoints/1130/ARCHIVE.txt) `84fbf9a0842172135e10346d325ca4418b11279e`: conditional global common-reserve physical boundary platform; not rank alone.
-- [CP1131](Checkpoints/1131/ARCHIVE.txt) `b83ddbd463729c29c1822e33ba5e3836e5f502e0`: actual same mixed Fourier-shell label under exact guards, appropriate lower or upper or perfect, shared X Pluecker independence and true terminal correction.
-- [CP1132](Checkpoints/1132/ARCHIVE.txt) `3cbce61acab0d6c537b1f095b7f98ae1149b8e3b`: arbitrary h>=4, t<=min cores, large quotient floor(t/h)>=4h+10, h|L and even/free-block parity gate; perfect unbounded reduced denominator families.
-- [CP1133](Checkpoints/1133/ARCHIVE.txt) `51b383a3836270b3545734747d631b691eb8eb47`: real target-order refinement, variable-gap perfect family every fixed odd a>=7, q=2j unbounded, j multiple 2P sufficiently large. Low f positive chart forces q<=3.
-- [CP1134](Checkpoints/1134/ARCHIVE.txt) `bd457d9a8dce015b13ac9319ee939f2867817e36`: unequal-grid physical X/O derivative full-fiber and Sylvester bound, diagnostic actual upper 23 of (4,5,2,10) only, no lower22.
-- [CP1135](Checkpoints/1135/ARCHIVE.txt) `4e18c6b4e1bf3590c4e244638393c7ae26246f80`: removes parity/free-block gate for arbitrary h>=5 with CP1132 other independent-owner/large quotient guards; real two-cell half quotas and common pure UFD interpolation.
-- [CP1136](Checkpoints/1136/ARCHIVE.txt) `9e5d67b6b28609caab7123c31c4ef10004ab037f`: literal s=1,m=1 nondivisible q exact radial threshold and floor with old a0>=q,n0>=H0,P_M>=H0+1 and >=3 factors. No s>1.
-- [CP1137](Checkpoints/1137/ARCHIVE.txt) `d78599951d736685500e7e3f343ed534078b225d`: k>=4 balanced core max g<=floor(G/2), m<=min actual widths, any c, D>=G, exact finite Gale group min(mG,cD) via true pure-radial quotient buckets. Same-sign no-other-aux groups exact.
-- [CP1138](Checkpoints/1138/ARCHIVE.txt) `ea27363b5c1c55290b3d2699a27b9ab4ac26732b`: reduced D/G=m/c and A>=2m-1 entire radial row, adjacent affordable D0,D1 exact all ordinary ranks across continuous C interval. Explicit cofinal comparable-core and unbounded aspect p family.
-- [CP1139](Checkpoints/1139/ARCHIVE.txt) `146141790a67cea62b9219762fc1c66f0a833589`: target-only physical stripe typed local normalized platform, base M_leaf=0 on same restricted product, obstruction preserved and exact clarification. Not final all-room rank.
-- **[CP1140](Checkpoints/1140/ARCHIVE.txt) `5141419ec65493eac61eb59b52785d44d553494b`**: odd a>=7, P=a-2, q>=4, c=b+P+q, u=P+q, b>=16u(u+a), 2b>=(a+2)(aq+4). Both true adjacent critical ranks, hence all ordinary ranks, without perfect or signed-room margin guard. Genuine variable q, e.g. order sqrt(b) for fixed a. Original source and correct explicit aggregate dependency clarification are preserved. Exclusions finite only for fixed a,q; infinite as q varies. Independent math PASS, no Lean.
+## CP1173
+[Archive manifest](Checkpoints/1173/ARCHIVE.txt) (Git blob 5b186db4f8cb61e4e79a320f0103241930ae652e).
 
-All checkpoint archive blobs and exact Git/Library readbacks verified. The current mathematical results are partial sufficient regions, not a complete classification, not an external novelty assertion. Six roles actually running at 20:35 JST. Current research: arbitrary h middle/both-side owners, variable-q outside envelope, nondivisible residual shared rows, arbitrary marked mixed axes, code center cap and actual relay final consumer. Candidate sources require audit before inclusion.
+```
+Archive: AOP-CP1173.zip
+Bytes: 15708
+SHA256: 48d5d4249c5d349cd7371ce77b6cacc519f2636c8d73af0803b7cf1056259dac
+Library: libfile_fde3_f-6deaaf46cfcc819195268955accb3124_d793ecd50af08191a0a41d7e23b43661
+Actual q=G−3 mixed mod1 k>=7 M>=q+3 (d>=1), mod2 k>=8 M>=q+4 (d>=2), exact all-C marked rank on actual last-axis auxiliaries, ordinary consecutive critical interval. Root/peer PASS. Not arbitrary AOP or Lean.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1173.zip 15708 bytes blob b671f6bd475afe92de907112362adfe3bd074faa
+```
 
-### Verified CP1141–1160 (21:03 JST)
+## CP1174
+[Archive manifest](Checkpoints/1174/ARCHIVE.txt) (Git blob 930c591213570b62b4477c5ed130dfffe3d6f07f).
 
-- [CP1141](Checkpoints/1141/ARCHIVE.txt) `bbe456983c17cf5ae5c82d7b4335d66233b0a136`: actual arbitrary-h matched middle even parity with literal double owner rows and explicit partner Hall guard, perfect family t>A.
-- [CP1142](Checkpoints/1142/ARCHIVE.txt) `6d61ab3082cca0413272bf80fc7ed304210f6e46`: matched middle odd parity with actual special coupling and partner-safe Hall; zero-half correction mandatory.
-- [CP1143](Checkpoints/1143/ARCHIVE.txt) `1cf2342a19def6fa544cc228ac6a62de3c23e990`: shared-leftover nondivisible q actual second-jet/Hall, any b>=0, single/multi-axis under old a0>=sq+1 and partial capacity, old enlarged widths<=q−1; C-axis only.
-- [CP1144](Checkpoints/1144/ARCHIVE.txt) `ec86727b92e35136e70c064390f64c1f21e03d3d`: true one-core multiple-owner rows (p<=h−1) block matching even/odd explicit scopes, perfect arbitrary h family t>2A.
-- [CP1145](Checkpoints/1145/ARCHIVE.txt) `79e8a04a43f244ff1a5d1e0a78c38e696c42f58d`: saturated short-chain moment UPPER only, actual Q-failure and redundancy margin; no lower.
-- [CP1146](Checkpoints/1146/ARCHIVE.txt) `9b998e7c4f9ef5075be4a698591eb3caae68a7f0`: actual all-aux-type bucket gate, labeled literal owner/axis certificate; perfect marked family D=G+d, no arbitrary marked profiles.
-- [CP1147](Checkpoints/1147/ARCHIVE.txt) `9fc22eba9cce9112cf881003d0d8cb039e6e41df`: actual BOTH-core grid class block even quota gate, perfect arbitrary denominator family h>=127 coprime6 with t>2A AND t>2B.
-- [CP1148](Checkpoints/1148/ARCHIVE.txt) `e21b7dad40245cd5f7b58bad9f07dbb2774dc1e4`: cyclic ternary and binary code-centered actual finite Gale blocks beyond min-width cap, explicit code existence and exact arithmetic; not parent proof until actual group partition.
-- **[CP1149](Checkpoints/1149/ARCHIVE.txt) `2fb2dbea4ed8f97dfc9c898bac0d4feca0a52cb2`**: literal finite old CP0445/0452/0454 actual both-sign dispatcher; odd a>=7,q=c−b−(a−2)>=8, strict positive K>Af,E>0, shape-only 2b>=(a+2)(aq+4) both signs exact all ranks. LINEAR variable q. Old proof and audit blob readbacks exact, no recomputation.
-- [CP1150](Checkpoints/1150/ARCHIVE.txt) `e7cfe583d3a75345f10952b587f41f0e637b05a3`: deterministic binary linear code with true odd/even and arbitrary residue c, all-binary retained core k=q(q+1), q>=1024, p range, adjacent radial rows give actual continuous last-width all-rank ordinary family, not general C2.
-- **[CP1151](Checkpoints/1151/ARCHIVE.txt) `800a8af7160897c2a14449ce9df08ef12151e135`**: corrected fixed-parameter exact all-room actual physical packet integration, both true adjacent ranks in precise extraction/common strict capacity. Mandatory immutable tail gate c0*>=W+C, q0>=C both tuples; original unamended gate insufficient. All 10 new dependency source texts + conditional corrections and peer/root audits preserved. No arbitrary formats/growing κ.
-- [CP1152](Checkpoints/1152/ARCHIVE.txt) `29b59edf167fd179a7d3eb341019f2d08f0e95a9`: odd a>=7,q1..7,b>=32a² true BOTH criticals, all ranks, no f>=2P restriction. Actual balanced cyclic target ordering, terminal literal and exact κ1.
-- [CP1153](Checkpoints/1153/ARCHIVE.txt) `1b52e27786fc6e1e7520bce34ccdb084858e6966`: any core>=4 q=G−1 actual paired rest-motion cross relation rank, n=P−2G+1 all C-axis-only; restored floor, adjacent qG band.
-- [CP1154](Checkpoints/1154/ARCHIVE.txt) `764c5b6fe51b2fdc5251e6bf0fdc434d8bb1ae91`: exact old CP0455 t>=P raw I/II literal actual half chart guards, q>=6 II threshold automatic inside gates, q7 strict III enhancement. No blanket all shapes.
-- [CP1155](Checkpoints/1155/ARCHIVE.txt) `79c27a36ae12c29d087bed8f6d0ba534732b15c5`: actual q=G−2 both parities all core>=4 with genuine two-extra bridge, n=P−2G+2 exact all C; true adjacent band via previous qG−1.
-- [CP1156](Checkpoints/1156/ARCHIVE.txt) `3b1f286ae5da1cf52044c78b3a350b38570fb92e`: corrected shape corridor odd a>=7,q>=8,b>=32a²,(50a−21)q<=42b BOTH literal signs, and exact orientation-aware general n,A raw-predicate. Mandatory Delta typo correction true abc−r(b+c+P), revised peer audit.
-- [CP1157](Checkpoints/1157/ARCHIVE.txt) `09a54f28d30b903d05ba7429abd77eb1f9d72487`: genuine projective frame t=h+1=M=N, all h>=2, all u; actual product Vandermonde partial fractions/formal determinant. Earlier reciprocal proof preserved. Superseded strips scope by CP1159.
-- **[CP1158](Checkpoints/1158/ARCHIVE.txt) `c4c418299931966673b145aa8c517f4ef4e7e508`**: actual deep comparable four-factor perfect nonuniform Latin high roster (2J,2L2,2L3,4J+1), J>=4,L2+L3=J+1, shared true p C-arm partial O fan and exact physical parity quotient. All ranks via finite Schur. No general comparable/nonperfect.
-- **[CP1159](Checkpoints/1159/ARCHIVE.txt) `6ad94bea90b92c01f3d2b8551f1567dea178fadb`**: COMPLETE marked projective frame t=h+1 for EVERY h>=2,M,N>=h+1, arbitrary first-axis radial u, no strip/divisibility restriction. True product-polynomial extension and adjacent scalar ranks, broad perfect ordinary consumers. Not arbitrary t or auxiliary axes.
-- [CP1160](Checkpoints/1160/ARCHIVE.txt) `f91cdf7815101a1ac9730942634aca8ad7c059b0`: actual q=G−3>=3 three-residual paired 5-radial compound, one-extra rank3m for m<=floor(q/3); ONLY 3|q all-C exact marked and adjacent ordinary band. Other q residues not claimed; invalid naive bridge dropped.
+```
+Archive: AOP-CP1174.zip
+Bytes: 9082
+SHA256: 09ccdd66a67ca700edb190558a2eccfa7add27d8765c9f2dce22e94c694ae0bc
+Library: libfile_fde3_f-9a721404cd8481919846c130376b0f03_d793ecd50af08191a0a41d7e23b43661
+All Gale dimensions j>=1, h>j, h>=2j−2, h>=2, h+j odd genuine mixed perfect base via total nonnegative matrices, Wronskians and actual Fourier reduction; all-u marked, perfect ordinary all ranks when exact C gate, CP1168 h-sized extension. Root/peer PASS. Not even total or unrestricted AOP or Lean.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1174.zip 9082 bytes blob 8d674999e54d8a695d9db66d1904d0590c56a827
+```
 
-Each receipt is exact Git/Library readback with SHA manifests. Independent mathematical PASS at stated scopes, no Lean. Latest six-role actual check 20:50 JST. Significant remaining directions: finite old-proof chart predicates beyond current corridor; small quotient t=h+j and larger population true multi-frame; exact all residues near q~G; genuine low fixed order comparable nonperfect and uneven transfer; full arbitrary marked other-axis profiles. Candidate drafts require actual review.  
+## CP1175
+[Archive manifest](Checkpoints/1175/ARCHIVE.txt) (Git blob 0485bdfa48dce2487a3cff772b956637d0b70cca).
 
-### Genuine open obligations
+```
+Archive: AOP-CP1175.zip
+Bytes: 14485
+SHA256: bd8d69387bb7d4b612899154f4d8b77479a2be57ecd80ecd0fc57dcbaecf5826
+Library: libfile_fde3_f-9c190b817a40819193ffd3e5d71130c0_d793ecd50af08191a0a41d7e23b43661
+Every actual core k>=5 with arbitrary widths >=2, q=G−3 all-residue fixed n=P−2G+3 all-C marked expected rank for ordinary/C-axis-only auxiliary, ordinary upper adjacent complete interval. k6 automatic capacity and selective mod2 d>=1, k5 actual D-fiber rematching; binary k5 via accepted q2. Root/peer PASS. Core4 mixed and whole-AOP/Lean not claimed.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1175.zip 14485 bytes blob 0485e886a2fdf69ff65c9c3097714a107a25de1b
+```
 
-Both adjacent ordinary critical ranks for arbitrary prescribed dimensions outside exact known/accepted families; exact marked profiles not covered by proved leaves; tied physical mixed-transfer image/kernel rank under actual shared owners, general structural sufficient or exhaustive proof; independent mathematical integration and subsequent Lean formalization only if requested. No completion percentage or reliable ETA. Pending drafts are not accepted checkpoints.
+## CP1176
+[Archive manifest](Checkpoints/1176/ARCHIVE.txt) (Git blob 8bb3ffefe1568b5328b6364c70ef01bf1ea8c8d1).
 
-### Restore
+```
+Archive: AOP-CP1176.zip
+Bytes: 17577
+SHA256: 83aa5dbea7a9707ca880269d8f101102550fab41b3de627874211018283784d5
+Library: libfile_fde3_f-0c6c08e4ba34819187b31c84f6e411d7_d793ecd50af08191a0a41d7e23b43661
+Actual near-balanced order4 and arbitrary-order local E rank on exact typed finite masks and capacity gates, partial cells and unfused selected-A noncoordinate owner+aux partition. Root/peer PASS, no whole packet/C0/AOP/Lean assertion.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1176.zip 17577 bytes blob 54e1ec2f1835708224bcfffab4100db4abfa3164
+```
 
-Read manifests at immutable commits. Fetch original archive or ordered parts, concatenate and verify SHA256 and byte length. Retrieve named Library raw packages where indicated, verify locked version/member hashes, unpack into a distinct directory and check included SHA256SUMS. Reuse accepted proofs and same raw witnesses, avoid rerunning verified scans. Retain old manifests and branch history. Continue latest valid checkpoint only. All publicly stored research records omit credentials.
+## CP1177
+[Archive manifest](Checkpoints/1177/ARCHIVE.txt) (Git blob fab653daa5fda8dd0aedf552fffe3af4034e3e75).
+
+```
+Archive: AOP-CP1177.zip
+Bytes: 21893
+SHA256: aced96b77aaa662fb7f708f71898b5e95a88db21e2f50f5e292a27d3df442377
+Library: libfile_fde3_f-b3bf653678108191a70d089165a933d6_d793ecd50af08191a0a41d7e23b43661
+Matrix core A,B>=4 true StrongTwoFrame and odd PairReady q2 via actual graph pole and two-pole UFD, exact rational RAW44/45 reconstruction; fixed n=AB−A−B all C and C-axis-only auxiliaries, near-unbalanced ordinary interval with explicit odd deletion exception. Root/peer PASS. q3 restoration separate, not unrestricted AOP/Lean.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1177.zip 21893 bytes blob 44b698b1a0acb79ce1da45ad548e8aeeb6beca87
+```
+
+## CP1178
+[Archive manifest](Checkpoints/1178/ARCHIVE.txt) (Git blob efb62dde3bc6c558d49d146b3826d86f0ac95b11).
+
+```
+Archive: AOP-CP1178.zip
+Bytes: 7972
+SHA256: e2460bf094488d7ca2afe5c6e082adabd9464dd705843bcaf0594d53ff9a502e
+Library: libfile_fde3_f-c604113aa0448191b43859b085fbb7c7_d793ecd50af08191a0a41d7e23b43661
+Actual arbitrary nonperfect free strip vector Gale extension from actual perfect base, maximal jet rank by balanced Fourier/binomial minors, exact adjacent/all-u; CP1174 all-j odd total now any M>=h+j,N>=2h−j+2 with no L divisibility. Root/peer PASS. Not even total, unrestricted ordinary formats, AOP, or Lean.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1178.zip 7972 bytes blob 5de72985134926d184106b04e5500fac480f9e2c
+```
+
+## CP1179
+[Archive manifest](Checkpoints/1179/ARCHIVE.txt) (Git blob 37b42a3005786d4f97e18cdb8bcb1bc8b10aab2d).
+
+```
+Archive: AOP-CP1179.zip
+Bytes: 11212
+SHA256: 412659e62d4721a62a59c5e477a8f4639626759d43f9f7abdee9f032d4dfe3db
+Library: libfile_fde3_f-132702e2843c8191be92a3f8966d76d8_d793ecd50af08191a0a41d7e23b43661
+Matrix all A,B>=4 strong q3 frame and exact actual restored-radial odd q2 floor repair, independent exact RAW44 first7 reconstruction; every ordinary rank on explicit near-unbalanced C0..(A−1)(B−1) interval without previous odd exception. Separate q3 marked divisible and safe groups only. Root/peer PASS. Not all AOP/Lean.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1179.zip 11212 bytes blob 505b5715aac59732fd577ddbda911ee689f69a61
+```
+
+## CP1180
+[Archive manifest](Checkpoints/1180/ARCHIVE.txt) (Git blob bc1eef34d34a6ada16b4f61a3714568c649d74dd).
+
+```
+Archive: AOP-CP1180.zip
+Bytes: 6017
+SHA256: 4bf180aa0efcad8017aff01d576fd7459beba115d2454799573e1964ec616ae3
+Library: libfile_fde3_f-fc43f31ac4508191b8eac0d75b37ebe0_d793ecd50af08191a0a41d7e23b43661
+All a=4b+3 wide-slab actual perfect 4factor families, d=3(a−1)/2,J−1=dL,L>=2,L2+L3=J+1 positive, physical donor and narrow pair control, complete fiber Schur. All ordinary ranks at these exact forms, comparability iff proportional splits. Root/peer PASS. Not arbitrary nonperfect/AOP/Lean.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1180.zip 6017 bytes blob f5dad6b10a77dc324c600beca9579010405b0501
+```
