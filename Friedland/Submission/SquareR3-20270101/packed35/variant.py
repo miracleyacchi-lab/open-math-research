@@ -7,7 +7,7 @@ for k in sys.argv[1:]:
  s=f.read_text()
  i=s.index('def weightedRows (')
  j=s.index('end ResearchVerification',i)
- t=s[i:j].replace('targetBits ','adjusted ').replace('(h:q*a<2^20) (hm:', '(hLimit:u≤1250) (h:q*a<2^20) (hm:').replace('(target_small u _) (target_small u _)','(adjusted_small u _) (adjusted_small u _)').replace('rw [target_value,target_value,multiplier_correct h] at e\n  exact e','rw [lane_value _ _ hLimit,lane_value _ _ hLimit,multiplier_correct h] at e\n  simp only [restricted,rectangle,mat,entry,ZMod.natCast_mod]\n  exact e')
+ t=s[i:j].replace('targetBits ','adjusted ').replace('(h:q*a<2^20) (hm:', '(hLimit:u≤1250) (h:q*a<2^20) (hm:').replace('(target_small u _) (target_small u _)','(adjusted_small u _) (adjusted_small u _)').replace('rw [target_value,target_value,multiplier_correct h] at e\n  exact e','rw [lane_value _ _ hLimit,lane_value _ _ hLimit,multiplier_correct h] at e\n  simp only [restricted,rectangle,mat,_root_.Friedland.Word.Numeric.entry,ZMod.natCast_mod]\n  exact e')
  assert 'lane_value' in t and 'hLimit:u' in t
  s=s[:i]+fan+'\n'+t+s[j:]
  i=s.index('def weightRangeRow ')
