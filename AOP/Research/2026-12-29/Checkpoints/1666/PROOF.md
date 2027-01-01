@@ -1,0 +1,52 @@
+# Symbolic bootstrap for smaller upper-half remainders (min4)
+
+2027-01-02 JST. Mathematical candidate, independent review required. No new finite-field rank computations. This is a distinct extension of the accepted two-word split section construction 8d63ce4f7e979d1e6d0dde8493c253b9dc37afb535961417b6f8c66da8b41a85. It first adds many physical pairs simultaneously; the resulting primitive perfect packet has bounded size independent of the remainder. That removes the large lower bound on that remainder for sufficiently large physical dimensions.
+
+## 1. Exact statement
+
+Take actual dimensions (4,B,A), A>=B and h>=2 integer. Put b_h=2h+1, G=A+B+1, P=4AB. Assume integer r satisfies all of
+- r≡G mod 2;
+- 3h+4<=r<=2B-4b_h-7;
+- A>=3r.
+
+Set H=(b_h G+r)/2 and n=P-H. Then the actual four-factor marked format with any external last dimension C>=1, t ordinary points and n-t pure auxiliary labels in the C-axis direction (0<=t<=n), has rank min(PC,Cn+tG). This proves the upper-half band down to r=3h+4 (with matching parity), in the given dimensional range. It makes no claim for r<3h+4, nor for every remaining aspect.
+
+## 2. Small integer-ratio physical base and first growth
+
+Choose B0 in {2h+1,2h+2} matching B parity and set A0=r-B0-1. Thus A0>=h+1, B0>=2h+1, A0 parity matches A. The actual core (4,B0,A0) has G0=r. H0=(h+1)r, n0=4A0B0-H0.
+
+Use exactly the ordinary integer-ratio base argument from the accepted upper-half source §2: any selected h+1 actual core tangents independent by distinct coordinate owner pairs in A0 and B0, pairwise nonparallel first-factor lines, and actual cross-cell span. Fill remaining n0-(h+1) radial labels with independent genuine pure products modulo those tangent spaces. Symmetry over every selected h+1 labels gives each such union a nonempty common rank-open; grouping the actual external C coordinate directions gives true marked rank min(P0 C,Cn0+tG0) for every C,t. The base population guard n0>=H0+b_h follows from
+4A0B0-2(h+1)(A0+B0+1)>=2(h+1)(h-1)>=2h+1
+for h>=2. Indeed the left side increases in either variable on A0>=h+1, B0>=2h+1 and evaluates to 2(h+1)(h-1) at their lower bounds.
+
+Append r separate blocks of TWO physical A-axis words at once, leaving B0 fixed. With one block quotient dimension b_h, the new core parameters are
+A1=A0+2r=3r-B0-1, G1=3r, H1=(3h+2)r, n1=P1-H1.
+In particular gcd(G1,H1)=r*gcd(3,3h+2)=r, so primitive direct packet has c0=3 actual external coordinates, t0=3h+2 ordinary labels. Its lower partial packets have t<=t0 and c=ceil(3t/(3h+2)); its upper partial packets c<3 and t=ceil((3h+2)c/3). For all full or partial packets used, 2t-b_h c<=2, and in the mixed case it is a positive integer. This follows from the same ceiling inequalities as accepted §5 with r/d=1. Base n0>=H0+b_h>=3h+2 provides enough old central labels for each intrinsic packet. We do NOT require n0>=H1.
+
+## 3. First-growth actual physical pair chart, no large B0 projection array gate
+
+Use a simpler entire-block section only at this first growth. For one pair let Y=(4,B0,2), with the two actual last words v1,v2. Choose, in each word, e_j actual pure matrix anchors a_{j,u} tensor v_j (e_j=0 or1 below) and free genuine old A0-factor marks z_{j,u}^old. Let e=e1+e2. Select b_h forms F_l on the entire Y block vanishing on anchors, with e additional forms psi_{j,u} evaluating the identity on the anchors (no restriction of psi support to an artificial independent tensor factor). Thus F and psi jointly independent, and ker(F,psi) has dimension 8B0-b_h-e.
+
+The actual pure section spans this common kernel on a nonempty open of the anchor/form parameter chart. Here codim b_h+e<=2h+3<=B0+2, whereas the projective Segre dimension is B0+3. A general section by b_h+e hyperplanes is positive-dimensional integral and spans its prescribed linear subspace, by the same generic linear section/Bertini and hyperplane exact-sequence argument already used in the accepted section proofs. To check that this open is genuinely nonempty on the anchor chart, choose F general on the entire block. Both word-slice restrictions then give general b_h-form sections on physical (4,B0), dimension B0+2, positive-dimensional since b_h<=B0. Choose actual anchors in their section, with independent block vectors (each nonzero and distinct words independent). Choose psi general and normalize by its invertible evaluation matrix at these anchors. Thus the good section open is nonempty, without extrapolating generic rank to a forced anchor locus.
+
+As in prior charts, add 8B0-b_h-e new pure radial basis products in this kernel and e pure products a_{j,u} tensor (v_j+epsilon z_{j,u}^old) in the true enlarged A axis. Their independence is triangular, including the old n0 radials. C-axis simple directions give the common quotient. An actual old ordinary point with matrix part p_i and old A/vector and external vector z_i has its two new arm columns, one per physical word v_j:
+new F component F(p_i tensor v_j), old spill -epsilon sum psi_{k,u}(p_i tensor v_j) [a_{k,u} tensor z_{k,u}^old].
+The spill need not be word-specific for non-target columns; we will normalize its target evaluations exactly. Old central tangent columns in the old core retain their old quotient coordinates. All columns and rates arise from the same physical marks.
+
+## 4. Simultaneous rank witnesses, including repeated external labels
+
+For a direct packet with t<=3h+2, c<=3, choose generic old central points. Their t matrix parts p_i, together with all e<=2 matrix anchors of ONE block, can be required independent in the matrix ambient dimension 4B0>=8h+4>3h+4. This is a nonempty pure-product rank-open: select distinct actual coordinate products, then intersect with the old fixed-n rank-open and every needed pure Rado rank-open in the unconstrained actual product charts. This same projection independence works separately for each of the r blocks, with all p_i shared. In the genuine block Y the vectors p_i tensor v_j, plus anchor vectors a_{j,u} tensor v_j, are consequently independent; separate actual word slices give a direct sum.
+
+It follows that F and psi values on these vectors can be prescribed freely for each block (subject to anchor normalization). In particular:
+- If no mixed transfer needed, assign at most two selected new arms per ordinary label to distinct F-coordinate indices, cyclic index order 1..b_h, selecting min(2t,c b_h) columns. Because b_h>=5, each coordinate has at most c (or exactly c when full) DISTINCT actual ordinary labels; a common generic z_i gives independent external vectors whenever at most c labels. This is the genuine new-block rank proof, not a fake separate z for each arm.
+- In the mixed case, the old actual rank is tG0<cH0, and its cokernel Q has dimension D_Q=cH0-tG0. In the old quotient W0 of dimension H0 the subspaces image(z_i tensor W0) in Q have Hall dimensions min(D_Q,|I|q0) by the accepted dual nonincreasing-ratio Rado lemma (same actual generic labels and old all-C oracle). Hence select independent actual old pure anchor images with per-label quota <=2r and total min(D_Q,r(2t-c b_h)). Each anchor is a genuine old matrix product times a genuine old A mark, paired with the actual external z_i of its assigned central label.
+- Assign these targeted arms in cyclic order first words of all r blocks then second words of all r blocks. Since excess L0=2t-c b_h<=2, each block has at most L0 targets and each word at most1. A label gets distinct actual arms. Associate each target with one anchor in that word. Independence of all block evaluation vectors established above permits F=0 on target arms and anchors, and psi evaluations at targets exactly their associated anchor unit. Unselected psi values arbitrary. Assign selected non-target arm F vectors by the same cyclic output-index order, taking c b_h such columns (possible because at most L0 targets per block). Thus their new F rows have full rank c b_h with tied external z_i. 
+- The base old/genuine Rado rank-open and matrix-projection independence intersect on the unrestricted pure parameter chart. Over it the F bundle through anchors and selected target vectors and psi affine normalization bundle are irreducible and the prescribed new-rank witness is nonempty. This is a literal compatible witness, not a genericity inference across different constrained loci. Take the old independent columns, new non-target pivots in each block, and target-only old spill Rado columns; their triangular minor supplies the exact full min(t(G0+2r),c(H0+r b_h)) rank. Releasing the target equations yields a nonempty rank-open on the unrestricted genuine anchor/form bundle; intersect with the good section open from §3. Genuine pure radial fillers in the section then realize the physical minor. If old rows are saturated or new columns independent, the earlier sign argument in the accepted §4 applies unchanged.
+
+This proves every intrinsic full or partial packet in the first-growth format. Every distinct packet uses its own witness to show a rank-open on the SAME unrestricted final n1-label actual product space. Intersect finitely many opens for the disjoint true C-coordinate groups, giving exact fixed-n1 all-C marked rank. No numerical orbit assumptions or field-size estimates used.
+
+## 5. Subsequent accepted split-block growth to target
+
+The split-block recipe in accepted §§3–6 now applies without change. Its sufficient retained width is L=ceil((r+1)/2)+2b_h+2. The upper guard r<=2B-4b_h-7 yields B>=L. Also A1=3r-B0-1>=3r-2h-3>=L (since r>=3h+4 and L<=r/2+4h+5). Enlarge B0 to B by two actual words at a time at fixed width A1, then enlarge A1 to A by two actual words at fixed width B. These increments exist by parity, A>=3r>A1, and B>=B0. On each unit block 2H-b_h G=r is invariant, H/G decreases to >b_h/2, and retained width meets accepted section capacities. The old n1>=H1+b_h follows from n0>=H0+b_h and n-H increase r(8B0-2b_h)>0; every additional unit block preserves it. Thus each subsequent packet has enough old central labels exactly as accepted §6. Final parameters are the claimed (P,G,H,n), and all ordinary/aux ranks as stated.
+
+The actual simultaneous first growth is the new mathematical content. It needs independent check of the unrestricted anchor chart, generic pure section spanning, same physical two-word evaluation arrays, common Rado anchor projection open, exact packet counts and all dimension/parity guards. This is not a claim that the full thin upper-half seam is already covered.
