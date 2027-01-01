@@ -1,0 +1,3 @@
+# Terminology and arithmetic clarification
+
+The two base ordinary labels per cell in PROOF.md §1 are literal **UNPROTECTED** paired last labels, unchanged/nonmoving, exactly as CP1192. Only the extra high donor carries a protected e1/e2 last label. The phrase "two base protected-unmodified labels" meant base labels protected from changes, not protected last rows. All actual color computations and X annihilation in the proof use the usual CP1192 unprotected base pairs and protected extra donor. Also high powers contain F−r=6a+5 h2 fibers (B=6a+4 is the number of third lines, not the number of h2 fibers); the singleton allocation in §2 explicitly uses 6a+5. No other proof change.
