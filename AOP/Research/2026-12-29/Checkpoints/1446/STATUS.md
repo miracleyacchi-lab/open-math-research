@@ -1,0 +1,3 @@
+Actual Hamming-grid physical outer split arbitrary factor count: independent root proof PASS. Any genuine additional outer widths in exact balanced matching gate; uniform perfect family and genuinely nonuniform binary hypercube perfect family all ordinary ranks; no arbitrary nonperfect mixed population proof.
+Actual small EVEN delta 1<=delta<=B/1000, both t/C parities, true literal wide min4 both signs. Independent peer PASS. Combined prior actual small odd delta and mandatory free filler clarification CP1445, all small delta; not all wide without remaining seam and guards.
+Candidate-only (not counted): denominator-free moderate nearcube nonperfect all residue extension 45fe... and extreme low/homogeneous seam eda... pending peer. Universal AOP OPEN, H3/Lean frozen.
