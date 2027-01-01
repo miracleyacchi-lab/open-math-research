@@ -1,0 +1,1 @@
+ACTUAL improved long min4 all-rank threshold B>=2^32,B<=A<=3B,A<=C<=5A−B. Independent math PASS for scale256 (with mandatory correction) and literal quadratic gate, combines prior actual small-room and CP1456 band; no new numerical rank or hidden phase restrictions. Universal AOP OPEN, H3/Lean frozen.
