@@ -1,0 +1,11 @@
+# Independent PASS: actual large odd-q marked base with no q<=a restriction
+
+Exact source 920b56f580ec74a4b4dfa05262cbd226f51660e53b649d2fe9cdc0e69d0242df. Actual a>=400,q odd>=a/2+100,D1..4 parity; prior CP1623 and accepted cyclic extra source. No rank runs.
+
+j=(4−2a) modq, G=q+2a+j−4 multiple q, r=(qa−D)/2 integral, u nonnegative integer via literal raw formula since q|G. Decrement <8(1/q+1/a)<1. G/q integer2..5 (G>q and G/q<2+2a/q<6), κ=D G/q, even a p=dG/q>=2,p<=10, odd a p<=7 and κ odd implies ≥3, actual source bounds. Literal low t=3a/2−d, J=X−2+d+j, X=q−a/2>=100. Small s,D reserves true; Dlarge>=a/2−13,Jlarge>=X−7. No physical local proof requires q<=a.
+
+Even κ total pairs P<dG/2<d(a+q)<=3a+2X. Regular capacity >=(a/16−3)(X−8); at X100 gap (11a/4)−476>0, slope >2. Same exact actual reserve patterns and all pair roles. Odd κ source triple capacity >=q−9>=k−2, row guards true. Dspec=3ceil((4B+3)/3) for B=ceil(k/L), L=Jlarge/3, <=6q/(X−7)+9=3a/(X−7)+15+42/(X−7)<=a/31+15.5. Dreg>=29a/62−28.5 positive, multiple3. True variable special region BL>=k, remaining >=3 each triple, prior physical 3/4/5 pack, no changed owner constraints. Regular capacity >=(29a/62−40)(X−8)/8 >9a/4+1.5X at X100 and larger by slope, covers P_reg<dG/2 with odd d<=1.5. Exact same 27 used small reserve patterns and true constrained common label/rank opens.
+
+Odd a,even κ,p1 only D1,G/q2. Matching source one repeated pair raw2 overlaps, b−a even. Two actual outside cols leave one scalar row each of distinct group from repeated pair, other a−1 even rows pair distinct groups; each reserved free hole pairs actual repeated cross via pure row-sum×col-sum with other crossed cells already filled and distinct split lines. Remaining even outside cols alternate leftovers and pair them, exact original radix count via raw holes. Genuine source full and K2 in actual fixed split product. This valid previous odd κ p1 hole repair simply no cyclic extra constraint. Thus odd-a p1 actual source now supplied.
+
+Therefore actual marked base theorem for all q>=a/2+100 (including q>a) and a>=400, independent of original short boundary sorting; true base for CP1660 transfer. No smaller a or other residual q cases claimed. No broad numerical search.
