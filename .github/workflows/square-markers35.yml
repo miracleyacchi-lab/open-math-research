@@ -1,8 +1,5 @@
-name: Square H2 source integration diagnostics
-on:
-  push:
-    branches: ['research/square-h2-r3-20270101']
-    paths: ['.github/workflows/square-markers35.yml']
+name: Square H2 manual source integration diagnostics
+on: workflow_dispatch
 permissions:
   contents: read
 jobs:
@@ -47,24 +44,11 @@ jobs:
           text=open(p).read()
           def mark(m):
               return m[1]+'\n#eval IO.eprintln "reached '+str(text.count(chr(10),0,m.start())+1)+' '+m[2]+'"\n'
-          text=re.sub(r'(?m)^(namespace ([a-zA-Z0-9_.]+))
-          timeout 780 lake env lean -j1 -DElab.async=false -DautoImplicit=false -DrelaxedAutoImplicit=false  Diag.lean >diag.log 2>&1
-          rc=$?
-          grep -E 'error|timeout' diag.log | cut -c1-200 | head -60
-          tail -c 500 diag.log
-          exit "$rc"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: diag-${{ matrix.group }}
-          path: |
-            diag.log
-            Diag.lean
-,mark,text)
+          text=re.sub(r'(?m)^(namespace ([a-zA-Z0-9_.]+))$',mark,text)
           open(p,'w').write(text)
           PY
           set +e
-          timeout 1000 lake env lean -j1 -DElab.async=false -DautoImplicit=false -DrelaxedAutoImplicit=false  Diag.lean >diag.log 2>&1
+          timeout 780 lake env lean -j1 -DElab.async=false -DautoImplicit=false -DrelaxedAutoImplicit=false  Diag.lean >diag.log 2>&1
           rc=$?
           grep -E 'error|timeout' diag.log | cut -c1-200 | head -60
           tail -c 500 diag.log
