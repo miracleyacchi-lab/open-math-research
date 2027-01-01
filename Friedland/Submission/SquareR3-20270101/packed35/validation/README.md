@@ -1,5 +1,5 @@
 # Square H2 — 35 recovered certificates
 
-26 / 35 proofs verified and pushed to [PR 296080](https://github.com/lefttosolve2/open-math-agents/pull/296080) at f381b0aa75f85fe60f7e932f8f4fc2e257fc1420. Only entries with a submission SHA have been sent. No merge claim. The five accepted reductions were added at 500853283013d7a3b636f7ef758a7ebd701e573e.
+28 / 35 proofs verified and pushed to [PR 296080](https://github.com/lefttosolve2/open-math-agents/pull/296080) at 4faf659ff2e4deb611ba40a1cb8cfc2552eb5f08. Only entries with a submission SHA have been sent. No merge claim. The five accepted reductions were added at 500853283013d7a3b636f7ef758a7ebd701e573e.
 
 Regenerate the proof inputs from the parent packed35 directory with python3 repair.py. The validator inputs have the byte lengths and SHA-256 hashes in map.json. files.json records the pre-repair transport files. For each accepted item, the checker verdict, job URL and submission commit are recorded.
