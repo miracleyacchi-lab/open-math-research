@@ -1,0 +1,5 @@
+# Independent mathematical audit (2027-01-01 JST)
+
+PASS (separate literature/geometry audit): right T_q+P0=W row-by-row, both P0 and W0 dimensions b+1, left radials fill quotient; left diagonal A and distinct off-diagonal slopes remove U completely. Star row Σ(2−d_i)β_i=0 gives exact central codim b−1. Relation v_j obeys t_i k_i=t_j(1+k_i) off diagonal and coefficient fixed in τ. Derivative ordinary squared differences and negative ε star term match. Q polynomial H_P has degree≤p, q roots, leading coeff S_P; if p=q and S_P≠0 the constant term implies ε=Π_Q t/Π_P t>1, contradicting 1/2. P⇒Q numerator degree q−2 (star row), p≥q−1 roots; q=1 immediate. First-order maximal minor criterion valid. Scope char 0, arbitrary b≥2, all r. Lower rank explicit witness also checked independently of Prop.4.9. Known AOP Prop4.7/4.9 treat gap 0/1, not a priority claim; small ranks may overlap existing results. No Lean acceptance or whole AOP closure.
+
+Parent replay: all 11 exact numeric rows and environment line match; original log prepends command header.
