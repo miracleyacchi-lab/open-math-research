@@ -1,267 +1,267 @@
-# AOP verified recovery index through CP1440 — 2027-01-02 02:50 JST
+# AOP verified recovery index through CP1460 — 2027-01-02 03:27 JST
 
-Universal AOP remains OPEN. Research-level mathematical proofs and independent internal audits, exact finite certificates, not Lean or official submission. H3 frozen/read-only.
+Universal AOP remains OPEN. Research-level mathematics and independent internal audits, not Lean or official submission. H3 frozen/read-only. Candidate snapshots explicitly not counted until later peer acceptance.
 
-Exact parent: 17e40f488528982035fd19dccf952fdf13bc069f
-Previous immutable index: Recovery-Index-1420.md blob 8b7e2052fd622016e587f7920e9d496b1fd9fa4c, exact readback at parent. Restore recursively. Each archive record below includes exact path (CP1437–1439 use CP prefix), SHA256, Library ID and exact byte count. Retrieve from exact parent, verify byte count/SHA256, extract in fresh directory and verify member manifest. Full offline total replay not claimed. Candidate-only results not accepted.
+Exact parent: 9c6d0fd7138128e3f001ce97047b1f7cf70d4b1e
+Previous immutable index Recovery-Index-1440.md blob b514316855cb2a989352aec0d67df18f77956677 exact readback at parent. Restore recursively from exact parent, each archive path, byte count, SHA256, Library ID next. Verify ZIP or ordered parts, extract in new directory, verify internal manifest. Full offline total replay not claimed.
 
-### CP1421
-Path: AOP/Research/2026-12-29/Checkpoints/1421/ARCHIVE.txt
-Archive record blob e598f3afc00786510d09fb553874f0b486f61642
+### CP1441
+Path: AOP/Research/2026-12-29/Checkpoints/1441/ARCHIVE.txt
+Archive record blob a6f1a9ba4c602abce1a3441fc703cbb34f4a0d69
 ```text
-Archive: AOP-CP1421.zip
-Bytes: 26846
-SHA256: 3d040808234cf2c9d52ef7c1b958433b7eb90ee8d94b1529e92a2fb998bed276
-Library: libfile_fde3_f-6fd07344daac8191ab2d7c226580e40b_d793ecd50af08191a0a41d7e23b43661
-Actual width4 marked high-pop LOWER rank-four prefix slack16/24, root+peer PASS guarded, no upper. Skew transport/middle nearcube/broad min5 exact CANDIDATE ONLY.
+Archive: AOP-CP1441.zip
+Bytes: 47849
+SHA256: c797c37b3c6e41a1d0fd018f22c8e31c58a968dc06abfaf55d2a12d85167f279
+Library: libfile_fde3_f-13cd732a02c0819186c6190d76da4802_d793ecd50af08191a0a41d7e23b43661
+Actual UNIVERSAL SPECIAL local packet all ratios m>=L,s>=L, row count within b, independent PASS; sparse master actual upper/lower, row-add endpoint and V2 dispatcher audited. No global AOP claim.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1421.zip 26846 bytes blob 8bbc47916eb0070fa165899fe825507e10ff5c49
+AOP-CP1441.zip 47849 bytes blob 9be228306cbe015093f26e7493ab0d605bf782af
 ```
 
-### CP1422
-Path: AOP/Research/2026-12-29/Checkpoints/1422/ARCHIVE.txt
-Archive record blob cbc1fa9f896dc16f3fa4e7fbb03721a037dcff70
+### CP1442
+Path: AOP/Research/2026-12-29/Checkpoints/1442/ARCHIVE.txt
+Archive record blob 96e468c4fa1e610e0a217f1b4c8c97e49afac09b
 ```text
-Archive: AOP-CP1422.zip
-Bytes: 11629
-SHA256: 2917b575dc45ae9c4f553e80e58ca4f8c490f06367a31b943fc53f01e5d11fb2
-Library: libfile_fde3_f-9325d2c90e5c8191ab024b1148bd7e2b_d793ecd50af08191a0a41d7e23b43661
-Actual all min>=5 broad complete short/long aspect 5<=k<=B,B>=10000,B<=A<=2B,A<=C<=1.5(A+B), all residues, independent PASS. Min2 threshold500 candidate-only.
+Archive: AOP-CP1442.zip
+Bytes: 46042
+SHA256: b15e495c7ddeb7b76b972f170a832679c7490c74df728a218da793f2e46d8df0
+Library: libfile_fde3_f-099e47d8c7d48191ab1886e9e2bdf4f4_d793ecd50af08191a0a41d7e23b43661
+Actual all small kappa [1,B/1000] both t/C parity in literal wide min4; independent PASS. Candidate-only balanced two-binary global, short unequal min4, nearcubic nonperfect middle and Rado separate exact snapshots.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1422.zip 11629 bytes blob 5f05e5646975d4172bd0994d5494f1b10508fe21
+AOP-CP1442.zip 46042 bytes blob e7e0484b75b94ada28132c86110423a8b6d120ff
 ```
 
-### CP1423
-Path: AOP/Research/2026-12-29/Checkpoints/1423/ARCHIVE.txt
-Archive record blob 4a3eae406eeb271d1f44a6bb1a95c18cd939b1f5
+### CP1443
+Path: AOP/Research/2026-12-29/Checkpoints/1443/ARCHIVE.txt
+Archive record blob 282ffdb25ad2346575b0d13d2eee5a63a74f47d1
 ```text
-Archive: AOP-CP1423.zip
-Bytes: 15383
-SHA256: 75a972a8edf7a7e097a53aba4bbd16aec3d24b81828ba9ec41d87ee64d01c7c2
-Library: libfile_fde3_f-140d492950b48191ae4c3bdaf41f999e_d793ecd50af08191a0a41d7e23b43661
-Actual structured skew finite transport and near-cubic arbitrary middle rational p/d in [1/3,2/3] perfect all-rank families, exact guarded sign dispatch + conditional ±1; root+peer PASS. Not universal ratio/shape.
+Archive: AOP-CP1443.zip
+Bytes: 4984
+SHA256: 643d079928d97cb8958f289d2051dd9d2cd18ae2ee9727362a00c4e26845bc80
+Library: libfile_fde3_f-32de7add6b5481918bdf6b68a09111f8_d793ecd50af08191a0a41d7e23b43661
+Actual every even critical in central rectangular (2,2,b,c), exact odd same-sign; strict mixed odd residual for first-order split. Independent PASS.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1423.zip 15383 bytes blob 4ad23f9332c574a793b076ad03dbdb46cf636ab6
+AOP-CP1443.zip 4984 bytes blob 9d1545b889457687fde6957166d177e16cf220f2
 ```
 
-### CP1424
-Path: AOP/Research/2026-12-29/Checkpoints/1424/ARCHIVE.txt
-Archive record blob 10b0d531ae92b83893e6c79123a0cf1ac1843a6b
+### CP1444
+Path: AOP/Research/2026-12-29/Checkpoints/1444/ARCHIVE.txt
+Archive record blob 655df161a45e7f79279070c96878952a9ee178bb
 ```text
-Archive: AOP-CP1424.zip
-Bytes: 17105
-SHA256: c774e3ccdadce92c24606da92e349a8c4db083c7f161cb5823e10136f3ea144b
-Library: libfile_fde3_f-5b9f599ec620819198f508203a0d020b_d793ecd50af08191a0a41d7e23b43661
-Actual repeated min2 all N>=500, exact separate quota scale root arithmetic and independent peer PASS. General lower residual graph and skew all-residue exact CANDIDATES ONLY.
+Archive: AOP-CP1444.zip
+Bytes: 40025
+SHA256: 3e8aa46cf1838a5c3f1583766df7ca0464fbde18932e9eaa40520053ab4d0d93
+Library: libfile_fde3_f-c9b0473de0e481918f86c49b87044bd1_d793ecd50af08191a0a41d7e23b43661
+Actual denominator-free nearcubic nonperfect middle both criticals under exact conditions; short unequal min4 phase; min2 repeated N13..50 fixed union67/76 nine literal residual endpoints; independent PASS.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1424.zip 17105 bytes blob f2798110e1f0f3c3a83ca20ce7e3f4b920174cbd
+AOP-CP1444.zip 40025 bytes blob dbc933685f5f6a4c18452b9c52681ca4e821e444
 ```
 
-### CP1425
-Path: AOP/Research/2026-12-29/Checkpoints/1425/ARCHIVE.txt
-Archive record blob 69ac6bb3f4c62d38f3190f60b5a1b04064d368c8
+### CP1445
+Path: AOP/Research/2026-12-29/Checkpoints/1445/ARCHIVE.txt
+Archive record blob 5a60312b66a9612ad11832f132f05bb6258bf280
 ```text
-Archive: AOP-CP1425.zip
-Bytes: 29303
-SHA256: 28df87fc7b7db2fa2200199a4de8aa134f5652db99570ff4c59d3aad809b6668
-Library: libfile_fde3_f-214cc0344fd88191bc4d69515eec9aea_d793ecd50af08191a0a41d7e23b43661
-Actual min2 wrong-sign upper and lower small residual physical full Hom with exact gates, two explicit nonperfect rays, independent PASS; actual dominant-width4 min4 long aspect all residues z>=60000 + earlier multiple3. No arbitrary whole-kernel Hom.
+Archive: AOP-CP1445.zip
+Bytes: 19295
+SHA256: 9f3deb94b9161ac971924517ba0905af63dea3dcc21b8befd15804cb77ea0980
+Library: libfile_fde3_f-c175743807508191aef2f3f5e9aee5be_d793ecd50af08191a0a41d7e23b43661
+Actual wide min4 odd small delta with mandatory chart clarification, arbitrary outer A balanced matching/divisible critical gate within exact core guards. Independent PASS, no universal AOP.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1425.zip 29303 bytes blob 801ea533186ad8e4e195321fa90afe1a6745bb71
+AOP-CP1445.zip 19295 bytes blob 2084c7d5d8bfe66b837d24bfc373bd3afcc05a36
 ```
 
-### CP1426
-Path: AOP/Research/2026-12-29/Checkpoints/1426/ARCHIVE.txt
-Archive record blob ec7eba826915bd05f285bf0fa01e2f3b270c140b
+### CP1446
+Path: AOP/Research/2026-12-29/Checkpoints/1446/ARCHIVE.txt
+Archive record blob 889e51dee5da53b72ccb4775617e34882bf93df6
 ```text
-Archive: AOP-CP1426.zip
-Bytes: 37899
-SHA256: bd40e5d6608d662e86e2e5167a492a55d178214c45f7a824b08da8a9f9098947
-Library: libfile_fde3_f-9a1359835c10819186e62114c375a306_d793ecd50af08191a0a41d7e23b43661
-Actual (2,N,N,N) every N>=65 all ordinary ranks via exact real capacity integer gate N3..499; root independent validator497/459 and peer PASS, last method failure64 upper not defect. No numerical tensor rank.
+Archive: AOP-CP1446.zip
+Bytes: 27143
+SHA256: c9b990420b3ab1c27f2d9ab40f3ba8c6f466f5d2a7202087949f016a2ffabb80
+Library: libfile_fde3_f-2e9051ee50048191bd3e99bec084e0a0_d793ecd50af08191a0a41d7e23b43661
+Actual arbitrary-factor Hamming-grid uniform+nonuniform perfect families, root audit PASS; all small even delta and prior odd all small delta, independent PASS. Candidate-only moderate and extreme low nearcube sources.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1426.zip 37899 bytes blob d65f7c3d567b3406203a59a1634b685340333020
+AOP-CP1446.zip 27143 bytes blob 55809c330316fee531d1b082b998dcf4ad886a9c
 ```
 
-### CP1427
-Path: AOP/Research/2026-12-29/Checkpoints/1427/ARCHIVE.txt
-Archive record blob 258f82e87009134a675705cd9d81da4424442ada
+### CP1447
+Path: AOP/Research/2026-12-29/Checkpoints/1447/ARCHIVE.txt
+Archive record blob 83e817a6f76f37398c7b6313854dc4f8b3674bac
 ```text
-Archive: AOP-CP1427.zip
-Bytes: 35097
-SHA256: 0e2a4b900f9867a6e4ef4f97f68fb3a907df70b622beac732922de386106eb3d
-Library: libfile_fde3_f-1528ab96f6048191b1390b583f222182_d793ecd50af08191a0a41d7e23b43661
-Actual common-rate nonowner reciprocal complementary numerator2 with exact guards and particular negative control obstruction peer PASS. Other sources/capacity experiment candidate-only STATUS.
+Archive: AOP-CP1447.zip
+Bytes: 26162
+SHA256: 7d71ba5def61dda0b65ff799f56e1c7999513d5905ebfa465917444a29f94757
+Library: libfile_fde3_f-a6d8777f96a8819199ad804763dea307_d793ecd50af08191a0a41d7e23b43661
+Actual all nearcubic literal residues except nonhomogeneous extreme high under a>=4e80 guard; full short comparable min4 B>=10000 C<=A+B no phase restrictions; exact arithmetic scalar matching. Independent PASS.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1427.zip 35097 bytes blob 3cc0ae7446ccaafda8319c609e859160d5b09ae9
+AOP-CP1447.zip 26162 bytes blob 9cd653c8b4d19dd27663ecfd44c64af128e83ba1
 ```
 
-### CP1428
-Path: AOP/Research/2026-12-29/Checkpoints/1428/ARCHIVE.txt
-Archive record blob 3057bbd4354f8f59f231050a4ed79e0b2a27e22e
+### CP1448
+Path: AOP/Research/2026-12-29/Checkpoints/1448/ARCHIVE.txt
+Archive record blob 6085623410f923395291e0547293753e9ce505e5
 ```text
-Archive: AOP-CP1428.zip
-Bytes: 57459
-SHA256: b98d316f37d7ac0e0c0c64f90037b49ecffeb212d97ad87cda7b7ab4aba4285a
-Library: libfile_fde3_f-27622186e8ec8191974b618ee0a6ea92_d793ecd50af08191a0a41d7e23b43661
-Exact candidate-only reset snapshot tiny κ1/δ1 min4, variable lowmin wrong signs, two-special/mirrored small equal4 and dispatcher V2. No accepted domain counts in this checkpoint.
+Archive: AOP-CP1448.zip
+Bytes: 10205
+SHA256: e9ce812f70c3eb9863fed6657d436172707a83c3f04af0ebec8421b862d0c7f4
+Library: libfile_fde3_f-f76f5931fce881918d598cbcc1b7d617_d793ecd50af08191a0a41d7e23b43661
+ACTUAL full asymptotic wide min4 every B>=2^66, B<=A<=3B,A<=C<=3A-21B/20, all ordinary ranks, independent PASS, exact erratum dependency. Not unrestricted AOP.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1428.zip 57459 bytes blob aad28701451a78977d88a67e31ecf71cef38e7d4
+AOP-CP1448.zip 10205 bytes blob 2b9f031e68063b09d5586103cc03cc0cca976386
 ```
 
-### CP1429
-Path: AOP/Research/2026-12-29/Checkpoints/1429/ARCHIVE.txt
-Archive record blob ee1cae5ce6b055b5d4f5a22d8465e01fd66b54c8
+### CP1449
+Path: AOP/Research/2026-12-29/Checkpoints/1449/ARCHIVE.txt
+Archive record blob 723891896bd6044db7b565a72aa83f80682128ec
 ```text
-Archive: AOP-CP1429.zip
-Bytes: 9568
-SHA256: 2db5cb49563a430c9a6c64ed1092650452fee91ea59b44cabd19ab91e59841db
-Library: libfile_fde3_f-b5f557cd41088191af35b8680f2c3fdd_d793ecd50af08191a0a41d7e23b43661
-Actual fixed A3 central nonperfect supported rational L>=7 without m>2L, independent PASS. Universal all-rational global arithmetic candidate-only pending local peer.
+Archive: AOP-CP1449.zip
+Bytes: 16422
+SHA256: fe439dd739eb281af4b5a00a26b67d005006f5577a6a5118500a19a443f07dbe
+Library: libfile_fde3_f-3861a829d6d8819182e045f9683dae0a_d793ecd50af08191a0a41d7e23b43661
+Actual at least one even outer axis nonuniform perfect Hamming grid; actual two-binary odd mixed lower and upper separate reserve gates, independent PASS. Universal AOP open.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1429.zip 9568 bytes blob 74651abec83ea5f35e500750f7e83937c8c85ead
+AOP-CP1449.zip 16422 bytes blob 2ee5a43a9412e201b64935e7c6b4b930e9c287bd
 ```
 
-### CP1430
-Path: AOP/Research/2026-12-29/Checkpoints/1430/ARCHIVE.txt
-Archive record blob 7ac4c992830feafda1407fd2aa1761b4787d8e2d
+### CP1450
+Path: AOP/Research/2026-12-29/Checkpoints/1450/ARCHIVE.txt
+Archive record blob e8549b25b88407cf1fc01ae819cb0e3607f0aa97
 ```text
-Archive: AOP-CP1430.zip
-Bytes: 12624
-SHA256: 98bdaf80a76b31f09125058b99e53ee882e67b21908d9375f25dfe9e813fe5db
-Library: libfile_fde3_f-9298d1442e348191955920ebc208dc05_d793ecd50af08191a0a41d7e23b43661
-Actual nearcube structured skew all rational residues, perfect family every p/d in (0,1) with exact guards, conditional ±1, independent PASS. Strong-color reuse candidate only.
+Archive: AOP-CP1450.zip
+Bytes: 10894
+SHA256: 9d0dd0bd678cdb9d954e3b8cb983398eb18a91036cd95a7c4a39d986c87ad486
+Library: libfile_fde3_f-83a742b43a448191bef40d00f6532218_d793ecd50af08191a0a41d7e23b43661
+Actual low population (2,2,A,B) all two binary-direction aux, and even high-pop width4 all radial ranks under guards. Independent mathematical PASS. Long-aspect global consumers pending.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1430.zip 12624 bytes blob 9a361ce684377ebaaf28fdc5d7860b8bb1301631
+AOP-CP1450.zip 10894 bytes blob e881f8d0dde054b5adb89309bd85028268a792f7
 ```
 
-### CP1431
-Path: AOP/Research/2026-12-29/Checkpoints/1431/ARCHIVE.txt
-Archive record blob 9ca4052d47bb7321e83339d60036ca567b62c4ba
+### CP1451
+Path: AOP/Research/2026-12-29/Checkpoints/1451/ARCHIVE.txt
+Archive record blob 379bc37ad41836999d9bde6fc4490e0877a00de3
 ```text
-Archive: AOP-CP1431.zip
-Bytes: 11090
-SHA256: e4db9f516fed19aa6a65bd227c220d22272696ce250592685cf956881f04893c
-Library: libfile_fde3_f-e817feefc7188191bca3e1a8cce55559_d793ecd50af08191a0a41d7e23b43661
-Actual even κ=1 min4 dense cycle true lower + q0 direct upper, independent PASS. No general tiny κ/δ or odd claim.
+Archive: AOP-CP1451.zip
+Bytes: 12027
+SHA256: 7bec13261810d9e7b2c5c9e6cd81e54766dc50b0b2f5b131824836b56005a7cf
+Library: libfile_fde3_f-505acf3105c48191914d978716d63612_d793ecd50af08191a0a41d7e23b43661
+Actual min4 medium-long comparable B>=10000 B<=A<=2B 32<=z<= (A+B)/2 all ranks; exact perfect nonuniform Hamming gate method converse, independent PASS, not defect.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1431.zip 11090 bytes blob c9b146cfdc957bc718a97ec3b9cf647145720f9e
+AOP-CP1451.zip 12027 bytes blob d6f5f12b2e4cdd5151d83fb6919fb007c0be2fa8
 ```
 
-### CP1432
-Path: AOP/Research/2026-12-29/Checkpoints/1432/ARCHIVE.txt
-Archive record blob bf274590698d5e0ec0d005abe1f36e53f7321354
+### CP1452
+Path: AOP/Research/2026-12-29/Checkpoints/1452/ARCHIVE.txt
+Archive record blob bf7ab4070ad281c85257caf17de091ee34462cc5
 ```text
-Archive: AOP-CP1432.zip
-Bytes: 16989
-SHA256: 915e350b53f6a9502898b269818e06e030ca0e4dc74015887b9e4e689305ead1
-Library: libfile_fde3_f-fce907bc8dc881918ce2d663543c0b5b_d793ecd50af08191a0a41d7e23b43661
-MAJOR actual universal nonowner all rational m/L + actual radial realization e>=m,r>=s, root+peer PASS; fixed rational global both ranks and even-perfect central lattice exact guards. Not arbitrary e<m or odd/nonperfect all shapes.
+Archive: AOP-CP1452.zip
+Bytes: 26864
+SHA256: 1fcc5a763188c4fa1d5fc9c6828b433002ec6ac0bf31e6fc3eb85663ce0c1d17
+Library: libfile_fde3_f-354b00961c5c8191b552e2d87da53e4b_d793ecd50af08191a0a41d7e23b43661
+Actual full comparable min4 all offsets/phase B>=10000 B<=A<=2B A<=C<=1.5(A+B), actual long capacity interior/adaptive and odd mixed diagonal reserve, peers PASS. Candidate-only nearcube extreme high.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1432.zip 16989 bytes blob 1586116acbdb66b48e1d05408034fdc9285a9f34
+AOP-CP1452.zip 26864 bytes blob bc9fe33c7778cb94f1a95f49a4188bc893db2ed9
 ```
 
-### CP1433
-Path: AOP/Research/2026-12-29/Checkpoints/1433/ARCHIVE.txt
-Archive record blob a8e04d0a3c54555819c819e93e942ff0e1b66949
+### CP1453
+Path: AOP/Research/2026-12-29/Checkpoints/1453/ARCHIVE.txt
+Archive record blob ee976e5b0ba8334f93be5e1ba9846aa144dd0935
 ```text
-Archive: AOP-CP1433.zip
-Bytes: 10422
-SHA256: b1b6c231384ae595ff7666472af32d84fe011faf34cfeefdf9688c0c069644f7
-Library: libfile_fde3_f-44328deb7b78819182aa5d3da90872f9_d793ecd50af08191a0a41d7e23b43661
-Actual repeated min2 N>=51 all ranks, exact integer tight capacity62 rows27 both last50, true ordinary A-direction rank bound, root+peer PASS. No small N complete claim.
+Archive: AOP-CP1453.zip
+Bytes: 20749
+SHA256: 3f59b18569e61fb6001e172c72f1c2e3c1fbf4ebe42f38bc2e627e4828744d84
+Library: libfile_fde3_f-b30d208d81ac8191bd55e5f748e61cbb_d793ecd50af08191a0a41d7e23b43661
+Actual nearcube high extreme kappa>=100; actual min2 repeated 70/76 finite endpoints six remaining, independent PASS. Candidate-only all variable minimum upper aspect.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1433.zip 10422 bytes blob 34d94e27d17e9d27aba0231accb547969d84dae0
+AOP-CP1453.zip 20749 bytes blob 688b5254e4dcc96e979ab4e3e0f2e0612dd93576
 ```
 
-### CP1434
-Path: AOP/Research/2026-12-29/Checkpoints/1434/ARCHIVE.txt
-Archive record blob 976c8c4730d412c670ddc3abc6f724ce8886df94
+### CP1454
+Path: AOP/Research/2026-12-29/Checkpoints/1454/ARCHIVE.txt
+Archive record blob 73045bce887e266236ab6502ef4ffa0e466a8711
 ```text
-Archive: AOP-CP1434.zip
-Bytes: 81074
-SHA256: 58bb100dca4edf9d3555dd316d594094419bcc7d5688fadbbf7541ee75d5e7c1
-Library: libfile_fde3_f-0a74a351c89c8191b3923328bc25ec05_d793ecd50af08191a0a41d7e23b43661
-CANDIDATE ONLY exact actual integer pure point/minor certificates N3..10 min2 repeated 16 literal endpoints all fixed transposed determinant PASS; separate peer not yet. No floating rank.
+Archive: AOP-CP1454.zip
+Bytes: 7394
+SHA256: e293d5c4c65e06fb6a7335fd77ea8da749a50bcd4e47eaf93627d77c1ee7c74a
+Library: libfile_fde3_f-9b6e81e8a7948191860b00a88cd8d9a2_d793ecd50af08191a0a41d7e23b43661
+Actual all variable minimum fourfactor 4<=k<=B B>=10000 B<=A<=2B A<=C<=2(A+B) all ranks, exact combined independently accepted three scopes. No unrestricted AOP.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1434.zip 81074 bytes blob 7bc29e2d94b5073fc2ba32f8eda848ccb17ae4aa
+AOP-CP1454.zip 7394 bytes blob 1e0ce61e55e38552f79406b63a6bd217e8a16c36
 ```
 
-### CP1435
-Path: AOP/Research/2026-12-29/Checkpoints/1435/ARCHIVE.txt
-Archive record blob 9279fc6b9fbf956682df7a892136586dba9a2a16
+### CP1455
+Path: AOP/Research/2026-12-29/Checkpoints/1455/ARCHIVE.txt
+Archive record blob 030e2118951bff22d6d3cacdaa2d63bc5fba9fe3
 ```text
-Archive: AOP-CP1435.zip
-Bytes: 100968
-SHA256: 99fa297231d368af7c22983090a0c79f61b97877e915e4a0b325bf9d0b99997d
-Library: libfile_fde3_f-4794ef967d1c81919621d0d9a781e970_d793ecd50af08191a0a41d7e23b43661
-Actual exact finite fixed integer minors proof min2 repeated N3..10 and min4 b6 both literal criticals, independent peer PASS, no floating rank or wider finite classification.
+Archive: AOP-CP1455.zip
+Bytes: 12370
+SHA256: b9bb407b1cede509a6b5a72203f7579bcea475927ae8e9e1f6e72f8e0a364248
+Library: libfile_fde3_f-f6df6b1cf82c8191a39ef1509974bf8d_d793ecd50af08191a0a41d7e23b43661
+Actual arbitrary global minimum k>=4 and arbitrary number/widths of extra factors in explicit perfect family using CP1454 core pure completion, independent root PASS. Candidate-only nearcube small high and aspect-four extension.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1435.zip 100968 bytes blob 5bc3aff5dd1106d3a7f3a3825a670b75522a30de
+AOP-CP1455.zip 12370 bytes blob 96173b2f9b610c0d9d3a10ac16a986ca414b6bb9
 ```
 
-### CP1436
-Path: AOP/Research/2026-12-29/Checkpoints/1436/ARCHIVE.txt
-Archive record blob 0eb00121885fc2a05113bb259ece7982fe58e7c4
+### CP1456
+Path: AOP/Research/2026-12-29/Checkpoints/1456/ARCHIVE.txt
+Archive record blob 969108d023147da58d4239e93b4e147e9c49e958
 ```text
-Archive: AOP-CP1436.zip
-Bytes: 18970
-SHA256: 2e8b3f2887e93fa99156dd53c917d8224f201d52e9b2ed24e228705dbc4ab5cb
-Library: libfile_fde3_f-39140929565c81919788e632d65c82f1_d793ecd50af08191a0a41d7e23b43661
-Actual variable-lowmin distributed master upper/lower small residual full Hom under exact guards, two explicit new both-critical rays, peer PASS; no arbitrary all ratios.
+Archive: AOP-CP1456.zip
+Bytes: 15167
+SHA256: 730b38912fd034deefbd679720a61d7b9bdf943b85ecdbceb44776c8eb0cae61
+Library: libfile_fde3_f-2577a18e2d3c819185ed17c966970add_d793ecd50af08191a0a41d7e23b43661
+Actual nearcube high kappa1..99 except special literal upper kappa2,q1; actual variable min aspect-four all B<=A<=4B union under exact guards, immutable typo correction, peers PASS.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1436.zip 18970 bytes blob a01263221d2a231066461bc4866f66473deed4ea
+AOP-CP1456.zip 15167 bytes blob 7a206d0f653de03a0d3bca754ae029845714058c
 ```
 
-### CP1437
-Path: AOP/Research/2026-12-29/Checkpoints/CP1437/ARCHIVE.txt
-Archive record blob 8564af6f08098dca81a04a29235ef8f7d9a35d16
+### CP1457
+Path: AOP/Research/2026-12-29/Checkpoints/1457/ARCHIVE.txt
+Archive record blob c43bb0aa2b7663b4c76efbf5fa8a61c1acb2c62d
 ```text
-Archive: AOP-CP1437.zip
-Bytes: 32143
-SHA256: b77aa1c3e8f22e26ce4f749c6c0097244f25c3945ca601d4a6193781267d22c1
-Library: libfile_fde3_f-8ad28b784e9c8191b73b990092ccc5ea_d793ecd50af08191a0a41d7e23b43661
-Actual all even b >=4 (4,b,b,b), all ordinary ranks, independent mathematical audits; earlier exact b6 and large b results reused.
+Archive: AOP-CP1457.zip
+Bytes: 27413
+SHA256: ef33238fd0e253ebe0694a50be5e2e91ef070e3561616de19aa719347d6fb217
+Library: libfile_fde3_f-5c3a185e5a688191aa726f628c9e648f_d793ecd50af08191a0a41d7e23b43661
+Actual immutable author correction to CP1456; CANDIDATE ONLY snapshots long-band tiny kappa, odd mixed multi-axis, nearcube last high star. No new acceptance count.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1437.zip 32143 bytes blob 0aa8c27b441d589429b03f35ce77c57439ce4ad7
+AOP-CP1457.zip 27413 bytes blob 419d96ca6901e01fb385245b7d4d45b06211b512
 ```
 
-### CP1438
-Path: AOP/Research/2026-12-29/Checkpoints/CP1438/ARCHIVE.txt
-Archive record blob 7d1e61d31567cdf5b35b0ddcdc05470cf0cd9d4d
+### CP1458
+Path: AOP/Research/2026-12-29/Checkpoints/1458/ARCHIVE.txt
+Archive record blob 6b1e979a8e36493169356aa285a87c033f9f0c0c
 ```text
-Archive: AOP-CP1438.zip
-Bytes: 47394
-SHA256: a0f255ff0c74dac36ad4069ac6e7718591304f83d5294837421e76468e038ebe
-Library: libfile_fde3_f-11340643814c8191b4966cf941ebc38e_d793ecd50af08191a0a41d7e23b43661
-Actual all sorted perfect nearcubic threefactor a>=4e30 c<=1.01a, actual odd kappa1 and delta1, common-low and variable-lowmin wrong-sign supported independent proofs. Universal AOP open.
+Archive: AOP-CP1458.zip
+Bytes: 33052
+SHA256: a83ce5924c95b430fec29e25f6a829ec7f9bc3cf6dd09c743c2d8691fd173cbf
+Library: libfile_fde3_f-bfc1e8007ac08191b0100de940cf565f_d793ecd50af08191a0a41d7e23b43661
+ACTUAL complete nearcube all ordinary ranks a<=b<=c<=1.01a a>=4e80 both literal endpoints, all residue sources audited; actual five min2 endpoints, 75/76 one remaining N21U. No universal AOP.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1438.zip 47394 bytes blob 97b9881a5c1996cdec324031feb65a18f3c13ebc
+AOP-CP1458.zip 33052 bytes blob 19c754504b161eac5df3ea9793a6774f6b5f5d0d
 ```
 
-### CP1439
-Path: AOP/Research/2026-12-29/Checkpoints/CP1439/ARCHIVE.txt
-Archive record blob 2ce710f5627d35ff4aed66418a54043c75fa600a
+### CP1459
+Path: AOP/Research/2026-12-29/Checkpoints/1459/ARCHIVE.txt
+Archive record blob 95fe3c6d775afa3c5ea168f407f70d700ea090e7
 ```text
-Archive: AOP-CP1439.zip
-Bytes: 36784
-SHA256: 9cf96d029cb21e6782dc80863ae25b53701452c07478167a01ca676ffffa4c32
-Library: libfile_fde3_f-40d3d592db088191a2b6212511524163_d793ecd50af08191a0a41d7e23b43661
-ACTUAL complete (4,b,b,b) every integer b>=4 and all ordinary ranks. Independent explicit proof audits, exact arithmetic receipts, fixed four minors including prior accepted b6. Not universal AOP.
+Archive: AOP-CP1459.zip
+Bytes: 22828
+SHA256: 1e4410da0349a53973c7ba28639ba246ded1519471d7b31712489c010faa7d2b
+Library: libfile_fde3_f-ae33cfac9bc0819181334d05d37fcf16_d793ecd50af08191a0a41d7e23b43661
+ACTUAL all repeated min2 (2,N,N,N) N>=3 every ordinary rank, N13..50 76/76; near-balanced threefactor a<=b<=c<=1.23a,a>=4e80 all ranks; direct Hamming spectrum/mixed perfect actual family. Independent PASS.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1439.zip 36784 bytes blob 28d227142246e7070c8a6da8964e390dfbd8d6dd
+AOP-CP1459.zip 22828 bytes blob 335dea2406fb299b27b2b200f0d611c93cd2c850
 ```
 
-### CP1440
-Path: AOP/Research/2026-12-29/Checkpoints/1440/ARCHIVE.txt
-Archive record blob 110c1480fdfbd699339dbf9e135029f49e0b25c9
+### CP1460
+Path: AOP/Research/2026-12-29/Checkpoints/1460/ARCHIVE.txt
+Archive record blob d6a9fa0ac79180a25d7fffb6e869b558691d3596
 ```text
-Archive: AOP-CP1440.zip
-Bytes: 92728
-SHA256: 6db32073a4e1cfe78f49d5b68825b5f5e133a5f1f9edf285d9276016bf4e769e
-Library: libfile_fde3_f-32b56aae2ffc8191a600c22f3b31971e_d793ecd50af08191a0a41d7e23b43661
-Actual two-binary pole separation and transpose tree exact broader gate; four fixed literal min2 N11/12 independent GF1009 proof minors. Universal remains open.
+Archive: AOP-CP1460.zip
+Bytes: 23480
+SHA256: 3b9f63f1f9b9115c37420c22ec256a95a3b2bbbb5332aa967fba71b8da8c28f5
+Library: libfile_fde3_f-42a37c125eac81918ca415441f552abb_d793ecd50af08191a0a41d7e23b43661
+Actual unbounded A/B short even B all variable min; actual long-band all small kappa both t parity via two-donor aggregate. Independent PASS. No universal AOP.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1440.zip 92728 bytes blob 7c9289961384366ab0ca8a6e2b4c285261013cc5
+AOP-CP1460.zip 23480 bytes blob da9382f4f75f4395bb15202d3885b001b7eac0fe
 ```
 
