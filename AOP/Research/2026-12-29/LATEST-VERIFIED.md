@@ -1,265 +1,265 @@
-# AOP research recovery index through CP1180
+# AOP research recovery index through CP1200
 
-2027-01-01 21:25 JST. Mathematical research, universal AOP remains OPEN. No general Lean certification. H3 research kept frozen. Previous immutable index: [Recovery-Index-1160.md](Recovery-Index-1160.md), Git blob 43b50b699c6c8be2eaf2cb32a9dfba537007569b, commit 2dd8e2c1d6d758ac170a0880bd5a6d860f0960b1. This supplement is incremental; preserve that index for all CPs through 1160. All entries below read back from the actual branch. Exact immutable content at parent 75524f72c5452ff8cc71c12b47bfb367e1ab4687.
+2027-01-01 21:43 JST. Mathematical research, universal AOP remains OPEN. No general Lean certification or official submission. Prior immutable [Recovery-Index-1180.md](Recovery-Index-1180.md), Git blob 5da46c68cd375ddc96c753f32873c786132164b4, commit 4f1cf1cb59adcae812a7c840edef6ddfbfe9b397, links older 1160 etc. Preserve previous immutable indices. All 20 entries below read from actual branch through parent 242fc5b77af0df5c631dc6a8ec653a2904158726. H3 frozen.
 
-Restore: select desired CP, fetch its ARCHIVE.txt and every ZIP part, concatenate in exact listed order (if parts), verify SHA256, extract to new directory, verify supplied SHA256SUMS. Library IDs are alternate archival copies. Do not overwrite old versions. Math acceptance only in explicit stated gates; conditional/local results do not imply unrestricted root. No official submission.
+Restore: fetch each ARCHIVE.txt and listed ZIP or parts at exact commit, concatenate in order, verify SHA256, extract separately, verify SHA256SUMS. Library IDs alternate copies. Do not overwrite prior versions. Mathematical acceptance only within explicit hypotheses; local/conditional and upper-only scopes remain distinct. No incomplete rank counted as whole theorem.
 
-## CP1161
-[Archive manifest](Checkpoints/1161/ARCHIVE.txt) (Git blob 7749d0a2dc935a3207d753ee063008fcc31d3cba).
+## CP1181
+[Archive manifest](Checkpoints/1181/ARCHIVE.txt), Git blob 72bd3e3c29cbcc1e4fef7b18831fb546a3c7d1af.
 
 ```
-Archive: AOP-CP1161.zip
-Bytes: 15803
-SHA256: 0984744f5795ed3723dff3d1f3c31786a95fd2a2b6c4350ba3b2e5978ff2644c
-Library: libfile_fde3_f-da5f32ade0bc8191bd01b1d05ebbea5b_d793ecd50af08191a0a41d7e23b43661
-All balanced THREE actual retained axes (four-factor parent), m<=min widths true Gale blocks any D,c; avoid only third-ball shared-central symbol via exact physical assignment. Large C>=7 axis-wise Hall, small C<=6 34/34 literal combinatorial symbol rosters root+peer no-search verifier, no tensor rank sweep. Prior pair geometry actual. Root/peer PASS; no over-min/general marked other axes/whole AOP.
+Archive: AOP-CP1181.zip
+Bytes: 36688
+SHA256: 623ab5d49f7a073f6a122ff1ea929640d344a169602b8eb2394d7beda873f9df
+Library: libfile_fde3_f-d613a417f00c8191be28817a0af0f248_d793ecd50af08191a0a41d7e23b43661
+Corrected actual variable and linear kappa role/edge-color capacity in strict physical cones with fixed packet parameters; mandatory finite tail correction, conservative and refined proof dependencies included; exact polynomial and affine family arithmetic conditional on physical gates. Root/peer PASS under inherited CP1151. Not arbitrary near-balanced shapes or universal AOP/Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1161.zip 15803 bytes blob 3dc602db53551dc393f22d712eafdd03c8df83cf
+AOP-CP1181.zip 36688 bytes blob 98d38f49825dd40cc00c60c29d900105b29d6d50
 ```
 
-## CP1162
-[Archive manifest](Checkpoints/1162/ARCHIVE.txt) (Git blob a267b584d216a6eb53f5aa70dbe6f5c59a64329c).
+## CP1182
+[Archive manifest](Checkpoints/1182/ARCHIVE.txt), Git blob 77fda780c44cf27d93851606768183f1ac5576d5.
 
 ```
-Archive: AOP-CP1162.zip
-Bytes: 10903
-SHA256: 0f7443da72c90e88b39e651cfc30e99d70ffa389bf4d49499dc3db6643390c46
-Library: libfile_fde3_f-32f0486406f48191a3c7d11fe91704d7_d793ecd50af08191a0a41d7e23b43661
-Corrected literal general n,A oriented exact prior multipole and typed-donor predicates. Full independent L stack with real spare/pseudo degree, CP0455 t>=P; typed full-base and below-seam Rado exact E≥(n+1)(d+1) etc and k interval tests. Mandatory true Delta clarification. Peer exact eleven old proof/audit Git blob receipts and root guard PASS. No rank reruns or claim outside predicates/whole AOP.
+Archive: AOP-CP1182.zip
+Bytes: 7549
+SHA256: 614ea629113887159cb3ba92ec64a2dc2b032a742cc03cbd56187a1e79b74a3f
+Library: libfile_fde3_f-541772847bd481919db4fd1ec022ecc0_d793ecd50af08191a0a41d7e23b43661
+All parity actual mixed Gale h>=2,h>j>=1,h>=3j−2 coefficient base via free physical beta parameters, initial moment and common-root evaluation, arbitrary free added row/col widths via CP1178. Exact all-u marked and explicit perfect ordinary consumer, including even t. Root/peer PASS. General k0 smaller h gate not yet claimed; no universal AOP/Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1162.zip 10903 bytes blob 799bd2b908a612e3292a9b5ef30418efba9349c4
+AOP-CP1182.zip 7549 bytes blob e91f6305799dfdaa2ae68c3987c30dc43a788a2d
 ```
 
-## CP1163
-[Archive manifest](Checkpoints/1163/ARCHIVE.txt) (Git blob 49540881b79895384091b490e5fb9fce422d14b8).
+## CP1183
+[Archive manifest](Checkpoints/1183/ARCHIVE.txt), Git blob 5db368a4967c84664b811c9d18ac39ff11ec5776.
 
 ```
-Archive: AOP-CP1163.zip
-Bytes: 6311
-SHA256: a99a2c139942ca43f93f8803cad66761628e258ec97735393f62f6ff87d8f362
-Library: libfile_fde3_f-c3edc718f9148191a3c31226a4be17aa_d793ecd50af08191a0a41d7e23b43661
-Actual multiframe t=h+j,M,N>=t, h=jm+r,m>=2, same-sign exact slab gate vmax floor(jL/h)<=L<=vmin ceil(jL/h); each slab v+1 actual ordinary plus outside genuine radial, CP1159 exact, parent all u. Explicit large enough h vs j²+strips; equal m case always. Root/peer PASS, no mixed perfect arbitrary closure or Lean.
+Archive: AOP-CP1183.zip
+Bytes: 37275
+SHA256: d2a68bcd467530a574be50b10b23b7e0e9506a6b5b6dff10c622d669c6b68e62
+Library: libfile_fde3_f-062d42ac51b48191a8aa59f29c661bc3_d793ecd50af08191a0a41d7e23b43661
+Actual near-cubic lower-only vertical prior and typed real-rest stripe order4 and arbitrary fixed order>=5, exact lower/one-point augmentation produces both true adjacent ranks, genuine infinite near-equal affine families with exact room and no repair in stated gate. Root/peer PASS; no separate upper construction, no every balanced shape or universal AOP/Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1163.zip 6311 bytes blob e2a31e1a254996af996f905184c3587483c5a5fd
+AOP-CP1183.zip 37275 bytes blob 720258b44aea832eb31533cc61dc4557f0acb28a
 ```
 
-## CP1164
-[Archive manifest](Checkpoints/1164/ARCHIVE.txt) (Git blob 878289155fa9330a27bd5b6f7d38349ba0deffdf).
+## CP1184
+[Archive manifest](Checkpoints/1184/ARCHIVE.txt), Git blob 3f9ba8889985f3b3efdd518b437bca59abdd32da.
 
 ```
-Archive: AOP-CP1164.zip
-Bytes: 11445
-SHA256: 0f46fc270be08dec5d543febef80ef18a8847a42b178b6cf49600fb33ef1b4d8
-Library: libfile_fde3_f-44238bffbe0c81918a5a307b53fe0e5d_d793ecd50af08191a0a41d7e23b43661
-Actual comparable perfect odd first-width four-factor (2J+1,2L2,2L3,4J+4), q=3^h>=9,L=2q,J=3L+1,L2+L3=J+1. Wide3 vs narrow2, actual THREE donor C coeff isomorphism, actual active X spill vanishes on literal reserved rows via linear-form partition and Hall, complete per-fiber rank-open Schur yields all ranks. Root/peer PASS; exact family only, no arbitrary comparable/nonperfect/Lean.
+Archive: AOP-CP1184.zip
+Bytes: 11766
+SHA256: f850834f1df3d1097f1025fb42ae253ca3855d746f50a873270496686e7275b0
+Library: libfile_fde3_f-cd9dc3102e3c819196143e632f38ebe9_d793ecd50af08191a0a41d7e23b43661
+General s>=2 all residue genuine actual hole-routing fixed n=P−2G+s, exact all C marked on explicit high-order code guard, continuous ordinary interval G>=S²,k>=2S+R,2^(R−1)−1>=G. Root/peer PASS. Partial blocks actual injection/surjection with nonhole spill correction. No weaker guard/universal AOP/Lean claim.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1164.zip 11445 bytes blob f0ed210701deeee0207101bd795d61f740e40acd
+AOP-CP1184.zip 11766 bytes blob 7d8842dbf7d31bc1fede941467f8f13ea9c0f611
 ```
 
-## CP1165
-[Archive manifest](Checkpoints/1165/ARCHIVE.txt) (Git blob e0846ee2a10f9fd01dd3d39248ec139d7399d045).
+## CP1185
+[Archive manifest](Checkpoints/1185/ARCHIVE.txt), Git blob 0bde56a487b79c615f87dff1d340d476ed52a409.
 
 ```
-Archive: AOP-CP1165.zip
-Bytes: 7233
-SHA256: ea206efbab71981326f2d63482bb9654d30a4e42424b081a62f899d6677bf41c
-Library: libfile_fde3_f-737709e83e38819191b707759fd7ec98_d793ecd50af08191a0a41d7e23b43661
-Exact accepted old CP0468 rounded typed ratio finite predicate, CP0480 actual n2 private poles/dense basis, actual h0 integer-degree coefficient theorem with exact signs/guards, avoids divide by zero and no disparity bound. Seven immutable prior blobs read and exact hashes, root/peer PASS. No blanket all integer seams or AOP/Lean.
+Archive: AOP-CP1185.zip
+Bytes: 30813
+SHA256: cd00ce82fc5e705997a9a9eb17e44239a76b0e14225b8ca08809df93e48c0c4d
+Library: libfile_fde3_f-84b4c26fba148191bc9afb60a0bf9602_d793ecd50af08191a0a41d7e23b43661
+Two exact actual nearcubic finite arithmetic/capacity gate instantiations, order4 23/23 order5 25/25, independent+root replay bytewise identical. Geometry separately CP1183. Not tensor rank calculation, no global AOP or Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1165.zip 7233 bytes blob f0419bc3a64398d3f10bc4d02195b31aecaec4b2
+AOP-CP1185.zip 30813 bytes blob ae70a4bbe53099d6cde4cafcd59eda1896a82a7b
 ```
 
-## CP1166
-[Archive manifest](Checkpoints/1166/ARCHIVE.txt) (Git blob 18090f79df253dae26c121d3ac9f3176a5ae63a1).
+## CP1186
+[Archive manifest](Checkpoints/1186/ARCHIVE.txt), Git blob 9cb58dca693e062c453e472945a2d1b031fc688f.
 
 ```
-Archive: AOP-CP1166.zip
-Bytes: 7167
-SHA256: bb0815924fcb96b11b61dba7a28891829e64f4a465eb53e42da5ec4bf81d5d63
-Library: libfile_fde3_f-c53a86ae95fc8191bf6c194ef6dacf8d_d793ecd50af08191a0a41d7e23b43661
-General actual residual s>=2 pair compounds, literal s−2 spare same-axis words, true one-extra rank sm under explicit q>=s,D>=s−1,clean chunk capacity and n. All-C marked fixed-count only s|q and full block capacity, ordinary lower only with separate actual n−1 exact. Root/peer PASS; not arbitrary nondivisible/all s or whole AOP.
+Archive: AOP-CP1186.zip
+Bytes: 11758
+SHA256: c2181db0acf8609e7758bbc5b0bdff682ec31fd3744decc084d049e7c763b18d
+Library: libfile_fde3_f-c944e635a52081919588d74f4775f956_d793ecd50af08191a0a41d7e23b43661
+General s hole routing strengthened by actual far outside fiber pack and distance3 code on genuine spare axes, fixed counts/ordinary continuous interval for S>=9,G>=S²,k>=2S−1 all widths>=2. No logarithmic width guard; exact lower/upper count interval only. Root/peer PASS, not unrestricted AOP/Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1166.zip 7167 bytes blob 646b24a4115a7fe31d26834f740a02780602c777
+AOP-CP1186.zip 11758 bytes blob 0bcdce4f586f47aa617bae8775e44c44fc2efc11
 ```
 
-## CP1167
-[Archive manifest](Checkpoints/1167/ARCHIVE.txt) (Git blob 214d796250439c0bd35a43d6847b1dc296177cd9).
+## CP1187
+[Archive manifest](Checkpoints/1187/ARCHIVE.txt), Git blob b6cf8fdcfa34d7e545d556ac45ee6ffc2e9cdd49.
 
 ```
-Archive: AOP-CP1167.zip
-Bytes: 22785
-SHA256: 1a699452c46b3d5aa1dc81f7520c9e373838d6d3e23ad9532af01831075b3f0c
-Library: libfile_fde3_f-077e1030d30c8191859faa335d607dfa_d793ecd50af08191a0a41d7e23b43661
-Actual deep near-equilateral four-factor perfect (2J,2J,2J,2J+3), J=9L+3,L>=2, below-threshold true t2/t3 local matrices, exact 28 literal 8/16 determinants root replay and independent matrix reconstruction Bareiss 28/28, all inputs/logs/scripts. Physical 9 donors, actual complete fiber block rank via outside y=0 only witness, structural fiber preservation and common opens, Schur all ordinary ranks. Root/peer math+computational PASS. Exact family only, no whole AOP/Lean.
+Archive: AOP-CP1187.zip
+Bytes: 7130
+SHA256: f07b44821722da666eb1b7a55c9b1f8a36354eb59b3e67eaf4a15320f35ff5f4
+Library: libfile_fde3_f-fe62a5b5c0ac81919d1eb415934965be_d793ecd50af08191a0a41d7e23b43661
+Universal low-density actual mixed coefficient theorem every h>j>=1 and all parity, explicit k0>=2 with (k0−1)(h−j)>=t−2; concrete aspect threshold A>=t,B>=k0h−t+2 with arbitrary extra strips, all marked u. True perfect ordinary families every rational density 1<t/h<2 under exact aspect/divisibility. Root/peer PASS. Not all aspect ratios/density>=2 or universal AOP/Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1167.zip 22785 bytes blob 4d31b0ed7265768b5b75f7bfc9da9e858f8ef4bc
+AOP-CP1187.zip 7130 bytes blob a64092578eae720d375b44a63dc9917a67a8b92a
 ```
 
-## CP1168
-[Archive manifest](Checkpoints/1168/ARCHIVE.txt) (Git blob 0c474e41dba5dfd27f8d79b25cc12c7dad50a332).
+## CP1188
+[Archive manifest](Checkpoints/1188/ARCHIVE.txt), Git blob d7acd349f476faea14084b911d2559f039760cd2.
 
 ```
-Archive: AOP-CP1168.zip
-Bytes: 8631
-SHA256: b2591bab4a7e4759d2a6f19bdcaf844a72f9071c70d7beb7ac60106addf50f72
-Library: libfile_fde3_f-fa34db6559708191becc31500ffbef2a_d793ecd50af08191a0a41d7e23b43661
-CONDITIONAL actual vector Gale/product-grid perfect coefficient extension by h new free labels any row/col split, exact valuation proof and true jet Vandermonde/Pascal LGV. Requires genuine product coefficient isomorphism base; generic actual base/jet opens intersect, not a missing base theorem or nonperfect closure. Root/peer PASS, no finite seed or Lean.
+Archive: AOP-CP1188.zip
+Bytes: 4453
+SHA256: 13f84a7970c42fc6864d9e062ae361d443efa59cbcc3a508019abc451dfcca6b
+Library: libfile_fde3_f-3204fa41233c8191b0d261094fbe8fb6_d793ecd50af08191a0a41d7e23b43661
+Symbolic matrix StrongQFrame for EVERY q>=3,A,B>=q+1 from exact actual (q+1,q+1) coordinate relation and sole-pole graph induction. No base seed sweep. Strong direct/spanning plane groups only, arbitrary nondivisible Gale packet separate. Root/peer PASS, not whole AOP/Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1168.zip 8631 bytes blob 165d084fee3c2d63c0036e6594502ec739d9674c
+AOP-CP1188.zip 4453 bytes blob 6dd0fe244aef937d087d389ba4a6bbd7c220c5f2
 ```
 
-## CP1169
-[Archive manifest](Checkpoints/1169/ARCHIVE.txt) (Git blob 5dadffffa5e69100c11ec510248bfefc81f2509f).
+## CP1189
+[Archive manifest](Checkpoints/1189/ARCHIVE.txt), Git blob 4c83b6f4b3cb892e02ca09d0bd4c676d168f89a2.
 
 ```
-Archive: AOP-CP1169.zip
-Bytes: 9338
-SHA256: 0d688ea01e9e35c6dcd36c907fc4279dc1af47a6c233da723d03769a8b7d69ef
-Library: libfile_fde3_f-f388f9f13de881918ab9a4f3b5110591_d793ecd50af08191a0a41d7e23b43661
-Actual genuinely MIXED j=2 coefficient base every odd h>=3, t=h+2,M=t,N=2h,L=3h,d=6. True product deformation Fourier-folded moments and dual monotone ratio prove iso, no seeds. Via CP1168 exact extension all A>=h+2,B>=2h,L=kh,all u and stated perfect ordinary q=h family, all ranks. Root/peer PASS; not general j>=3/nonperfect/AOP.
+Archive: AOP-CP1189.zip
+Bytes: 15952
+SHA256: cde7ff5ef63163281b755b2b574435ff14b909d508851b88c925ab07d6aa9888
+Library: libfile_fde3_f-132cc572b4108191860b2a7894efbbe4_d793ecd50af08191a0a41d7e23b43661
+Matrix arbitrary q>=3 actual nondivisible finite residue packet: q+r graph rows, simultaneous physical poles/evaluations, balanced mode packets, exact all-C marked n on explicit old A,B0>=q+1, A>=q+r+2,n0>=qs+r guard. H divisible q strong frame suffices. Ordinary endpoint needs previous count/decrement/strong-q+1 guard. Root/peer PASS. Earlier q3 retained provenance only. Not unrestricted AOP/Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1169.zip 9338 bytes blob 3b39dccc63d8f1a432d2f42dd5daa07a62799db6
+AOP-CP1189.zip 15952 bytes blob 34d3e81f5de2ea686126a2f3baf95a38222e1284
 ```
 
-## CP1170
-[Archive manifest](Checkpoints/1170/ARCHIVE.txt) (Git blob b1c0d0b6844410786a2ab89d92d57d8ac89f5374).
+## CP1190
+[Archive manifest](Checkpoints/1190/ARCHIVE.txt), Git blob aee57ae2f0c4b9c4f2ec42a8446a12d38a0fef5b.
 
 ```
-Archive: AOP-CP1170.zip
-Bytes: 17577
-SHA256: 44d36e2bd21255385664f75196f1fd167b2ddf3866c482dfd709264e3db7bbc3
-Library: libfile_fde3_f-15a0ea0d54108191b840f8ab77cd4609_d793ecd50af08191a0a41d7e23b43661
-Three-factor literal residual REGISTRY at CP1156 baseline, exact elementary §1 r<=c/unbalanced and boundary upper, §2 width2/1 same-sign exact thresholds, §3 actual coordinate row/col transport; independent peer PASS these three only. Old normal-frame CP1087/1095 near-unbalanced addendum and root scope review, historical §§4+ references not new audit, later CP1162/1165 separately accepted. No completion percentage or global residual claim/Lean.
+Archive: AOP-CP1190.zip
+Bytes: 4228
+SHA256: 7a5873825d38e4d4b7a7b4405556e7578bd2f099ebdb3b8cf6380052f114e697
+Library: libfile_fde3_f-98949cb873bc819197582a0fbd0c839c_d793ecd50af08191a0a41d7e23b43661
+Matrix variable-q actual ordinary all-rank corridor 4<=a<=b<=c<sigma, Q=max(2,min(floor((a−1)/2),floor(b/3))) with (7,9) safe exclusion, c>=ceil((sigma−Q)G/(G+Q)). Every actual fixed count q<=Q via CP1188/1189, both adjacent ranks. Root/peer PASS. No whole AOP/Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1170.zip 17577 bytes blob 3e2bfb42286941854846ce6bf6f54d430b2b1961
+AOP-CP1190.zip 4228 bytes blob d4a11e75559a7adda62251be7eb3af43d810976a
 ```
 
-## CP1171
-[Archive manifest](Checkpoints/1171/ARCHIVE.txt) (Git blob 6211e0a3bd1c1eba3d528f49e486ade06b2d17b6).
+## CP1191
+[Archive manifest](Checkpoints/1191/ARCHIVE.txt), Git blob 225332d3a45b8de866de4c188ba524743e90361c.
 
 ```
-Archive: AOP-CP1171.zip
-Bytes: 7312
-SHA256: c12277c77331e74aaae5dffafe5eb13b64e6376f66cb8f77449b7619963895e7
-Library: libfile_fde3_f-5534f659e6708191b38aaa849cd78336_d793ecd50af08191a0a41d7e23b43661
-Actual mixed j=3 perfect coefficient base all EVEN h>=4, physical product derivative Fourier-folded reduction and true strict convex weighted second moment dual proves full (no seeds). CP1168 extension exact A>=h+3,B>=2h−1,L=kh and explicit perfect ordinary roots reduced h/gcd(h,3), all ranks. Root/peer PASS, not arbitrary j/h parity or nonperfect AOP.
+Archive: AOP-CP1191.zip
+Bytes: 7000
+SHA256: 4df826b819e1d266759bc84f2ce1654b27ff735310936bdedf21cb5030b47df0
+Library: libfile_fde3_f-fd831658cf8c819186f7b266f5bee874_d793ecd50af08191a0a41d7e23b43661
+Actual ordinary NONPERFECT Farey same-sign slab consumer, explicit family A=b+a,B>=2b²,C=(b−1)B−(b+a)+2 coprime0<a<b,b>=3, every rank including genuinely nonperfect C. Root/peer PASS, exact endpoint2 overlap guard and arbitrary marked all-u. Not mixed sign or universal AOP/Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1171.zip 7312 bytes blob 95be250a413703f2f05b2057d1594d7aa923fe4b
+AOP-CP1191.zip 7000 bytes blob 122b5de856e230c36ac1ce7b4112a4eb5a391c16
 ```
 
-## CP1172
-[Archive manifest](Checkpoints/1172/ARCHIVE.txt) (Git blob 7a52f198669b04470e276d274a8d3dea5db4c9c6).
+## CP1192
+[Archive manifest](Checkpoints/1192/ARCHIVE.txt), Git blob fb3c9636e95c5de973ea008da4259abfa2bfe42d.
 
 ```
-Archive: AOP-CP1172.zip
-Bytes: 9588
-SHA256: 12f0d83c1e257810698e27a8991e93a7ac4f688ffe0aa4b4a612dc3266842634
-Library: libfile_fde3_f-671905b0781081918a3ba07815240b2e_d793ecd50af08191a0a41d7e23b43661
-Two broad actual four-factor perfect row-block families: A t2/3, odd H>=1,J>=4H+1, C=2J+H,T=(4J−H+3)/2,L2,L3>=J−H+1; H1 gives ALL J>=5 near-equal (2J,2J,2J+2,2J+1). B t3/4,H>=1,J>=3H+1,J+H odd,C=3J+H,T=(3J−H+3)/2, positive splits. Exact shared movement row/pair rank opens and actual old 28 minors, all ordinary ranks, comparable proportional splits. Root/peer PASS, not arbitrary nonperfect/AOP/Lean.
+Archive: AOP-CP1192.zip
+Bytes: 27297
+SHA256: efb48020ab35b6d2a507d779db2c9af756fdc749a13e87f530cb1753d60a2917
+Library: libfile_fde3_f-231920d028c88191ba268a63de9b5c88_d793ecd50af08191a0a41d7e23b43661
+Actual nonperfect fourfactor upper only (18,22,16,20) true ceil1736 full, lower1735 OPEN. Physical protected-row shared actual two-axis line Schur, independent 8/8 integer routing and 4/4 exact16 physical minor reconstruction. General conditional on passing exact routing. Root/peer PASS. No all-ranks/universal AOP/Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1172.zip 9588 bytes blob 323dfa2930c99cb1b587f5f2da1763bee9a70167
+AOP-CP1192.zip 27297 bytes blob e7db8be82b27cf564f31cce10a0d8ecf49157067
 ```
 
-## CP1173
-[Archive manifest](Checkpoints/1173/ARCHIVE.txt) (Git blob 5b186db4f8cb61e4e79a320f0103241930ae652e).
+## CP1193
+[Archive manifest](Checkpoints/1193/ARCHIVE.txt), Git blob aedc3b5fd1be186c93f0867a01f4d6fc569e925f.
 
 ```
-Archive: AOP-CP1173.zip
-Bytes: 15708
-SHA256: 48d5d4249c5d349cd7371ce77b6cacc519f2636c8d73af0803b7cf1056259dac
-Library: libfile_fde3_f-6deaaf46cfcc819195268955accb3124_d793ecd50af08191a0a41d7e23b43661
-Actual q=G−3 mixed mod1 k>=7 M>=q+3 (d>=1), mod2 k>=8 M>=q+4 (d>=2), exact all-C marked rank on actual last-axis auxiliaries, ordinary consecutive critical interval. Root/peer PASS. Not arbitrary AOP or Lean.
+Archive: AOP-CP1193.zip
+Bytes: 6856
+SHA256: 1a7449ed50b9405cffc7510b7d007edb86bbef079bf0f91d76dcba197c4a9577
+Library: libfile_fde3_f-e1ca3270db708191989c8a876f90682e_d793ecd50af08191a0a41d7e23b43661
+Symbolic skew actual matrix StrongQFrame all A,B>=3,3<=q<=G−2 via exact arbitrary residual D cell-line relations and graph enlargement. Strengthened actual packet corridor Qnew about a/2 for comparable a,b; combine Qold, both ordinary adjacent ranks under stated c gate. Root/peer PASS. Nondivisible outside actual packet not asserted; universal AOP/Lean open.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1173.zip 15708 bytes blob b671f6bd475afe92de907112362adfe3bd074faa
+AOP-CP1193.zip 6856 bytes blob c717485c32c0937515420a8577ae1e6dc8738d1e
 ```
 
-## CP1174
-[Archive manifest](Checkpoints/1174/ARCHIVE.txt) (Git blob 930c591213570b62b4477c5ed130dfffe3d6f07f).
+## CP1194
+[Archive manifest](Checkpoints/1194/ARCHIVE.txt), Git blob a4a79ea423dbbeb921227957c7f2e96b1e8f4ef9.
 
 ```
-Archive: AOP-CP1174.zip
-Bytes: 9082
-SHA256: 09ccdd66a67ca700edb190558a2eccfa7add27d8765c9f2dce22e94c694ae0bc
-Library: libfile_fde3_f-9a721404cd8481919846c130376b0f03_d793ecd50af08191a0a41d7e23b43661
-All Gale dimensions j>=1, h>j, h>=2j−2, h>=2, h+j odd genuine mixed perfect base via total nonnegative matrices, Wronskians and actual Fourier reduction; all-u marked, perfect ordinary all ranks when exact C gate, CP1168 h-sized extension. Root/peer PASS. Not even total or unrestricted AOP or Lean.
+Archive: AOP-CP1194.zip
+Bytes: 113349
+SHA256: 800945597d66e8be761c317d437f011e3b48218cd9ea28b60f50ef20023b9949
+Library: libfile_fde3_f-4d9b4d49a000819185b39e7239d0c55c_d793ecd50af08191a0a41d7e23b43661
+Exact two further actual nonperfect upper CP1192 instantiations, (32,38,28,34) upper8974, (46,54,40,48) upper25780, independent 14/14+20/20 routing and forced budgets, no large tensor calculation. Floors8973/25779 OPEN. Root/peer PASS scoped. No all-rank/universal AOP or Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1174.zip 9082 bytes blob 8d674999e54d8a695d9db66d1904d0590c56a827
+AOP-CP1194.zip 113349 bytes blob f3262651b5c93081517b1ad05550687d47961a09
 ```
 
-## CP1175
-[Archive manifest](Checkpoints/1175/ARCHIVE.txt) (Git blob 0485bdfa48dce2487a3cff772b956637d0b70cca).
+## CP1195
+[Archive manifest](Checkpoints/1195/ARCHIVE.txt), Git blob 100b5bbbd2038b8db56b97181e4b0c7f6c54c8c1.
 
 ```
-Archive: AOP-CP1175.zip
-Bytes: 14485
-SHA256: bd8d69387bb7d4b612899154f4d8b77479a2be57ecd80ecd0fc57dcbaecf5826
-Library: libfile_fde3_f-9c190b817a40819193ffd3e5d71130c0_d793ecd50af08191a0a41d7e23b43661
-Every actual core k>=5 with arbitrary widths >=2, q=G−3 all-residue fixed n=P−2G+3 all-C marked expected rank for ordinary/C-axis-only auxiliary, ordinary upper adjacent complete interval. k6 automatic capacity and selective mod2 d>=1, k5 actual D-fiber rematching; binary k5 via accepted q2. Root/peer PASS. Core4 mixed and whole-AOP/Lean not claimed.
+Archive: AOP-CP1195.zip
+Bytes: 11160
+SHA256: 1b8087e0f6d5b9d161f0faffd2600027004f6628ae0ec14b7369261bc9f9bf6e
+Library: libfile_fde3_f-3c383949c65c8191b15d9a8346e2c58c_d793ecd50af08191a0a41d7e23b43661
+Conditional actual full-Hom global independent block-control consumer and actual distributed-rest theta local reserve/leaf primitive. Root/peer PASS exact hypotheses, no new global relay or unconditional rank count, no t0 global sector control, universal AOP/Lean open.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1175.zip 14485 bytes blob 0485e886a2fdf69ff65c9c3097714a107a25de1b
+AOP-CP1195.zip 11160 bytes blob 2023c9ee2e51a87d64ec312e9f8e5c39027b3f80
 ```
 
-## CP1176
-[Archive manifest](Checkpoints/1176/ARCHIVE.txt) (Git blob 8bb3ffefe1568b5328b6364c70ef01bf1ea8c8d1).
+## CP1196
+[Archive manifest](Checkpoints/1196/ARCHIVE.txt), Git blob e7483324dc8179fc403aa7e92b2b71075b430c82.
 
 ```
-Archive: AOP-CP1176.zip
-Bytes: 17577
-SHA256: 83aa5dbea7a9707ca880269d8f101102550fab41b3de627874211018283784d5
-Library: libfile_fde3_f-0c6c08e4ba34819187b31c84f6e411d7_d793ecd50af08191a0a41d7e23b43661
-Actual near-balanced order4 and arbitrary-order local E rank on exact typed finite masks and capacity gates, partial cells and unfused selected-A noncoordinate owner+aux partition. Root/peer PASS, no whole packet/C0/AOP/Lean assertion.
+Archive: AOP-CP1196.zip
+Bytes: 13910
+SHA256: ca8593d686d268d95e8922886830500dc5413c9986ee5df3f240c42e6f1cbc8d
+Library: libfile_fde3_f-97020cbfed64819181bf289470da5472_d793ecd50af08191a0a41d7e23b43661
+TRUE exact symmetric fourfactor (N,N,N,N) for sufficiently large N≡184 mod192: both adjacent ordinary ranks via actual upper vertical relay, protected sibling reuse, typed two-pool E, fullHom common actual pair controls and same original whole-point p_* deletion. ALL ordinary ranks on this exact arithmetic residue eventually. Root/peer PASS. Not all N/universal AOP or Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1176.zip 17577 bytes blob 54e1ec2f1835708224bcfffab4100db4abfa3164
+AOP-CP1196.zip 13910 bytes blob a6cfe5fa77c5cf0b75bba91ff6f8732b287d2805
 ```
 
-## CP1177
-[Archive manifest](Checkpoints/1177/ARCHIVE.txt) (Git blob fab653daa5fda8dd0aedf552fffe3af4034e3e75).
+## CP1197
+[Archive manifest](Checkpoints/1197/ARCHIVE.txt), Git blob 3659792002d6e9ac74ebf91cba0d45c8adc292ae.
 
 ```
-Archive: AOP-CP1177.zip
-Bytes: 21893
-SHA256: aced96b77aaa662fb7f708f71898b5e95a88db21e2f50f5e292a27d3df442377
-Library: libfile_fde3_f-b3bf653678108191a70d089165a933d6_d793ecd50af08191a0a41d7e23b43661
-Matrix core A,B>=4 true StrongTwoFrame and odd PairReady q2 via actual graph pole and two-pole UFD, exact rational RAW44/45 reconstruction; fixed n=AB−A−B all C and C-axis-only auxiliaries, near-unbalanced ordinary interval with explicit odd deletion exception. Root/peer PASS. q3 restoration separate, not unrestricted AOP/Lean.
+Archive: AOP-CP1197.zip
+Bytes: 6857
+SHA256: 16896c551e8fb9e61aba9188013673d8af9bb1cba9fab710ac2d4c3da0d58694
+Library: libfile_fde3_f-9855fab67b80819196c2df07a82b9e0c_d793ecd50af08191a0a41d7e23b43661
+Exact finite quantitative threshold for CP1196 equal symmetric fourfactor: every N=192k+184,k>=1 (N>=376), all physical capacities literal polynomial bounds. Root/peer PASS, both adjacent by CP1196 actual upper and whole-point deletion. Not all N/universal AOP or Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1177.zip 21893 bytes blob 44b698b1a0acb79ce1da45ad548e8aeeb6beca87
+AOP-CP1197.zip 6857 bytes blob 82aba42cd7b7f6eb5fbd2592efa66d13cd667a5e
 ```
 
-## CP1178
-[Archive manifest](Checkpoints/1178/ARCHIVE.txt) (Git blob efb62dde3bc6c558d49d146b3826d86f0ac95b11).
+## CP1198
+[Archive manifest](Checkpoints/1198/ARCHIVE.txt), Git blob 1056398037352c0bcb4b795e2adb8c66bb18c457.
 
 ```
-Archive: AOP-CP1178.zip
-Bytes: 7972
-SHA256: e2460bf094488d7ca2afe5c6e082adabd9464dd705843bcaf0594d53ff9a502e
-Library: libfile_fde3_f-c604113aa0448191b43859b085fbb7c7_d793ecd50af08191a0a41d7e23b43661
-Actual arbitrary nonperfect free strip vector Gale extension from actual perfect base, maximal jet rank by balanced Fourier/binomial minors, exact adjacent/all-u; CP1174 all-j odd total now any M>=h+j,N>=2h−j+2 with no L divisibility. Root/peer PASS. Not even total, unrestricted ordinary formats, AOP, or Lean.
+Archive: AOP-CP1198.zip
+Bytes: 8584
+SHA256: d6008c3865eaef0f838d48129c5ac1491e5a5aa1ae7a351a02f2a170b37ba095
+Library: libfile_fde3_f-6de196e463d08191867bed9cac71ab12_d793ecd50af08191a0a41d7e23b43661
+Actual fixed binary Hamming-neighbor central normal frame a3 and all a>=5, exact rational a5 reconstruction and uniform tau² graph induction. a4 excluded, central local quotient only, no full a-owner marked transfer, no unrestricted AOP/Lean. Root/peer PASS.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1178.zip 7972 bytes blob 5de72985134926d184106b04e5500fac480f9e2c
+AOP-CP1198.zip 8584 bytes blob c40a356cae1e15811d92b0c5e1083c4ea6062565
 ```
 
-## CP1179
-[Archive manifest](Checkpoints/1179/ARCHIVE.txt) (Git blob 37b42a3005786d4f97e18cdb8bcb1bc8b10aab2d).
+## CP1199
+[Archive manifest](Checkpoints/1199/ARCHIVE.txt), Git blob e0996ee8c6a8f182be8de4a0fca234a2e6bebd6c.
 
 ```
-Archive: AOP-CP1179.zip
-Bytes: 11212
-SHA256: 412659e62d4721a62a59c5e477a8f4639626759d43f9f7abdee9f032d4dfe3db
-Library: libfile_fde3_f-132702e2843c8191be92a3f8966d76d8_d793ecd50af08191a0a41d7e23b43661
-Matrix all A,B>=4 strong q3 frame and exact actual restored-radial odd q2 floor repair, independent exact RAW44 first7 reconstruction; every ordinary rank on explicit near-unbalanced C0..(A−1)(B−1) interval without previous odd exception. Separate q3 marked divisible and safe groups only. Root/peer PASS. Not all AOP/Lean.
+Archive: AOP-CP1199.zip
+Bytes: 8779
+SHA256: 733a236f29fe20e435554f10cf288d74eb59cc55e1b0763a4a95393e5e7c752c
+Library: libfile_fde3_f-e0883ca65d5881919363d4d4a0fae109_d793ecd50af08191a0a41d7e23b43661
+Matrix deep fixed count q=G−2,H=2q+2,n=AB−2G+2, true cross quotient and odd shared two-extra normalized actual perturbation, exact all-C marked min rank under min>=5 even/min>=6 odd q. Root/peer PASS. Adjacent ordinary ranks explicitly separate, not whole AOP/Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1179.zip 11212 bytes blob 505b5715aac59732fd577ddbda911ee689f69a61
+AOP-CP1199.zip 8779 bytes blob d660a763d614ac8ba51859ed28b901c25056a707
 ```
 
-## CP1180
-[Archive manifest](Checkpoints/1180/ARCHIVE.txt) (Git blob bc1eef34d34a6ada16b4f61a3714568c649d74dd).
+## CP1200
+[Archive manifest](Checkpoints/1200/ARCHIVE.txt), Git blob e6be541adf5fd81c85be7089afa779396ca8899f.
 
 ```
-Archive: AOP-CP1180.zip
-Bytes: 6017
-SHA256: 4bf180aa0efcad8017aff01d576fd7459beba115d2454799573e1964ec616ae3
-Library: libfile_fde3_f-fc43f31ac4508191b8eac0d75b37ebe0_d793ecd50af08191a0a41d7e23b43661
-All a=4b+3 wide-slab actual perfect 4factor families, d=3(a−1)/2,J−1=dL,L>=2,L2+L3=J+1 positive, physical donor and narrow pair control, complete fiber Schur. All ordinary ranks at these exact forms, comparability iff proportional splits. Root/peer PASS. Not arbitrary nonperfect/AOP/Lean.
+Archive: AOP-CP1200.zip
+Bytes: 6283
+SHA256: 1d937ccb38d44737212acd2a36e8d6b9927b03c7a4d3d30c03de924875ba8098
+Library: libfile_fde3_f-17dd11a1847081918f679660fbced566_d793ecd50af08191a0a41d7e23b43661
+Actual matrix GCD-reduced nondivisible q packet and true two-axis graph enlargement with cross pure radial labels, exact finite old dimensions and independent pole target count guards, all-C marked rank conditional on these guards. Root/peer PASS. Ordinary adjacent and unrestricted AOP/Lean not inferred.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1180.zip 6017 bytes blob f5dad6b10a77dc324c600beca9579010405b0501
+AOP-CP1200.zip 6283 bytes blob e44fa7c8e600a259235777418535fdf463b76b65
 ```
