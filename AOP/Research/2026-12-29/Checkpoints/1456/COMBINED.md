@@ -1,0 +1,2 @@
+# Combined variable-minimum core aspect up to four
+Actual proof CP1454 establishes all ordinary ranks for k>=4, B>=10000,k<=B<=A<=2B,A<=C<=2(A+B). ASPECT-FOUR.md plus immutable ERRATUM.md and peer audit establishes same with 2B<=A<=4B. Union has B<=A<=4B, all 4<=k<=B, B>=10000,A<=C<=2(A+B). No hidden residue, offset or aspect phases within these exact guards; no conclusion arbitrary larger A/B or general AOP.
