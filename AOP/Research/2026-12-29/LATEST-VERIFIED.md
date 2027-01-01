@@ -1,3 +1,9 @@
+# REPAIR ACCEPTED — 2027-01-02 07:50 JST, CP1712
+
+The CP1708/1709 quarantine below is superseded ONLY for original strict natural h=p+1 lower/upper and combined fixed p5/p6 counts, by mandatory real J-scale repair CP1712 at f1c3e9f9df0fa2dd4c9b9326e54d42ede1b179c2. Original CP1699 alone remains INVALID; consume original lower/upper ONLY with mandatory repair f0017b69b7e23aad82d7320c755dcad66532b5bc6206cf11e4b7cc123061d7f6 and independent audit ba4437b95d4b5641c101492311ab10af9726405b65e4fd184f5fe912bbac2c7c. Exact physical finite support split and normalized x_D=ερX, actual low pole controlled, finite ρ then ε then τ. Restored p5 67/67,p6 85/85 strict natural fixed p only, previously reopened 4 now genuine. Other above-divisible candidates not automatically accepted. User notified07:50. Preserve historical correction and original audit. Universal AOP OPEN, no Lean.
+
+---
+
 # AOP recovery interval through CP1711 — 2027-01-02 07:47 JST
 
 # Important correction, CP1708/1709 — 2027-01-02 07:43–46 JST
