@@ -1,0 +1,83 @@
+# AOP independent synthesis V8 delta — 2027-01-01 16:19 JST
+
+**Immutable cutoff CP0910** (Git f8bf9c21f589776a883e43ac3315b44759a3b1b7). This extends V7 SHA256 d899e03592fe1718d8eb6618d7c3883564ab57f5d88c2fb37bc8b4ab07cdfd11; V6 SHA256 07383d6975b8493c3d87a357ed4446ebfaf8de3bc0cb4a1770a805c1daabc265 and V5 remain immutable. Use original archived packages/audits, not this index as a replacement proof. **AOP arbitrary prescribed formats remains OPEN in this research. All current items mathematical paper-level (some exact finite arithmetic/minors), not Lean.** No H3 progress asserted.
+
+## 1. Exact marked terminal cases and legitimate defects
+
+Vector dimensions in all formulas; (d,B,C;t;u,v,w) means t ordinary observations and u,v,w A,B,C full-factor marked fibers. All true generic ranks are affine span ranks.
+
+- **CP0877, CP0879, CP0883** jointly solve EVERY marked binary-axis threefactor profile (2,B,C;t;u,v,w), including actual marked defects; CP0877 also all collapsed matrix profiles. CP0877 initial low-owner gate; CP0879 exact singleton-strip correction (m=1,n>=2 or transpose); CP0883 high-owner complement m=t+w>B or n=t+v>C, exact formula 2BC-rq+min(min(2,r)u,rq), r=(2B-m)+, q=(C-n)+, transposed if needed. Do not replace binary ranks by raw expected ranks. When m=1,n>=2 inside low-owner chart, p=B-1,q=C-n,F=pq,A=q+tp,P=(n-t)p,D0=2F+A+P and the exact radial increment is min(2u,D0,u+F+P). Collapse with d=1 leaves (B-t-w)+*(C-t-v)+ minus independent pure u radial marks, truncated at zero. These are actual universal marked terminal formulas, not only same-sign strategies.
+- **CP0886** arbitrary split width d, m>= (d-1)B or transpose, exact rank dBC-rq+min(min(d,r)u,rq), r=(dB-m)+, q=(C-n)+. Equality actual ordinary own radial kills one-dimensional weak contraction; actual coordinate row and Vandermonde packing. Covers all u. **CP0887** independent-column regime n<=C,u<=C-n (or transpose), all m/d: exact base codim q r+v a+t b, q=C-n,r=(dB-m)+,a=((d-1)B-m)+,b=((d-1)(B-1)-(m-1))+; actual radial decrease min(d,r)u. Outside small-u gate do not extrapolate.
+- **CP0882** restricted ternary (d=3) divisible packet regime, two exact integer seed determinants. **CP0899** now covers EVERY ternary profile within **3<=m<=B and 3<=n<=C**, any u,t and residues: unbounded symbolic head/strip tiling and bounded physical 270 kernels, independently reconstructed 270/270, total D9828/max100. CP0882 overlapping cases reuse only. Ternary m/n1,2 and intermediate-high counts are not universally solved by CP0899.
+- **CP0906** aligned actual projective frames t<=N+1 on (N,N,C) give true skew corank lower CN(N-1)/2-(N-1)(t+u+v)-Cw. In particular actual marked node (3,3,5;4;1,2,0) exact rank44, corank1, from genuine upper and existing structural lower. **CP0909** strengthens actual aligned (3,3,C) high-aux, t<=min(4,C), w=0, a=u+v>=(6-t)C-2t: exact corank max(0,3C-2(t+a)), all listed distributions. No assertion for smaller a outside strict gate at this cutoff.
+- **CP0900** actual reverse upper from known ordinary odd-square Koszul defect plus genuine full binary sibling ranks: b=2m+1, 1<=j+l<=floor(m/2), w=b-2j, v=b-2l, s=3m+1-3j-3l, marked (3,w,v;s;0,3j,3l) rank <=3wv-1. Exact corank not proved generally. **CP0903** actual alternate parent (3,w+1,v;s+2;0,3j-2,3l) full for j>=1 via a different balanced binary split, despite genuinely defective pure child in old split. Specific subabundant parent (4,3,5;5;2,0,0) exact rank58 via alternate axis. This is genuine counterexample to treating failed chosen strategy as parent defect. SECOND independent audit of CP0903 (not a new proof) retained with this delta: KOSZUL_GUARD_ALTERNATE_ACTUAL_SPLIT_INDEPENDENT_AUDIT.md SHA256 9e44b79d05fb29e4e779fb47fce32f841eb95e9be3e84049774c6f33463c7ec6.
+
+## 2. Genuine fixed ordinary closure and general positive split gates
+
+- **CP0898** novel fixed ordinary (3,4,9,10) actual full rank1080 at r47 via exact physical GF1009 witness (not arbitrary quotient matrix); radial47 det858, quotient610 det331, literal moved owner, full1080 matrix with1081 raw columns. True room−1 deletion gives independent r46. Both criticals -> all ranks for that single literal format. Two independent reconstructions.
+- **CP0902** formerly V3-obstructed (7,9,13) both criticals GF-free: r30 rank810 = true child376+434; r31 rank819 =378+441; 46+39 exact structural DAG nodes. All ranks for that literal format. Negative earlier balanced-tail strategy still not defect.
+- **CP0907** true common Hamming coordinate cells, generic core tangent lower concavity, literal incoming neighbor pure arms and integer roster validators. Exact simultaneous GF1009 evidence for five prescribed ranks. Perfect (3,4,4,4) and (3,4,5,6,7) all ranks; (3,3,5,5) upper only. All-axis obstruction for (8,8,8,8) and (9,21,27,64) is to same-sign coordinate roster, not an actual upper on generic ranks.
+- **CP0888** arbitrary d>=a positive shifted balanced R0 upper; **CP0892** actual R<R0 true upper using exact finite capacity/Hall; **CP0896** true lower finite capacity companion. Both actual gates -> all ranks for corresponding prescribed fourfactor formats. Upper only cannot imply lower; failed gate cannot imply defect. CP0904 dispatcher distinguishes prior-only vs candidate opt-in, exact known ordinary exceptions and genuine width1 recursion, not exhaustive.
+- **CP0908** even 2n split of marked ternary profiles, at most8 binary masks and exact three-color conflict allocation, plus odd-width proportional singleton floor/ceil tail and at most64 true binary child evaluations. Positive gate actual expected rank via common shared physical labels. CP0910 exact arbitrary-order equal-width balanced allocation for <=4 active colors (168 downsets;382032 exact combinatorial checks) and arbitrary fixed p support reduction using cofactor circuits with Delta=(p+1)!; conditional upon actual proved child masks. UNKNOWN != BAD; positive verified masks sufficient; negative only chosen strategy, never generic parent defect. Finite arithmetic counts not counts of solved tensors.
+- **CP0905** actual overcomplete owner-pair extension of CP0857: >=3 nontrivial core factors, diagonal paired disjoint supports, q+w_i+w_j<=M, exact true marked formula under stated gate. Shared physical S and actual raw diagonal-pair rank, no unrestricted higher-order leaf evaluator.
+- **CP0890** low ell2,t1,kappa1,n4 full actual four-source Rado and prime-box sufficiently large family all-rank, not general ell2, not all-axis blocked. Source exact actual moving S/coker correction; do not count arithmetic diagnostics as theorem scope.
+
+## 3. True mixed transfer versus unresolved physical ranks
+
+- **CP0878** actual weighted adjacent delete/promote Sylvester and coform contraction, V2 mandatory clarification: projected owner width min(g,H), correct same-sign bound Wmax−1 (not G−1 for collapsed owners). Requires true local ranks. CP0884 exact full-owner elimination rank F·P+rank reduced and inherited pure unit padding; conditional actual raw adjacency, sufficient unit-rich gate U>=(d−1)(Wmax−1). CP0885 spare-channel / redundant donor conditional, not universal both-small.
+- **CP0880** width1 and exact bilateral physical Schur tD+t²s F C(I−tsAC)^−1Y, finite Cayley-Hamilton visibility certificate, invariant no-recovery only within fixed deformation family, not global defect. **CP0889** sparse actual cubic delete/promote test, exact finite support/degree reduction, no actual general cubic witness. **CP0893** genuine width1 linear-section visibility reduction to actual restricted maps with all-projective-lambda condition, no general restricted-map rank theorem.
+- **CP0891** actual primitive private-aux rank1 gate, true common-label UFD maximal-minor gcd, projective divisor incidence; perfect marked cube all N>=3, t=0,u=N+1,v=N(N−1)−1,w=0, tight kappa=delta=1. **CP0895** N3 explicit illustrative integer determinant and physical first-order check, not additional family count. **CP0901** arbitrary donor width one primitive matrix deletion slice and all other slices full, conditional on actual generic deletion cokernel equality; only rank1 gate. 
+- **CP0897** actual paired private B/C aux same core and split point, true high donor ordinary radial redundancy (strict high), distinct boundary weak-slot conditions. j independent receiver probes and literal source relations. Perfect marked family p>=2, A=B=p+1, C=(p+1)h, t=0, (u,v,w)=(C-j,j+pC/(p+1),p²), 1<=j<=min(C,p²), direct parent high gates fail. This is actual both-small marked geometry under stated conditions, not all ordinary AOP.
+- **CP0894** neutral radial exact local actual cancellation incl moving S and several neutral controls; conditional local theorem, not full t2 or all low ell. 
+- **CP0881** near-critical actual rank concavity and codim<=3 one new pure tangent fills. If true rank deficit j established, valid lower-through-r−j or upper-with-one-point consequences; not universal proof of exact critical rank.
+
+## 4. Remaining true obligations at cutoff
+
+A. Prior V5/V6/V7 scopes remain: known literature min3/selected min4/5/6, >=161 and special families as precisely scoped, exact all fixed mδR profile arithmetic and physical capacity where proved, actual global higher-word/shield etc. None is an arbitrary prescribed-format solver. Universal ordinary split arithmetic loss <=n−2 (fourfactor<=2) CP0871 and weighted projected recursion CP0875 do not prove true marked child rank or actual rank-j repair. As marked recursion expands, weights are actual projected widths, not just original unprojected dimensions. Some coordinate decompositions have real exceptional children; true gaps must recompute from actual local ranks, not nominal arithmetic.
+
+B. Actual recursive marked leaf ranks: width1 matrix and binary ternary all covered; high-count arbitrary width, independent-column small radial, bounded ternary low-owner and aligned high-aux now substantial. Still incomplete for ternary m/n small outside these exact gates and middle owner counts, for d>=4 middle regimes, and arbitrary >=4 core factors. Genuine marked exceptions must be recorded with actual upper/lower, not discarded by expected generic rank assumption. Need exact child-rank formulas or valid structural alternatives; do not infer defect from failure of any allocation.
+
+C. Mixed transfer: in fixed actual tuple need rank of raw physical coefficient map K→Q (including moving S corrections), not an arbitrary matrix, and possibly higher-order true Schur. Actual rank1/paired/spare/neutral specific gates accepted, broad unrestricted j<=2 for fourfactor or j<=n−2 arbitrary order remains unproved; may require more than arithmetic loss if a child is actually defective. Need common open proof for every claimed actual source and receiver test, including at small rooms, target-private labels and no new fake owners.
+
+D. Concrete unresolved benchmark (3,5,11,13;r74) N2145,D29, room−1; actual structural children 494/1650 sum2144, K2,Q1; rank bracket2144..2145, not known defect. Need actual physical nonzero rank-one transfer or alternate valid proof. (8,8,8,8) N4096, D29: upper r142 full4096 actual at split4+4 counts71/71; lower r141 currently structural bracket4088..4089. Candidate marked child (3,8,8,8;53;88,0,0,0) true perfect target1536, split second8 into3+5 yields true sum575+960=1535, K1,Q1; rank1 physical candidate in progress, not accepted at CP0910. Same-sign coordinate obstruction of CP0907 does not imply actual defect. Need actual child closure plus unrestricted official lower r141 connection. Other fixed higher-order profiles must be solved by exact prescribed dispatcher or broad proof; no sampled counts establish universal coverage.
+
+E. Entire AOP remains mathematical research; no legitimate completion percentage from unbounded families or checkpoint counts. Preserve all known exceptions and unbalanced threshold/citations from prior ledgers, avoid duplicate accepted evidence. Use actual criticals plus monotonicity, exact fixed-parameter interval gates and true geometry; formal Leanification begins only when exact paper proofs stable.
+
+## 5. Fixed checkpoint references (Git SHA, independent audit SHA when available)
+
+CP0877 5d045a2c7b20b19055ea06814f524465880e8613 / 55c1f171dec223df6749b7a09d7ab42ae45ba0e5388b0cb6a9df7fe642a63d4f
+CP0878 cdc85f4bd39b5e856bcca354f1bae53eb7a35f42 / e9c4c619d6b9b405a57c9833a53ab57db7123b29897a66e31442c742fe882620
+CP0879 89c35e9dbd4c3e23a8b9ca67705e47101d9e97ad / 024b71d570b91daadf74ea409c6a610dda3e2e41f396aa70a342be0ff69504c2
+CP0880 1fae8959b65e0830d866220fc441617f0494378e / 39d87aed044e57c1653af253076380c8a61a773972e1559a0e9b3f46ce0a758c
+CP0881 ba54442c33c259b3bae281103d324d153ab93f56 / 5220c65ee75888255b318de308d77f9cc8f33675999e3d25f267101c1d8f4f1d
+CP0882 6eda5f0c4f5a7f6e0d941eb1167d1b545289f979 / 2af27f707cdb0df468b020818d7a84e712707d4ea5c81a4b1fef058887bcf3dd
+CP0883 d0c17a0241c33b67a85cba8bd04e4a5701c3c817 / 2b76735fce56477225ac2360c75de00adc79f331023446430b796fce78c3d401
+CP0884 5a3aa86497acf1520d37d7fce43a9e997ea7b628 / 9f3b3be8be104da53ca476fc03deddc9f6388c1a9acd45beb7f0d7c58362a90f
+CP0885 be8c05f320587dc652ba731dc4ac015e602b3c18 / 2c2eeda20f90f939fe9507ae94fb323b95972687b2f70aa4dd60b2f5c7826383
+CP0886 20073e6f8917c7b30593a50475a093785f7d05ce / 2c20dafb0e9b34b2ee00da49065a9911d1cc48c05c315b90e4fda94eaaf15902
+CP0887 55244553960e48a5f1054c8144d34ba2396fd0ad / 1e2d7f23e8fd9cded99d0c6898b8c3fc26898038eb51b80eb3eb3f17bbcd7d96
+CP0888 6f26f78fc749289eb47018731a2ce5576ea9342d / 12e7d6a4df70e5f3ada9f9dc0ac1d58c1ea117d43773ae5140861838c57dcc4e
+CP0889 2059c8bb06220461fd2b6ed791b74464092de804 / 6d1aa6e5d855f6d4073b5de38efef7c16cec02aca7d8652ab4ad822c5a0f3862
+CP0890 9f2a9bba47289c5a1c30eebe1b66c3ec169299bb / c7f8c93537932ff23e89223b35bdc8eb417004d2b1a0a8c564c7c744c8de0767
+CP0891 c31047f91c62590f9b6145597fb1d7278cdc793f / 13dc9a9fc9bfa56a5de0903d96af9eb43cd3c20f407c7a465afc9f100d901792
+CP0892 55835305610002bec542a6a9d0b52243e2b1b0aa / c578ae00c5b8f9b42dad653ff07aa6f62efacd8c44ef5afd8a90164fafe904a2
+CP0893 7cfd49665796d61ed3f8bb122c674f6cf37957a4 / 13cf0d4115d5c1cdd4a4e274cb60617ecfbd20a51a3cd894ad899495becd8fbb
+CP0894 c0ae162cb6a30c91e341a37b863026d425e81730 / 23586239c4c45fe10c2b5441e3ecf703b853e86cf846cc5c69d9eb93dfb66abe
+CP0895 d66e35713c387ebea9d6814a394f0caa6a44eb45 / raw witness44cdeb229ca6cca72ef5891ffec5f2b399d651de440971de398bd73bb68616bb
+CP0896 4dedd5050086377924a34d2436f3c9556390268f / 87db46d9cccc8b16cf4e95c044a31806f13465abbc8fbb6d41ed10aea5b76ee4
+CP0897 2712d15f4fb3c14a31d5e272c4ae2b0a7934d8f4 / d251aeeae2cb73c7b22051d874fab351c3c62967824379d4260ce3c20a45a117
+CP0898 a54daf7d2f824a2944f7a9f0cdefd5058bf50013 / aa5e06eb960a909aa101be47b94f739531451cd6c309f6861e1b907ce71fad36
+CP0899 a90512ba98882c69e8d80cc306c9b7a1714b84bb / e2285ba8717f61a0392947412d31dda04254af1d36a6d971cec542a15730e03d
+CP0900 69470a56c2b79e0c4ea5bacab73ebddfe494aa7b / 472d2641fba26aadfce5144915556ca9a495d946627ea43ab968fbd93d7c5f57
+CP0901 1529f280b9141aeeeffbef8b2f64a0f703bdc5e9 / 850e57cb693c222b785154f6a7c5eb87de3171fcd81a210f3ff8be45173c0e0d
+CP0902 7e5b765d5d3d72b5f19eb192ce7cb3091de10459 / 623375782b853a968dbf89a2745f682802d22d997e3a0c248c1d0b5a0fe64997 (second ba43d546e0d4a42c00130cb894c19bbd6be6b0cc7a2fc6c813e0e2704b3d5202)
+CP0903 71907298bf8937f329b1904b5b15761071ecc0fa / official combined audit62337578..., second 9e44b79d05fb29e4e779fb47fce32f841eb95e9be3e84049774c6f33463c7ec6
+CP0904 03c7ae4a82f8e65ea983265cab8578e06aa66e36 / d7e3cfca772f6f9cfa45df4761bcd2bc93159a7fe0cfeb79263f11118bdbe2a9
+CP0905 887f12bdb626b4cb3b994d9c7994e1f013bae20c / c34458cdb9855ae4b9c6fb4571036960f24f1bafa0867da5036669e4856c03db
+CP0906 53ad403a10bdcd4706ab9a6599f7828b6dd3474e / e5e931d7b4285813be6ad707836de8813ccc3abebabb0b3e1f6a303b9281fd2c
+CP0907 33a91617df25b1e2c487d13fa827f1cb47610631 / b3f669c72585c737b7f9252d20b79679fbe56dc3b1d24b9cbc388173426c77c2
+CP0908 ceab4f4252251d167ac71fb5cf1c93b1dd9cea11 / 0741989c971f5f537d5177cb65537b6da2de104f9d3e9d10bdb29254e480dd11
+CP0909 4637de38dc294128ab84bc7a7e0e4f6056364834 / 99c9a2a7999896b806bb80f3f5412faaf68cdcfe8c0fc1f64232531500d6036e
+CP0910 f8bf9c21f589776a883e43ac3315b44759a3b1b7 / 1ceaec61fa27b0393aa9c9e33226f618f337d7572bcccc21d07123f9a79198fc
+
+All these Git/audit mappings are from the sealed parent checkpoint records, not claims that this index independently restored every old archive again. Full archive SHA, Library IDs and file lists remain in immutable checkpoint manifests. Post-cutoff true radial-row tight transfer independent PASS sent separately sourcea3c0e145... aud0ad43f62...; do not preassign/claim its checkpoint until parent archives.
