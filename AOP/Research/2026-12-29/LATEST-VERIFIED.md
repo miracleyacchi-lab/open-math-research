@@ -1,8 +1,8 @@
-# Latest verified AOP continuation (2027-01-01 20:13 JST)
+# Latest verified AOP continuation (2027-01-01 20:39 JST)
 
 The universal AOP conjecture remains unproved. This is mathematical research, not Lean certification or official submission. Rectangular H3 is frozen/read-only. Do not roll back existing accepted commits or count a conditional rank lower bound as universal proof.
 
-**Most recent verified checkpoint CP1120:** immutable commit `e860b5017c77d68e9a2adc4e6ff421ce8b48096a`, [manifest](Checkpoints/1120/ARCHIVE.txt). All source objects remain under `Checkpoints/` with individual ARCHIVE.txt, SHA256 and exact Git/Library retrieval. No earlier files removed. This pointer is a recovery aid, not a new result.
+**Most recent verified checkpoint CP1140:** immutable commit `5141419ec65493eac61eb59b52785d44d553494b`, [manifest](Checkpoints/1140/ARCHIVE.txt). All source objects remain under `Checkpoints/` with individual ARCHIVE.txt, SHA256 and exact Git/Library retrieval. No earlier files removed. This pointer is a recovery aid, not a new result.
 
 **Current residual ledger:** [CP0952 independent V10 delta](Checkpoints/0952/RESIDUAL-DELTA.md) at `e92df570dd4e819f94c41fd62c403e32b44bd117`; includes CP0915–0947 and verified post-cutoff 0948–0950. Earlier V9 [CP0916 archive](Checkpoints/0916/ARCHIVE.txt), prior checkpoints and legacy README/RESIDUALS preserve the full historical baseline. Do not infer older live index 0554 is current.
 
@@ -166,6 +166,31 @@ Current six roles active at 19:35 JST. AOP universal classification (including i
 - **[CP1119](Checkpoints/1119/ARCHIVE.txt) eb579dc96e55e7abfe8a9dc3b4940b7aa9d2cf37**: uniform actual StrongQFrame for every core>=3 and integer 3<=q<=G; symbolic two disjoint actual tangent star base, arbitrary physical factor enlargement, all parity residues of strong subset span. If q|G then exact C-axis-only mixed at n=t+w=P−G−q, every C, and ALL ordinary ranks at the isolated width C*=floor(nG/(G+q)). In particular q=G gives C*=floor((P−2G)/2) for every core>=3, no finite scans. For q∤G intermediate mixed GPA rank not inferred, safe group regimes only. **Not a continuum assertion** between divisor endpoints. Actual mathematics independently audited; no Lean.
 
 The previous "arbitrary factor/minimum" goal now genuinely reached in multiple explicit ranges, but the interior balanced region and general mixed residue profile proofs still open. All-rank exceptions/globally AOP conjecture classification not resolved. Six roles actually active at 20:05 JST. 
+
+### Verified CP1121–1140 (20:39 JST)
+
+- [CP1121](Checkpoints/1121/ARCHIVE.txt): literal pure-covector threshold gate, superseded in scope by CP1123.
+- [CP1122](Checkpoints/1122/ARCHIVE.txt) `4dd8682584a42a026c7c3d643273122c1cc6aa05`: actual upper for fixed odd minimum >=7 and fixed q>=1 sufficiently large width, both parities; lower separate.
+- [CP1123](Checkpoints/1123/ARCHIVE.txt) `bb5027366769e3fa27a284b352dc7b61cc2fe6e3`: ALL actual marked profiles at exact t+w=P-G-1 for core >=3 and arbitrary core-axis auxiliary counts, any C, exact rank. Empty heavy circuit/one real crossing; no other threshold claim.
+- [CP1124](Checkpoints/1124/ARCHIVE.txt) `6b59de8b750acbd1d78ae3e0b404f66bbac8485a`: multiaxis perfect inverse and uneven-grid same-sign criterion; mixed signs lower only.
+- [CP1125](Checkpoints/1125/ARCHIVE.txt) `677624f4ed8bc0e48051a2299868d4f304e6b6b3`: actual nondivisible-q multi-residual and continuous ordinary band floor((P-G-Q)G/(G+Q))..P-G-1 with >=4 core factors, one width D>=Q^2+2Q-1, rest tau>=Q>=3. C-axis aux only.
+- [CP1126](Checkpoints/1126/ARCHIVE.txt) `c61a9f250cc9e6edc61fc10b77397b850f7f86f0`: structural SPD equal-grid integer-roster obstruction, NOT a tensor defect.
+- [CP1127](Checkpoints/1127/ARCHIVE.txt) `216edcfa67b89a3b22ecd50346e182ac849c3271`: all sorted perfect 3-factor A>=3, ell>=1, reduced denominator q<=4, every rank exact. Six remaining small-min infinite families, 8 exact physical GF1009 kernels and audited arithmetic/reconstruction.
+- [CP1128](Checkpoints/1128/ARCHIVE.txt) `08528a17e626431924b9c2cce32cbd423c59e757`: arbitrary h, independent owner t<=min cores, unconditional h|t; nondivisible bounded literal reduction only.
+- [CP1129](Checkpoints/1129/ARCHIVE.txt) `2154a27b76a838b583a79186058fcda3d548b8b9`: V2 corrected actual simultaneous multifactor enlargement. Continuous band as CP1125 with Q=3 k>=6 G>=14, or Q>=4 k>=max(6,Q) G>=Q^2+Q-1; no large individual width. V1 immutable but stronger corollary only V2.
+- [CP1130](Checkpoints/1130/ARCHIVE.txt) `84fbf9a0842172135e10346d325ca4418b11279e`: conditional global common-reserve physical boundary platform; not rank alone.
+- [CP1131](Checkpoints/1131/ARCHIVE.txt) `b83ddbd463729c29c1822e33ba5e3836e5f502e0`: actual same mixed Fourier-shell label under exact guards, appropriate lower or upper or perfect, shared X Pluecker independence and true terminal correction.
+- [CP1132](Checkpoints/1132/ARCHIVE.txt) `3cbce61acab0d6c537b1f095b7f98ae1149b8e3b`: arbitrary h>=4, t<=min cores, large quotient floor(t/h)>=4h+10, h|L and even/free-block parity gate; perfect unbounded reduced denominator families.
+- [CP1133](Checkpoints/1133/ARCHIVE.txt) `51b383a3836270b3545734747d631b691eb8eb47`: real target-order refinement, variable-gap perfect family every fixed odd a>=7, q=2j unbounded, j multiple 2P sufficiently large. Low f positive chart forces q<=3.
+- [CP1134](Checkpoints/1134/ARCHIVE.txt) `bd457d9a8dce015b13ac9319ee939f2867817e36`: unequal-grid physical X/O derivative full-fiber and Sylvester bound, diagnostic actual upper 23 of (4,5,2,10) only, no lower22.
+- [CP1135](Checkpoints/1135/ARCHIVE.txt) `4e18c6b4e1bf3590c4e244638393c7ae26246f80`: removes parity/free-block gate for arbitrary h>=5 with CP1132 other independent-owner/large quotient guards; real two-cell half quotas and common pure UFD interpolation.
+- [CP1136](Checkpoints/1136/ARCHIVE.txt) `9e5d67b6b28609caab7123c31c4ef10004ab037f`: literal s=1,m=1 nondivisible q exact radial threshold and floor with old a0>=q,n0>=H0,P_M>=H0+1 and >=3 factors. No s>1.
+- [CP1137](Checkpoints/1137/ARCHIVE.txt) `d78599951d736685500e7e3f343ed534078b225d`: k>=4 balanced core max g<=floor(G/2), m<=min actual widths, any c, D>=G, exact finite Gale group min(mG,cD) via true pure-radial quotient buckets. Same-sign no-other-aux groups exact.
+- [CP1138](Checkpoints/1138/ARCHIVE.txt) `ea27363b5c1c55290b3d2699a27b9ab4ac26732b`: reduced D/G=m/c and A>=2m-1 entire radial row, adjacent affordable D0,D1 exact all ordinary ranks across continuous C interval. Explicit cofinal comparable-core and unbounded aspect p family.
+- [CP1139](Checkpoints/1139/ARCHIVE.txt) `146141790a67cea62b9219762fc1c66f0a833589`: target-only physical stripe typed local normalized platform, base M_leaf=0 on same restricted product, obstruction preserved and exact clarification. Not final all-room rank.
+- **[CP1140](Checkpoints/1140/ARCHIVE.txt) `5141419ec65493eac61eb59b52785d44d553494b`**: odd a>=7, P=a-2, q>=4, c=b+P+q, u=P+q, b>=16u(u+a), 2b>=(a+2)(aq+4). Both true adjacent critical ranks, hence all ordinary ranks, without perfect or signed-room margin guard. Genuine variable q, e.g. order sqrt(b) for fixed a. Original source and correct explicit aggregate dependency clarification are preserved. Exclusions finite only for fixed a,q; infinite as q varies. Independent math PASS, no Lean.
+
+All checkpoint archive blobs and exact Git/Library readbacks verified. The current mathematical results are partial sufficient regions, not a complete classification, not an external novelty assertion. Six roles actually running at 20:35 JST. Current research: arbitrary h middle/both-side owners, variable-q outside envelope, nondivisible residual shared rows, arbitrary marked mixed axes, code center cap and actual relay final consumer. Candidate sources require audit before inclusion.
 
 ### Genuine open obligations
 
