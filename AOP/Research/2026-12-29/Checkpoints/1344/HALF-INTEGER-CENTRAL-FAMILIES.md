@@ -1,0 +1,19 @@
+# Both literal ranks at all half-integer central aspect ratios
+2027-01-02 JST. Actual new two-binary rectangular families using HALF-INTEGER-MIXED-BLOCK.md SHA 69c941be5ba0a1917f4280f1043c7f173aa5ead56bb7ed21d7337df9f67329f5; local parity extension included below. Peer pending.
+
+First extend local mixed theorem: for q>=1,m=2q+1, a>=1,s=a+1, with all m selected ordinary labels, at r=floor(ms/2) actual augmented list spans two last axes, at r=ceil(ms/2) independent (assuming needed row count<=b). For s even this is original exact perfect. For s odd, a even>=2, use (s−1)/2 complete m-row special+paired blocks consuming a−1 extra families, leaving one family supported on q nonowner rows (floor r) or q+1 nonowner rows (ceil r). The leftover G/H ordinary Cauchy derivative lists each span their row groups at q case, each independent at q+1 case, by ordinary Cauchy matrix rank (same source physical rates witness; rank opens intersect all other row-block tests). No selected radial in leftover; all selected radials in special block. Actual finite last projection movement makes complete blocks full by previous Schur, and leftover stays full/independent by openness. All source extra physical vectors remain independent (supports separated). Thus exact rectangular max rank. At row r<floor, project a larger retained row quotient witness further by actual opposite extra pure-star row plane; projected list still spans. At r>ceil, retain additional physical row coordinates (smaller target e-plane), the previous row submatrix still independent. All actual opposite row populations recomputed by e=b-r. Last quotient axes are set separately and actual C lifts valid as usual. This preserves genuine witness rather than abstract coordinate projection. Local source rates and row marks independent of the target last subspace; target pure-star e-plane realizes any chosen retained quotient.
+
+## Both critical ranks
+Take q>=1,m=2q+1, u>=1 satisfying 4u≡3 mod m. Define
+  a=2u-1,
+  b=(m+2)u-2,
+  t=(m+4)u-3=b+a,
+  K=2t/m (positive even integer),
+  c=t+K.
+All a>=1,b>=m (u=1 cannot satisfy congruence for m>=3), t<=min(c,2b), c>b. For fixed m and growing u aspect c/b→1+4/m=1+2/(q+1/2), distinct from integer reciprocal rays. Let S=b+c+1,N=4bc. With r=b-a=m u-1, s=a+1=2u, note rK-ts=-K. Consequently N-2tS=-2K, with 0<2K<S since K<b+t+1. Literal R_-=2t−1,R_+=2t.
+
+Upper use a=e=a. Partition K actual last axes into K/2 groups of two; assign each m source owners, consuming all t. Each local block full by r=m u−1<ms/2=m u, exact actual projection of perfect witness. All block rank opens intersect via intrinsic per-owner chart relabeling. Both directions full augmented span; independent actual last lifts since all K axes covered t<=c. Physical split derivative from true core kernels surjects actual split cokernel, finite Schur gives upper.
+
+Lower use source populations t and t-1. For high→low, s'=2u,r'=m u,K'=K+1; use K/2 complete m-owner/two-axis blocks (one last axis unused) all actual independent by exact perfect theorem. Source t owners have projected rank K, so t-K<=target last span t-1 and independent lifts exist. Reverse low→high, s'=2u-1,r'=m u-1,K'=K; use K/2 blocks with one source owner omitted in last block (all others m): actual independent since r'>=ceil(m(2u-1)/2)=m u-q. Omission preserves independent local sublist, and choose omitted owner in larger G group so actual Y_G,Y_H projections both still span, hence all K axes covered. Independent true last lifts since source t-1<=c. Thus both directions actual augmented independence, full split kernel exactly core kernels, actual cross derivative injective, finite Schur gives lower.
+
+Terracini/subset/append yields all ranks. This is not general arbitrary aspect, but complements previous integer and m/(m-1) families with all half-integer q+1/2 central and near-square ratios. No Lean or tensor sweep.
