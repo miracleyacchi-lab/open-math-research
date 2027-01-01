@@ -1,0 +1,64 @@
+name: Square H2 continuation segmented certificates
+on:
+  push:
+    branches: ['research/square-h2-r3-20270101']
+    paths: ['.github/workflows/square-continuation.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        group: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+          sparse-checkout: Friedland/Submission/SquareR3-20270101
+      - uses: leanprover/lean-action@v1.7.1
+        with:
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - name: Stage and verify both files
+        run: |
+          set -euo pipefail
+          export OMA_FC="$PWD" OMA_LINT_MERGED=1 LEAN_NUM_THREADS=1
+          src="$PWD/candidate/Friedland/Submission/SquareR3-20270101/"
+          mkdir -p stage/{data,tools,reductions,proofs,statements} results
+          cd stage
+          for p in tools/{check.sh,lint.py,oma_stage.lean,oma_guard.lean,oma_audit.lean,proof_checkout.py} data/catalog.json reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.{R1,R1.H2.R2,R1.H2.R2.H1.R1,R1.H2.R2.H1.R1.H2.R1}.lean; do
+            curl -fsSL --retry 3 "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/625f40beb5d1e1f3ac06961835f9d9b20c05d59a/$p" -o "$p"
+          done
+          for p in reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3{,.H3.R1,.H4.R1}.lean; do
+            curl -fsSL --retry 3 "https://raw.githubusercontent.com/miracleyacchi-lab/open-math-agents/d532bb46bc9af4b64fdf5fb1c46f2c74f13d515a/$p" -o "$p"
+          done
+          cp "$src"reductions/*.lean reductions/
+          cp "$src"{more,sub1,sub2,sub3,big,outside,upper,lower}/reductions/*.lean reductions/
+          cp "$src"continuation/proofs/*.lean proofs/
+          files=(proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H3.R1.H2.R1.H2.R1.H4.R1.H2.lean proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H3.R1.H2.R1.H2.R1.H4.R1.H3.lean proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H4.R1.H2.R1.H2.lean proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H4.R1.H2.R1.H3.lean)
+          for p in "${files[@]:$(( (${{ matrix.group }}-1)*1 )):1}"; do
+            sha256sum "$p"
+            v="../results/$(basename "$p").json"
+            bash tools/check.sh "$p" "$v" || { cat "$v"; exit 1; }
+            cat "$v"
+            python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["verdict"]=="accepted" and d["ok"]' "$v"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: square13-verdicts-${{ matrix.group }}
+          path: results/
