@@ -44,7 +44,7 @@ Universal AOP OPEN. H3 frozen; no Lean/official submission. Mathematical proof a
 - CP1589 candidate snapshot only except subsequently separately accepted sources, no promotion. Universal AOP remains open; no Lean.
 
 
-## Verified additions through CP1620, 2027-01-02 06:10 JSTnominator4 all marked aux counts q4,a even≥4,b≥a+2 or odd≥3,b≥a+4,r=2a−1; exact perfect τ4/8 rays with a≥22 using actual bases and stable transfer. Nonperfect mixed hub remains.
+## Verified additions through CP1630, 2027-01-02 06:18 JSTnominator4 all marked aux counts q4,a even≥4,b≥a+2 or odd≥3,b≥a+4,r=2a−1; exact perfect τ4/8 rays with a≥22 using actual bases and stable transfer. Nonperfect mixed hub remains.
 - CP1597 ACTUAL two-binary nonquadratic natural parametric h1 and h2 both signs every p≥1, including perfect, via true parity/owner and GOOD graphs with prior accepted opposite even. No arbitrary h or nonmixed extrapolation.
 - CP1598 MAJOR ACTUAL arbitrary a≥4, B≥4096a²,B≤A≤4B, floor((aAB−2G)/2)≤C≤aAB−G−1 with G=a+A+B−3, all ordinary ranks; exact physical dimension substitution, a-way eigen reserve and short old residual seam. Equality end C=P−G separately direct q0, not original interval. Min4 broader low B threshold CP1585 retained.
 - CP1599 MAJOR ACTUAL all m≥2 including3 for all last C≥B with comparable A≥10^300,A≤B≤2A,m+D_ex≤A/100 and actual disjoint mixed alphabet flags/markers/payload/outer code capacity. Full balanced all rank and exact unbalanced defects P−G<n<min(P,C). Explicit factor-count improvement 2h1+h2+r+6 under exact payload/code constraints; no arbitrary factor count. Actual common singleton crop m3 high word L_ex≥30 itself.
@@ -71,3 +71,14 @@ Universal AOP OPEN. H3 frozen; no Lean/official submission. Mathematical proof a
 - CP1619 ACTUAL compact 3×2 actual even denominator hub, d1 q>=10 a>=22 or q8 a>=26, d2 q>=22 a>=q+2 and explicit q18/14/10 thresholds, exact parity and corrected arithmetic. No odd q/nonperfect.
 - CP1620 ACTUAL arbitrary denominator q>=2 primitive perfect fourfactor long-aspect family A>=10q,gcd(d,q)=1,2qB<=C<=3qB,q|C,t=q dAB/S integer coprime q; explicit infinite actual examples each q. ALSO actual low-owner empty-slot same-sign window, q-divisible all-u and exact one-d active/empty best rounding. No arbitrary global mixed or perfect.
 - Universal AOP open. No Lean or official PR.
+
+
+## Verified additions through CP1630
+- CP1621 ACTUAL RAW birational a2 transform effective row/owner independent coordinates, no global mask rank. CP1622 ACTUAL local binary outer small-own (2,4,A,B) even t>=2 or odd t3,5,7,9, t<=min(A,B), all u; true 20 fixed base witnesses and symbolic pure Fourier growth.
+- CP1623 ACTUAL odd denominator ternary perfect-boundary hub even a>=400, odd q>=3a/4,q<=a−2,d1/2, exact packing and 27 fixed used residue kernels; no odd a/nonperfect implication.
+- CP1624 ACTUAL infinite fixed-min nonperfect families per d and rational density x=p/q>=3d+1, exact q>=2 (q2 even d), A/B congruence and actual Farey same-sign both endpoints, no arbitrary other density.
+- CP1625 ACTUAL natural strict mixed p1 h>=3 all3 cases and combined p>=20h³ all positive mixed signs including perfect (exact prior sources), generic linear own mask conditional only; CP1628 ACTUAL natural p2 h>=3 all12 arithmetic cases through accepted physical rowwise gate. No p3 or arbitrary h small p claim yet.
+- CP1626 candidate snapshot only. CP1627 ACTUAL low-pop pure row telescope local small packet p,q<=t/256, t>=256,s<=A/10, true actual factors, exact guarded same-sign/direct pair and examples x fixed or sqrtA; no primitive straddle. Also true dual-Rado nonincreasing quotient ratio enlargement with old exact all-C and h+L<=g−1,h+2L<=D,t0<=n0.
+- CP1629 ACTUAL arbitrary aspect k>=64 every fixed H=hG+r, integer h>=1,r>=0,h+r<=k−2, actual binary start and unit growth; ordinary C islands from consecutive r only.
+- CP1630 MAJOR ACTUAL arbitrary q equal-width multi-slab actual shared-d physical scalar first order with true residue/caps, pκ<=b(δ−d+1) lower or p min(κ−d+1,t−U)>=bδ upper and literal owner capacity; actual deletion and receiver promotion, no perfect/zero slack or unrestricted global adjacent proof.
+- All exact source receipts and immutable/live indexes. Universal AOP OPEN, no Lean.
