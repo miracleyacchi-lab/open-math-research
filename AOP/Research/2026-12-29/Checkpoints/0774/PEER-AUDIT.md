@@ -1,0 +1,6 @@
+# Independent cross-audit receipt
+
+The mixed-repair lane checked the new partial stack proof in PARTIAL-STACK.md and returned mathematical PASS for k>=50, m=floor(k/10), joint rank>=2m. It checked the full typed counts and local labels; T<=k/2+1 implies the star union plus special cells fits H0; nonreserved centers, portal indices and the special row fit; E_b other-slot 6m h_b simple population fits the empty shared tile capacity; neutral counts and typed exclusive-label capacities fit; portal cells lie inside the source star but outside every receiver edge star and are excluded from singleton quotient rows; hence the actual independent source unit coordinates project to exact receiver cokernel rows. It also confirmed that the C′ source fibers survive S by nonzero reserved coefficients and distinct endpoint lines, the singleton projections are onto, and all local receiver paths are isomorphisms in C′. The local raw rank of the added source is q+2m. Passing the nonempty local rank-open to the unrestricted parameter space and intersecting all remaining path-rank opens is valid. No specialization of all receivers at once, no proof of the entire star-portal stack, and no Lean acceptance is asserted.
+
+This is a second mathematical audit by a separate research lane; the source, first audit and new proof are retained together for independent review.
+
