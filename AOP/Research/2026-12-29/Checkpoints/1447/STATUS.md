@@ -1,0 +1,3 @@
+Actual nearcubic threefactor a>=4e80,c<=1.01a literal critical proof with all residues except nonhomogeneous extreme HIGH kappa<m/1e6, using true moderate/low/seams; independent mathematical PASS on both coordinate roles, exact earlier weighted incidence and first-cycle seam. Both criticals individually must pass. No arbitrary far aspect claim.
+Actual full short min4 comparable (4,B,A,C), B>=10000,B<=A<=2B,A<=C<=A+B, all phase and all ordinary ranks. Real width8 marked lower + one-/two-special binary graph + exact finite remainder; independent PASS. No standalone width8 marked upper.
+Actual elementary scalar matching dispatcher for arbitrary outer A permutation gate, root verified. Not new geometric theorem. Universal AOP OPEN, H3/Lean frozen.
