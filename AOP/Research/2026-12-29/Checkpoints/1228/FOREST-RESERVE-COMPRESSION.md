@@ -1,0 +1,62 @@
+# Actual sparse helper reserve compression: forest coefficient rank and projected pure radial reserve
+
+2027-01-01 JST. New additive mathematical proof to SPARSE-HELPER-INCIDENCE.md SHA1534141aedf61c4032e27e51175ea893e6e460f318192a2b43c27e82b97b7832, high s2 MATRIX-HIGHQ-HELPER-PACKETS.md SHAe73628ba20bb6962555e14e2582f229932b70a72b79d52c637a5b41211d79c12, and general s≥3 bridge packet SHA d0c5a2ab927d4905e91451f7572c94e309d1f1f472b3b7b1abf53721989b5f5b with optional compressed tiles SHA c57937ecb36ef13c0029cb93613b296411aadf0029381ee28c5bd5a7daf0ca30. Requires independently accepted underlying actual quotient proofs. New rank-open proof changes only reserve capacity in extra-evaluation witness and resulting exact ordinary interval. No finite computations, no full AOP/Lean, independent audit requested.
+
+## 1. Physical reserve and exact projected extra radial independence
+
+Use any local sparse helper packet with g group tile targets, L extras, r directions per shared target, residual chunk length u=q mod r (0<=u<r), h shared groups. Original sparse proof assigns consecutive chunks of length u (last chunk may shorter rowfull) to extras; each active extra touches at most two adjacent shared groups, and each group contains an interval of coordinate directions. Helpers only for unassigned dirs of touched group; count ≤r L as previously proved. All group tile radials, bridge labels, actual directions, helpers and extra label count unchanged. 
+Instead of choosing each actual extra first label u_f in a separate basis row and actual z_f in a separate col, reserve common actual subspaces Rbar⊂A of dim M+1, Zbar⊂B of dim T. All extras are actual generic pure u_f⊗z_f within Rbar⊗Zbar, with u_f,z_f independent freely varying label variables (not assumed mutually independent if many). Group coordinate tile rows and cols in fixed complementary actual vector subspaces of A,B. For given extra e, quotient by its true matrix tangent is V/(u_e)⊗Z/(z_e), with a direct decomposition into projected reserve row R=Rbar/⟨u_e⟩ dimM and group rows, projected reserve col Zres=Zbar/⟨z_e⟩ dim T−1 and group cols. 
+Actual other extra radials project to pure ̅u_f⊗̅z_f in R⊗Zres, f≠e. If M(T−1)>=L−1, these L−1 actual pure projected labels independent generically. Indeed for fixed e, projection maps from Rbar,Zbar onto their quotient individually surjective, others' pure factors freely vary, pure products span quotient; choose successive independent products. This is nonempty rank-open, simultaneous all e by irreducible actual full extra factor product. Does not require all extra u's or z's independent. This reserve×reserve block is separate from every tile core and helper projected entry (helpers take group column), so no overlap with other radial/test ranks. 
+If L=1 can use M=0,T=1 (no other extra projected row). Uniform guards below normally use larger. Actual e radial itself lies in its own tangent and is not counted among n−1 projected radials.
+
+## 2. Forest contrasts after eliminating genuine shared direction pivots
+
+For packet geometry allocate each of g group tiles in complementary physical coordinate row/col blocks; dimensions 2×r for high s2 or s×(s+r) / compressed s×(r+1) for arbitrary s, as proven appropriate. Use p distinct column blocks, cycle shared groups in their order through blocks (at least p>=2 if h>=2); enough row bands times p to place all g groups. Hence adjacent shared groups in DIFFERENT column blocks and each block hosts at most ceil(h/p) shared groups. 
+Each group radial collection and r true direction products independent in its tile, exactly prior sparse helper witness. Private test directions of a given extra e only on its own private groups. For shared groups, test assigned directions of e, other directions when group touched by e receive own helper. Helpers target f at shared direction D=x_dir⊗y_h have actual formula R=(x_dir+u_f)⊗y_h. In quotient by T_e:
+- own helper f=e becomes exactly D in group tile, since u_e killed;
+- other helper f≠e becomes D + ̅u_f⊗y_h in group tile plus row-reserve/group-col block.
+No other component in reserved cols. Each shared direction uses a DISTINCT actual tile column y_h (high pair directions X,Y,Zs one per column; arbitrary s bridge columns). 
+
+Establish linear independence of all selected nonown radial projections plus e tested directions, after first eliminating tile radial basis columns. Each shared direction D_j belongs to its own tile direction quotient coordinate, distinct across groups (even if same actual col, their row blocks distinct). For a shared group touched by e, at every one of its r directions there is a TRUE D pivot: either a tested assigned direction of e, or an own helper unassigned to e. These are mutually exclusive and cover all r. Eliminate each other f helper's D part using this pivot, leaving ̅u_f⊗y. 
+For a shared group NOT touched by e, any helper labels there are from f≠e. If none, nothing. If m>=1, choose one helper as D pivot (its D component nonzero); subtract it from the other m−1 helpers, leaving (̅u_f−̅u_f0)⊗y. The pivot remains independent by its unique D component. This group elimination does not alter any other tile; private directions independent and no helper spill there. Thus only remaining independence to prove is for, at a fixed physical group column y, reserve row vectors nominally
+    e_f  (unit, for group touched by e)
+    e_f−e_f0 (contrast, for group not touched by e)
+mapped to actual projected reserve vectors ̅u_f in R. Here e_f are just coefficient coordinates on L actual extra labels, NOT physical invented rows.
+
+View each contrast as oriented edge of a star on corresponding helper target labels in that shared group. Unit e_f is represented as edge e_f−e_e modulo e_e, using distinguished e as star center. Within each group star coefficient vectors independent (distinct leaves). Any TWO groups sharing same physical col block are nonadjacent in shared sequence, since adjacent groups cycle through p>=2 distinct blocks. An extra touches at most two ADJACENT shared groups. Therefore the sets of extra labels touched by groups in that column block are pairwise DISJOINT (nonadjacent cannot share an extra). In particular at most one e-touched group on a given physical column. Thus for a fixed physical column y all the selected nominal edge sets are disjoint stars (forest). Their actual coefficient vectors e_f−e_g independent in C^L: strip leaf coefficient successively, or direct since stars disjoint; all edge vectors have total coordinate sum0, so their span intersects the single line ⟨e_e⟩ trivially (that line has nonzero sum unless zero). Hence independent also in actual nominal quotient C^L/⟨e_e⟩. This explicitly covers unit versus contrast competition and same-column labels; no assumption of independent arbitrary helper row entries. 
+For fixed extra e the actual projection map C^L/⟨e_e⟩→R, sending e_f to projected ̅u_f, can be any map when u_e fixed nonzero and other u_f vary freely in Rbar. Thus any fixed set of these independent nominal vectors of size <=M maps independently on a nonempty actual rank-open. (Choose their images independent by extending coefficient basis; choose lifts u_f; generic nonzero u labels afterwards.) Finite intersection over all physical col test sets AND all distinguished extras e yields common generic actual reserve first-factor data. Also intersect the projected other-extra radial independence open §1 with actual pure z_f labels. No imposing incompatible coordinate row bases per target. This proves exact independence after tile/D pivots and hence extra true eval rank under reserve count bound.
+ 
+## 3. Explicit M bound and finite capacity substitution
+
+For u=q mod r>0, an interval of r shared directions meets at most ceil(r/u)+1 consecutive chunks (even with final shorter chunk, number boundaries inside r positions ≤ceil(r/u)). Each active chunk length u except maybe last, all chunks disjoint. Write d_j touched extras in group j. For an assigned direction in a group NOT touched by e, helper count d_j−1, contrast count max(0,d_j−2)≤ceil(r/u)−1. An unassigned direction occurs only in FINAL partially assigned shared group (columnfull case), adding at most one to this bound. For group touched by e, other helper count≤d_j−1 ≤ceil(r/u), one extra over usual contrast bound; at most one such group on physical col. Thus for fixed physical col, bound
+    M_needed ≤ ceil(h/p)*(ceil(r/u)−1)+2.
+Any nominal contrast set also ≤L−1 by forest independence modulo e_e; safely take min(L−1, preceding bound). For all local packets up to k*,l*, use h*=(q mod r)/gcd(q,r) (maximum shared groups with sparse allocation), 
+    M >= min(l*−1, ceil(h*/p)*(ceil(r/u)−1)+2),
+    M(T−1)>=l*−1.
+If u=0 no shared helper directions, reserve-contrast bound 0 and just other extra radial product inequality needed; exact guard below may use more. If l*=1 and bound M=0, no other extra rows; choose T≥1. 
+Choose integer p, M,T with p>=2 whenever potential h*>=2, and available actual cols/rows sufficient to place g groups:
+  high s2: p ≤ floor((B−T)/r), p floor((A−M−1)/2) >= k*;
+  arbitrary s≥3: p ≤ floor((B−T)/Wtile), p floor((A−M−1)/s) >= k*, Wtile=s+r or compressed r+1 (respective actual source).
+Retain group exact quotient witness capacity, label count n≥w k*+l*+r l*, all other group guards. These are exact sufficient finite reserve checks for all local packets (can also use sharper actual packet h,L bound individually). Once enough rank-open in each actual extra evaluation obtained, release only helper formulas, intersect exact group quotient rank-opens in SAME bridge-only diagram, lift true quotient rank to unrestricted actual tuple, as prior proof. No new compound source assumption. Local balanced incidence and global gcd packets then exact marked all C.
+This may reduce actual required row reserve from l* to M+1 and col reserve from l* to T, especially when chunks long and many col blocks. No claim every nondivisible middle shape passes.
+
+## 4. Broad explicit ordinary corridor improvement: simple two-column reserve is enough
+
+Even without the sophisticated row compression, retain L independent actual first reserve rows so M=L−1 (or worst-case l*−1). Choose T=2 actual reserve columns (if one extra T=1 suffices). Distinct generic projective z_f in this 2-plane give nonzero projected col label for every f≠e; other extra images independent because row projections independent. This is exactly §1 plus simpler original sparse helper row uniqueness, hence rigorous. No arbitrary q plane matrix assumption. 
+For sorted a,b≥80, high s2 choose every integer d with
+   2 <= d <= D=floor((a−2)/5).
+q=G−d, r=d, n=ab−2G+d, k*≤q, l*≤d. True skew strong q-plane applies (q>=d+1, d≥2), group-specific basis guard from SPARSE-HELPER §3. Set M=d−1,T=2 conservative across all packets. 
+Let m=floor((b−2)/d)≥5 since b≥a and d≤(a−2)/5. Then 
+   q=a+b−d−2 < a+m d
+from b−2<(m+1)d. 
+Actual eval grid count m floor((a−d)/2) exceeds a+m d: since
+   m floor((a−d)/2) − (a+m d)
+      >= m(a−3d−1)/2 − a
+      >= 5*((2a+1)/5)/2−a =1/2 >0
+using d≤(a−2)/5 and m≥5. Hence ≥q and all group capacities. Col blocks m≥5 meet adjacency. Group-specific outside Tsum capacity floor((a−2)/2)floor((b−2)/d) at least same since d≥2. 
+n≥ab−4b≥19ab/20. Label count d k*+l*+d l*≤d(a+b)+d+d²≤2ab/5+ab/400+ab/25=(177/400)ab<19ab/20 (using b>=80 and d<=a/5). Thus every such d exact physical sparse helper packet applicable, with simple two-column reserve. No need independent forest argument for this explicit shape corridor; that is additional general finite guard above.
+Therefore all consecutive ordinary counts n_d=ab−2G+d for 2≤d≤floor((a−2)/5) are actual exact expected at EVERY c. The true ordinary all-rank band is
+    ceil( (ab−2G+2) G / (2G−2) ) <= c <= floor( (ab−2G+D) G / (2G−D) ).
+This strictly increases previous D=floor(a/8) (min a>=80). Entire literal floor+ceil in consecutive verified counts; no separate PAPER upper. Width Θ(ab) for comparable dimensions, beyond previous compressed near-unbalanced Q≈a/2 corridor but still not necessarily connects to it. All actual normal and bridge source hypotheses separately retained. No claim every intervening aspect passes, no new tensor computation.
+Independent audit requested for physical forest coefficient rank modulo chosen actual extra, common generic u,z projections, helper/test independence and exact broad shape bound.
+
