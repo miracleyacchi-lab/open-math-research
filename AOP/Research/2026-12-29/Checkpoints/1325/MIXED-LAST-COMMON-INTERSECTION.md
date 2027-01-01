@@ -1,0 +1,33 @@
+# Actual non-coordinate last-vector blocks using Cauchy common intersections
+2027-01-02 JST. Proof candidate, no tensor sweep or Lean. Builds on actual augmented source columns in PROOF.md, SHA 979c73d5159b435f6ebc2cc8942ac32133e7e4fd1ff591b7321615c4b0dc0d23. Local directional theorem only; no general critical rank closed here.
+
+Let source extra count a, target extra count e, r=b-e, s=a+1, H=r-a>=2. All source core marks and owner rates as in previous result. For a selected block of m owners, choose actual opposite extra row plane to delete e row coordinates disjoint from ordinary labels in selected block (possible when their number <=r). The retained r-row quotient at formal epsilon=0 after permitted column rescalings has augmented column span for ordinary owner i
+ L_i = K e_i + diag(f_i)V, f_i(l)=(lambda_i-lambda_l)t_i/(t_l-t_i) for l!=i; row i arbitrary;
+where V is span of projected v_h, dim a. For extra owner k,
+ L_*k=V + K diag((mu_k-lambda_l)/t_l)v_k.
+These are limits of actual augmented column spans as earlier; a rank minor at the limit yields actual finite nonzero epsilon. Work with literal column lists, not fictitious shared vector changes. For every selected owner individually, dim L_i<=s (exact when indicated below).
+
+## Ordinary-only block
+For m>=2, m<=H, all m ordinary labelled source rows retained, the common intersection can attain
+  dim intersection_i L_i = max(0,r-m(H-1))=max(0,m s-(m-1)r),
+and each dim L_i=s.
+
+Choose V=ker W where W is H×r, each column has one nonzero entry (take1), columns partitioned into H nonempty groups, each of the m selected owner labels in a distinct group. Extend a basis of V to actual vectors v_h by zero on deleted rows. It has dim r-H=a, all original v_h independent. For each ordinary i the columns q_* derivatives at epsilon=0 have nonzero row factors f_i(l) for l!=i, choose distinct nonzero t_l and distinct lambda_l. Condition x in L_i is precisely existence of v in V with v_l=x_l/f_i(l) for l!=i (v_i free). Thus for every W group h EXCEPT the group containing i, membership requires
+   sum_{l in h} (t_l-t_i)/(t_i(lambda_i-lambda_l)) x_l = 0.
+Own group has no constraint because free v_i solves its single equation. Each L_i has dim r-(H-1)=s, because H-1 group constraints each nonzero and disjoint supports.
+
+In intersection of all m ordinary owners, each W group has m constraints if no selected owner in it and m-1 if one. For a group of n_h row coordinates, rank reaches min(n_h,capacity_h) where cap=m or m-1. Indeed there is at most one fixed selected-owner column j in this group, and if present, its vector over constraint rows i!=j is nonzero. All other columns may vary lambda_l while fixing t_l distinct from every selected t_i; vector entries (t_l-t_i)/(t_i(lambda_i-lambda_l)) are nonzero diagonal multiples of rational functions with distinct simple poles lambda_i, hence such vectors span the constraint-row space. Thus choose independent columns to rank min(n_h,cap), including the fixed column if useful. All groups use disjoint variable nonowner rows; common fixed selected owner rates/slopes generic distinct; finite individual rank opens intersect.
+
+All capacities>=1 and total m(H-1). Choose n_h>=1 with sum r and each <=cap if r<=total cap, each >=cap otherwise; place prescribed owner labels as above and fill others. Then total constraint rank min(r,m(H-1)). This proves exact common intersection at actual limit and gives the asserted dimensions.
+
+## Block with one extra owner
+For m>=3, m<=H, a>=1, block of m-1 ordinary and one extra k0, same intersection and individual dimensions attainable. Use same partition W with each ordinary owner in distinct group, choose h0 not containing any ordinary owner. Place v_k0 in kernel of W supported on group h0 with >=2 coordinates (e.g. difference of two coordinate vectors). Other v_h any basis extension. At actual limit W diag((mu_k0-lambda_l)/t_l)v_k0 is supported on h0 and nonzero generically (the two factors differ), so L_*k0 precisely kernel of all W rows except h0, dimension a+1. The combined membership constraints per group are m unless ordinary-bearing or h0, in which case m-1. All capacities>=2, sum m(H-1), and h0 cap=m-1>=2. Choose n_h as above with n_h0>=2 (possible since a>=1, r>=H+1). Each group has rational Cauchy constraint rows from ordinary owners, plus constant1 row when h!=h0. Distinct simple poles and constant are independent; nonowner row vectors varying lambda_l span full constraint row space. Fixed selected-owner column, at most one, is nonzero. Thus exact rank min(n_h,cap). This supplies identical common intersection. Chosen v_k0 may vary with W partition, but is shared actual source extra tensor, and extra rates distinct generic.
+
+## Literal mixed last directions
+Choose m-1 independent actual last quotient coordinates Y_1,...,Y_{m-1}; for these m owners assign first m-1 y_i=Y_i and last y_m=sum Y_i. All other owners' last projections outside this block. For linear map from direct sum of augmented column spaces L_i to row quotient tensor span(Y_1,...,Y_{m-1}), kernel consists exactly of copies of common intersection with opposite signs, since each Y_i coefficient requires x_i+x_m=0. All individual augmented columns independent by dim L_i=s. Therefore actual augmented list rank equals
+   m s - max(0,m s-(m-1)r) = min(m s,(m-1)r)
+in these m-1 last coordinates. Witness at formal epsilon0 produces nonzero determinant minor at finite nonzero epsilon, so this is genuine local mixed last-coordinate actual rank. This proof uses only the same physical owner rate across all its columns; the one actual y_m is shared across all its columns.
+
+Several disjoint owner blocks can be assigned disjoint groups of last quotient coordinates. For each block proof may select different W, projected target e-plane and source v_h/rates; its actual rank property is nonempty open on same unrestricted original source/target row tuple/rates with fixed last quotient projection assignment. Thus all block opens intersect (all actual variables shared). One may also include earlier coordinate groups among blocks. If all target last quotient coordinates are used and prescribed projection map on t=b+a source owners has rank K, independent actual lifts exist because t<=c and target last-span dimension c-K. If some unused, require projected rank U with t-U<=target last-span. All other true core ranks remain as earlier.
+
+Open: arithmetic block packing for both literal critical directions and sufficient capacity for many extra labels. Blocks with >=2 extras share V at this limit; intersection may be larger than expected. Claims here only ordinary-only m<=H and exactly one extra m>=3, m<=H. No assertion that full AOP now follows.
