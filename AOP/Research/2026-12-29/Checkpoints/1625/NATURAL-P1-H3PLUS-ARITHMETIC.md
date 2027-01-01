@@ -1,0 +1,7 @@
+# All natural p=1,h≥3 mixed odd cases covered by existing CP1481
+Exact arithmetic composition only, no new local rank proof or tensor computation. Use independently accepted paired one-relation reserve PROOF SHA6a9dfdc53929317c2ca765ef928ddecd6a5a3a73f2f08f0182b74eb29698cb16 with mandatory RAW normalization SHA71139e63a552c34496f4292bed3f0699619c2a7917c0a773b59075d2b0ebb70c and interpolation repair SHA f7591bd... as CP1481. Same natural low-ratio shapes a=u+2p+h,b=3u+4p+2h+2,c=6u+11p+6h+5,R=8u+12p+6h+5.
+For p=1,h≥3 strict mixed requires w=u−1≥1, k=5−(h−1)w>0,M=h w−3>0. Thus (h−1)w≤4 and h w≥4. Enumerate h≥3: h3 permits w≤2, w≥2 ⇒w2; h4 permits w1 and h w≥4; h5 permits w1; h≥6 impossible. Exactly:
+ h=3,w=2,u=3,k=1,M=3 (lower);
+ h=4,w=1,u=2,k=2,M=1 (upper);
+ h=5,w=1,u=2,k=1,M=2 (lower).
+Each literal central b<c<3b, N−RS=M−k, |remainder|<u+1+p<S; other literal critical even. High active L_H=h,m_H=h+1, low active L_L=h+1,m_L=h+2. k0=s_H−L_H u=k, δ0=L_L u−s_L=M, and 1≤k≤u+1 in all three. L_H≥1,L_L≥2. Actual r_L=2u+2+h+2=2u+h+4,r_H=r_L−1, owners within respective r and source t. Actual K_L=2u+5+3h+3=2u+3h+8,K_H=K_L−1, axes fit. Last intersection I=2u+1≥1. Thus exact CP1481 lower/upper gates with k0=k,δ0=M hold as required, no new local proof. Opposite literal even rank central accepted, gives all ranks for these cases. The h1/h2 p1 natural scopes covered by separate sources (not asserted by this ledger).
