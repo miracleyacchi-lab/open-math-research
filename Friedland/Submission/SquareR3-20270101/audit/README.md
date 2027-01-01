@@ -1,12 +1,12 @@
 # 正方 H2 の提出記録（2027-01-01）
 
-[PR #296080](https://github.com/lefttosolve2/open-math-agents/pull/296080) の [提出時点](https://github.com/miracleyacchi-lab/open-math-agents/tree/eac438d0f3a6822c3fd9325bcedf41a43479537b)。既存の5ファイルを除き、今回の追加は縮約 11 本、証明 24 本。正方 H2 全体の完了や上流へのマージを意味しない。
+[PR #296080](https://github.com/lefttosolve2/open-math-agents/pull/296080) の [提出時点](https://github.com/miracleyacchi-lab/open-math-agents/tree/3b6bf41f0631e5e2ef33edafcd411ce25050f2ed)。既存の5ファイルを除き、今回の追加は縮約 11 本、証明 25 本。正方 H2 全体の完了や上流へのマージを意味しない。
 
 Lean 4.33.1、[formal-conjectures](https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53) と [公式チェッカー](https://github.com/lefttosolve2/open-math-agents/blob/625f40beb5d1e1f3ac06961835f9d9b20c05d59a/tools/check.sh) を固定した。各ファイルの親縮約を配置し、OMA_LINT_MERGED=1 で個別検査した。ジョブに複数のファイルが含まれる場合、後続検査の停止と先行ファイルの合否を区別した。提出したのは verdict が accepted かつ ok が true のものだけ。検査結果は [verdicts.json](verdicts.json) に収録。提出時点のフォーク直下でこのディレクトリの SHA256SUMS を指定して sha256sum -c で照合できる。
 
 ## R3 以下の範囲
 
-H3.R1.H1 の40組、H3.R1.H2 の46組、H4.R1.H1 の21組、H4.R1.H2 から分けた9組の計116組中、52 組を提出。これに加え H4.R1.H2.R1.H4 の一般部分も提出した。子がすべて揃った縮約の対象は H3.R1.H2.R1.H1、H3.R1.H2.R1.H2.R1.H1、H3.R1.H2.R1.H2.R1.H2、H3.R1.H2.R1.H2.R1.H3、H4.R1.H2。
+H3.R1.H1 の40組、H3.R1.H2 の46組、H4.R1.H1 の21組、H4.R1.H2 から分けた9組の計116組中、53 組を提出。これに加え H4.R1.H2.R1.H4 の一般部分も提出した。子がすべて揃った縮約の対象は H3.R1.H2.R1.H1、H3.R1.H2.R1.H2.R1.H1、H3.R1.H2.R1.H2.R1.H2、H3.R1.H2.R1.H2.R1.H3、H4.R1.H2。
 
 ## 未提出の末端と (a,m)
 
@@ -14,7 +14,6 @@ H3.R1.H1 の40組、H3.R1.H2 の46組、H4.R1.H1 の21組、H4.R1.H2 から分�
 - H3.R1.H1.R1.H2  (12,25) (13,23)
 - H3.R1.H1.R1.H3  (13,24) (11,26)
 - H3.R1.H1.R1.H4  (8,33) (8,34) (9,28) (9,41) (9,70) (10,36) (10,37) (10,76) (10,77) (11,31) (11,45) (11,60) (11,85) (11,144) (12,33) (12,34) (12,45) (12,46) (12,70) (12,71) (12,145) (12,146) (13,27) (13,30) (13,33) (13,36) (13,41) (13,48) (13,66) (13,83) (13,108) (13,153) (13,258)
-- H3.R1.H2.R1.H2.R1.H4.R1.H4.R1.H2  (9,217)
 - H3.R1.H2.R1.H2.R1.H4.R1.H4.R1.H3  (11,441)
 - H3.R1.H2.R1.H2.R1.H4.R1.H4.R1.H4  (13,781)
 - H4.R1.H1.R1.H1  (20,20) (14,21)
@@ -61,3 +60,4 @@ H3.R1.H1 の40組、H3.R1.H2 の46組、H4.R1.H1 の21組、H4.R1.H2 から分�
 |H3.R1.H2.R1.H2.R1.H4.R1.H3.lean|[accepted](https://github.com/miracleyacchi-lab/open-math-research/actions/runs/53090408825/job/164400387895)|
 |H3.R1.H2.R1.H2.R1.H4.R1.H2.lean|[accepted](https://github.com/miracleyacchi-lab/open-math-research/actions/runs/53090408825/job/164400387802)|
 |H4.R1.H2.R1.H3.lean|[accepted](https://github.com/miracleyacchi-lab/open-math-research/actions/runs/53090408825/job/164400387894)|
+|H3.R1.H2.R1.H2.R1.H4.R1.H4.R1.H2.lean|[accepted](https://github.com/miracleyacchi-lab/open-math-research/actions/runs/53092446926/job/164406862055)|
