@@ -1,8 +1,8 @@
-# Latest verified AOP continuation (2027-01-01 20:39 JST)
+# Latest verified AOP continuation (2027-01-01 21:03 JST)
 
 The universal AOP conjecture remains unproved. This is mathematical research, not Lean certification or official submission. Rectangular H3 is frozen/read-only. Do not roll back existing accepted commits or count a conditional rank lower bound as universal proof.
 
-**Most recent verified checkpoint CP1140:** immutable commit `5141419ec65493eac61eb59b52785d44d553494b`, [manifest](Checkpoints/1140/ARCHIVE.txt). All source objects remain under `Checkpoints/` with individual ARCHIVE.txt, SHA256 and exact Git/Library retrieval. No earlier files removed. This pointer is a recovery aid, not a new result.
+**Most recent verified checkpoint CP1160:** immutable commit `f91cdf7815101a1ac9730942634aca8ad7c059b0`, [manifest](Checkpoints/1160/ARCHIVE.txt). All source objects remain under `Checkpoints/` with individual ARCHIVE.txt, SHA256 and exact Git/Library retrieval. No earlier files removed. This pointer is a recovery aid, not a new result.
 
 **Current residual ledger:** [CP0952 independent V10 delta](Checkpoints/0952/RESIDUAL-DELTA.md) at `e92df570dd4e819f94c41fd62c403e32b44bd117`; includes CP0915–0947 and verified post-cutoff 0948–0950. Earlier V9 [CP0916 archive](Checkpoints/0916/ARCHIVE.txt), prior checkpoints and legacy README/RESIDUALS preserve the full historical baseline. Do not infer older live index 0554 is current.
 
@@ -191,6 +191,31 @@ The previous "arbitrary factor/minimum" goal now genuinely reached in multiple e
 - **[CP1140](Checkpoints/1140/ARCHIVE.txt) `5141419ec65493eac61eb59b52785d44d553494b`**: odd a>=7, P=a-2, q>=4, c=b+P+q, u=P+q, b>=16u(u+a), 2b>=(a+2)(aq+4). Both true adjacent critical ranks, hence all ordinary ranks, without perfect or signed-room margin guard. Genuine variable q, e.g. order sqrt(b) for fixed a. Original source and correct explicit aggregate dependency clarification are preserved. Exclusions finite only for fixed a,q; infinite as q varies. Independent math PASS, no Lean.
 
 All checkpoint archive blobs and exact Git/Library readbacks verified. The current mathematical results are partial sufficient regions, not a complete classification, not an external novelty assertion. Six roles actually running at 20:35 JST. Current research: arbitrary h middle/both-side owners, variable-q outside envelope, nondivisible residual shared rows, arbitrary marked mixed axes, code center cap and actual relay final consumer. Candidate sources require audit before inclusion.
+
+### Verified CP1141–1160 (21:03 JST)
+
+- [CP1141](Checkpoints/1141/ARCHIVE.txt) `bbe456983c17cf5ae5c82d7b4335d66233b0a136`: actual arbitrary-h matched middle even parity with literal double owner rows and explicit partner Hall guard, perfect family t>A.
+- [CP1142](Checkpoints/1142/ARCHIVE.txt) `6d61ab3082cca0413272bf80fc7ed304210f6e46`: matched middle odd parity with actual special coupling and partner-safe Hall; zero-half correction mandatory.
+- [CP1143](Checkpoints/1143/ARCHIVE.txt) `1cf2342a19def6fa544cc228ac6a62de3c23e990`: shared-leftover nondivisible q actual second-jet/Hall, any b>=0, single/multi-axis under old a0>=sq+1 and partial capacity, old enlarged widths<=q−1; C-axis only.
+- [CP1144](Checkpoints/1144/ARCHIVE.txt) `ec86727b92e35136e70c064390f64c1f21e03d3d`: true one-core multiple-owner rows (p<=h−1) block matching even/odd explicit scopes, perfect arbitrary h family t>2A.
+- [CP1145](Checkpoints/1145/ARCHIVE.txt) `79e8a04a43f244ff1a5d1e0a78c38e696c42f58d`: saturated short-chain moment UPPER only, actual Q-failure and redundancy margin; no lower.
+- [CP1146](Checkpoints/1146/ARCHIVE.txt) `9b998e7c4f9ef5075be4a698591eb3caae68a7f0`: actual all-aux-type bucket gate, labeled literal owner/axis certificate; perfect marked family D=G+d, no arbitrary marked profiles.
+- [CP1147](Checkpoints/1147/ARCHIVE.txt) `9fc22eba9cce9112cf881003d0d8cb039e6e41df`: actual BOTH-core grid class block even quota gate, perfect arbitrary denominator family h>=127 coprime6 with t>2A AND t>2B.
+- [CP1148](Checkpoints/1148/ARCHIVE.txt) `e21b7dad40245cd5f7b58bad9f07dbb2774dc1e4`: cyclic ternary and binary code-centered actual finite Gale blocks beyond min-width cap, explicit code existence and exact arithmetic; not parent proof until actual group partition.
+- **[CP1149](Checkpoints/1149/ARCHIVE.txt) `2fb2dbea4ed8f97dfc9c898bac0d4feca0a52cb2`**: literal finite old CP0445/0452/0454 actual both-sign dispatcher; odd a>=7,q=c−b−(a−2)>=8, strict positive K>Af,E>0, shape-only 2b>=(a+2)(aq+4) both signs exact all ranks. LINEAR variable q. Old proof and audit blob readbacks exact, no recomputation.
+- [CP1150](Checkpoints/1150/ARCHIVE.txt) `e7cfe583d3a75345f10952b587f41f0e637b05a3`: deterministic binary linear code with true odd/even and arbitrary residue c, all-binary retained core k=q(q+1), q>=1024, p range, adjacent radial rows give actual continuous last-width all-rank ordinary family, not general C2.
+- **[CP1151](Checkpoints/1151/ARCHIVE.txt) `800a8af7160897c2a14449ce9df08ef12151e135`**: corrected fixed-parameter exact all-room actual physical packet integration, both true adjacent ranks in precise extraction/common strict capacity. Mandatory immutable tail gate c0*>=W+C, q0>=C both tuples; original unamended gate insufficient. All 10 new dependency source texts + conditional corrections and peer/root audits preserved. No arbitrary formats/growing κ.
+- [CP1152](Checkpoints/1152/ARCHIVE.txt) `29b59edf167fd179a7d3eb341019f2d08f0e95a9`: odd a>=7,q1..7,b>=32a² true BOTH criticals, all ranks, no f>=2P restriction. Actual balanced cyclic target ordering, terminal literal and exact κ1.
+- [CP1153](Checkpoints/1153/ARCHIVE.txt) `1b52e27786fc6e1e7520bce34ccdb084858e6966`: any core>=4 q=G−1 actual paired rest-motion cross relation rank, n=P−2G+1 all C-axis-only; restored floor, adjacent qG band.
+- [CP1154](Checkpoints/1154/ARCHIVE.txt) `764c5b6fe51b2fdc5251e6bf0fdc434d8bb1ae91`: exact old CP0455 t>=P raw I/II literal actual half chart guards, q>=6 II threshold automatic inside gates, q7 strict III enhancement. No blanket all shapes.
+- [CP1155](Checkpoints/1155/ARCHIVE.txt) `79c27a36ae12c29d087bed8f6d0ba534732b15c5`: actual q=G−2 both parities all core>=4 with genuine two-extra bridge, n=P−2G+2 exact all C; true adjacent band via previous qG−1.
+- [CP1156](Checkpoints/1156/ARCHIVE.txt) `3b1f286ae5da1cf52044c78b3a350b38570fb92e`: corrected shape corridor odd a>=7,q>=8,b>=32a²,(50a−21)q<=42b BOTH literal signs, and exact orientation-aware general n,A raw-predicate. Mandatory Delta typo correction true abc−r(b+c+P), revised peer audit.
+- [CP1157](Checkpoints/1157/ARCHIVE.txt) `09a54f28d30b903d05ba7429abd77eb1f9d72487`: genuine projective frame t=h+1=M=N, all h>=2, all u; actual product Vandermonde partial fractions/formal determinant. Earlier reciprocal proof preserved. Superseded strips scope by CP1159.
+- **[CP1158](Checkpoints/1158/ARCHIVE.txt) `c4c418299931966673b145aa8c517f4ef4e7e508`**: actual deep comparable four-factor perfect nonuniform Latin high roster (2J,2L2,2L3,4J+1), J>=4,L2+L3=J+1, shared true p C-arm partial O fan and exact physical parity quotient. All ranks via finite Schur. No general comparable/nonperfect.
+- **[CP1159](Checkpoints/1159/ARCHIVE.txt) `6ad94bea90b92c01f3d2b8551f1567dea178fadb`**: COMPLETE marked projective frame t=h+1 for EVERY h>=2,M,N>=h+1, arbitrary first-axis radial u, no strip/divisibility restriction. True product-polynomial extension and adjacent scalar ranks, broad perfect ordinary consumers. Not arbitrary t or auxiliary axes.
+- [CP1160](Checkpoints/1160/ARCHIVE.txt) `f91cdf7815101a1ac9730942634aca8ad7c059b0`: actual q=G−3>=3 three-residual paired 5-radial compound, one-extra rank3m for m<=floor(q/3); ONLY 3|q all-C exact marked and adjacent ordinary band. Other q residues not claimed; invalid naive bridge dropped.
+
+Each receipt is exact Git/Library readback with SHA manifests. Independent mathematical PASS at stated scopes, no Lean. Latest six-role actual check 20:50 JST. Significant remaining directions: finite old-proof chart predicates beyond current corridor; small quotient t=h+j and larger population true multi-frame; exact all residues near q~G; genuine low fixed order comparable nonperfect and uneven transfer; full arbitrary marked other-axis profiles. Candidate drafts require actual review.  
 
 ### Genuine open obligations
 
