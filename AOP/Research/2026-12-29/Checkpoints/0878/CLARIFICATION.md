@@ -1,0 +1,4 @@
+# Scope clarification to weighted adjacent owner-transfer V2 §4
+
+Independent audit verified the actual rank/projection/contracted-core claims. The side arithmetic sentence "|global room|>=G−1 also permits same-sign split in principle" applies to ordinary-only or Wmax<=G marked nodes. For general marked weights Wmax=max occupied raw owner weights (including aux d_j), the analogous greedy-prefix sufficient interval is |R|>=Wmax−1, not G−1. In collapsed core dimensions (2,1), G=1 but a physical aux owner may have weight2; e.g. split dimension d=2, s=0, a_i=1, one other auxiliary of weight2, H=1, weighted T=2, R=0; only width-one split has raw rooms ±1, no same-sign. This example also has capped projected owner width H<raw. Use true projected ranks separately. No change to V2 actual transfer theorem. Original V2 SHA ac19f5af8eabc5fc90ebc716c3164600762dbd0699642b1be86a0db374e8ab11 preserved.
+
