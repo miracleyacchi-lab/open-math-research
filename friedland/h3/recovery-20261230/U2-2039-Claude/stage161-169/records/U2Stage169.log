@@ -1,0 +1,10 @@
+RectangularH3.U2Jan.easy169 {a b c m d H : ℕ} (ha : 5 ≤ a) (cap : a ≤ 8) (hd : 37 ≤ d) (hs : 3 * H ≤ m)
+  (gap : d + 6 ≤ H) (lt : b + d = 2 * expected a b c / a) (rt : c = b + d + H) (ct : m = expected a b c / a)
+  (vol : c * deficit a b c + a * d ≤ expected a b c * L a b) : GridSpan a b c (expected a b c)
+'RectangularH3.U2Jan.easy169' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.U2Jan.closed169' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectangularH3.U2Jan.full169 (m : ℕ) (up : Above m) :
+  secondPort1113
+      (after1267 (U2Sector40.trim1112 (tail1098 U2Sector40.bounds1086 U2Sector40.region1086 U2Sector40.further1094))) ↔
+    secondPort1113 (onBand base (omit169 rest142)) ∧ secondPort1113 (onBand base (cut160 m))
+'RectangularH3.U2Jan.full169' depends on axioms: [propext, Classical.choice, Quot.sound]
