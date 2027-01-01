@@ -44,10 +44,21 @@ Universal AOP OPEN. H3 frozen; no Lean/official submission. Mathematical proof a
 - CP1589 candidate snapshot only except subsequently separately accepted sources, no promotion. Universal AOP remains open; no Lean.
 
 
-## Verified additions through CP1600
-- CP1596 ACTUAL denominator4 all marked aux counts q4,a even≥4,b≥a+2 or odd≥3,b≥a+4,r=2a−1; exact perfect τ4/8 rays with a≥22 using actual bases and stable transfer. Nonperfect mixed hub remains.
+## Verified additions through CP1615, 2027-01-02 06:05 JSTnominator4 all marked aux counts q4,a even≥4,b≥a+2 or odd≥3,b≥a+4,r=2a−1; exact perfect τ4/8 rays with a≥22 using actual bases and stable transfer. Nonperfect mixed hub remains.
 - CP1597 ACTUAL two-binary nonquadratic natural parametric h1 and h2 both signs every p≥1, including perfect, via true parity/owner and GOOD graphs with prior accepted opposite even. No arbitrary h or nonmixed extrapolation.
 - CP1598 MAJOR ACTUAL arbitrary a≥4, B≥4096a²,B≤A≤4B, floor((aAB−2G)/2)≤C≤aAB−G−1 with G=a+A+B−3, all ordinary ranks; exact physical dimension substitution, a-way eigen reserve and short old residual seam. Equality end C=P−G separately direct q0, not original interval. Min4 broader low B threshold CP1585 retained.
 - CP1599 MAJOR ACTUAL all m≥2 including3 for all last C≥B with comparable A≥10^300,A≤B≤2A,m+D_ex≤A/100 and actual disjoint mixed alphabet flags/markers/payload/outer code capacity. Full balanced all rank and exact unbalanced defects P−G<n<min(P,C). Explicit factor-count improvement 2h1+h2+r+6 under exact payload/code constraints; no arbitrary factor count. Actual common singleton crop m3 high word L_ex≥30 itself.
 - CP1600 ACTUAL arbitrary physical fixed-q enlargement from true prior fixed n all-C (not necessarily q|G0), exact k0≤g−2,2k0≤D−1,t0≤n0 and true normal rank/Rado cyclic anchor. No unconditional old base or arbitrary chain assumption.
 - Universal AOP remains open; other dimension ranges, unproved exact global closure and Lean remain.
+
+
+## Verified additions through CP1615
+- CP1601 ACTUAL general actual-core fixed q3..Q=min(g−2,A−3) contiguous via CP1600; exact ordinary C interval. CP1603 ACTUAL genuine fixed-q subformat chain and width1 append, k>=2q or Σmin(v_i,q−2)>=2q sufficient. CP1607 ACTUAL concavity connecting q endpoints to half G under nondominance.
+- CP1602 MAJOR ACTUAL threefactor lower rank with two inequalities 2r<=aA and 2aAB>=r(2a+3(A+B−2)), true full/crop lower; fourfactor nonperfect exterior families a>=24,A>=17a,B<=aA/6 and a>=17,A>=17a,B<=aA/4−2(a+A), 2A<=B<=C<=P/(K+1)−G. Both aspects can grow; no unrestricted aspect claim.
+- CP1604,1610,1612 ACTUAL raw joint high/low small observation and full outer band nonquadratic two-binary, exact independently audited arbitrary-remainder upper, BOTH-SEAM + outer bands covers all natural positive mixed k,M h>=3,p>=20h³ including perfect, opposite even; smaller p and other ratio/outside-natural remain. CP1597 h1/2 prior.
+- CP1605 ACTUAL min3 small extra-word high band 2<=L_ex<=29,A>=1e100 comparable precise guard; with CP1599 many-word and prior lane low bands covers m3 high x all L_ex>=2 in respective guards, L1 separate.
+- CP1606 ACTUAL q6 six marked exact perfect families and all aux, denominator6 even/odd rays, fixed exact 576 witness and genuine mixed-q transfer. CP1615 ACTUAL variable even denominator large q≥16 d1 (both parity) or q≥34 d2 (odd parity), exact true repeated pair hub, perfect base; no odd/nonperfect. Earlier q4 stable CP1596.
+- CP1608 ACTUAL paired pure Rado reduced anchor e=ceil(k0/2) with true prior all-C and irreducibility, physical capped dimension and old product guard. CP1609 MAJOR ACTUAL balanced arbitrary order≥5 high-C all q and all ordinary ranks [floor((P−2G)/2),P−G−1], actual core k≥4 and widths>=4,G≥18,vmax<=G/2−3 or widths>=2,G≥22,vmax<=G/2−3 and residual contributions after largest two≥5; no dominant/lower C.
+- CP1611 ACTUAL perfect q2/3/4 two-level physical progression and explicit primitive q families; local all-u for coprime and exact residue best same-sign thresholds for gcd>1. CP1613 ACTUAL arbitrary-order q234 modular marked Hamming actual neighbor arms with unit determinant and interior population margin, not all singular or ordinary.
+- CP1614 MAJOR ACTUAL balanced three-core widths>=6,G>=26,vmax<=G/2−3, all q fixed counts and high-C all ranks [floor((P−2G)/2),P−G−1], root independent arithmetic and CP1115 q2 real dimension substitution. No huge B threshold.
+- Every individual checkpoint archive exact byte/hash readback, latest indexes immutable and live; universal result remains OPEN, not Lean.
