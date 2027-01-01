@@ -1,0 +1,87 @@
+name: Square H2 widecheck3 recovered proofs
+on:
+  push:
+    branches: ['research/square-h2-r3-20270101']
+    paths: ['.github/workflows/square-widecheck3.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 215
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        group: [1, 2]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+          sparse-checkout: Friedland/Submission/SquareR3-20270101
+      - uses: leanprover/lean-action@v1.7.1
+        with:
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - name: Stage and verify recovered proofs
+        run: |
+          set -euo pipefail
+          export OMA_FC="$PWD" OMA_LINT_MERGED=1 LEAN_NUM_THREADS=1
+          src="$PWD/candidate/Friedland/Submission/SquareR3-20270101/"
+          mkdir -p stage/{data,tools,reductions,proofs,statements} results
+          cd stage
+          for p in tools/{check.sh,lint.py,large_proofs.txt,oma_stage.lean,oma_guard.lean,oma_audit.lean,proof_checkout.py} data/catalog.json reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.{R1,R1.H2.R2,R1.H2.R2.H1.R1,R1.H2.R2.H1.R1.H2.R1}.lean; do
+            curl -fsSL --retry 3 "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/625f40beb5d1e1f3ac06961835f9d9b20c05d59a/$p" -o "$p"
+          done
+          cp "$src"split35/reductions/*.lean reductions/
+          cp "$src"packed35/reductions/*.lean reductions/
+          packed="$src"packed35/
+          case "${{ matrix.group }}" in
+            1) pairs='12_70' ;;
+            2) pairs='13_48' ;;
+          esac
+          files=()
+          for pair in $pairs; do
+            p=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))[sys.argv[2]]["path"])' "${packed}files.json" "$pair")
+            python3 "${packed}repair.py" "$pair"
+            files+=("$p")
+          done
+          # Provide temporary disk-backed memory on this disposable job only.
+          free -h
+          df -h .
+          avail=$(df -Pk "$RUNNER_TEMP" | tail -1 | awk '{print $4}')
+          if (( avail > 50331648 )); then
+            swapfile="$RUNNER_TEMP/square.swap"
+            (umask 077; fallocate -l 36G "$swapfile")
+            sudo mkswap "$swapfile"
+            sudo swapon "$swapfile"
+            free -h
+          fi
+          export MALLOC_ARENA_MAX=2
+          failed=0
+          (while sleep 30; do free -m | head -3; ps -C lean -o rss,etime,comm | tail -3 || true; done) &
+          monitor=$!
+          trap 'kill "$monitor" || true' EXIT
+          for p in "${files[@]}"; do
+            sha256sum "$p"
+            v="../results/$(basename "$p").json"
+            bash tools/check.sh "$p" "$v" || { head -c 2500 "$v"; echo; failed=1; continue; }
+            cat "$v"
+            python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["verdict"]=="accepted" and d["ok"]' "$v"
+          done
+          exit "$failed"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: square13-verdicts-${{ matrix.group }}
+          path: results/
