@@ -1,0 +1,4 @@
+# Stronger same fixed-q consumer without A≥g+1
+Immutable arithmetic supplement to SHA2a9058a66b7a64a93c283ef7556f40b2b5bc2aadd944521bc7a6015d79380a37. In fact the argument uses only q≤g−2 and A≥q+3, not A≥g+1. Set Q=min(g−2,A−3)≥3 for any actual Y product≥2 nontrivial factors, any actual added core width A≥6. Then all fixed q=3..Q exact marked all-C. Same d0≥A−q≥3, D≥2g, all inequalities unchanged. Hence ordinary all ranks at any integer distinguished last width
+ G(P−G−Q)/(G+Q) ≤ C ≤ G(P−G−3)/(G+3)
+with P=DA,G=g+A−1. No restriction A compared to g; if Q<3 no claim. No new geometry. In addition, if d0=2 (possible when A=q+2), the same proof works whenever (D−2)2≥2g+3q−2, for example q≤floor((2g−2)/3) automatically D≥2g. This last optional one-q addition is stated only as precise conditional gate.
