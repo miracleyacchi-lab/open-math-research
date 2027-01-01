@@ -42,3 +42,12 @@ Universal AOP OPEN. H3 frozen; no Lean/official submission. Mathematical proof a
 - CP1593 ACTUAL conditional general short +2/+2 transfer a>=22, nineteen used fixed minors independently reconstructed, exact old endpoint rank required; no bases conjectured.
 - CP1594 ACTUAL near-full occupied binary lanes with U=A−y>=2e12 A^.8,m+D_ex<=U²/(100A) and y>=.8A, all original guards, A>=1e100. CP1595 ACTUAL maximal rank shared unmasked RAW Euclidean and exact masked reduction to target quotient (no masked maximal rank or global consumer yet).
 - CP1589 candidate snapshot only except subsequently separately accepted sources, no promotion. Universal AOP remains open; no Lean.
+
+
+## Verified additions through CP1600
+- CP1596 ACTUAL denominator4 all marked aux counts q4,a even≥4,b≥a+2 or odd≥3,b≥a+4,r=2a−1; exact perfect τ4/8 rays with a≥22 using actual bases and stable transfer. Nonperfect mixed hub remains.
+- CP1597 ACTUAL two-binary nonquadratic natural parametric h1 and h2 both signs every p≥1, including perfect, via true parity/owner and GOOD graphs with prior accepted opposite even. No arbitrary h or nonmixed extrapolation.
+- CP1598 MAJOR ACTUAL arbitrary a≥4, B≥4096a²,B≤A≤4B, floor((aAB−2G)/2)≤C≤aAB−G−1 with G=a+A+B−3, all ordinary ranks; exact physical dimension substitution, a-way eigen reserve and short old residual seam. Equality end C=P−G separately direct q0, not original interval. Min4 broader low B threshold CP1585 retained.
+- CP1599 MAJOR ACTUAL all m≥2 including3 for all last C≥B with comparable A≥10^300,A≤B≤2A,m+D_ex≤A/100 and actual disjoint mixed alphabet flags/markers/payload/outer code capacity. Full balanced all rank and exact unbalanced defects P−G<n<min(P,C). Explicit factor-count improvement 2h1+h2+r+6 under exact payload/code constraints; no arbitrary factor count. Actual common singleton crop m3 high word L_ex≥30 itself.
+- CP1600 ACTUAL arbitrary physical fixed-q enlargement from true prior fixed n all-C (not necessarily q|G0), exact k0≤g−2,2k0≤D−1,t0≤n0 and true normal rank/Rado cyclic anchor. No unconditional old base or arbitrary chain assumption.
+- Universal AOP remains open; other dimension ranges, unproved exact global closure and Lean remain.
