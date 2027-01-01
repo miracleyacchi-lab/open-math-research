@@ -1,0 +1,1 @@
+Immutable correction to edce446bcd2b691f729e4b1b7801ce7dcb8707fec91de22527b944016494dba5 §1 uniform inequalities: Rrep'=14B_l−B_s leading 45.5/64=0.7109375, so use lower 0.710N−100 (not 0.711N−100 for unbounded N). Upper 0.712N+100 exact, all physical capacity proofs use that upper and explicit positive Rrep' from formulas, no other change.
