@@ -1,150 +1,124 @@
-# AOP verified recovery interval through CP1661 — 2027-01-02 06:51 JST
+# AOP verified recovery interval through CP1670 — 2027-01-02 07:00 JST
 
-Universal AOP OPEN. Mathematical research and internal independent audits only; no Lean, external certification, official submission or novelty claim. H3 frozen. CP1653 candidate only, superseded by accepted CP1654 where applicable.
+Universal AOP OPEN. Mathematical research and internal independent audits only; no Lean, external certification, official submission or novelty claim. H3 frozen. Planning and conditional scope distinguished.
 
-Exact parent: d31fa6690fed34dd369197cb04142e581e088f84
-Previous immutable index Recovery-Index-1650.md at b47687dea7b2fc2a8d5ce82cdbf75c0673a0d477, blob 894944e06f501e2c38be70a4f8575335b464072e. Restore recursively; verify original SHA256, size and included manifest in separate directory. Full offline total replay not claimed.
+Exact parent: fb2e8bad8b61ec03155537db7ee23e23ede8e941
+Previous immutable index Recovery-Index-1661.md at 6746423d2fec9e9a2bc62a77dc0c7f8cc6b15fb1, blob 4c8d709e0085f4d6c0a86777827edc244fb5f377. Restore recursively; verify exact SHA256, size and included manifest in separate directory. Full offline total replay not claimed.
 
-### CP1651
-Path: AOP/Research/2026-12-29/Checkpoints/1651/ARCHIVE.txt
-Archive record blob b74c82f3afdf7844ea54472a37a584d3bcb3db05
+### CP1662
+Path: AOP/Research/2026-12-29/Checkpoints/1662/ARCHIVE.txt
+Archive record blob 29711ceb0b36e2daf0207225f34d5340f2681f1e
 ```text
-Archive: AOP-1651-AllEvenPerfectShort.zip
-Bytes: 9423
-SHA256: b3581559c7ac681228ceab6d06fca23b4e94b95511ff18503ebbef9927a5dbce
-Library: libfile_fde3_f-e3e80a26d0308191bf9f91871636595c_d793ecd50af08191a0a41d7e23b43661
-MAJOR ACTUAL EVERY even reduced denominator exact upper-perfect short threefactor boundary a>=22, q<=a−2 even. Prior q2/4/6, new real mixed scalar-plane 2×2 and transpose, one q10 a23 actual triple source K24 and 4×3 same move gadgets, exact capacities, all ordinary ranks. Independent PASSa17d87... audit ea371c..., locked dependencies; no new numerical ranks or nonperfect/odd denominator/whole AOP.
+Archive: AOP-CP1662-both-large-primitive-superpacket.tar.gz
+Bytes: 11187
+SHA256: 70886fb30f4b0885875e7ed91aa475fe2c8b49f5f3f8fe76d1ec43c652f9bf6e
+Library: libfile_fde3_f-c71d023677908191b1f1c11ee4eee9b6_d793ecd50af08191a0a41d7e23b43661
+PASS internal independent mathematical audit actual BOTH-large primitive superpacket, literal cyclic residual count, real variable column selector pair Vandermonde on shared actual rates/arrays, perfect primitive and one same-sign remainder. Explicit e,f approx A/4 gcd1 family; all exact SUPER-GATE only; no global AOP, no Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-1651-AllEvenPerfectShort.zip 9423 bytes blob d8f3ba92241507bc20ff671058d1e1d99d70438b
+AOP-CP1662-both-large-primitive-superpacket.tar.gz 11187 bytes blob 1d4d27c3d5b64ff422deafaed0f3d8292a6ae8e6
 ```
 
-### CP1652
-Path: AOP/Research/2026-12-29/Checkpoints/1652/ARCHIVE.txt
-Archive record blob 097207faf0ad5de73fb58ae8e189e96341bd4ee4
+### CP1663
+Path: AOP/Research/2026-12-29/Checkpoints/1663/ARCHIVE.txt
+Archive record blob d65a0258bef1bef5450863a0516c5e40caa19671
 ```text
-Archive: AOP-1652-ReservedBinaryParityTransport.zip
-Bytes: 10694
-SHA256: 87795f6b13a1ad6066e1b2189df40d4e3281f7d43c1145b7adfff09b8a6960d2
-Library: libfile_fde3_f-a3d407ede7388191abacc52974a4bbf9_d793ecd50af08191a0a41d7e23b43661
-ACTUAL reserved binary q2 column transport all parity configurations using actual full2 delete/promote and primitive unit/2-to1/1-to2/Rado, strict label/primitive/local ranks and actual outside scalar iso SAME supported chart, nested Schur. Independent PASS1c4cfc..., guardc08ba8..., auditc6b530...; conditional transport, no global count allocation or arbitrary nondivisible closure.
+Archive: AOP-CP1663-odd-denom-largeq-unrestricted-base.tar.gz
+Bytes: 6277
+SHA256: a48e71c67e2b2273e191485f6c6f2cc35f6e870985ab20a70d0b7cbfdf0ddf94
+Library: libfile_fde3_f-790b58b328648191b3011e1c4e03b77d_d793ecd50af08191a0a41d7e23b43661
+PASS internal independent mathematical audit actual odd denominator marked perfect base all a>=400,q odd>=a/2+100 including q>a under exact source guard. Near2q planning ledger is separate, not full base closure. No Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-1652-ReservedBinaryParityTransport.zip 10694 bytes blob a7d03939a055ff7e2c0a7178136aa08a90436570
+AOP-CP1663-odd-denom-largeq-unrestricted-base.tar.gz 6277 bytes blob bc12a9bf5edc69a0a4de6d00e5fe9ac13de13966
 ```
 
-### CP1653
-Path: AOP/Research/2026-12-29/Checkpoints/1653/ARCHIVE.txt
-Archive record blob aa04d562a94df86a1340ee1a2aa349c543023242
+### CP1664
+Path: AOP/Research/2026-12-29/Checkpoints/1664/ARCHIVE.txt
+Archive record blob d7cd4f531df4f44a7b2cbdca5e54e361bd8cd22e
 ```text
-Archive: AOP-1653-Candidates.zip
-Bytes: 15082
-SHA256: 5a10cf2c8961a406303cec89a4d8fa54712cddc79cb7f4ac17374ad7f22ae792
-Library: libfile_fde3_f-7619b42cce348191a38263c494512492_d793ecd50af08191a0a41d7e23b43661
-CANDIDATE exact pending audit snapshots e>1 many-column rank-drop, low scalar primary split, low two-GOOD triangular; no promotion until independent verification.
+Archive: AOP-CP1664-no-axis-two-target-wedge.tar.gz
+Bytes: 7148
+SHA256: d1a6b94226ec7ae6b4f7c288cc2cdd2c37ef9cde8792b4991af2a33e4dafd977
+Library: libfile_fde3_f-c6d635bec5a08191abe965c38ca15bc0_d793ecd50af08191a0a41d7e23b43661
+PASS independent internal math audit third explicit no-axis perfect family, genuine full2 source to two unit target conormals wedge, color rosters and nested Schur. Unbounded d with stated congruences; exact guarded family only; no Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-1653-Candidates.zip 15082 bytes blob a5534d32abb61e5b39180c19175f9aee1a737ff1
+AOP-CP1664-no-axis-two-target-wedge.tar.gz 7148 bytes blob 53fe2a41555fd21d9703b1b1c4112b85fb84e2dd
 ```
 
-### CP1654
-Path: AOP/Research/2026-12-29/Checkpoints/1654/ARCHIVE.txt
-Archive record blob 101e8e61d8952d4751b78dc937fe3bc0fe6ab36d
+### CP1665
+Path: AOP/Research/2026-12-29/Checkpoints/1665/ARCHIVE.txt
+Archive record blob ef10bce83ba73e765b3c6711322e47301b1efdd6
 ```text
-Archive: AOP-CP1654-audited-multi-residual-and-two-word.tar.gz
-Bytes: 24434
-SHA256: 3dba1da3afc8abfa708ff59d671a2d353cc861785a36e71e7ced525ddc0a70f9
-Library: libfile_fde3_f-6a73ba92434881918a58411b0a0b95bb_d793ecd50af08191a0a41d7e23b43661
-PASS independent internal math review: arbitrary multiple selectable actual many-column residuals with precise incidence guards; two LOW scalar/triangular packet lemmas with exact physical masks; min4 upper-half ratio two-word split section dual Rado (only stated guarded bands). No Lean, no universal closure.
+Archive: AOP-CP1665-unified-no-axis-rational-parity.tar.gz
+Bytes: 7313
+SHA256: ec627768e6b5e660dbae23097b2d46e6bd7633f4999d28ee82e75c1cc081797e
+Library: libfile_fde3_f-fb086ebaccec8191803c66bf13610821_d793ecd50af08191a0a41d7e23b43661
+PASS independent internal mathematics unified no-axis divides perfect arbitrary rational row proportions s:(g−s), g even>=2,s odd,m odd,d=gm>=20g³, exact congruences and B guard. Actual cyclic row-group incidence, color budget, both primitive parity branches, nested Schur. Earlier narrower family d bounds retained. No arbitrary format classification or Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1654-audited-multi-residual-and-two-word.tar.gz 24434 bytes blob b2a43d4f71aef83c91c8e6d84944cd635194e988
+AOP-CP1665-unified-no-axis-rational-parity.tar.gz 7313 bytes blob 8096b250d2cb5c113c1d06c9f52dc972546751ce
 ```
 
-### CP1655
-Path: AOP/Research/2026-12-29/Checkpoints/1655/ARCHIVE.txt
-Archive record blob db0c3a94526fc4d7280bfdab9b6328417a00720d
+### CP1666
+Path: AOP/Research/2026-12-29/Checkpoints/1666/ARCHIVE.txt
+Archive record blob 60dabccf097215d86f0b8e97a67e1298b9c52157
 ```text
-Archive: AOP-CP1655-no-axis-divides-perfect-family.tar.gz
-Bytes: 7454
-SHA256: ad938554e8bf5f619904c8b4c44ee75578e8dcba1d836fd532d0cd169a4276ef
-Library: libfile_fde3_f-03595ff7b93081918d79f8c538b940eb_d793ecd50af08191a0a41d7e23b43661
-PASS independent math audit. Explicit infinite perfect four-factor family with arbitrary unbounded smallest d in specified congruence and no axis divides required r, via true nonuniform supported row allocation, scalar transport and nested parity-reserved Schur. Not every nondivisible format, no Lean.
+Archive: AOP-CP1666-min4-upper-half-bootstrap.tar.gz
+Bytes: 6252
+SHA256: 61a9bdadc5a87d51baddc094413faf414bce17252d7429b0246b8968b381a1dd
+Library: libfile_fde3_f-40c79d0300a48191816f229f5c24ee79_d793ecd50af08191a0a41d7e23b43661
+PASS independent internal mathematics min4 smaller upper-half symbolic bootstrap h>=2,r parity G,3h+4<=r<=2B−4(2h+1)−7,A>=3r, true three-slot initial packet then actual split propagation, exact source guards only. No Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1655-no-axis-divides-perfect-family.tar.gz 7454 bytes blob f35d7605b54a07ca445d62e29619b29cfb79fa48
+AOP-CP1666-min4-upper-half-bootstrap.tar.gz 6252 bytes blob 8e64849c5b42726fb11994239f58aefbf379e6b4
 ```
 
-### CP1656
-Path: AOP/Research/2026-12-29/Checkpoints/1656/ARCHIVE.txt
-Archive record blob 1970bc7bdc63c9ac9fd2551d4d0adbd161c2e5df
+### CP1667
+Path: AOP/Research/2026-12-29/Checkpoints/1667/ARCHIVE.txt
+Archive record blob 3c65f651a59b668073febbebc33960508c0ecfb3
 ```text
-Archive: AOP-CP1656-scalar-own-cap.tar.gz
-Bytes: 2173
-SHA256: aafaf78d83d25dc173bb696fb25eb16b5f66f92a36b4feeefd12ac4e02a16ed4
-Library: libfile_fde3_f-4f2ff76ca30481918c87b7cf01f8c4ee_d793ecd50af08191a0a41d7e23b43661
-PASS internal independent math audit scalar packet own-cap enlargement, high min(e_i,a), low min(e_i,a-1), true integer Hall flow with physical nonowner condition; local only.
+Archive: AOP-CP1667-p56-partial-positive-coverage.tar.gz
+Bytes: 26588
+SHA256: 81169bcc32ddff07469d5e838990fe1e0f798a40cdcf1ab2d11e2c2741cccee8
+Library: libfile_fde3_f-539647348d448191941c708c15127f17_d793ecd50af08191a0a41d7e23b43661
+PASS independent internal math and fixed arithmetic replay, natural h>=3 p5 65/67 and p6 79/85 under accepted physical gates; exact 2+6 residuals NOT certified. No numerical tensor rank, no general p/h conclusion. Verifier exact SHA corrected in audit.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1656-scalar-own-cap.tar.gz 2173 bytes blob db155d20f58d687fda62a43410f304f74c9dfae0
+AOP-CP1667-p56-partial-positive-coverage.tar.gz 26588 bytes blob 4a190885afb150825a45bb7e7ebcba072856ab32
 ```
 
-### CP1657
-Path: AOP/Research/2026-12-29/Checkpoints/1657/ARCHIVE.txt
-Archive record blob 6180d7459537940197dd9777b3043acae6ed909c
+### CP1668
+Path: AOP/Research/2026-12-29/Checkpoints/1668/ARCHIVE.txt
+Archive record blob ec692685e8ab853da19c411ef7760c9f3238a7d3
 ```text
-Archive: AOP-CP1657-26-small-remainder-bases.tar.gz
-Bytes: 7207
-SHA256: f5583a5f5e6772a3a2deefce9dcb05fbe3c6ec77b60eece266c9ae97be132ce3
-Library: libfile_fde3_f-fefdafed70508191bdd0a51394a33147_d793ecd50af08191a0a41d7e23b43661
-PASS independent internal math audit; 26 necessary fixed finite mod1009 packet minors replayed byte-identical, actual partial restriction and symbolic split growth. Consecutive H=hG..hG+B-ceil(h/2) for h=2,3,4 under exact guards. No broad sweep, no Lean.
+Archive: AOP-CP1668-one-sided-moderate-farey-dispatcher.tar.gz
+Bytes: 9750
+SHA256: 8eff79c0f43bccf7f00f6de8e7c70411eac57b641e9992b6f019670008495c56
+Library: libfile_fde3_f-f9837d9229648191b7bb883681d10d2d_d793ecd50af08191a0a41d7e23b43661
+MAJOR PASS independent internal mathematical audit actual one-sided smaller residue superpacket + MODERATE Farey dispatcher for true adjacent critical endpoints under exact A<=B<=2A,C>=B,row sum<=A/100,t>=1e8,s<=A/1e8,alpha in[.1,10], primitive partitions; both endpoints or perfect gives all ranks. True actual common physical array and cyclic capacities. No universal classification or Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1657-26-small-remainder-bases.tar.gz 7207 bytes blob b50c74050ca44723b9ad5ecd91cf1066c4f3ef26
+AOP-CP1668-one-sided-moderate-farey-dispatcher.tar.gz 9750 bytes blob ff12cbfb33cfa84d3d31daf2ab80c4739a537adf
 ```
 
-### CP1658
-Path: AOP/Research/2026-12-29/Checkpoints/1658/ARCHIVE.txt
-Archive record blob a3c46beac89c89c142b72c7e60421157d4f4f086
+### CP1669
+Path: AOP/Research/2026-12-29/Checkpoints/1669/ARCHIVE.txt
+Archive record blob a10f8b9007db8ccc2a65b98383c4adb26c60a68a
 ```text
-Archive: AOP-CP1658-dual-many-residual-and-low-split.tar.gz
-Bytes: 13338
-SHA256: 0afe8920b8920ebdb9b78623e1d5e63047c3905421377af6afe0a5983657e446
-Library: libfile_fde3_f-85c34f295b5c8191a66cde5b84613c50_d793ecd50af08191a0a41d7e23b43661
-PASS internal independent math audit dual small f many-column cyclic owner shear rankdrop; true actual shared rates, q0 explicit infinite family; LOW two-GOOD scalar split arbitrary physical counts under exact per-basis mask capacities. No arbitrary Hom, no universal closure.
+Archive: AOP-CP1669-reserved-binary-unbalanced-parity.tar.gz
+Bytes: 3824
+SHA256: 6a8ee3daeb839d7c8307ada080f16aef75f2fc32e65583d2ae4bd3cd3e245697
+Library: libfile_fde3_f-c6e54aa7b4908191883baba9d0626c4a_d793ecd50af08191a0a41d7e23b43661
+PASS independent internal mathematics one-sided reserved physical parity transport unequal total K,D under literal support/outside sign and prior primitive guards. Lower injection or upper surjection, spare rows/cols harmless. Actual global nonperfect count allocation separate, no Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1658-dual-many-residual-and-low-split.tar.gz 13338 bytes blob c8c7574f69a3b34ded9e89cfedf84c9155b3614e
+AOP-CP1669-reserved-binary-unbalanced-parity.tar.gz 3824 bytes blob 37bf4180241ddaaa8684513feb0703bcdf738f66
 ```
 
-### CP1659
-Path: AOP/Research/2026-12-29/Checkpoints/1659/ARCHIVE.txt
-Archive record blob 894f4c723c2f2bd0536b4309af74c66ac0b6c131
+### CP1670
+Path: AOP/Research/2026-12-29/Checkpoints/1670/ARCHIVE.txt
+Archive record blob 075aae528bcbda1121710c0c97b777950cb70b44
 ```text
-Archive: AOP-CP1659-no-axis-many-row-Rado.tar.gz
-Bytes: 7556
-SHA256: eaf2b164eff5e39afee9bbbcd9346ea016f391519f78f8563fe02027f8eb3dfd
-Library: libfile_fde3_f-3657ff4b5590819199500e7c40ac1745_d793ecd50af08191a0a41d7e23b43661
-PASS independent internal math audit explicit nonuniform perfect fourfactor family no axis divides required r, g even>=4,d=gm>=20g², m odd, actual many-unit source Rado per target nested Schur, exact color and primitive guards. No universal closure or Lean.
+Archive: AOP-CP1670-odd-head-zero-free.tar.gz
+Bytes: 43969
+SHA256: f6b6ac8ff1a11e9619a0bf2369d30e7a2d5485d8da988400837cbf7cb0bc58ad
+Library: libfile_fde3_f-4528fcdbca008191b512525c5903579a_d793ecd50af08191a0a41d7e23b43661
+PASS independent internal mathematical audit of actual head rotated ternary proof for marked perfect short a>=400,q odd<=a,J>=0, literal 27 fixed reserve kernel witnesses replayed independently exit0. CP1660 transfer + CP1663 can reduce large odd q>=2000 to a'=2q+2,D2/4,j0,J<0 pending; no full odd or nonperfect result, no Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1659-no-axis-many-row-Rado.tar.gz 7556 bytes blob b8ca47de4a4b1848c829dd32f7b8b8cbfacd600e
-```
-
-### CP1660
-Path: AOP/Research/2026-12-29/Checkpoints/1660/ARCHIVE.txt
-Archive record blob 14c51101465965ec6a58e9b38f66cfaafe992dea
-```text
-Archive: AOP-CP1660-symbolic-odd-all-deficit-transfer.tar.gz
-Bytes: 12164
-SHA256: b8bbc49130f61bdf2e1b740e207369434f2634c70ad72a5419d5a535b1255c2b
-Library: libfile_fde3_f-e9d2c8bbf6688191ae5453fc8abd440b_d793ecd50af08191a0a41d7e23b43661
-PASS independent internal mathematics symbolic +2q/+2q raw-perfect transfer for q odd>=7, D=1..4,j>=0, conditional actual verified initial base. Actual common physical labels and rank on raw graph. No base existence or universal odd denominator theorem, no Lean.
-Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1660-symbolic-odd-all-deficit-transfer.tar.gz 12164 bytes blob dfb8d6f8a4d52e5200b2631802fdf631428769a9
-```
-
-### CP1661
-Path: AOP/Research/2026-12-29/Checkpoints/1661/ARCHIVE.txt
-Archive record blob ba318312d61a9969ecbf41d94a9c9e87eeefa0e6
-```text
-Archive: AOP-CP1661-arbitrary-min-upper-half.tar.gz
-Bytes: 3954
-SHA256: 25d91126710aaf8375d932a5a94637720ac98f9cd8de08bd58fa66a848d3bc6e
-Library: libfile_fde3_f-e90760ed1a588191b132a4f510d07f56_d793ecd50af08191a0a41d7e23b43661
-PASS independent internal mathematical audit arbitrary minimum m>=4 upper-half ratio guarded two-word bands, actual embedded two first-lines, full physical F and psi sections, exact parity base and growth; not all bands, no Lean.
-Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1661-arbitrary-min-upper-half.tar.gz 3954 bytes blob b7129af68d167f0610c886d813493f1a120a6ed2
+AOP-CP1670-odd-head-zero-free.tar.gz 43969 bytes blob 63a126f257f73d11c6da65b4a77ff7bdf8619a96
 ```
 
