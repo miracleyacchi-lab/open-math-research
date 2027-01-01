@@ -1,0 +1,74 @@
+# Exact continuous many-phase signed width band via balanced full-group degree flow
+
+Mathematical candidate for independent audit. Removes the fractional-gap and large-ungrouped-row restriction in prior actual two-axis many-phase proof SHA289f27db21edda72d97f753e975f3ef7e436ce3feaf7fa3683d2cf70edaf70e4. Uses the same real literal D/E no-active-spill derivative and exact joint local residual row/probe theorem SHA4b614bece01dd586a1c1047eb843eaaedafd7db189587c28eaf341178248a92a. Arbitrary physical factor count and minimum may grow. This is a precise unbounded original ordinary all-rank band, not an AOP general proof. No GF/Lean evidence required or claimed.
+
+## 1. True arithmetic and one-sided sufficient new gates
+
+Same exact base as preceding phase proof: P actual physical product, e=S_B=1+sum(base_dim−1), e even>=16, a=(e−2)/2>=7, P>=2e+1. Base at least two real factors dims>=2. CP0953 exact old perfect anchor d0=2P−2e+2, r0=e d0/2. New d=d0+2σs, σ∈{−1,+1}, integer s>=1, d>=2. True continuous critical ratio r0+σδ, δ=e(e−1)s/(P+σs). For desired v=ceilδ or floorδ with 1<=v<=a, exact r=r0+σv, ℓ=es−v special rows, H=d−ℓ normal rows, t=2e−2−v. Assume ℓ,H>=0, r>=0. At ceil choose consume special, with vH>=tℓ; at floor choose consume normal, with tℓ>=vH. This INCLUDES δ integral, when both inequalities are equality. Either consumption suffices at that perfect rank by both sign theorem. If v_floor=0 use old anchor for corresponding actual lower/upper by D inclusion/projection.
+
+Binary actual roster desired row degrees R_s=a+1−σ, R_n=a+1. Exactly v β_j ones, else0, column C_j=P−e+1+σβ_j. The sum of rows and columns r. Center exact k,q as preceding proof (occupied K-only k=a−σα+σβ, empty Q-only q=a+σα−σβ), all positive<=a+1. Normal room −σv, special room σt, total exact (vH−t\ell=2(P+\sigma s)(v−\delta)). New sufficient gate **only** many complete groups:
+\[
+ q=\begin{cases}\lfloor\ell/v\rfloor &\text{consume specials},\\\lfloor H/t\rfloor &\text{consume normals},\end{cases}
+ \qquad q\ge2e^3. \tag{Q}
+\]
+No lower bound on number of ungrouped rows U, no fractional-part separation. All remaining arithmetic/physical construction follows below. Exact gate can be used independently for upper/lower if both not met.
+
+## 2. Minimal partial groups using real integer unit transfers
+
+Complete group consists v special and t normal rows, common S0 for specials of size R_s: plus normals S0 plus one extra column j, minus normals S0 minus one removed j. Eligible column set A (outside S0 for plus, inside for minus) has size L=a+2. In a complete group choose integer extra/removal multiplicities μ_j<=a, sum t with j in A. Such column total per group general; all v specials exchange one unit with every normal. As proved in prior phase theorem, all source local selected incoming pure labels distinct and within k (normal v≤a; each special ≤a per col), recipient probes distinct within q, and every actual D movement has no spill to any other active K→Q block because paired supports differ in only the normal's extra j. Distinct actual labels at same source give actual independent row coords; target probes distinct as literal private incoming marks. A physical owner's rates toward different D destinations genuinely distinct permitted; no separate copy of its core mark. This proof of complete groups does not require predetermined μ_j, only 0<=μ_j<=a and sum t.
+
+For special consumption write ℓ=qv+m, 0<=m<v. Use q complete groups, leaving m special rows. If m=0 no partial. Else use exactly h=ceil(mt/v) normal rows for one partial group with these m specials. Sufficient rows exist because vH>=tℓ. Each of those h normal rows is assigned desired total weight v except potentially last positive w=mt−v(h−1) in [1,v]. For normal consumption write H=qt+h, 0<=h<t; if h>0 use exactly m=ceil(hv/t) special rows for one partial group, each h normals has desired weight v. Sufficient rows exist from tℓ>=vH. In both cases m<=v, h<=t, total partial rows m+h<=v+t=2e−2. Every normal support differs by exactly one column from ALL special supports of that partial group. Need distribute individual transfers to achieve all required consumed-row weights respecting actual per-cell capacities; no indivisible fake sub-blocks (every unit is actual separate private pure owner).
+
+Packing: At m>0, each of L extra/removal columns can take ≤floor(ma/v) normal rows (even last partial weight<=v). Number of such slots ≥ceil(mt/v) because ma/v>=1, floor x>=x/2 there, and aL/2>=4a+1>=t for a>=7. This covers h in either case (hv<=mt in normal consumption). Choose normal extras/removals accordingly; each column assigned total weight W_j<=ma. Distribute W_j UNITS over m special rows by concatenating column units onto a cyclic list of these m row indices (repeat allowed for units). Per special row/column its quota <=ceil(W_j/m)<=a. Across all columns total mt in special-consumption => each special row exactly t; total hv<=mt in normal-consumption => each special row ≤ceil(hv/m)<=t. For each eligible j distribute its prescribed normal amounts among those special quotas by integer bipartite matching on complete pair graph (all share that S0 and only j differs). This is exact literal unit routing. A pair may exchange multiple units, always different actual physical owners/rates at that source cell. Plus normal source at extra j has at least a actual shared-S0 incoming owner labels, choose distinct across all units from it, total<=v<=a; special target j sees at most a labels (each source's distinct, different source rows distinct). Minus special source at removed j has a+1 incoming actual labels in S0\{j}, at most a units, choose distinct across all relevant targets at that j; different j may reuse owner but each destination normal row specifies unique j, thus every (physical owner,destination row) rate distinct. Normal target sees distinct probes since each source contributes distinct labels and different source rows disjoint. Each such actual derivative rate again has no active spill because source/target supports differ only at j; entire other source/target pairs of that rate have same occupancy. Thus partial group genuinely consumes all chosen-side row imbalances with opposite side possibly residual. Every ungrouped row belongs to opposite side and can have arbitrary correct degree. Number U of ungrouped rows now nonnegative by exact ceil packing, even if U=0 (no old slack gate). At δ integral zero global excess, both full row signs consumed simultaneously, because capacities and exact total matched.
+
+## 3. Exact column degree correction even when U tiny: choose group multiplicities by integer flow
+
+Let g=v+t=2e−2. Choose any one partial-group S0 and the just-described packing; its total occupancy in column j is B_j, with 0<=B_j<=g (no partial B_j=0). Fill U ungrouped rows independently by cyclic consecutive columns with their correct degree R_* (e.g. each row uses its next R_* slots on e-cycle; each row no repeats). Column counts K_j differ from their mean U R_*/e by at most1. In consume-special U all normal. In consume-normal U all special. No D movement selected from this ungrouped pool, so this choice cannot introduce spill in selected group comparisons.
+
+For Q=floor(q/e) cycles of e complete groups, let their special supports S_i run through all e cyclic shifts of a fixed consecutive interval of size R_s on e columns. Remaining u=q mod e complete groups each take next R_s consecutive column slots on same e-cycle, advancing counter between groups, so each remaining S_i distinct within its row, and per-col membership differs from its mean by ≤1. Let b_j=count of all complete groups i with j∈S_i, then |b_j−q R_s/e|≤1. Eligible A_i is complement of S_i in plus, S_i in minus, always a cyclic interval length L=a+2. Let c_j count groups eligible j, then |c_j−q L/e|≤1, sum c_j=qL.
+
+Each complete group's base occupancy is g on S_i and0 outside, plus σ μ_{ij} where μ integer0..a permitted only on A_i, sum_j μ_{ij}=t. To meet exact total C_j, the demanded complete-group extra/removal count in column j must be
+\[
+ D_j=\sigma(C_j-K_j-B_j-g b_j).
+\]
+Total ∑D_j=qt by exact total occupancies: every complete group has v R_s+t R_n = g R_s+σt; other rows already correct. Moreover
+\[
+ |D_j-qt/e|\le E:=2+2g=4e-2,
+\]
+by C_j discrepancy ≤1, K_j ≤1, B_j ≤g, and g b_j ≤g discrepancy. Since q>=2e³ and t/e>1, every D_j nonnegative integer.
+
+Prove existence of integer μ on bipartite network of q group rows supplying t each, e column nodes demanding D_j, group i→column j only when j∈A_i, each edge capacity a. For every subset J of columns, it suffices that
+\[
+ \sum_{j\in J}D_j \le \sum_i\min(t,a|A_i\cap J|). \tag{F}
+\]
+Indeed put source→group capacity t, group→column available each a, column→sink D_j. Every cut, after minimizing over which groups lie source side for fixed sink-side columns J, has capacity at least ∑_{j∉J}D_j + RHS of (F): each group choosing sink side costs t, choosing source side costs a|A_i∩J|. Integer augmenting paths reach integral maxflow, and (F) guarantees every cut≥qt, so all supply/demand saturated. This uses exact finite integer max-flow/min-cut, no generic subspace claim. The all-column/empty cuts hold by total supply and t<=aL.
+
+For a nonempty proper J, let z=|J|, m_J=min(z,e−z). Because ∑D_j=qt and each deviation bounded E, left side ≤qt z/e + E m_J. Let k_i=|A_i∩J|; from eligible incidence discrepancy and ∑c_j=qL,
+\[
+ \sum_i k_i = \sum_{j\in J}c_j \ge qL z/e-m_J.
+\]
+For 0<=k<=L,
+\[
+ f(k)=\min(t,ak)\ge (t/L)k,
+\]
+and for 0<k<L, the surplus ≥min(a−t/L,t/L)≥2 (a>=7,3a+2<=t<=4a+1, so t/L between2 and4; a−t/L>3). In every complete cycle of all e cyclic shifts of A, at least one k strictly between0,L: adjacent shifts change k by at most1, average k=Lz/e lies strictly between endpoints, so cannot all k endpoints 0,L (L>=2). Hence each cycle contributes at least2 TOTAL surplus over the linear lower bound. Extra u groups contribute nonnegative. It follows
+\[
+ \sum_i f(k_i) \ge qt z/e-(t/L)m_J+2Q\ge qt z/e-4m_J+2Q.
+\]
+As q>=2e³, Q>=2e², thus 2Q>=4e² >= (4e+2) e/2 >= (E+4)m_J. This verifies (F) for EVERY subset, with no subset enumeration. Hence exact integer μ exists. Its value gives complete group column allocations with allowed multiplicities≤a as required in §2. All literal rows/groups disjoint, actual exact column C. This remains valid if U=0 and/or exact integer δ. No assumption arbitrary shifts of already-chosen complete templates match totals; their ACTUAL per-group multiplicities are chosen by this flow.
+
+The implementation diagnostic solves a COMPRESSED version aggregating identical S_i/A_i (≤e classes), with supply n_i t and edge cap n_i a, using exact integral flow. This is also constructively equivalent: any integral group-class edge distribution can be split among its n_i identical groups by concatenating that class's column integer units onto cyclic list of n_i group IDs; each per-col per-group ≤ceil(class_amount/n_i)≤a, total n_i t gives t per group. Computational diagnostic not necessary to mathematical proof, whose exact cut argument treats all groups. No huge matrix.
+
+## 4. Actual simultaneous physical rank closure
+
+Complete and partial group D transfer chosen labels/genuine no-active-spill rates as above, independent literal deletion rows and target probes within true local k,q. Every chosen pair's supports differ only at one extra/removed column; arbitrary other groups, corrected column multiplicities, and ungrouped rosters cannot create active derivative at another column of that source/destination pair. Thus actual first D-control rank equals number selected units, and true remaining K/Q localized per original cell. Every residual row has correct same sign (normal if consume special, special if consume normal), or zero. At δ integer all row sign zero. Match residual earlier same D-row E movements, all K or Q according to actual global sign; if global room zero, both consumed. At source g=(i,j), private real owners in other D rows of same E column j count C_j−1>=P−e−1>=2a+2. Choose second labels greedily, avoid previously chosen labels at same source <=a and THAT target's first-stage probe labels <=a+1. Other source columns' pools are disjoint, ensuring distinct second probes within each recipient. First selected source labels belong to same D other E, distinct automatically. Thus joint first+second row/probe union within each actual original k/q, literal absent probes and selected deletion ranks; genuine true residual projection independence. Common actual marks/rates via nonempty opens, E-control block diagonal per D row, original η Schur on first derivative block family then τ Schur physical deformation. Entire target expected rank achieved. No assumption generic common alignment of residuals or independent synthetic vector columns. At integral δ, both raw and ambient rank equal, so this single true full-rank result closes both adjacent ranks. Under (Q) for both v floor/ceil (or anchor for floor0), all ordinary ranks of precisely this original format are expected by deletion/addition of entire ordinary marks.
+
+## 5. Strong continuous signed band without fractional restriction
+
+Suppose stronger P>=100e⁴, e even>=16, and choose ANY integer s in
+\[
+ 1\le s\le \left\lfloor\frac{aP}{e(e-1)-\sigma a}\right\rfloor. \tag{CONT}
+\]
+This means 0<δ<=a; no fractional gap. From s=δ P/[e(e−1)−σδ], we have s<=P/(2e−3)<P/2, d>0, ℓ>0,H>=P−2e+2>0 exactly as earlier. For δ>=1, at v_c<=δ+1<=2δ and s>=δ P/e² (since denominator<=e²), so q_special=floor(ℓ/v_c)>=P/(2e)−2>=2e³. At v_f>=1, q_normal=floor(H/t)>=P/(2e)−2>=2e³ since t<=2e. Integer δ uses either same value. Thus every δ in [1,a], INCLUDING arbitrarily near any integer or exactly integer, actual all-rank conclusion by new gate.
+
+For 0<δ<1, v_c=1, v_f=0 old perfect side. If s>=2e²+1, q_special=es−1>=2e³, so new gate closes the other adjacent rank. If 1<=s<=2e², prior signed-band exact gate (proof SHA9b0114c05b6dd3f6a72d407f06da1129c0a6a3aeb45ea65e2a81cd3506dad2c3) applies: G=(es−1)(2e−2)<=4e⁴ and <=P−e+1−2s by P>=100e⁴. Hence all that band, as already proved by explicit no-spill plus residual, not numerical interpolation. Combined gives entire contiguous set of actual signed integer shifts in (CONT), about P/(2e) in either direction. This removes all fractional exclusions in the previous many-phase theorem while v<=a. For fixed arbitrary core factor count>=5, let core dimensions h or h+1 adjusted parity e even, h→∞: P/e⁴→∞, initial gate eventually valid, actual minimum and all genuine dimensions grow, signed D difference grows as Θ(P/e), true critical rank can move through Θ(e) integer phases. Exact contiguous band includes every such even D-width difference, not a list of isolated examples. Does not claim odd D widths, v>a, arbitrary shape or complete AOP. All original proof sources untouched, no H3/Lean.
