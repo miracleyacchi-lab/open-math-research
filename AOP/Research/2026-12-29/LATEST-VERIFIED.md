@@ -1,137 +1,136 @@
-# AOP verified recovery interval through CP1560 — 2027-01-02 05:11 JST
+# AOP verified recovery interval through CP1570 — 2027-01-02 05:28 JST
 
-Universal AOP OPEN. Mathematical research and internal independent audits only; no Lean, official submission, external certification or novelty claim. H3 frozen. Candidate snapshots explicitly not accepted until later audit.
+Universal AOP OPEN. Mathematical research and internal independent audits only; no Lean, official submission, external certification or novelty claim. H3 frozen. Candidates are not accepted until audited.
 
-Exact parent: 3ee2869e4e5294311a3a98f6d33c32c6ff61f40f
-Previous immutable index Recovery-Index-1550.md blob 413b00d06adfb67354e46c117c6093598d6e1f5c. Restore recursively; retrieve archive/parts at exact commit and verify SHA256, size, internal manifest in new directory. Full offline total replay not claimed.
+Exact parent: c562134403aabb6f2dd12d4b54b99ded4689bbcf
+Previous immutable index Recovery-Index-1560.md blob e30bb0c00543124416a01691e1e21cdd0d3c4820. Restore recursively; retrieve archive/parts at exact commit, verify SHA256, size, and internal manifest in separate directory. Full offline total replay not claimed.
 
-### CP1551
-Path: AOP/Research/2026-12-29/Checkpoints/1551/ARCHIVE.txt
-Archive record blob 344f16d5c13d8dc07e7c0786be19fbd218be4f06
+### CP1561
+Path: AOP/Research/2026-12-29/Checkpoints/1561/ARCHIVE.txt
+Archive record blob 1145eb8cfb9800d32c522ccf0770fca7309ef82f
 ```text
-Archive: AOP-CP1551-SixEleven-Actual.zip
-Bytes: 7051
-SHA256: 14dac41583646baaa9bf1899a00260b7c53ffe5571c72b67b7c94c8754e516f2
-Library: libfile_fde3_f-ef6cdf947bf481919d9b2f010291429a_d793ecd50af08191a0a41d7e23b43661
-ACTUAL independent internal math PASS min4 shared-library alternating first-arm masks B>=1024,B<=A<=4B,S<=floor(6B/11−40), exact all-rank half ambient interval using prior Gale. Source07e8a... peer781f60...; no full gap or universal AOP.
+Archive: AOP-CP1561-HighMultiMask-Actual.zip
+Bytes: 4659
+SHA256: 350331a7288186d58b1aca79b0aeb1b58217362b3ef26b41df97c5f72c8e5075
+Library: libfile_fde3_f-95f00134d5448191b38a41080c1c111d_d793ecd50af08191a0a41d7e23b43661
+ACTUAL independent internal math PASS nonquadratic high own multi-mask exact local proof, actual baseline owner label deletion and projected any-GOOD injection. Foreign sibling projection not zero; global consumer true isolation still required. Source64e5c6..., peerb458e...
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1551-SixEleven-Actual.zip 7051 bytes blob fd498b2107a01a1aa79a382a861274fb2e37d77b
+AOP-CP1561-HighMultiMask-Actual.zip 4659 bytes blob 7b48302a385dc91da3b0297ea8d29ca02305d664
 ```
 
-### CP1552
-Path: AOP/Research/2026-12-29/Checkpoints/1552/ARCHIVE.txt
-Archive record blob d3d005bf92ba15a1e2e114d039bb2310945e6358
+### CP1562
+Path: AOP/Research/2026-12-29/Checkpoints/1562/ARCHIVE.txt
+Archive record blob 6b25d00ef911bd939195dfd6006a4e7c150717de
 ```text
-Archive: AOP-CP1552-Nonquadratic-Lower-Actual.zip
-Bytes: 11057
-SHA256: 7c9313f6c9da36554452c564703e55fe8b69edcfc61d2530ea552eb5e448ed93
-Library: libfile_fde3_f-0693ff0acf1c8191ae28e22a030e9cfa_d793ecd50af08191a0a41d7e23b43661
-ACTUAL independent internal math PASS true nonquadratic RAW local/moment/global lower infinite family p>=2,u>4p²+5p. Escapes indicator obstruction, lower ONLY, no ceil/all ranks until separately verified. Sources9afe91...,83bd0d...,d8f823..., peer5d85f...; no universal odd.
+Archive: AOP-CP1562-Broad-Candidates.zip
+Bytes: 37799
+SHA256: 451f44b624c1b20f82af4d7cdf3a863b5433cd561b0599dec8256d7f8f2c1697
+Library: libfile_fde3_f-1cbe51b555688191a472178fa0a77a27_d793ecd50af08191a0a41d7e23b43661
+Candidate custody snapshot eigen-graph, Farey residual actual low-pop, tight-row packet, singleton any h, nonquadratic h3/general h low mask and H2 union supplementary to actual CP1557. Independent audits pending others, no universal proof.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1552-Nonquadratic-Lower-Actual.zip 11057 bytes blob e645333bb74f992aaa3416f28915bc953d501774
+AOP-CP1562-Broad-Candidates.zip 37799 bytes blob 53b1140305442d3e61c1236c0ddb7833aaeb4352
 ```
 
-### CP1553
-Path: AOP/Research/2026-12-29/Checkpoints/1553/ARCHIVE.txt
-Archive record blob 289469367f9614cbb94aabba692dc43f3edebf5b
+### CP1563
+Path: AOP/Research/2026-12-29/Checkpoints/1563/ARCHIVE.txt
+Archive record blob c1fa33340f4ffed81d3b10ec4addb6d2bab3ed84
 ```text
-Archive: AOP-CP1553-TenSeventeen-Actual.zip
-Bytes: 6597
-SHA256: a78e01ed297e13a7148ee28ee1b570129f9a97f7b610848711fa591cdfc4ba1f
-Library: libfile_fde3_f-d81315c67b1081919d233a9d880169a4_d793ecd50af08191a0a41d7e23b43661
-ACTUAL independent internal math PASS min4 residue-aware forest B>=2048,B<=A<=4B,S=floor(10B/17−60), exact all-residue half-ambient interval. Fixed actual row allocation and unmerge only, true masks. Source5f0985..., peerb12a1...; no whole giant gap.
+Archive: AOP-CP1563-Min7-Short-Candidate.zip
+Bytes: 118987
+SHA256: 43646b811ba8ee513b76a58283860c7807be40c9c8023b22f3095c3820e98786
+Library: libfile_fde3_f-fad3ac5fbe488191a2267b0a3e077a25_d793ecd50af08191a0a41d7e23b43661
+CANDIDATE ONLY whole min7 short-third infinite induction b>=7,b<=c<=b+5. Fixed actual +2 transfer original ZIP af0328..., 4 accepted-only base DAG original manifest986f8..., complete author sources/replay; invalid initial CLI logs distinct. Independent mathematical/char0 transfer and base/phase coverage audit pending. No all-min7 claim.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1553-TenSeventeen-Actual.zip 6597 bytes blob 357c7c21200fb2f893267f5673252ecc640ece22
+AOP-CP1563-Min7-Short-Candidate.zip 118987 bytes blob 8780fc98a8779b02445a95d3294a3be3492e7b95
 ```
 
-### CP1554
-Path: AOP/Research/2026-12-29/Checkpoints/1554/ARCHIVE.txt
-Archive record blob cf1f660645184d932ffd209ce0e6700943271feb
+### CP1564
+Path: AOP/Research/2026-12-29/Checkpoints/1564/ARCHIVE.txt
+Archive record blob 5020242596126b71d8c321a91d9d2ec81f3a85fa
 ```text
-Archive: AOP-CP1554-Local-Models-Actual.zip
-Bytes: 8279
-SHA256: 7caeb21f48a9e20e76d5f1dfdcdde1cd31205db55275aeb090ad37b8d8edf827
-Library: libfile_fde3_f-b41bb0f034d881919897b3cda78449d9_d793ecd50af08191a0a41d7e23b43661
-ACTUAL independent internal math PASS nonquadratic high local, low multi-extra moment exact guards and quadratic model obstruction. Sibling GOOD projection generally nonzero, actual consumer isolation mandatory. No global theorem/defect claim. Sourcescaebbc...,bc663c...,65b33e..., peer9d43a...
+Archive: AOP-CP1564-Broad-Candidates.zip
+Bytes: 42371
+SHA256: c3aa4a991cea63bc9210022b3f8bc23cdf3aac413e12b38fa18c7c00ebec2e57
+Library: libfile_fde3_f-59206144cb408191a83ac11359ac5e79_d793ecd50af08191a0a41d7e23b43661
+CANDIDATES ONLY rectangular Farey, variable occupied lanes union, min4 multipole and central relation, singleton bilinear section/crop1, symbolic GOOD row scaling and arbitrary remainder lower/upper. Pending independent audit and explicit dependency checks. No accepted additional closure.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1554-Local-Models-Actual.zip 8279 bytes blob ab07cbd7e53ca8d01bb920070dccfc1123f28d66
+AOP-CP1564-Broad-Candidates.zip 42371 bytes blob 2b7cd995072ca3040c5cfb7505f7c1808f5473c8
 ```
 
-### CP1555
-Path: AOP/Research/2026-12-29/Checkpoints/1555/ARCHIVE.txt
-Archive record blob c58217451d7eb5b5feecfb85b52972e5c7895e04
+### CP1565
+Path: AOP/Research/2026-12-29/Checkpoints/1565/ARCHIVE.txt
+Archive record blob 76ca3febcb5ab4e3ca4663de2e71bfa8047ac0d9
 ```text
-Archive: AOP-CP1555-Singleton-AnyD-Actual.zip
-Bytes: 7862
-SHA256: 55631595501de4c5b26efafea04683678c5479fbcdfc5ff8b8e0f2938e29c0ac
-Library: libfile_fde3_f-540ce39b7b68819180f217c4d5d44a58_d793ecd50af08191a0a41d7e23b43661
-ACTUAL independent internal math PASS singleton any actual d>=3 e1 exact P=m(G+d)+2,m>=max(B+C−1,G−1), true core m+1 lower. Whole scalar irreducible Y spans kerβ, real common origin labels and all receiver K_D* rates, both criticals/all ranks. Explicit unbounded aspect fixed d family s>=max(80,d), d2 CP1548; no general e>1.
+Archive: AOP-CP1565-Min7-EntireShort-Actual.zip
+Bytes: 7600
+SHA256: 7a544a3c704dffbfbcb32705cf87d3b6f893666ca0883bcd91435c74cc3af7f7
+Library: libfile_fde3_f-c61a6ce2bf2481919e114c7073c2381e_d793ecd50af08191a0a41d7e23b43661
+ACTUAL independent mathematical PASS whole min7 short-third (7,b,c),b>=7,b<=c<=b+5, ALL ordinary ranks. True common-bulk +2,+2 induction, exact literal lower/upper phase and bases, fixed 26 transfer certificates independent replay exit0, CP1563 original package preserved. Peerb61f5...; no c>b+5 or general min7/universal AOP.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1555-Singleton-AnyD-Actual.zip 7862 bytes blob c8c7e1819932f5cb1866de8d988934a6a2d04203
+AOP-CP1565-Min7-EntireShort-Actual.zip 7600 bytes blob 078531a5d16d31f58f81046e40cbba39b08bc6d0
 ```
 
-### CP1556
-Path: AOP/Research/2026-12-29/Checkpoints/1556/ARCHIVE.txt
-Archive record blob bfec928f727205ed26dfae2d896fe972e3249633
+### CP1566
+Path: AOP/Research/2026-12-29/Checkpoints/1566/ARCHIVE.txt
+Archive record blob 7adec17b616f28806d67e47439e68eee076502fc
 ```text
-Archive: aop-min7-six-literal-physical-quotient-20270102.zip
-Bytes: 258515
-SHA256: 6d97ca24e96cd25714cfa9471eca01a7052622ce0412b5765e4213865f2d34a6
-Library: libfile_fde3_f-a6fa7a717d9481919df449bfd1efeb02_d793ecd50af08191a0a41d7e23b43661
-CANDIDATE fixed six remaining min7 band physical quotient GF witness archive. Author fixed replay exit0; independent reimplementation and true characteristic-zero Schur audit pending. Full135/135 finite band only IF independent PASS. No unrestricted min7 claim.
+Archive: AOP-1566-Singleton-AnyH-Toeplitz.zip
+Bytes: 9786
+SHA256: 53146d9de203ad06ee0c98fd944a6bc275cf7cd8613a109e7a65562142d85608
+Library: libfile_fde3_f-54f1af6bb7e48191ad5b602b32713600_d793ecd50af08191a0a41d7e23b43661
+ACTUAL paper-level singleton all ordinary ranks for explicit genuine families every integer h>=2,d>=3,s>=60, actual one-crop Toeplitz Hessian sufficient gate using true core and crop lower only. Independent mathematical PASS exact source 36921b... and audit cd42b7..., not Lean or unrestricted singleton/general AOP. Original CP1300/1304, CP0284 true providers, no old PAPER ceiling.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-aop-min7-six-literal-physical-quotient-20270102.zip 258515 bytes blob a3e2de133627b16f558c553b9c1b940d41c53f5c
+AOP-1566-Singleton-AnyH-Toeplitz.zip 9786 bytes blob cce1b911271d3fedb90d3ead4a65a10e99d3a11e
 ```
 
-### CP1557
-Path: AOP/Research/2026-12-29/Checkpoints/1557/ARCHIVE.txt
-Archive record blob 7158bfc02685160ccb9102f13b623d6a8a16404f
+### CP1567
+Path: AOP/Research/2026-12-29/Checkpoints/1567/ARCHIVE.txt
+Archive record blob a15e259b14ea130b6155ef64c78cb0ddc9588dd7
 ```text
-Archive: AOP-CP1557-H2-Union-Actual.zip
-Bytes: 7013
-SHA256: c4dd5b68a4694d1a60ec0cbeae5827477bbf3d9906f718ccee0ada972e4b9c99
-Library: libfile_fde3_f-538aff72347c81919d177529d5ea014c_d793ecd50af08191a0a41d7e23b43661
-ACTUAL independent internal math PASS H2 nonquadratic lower family and first-family exact even-ceil all-rank union; peer explicitly checks H2 analogous accepted even ceil, all ranks for exact two families only. Source95389...,44fa3..., peerbe2798...; no general odd closure.
+Archive: AOP-1567-Farey-LowPopulation.zip
+Bytes: 13339
+SHA256: 4802215d9459aea14f87b012c21b6c7a6ebffe9acd3948774bc71692898d81c7
+Library: libfile_fde3_f-a4e48580ef748191bfc9f4c2ee5652f0_d793ecd50af08191a0a41d7e23b43661
+ACTUAL paper-level all ordinary ranks low-pop arbitrary order Farey residual: A>=10^300,m+D_ex<=A/100,A<=B<=2A,C>=B,2A^(7/10)<=x<=.999A,B−x,G2/2−x>=.11A; literal mixed actual labels and both-sign local to global. Independent PASS exact 7742212... and audit 755b62..., no unbounded B/A, no general AOP or Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1557-H2-Union-Actual.zip 7013 bytes blob 00a5fa727be5c6a6a7821f86dbf2bd3fce7ed680
+AOP-1567-Farey-LowPopulation.zip 13339 bytes blob da0d9cb8d89dc0cc4e356a4c57c379ab756c14d7
 ```
 
-### CP1558
-Path: AOP/Research/2026-12-29/Checkpoints/1558/ARCHIVE.txt
-Archive record blob b1989078c100404ec3ffc56fdb3763652adddce7
+### CP1568
+Path: AOP/Research/2026-12-29/Checkpoints/1568/ARCHIVE.txt
+Archive record blob 9a01b584fd8ef66e3397ec934cdd2d47177a5181
 ```text
-Archive: AOP-CP1558-Min7-FiniteBand-Complete-Actual.zip
-Bytes: 5643
-SHA256: 552b3d3bb851712a6440cd869e791359d42bd1127fe3eb6cb69cfde0ea43f4b6
-Library: libfile_fde3_f-d833b10bd1688191a1510a8347b1517d_d793ecd50af08191a0a41d7e23b43661
-ACTUAL independent exact fixed replay PASS all six remaining CP1556 quotient witnesses, true GF(τ) Schur implies original char0 polynomial determinant. CP1519+1547+1558 union135/135 min7 finite short positive-J band both endpoints ALL ranks, zero missing within band. Independent audit a05dc..., script/log exact. No unrestricted min7 or universal AOP.
+Archive: AOP-1568-Min4-HalfAmbient-EigenGraph.zip
+Bytes: 8109
+SHA256: aea48e885d2424c4d8357d49e3c8344a1ff373077331845e671e69a9fe1736dc
+Library: libfile_fde3_f-66e39a47af348191bf49c19a0c6e3eae_d793ecd50af08191a0a41d7e23b43661
+ACTUAL paper-level min4 half-ambient eigen-graph quadruple reserves, B>=2048,B<=A<=4B,G=A+B+1,P=4AB, ordinary all ranks C from floor((P-2G)/2) to floor((P-2G+S)G/(2G-S)), S=min(A-60,floor((G-1)/2),floor(4B/3-60)); independent PASS source e771be... audit b8202d... both prior color variants passed. No q<=s/whole gap/general AOP/Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1558-Min7-FiniteBand-Complete-Actual.zip 5643 bytes blob 18145b5d970f59503b43b2866beeb190940aaff4
+AOP-1568-Min4-HalfAmbient-EigenGraph.zip 8109 bytes blob d778b70d5c7c7a6343f36223a84b7a8765bcbbf3
 ```
 
-### CP1559
-Path: AOP/Research/2026-12-29/Checkpoints/1559/ARCHIVE.txt
-Archive record blob 5d0c4e9f2ff0e3cb26a51fe8461b2b7a8e4ee006
+### CP1569
+Path: AOP/Research/2026-12-29/Checkpoints/1569/ARCHIVE.txt
+Archive record blob bfcbf350878d0c660cae660f2d970df6a9156fba
 ```text
-Archive: AOP-CP1559-Noncomparable-Actual.zip
-Bytes: 9485
-SHA256: 0c86d0fedd4c87855d603e8de26110431daea4779f4ff594426840aaffd259dc
-Library: libfile_fde3_f-7aed0e3b65688191b287a4480a20ac15_d793ecd50af08191a0a41d7e23b43661
-ACTUAL independent internal math PASS noncomparable growing arbitrary-order core scaled sector, A>=10^400,m+D<=A/100,A<=B<=C,x>=2A^(7/8),x<=.999A,B^7<=x^8,B^10<=A^5x^6,B−x,G2/2−x>=.11B, both B/A and C/A unbounded examples, all ordinary ranks in stated band. Source18774... peer2dce38...; no universal.
+Archive: AOP-1569-TightRow-TargetGraph.zip
+Bytes: 7447
+SHA256: 35804c27cd698ecaac749d5099dd0c18400a28751f241fa44b17965185ea385f
+Library: libfile_fde3_f-1adc8bb22c9c8191b1d7a740fed79965_d793ecd50af08191a0a41d7e23b43661
+ACTUAL paper-level local saturated tight-row target graph packets both signs under exact row/column/owner and output rounding guards, r=t=1 permits a=2m+1 (no dummy and no rd<=m). Independent PASS source75977... audit528b...; global only via CP1546 for actual used geometry, not whole AOP or Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1559-Noncomparable-Actual.zip 9485 bytes blob 3ac56f3dc81af683d1c3c02d7acb85c59f61c32c
+AOP-1569-TightRow-TargetGraph.zip 7447 bytes blob 3406669240670f743b0ea648936a6063badf4939
 ```
 
-### CP1560
-Path: AOP/Research/2026-12-29/Checkpoints/1560/ARCHIVE.txt
-Archive record blob fcbf8c45c5804091f89f49535280abb293773116
+### CP1570
+Path: AOP/Research/2026-12-29/Checkpoints/1570/ARCHIVE.txt
+Archive record blob 771b48594a0f4a101155f05760fb7fad9196cdfe
 ```text
-Archive: AOP-CP1560-TwoThirds-Actual.zip
-Bytes: 11266
-SHA256: 7f84cce5fafa1c3bb130882d78b86d49322eda54a1228c3710063d89b7153829
-Library: libfile_fde3_f-87a13c892f10819193a86f92f9fec9aa_d793ecd50af08191a0a41d7e23b43661
-ACTUAL independent internal math PASS min4 half ambient exact 4/6 forest pairing, B>=2048,B<=A<=4B,S=floor(2B/3−60), all ranks exact interval and residues, true fixed row assignments, prior real masks. Source2a94b7... peer3e3fe8...; no whole gap/universal.
+Archive: AOP-1570-Singleton-Bilinear-Ruling.zip
+Bytes: 12686
+SHA256: 16d2409027f7e2ee72289e4acf3eebf275810dbf141c8a1b131a64949f4f4ed2
+Library: libfile_fde3_f-b12f0b9a14948191ac1cbed765dd762e_d793ecd50af08191a0a41d7e23b43661
+ACTUAL paper-level arbitrary core singleton endpoint transfer under exact supplied true core/crop lower, m+s,N,owner,fresh,sign/test/cover guards; bilinear pair-section and one-dimensional ruling, no Hessian high rank requirement. Independent PASS exact 41ddec... 2fcb244... audit19f73e..., not arbitrary h/general AOP/Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1560-TwoThirds-Actual.zip 11266 bytes blob bdf37053538689cc5d518e1a3d73f100f66aaa5f
+AOP-1570-Singleton-Bilinear-Ruling.zip 12686 bytes blob 25c6214a2d65b8729b39e853a8b1774efed26e71
 ```
-
