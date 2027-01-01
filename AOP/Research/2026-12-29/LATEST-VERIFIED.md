@@ -1,8 +1,8 @@
-# Latest verified AOP continuation (2027-01-01 19:40 JST)
+# Latest verified AOP continuation (2027-01-01 19:54 JST)
 
 The universal AOP conjecture remains unproved. This is mathematical research, not Lean certification or official submission. Rectangular H3 is frozen/read-only. Do not roll back existing accepted commits or count a conditional rank lower bound as universal proof.
 
-**Most recent verified checkpoint CP1083:** immutable commit `faac8fe5317ecab817d384a9c7e97131ef4b68cb`, [manifest](Checkpoints/1083/ARCHIVE.txt). All source objects remain under `Checkpoints/` with individual ARCHIVE.txt, SHA256 and exact Git/Library retrieval. No earlier files removed. This pointer is a recovery aid, not a new result.
+**Most recent verified checkpoint CP1101:** immutable commit `f4e124f97932333f98c41d6c12c4638b06fb4f89`, [manifest](Checkpoints/1101/ARCHIVE.txt). All source objects remain under `Checkpoints/` with individual ARCHIVE.txt, SHA256 and exact Git/Library retrieval. No earlier files removed. This pointer is a recovery aid, not a new result.
 
 **Current residual ledger:** [CP0952 independent V10 delta](Checkpoints/0952/RESIDUAL-DELTA.md) at `e92df570dd4e819f94c41fd62c403e32b44bd117`; includes CP0915–0947 and verified post-cutoff 0948–0950. Earlier V9 [CP0916 archive](Checkpoints/0916/ARCHIVE.txt), prior checkpoints and legacy README/RESIDUALS preserve the full historical baseline. Do not infer older live index 0554 is current.
 
@@ -131,6 +131,23 @@ All links have immutable archive manifests with SHA256 and Library IDs. Independ
 - [CP1081](Checkpoints/1081/ARCHIVE.txt) a4d97b9914993a0c63d7d2840660c48a91dcaf00: **actual arbitrary-aspect near-unbalanced three-factor all-ranks theorem** A>=4,B>=max(A,6), r=(A−1)(B−1), G=A+B−2,H=G+1. Fixed rank r exact any C>=1; all ordinary ranks in floor(rG/H)<=C<=r. Genuine cyclic Fourier normal-span derivative, physical Gale rank/deletion/addition; main and arbitrary-large-B supplement each peer math PASS and independent diagnostics. Other balanced C remain, no blanket claim.
 
 Current six roles active at 19:35 JST. AOP universal classification (including its exceptional defective families) is not complete; no official submission. H3 remains read-only.
+
+
+### Verified post-CP1083 delta through CP1101
+
+- [CP1084](Checkpoints/1084/ARCHIVE.txt) b4e865ca096c78cd064aa36cb7fc417b7ae00cbd: complete true ordinary boundary C=A+B−2, every 3<=A<=B, perfect and nonperfect, exact small ternary upper included.
+- [CP1085](Checkpoints/1085/ARCHIVE.txt) 93aacdad20c287dca3e7b59341f75adbe3a7741b: explicit CRT consumers of actual signed inverse all residues with prescribed minimum guards; arbitrary order and independently growing actual core widths.
+- [CP1086](Checkpoints/1086/ARCHIVE.txt) ea392d60afbc92baeb14df6ef4bce644a1a16b35: actual simultaneous two-neutral local full Hom dominance at one receiver; no global rank.
+- [CP1087](Checkpoints/1087/ARCHIVE.txt) f9b8fb3e5846ab0cbb9673178a3d104555b0dac0: actual mixed C-axis-only marked terminal t+w=(A−1)(B−1), qualifying pair cores, any C.
+- [CP1088](Checkpoints/1088/ARCHIVE.txt), [CP1090](Checkpoints/1090/ARCHIVE.txt), [CP1093](Checkpoints/1093/ARCHIVE.txt), [CP1099](Checkpoints/1099/ARCHIVE.txt) ab3a659660963242625520e3f51585a38d181c97: **ALL perfect ordinary sorted 3<=A<=B<=C with AB/(A+B+C−2)>=1 and |C−(A+B−2)|<=4, all ranks** (CP1075 q<=3 and exact new even-d width4 local gates, including small singleton and head-only residues). Central C=A+B−2 also nonperfect complete CP1084. Other nonperfect offsets not inferred. Integer raw physical bounded seeds with independent reconstruction, no broad scan.
+- [CP1089](Checkpoints/1089/ARCHIVE.txt) 9cdc134ecaa29fbc384d6ab5b0d1e2f46be2261d: actual group tags >=m and inner distance3 code d, t=dm, δ0,+d and −d with G_in guard; inverse including arbitrarily many binary retained core factors, not allbinary original D2.
+- [CP1091](Checkpoints/1091/ARCHIVE.txt) 4f12908028bdc0da8fff519139765730f18406fb: **arithmetic only**, explicit nonnearperfect true upper-critical polynomial formats with room/D positive; geometry-candidate remains unaccepted, no rank closure.
+- [CP1092](Checkpoints/1092/ARCHIVE.txt) b8e669f19c729b47c5b8735bf02fee552d4f1d66 and [CP1101](Checkpoints/1101/ARCHIVE.txt) f4e124f97932333f98c41d6c12c4638b06fb4f89: actual common triple literal pooling and exact pair/triple residue group counts and finite q gates; lower true floor only; older PAPER upper not newly audited.
+- [CP1094](Checkpoints/1094/ARCHIVE.txt) da90f779cb0137f9e5b688cea723df0f92368517: V8 actual fixed six-factor (11,12,13,14,15,16) all ordinary ranks, critical 75865/75866, independently no-search 3135 reachable proof records and 28 typed fixtures. Not all min11.
+- [CP1095](Checkpoints/1095/ARCHIVE.txt), [CP1096](Checkpoints/1096/ARCHIVE.txt), **[CP1097](Checkpoints/1097/ARCHIVE.txt) e2a0cf8836808f75984c3937c4b7eddfed9c5060**, and [CP1098](Checkpoints/1098/ARCHIVE.txt) de6967683266aeab233c12fd0c24c3e75695437f: **Universal actual NormalFrame for ALL Segre cores with >=3 physical factors of arbitrary integer dimensions >=2.** Genuine base pair proofs, fixed small actual witnesses, variable (2,2,B) conic geometry, arbitrary-D actual factor extension via true linear sections and shifted-owner Schur. Full independent mathematical audit and additional exact rational rank replay of all 7 raw small bases (not modular only). Set P=product(core widths), G=sum(core widths−1), H=G+1, r=P−H. For **every order>=4, all ordinary ranks on floor(rG/H)<=C<=r**, regardless of order, minimum dimension or other widths; ANY C>=1 fixed mixed t+w=r only C-axis auxiliary rank min(PC,Cr+tG). Known unbalanced C>=r+1 separate. Balanced C below band and general mixed auxiliaries remain. No full AOP or Lean.
+- [CP1100](Checkpoints/1100/ARCHIVE.txt) 12c200b1b7138778f55797ec8c59258c1f1ca3e3: V8b actual generic CP1055 signed inverse rule via saved smaller actual marked children; fixed literal roots (4,6,7,87) and (4,6,7,120) all ordinary ranks, exact structural no-search 13 and 17 nodes, both signs, not arbitrary roots.
+
+6 real roles active at 19:50 JST (one earlier audit role failed, replacement independently PASS entire NormalFrame chain). Current research moves toward interior balanced regions and arbitrary mixed inputs, not further sequential fixed widths. 
 
 ### Genuine open obligations
 
