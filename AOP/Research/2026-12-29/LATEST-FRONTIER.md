@@ -1,4 +1,4 @@
-# AOP research frontier through CP1570, 2027-01-02 05:28 JST
+# AOP research frontier through CP1580, 2027-01-02 05:36 JST
 Universal AOP OPEN. H3 frozen; no Lean/official submission. Mathematical proof and internal independent audits; no external certification or novelty claim.
 - ACTUAL every (2,N,N,N) N>=3 CP1459 (N2 known separately); (4,N,N,N) N>=4 CP1439. ACTUAL entire min2 comparable sufficient-large domain (2,A,B,C) A>=10^60,A<=B<=C<=2A all ordinary ranks CP1517, including all middle primitive perfect populations and both endpoints. Prior exact extreme strips CP1490/1492 and local packet CP1504 retained; variable m outside this domain unproven.
 - ACTUAL threefactor no fixed aspect cap for sorted a<=b<=c, P=ab,G=a+b−2,F=G+c, P/F>=2+max(10^50,10^22 sqrt(G)(1+ceil log2 G)^2), CP1484. All literal residues and seams, both criticals. Prior arbitrary bounded aspect CP1465, nearcube CP1459. Beyond strong G guard ACTUAL saturated perfect CP1506 and near-half adjacent literal matching CP1512 exact m>=100,G>=1000m²,a>=2m+2,kappa>k_s,e>=k_s, lower B<=q,kappa<=e and upper B>=q,e<=kappa. ACTUAL saturated multidonor CP1521 and rational packet CP1528 exact literal guards and t divisibility. ACTUAL divisibility-free packet CP1533, compressed target rows+cols and independent d CP1536. ACTUAL global saturated rational bands/Euclid assembly CP1546, complete packet guards mandatory, infinite CRT formats each rational r/t both signs, no arbitrary cone-to-geometry claim. No general all shapes or arbitrary unequal packets.
@@ -18,3 +18,15 @@ Universal AOP OPEN. H3 frozen; no Lean/official submission. Mathematical proof a
 - CP1569 ACTUAL saturated tight-row target graph local both signs with exact physical and rounding caps; single donor/target allows a=2m+1. Only global through verified CP1546 used packets.
 - CP1570 ACTUAL arbitrary-core singleton conditional moving-graph transfer using bilinear-section/ruling physical cover, exact true core and crop lower m, m+1,m+s, free, owner, fresh and sign/test caps required, h=e upper and legitimate h<=e lower. No unrestricted h or all-core theorem.
 - CP1562–1564 candidate snapshots not global acceptance; only separately identified accepted files above promoted. Remaining broad arbitrary-order, global mixed signs outside stated scopes, min7 larger c, finite gaps, two-binary arbitrary odd, other min dimensions remain. No Lean.
+
+
+## Verified additions through CP1580
+- CP1571 and CP1572 ACTUAL two-binary arbitrary h local own masks, GOOD finite scaling, explicit global lower divisible/nondivisible arithmetic families and separate divisible upper (paired exact prior even critical yields all ranks on respective families). No general odd classification or arbitrary p perfect yet.
+- CP1573 ACTUAL arbitrary-order variable occupied binary lanes continuous [2A^(7/10),.81 floor(m/2)A] A>=10^300 comparable exact gates.
+- CP1575 ACTUAL min4 highC multipole and central UFD true all-C fixed marked n=P−G−q, m>q and m<q<=2m respectively under exact q|G0 and physical caps; ordinary both adjacent n required.
+- CP1576 ACTUAL local aggregate packet rank with high hj−x<=p and low p<=hj−x<=2p−h, true own labels and common generic actual Z. Global placement/sibling and near-zero residual obstruction remain.
+- CP1577 ACTUAL rectangular Farey arbitrary order m+D_ex<=A/100,A<=B<=C,x<=.999A,B²<=x³/1e60,B−x>=.11B,G2/2−x>=.11B, both aspect ratios growing.
+- CP1578 ACTUAL variable stages rectangular Farey, any g<=floor(m/2), local y=x/g<=.81A,B²<=y³/1e60, m+D_ex<=A/100,A<=B<=C, continuous [M,.81 floor(m/2)A] if M=1e20 B^(2/3)<=.405A.
+- CP1579 MAJOR ACTUAL occupied physical extra-word × binary lane, A>=10^72,m+D_ex<=A/100,A<=B<=2A,C>=B, any K<=floor(m/2)L_ex, .41KA<=x<=.81KA; optional CP1567 union A>=10^300, 2A^(7/10)<=x<=.81floor(m/2)L_ex A. Even m upper automatic under C>=B, lower and other guards remain. No broad all-C claim yet.
+- CP1580 ACTUAL min4 highC receiver-specific anchor path fixed marked n for all C, 0<m<q,δ=q−m>=m,d=gcd(q,m),(a0+1)q/d<=4B,δ/d<=B, actual q|G0 etc. Exact multi-anchor physical modes and path, no upper δ/m bound. Additional near-equal high-C assembly/seam candidate pending review.
+- CP1574 candidate bundle only; separately promoted exact files above. Ongoing general AOP proof, no complete universal theorem or Lean.
