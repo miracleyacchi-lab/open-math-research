@@ -1,0 +1,28 @@
+# Broader actual one-crop exterior consumer beyond sum boundary, minimum k>=4; perfect next boundary separately
+
+Conditional on independent acceptance of the full new actual one-crop proof SHA259ec2ade15d416f2473518a788345cd70c8cc7f467408af5dd6e175524d36a5, this additive mathematical consumer covers ALL ordinary ranks in every sorted integer format
+
+    (k,a,b,c), 4<=k<=a, a>=10000, a<=b<=2a,
+    c=a+b−2+q,   1<=q<=k−2.
+
+This permits q growing with min axis, and may extend c well beyond 2a. Not only a fixed-offset or perfect ray. No new tensor computations, no historical PAPER upper/near-critical 3factor provider. The geometric proof of the cited source is unchanged, only exact population slack and dimensions below replace its narrow parameter arithmetic. Separate §3 result at q=k−1 with ab even uses direct actual rank, no one-crop dependency. No claim q=k−1 ab odd or arbitrary aspect.
+
+## 1. Full core ordinary lower and cropped avoidance with optional capped ternary population
+
+Write C'=c−1>=a+b−2. Actual full threefactor (a,b,c) has ordinary independence at least R0=floor(ab/2)−2 by the exact same binary/ternary physical decomposition as cited §1. In the optional ternary slab when a odd choose t3=min(floor(3b/2),C'). Since b<=2a, C'>=a+b−2>=3b/2−2, this loses at most2 ordinary owners compared to floor(3b/2), and t3−b>=3, 2b−t3>=3, t3<=C'<=c exactly actual CP0935 gate. Binary t=b as before. Total R1=((a−3)/2)b+t3≥floor(ab/2)−2 if odd, R1=ab/2 if even. At R1<=ab/2 the own binary raw rooms nonnegative and ternary raw room >=(3/2)b(c−b+2)−3R1>=0. CP0883/0935 exact actual local rank; intersect local nonempty opens on common actual supported tuple, delete owners for lower R. No more owner populations needed.
+
+One-crop physical direction construction and exact fixed-obstruction avoidance of cited §§2–4 apply without changes except optional same capped t3 in cropped C' and require floor(ab/2)−r>=42 instead of40. Indeed the AB and AC sparse direction ranks used only large A=a−1,B=b−1,C0=c−1, actual U 2-plane, and independent C0 basis. The all-old-C projection remains the same five true C-arms or fixed ordinary tangent plus two C-arms, with a actual split into binary blocks separating marked distinct A vectors. Special binary slabs t<=b−10 and reserve s<=2 B rows and j<=1 C' cols. Their exact ordinary+radial CP0883 crop room inequality of prior §4 uses only C'>=a+b−2 and t>=2, b large, so still valid, and actual new-row/column pure coefficients project independently modulo fixed line/fixed tangent as previously proved. Non-special ternary CP0935 exact with modified t3 and at most one fixed radial; raw lower room >=(3/2)ab−3r−3>=0. At most four special slabs reduce total capacity by40, optional ternary cap by≤2, so exact aggregate owner population exists whenever r<=floor(ab/2)−42 and r>=4(a+b). True new-C projection bound r+3(a+b)<=ab as before. Thus actual one-crop rank preservation (full original r ordinary tangents independent and disjoint from every chosen actual U_l) is genuinely the same proof, not extrapolation of a local expected rank from a changed dimension.
+
+## 2. Exact common outer graph arithmetic
+
+P=abc,G=a+b+c−3,S=G+k, x=P/S, both critical n=floor/ceil(kx), H=P−n=mG+e, r=m−1. Write w=k−1−q>=1; S=2c+w=2a+2b+q+k−5<=8a−7, since k<=a,q<=k−2,b<=2a. G<=7a and c>=2a−1. Thus
+
+    ab/2−x = ab w/(2S) >= b/16 >=625,
+    x >=bc/8 >= a(2a−1)/8,
+    x−1−1/G <= m <= x+1/G.
+
+In particular direct ceil(n/k)<=x+2 and true mixed full-core ordinary m+s (s<=2), m+1 lie within actual full ordinary provider R0 of §1. Also r>=x−3>=4(a+b), floor(ab/2)−r>=42, ab−2r>=2, r+3(a+b)<=ab. So true one-crop rank preservation, already proved for these exact structural bounds, applies on both criticals. Append m+s actual donor pure radial labels as before by capacity m(G+2)+2G+s−1<=P, from x(k−2)>=2x>=2G+5 and m<=x+1/G. Fresh tangent m+1 and pure radial count likewise. One-small-donor m>=ceil(3G/2), n−2m−s>=x(k−2)−4>=ceil(3G/2), G large. Also 3k+3<=2G (since G>=a+b+(a+b−1)−3>=4a−4, a>=10000); CP1329 §3 applies for e=G−1 via proven lower-only shaved target flags, and regular full h=e up to G−2. Thus actual full physical graph yields both critical ordinary ranks exactly as prior §5, with all other hypotheses verified. Sorted actual (k,a,b,c) arbitrary admitted dimensions, not special congruence. Standard ordinary deletion/appending establishes all ordinary ranks.
+
+## 3. Additional direct perfect boundary q=k−1 when ab even
+
+At c=a+b+k−3, S=2c, x=ab/2 integer when ab even, n=kx exact perfect. No one-crop theorem needed. Actual core ordinary lower at x=ab/2: split whichever of a,b is even into binary slabs, each owning exactly other dimension t; core last c>=a+b−2, CP0883 central true marked case with u=x−t outside radial, nonnegative binary raw room as §1. Therefore actual ordinary rank x(G+1), genuine independent. Split distinguished axis k into k singleton subspaces, each with x whole ordinary marks supported there. Each singleton's local span consists of its x actual full core tangents plus n−x genuine pure radial labels from other owners (split-axis width1). Generic extra pure labels span successive independent images modulo actual ordinary tangent span because pure products span core. Total raw dimension x(G+1)+(n−x)=x(G+k)=P, so each singleton full. All local open events nonempty on common actual label tuple (support is only distinguished singleton vector). Sum direct yields actual perfect ordinary rank, then all ordinary ranks by deletion/appending. This proves that exact next boundary for all even ab, no assertion ab odd. This result can be consumed independently of any new one-crop peer audit.
