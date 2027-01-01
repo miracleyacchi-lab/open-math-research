@@ -1,0 +1,40 @@
+name: Binary anchor preflight
+on:
+  push:
+    branches: ['research/square-h2-r3-20270101']
+    paths: ['.github/workflows/square13-base.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+          sparse-checkout: Friedland/Submission/SquareR3-20270101
+      - uses: leanprover/lean-action@v1.7.1
+        with:
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - name: Verify shared arithmetic and individual certificates
+        run: |
+          set -euo pipefail
+          export LEAN_NUM_THREADS=2
+          p=candidate/Friedland/Submission/SquareR3-20270101/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H3.R1.H2.R1.H1.lean
+          sed -e '1d' -e '/^namespace Friedland.Binary.Ex/,$d' "$p" > Base13.lean
+          lake env lean -DautoImplicit=false -o Base13.olean Base13.lean
+          sed -n '/^namespace Friedland.Binary.Ex/,$p' "$p" | sed '/^theorem OMA.solution/,$d' > Witnesses.tmp
+          { echo 'import Base13'; cat Witnesses.tmp; } > Witnesses.lean
+          lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean -DautoImplicit=false Witnesses.lean'
