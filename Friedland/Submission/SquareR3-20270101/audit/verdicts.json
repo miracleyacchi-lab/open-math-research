@@ -1,5 +1,5 @@
 {
-  "head": "9d52b71ece3a80738f60fff0d76b165ee520c29f",
+  "head": "2e0eb1774a2f9036252a63ebaa3e757a3fce4130",
   "upstream": "625f40beb5d1e1f3ac06961835f9d9b20c05d59a",
   "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "checks": [
@@ -951,27 +951,312 @@
         "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
         "log": "OMASubmission_3629.lean:9:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_3629.lean:301:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_3629.lean:434:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_3629.lean:617:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_3629.lean:824:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_3629.lean:919:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_3629.lean:1075:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_3629.lean:1233:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_3629.lean:1600:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_3629.lean:1821:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_3629.lean:1942:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_3629.lean:2151:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMA guard: ok\nOMA_AUDIT_02f580a34d25a07ad2681b205289db4e\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
       }
+    },
+    {
+      "name": "distinct",
+      "job": 164416812944,
+      "run_id": 53095617843,
+      "sum": "5a39c0d64de79c148f28003ed0e749ba6ba2bf613d19f35c39c5e225f6554507",
+      "verdict": {
+        "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H3.R1.H1.R1.H4.R1.lean",
+        "type": "reduction",
+        "problem": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H3.R1.H1.R1.H4.R1",
+        "hypotheses": [
+          "∀ a m : ℕ, (a,m) ∈ ([(9,28)] : List (ℕ × ℕ)) →\n    let r := a*m*m ⌈/⌉ (a+m+m-2)\n    let D := 2*(a*m*m)+1\n    ∃ x : Fin r → Fin a → Fin D,\n    ∃ y : Fin r → Fin m → Fin D,\n    ∃ z : Fin r → Fin m → Fin D,\n      ∀ T : Fin a → Fin m → Fin m → ℂ,\n        ∃ u : Fin r → Fin a → ℂ,\n        ∃ v : Fin r → Fin m → ℂ,\n        ∃ w : Fin r → Fin m → ℂ,\n          ∀ i j k,\n            T i j k = ∑ t, (u t i * (((y t j).val : ℂ) * ((z t k).val : ℂ)) +\n              ((x t i).val : ℂ) * (v t j * ((z t k).val : ℂ)) +\n              ((x t i).val : ℂ) * (((y t j).val : ℂ) * w t k))",
+          "∀ a m : ℕ, (a,m) ∈ ([(8,33)] : List (ℕ × ℕ)) →\n    let r := a*m*m ⌈/⌉ (a+m+m-2)\n    let D := 2*(a*m*m)+1\n    ∃ x : Fin r → Fin a → Fin D,\n    ∃ y : Fin r → Fin m → Fin D,\n    ∃ z : Fin r → Fin m → Fin D,\n      ∀ T : Fin a → Fin m → Fin m → ℂ,\n        ∃ u : Fin r → Fin a → ℂ,\n        ∃ v : Fin r → Fin m → ℂ,\n        ∃ w : Fin r → Fin m → ℂ,\n          ∀ i j k,\n            T i j k = ∑ t, (u t i * (((y t j).val : ℂ) * ((z t k).val : ℂ)) +\n              ((x t i).val : ℂ) * (v t j * ((z t k).val : ℂ)) +\n              ((x t i).val : ℂ) * (((y t j).val : ℂ) * w t k))",
+          "∀ a m : ℕ, (a,m) ∈ ([(8,34)] : List (ℕ × ℕ)) →\n    let r := a*m*m ⌈/⌉ (a+m+m-2)\n    let D := 2*(a*m*m)+1\n    ∃ x : Fin r → Fin a → Fin D,\n    ∃ y : Fin r → Fin m → Fin D,\n    ∃ z : Fin r → Fin m → Fin D,\n      ∀ T : Fin a → Fin m → Fin m → ℂ,\n        ∃ u : Fin r → Fin a → ℂ,\n        ∃ v : Fin r → Fin m → ℂ,\n        ∃ w : Fin r → Fin m → ℂ,\n          ∀ i j k,\n            T i j k = ∑ t, (u t i * (((y t j).val : ℂ) * ((z t k).val : ℂ)) +\n              ((x t i).val : ℂ) * (v t j * ((z t k).val : ℂ)) +\n              ((x t i).val : ℂ) * (((y t j).val : ℂ) * w t k))",
+          "∀ a m : ℕ, (a,m) ∈ ([(9,41), (9,70), (10,36), (10,37), (10,76), (10,77), (11,31), (11,45), (11,60), (11,85), (11,144), (12,33), (12,34), (12,45), (12,46), (12,70), (12,71), (12,145), (12,146), (13,27), (13,30), (13,33), (13,36), (13,41), (13,48), (13,66), (13,83), (13,108), (13,153), (13,258)] : List (ℕ × ℕ)) →\n    let r := a*m*m ⌈/⌉ (a+m+m-2)\n    let D := 2*(a*m*m)+1\n    ∃ x : Fin r → Fin a → Fin D,\n    ∃ y : Fin r → Fin m → Fin D,\n    ∃ z : Fin r → Fin m → Fin D,\n      ∀ T : Fin a → Fin m → Fin m → ℂ,\n        ∃ u : Fin r → Fin a → ℂ,\n        ∃ v : Fin r → Fin m → ℂ,\n        ∃ w : Fin r → Fin m → ℂ,\n          ∀ i j k,\n            T i j k = ∑ t, (u t i * (((y t j).val : ℂ) * ((z t k).val : ℂ)) +\n              ((x t i).val : ℂ) * (v t j * ((z t k).val : ℂ)) +\n              ((x t i).val : ℂ) * (((y t j).val : ℂ) * w t k))"
+        ],
+        "module": "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H2_R3_H3_R1_H1_R1_H4_R1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H2_R3_H3_R1_H1_R1_H4_R1.main",
+        "imports": "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H2_R3_H3_R1_H1_R1",
+        "errors": [],
+        "target": "OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H2_R3_H3_R1_H1_R1.H4",
+        "prerequisite": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H3.R1.H1.R1.lean",
+        "needsReduction": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H3.R1.H1.R1",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMA guard: ok\nOMA_AUDIT_2f6ba9662baa56ed9580727fa7997335\n'OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H2_R3_H3_R1_H1_R1_H4_R1.main' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+      }
+    },
+    {
+      "name": "balanced",
+      "job": 164417204325,
+      "run_id": 53095740725,
+      "sum": "53042d2fd739d8b54824e3457faff1e472cbd5f9ee4040742b40072a5981c76c",
+      "verdict": {
+        "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H4.R1.H1.R1.H4.R1.lean",
+        "type": "reduction",
+        "problem": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H4.R1.H1.R1.H4.R1",
+        "hypotheses": [
+          "∀ a m : ℕ, (a,m) ∈ ([(14,26)] : List (ℕ × ℕ)) →\n    let r := a*m*m ⌈/⌉ (a+m+m-2)\n    let D := 2*(a*m*m)+1\n    ∃ x : Fin r → Fin a → Fin D,\n    ∃ y : Fin r → Fin m → Fin D,\n    ∃ z : Fin r → Fin m → Fin D,\n      ∀ T : Fin a → Fin m → Fin m → ℂ,\n        ∃ u : Fin r → Fin a → ℂ,\n        ∃ v : Fin r → Fin m → ℂ,\n        ∃ w : Fin r → Fin m → ℂ,\n          ∀ i j k,\n            T i j k = ∑ t, (u t i * (((y t j).val : ℂ) * ((z t k).val : ℂ)) +\n              ((x t i).val : ℂ) * (v t j * ((z t k).val : ℂ)) +\n              ((x t i).val : ℂ) * (((y t j).val : ℂ) * w t k))",
+          "∀ a m : ℕ, (a,m) ∈ ([(20,21)] : List (ℕ × ℕ)) →\n    let r := a*m*m ⌈/⌉ (a+m+m-2)\n    let D := 2*(a*m*m)+1\n    ∃ x : Fin r → Fin a → Fin D,\n    ∃ y : Fin r → Fin m → Fin D,\n    ∃ z : Fin r → Fin m → Fin D,\n      ∀ T : Fin a → Fin m → Fin m → ℂ,\n        ∃ u : Fin r → Fin a → ℂ,\n        ∃ v : Fin r → Fin m → ℂ,\n        ∃ w : Fin r → Fin m → ℂ,\n          ∀ i j k,\n            T i j k = ∑ t, (u t i * (((y t j).val : ℂ) * ((z t k).val : ℂ)) +\n              ((x t i).val : ℂ) * (v t j * ((z t k).val : ℂ)) +\n              ((x t i).val : ℂ) * (((y t j).val : ℂ) * w t k))",
+          "∀ a m : ℕ, (a,m) ∈ ([(15,26)] : List (ℕ × ℕ)) →\n    let r := a*m*m ⌈/⌉ (a+m+m-2)\n    let D := 2*(a*m*m)+1\n    ∃ x : Fin r → Fin a → Fin D,\n    ∃ y : Fin r → Fin m → Fin D,\n    ∃ z : Fin r → Fin m → Fin D,\n      ∀ T : Fin a → Fin m → Fin m → ℂ,\n        ∃ u : Fin r → Fin a → ℂ,\n        ∃ v : Fin r → Fin m → ℂ,\n        ∃ w : Fin r → Fin m → ℂ,\n          ∀ i j k,\n            T i j k = ∑ t, (u t i * (((y t j).val : ℂ) * ((z t k).val : ℂ)) +\n              ((x t i).val : ℂ) * (v t j * ((z t k).val : ℂ)) +\n              ((x t i).val : ℂ) * (((y t j).val : ℂ) * w t k))",
+          "∀ a m : ℕ, (a,m) ∈ ([(17,35), (18,26), (18,28), (19,23), (20,34), (21,23), (21,26), (22,25), (22,26), (23,23), (23,24), (23,26)] : List (ℕ × ℕ)) →\n    let r := a*m*m ⌈/⌉ (a+m+m-2)\n    let D := 2*(a*m*m)+1\n    ∃ x : Fin r → Fin a → Fin D,\n    ∃ y : Fin r → Fin m → Fin D,\n    ∃ z : Fin r → Fin m → Fin D,\n      ∀ T : Fin a → Fin m → Fin m → ℂ,\n        ∃ u : Fin r → Fin a → ℂ,\n        ∃ v : Fin r → Fin m → ℂ,\n        ∃ w : Fin r → Fin m → ℂ,\n          ∀ i j k,\n            T i j k = ∑ t, (u t i * (((y t j).val : ℂ) * ((z t k).val : ℂ)) +\n              ((x t i).val : ℂ) * (v t j * ((z t k).val : ℂ)) +\n              ((x t i).val : ℂ) * (((y t j).val : ℂ) * w t k))"
+        ],
+        "module": "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H2_R3_H4_R1_H1_R1_H4_R1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H2_R3_H4_R1_H1_R1_H4_R1.main",
+        "imports": "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H2_R3_H4_R1_H1_R1",
+        "errors": [],
+        "target": "OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H2_R3_H4_R1_H1_R1.H4",
+        "prerequisite": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H4.R1.H1.R1.lean",
+        "needsReduction": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H4.R1.H1.R1",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMA guard: ok\nOMA_AUDIT_760bc736699abc0d80a2876c95d4241f\n'OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H2_R3_H4_R1_H1_R1_H4_R1.main' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+      }
+    },
+    {
+      "name": "small",
+      "job": 164415676197,
+      "run_id": 53095251916,
+      "sum": "239f1bd85ce4e7a13cc7b7384162ec979063706646939908be8fba73dc95756e",
+      "verdict": {
+        "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H4.R1.H1.R1.H3.lean",
+        "type": "step",
+        "problem": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H4.R1.H1.R1.H3",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H2_R3_H4_R1_H1_R1",
+        "errors": [],
+        "target": "OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H2_R3_H4_R1_H1_R1.H3",
+        "prerequisite": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H4.R1.H1.R1.lean",
+        "needsReduction": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H4.R1.H1.R1",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMA guard: ok\nOMA_AUDIT_ddc4513c73cded9cb6c49555fda7e4c6\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    },
+    {
+      "name": "distinct",
+      "job": 164416812921,
+      "run_id": 53095617843,
+      "sum": "e4d176b1b350dbb4df7435882fa647e6e015e74eb9c416aee443d530068d0e32",
+      "verdict": {
+        "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H3.R1.H1.R1.H4.R1.H1.lean",
+        "type": "step",
+        "problem": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H3.R1.H1.R1.H4.R1.H1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H2_R3_H3_R1_H1_R1_H4_R1",
+        "errors": [],
+        "target": "OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H2_R3_H3_R1_H1_R1_H4_R1.H1",
+        "prerequisite": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H3.R1.H1.R1.H4.R1.lean",
+        "needsReduction": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H3.R1.H1.R1.H4.R1",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMA guard: ok\nOMA_AUDIT_7bf2379a75bc2c8c727c218a3a49fe3a\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    },
+    {
+      "name": "small",
+      "job": 164415676213,
+      "run_id": 53095251916,
+      "sum": "11d37f182634067970440d7d35e662506d8611f90f487e241175fed6933c0168",
+      "verdict": {
+        "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H3.R1.H1.R1.H1.lean",
+        "type": "step",
+        "problem": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H3.R1.H1.R1.H1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H2_R3_H3_R1_H1_R1",
+        "errors": [],
+        "target": "OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H2_R3_H3_R1_H1_R1.H1",
+        "prerequisite": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H3.R1.H1.R1.lean",
+        "needsReduction": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H3.R1.H1.R1",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMA guard: ok\nOMA_AUDIT_79ecc27903932a19d6924903a2f91ae6\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    },
+    {
+      "name": "distinct",
+      "job": 164416812894,
+      "run_id": 53095617843,
+      "sum": "967f697b9f9b58d095b8087117c54ca7ebbd33be1fb8cd76904d069b52f5c579",
+      "verdict": {
+        "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H3.R1.H1.R1.H4.R1.H3.lean",
+        "type": "step",
+        "problem": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H3.R1.H1.R1.H4.R1.H3",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H2_R3_H3_R1_H1_R1_H4_R1",
+        "errors": [],
+        "target": "OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H2_R3_H3_R1_H1_R1_H4_R1.H3",
+        "prerequisite": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H3.R1.H1.R1.H4.R1.lean",
+        "needsReduction": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H3.R1.H1.R1.H4.R1",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMA guard: ok\nOMA_AUDIT_bc4dbd9e196a365f763c15ad83d2aabe\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    },
+    {
+      "name": "small",
+      "job": 164415675831,
+      "run_id": 53095251916,
+      "sum": "bda9ab580bdc7529855c059bc9616ebcd78585f5d04fde5a72a83628b1cd2902",
+      "verdict": {
+        "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H3.R1.H1.R1.H2.lean",
+        "type": "step",
+        "problem": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H3.R1.H1.R1.H2",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H2_R3_H3_R1_H1_R1",
+        "errors": [],
+        "target": "OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H2_R3_H3_R1_H1_R1.H2",
+        "prerequisite": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H3.R1.H1.R1.lean",
+        "needsReduction": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H3.R1.H1.R1",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMA guard: ok\nOMA_AUDIT_7115905bc2effa9b2b41a937ca330116\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    },
+    {
+      "name": "small",
+      "job": 164415676138,
+      "run_id": 53095251916,
+      "sum": "c2659d17586fce4ea33fd159aa21733ce380823ed18c395653b0f7611a5f6e78",
+      "verdict": {
+        "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H4.R1.H1.R1.H1.lean",
+        "type": "step",
+        "problem": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H4.R1.H1.R1.H1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H2_R3_H4_R1_H1_R1",
+        "errors": [],
+        "target": "OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H2_R3_H4_R1_H1_R1.H1",
+        "prerequisite": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H4.R1.H1.R1.lean",
+        "needsReduction": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H4.R1.H1.R1",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMA guard: ok\nOMA_AUDIT_5f30bf91b1643df5c8593ac200b3d8fb\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    },
+    {
+      "name": "balanced",
+      "job": 164417204013,
+      "run_id": 53095740725,
+      "sum": "91f2f7cd928772d2923458ac53388d57dd37caa2db3f9d0a9a107ce7c4db77d9",
+      "verdict": {
+        "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H4.R1.H1.R1.H4.R1.H1.lean",
+        "type": "step",
+        "problem": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H4.R1.H1.R1.H4.R1.H1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H2_R3_H4_R1_H1_R1_H4_R1",
+        "errors": [],
+        "target": "OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H2_R3_H4_R1_H1_R1_H4_R1.H1",
+        "prerequisite": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H4.R1.H1.R1.H4.R1.lean",
+        "needsReduction": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H4.R1.H1.R1.H4.R1",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMA guard: ok\nOMA_AUDIT_4ad212a8a6f23c9dd617fa126b5084c0\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    },
+    {
+      "name": "small",
+      "job": 164415676111,
+      "run_id": 53095251916,
+      "sum": "789361e91a1e602b921128ac8cb433183ccb6b8b9b4698322f4acf3f03297b85",
+      "verdict": {
+        "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H4.R1.H1.R1.H2.lean",
+        "type": "step",
+        "problem": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H4.R1.H1.R1.H2",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H2_R3_H4_R1_H1_R1",
+        "errors": [],
+        "target": "OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H2_R3_H4_R1_H1_R1.H2",
+        "prerequisite": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H4.R1.H1.R1.lean",
+        "needsReduction": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H4.R1.H1.R1",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMA guard: ok\nOMA_AUDIT_3a5cac49669772eeb774bcebd0ea9003\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    },
+    {
+      "name": "distinct",
+      "job": 164416812642,
+      "run_id": 53095617843,
+      "sum": "5b87d734fb32970228da90c4786eff830b55f0e8d9051be455ccf2ab286b752f",
+      "verdict": {
+        "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H3.R1.H1.R1.H4.R1.H2.lean",
+        "type": "step",
+        "problem": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H3.R1.H1.R1.H4.R1.H2",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H2_R3_H3_R1_H1_R1_H4_R1",
+        "errors": [],
+        "target": "OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H2_R3_H3_R1_H1_R1_H4_R1.H2",
+        "prerequisite": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H3.R1.H1.R1.H4.R1.lean",
+        "needsReduction": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H3.R1.H1.R1.H4.R1",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMA guard: ok\nOMA_AUDIT_92b77a987d6472ff28cb05ce66721c37\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    },
+    {
+      "name": "single",
+      "job": 164422529647,
+      "run_id": 53097444436,
+      "sum": "0273a261c66800290d7a215153aece9878fc524c914e23f53bcd6de7ae4747f7",
+      "verdict": {
+        "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H3.R1.H1.R1.H3.R1.lean",
+        "type": "reduction",
+        "problem": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H3.R1.H1.R1.H3.R1",
+        "hypotheses": [
+          "∀ a m : ℕ, (a,m) ∈ ([(13,24)] : List (ℕ × ℕ)) →\n    let r := a*m*m ⌈/⌉ (a+m+m-2)\n    let D := 2*(a*m*m)+1\n    ∃ x : Fin r → Fin a → Fin D,\n    ∃ y : Fin r → Fin m → Fin D,\n    ∃ z : Fin r → Fin m → Fin D,\n      ∀ T : Fin a → Fin m → Fin m → ℂ,\n        ∃ u : Fin r → Fin a → ℂ,\n        ∃ v : Fin r → Fin m → ℂ,\n        ∃ w : Fin r → Fin m → ℂ,\n          ∀ i j k,\n            T i j k = ∑ t, (u t i * (((y t j).val : ℂ) * ((z t k).val : ℂ)) +\n              ((x t i).val : ℂ) * (v t j * ((z t k).val : ℂ)) +\n              ((x t i).val : ℂ) * (((y t j).val : ℂ) * w t k))",
+          "∀ a m : ℕ, (a,m) ∈ ([(11,26)] : List (ℕ × ℕ)) →\n    let r := a*m*m ⌈/⌉ (a+m+m-2)\n    let D := 2*(a*m*m)+1\n    ∃ x : Fin r → Fin a → Fin D,\n    ∃ y : Fin r → Fin m → Fin D,\n    ∃ z : Fin r → Fin m → Fin D,\n      ∀ T : Fin a → Fin m → Fin m → ℂ,\n        ∃ u : Fin r → Fin a → ℂ,\n        ∃ v : Fin r → Fin m → ℂ,\n        ∃ w : Fin r → Fin m → ℂ,\n          ∀ i j k,\n            T i j k = ∑ t, (u t i * (((y t j).val : ℂ) * ((z t k).val : ℂ)) +\n              ((x t i).val : ℂ) * (v t j * ((z t k).val : ℂ)) +\n              ((x t i).val : ℂ) * (((y t j).val : ℂ) * w t k))"
+        ],
+        "module": "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H2_R3_H3_R1_H1_R1_H3_R1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H2_R3_H3_R1_H1_R1_H3_R1.main",
+        "imports": "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H2_R3_H3_R1_H1_R1",
+        "errors": [],
+        "target": "OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H2_R3_H3_R1_H1_R1.H3",
+        "prerequisite": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H3.R1.H1.R1.lean",
+        "needsReduction": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H3.R1.H1.R1",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMA guard: ok\nOMA_AUDIT_6b180431c618ad0d4b5be4c43161dc7d\n'OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H2_R3_H3_R1_H1_R1_H3_R1.main' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+      }
     }
   ],
   "graph": {
     "left": {
-      "H3.R1.H1.R1.H1": [
-        "(12,26)",
-        "(11,23)",
-        "(10,24)"
+      "H3.R1.H1.R1.H3.R1.H1": [
+        "(13,24)"
       ],
-      "H3.R1.H1.R1.H2": [
-        "(12,25)",
-        "(13,23)"
-      ],
-      "H3.R1.H1.R1.H3": [
-        "(13,24)",
+      "H3.R1.H1.R1.H3.R1.H2": [
         "(11,26)"
       ],
-      "H3.R1.H1.R1.H4": [
-        "(8,33)",
-        "(8,34)",
-        "(9,28)",
+      "H3.R1.H1.R1.H4.R1.H4": [
         "(9,41)",
         "(9,70)",
         "(10,36)",
@@ -1003,26 +1288,17 @@
         "(13,153)",
         "(13,258)"
       ],
-      "H4.R1.H1.R1.H1": [
-        "(20,20)",
-        "(14,21)"
+      "H4.R1.H1.R1.H4.R1.H2": [
+        "(20,21)"
       ],
-      "H4.R1.H1.R1.H2": [
-        "(18,21)",
-        "(16,20)"
+      "H4.R1.H1.R1.H4.R1.H3": [
+        "(15,26)"
       ],
-      "H4.R1.H1.R1.H3": [
-        "(14,23)",
-        "(14,22)"
-      ],
-      "H4.R1.H1.R1.H4": [
-        "(14,26)",
-        "(15,26)",
+      "H4.R1.H1.R1.H4.R1.H4": [
         "(17,35)",
         "(18,26)",
         "(18,28)",
         "(19,23)",
-        "(20,21)",
         "(20,34)",
         "(21,23)",
         "(21,26)",
