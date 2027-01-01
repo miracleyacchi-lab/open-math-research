@@ -1,0 +1,7 @@
+RectangularH3.U2Jan.integer242 {a b c r m d H : ℕ} (lo : 5 ≤ a) (hi : a ≤ 8) (hd : 38 ≤ d) (small : 24 * (d + 1) ≤ m)
+  (gap : d + 7 ≤ H) (top : 3 * H ≤ m) (lt : b + d = 2 * r / a) (rt : c = b + d + H) (ct : m = r / a) {E : ℕ}
+  (total : r + E = a * b) (vol : c * E ≤ r * L a b) : GridSpan a b c r
+'RectangularH3.U2Jan.integer242' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.U2Jan.perfect242' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.U2Jan.closed242' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.U2Jan.full242' depends on axioms: [propext, Classical.choice, Quot.sound]
