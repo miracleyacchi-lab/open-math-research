@@ -1,0 +1,35 @@
+# Successful-proof search instead of best lower-bound exploration: actual all-rank fixed (9,21,27,64)
+
+Independent audit requested; paper-level exact proof selection, no Lean or universal AOP. This package makes no new generic-rank assumptions. All consumed rules/leaf formulas are already mathematically audited CP0898 source, precisely pinned in FIXED-DAG.json. The improved search is a reusable way to obtain actual proofs for arbitrary prescribed dimensions/marked counts where such a recursive chain exists, especially previously stalled large cases. Its success is an actual certificate DAG. A failed heuristic search is UNKNOWN, not a geometric defect.
+
+## 1. Soundness of changed search order and pruning
+
+A marked state (d_1,...,d_k;s;aux_1,...,aux_k) denotes actual span of s ordinary tangent spaces and aux_i independent physical labelled pure-core fibers along actual factor i. Universal raw dimension target T=min(N,sD+sum_i d_i aux_i), with D=1+sum_i(d_i−1). Actual exact CP0898 leaves (CP0883 all binary, CP0886 high owners, CP0887 independent-column small radial, matrix/point and other elementary exact laws) are checked at their own literal domains and counts. We keep only successful exact-expected rank proofs, not arbitrary partial lower bounds.
+
+Every direct physical axis split has true two actual child inputs, including all shared split-axis auxiliary and opposite ordinary core marks, other-direction aux populations partitioned by their actual supported owner factor. Its actual ranks add in disjoint support at a common physically shared parameter tuple, since each child's nonempty rank-open pulls back nonemptily and both meet (previous actual split theorem). Let T_L,T_R be their own raw dimension upper bounds. If T_L+T_R<T, then this particular supported split cannot supply expected rank regardless of child proofs. Conversely, if T_L+T_R=T and independently verified actual child ranks equal T_L,T_R, their direct sum gives actual parent rank>=T; raw upper gives equality. The sum cannot exceed T, because child full raw columns sum to parent's raw count and child ambients sum to parent's ambient. Thus filtering by exact sum is sound. This is not a claim that any same-sign split automatically reaches expected local ranks.
+
+Other existing actual rules are preserved: pure padding after a literal width1 factor collapse, radial saturation, and full projected owner elimination/saturation. To prove expected rank via an elimination, require the exact geometric relation plus child's expected rank equals T. We leave a collapsed child with a defect unresolved even if additional pure padding could conceivably cover it; this is merely a sufficient-search restriction. A known actual upper less than T eliminates that marked node as a target expected-rank proof (not necessarily a root obstruction or unexpected new defect). The prior projected-owner width upper is legitimate for this pruning and never a lower proof.
+
+For any pair of candidate splits giving the same unordered canonical actual child types, their implication from exact child ranks is identical, so test once (we still record the one original unpermuted split and literal aux allocations). For that one split, test the smaller child first and stop immediately when it cannot be proved; neither branch is treated as false mathematically. Use cached successful and failed *searches*; a failed cached branch cannot generate a proof. Every success consumes only actual exact lower certificates and previously accepted rank identities and records the actual original typed inputs. Search budgets only restrict attempts. The independent verifier traverses only saved successful inference DAG, using pinned original CP0898 verifier, not this search algorithm. No new leaf or estimated rank occurs in a saved proof.
+
+This substantially improves large fixed tasks that previously used an expensive best-available-lower exploration (which could spend most of its budget on children of splits arithmetically unable to prove exactness). It is particularly apt when seeking both actual true floor/ceil of a prescribed pure format, or a precise necessary marked endpoint in a larger geometric construction. Could be augmented with additional already-audited mathematical gates separately; the present proofs use none.
+
+## 2. Actual exact large fixed shape
+
+Input (9,21,27,64), ordinary ranks only. N=326592, affine tangent width D=118; floor(N/D)=2767, ceil=2768. Thus subabundant target rank326506 and superabundant target326592. A previously archived ordinary whole-axis coordinate-line specialization has arithmetic obstruction on every axis at BOTH endpoints, but the present method permits actual wider factor blocks in recursive marked splits and is not restricted to a single coordinate at the root.
+
+Discovery from the frozen CP0898 dependency with no additional leaf whatsoever:
+- r2767 expected actual rank326506; 732 marked states visited; successful reachable certificate contains360 records.
+- r2768 expected actual rank326592; 566 visited; successful reachable certificate contains336 records.
+- Joint merged reachable DAG693 nodes, duplicate exact state proofs safely shared. Replay verifies ALL records, 0 modular leaf calls, 0 physical full matrices, no new leaf/case enumeration. Source hashes for dispatcher.py, arithmetic.py, physical.py, verify_records.py and that package's own manifest are frozen.
+- Each true critical proof uses actual labelled marked direct-sum, elementary projection/collapse and existing exact leaf geometries. No approximate thresholds, full tensor numeric sweep, or unverified raw-room inference. For the original ordinary object, subabundant independence at r2767 implies independence at all smaller ranks by deleting whole points; upper fullness at r2768 implies all larger ranks fill by appending points. Hence all secant dimensions of exactly this specified format agree with expected value, subject to independent verification of the supplied DAG and existing mathematical dependencies.
+
+## 3. Reproduction and limitations
+
+The original search code accepts arbitrary vector dimensions >=2, optional literal marked aux counts and prescribed rank. Default ordinary rank pair is the true floor/ceil; for marked default pair the remaining raw room is adjusted by aux columns. An explicit bounded search can still fail because candidate split set incomplete, unsuccessful geometry, actual known defects or budget; no global proof or completeness percentage.
+
+Re-check the saved exact proof with no search:
+  PYTHONDONTWRITEBYTECODE=1 python verify.py /path/to/CP0898/dispatcher-package FIXED-DAG.json
+Reproduce discovery (only if useful):
+  PYTHONDONTWRITEBYTECODE=1 python exact_search.py --dispatcher /path/to/CP0898/dispatcher-package --output new-dag.json 9 21 27 64
+The first command verifies required exact dependency SHA before applying its mathematical proof-record verifier. JSON includes search diagnostics separately from only successful root inference records. No H3 changes, Lean or official submission.
