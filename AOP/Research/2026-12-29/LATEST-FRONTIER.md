@@ -1,3 +1,8 @@
+# CP1742 — Mandatory coverage correction 2027-01-02 08:21 JST
+
+CP1741 final Dhalf proof remains valid. However its combined even D2,w1 upper union only covers q>=2 pending explicit q=1 provider. q=1 is possible: m_tau=1, tau=1, s=a/2 odd, F=s(4s−5)+2,b=(s−1)(4s−5)/2+1,c=b+2s−3; and m_tau=2,tau=2, s>=11,F=s(4s−6)+2,b=(s−1)(2s−3)+1,c=b+2s−4. Both actual Δ=2 first-stable upper. Central union all q>=2 from m_tau2 q2..s−1 and m_tau1 odd q3..2s−3, but no q1 source verified yet. No geometric defect. Do NOT claim even D2,w1 all q until actual q1 acceptance. Earlier mandatory CP1741 parity correction also remains: odd a q divisible4 separate, lower separate. User has NOT been told the overbroad even-all-q claim. Preserve original CP1741 archive and audit; exact scope only. Universal AOP OPEN.
+
+---
 # AOP CP1740 — 2027-01-02 08:18 JST
 
 Universal AOP OPEN. Internal paper-level independent mathematical audits only; no Lean or external certification. H3 frozen.
