@@ -1,0 +1,4 @@
+Accepted actual denominator-free nonperfect middle residue threefactor construction, a>=4e18,c<=1.01a and both literal critical middle conditions. Real shared central labels, local private strong color, actual labelled Rado constraints and one irreducible global family; independent PASS. No extreme residual extension.
+Accepted actual short unequal min4 phase family, B>=10000,B<=A<=2B,A<=C<=A+B-3 and fractional gates; independent PASS.
+Accepted actual min2 repeated small multiowner star bin + existing primary Lickteig even, fixed exact 21 new endpoints/98 packets/3924 bins, independent author and independent root verifier and peer PASS. Union old supplied exact DP37 and new21 and even38 gives 67/76 literal endpoints N13..50, precisely 9 missing: N13L,16U,17U,19U,20L,21U,28U,29L,37U. No duplicate count or rank sweep. Together N3..12, N>=51 accepted prior.
+Universal AOP OPEN; H3/Lean frozen; research-level internal mathematical checks.
