@@ -1,0 +1,27 @@
+def lane (x j : ℕ) := (x >>> (48*j)) % 1024
+def mask (k : ℕ) := 1023 * (((1 <<< (48*k))-1)/((1 <<< 48)-1))
+def reduce (m x : ℕ) := x - 1009 * (((2128329*x) >>> 31) &&& m)
+def inv (a : ℕ) := a^1007%1009
+
+def clear (m p j y : ℕ) := if lane y j = 0 then y else reduce m (y + ((1009-lane y j)%1009)*p)
+
+def eliminate (m : ℕ) : ℕ → ℕ → List ℕ → List ℕ → List ℕ
+  | 0,_,_,done => done.reverse
+  | f+1,j,todo,done =>
+    match todo.find? (fun x => lane x j != 0) with
+    | none => []
+    | some x =>
+      let p := reduce m (inv (lane x j) * x)
+      let F := clear m p j
+      eliminate m f (j+1) ((todo.erase x).map F) (p::done.map F)
+
+def candidate (n : ℕ) (rows : List ℕ) : Array ℕ :=
+  ((eliminate (mask (n+n)) n 0
+      (rows.zipWith (fun x j => x + (1 <<< (48*(n+j)))) (List.range n)) []).map
+      (fun v => v >>> (48*n))).toArray
+
+
+def decompress (x : ℕ) : ℕ → ℕ
+  | 0 => 0
+  | i+1 => (((x >>> (21*i)) % 1024) <<< (48*((x >>> (21*i+10))%2048))) + decompress x i
+def repack (n x : ℕ) := (List.range n).foldl (fun acc j => acc + (lane x j <<< (39*j))) 0
