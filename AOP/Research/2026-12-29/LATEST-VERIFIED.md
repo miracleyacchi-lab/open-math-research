@@ -1,8 +1,8 @@
-# Latest verified AOP continuation (2027-01-01 17:33 JST)
+# Latest verified AOP continuation (2027-01-01 17:52 JST)
 
 The universal AOP conjecture remains unproved. This is mathematical research, not Lean certification or official submission. Rectangular H3 is frozen/read-only. Do not roll back existing accepted commits or count a conditional rank lower bound as universal proof.
 
-**Most recent verified checkpoint CP0970:** immutable commit `5fae14183ed193fc104163f962c9709a435b88ef`, [manifest](Checkpoints/0970/ARCHIVE.txt). All source objects remain under `Checkpoints/` with individual ARCHIVE.txt, SHA256 and exact Git/Library retrieval. No earlier files removed. This pointer is a recovery aid, not a new result.
+**Most recent verified checkpoint CP0990:** immutable commit `a4b72922bbe2bf3bca34e8694c7ed28c64e83cc6`, [manifest](Checkpoints/0990/ARCHIVE.txt). All source objects remain under `Checkpoints/` with individual ARCHIVE.txt, SHA256 and exact Git/Library retrieval. No earlier files removed. This pointer is a recovery aid, not a new result.
 
 **Current residual ledger:** [CP0952 independent V10 delta](Checkpoints/0952/RESIDUAL-DELTA.md) at `e92df570dd4e819f94c41fd62c403e32b44bd117`; includes CP0915–0947 and verified post-cutoff 0948–0950. Earlier V9 [CP0916 archive](Checkpoints/0916/ARCHIVE.txt), prior checkpoints and legacy README/RESIDUALS preserve the full historical baseline. Do not infer older live index 0554 is current.
 
@@ -28,6 +28,18 @@ The universal AOP conjecture remains unproved. This is mathematical research, no
 - [CP0970](Checkpoints/0970/GENERAL-PROOF.md): arbitrary width low-row-owner true inner/outer short sequence and exact gates, remaining intermediate coupled rank unknown.
 - CP0956 pair binary slab; CP0958 and CP0962 bundled diagonal and Cauchy sunflower conditional exact rank lower; CP0960/0964 target/source true visibility partial only, meaning source product detection is NOT scalar-sum injection; CP0967 low ternary special. 
 All 0956–0970 archive manifests record exact bytes and Library locations. This delta is only a pointer. See V10 for prior detailed residual classification. 
+
+### Verified delta CP0971–0990
+- [CP0983 V11 residual synthesis](Checkpoints/0983/RESIDUAL-DELTA.md), `5f99c3ee8dd46e57bd1896a7eac3cda8e087adf0`, covers independent accepted CP0948–0978 and CP0979 appendix. No duplicate count.
+- CP0971 nearperfect D0±2 both ordinary allrank families, CP0978 growing signed D0±2s band, CP0988 many critical-rank phase families.
+- [CP0990](Checkpoints/0990/ALLINTEGER-PROOF.md), `a4b72922bbe2bf3bca34e8694c7ed28c64e83cc6`: continuous every integer signed width band, exact P>=100e^4, e even>=16, δ<=a. Even proof independently audited and parity addendum independently reviewed by root; explicit actual integer maxflow and physical two-stage transfer. Not arbitrary dimensions or v>a. 
+- [CP0977](Checkpoints/0977/PROOF.md), `c4c9be154a5cf452f61e8ea8e4ee53e144549e61`: fixed ordinary sixfactor (6,7,8,9,10,12) exact both critical ranks 7720/7721 (362840/362880), structural independent 42-node proof, no GF.
+- [CP0987](Checkpoints/0987/PARITY-FREE-PROOF.md), `49cc0a8f63741fd0d689c0937fec591827ebc5cb`: actual parity-free perfect threefactor family all integer R>=2,L>=3, actual D cycles and E residual, no PAPER upper. Includes odd-min family without double count.
+- [CP0989](Checkpoints/0989/PROOF.md): actual even-min one-more independent rank, A6/A8 true floor with separately accepted CP0949 upper and B threshold, A>=10 not full lower.
+- CP0979, CP0982, CP0985, CP0986 actual exact marked (3,4,C) n=t+w=3..6 and t<=C plus n0, C1 exact matrix; together high CP0941 leaves only other exact scopes, complete table not yet claimed. CP0950 all (3,3,C) remains exact.
+- CP0973 arbitrary-order actual perfect marked family; CP0974, CP0976 full fixed low ell1/2 t,κ>=1 both signs under strict primebox conditions; CP0975 Caux true marked pole/Hall; no arbitrary ordinary claim.
+- CP0972 weighted flow/overshoot typed dispatcher, CP0980 common filtered flags conditional, CP0981 exact old-perfect restricted last-axis obstruction not tensor defect, CP0984 low-row inner exact addendum. 
+All originals and independent evidence in exact manifests. Keep source/actual evidence/conditional distinctions. Pending work beyond newest verified checkpoint includes variable-width ell3 finite checker (math audit required), multi-h general floor, and additional near-perfect phases beyond a; not accepted by this index.
 
 ### Genuine open obligations
 
