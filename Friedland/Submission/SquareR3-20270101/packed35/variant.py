@@ -11,7 +11,10 @@ for k in sys.argv[1:]:
  assert 'lane_value' in t and 'hLimit:u' in t
  s=s[:i]+fan+'\n'+t+s[j:]
  i=s.index('def weightRangeRow ')
- j=s.index('end ResearchVerification',i)
+ j=len(s)
+ s=s.replace('theorem assemble_seed\n','theorem assemble_seed (hLimit : u ≤ 1250)\n').replace('weighted_rows _ _ R _ bot L hw','weighted_rows _ _ R _ bot L hLimit hw').replace('theorem record_closes (seed','theorem record_closes (hLimit : u ≤ 1250) (seed').replace('exact assemble_seed seed','exact assemble_seed hLimit seed').replace('record_closes (a:=','record_closes (hLimit:=by decide) (a:=')
+ i=s.index('def weightRangeRow ')
+ j=len(s)
  s=s[:i]+s[i:j].replace('targetBits ','adjusted ').replace('(by decide) layout products','(by decide) (by decide) layout products')+s[j:]
  if len(s.encode())>1894400:
   s=re.sub(r'(?m)^set_option maxRecDepth 50000 in\n(?=set_option maxHeartbeats 4000000 in\n(?:def|theorem) )','',s,count=240)
