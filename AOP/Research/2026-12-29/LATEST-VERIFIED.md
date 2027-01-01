@@ -1,8 +1,8 @@
-# Latest verified AOP continuation (2027-01-01 18:30 JST)
+# Latest verified AOP continuation (2027-01-01 18:45 JST)
 
 The universal AOP conjecture remains unproved. This is mathematical research, not Lean certification or official submission. Rectangular H3 is frozen/read-only. Do not roll back existing accepted commits or count a conditional rank lower bound as universal proof.
 
-**Most recent verified checkpoint CP1017:** immutable commit `f486661be2be87aba49e05edd700b816f928e3a0`, [manifest](Checkpoints/1017/ARCHIVE.txt). All source objects remain under `Checkpoints/` with individual ARCHIVE.txt, SHA256 and exact Git/Library retrieval. No earlier files removed. This pointer is a recovery aid, not a new result.
+**Most recent verified checkpoint CP1030:** immutable commit `f3001a5a4444989180e33c2d027dd4227a4efdb9`, [manifest](Checkpoints/1030/ARCHIVE.txt). All source objects remain under `Checkpoints/` with individual ARCHIVE.txt, SHA256 and exact Git/Library retrieval. No earlier files removed. This pointer is a recovery aid, not a new result.
 
 **Current residual ledger:** [CP0952 independent V10 delta](Checkpoints/0952/RESIDUAL-DELTA.md) at `e92df570dd4e819f94c41fd62c403e32b44bd117`; includes CP0915–0947 and verified post-cutoff 0948–0950. Earlier V9 [CP0916 archive](Checkpoints/0916/ARCHIVE.txt), prior checkpoints and legacy README/RESIDUALS preserve the full historical baseline. Do not infer older live index 0554 is current.
 
@@ -64,6 +64,19 @@ All source, inputs, exact hashes, logs and independent audits located in checkpo
 - [CP1016](Checkpoints/1016/ARBITRARY-ROOM-PROOF.md): actual fixed nonunit room both signs with whole original-point deletion/addition, independently audited explicit room−3 ell3 variable width shape, exact checker111/111 and genuine shared radial.
 - [CP1017](Checkpoints/1017/PROOF.md), `f486661be2be87aba49e05edd700b816f928e3a0`: **complete actual arbitrary-order marked rank with no ordinary owners and only TWO available auxiliary axes (a,b≥2), all other physical factor dimensions arbitrary positive, all auxiliary counts**, exact heavy and central formulas. Nonfused physical coordinate tiles and literal 3-line or binary square filled-corner product projection, independently audited. Not full AOP.
 All originals, exact proofs, raw/typed certificates and audits preserved per checkpoint. Pending broader ordinary mixed repair, arbitrary-order neutral Hamming matching, general layered aspect windows and other exact source audits not accepted by this pointer.
+
+### Verified delta CP1018–1030
+- [CP1018](Checkpoints/1018/ARCHIVE.txt), commit 8b52c210893bd466e5833308873c540e01dd9a35: even minimum A≥6 both odd B sufficiently large upper/lower, and all A≥5 B≡2 mod4 sufficiently large lower. Together earlier, all parity boundary C=A+B−1 with at least one even axis have both sides for sufficiently large B under exact guards.
+- CP1019 actual K1 own-pole and perfect-method obstruction classification, not tensor defect.
+- [CP1020](Checkpoints/1020/PROOF.md) actual global all-active weighted Sylvester, arbitrary physical axes, repeated literal source coordinates and actual union target probes; sufficient gain not arbitrary exact generic rank, no generic independent residual localization.
+- [CP1021](Checkpoints/1021/LATTICE-HULL.md) actual three-aux t=0 perfect coordinate-slot arithmetic incl heavy pure endpoints, arbitrary two-weight central lower/upper hull method iff, ≤3 types from 2D lattice IDP; CP1022 exact code and independent small382214/27171 verification. Method only, not full three-aux classification.
+- [CP1023](Checkpoints/1023/PROOF.md) actual true upper all odd A≥5 and odd B with explicit sufficiently large guard; now ALL parity upper boundary families under exact guards. CP1024 exact finite A5 odd lower 13 widths; superseded by CP1028 analytically.
+- [CP1025](Checkpoints/1025/PROOF.md) unconditional multilayer ordinary aspect windows with arbitrary mu, true both criticals under explicit strong growth and interior density, no general arbitrary dimension claim.
+- [CP1026](Checkpoints/1026/MULTI-RECIPIENT.md) actual arbitrary-k (k may greatly exceed G, no k|m) full-row multi-recipient ordinary transport with physical owner assignment and rate tests, true both criticals for perfect or Hk−Lm=±1; CP1027 genuine multiple whole-point one-sided extension only, larger room other endpoint cannot be inferred (explicit unbalanced flattening obstruction).
+- [CP1028](Checkpoints/1028/PROOF.md) actual true lower for EVERY odd B≥5 at (5,B,B+4), no size guard.
+- [CP1029](Checkpoints/1029/ROOT-PROOF.md), 0f75c7ae08ef88494ae1ee759a2b7d52904e721b: **unconditional actual ORDINARY-ONLY all-rank perfect family at arbitrary prescribed minimum M≥5 and arbitrary factor count≥4**, actual A/B/C split lifting from genuine supported local mixed ordinary and two-aux theorem; example (210,230,208,5), r77280. No marked hypothesis remains at root, not general all formats.
+- [CP1030](Checkpoints/1030/PROOF.md), f3001a5a4444989180e33c2d027dd4227a4efdb9: **COMPLETE true ordinary rank classification (5,B,B+4), every odd B≥5, every rank**. CP1028 all lower and CP1023 upper exact large guard; exactly ten missing upper cases actual accepted-only split DAG335 records, locked47/47, independent replay. Even B beyond existing guarded families still requires exact complement; higher odd minima lower unresolved.
+All exact sources, archive SHA256, independent evidence, Git and Library retrieval are in immutable checkpoints. Hamming own-roster higher-order candidate and new all-grow capacity arithmetic are pending full independent integration; no new closure attributed to them by this pointer.
 
 ### Genuine open obligations
 
