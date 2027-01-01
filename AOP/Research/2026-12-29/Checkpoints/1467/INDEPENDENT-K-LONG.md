@@ -1,0 +1,9 @@
+# Independent exact arithmetic audit: variable-k long C<=AB/4 legacy actual lower consumer
+
+PASS source8854271069f57abda6785410e388a640eb018eeb4c54031c67d8d71536482492, consumes previously independently audited recovered CP0284 true ordinary FLOOR sources and new two-crop consumer (with immutable rounding clarification), sparse CP1329 and actual CP1304. No repeat of old DAG or inherited ceiling.
+
+Literal 4≤k≤B,B≥10000,A≥4B,A≤C≤AB/4. Full B,A,C and crop B,A−1,C−1 sorted, middle≥3B, strictly balanced C<(B−1)(A−1), C−1<(B−1)(A−2), hence exact older short/early/intermediate/wide ordinary lower providers both. D=(k+1)AC−(A+C−1)(A+B+C+k−3)≥0 iff cropped P0/(G−1)≥x; mixed positive m≤x, so actual m independence. G0=G−2 projective, affine crop G−1, correct rounding m>x−1−1/G. S≤C+1.5A, C≥A gives x≥.4BA; G+1≤AB/4+1.25A ⇒ x/(G+1)≥1.6B/(B+5)>1.59. Thus full core floor margin (k−1)x/(G+1)>2, actual m+s,m+1,ceil(n/k) allowed. Both direct and mixed provider scopes literal.
+
+True CP1329 (Q) huge complementary actual products obvious at B≥10000,A,C≥4B. (R) BA−x=BA(A+B+k−3)/S≥4BA/(B+6)>3.99A, while 3A+3B−5<3.75A. Thus B(A−1)−r−2(B−1)−3(A−1)>0, larger C analogous monotone B−3. Genuine cropped tangent at m gives fixed actual arm preservation, not arbitrary projected plane. x/(G+1)>1.59 and G huge ⇒ m≥ceil(3G/2), n−2m−s≥x(k−2)−4≥ceil(3G/2). Mixed m≤x and x(k−2)≥2x>2G+1 gives actual append m(G+2)+2G+s−1≤P (s≤2). 3k+3≤2G ample. Same actual one-small-donor and high-residue lower-only shaving; no new sign assumption. Both true adjacent criticals and all ordinary ranks.
+
+Independent sympy expansion D at C=(k−2)A gives exactly A[(k−3)A−(k−1)B−k²+5k−4]+B+k−3. At k4 bracket A−3B>0; k5 2A−4B−4>0; k≥6 use A≥4B,k≤B, bracket≥(3k−11)B−k²+5k−4≥(2k−11)B+5k−4>0. At C=A D positive from k4 and positive k slope. Concavity C gives D≥0 all A≤C≤(k−2)A. Hence automatic scope A≤C≤min((k−2)A,AB/4), more general literal D≥0 inside AB/4. No outside these guards or universal AOP.

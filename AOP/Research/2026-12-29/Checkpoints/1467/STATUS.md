@@ -1,0 +1,4 @@
+Actual arbitrary-aspect threefactor moderate literal residue endpoint no c/a bound: m>=10^50,G<=m²/10^44,min(e,G−e)>=G/1000; true ROW-only pred and raw row-union reserved charts, actual Rado/central triangular, independently PASS. Both literal endpoints required for all-rank claim, not all residues.
+Actual variable-k unbounded long fourfactor 4<=k<=B,B>=10000,A>=4B,A<=C<=AB/4 with literal D_ext>=0, guaranteed if C<=min((k−2)A,AB/4). Exact recovered actual lower-only 3factor provider and true two-crop capacities, peer PASS; no old ceiling. 
+Actual arithmetic strengthening arbitrary global min and extra dimensions: choose B even fixed independently D, A large as required; same actual Hamming direct perfect theorem CP1455 with CP1466 full core A/B, independent root PASS. No all shapes classification.
+Separate CANDIDATE ONLY SPECIAL-PARTIAL-P1 local relay, peer pending. Universal AOP OPEN, H3/Lean frozen.
