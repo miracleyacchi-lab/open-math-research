@@ -1,115 +1,89 @@
-# AOP CP1734 — 2027-01-02 08:14 JST
+# AOP CP1740 — 2027-01-02 08:18 JST
 
 Universal AOP OPEN. Internal paper-level independent mathematical audits only; no Lean or external certification. H3 frozen.
 
 MANDATORY CP1712 repair supersedes historical CP1708/1709 quarantine ONLY for h=p+1 and combined fixed p5/p6; CP1699 original standalone INVALID. Preserve and consume both original and CP1712 repair. Other variants separate audit.
 
-Prior immutable Recovery-Index-1726.md at 652d663bc2b8ffb800f2af9461a7ebfd9db5079c blob 97e8892520c6a3f4e7e6b3664f0a8f17cf1e3d52. Restore recursively; exact archive/part SHA256 and member checks in separate dir. No complete offline total replay claimed.
+Prior immutable Recovery-Index-1734.md at 603eb72a2b4a07cfa21d195ff6926ab157652b97 blob 772607cd21e6cffcf48a94726951a284c01a7eae. Restore recursively; exact archive/part SHA256 and member checks in separate dir. No complete offline total replay claimed.
 
-Exact archive parent e1ab4bab70417a646719c940590f240fd92bae69
+Exact archive parent 1f2482b4edf688d00c8f954ab18502cc3986f2f9
 
-### CP1727
-Path: AOP/Research/2026-12-29/Checkpoints/1727/ARCHIVE.txt
-Record blob b8c145a851670ac4a32788cf5ff8d825bcae4ccd
+### CP1735
+Path: AOP/Research/2026-12-29/Checkpoints/1735/ARCHIVE.txt
+Record blob bb2f54ca8a99722d192776254ebb6f1a92eec46c
 ```text
-Archive: AOP-CP1727.tar.gz
-Bytes: 4997
-SHA256: 5661fe474a4cfa70617fc1fb4b067c5aea08f4c4814dc43fd4bcd18a3e32a26c
-Library: libfile_fde3_f-7894b058a44c8191b01f38581189ff35_d793ecd50af08191a0a41d7e23b43661
-Actual natural two-binary strict h=tp−s below divisible, p>=100(t+2)(s+1)^2, plus h=p−1 p>=7, both literal odd signs with accepted even counterpart. True unbalanced W/C all low S, exact high threshold Rado (projection bound K−(n−i)), genuine neutral complements. No arbitrary h,p or Lean.
+Archive: AOP-CP1735.tar.gz
+Bytes: 10842
+SHA256: c6e42bdbbb4e8a1bd0d2a4222446e1fb21a207bd69c69e239154753782720df7
+Library: libfile_fde3_f-d0637ebf1fac81919f6a7dc9904fde59_d793ecd50af08191a0a41d7e23b43661
+MAJOR actual ALL-natural literal strict MIXED two-binary p>=2,h>=3,w>=1,k,M>0 both odd signs/perfect and prior even; arbitrary middle remainder. Actual same selected low special row-additive C square, CP1732 raw remainder all moment prefix rank with real normalized owner weights, high J flag CP1731, actual shared label and finite limits. No high-ratio natural-exterior or all (2,2,b,c)/universal AOP claim. Independent math audit, not Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1727.tar.gz 4997 bytes blob 1d36d907bef69f086e3afa21e2a1ce62e91fe5fd
+AOP-CP1735.tar.gz 10842 bytes blob f566b515ce89cde8c4e28ca07c900b94c5e98479
 ```
 
-### CP1728
-Path: AOP/Research/2026-12-29/Checkpoints/1728/ARCHIVE.txt
-Record blob c9ba78b4184683771f2907e2f63be595cdeddce2
+### CP1736
+Path: AOP/Research/2026-12-29/Checkpoints/1736/ARCHIVE.txt
+Record blob 4ea02eea99e8b60e3ba25070d8eda1753645e9e1
 ```text
-Archive: AOP-CP1728.tar.gz
-Bytes: 7096
-SHA256: 18208a283c6b6b15d8533254b8c8d563a28a3c5552cf8c48c5f4838402f065d4
-Library: libfile_fde3_f-5e5073ae229c819195da77f24d549e4a_d793ecd50af08191a0a41d7e23b43661
-Actual natural two-binary h=tp+1,t>=2,p>=(t+2)^2 both strict odd signs with accepted adjacent even. Mandatory CP1712 f0017b69 rho repair, actual J graph and shared T1, no original standalone CP1699 or eta cancellation. No s>1 or arbitrary h,p or Lean.
+Archive: AOP-CP1736.tar.gz
+Bytes: 8688
+SHA256: 68669bc6470c4bb4806b07ba2f8bedd7937bfbdfad6c5dcd0bd9f9beffe50241
+Library: libfile_fde3_f-2c8fd6f58f088191880ee2029feea10c_d793ecd50af08191a0a41d7e23b43661
+Actual q4 cross-row direct sum height4 up to four rows under exact CP0848 preaux W, bad form dimension and disjoint actual radial caps; greedy full/partial source and last-target-row nested Schur give complete one-sided actual transport ANY residues under literal gates. Not automatic all-shape feasibility/q>=5/global. Independent audit, not Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1728.tar.gz 7096 bytes blob cb7184d433d68c06a90bed4cb1568ac23036f6a4
+AOP-CP1736.tar.gz 8688 bytes blob 1129a159c8aab7adebbae4c81c09de870181c445
 ```
 
-### CP1729
-Path: AOP/Research/2026-12-29/Checkpoints/1729/ARCHIVE.txt
-Record blob 56aa12a779cc67a25f47e281560c79c5f4328acc
+### CP1737
+Path: AOP/Research/2026-12-29/Checkpoints/1737/ARCHIVE.txt
+Record blob e0d4e23ebc93cdf0be7f6731dd41c039f5892a33
 ```text
-Archive: AOP-CP1729.tar.gz
-Bytes: 8384
-SHA256: fb248c2e838046b74ab680920b7de814c3279f5e4996c410ab708ffc13f354eb
-Library: libfile_fde3_f-2f7012d99ed48191953b22d9e5ae17aa_d793ecd50af08191a0a41d7e23b43661
-Actual strict natural two-binary h=tp+s, ell=2s−1,A=t+2>=8(ell+1),p>=100A²(ell+1)^2, both odd signs and prior even; exact unequal populations, integral low mask allocation, genuine shared beta, J Cauchy masks and mandatory CP1712 f0017b69 rho repair. No arbitrary remainder or AOP. Not Lean.
+Archive: AOP-CP1737.tar.gz
+Bytes: 4770
+SHA256: 14a4e069b51360370e57f66ab4820b92817e89580edb8d1a2070e23d0cb43a2e
+Library: libfile_fde3_f-080caf12ee088191b3664056335c5073_d793ecd50af08191a0a41d7e23b43661
+Actual private distinct radial source pools, central and two active shared; effective width3 exact. D_arith2,w1,m_tau1,q odd3..2s−5 first stable nonperfect UPPER and later +2, no lower; q=2s−3 remains. Source saturation and exact physical label budget. Independent audit, not Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1729.tar.gz 8384 bytes blob 715f6a7590eaff6746abd9f6c829f3ed7707554e
+AOP-CP1737.tar.gz 4770 bytes blob d148a1498a9f242b11505ff50bc6b7c2617ea922
 ```
 
-### CP1730
-Path: AOP/Research/2026-12-29/Checkpoints/1730/ARCHIVE.txt
-Record blob 25c6b093c92c03eca259e1bdebcd0743d297defc
+### CP1738
+Path: AOP/Research/2026-12-29/Checkpoints/1738/ARCHIVE.txt
+Record blob 2f5e9235e88655d7ce3648bb44108e78d926272b
 ```text
-Archive: AOP-CP1730.tar.gz
-Bytes: 7132
-SHA256: 3886d5cddfb608eea886042ada8441a13181d58d9e65e7bf0e92c945c4ca6dc4
-Library: libfile_fde3_f-d165cdbbd0848191b069aa393a48a296_d793ecd50af08191a0a41d7e23b43661
-Actual width FOUR full conormal height>=4,t>=128,t+1<=A<=B,raw deficit 1<=c<=A+B+1. Every fixed actual constant plane dimension<=3 saturated, any four independent evaluate generic independent; includes specified partial comparisons only under true local rank/promotions. No k2->c2 general, cross-row, q>=5 or global AOP. Independent paper-level audit, not Lean.
+Archive: AOP-CP1738.tar.gz
+Bytes: 3911
+SHA256: 0915a9273b31977da447790ff43f4e79e9dd1605cfb578178741d7880d482ec1
+Library: libfile_fde3_f-09ab633727d0819181a949c044661bca_d793ecd50af08191a0a41d7e23b43661
+Actual arbitrary m>=4,A>=B>=48m raw R-star independence R<=floor(mB/3) using real binary blocks, common pure radial labels, unused rectangle. All-C marked integer ratios H=k0G up to floor(mB/3), including k0>B. No fractional ratio or full AOP. Independent audit, not Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1730.tar.gz 7132 bytes blob dda3472ff6901e08e43c4d71fff93f9cd33018bf
+AOP-CP1738.tar.gz 3911 bytes blob 2c8ffd3fe8444c3feee9d92e7568a45ca15f0d87
 ```
 
-### CP1731
-Path: AOP/Research/2026-12-29/Checkpoints/1731/ARCHIVE.txt
-Record blob 9a08bb551bb62499fbc63543583fa33700ac5dd5
+### CP1739
+Path: AOP/Research/2026-12-29/Checkpoints/1739/ARCHIVE.txt
+Record blob 305771188049f6efa62812e0b3d3f519a96b19cd
 ```text
-Archive: AOP-CP1731.tar.gz
-Bytes: 7596
-SHA256: 7c7551ee0bb3c75adae41c93a8efcecbdbaf6eb17e74c789d578b8c3d978b0c6
-Library: libfile_fde3_f-b57fc44458088191930fdbcaf49993fe_d793ecd50af08191a0a41d7e23b43661
-Actual general high square C masks, minimal true J prefix rank and one common invertible A-lift flag with mandatory rho pole control; low prefix rank is ESSENTIAL remaining hypothesis. Conditional local both signs under exact physical gates, not natural strict global or Lean.
+Archive: AOP-CP1739.tar.gz
+Bytes: 4135
+SHA256: 069a499cc50ea1412c5589c25bd9e79759df054f67285fe7fdb8cb5aebe0f9a5
+Library: libfile_fde3_f-dc9a68727c148191a3e38663d338ba93_d793ecd50af08191a0a41d7e23b43661
+Actual q4 near-fourth prescribed density C divisible4,integer p,|P−Sp/4|<=1, both literal criticals and all ordinary ranks under true local/cross gates. Automatic A>=500,A<=B<=1.1A,C>=3B,z>=129. Genuine exceptional slab and radial supply; no other rational/density/global AOP. Independent audit, not Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1731.tar.gz 7596 bytes blob c43492e08cdc8662620589881df134cbc4fea31c
+AOP-CP1739.tar.gz 4135 bytes blob c4211e7b1525ba36b8981893b0d62368f85a7882
 ```
 
-### CP1732
-Path: AOP/Research/2026-12-29/Checkpoints/1732/ARCHIVE.txt
-Record blob ccf21420af1d490c3f0404435c08883a36d05669
+### CP1740
+Path: AOP/Research/2026-12-29/Checkpoints/1740/ARCHIVE.txt
+Record blob 31caada489d0741045871bf1147848576f809a96
 ```text
-Archive: AOP-CP1732.tar.gz
-Bytes: 3702
-SHA256: 059c9ceff5ecfc7f21d4c9cf9b06e6e1e1cbfaddf221fbb161fb1fff92a7cf16
-Library: libfile_fde3_f-5d42546954e88191a603237fd35bca54_d793ecd50af08191a0a41d7e23b43661
-Actual unmasked raw two-level constant and partial moment ranks, exact interpolation and finite perturb; fixed marked GOOD replacement constant rows. Own labels outside this block mandatory. No projected masks, natural global theorem or Lean.
+Archive: AOP-CP1740.tar.gz
+Bytes: 2144
+SHA256: 1c2131e2f922d5bdd050ac3bb32f1b8a9b63ef600dca04c02659791eb07600ab
+Library: libfile_fde3_f-54c937a254a08191ae02029d336597fc_d793ecd50af08191a0a41d7e23b43661
+Exact q2/3/4 direct and repair type ILP <=12 variables; actual W_min combined owner, monotone U conservative physical caps. Conditional both-endpoint gate feasible; NO proof every table feasible, no failed-gate defect, not Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1732.tar.gz 3702 bytes blob f75109c2a1a924f22ab975e420ebf8b4b17bdc5c
+AOP-CP1740.tar.gz 2144 bytes blob 4c03399fc72ccf7452cd8036dedae50fc6487078
 ```
 
-### CP1733
-Path: AOP/Research/2026-12-29/Checkpoints/1733/ARCHIVE.txt
-Record blob c3759c59f006ee7d7616ed35e869d907c063d6df
-```text
-Archive: AOP-CP1733.tar.gz
-Bytes: 8919
-SHA256: fb252e517741662327a7c64a223ee563cc51dd7434ab4738812e29dc4dd92513
-Library: libfile_fde3_f-98b8b6efc7988191b2b2cc896d209eca_d793ecd50af08191a0a41d7e23b43661
-Actual D_source1 pairwise common two-target row-family union kappa−1, individual>=2, true Rado over low cycle. D_arith2,w1,m_tau2,q=s−1 (b=c=s³−2s²+2, n=(s²−s−1)^2+s), root excess2 first-stable nonperfect UPPER and later same-parity; no lower. Independent paper-level audit, not Lean.
-Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1733.tar.gz 8919 bytes blob 2af8491f29b8804b055010239d9fc2242a1aa866
-```
-
-### CP1734
-Path: AOP/Research/2026-12-29/Checkpoints/1734/ARCHIVE.txt
-Record blob 4cde3fa375dd6322024b97e2a2d9a3425dd56be4
-```text
-Archive: AOP-CP1734.tar.gz
-Bytes: 11844
-SHA256: 1791cecb0b0271459d40ad62712a6ee903f9fa08759fc461d8754df25614899f
-Library: libfile_fde3_f-259e854b0b688191b2b4364b5b64d205_d793ecd50af08191a0a41d7e23b43661
-MAJOR actual arbitrary minimum m>=4,h>=2,A>=B>=160(h+m+1), EVERY integer H in [hG,(h+1)G], all-C marked; ordinary all ranks C island ceil(P/(h+1))−G..floor(P/h)−G. NO aspect cap or primitive denominator cutoff. Genuine two-logistic finite common tau mask, category zeros, true repeated owner quota and actual half-A induction. Exact CP1724 dependency. Outside width/C guard still open; independent mathematical audit, not Lean.
-Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1734.tar.gz 11844 bytes blob 70ec32e3d51f10c5f2840f09a293f843cedb71e5
-```
-
-Remaining: arbitrary minimum/aspect and factor count beyond exact gates (CP1734 removes aspect and primitive denominator for specified whole ratio region only), middle p/L overlapping closed-walk intervals, nonperfect short lower/wider seams, true higher-q and multi-target saturation, arbitrary low occupancy and fixed min7 missing endpoint families. No universal percentage.
+Remaining: CP1735 all natural strict mixed not higher-ratio exterior; CP1738 integer high ratio not adjacent fractional; CP1739 near-fourth exact density guards; general AOP outside CP1734 width/C guards, nonperfect short lower and odd-a D2 and wider seams, higher-q, arbitrary low occupancy and fixed min7 endpoints. No universal percentage.

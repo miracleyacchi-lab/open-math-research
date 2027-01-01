@@ -1,0 +1,608 @@
+# AOP CP1740 — 2027-01-02 08:18 JST
+
+Universal AOP OPEN. Internal paper-level independent mathematical audits only; no Lean or external certification. H3 frozen.
+
+MANDATORY CP1712 repair supersedes historical CP1708/1709 quarantine ONLY for h=p+1 and combined fixed p5/p6; CP1699 original standalone INVALID. Preserve and consume both original and CP1712 repair. Other variants separate audit.
+
+Prior immutable Recovery-Index-1734.md at 603eb72a2b4a07cfa21d195ff6926ab157652b97 blob 772607cd21e6cffcf48a94726951a284c01a7eae. Restore recursively; exact archive/part SHA256 and member checks in separate dir. No complete offline total replay claimed.
+
+Exact archive parent 1f2482b4edf688d00c8f954ab18502cc3986f2f9
+
+### CP1735
+Path: AOP/Research/2026-12-29/Checkpoints/1735/ARCHIVE.txt
+Record blob bb2f54ca8a99722d192776254ebb6f1a92eec46c
+```text
+Archive: AOP-CP1735.tar.gz
+Bytes: 10842
+SHA256: c6e42bdbbb4e8a1bd0d2a4222446e1fb21a207bd69c69e239154753782720df7
+Library: libfile_fde3_f-d0637ebf1fac81919f6a7dc9904fde59_d793ecd50af08191a0a41d7e23b43661
+MAJOR actual ALL-natural literal strict MIXED two-binary p>=2,h>=3,w>=1,k,M>0 both odd signs/perfect and prior even; arbitrary middle remainder. Actual same selected low special row-additive C square, CP1732 raw remainder all moment prefix rank with real normalized owner weights, high J flag CP1731, actual shared label and finite limits. No high-ratio natural-exterior or all (2,2,b,c)/universal AOP claim. Independent math audit, not Lean.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1735.tar.gz 10842 bytes blob f566b515ce89cde8c4e28ca07c900b94c5e98479
+```
+
+### CP1736
+Path: AOP/Research/2026-12-29/Checkpoints/1736/ARCHIVE.txt
+Record blob 4ea02eea99e8b60e3ba25070d8eda1753645e9e1
+```text
+Archive: AOP-CP1736.tar.gz
+Bytes: 8688
+SHA256: 68669bc6470c4bb4806b07ba2f8bedd7937bfbdfad6c5dcd0bd9f9beffe50241
+Library: libfile_fde3_f-2c8fd6f58f088191880ee2029feea10c_d793ecd50af08191a0a41d7e23b43661
+Actual q4 cross-row direct sum height4 up to four rows under exact CP0848 preaux W, bad form dimension and disjoint actual radial caps; greedy full/partial source and last-target-row nested Schur give complete one-sided actual transport ANY residues under literal gates. Not automatic all-shape feasibility/q>=5/global. Independent audit, not Lean.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1736.tar.gz 8688 bytes blob 1129a159c8aab7adebbae4c81c09de870181c445
+```
+
+### CP1737
+Path: AOP/Research/2026-12-29/Checkpoints/1737/ARCHIVE.txt
+Record blob e0d4e23ebc93cdf0be7f6731dd41c039f5892a33
+```text
+Archive: AOP-CP1737.tar.gz
+Bytes: 4770
+SHA256: 14a4e069b51360370e57f66ab4820b92817e89580edb8d1a2070e23d0cb43a2e
+Library: libfile_fde3_f-080caf12ee088191b3664056335c5073_d793ecd50af08191a0a41d7e23b43661
+Actual private distinct radial source pools, central and two active shared; effective width3 exact. D_arith2,w1,m_tau1,q odd3..2s−5 first stable nonperfect UPPER and later +2, no lower; q=2s−3 remains. Source saturation and exact physical label budget. Independent audit, not Lean.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1737.tar.gz 4770 bytes blob d148a1498a9f242b11505ff50bc6b7c2617ea922
+```
+
+### CP1738
+Path: AOP/Research/2026-12-29/Checkpoints/1738/ARCHIVE.txt
+Record blob 2f5e9235e88655d7ce3648bb44108e78d926272b
+```text
+Archive: AOP-CP1738.tar.gz
+Bytes: 3911
+SHA256: 0915a9273b31977da447790ff43f4e79e9dd1605cfb578178741d7880d482ec1
+Library: libfile_fde3_f-09ab633727d0819181a949c044661bca_d793ecd50af08191a0a41d7e23b43661
+Actual arbitrary m>=4,A>=B>=48m raw R-star independence R<=floor(mB/3) using real binary blocks, common pure radial labels, unused rectangle. All-C marked integer ratios H=k0G up to floor(mB/3), including k0>B. No fractional ratio or full AOP. Independent audit, not Lean.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1738.tar.gz 3911 bytes blob 2c8ffd3fe8444c3feee9d92e7568a45ca15f0d87
+```
+
+### CP1739
+Path: AOP/Research/2026-12-29/Checkpoints/1739/ARCHIVE.txt
+Record blob 305771188049f6efa62812e0b3d3f519a96b19cd
+```text
+Archive: AOP-CP1739.tar.gz
+Bytes: 4135
+SHA256: 069a499cc50ea1412c5589c25bd9e79759df054f67285fe7fdb8cb5aebe0f9a5
+Library: libfile_fde3_f-dc9a68727c148191a3e38663d338ba93_d793ecd50af08191a0a41d7e23b43661
+Actual q4 near-fourth prescribed density C divisible4,integer p,|P−Sp/4|<=1, both literal criticals and all ordinary ranks under true local/cross gates. Automatic A>=500,A<=B<=1.1A,C>=3B,z>=129. Genuine exceptional slab and radial supply; no other rational/density/global AOP. Independent audit, not Lean.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1739.tar.gz 4135 bytes blob c4211e7b1525ba36b8981893b0d62368f85a7882
+```
+
+### CP1740
+Path: AOP/Research/2026-12-29/Checkpoints/1740/ARCHIVE.txt
+Record blob 31caada489d0741045871bf1147848576f809a96
+```text
+Archive: AOP-CP1740.tar.gz
+Bytes: 2144
+SHA256: 1c2131e2f922d5bdd050ac3bb32f1b8a9b63ef600dca04c02659791eb07600ab
+Library: libfile_fde3_f-54c937a254a08191ae02029d336597fc_d793ecd50af08191a0a41d7e23b43661
+Exact q2/3/4 direct and repair type ILP <=12 variables; actual W_min combined owner, monotone U conservative physical caps. Conditional both-endpoint gate feasible; NO proof every table feasible, no failed-gate defect, not Lean.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1740.tar.gz 2144 bytes blob 4c03399fc72ccf7452cd8036dedae50fc6487078
+```
+
+Remaining: CP1735 all natural strict mixed not higher-ratio exterior; CP1738 integer high ratio not adjacent fractional; CP1739 near-fourth exact density guards; general AOP outside CP1734 width/C guards, nonperfect short lower and odd-a D2 and wider seams, higher-q, arbitrary low occupancy and fixed min7 endpoints. No universal percentage.
+
+---
+Historical frontier (explicit supersession above):
+
+# AOP CP1734 — 2027-01-02 08:14 JST
+
+Universal AOP OPEN. Internal paper-level independent mathematical audits only; no Lean or external certification. H3 frozen.
+
+MANDATORY CP1712 repair supersedes historical CP1708/1709 quarantine ONLY for h=p+1 and combined fixed p5/p6; CP1699 original standalone INVALID. Preserve and consume both original and CP1712 repair. Other variants separate audit.
+
+Prior immutable Recovery-Index-1726.md at 652d663bc2b8ffb800f2af9461a7ebfd9db5079c blob 97e8892520c6a3f4e7e6b3664f0a8f17cf1e3d52. Restore recursively; exact archive/part SHA256 and member checks in separate dir. No complete offline total replay claimed.
+
+Exact archive parent e1ab4bab70417a646719c940590f240fd92bae69
+
+### CP1727
+Path: AOP/Research/2026-12-29/Checkpoints/1727/ARCHIVE.txt
+Record blob b8c145a851670ac4a32788cf5ff8d825bcae4ccd
+```text
+Archive: AOP-CP1727.tar.gz
+Bytes: 4997
+SHA256: 5661fe474a4cfa70617fc1fb4b067c5aea08f4c4814dc43fd4bcd18a3e32a26c
+Library: libfile_fde3_f-7894b058a44c8191b01f38581189ff35_d793ecd50af08191a0a41d7e23b43661
+Actual natural two-binary strict h=tp−s below divisible, p>=100(t+2)(s+1)^2, plus h=p−1 p>=7, both literal odd signs with accepted even counterpart. True unbalanced W/C all low S, exact high threshold Rado (projection bound K−(n−i)), genuine neutral complements. No arbitrary h,p or Lean.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1727.tar.gz 4997 bytes blob 1d36d907bef69f086e3afa21e2a1ce62e91fe5fd
+```
+
+### CP1728
+Path: AOP/Research/2026-12-29/Checkpoints/1728/ARCHIVE.txt
+Record blob c9ba78b4184683771f2907e2f63be595cdeddce2
+```text
+Archive: AOP-CP1728.tar.gz
+Bytes: 7096
+SHA256: 18208a283c6b6b15d8533254b8c8d563a28a3c5552cf8c48c5f4838402f065d4
+Library: libfile_fde3_f-5e5073ae229c819195da77f24d549e4a_d793ecd50af08191a0a41d7e23b43661
+Actual natural two-binary h=tp+1,t>=2,p>=(t+2)^2 both strict odd signs with accepted adjacent even. Mandatory CP1712 f0017b69 rho repair, actual J graph and shared T1, no original standalone CP1699 or eta cancellation. No s>1 or arbitrary h,p or Lean.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1728.tar.gz 7096 bytes blob cb7184d433d68c06a90bed4cb1568ac23036f6a4
+```
+
+### CP1729
+Path: AOP/Research/2026-12-29/Checkpoints/1729/ARCHIVE.txt
+Record blob 56aa12a779cc67a25f47e281560c79c5f4328acc
+```text
+Archive: AOP-CP1729.tar.gz
+Bytes: 8384
+SHA256: fb248c2e838046b74ab680920b7de814c3279f5e4996c410ab708ffc13f354eb
+Library: libfile_fde3_f-2f7012d99ed48191953b22d9e5ae17aa_d793ecd50af08191a0a41d7e23b43661
+Actual strict natural two-binary h=tp+s, ell=2s−1,A=t+2>=8(ell+1),p>=100A²(ell+1)^2, both odd signs and prior even; exact unequal populations, integral low mask allocation, genuine shared beta, J Cauchy masks and mandatory CP1712 f0017b69 rho repair. No arbitrary remainder or AOP. Not Lean.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1729.tar.gz 8384 bytes blob 715f6a7590eaff6746abd9f6c829f3ed7707554e
+```
+
+### CP1730
+Path: AOP/Research/2026-12-29/Checkpoints/1730/ARCHIVE.txt
+Record blob 25c6b093c92c03eca259e1bdebcd0743d297defc
+```text
+Archive: AOP-CP1730.tar.gz
+Bytes: 7132
+SHA256: 3886d5cddfb608eea886042ada8441a13181d58d9e65e7bf0e92c945c4ca6dc4
+Library: libfile_fde3_f-d165cdbbd0848191b069aa393a48a296_d793ecd50af08191a0a41d7e23b43661
+Actual width FOUR full conormal height>=4,t>=128,t+1<=A<=B,raw deficit 1<=c<=A+B+1. Every fixed actual constant plane dimension<=3 saturated, any four independent evaluate generic independent; includes specified partial comparisons only under true local rank/promotions. No k2->c2 general, cross-row, q>=5 or global AOP. Independent paper-level audit, not Lean.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1730.tar.gz 7132 bytes blob dda3472ff6901e08e43c4d71fff93f9cd33018bf
+```
+
+### CP1731
+Path: AOP/Research/2026-12-29/Checkpoints/1731/ARCHIVE.txt
+Record blob 9a08bb551bb62499fbc63543583fa33700ac5dd5
+```text
+Archive: AOP-CP1731.tar.gz
+Bytes: 7596
+SHA256: 7c7551ee0bb3c75adae41c93a8efcecbdbaf6eb17e74c789d578b8c3d978b0c6
+Library: libfile_fde3_f-b57fc44458088191930fdbcaf49993fe_d793ecd50af08191a0a41d7e23b43661
+Actual general high square C masks, minimal true J prefix rank and one common invertible A-lift flag with mandatory rho pole control; low prefix rank is ESSENTIAL remaining hypothesis. Conditional local both signs under exact physical gates, not natural strict global or Lean.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1731.tar.gz 7596 bytes blob c43492e08cdc8662620589881df134cbc4fea31c
+```
+
+### CP1732
+Path: AOP/Research/2026-12-29/Checkpoints/1732/ARCHIVE.txt
+Record blob ccf21420af1d490c3f0404435c08883a36d05669
+```text
+Archive: AOP-CP1732.tar.gz
+Bytes: 3702
+SHA256: 059c9ceff5ecfc7f21d4c9cf9b06e6e1e1cbfaddf221fbb161fb1fff92a7cf16
+Library: libfile_fde3_f-5d42546954e88191a603237fd35bca54_d793ecd50af08191a0a41d7e23b43661
+Actual unmasked raw two-level constant and partial moment ranks, exact interpolation and finite perturb; fixed marked GOOD replacement constant rows. Own labels outside this block mandatory. No projected masks, natural global theorem or Lean.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1732.tar.gz 3702 bytes blob f75109c2a1a924f22ab975e420ebf8b4b17bdc5c
+```
+
+### CP1733
+Path: AOP/Research/2026-12-29/Checkpoints/1733/ARCHIVE.txt
+Record blob c3759c59f006ee7d7616ed35e869d907c063d6df
+```text
+Archive: AOP-CP1733.tar.gz
+Bytes: 8919
+SHA256: fb252e517741662327a7c64a223ee563cc51dd7434ab4738812e29dc4dd92513
+Library: libfile_fde3_f-98b8b6efc7988191b2b2cc896d209eca_d793ecd50af08191a0a41d7e23b43661
+Actual D_source1 pairwise common two-target row-family union kappa−1, individual>=2, true Rado over low cycle. D_arith2,w1,m_tau2,q=s−1 (b=c=s³−2s²+2, n=(s²−s−1)^2+s), root excess2 first-stable nonperfect UPPER and later same-parity; no lower. Independent paper-level audit, not Lean.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1733.tar.gz 8919 bytes blob 2af8491f29b8804b055010239d9fc2242a1aa866
+```
+
+### CP1734
+Path: AOP/Research/2026-12-29/Checkpoints/1734/ARCHIVE.txt
+Record blob 4cde3fa375dd6322024b97e2a2d9a3425dd56be4
+```text
+Archive: AOP-CP1734.tar.gz
+Bytes: 11844
+SHA256: 1791cecb0b0271459d40ad62712a6ee903f9fa08759fc461d8754df25614899f
+Library: libfile_fde3_f-259e854b0b688191b2b4364b5b64d205_d793ecd50af08191a0a41d7e23b43661
+MAJOR actual arbitrary minimum m>=4,h>=2,A>=B>=160(h+m+1), EVERY integer H in [hG,(h+1)G], all-C marked; ordinary all ranks C island ceil(P/(h+1))−G..floor(P/h)−G. NO aspect cap or primitive denominator cutoff. Genuine two-logistic finite common tau mask, category zeros, true repeated owner quota and actual half-A induction. Exact CP1724 dependency. Outside width/C guard still open; independent mathematical audit, not Lean.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1734.tar.gz 11844 bytes blob 70ec32e3d51f10c5f2840f09a293f843cedb71e5
+```
+
+Remaining: arbitrary minimum/aspect and factor count beyond exact gates (CP1734 removes aspect and primitive denominator for specified whole ratio region only), middle p/L overlapping closed-walk intervals, nonperfect short lower/wider seams, true higher-q and multi-target saturation, arbitrary low occupancy and fixed min7 missing endpoint families. No universal percentage.
+
+---
+Historical frontier (explicit supersession above):
+
+# AOP CP1726 — 2027-01-02 08:09 JST
+
+Universal AOP OPEN. Internal paper-level independent mathematical audits only; no Lean or external certification. H3 frozen.
+
+MANDATORY CP1712 repair supersedes historical CP1708/1709 quarantine ONLY for h=p+1 and combined fixed p5/p6; CP1699 original standalone INVALID. Preserve and consume both original and CP1712 repair. Other variants separate audit.
+
+Prior immutable Recovery-Index-1721.md at a9c8bfb40441642f5b67442ea5f9de360f70a202 blob a84e7f188914bcde080f523a5a06df6d625f9745. Restore recursively; exact archive/part SHA256 and member checks in separate dir. No complete offline total replay claimed.
+
+Exact archive parent 77941b35a874e332bfa9fb492740e5863ab3e90f
+
+### CP1722
+Path: AOP/Research/2026-12-29/Checkpoints/1722/ARCHIVE.txt
+Record blob 18a7c3ed8bd1534a6a1fcd811bf459839e8a1653
+```text
+Archive: AOP-CP1722.tar.gz
+Bytes: 13551
+SHA256: 735a5077672f2cd6bda3a54740baafb51234b5d68c9a3531105e20d14e0cd64c
+Library: libfile_fde3_f-80283f5cefd481918816fb651ca6aa27_d793ecd50af08191a0a41d7e23b43661
+ACTUAL direct first stable nonperfect upper short D2,w1 q>=2,s>=11, m_tau1 q<=s-2 or m_tau2 q<=s-3, all literal original guards and accepted transfer. No lower claim. Separate multiple central donor local addendum e=rκ+1,B=rL+M, exact signed Δ=L−Mκ, lower and upper separately with actual source/promotion gates. Two independent audits, not Lean.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1722.tar.gz 13551 bytes blob 496e593fd30587a890122ee9afdfb4fb6c3a7e4b
+```
+
+### CP1723
+Path: AOP/Research/2026-12-29/Checkpoints/1723/ARCHIVE.txt
+Record blob 49dc832ee15b4e18a1c4a24611f6305e2963a7aa
+```text
+Archive: AOP-CP1723.tar.gz
+Bytes: 5345
+SHA256: 4049cea0e1a86c4cdf2601a021bc7572d594eee18428cda361f3ace1ac3a32ee
+Library: libfile_fde3_f-7d420dd4933c819183f3a2677aa00680_d793ecd50af08191a0a41d7e23b43661
+Actual arbitrary order low-pop unbounded macro aspect A<=B<=C, small excess<=A/100,t>=256,s<=A/10000,B<=At/100000, K=floor min(t/256,A/(256s),At/(100000B)); literal x∈[100000B/A+2,A/10000−2] both adjacent critical endpoints all ranks. Genuine physical caps and independently reviewed. Not outside window or Lean.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1723.tar.gz 5345 bytes blob 3e182bb523ce90acb12b31fb87c27bbc8f4a7622
+```
+
+### CP1724
+Path: AOP/Research/2026-12-29/Checkpoints/1724/ARCHIVE.txt
+Record blob c497dac52b35fc2a44ccdb32c95490fbeef20a1a
+```text
+Archive: AOP-CP1724.tar.gz
+Bytes: 6862
+SHA256: d30a51d54a61b86b3849e3ad251632f1ab9f06de84ecbd791ec847b15415b1ef
+Library: libfile_fde3_f-0b8027e1fe1881918c8f1ea4a1441820_d793ecd50af08191a0a41d7e23b43661
+MAJOR actual arbitrary minimum m>=4,h>=2,T=32(h+m+1),5T<=B<=A<=2B all H in [hG,(h+1)G], true mixed anchor and integer base; companion arbitrary A>=B all rational slope f incl half, exact s/d/K caps and rounded offset, corresponding ordinary islands when nonempty. No negative offset or universal AOP. Independent math audit, not Lean.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1724.tar.gz 6862 bytes blob 5cea7ff7f968cc378b3cb58b33dbbf200cc0bcf6
+```
+
+### CP1725
+Path: AOP/Research/2026-12-29/Checkpoints/1725/ARCHIVE.txt
+Record blob 96bf9c1ffd9d437c3dc6ec36dc0a4f892fa86274
+```text
+Archive: AOP-CP1725.tar.gz
+Bytes: 5393
+SHA256: e3a6b57f41be96bb812dd709c3d76c298f10a03ea7a43e3f7109e114ac971795
+Library: libfile_fde3_f-f6eb8127d1cc8191abf6b76135c6f0fd_d793ecd50af08191a0a41d7e23b43661
+Actual central ladder one-pole source p>=3,D>=s+1 fully genuine fixed quotient and cyclic pole elimination; original signed multiple central donor release unchanged. Nonperfect short upper D2,w1 m_tau1 or2 all 2<=q<=s−2, q2 prior; no lower or q>=s−1. Independent mathematical audit, no Lean.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1725.tar.gz 5393 bytes blob 30ad830eba6ec7ffb74fb47e73fe9f9af838f053
+```
+
+### CP1726
+Path: AOP/Research/2026-12-29/Checkpoints/1726/ARCHIVE.txt
+Record blob 12baa35858f691564034f94ae12b0aa0d940a0ce
+```text
+Archive: AOP-CP1726.tar.gz
+Bytes: 6982
+SHA256: c97f3ac56342913087dbc5093c600086cef2609e115f681e9339cf1923a6e87d
+Library: libfile_fde3_f-bbd82edbc3548191b1ca198074004048_d793ecd50af08191a0a41d7e23b43661
+Actual arbitrary q>=3 t>=4q²,t+1<=A,B,raw=qAB−c,1<=c<=A+B+q−3: all nonzero conormal AB zero locus height>=3; every fixed actual two-plane saturated, triple independent evaluation, q-fiber probe onto quotient<=3, conditional local codim2 rank1 kick. Not full q-height, multi-target or global AOP. Independent audit, not Lean.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1726.tar.gz 6982 bytes blob 8535aa568f2ba0232bf591fbbbf7c945b18743ea
+```
+
+Remaining: arbitrary minimum/aspect and factor count beyond exact gates, middle p/L overlapping closed-walk intervals, actual nonperfect short lower and wider seams, true higher-q and multi-target saturation, arbitrary low occupancy and fixed min7 missing endpoint families. No universal percentage.
+
+---
+Historical frontier (explicit supersession above):
+
+# AOP CP1721 — 2027-01-02 08:05 JST
+
+Universal AOP OPEN. Internal paper-level independent mathematical audits only; no Lean or external certification. H3 frozen.
+
+MANDATORY CP1712 repair supersedes historical CP1708/1709 quarantine ONLY for h=p+1 and combined fixed p5/p6; CP1699 original standalone INVALID. Preserve and consume both original and CP1712 repair. Other variants separate audit.
+
+Prior immutable Recovery-Index-1711.md at c984641d7bbc30fb414f1de0ae93369d7ffaef59 blob 7f748e99c41f8a8878285ddd8def0ccd4ae3697f. Restore recursively; exact archive/part SHA256 and member checks in separate dir. No complete offline total replay claimed.
+
+Exact archive parent 00daf64c0c2da31eda7d15ff5a9c8e66e0af8c66
+
+### CP1712
+Path: AOP/Research/2026-12-29/Checkpoints/1712/ARCHIVE.txt
+Record blob 6d92766090e919ef70cd0f43ad7b1b08ed36e590
+```text
+Archive: AOP-CP1712-mutual-projected-J-scale-repaired.tar.gz
+Bytes: 17381
+SHA256: 175b463dc7301c8992a277f4b2678c111eb15125fe56ec5ea85bf37ab89c505c
+Library: libfile_fde3_f-a0942b2231288191b83b4c00436b8c0f_d793ecd50af08191a0a41d7e23b43661
+REPAIRED PASS actual mandatory J-scale finite rho correction, true finite J/C block split and normalized x_D=ερX with exact low pole bound, finite rho then eps then τ. Re-accept h=p+1 both signs and p5 67/67,p6 85/85 only combined with new mandatory repair. CP1699 alone invalid; original retrospective preserved. Above-divisible other h/p not automatically accepted. No Lean.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1712-mutual-projected-J-scale-repaired.tar.gz 17381 bytes blob f73d1ec140b4c5ffa00859eb444c77a7225f4c7e
+```
+
+### CP1713
+Path: AOP/Research/2026-12-29/Checkpoints/1713/ARCHIVE.txt
+Record blob 94f9f93e0036037d7f3bcc4a1a7ed065e1356450
+```text
+Archive: AOP-CP1713-arbitrary-q-primitive-two-unit-upper.tar.gz
+Bytes: 6197
+SHA256: eb32f4920b5366171ccb33228c8d320bfe8747daf5a3c9c5c33211733e986730
+Library: libfile_fde3_f-0a6ff3dff8b481919c99cec3b82df287_d793ecd50af08191a0a41d7e23b43661
+PASS actual arbitrary physical q>=3 codim1 conormal automatic primitive q<=t,t+1<=A,B and raw qAB−1, true independent mark chart. Genuine single full q donor radial to two independent unit targets rank2 upper with exact cleanup counts. Not universal partial lower or q-way wedge, no Lean.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1713-arbitrary-q-primitive-two-unit-upper.tar.gz 6197 bytes blob fab33606019b0dfad69107f36007d65cbeb85b1b
+```
+
+### CP1714
+Path: AOP/Research/2026-12-29/Checkpoints/1714/ARCHIVE.txt
+Record blob 2c4ca7088429ff370d32e40045020a1a5505684a
+```text
+Archive: AOP-CP1714-mixed-width-flow-balanced-ILP.tar.gz
+Bytes: 6073
+SHA256: e247ffdccfdd898397ba30e315182e2183bbf85bb97b9dae88061d032eadbb00
+Library: libfile_fde3_f-87b3aa080f088191a7b485591e5349cb_d793ecd50af08191a0a41d7e23b43661
+PASS actual mixed physical q_j widths binary parity/direct wide scalar rank with exact feasible integer cell intervals, donor cap, both signs and common slab invariant. Fixed 6/8-variable ILP for balanced row/column types via exact flow and constructive cyclic roster. Successful gate only, failure not defect; no Lean.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1714-mixed-width-flow-balanced-ILP.tar.gz 6073 bytes blob d3568901ca974aa5c6088a7ff7a6ae45be0af78b
+```
+
+### CP1715
+Path: AOP/Research/2026-12-29/Checkpoints/1715/ARCHIVE.txt
+Record blob f28ef19c1b686449fe3cf17e67d1cc537913da2f
+```text
+Archive: AOP-CP1715-low-pop-threshold6-free-derivative.tar.gz
+Bytes: 9828
+SHA256: 962189bd2812f351fd9e9e4720804f4ba8864018ab09108c3b2002fed013779b
+Library: libfile_fde3_f-5fbfee6571fc8191ac261f44eaba0ac2_d793ecd50af08191a0a41d7e23b43661
+MAJOR PASS actual free dedicated A-directions and genuine two-resource small-factor basis-layer packing, real shared root leaf relations and Vandermonde projection, exact t6..8 caps. All literal low-pop adjacent endpoints t>=6,s<=A/1e4,A<=B<=2A,C>=B,small-row excess<=A/100, sufficient real x∈[7,A/1e4−2] all ranks. No t<6/higher occupancy or Lean.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1715-low-pop-threshold6-free-derivative.tar.gz 9828 bytes blob 4c855ef3368404647b5171938f9955302c4268e9
+```
+
+### CP1716
+Path: AOP/Research/2026-12-29/Checkpoints/1716/ARCHIVE.txt
+Record blob d2629df0eb9964130189558714ad6d3461e39d0b
+```text
+Archive: AOP-CP1716-ternary-balanced-grouped-repair.tar.gz
+Bytes: 8402
+SHA256: aafd11a7c4205b3fdb3fc58d986d3a0e2b77a8a2a652b764d0a3198ff1eec9b4
+Library: libfile_fde3_f-2f34b9efefe08191a69cd82ef8e5bbac_d793ecd50af08191a0a41d7e23b43661
+PASS actual ternary balanced grouped residue repair under exact true pair/triple preaux P/T gates, t>=12, literal label supply and actual full-then-partial nested Schur. a>=b all listed balanced integer patterns; a<b requires limited R distinct divisible recipients guard. No general one-sided/larger residual or Lean.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1716-ternary-balanced-grouped-repair.tar.gz 8402 bytes blob d1a73af29e0d6ad22a5a46ac82dc6e39b7ddb17c
+```
+
+### CP1717
+Path: AOP/Research/2026-12-29/Checkpoints/1717/ARCHIVE.txt
+Record blob 992b7ae65673072c3cb31c53cc587ae2ca20520d
+```text
+Archive: AOP-CP1717-nonperfect-visibility-conditional-delta1.tar.gz
+Bytes: 39917
+SHA256: 8ee5435eed0208b81e3790068d8b5425277ee961062d300a658f53a5974150c5
+Library: libfile_fde3_f-8c5fa13aa0e48191817e4da8e2e788f1_d793ecd50af08191a0a41d7e23b43661
+PASS actual generic ordinary codim<=2 A-fiber visibility and literal first stable arithmetic; conditional δold1 actual missing-owner +2 bridge τ odd rho3 all a or rho1 a divisible4, old literal floor actual independent prerequisite. Fixed used5 positive replay only; failed diagnostics not used. No unconditional nonperfect short closure or Lean.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1717-nonperfect-visibility-conditional-delta1.tar.gz 39917 bytes blob d1be9f3210d734aaef4e6c74e741e80ff027db3c
+```
+
+### CP1718
+Path: AOP/Research/2026-12-29/Checkpoints/1718/ARCHIVE.txt
+Record blob 9f5520038908284184a933578391b19e9d9fd857
+```text
+Archive: AOP-CP1718-ternary-one-sided-near-third.tar.gz
+Bytes: 16013
+SHA256: 62a1363f4f4b60718671e776cbbeedf0bc5f22f73a21e9ed14eec41a79eebf2f
+Library: libfile_fde3_f-7ab326cc1c308191ac4eb8d9649769eb_d793ecd50af08191a0a41d7e23b43661
+MAJOR PASS actual ternary enlarged generic height c<=A+B,t>=15 and complete one-sided residue transport under literal P/T and source label guards. Prescribed near-third ordinary shape C multiple3,p integer,|Δ|<=1, actual both endpoint rank and explicit automatic guards A>=500,A<=B<=1.1A,C>=1.2B,z>=16, min d<=A. No unrestricted C/q4 or Lean.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1718-ternary-one-sided-near-third.tar.gz 16013 bytes blob 79a650e1c60986659220c10aef0f80485821fb53
+```
+
+### CP1719
+Path: AOP/Research/2026-12-29/Checkpoints/1719/ARCHIVE.txt
+Record blob 0cc669865c52cc63bcf41307f5e2dae66816b6b3
+```text
+Archive: AOP-CP1719-ternary-ILP-near-third-other-C.tar.gz
+Bytes: 5247
+SHA256: 1013e371debb57ac901fe6fd350e929be47961e9d26575bcbc58e0800990a149
+Library: libfile_fde3_f-8fd2b08d488c8191ba6219958a06e43c_d793ecd50af08191a0a41d7e23b43661
+PASS actual q3 repair column type exact ILP max10 types, conservative true W_min/D_min preaux and deficit cap, exact success gates not defect. Separate near-third other C residues p coprime3,|Δ|<=1/3, q2 residual or q4 coarse G>=9d with exact owner and aggregate sign; both actual endpoints. No generic q4 or universal coverage, no Lean.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1719-ternary-ILP-near-third-other-C.tar.gz 5247 bytes blob f0adfcad93f6c02fe83f66d3b17eca53f96a987e
+```
+
+### CP1720
+Path: AOP/Research/2026-12-29/Checkpoints/1720/ARCHIVE.txt
+Record blob ee348d18692cc62bf4f5ab03621ff3f36a4358ba
+```text
+Archive: AOP-CP1720.tar.gz
+Bytes: 5647
+SHA256: 7153883f7c420903484025a45811191e48c4f0978b2058b1db0c9c94d3c67d31
+Library: libfile_fde3_f-63cce85dfeb081918d88331c926bee2a_d793ecd50af08191a0a41d7e23b43661
+Minimum4 rounded positive rational offset any A>=B, arbitrary h>=2 exact general-h base and residue guard, no denominator divisibility; actual all consecutive H island under stated guards. Independent mathematical audit, not Lean.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1720.tar.gz 5647 bytes blob 94363db346ea6e226dd6a721082c1b7486ce9167
+```
+
+### CP1721
+Path: AOP/Research/2026-12-29/Checkpoints/1721/ARCHIVE.txt
+Record blob 36a179eb621065775906aeafc9579d2472523863
+```text
+Archive: AOP-CP1721.tar.gz
+Bytes: 11022
+SHA256: 469eb910f8aa8c4fdb9fe6c1f239aae2fb378e8fabf8a9acf92fef1818358279
+Library: libfile_fde3_f-a5c4ffb98bdc81919ccc808611486945_d793ecd50af08191a0a41d7e23b43661
+Actual arbitrary-order low population t>=5, s<=A/10000, A<=B<=2A, C>=B, small-factor sum+1<=A/100, all adjacent critical endpoints for x in [6,A/10000-2] with exact guards. Multi-receiver star actual rates and independent math audit; not Lean.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1721.tar.gz 11022 bytes blob fef16d59c5d32a30df9d2fc3646fc3047d80547b
+```
+
+Remaining: arbitrary minimum/aspect and factor count beyond exact gates, middle p/L overlapping closed-walk intervals, nonperfect short lower and wider seams, true higher-q and multi-target saturation, arbitrary low occupancy and fixed min7 missing endpoint families. No universal percentage.
+
+---
+Historical frontier (explicit supersession above):
+
+# REPAIR ACCEPTED — 2027-01-02 07:50 JST, CP1712
+
+The CP1708/1709 quarantine below is superseded ONLY for original strict natural h=p+1 lower/upper and combined fixed p5/p6 counts, by mandatory real J-scale repair CP1712 at f1c3e9f9df0fa2dd4c9b9326e54d42ede1b179c2. Original CP1699 alone remains INVALID; consume original lower/upper ONLY with mandatory repair f0017b69b7e23aad82d7320c755dcad66532b5bc6206cf11e4b7cc123061d7f6 and independent audit ba4437b95d4b5641c101492311ab10af9726405b65e4fd184f5fe912bbac2c7c. Exact physical finite support split and normalized x_D=ερX, actual low pole controlled, finite ρ then ε then τ. Restored p5 67/67,p6 85/85 strict natural fixed p only, previously reopened 4 now genuine. Other above-divisible candidates not automatically accepted. User notified07:50. Preserve historical correction and original audit. Universal AOP OPEN, no Lean.
+
+---
+
+# Important correction, CP1708/1709 — 2027-01-02 07:43–46 JST
+CP1699 mutual projected BOTH h=p+1 and combined CP1700 p5/p6 complete union are WITHDRAWN pending exact repair. Confirmed actual low D tangent-lift pole may defeat high D O(ε) contribution suppression. CP1686 divisible and CP1700 literal local final unbalanced p6 are independently confirmed unaffected (all selected low S). Correct named p5 65/67,p6 83/85, four reopened h=p+1, no defect asserted. Preserve old sources but do not consume withdrawn claims. User notified. Independent CP1701/other proofs unaffected. See Checkpoints/1708/QUARANTINE.md and Checkpoints/1709/RETROSPECTIVE-AUDIT.md. No AOP universal claim.
+
+# AOP research frontier through CP1595, 2027-01-02 05:48 JST
+Universal AOP OPEN. H3 frozen; no Lean/official submission. Mathematical proof and internal independent audits; no external certification or novelty claim.
+- ACTUAL every (2,N,N,N) N>=3 CP1459 (N2 known separately); (4,N,N,N) N>=4 CP1439. ACTUAL entire min2 comparable sufficient-large domain (2,A,B,C) A>=10^60,A<=B<=C<=2A all ordinary ranks CP1517, including all middle primitive perfect populations and both endpoints. Prior exact extreme strips CP1490/1492 and local packet CP1504 retained; variable m outside this domain unproven.
+- ACTUAL threefactor no fixed aspect cap for sorted a<=b<=c, P=ab,G=a+b−2,F=G+c, P/F>=2+max(10^50,10^22 sqrt(G)(1+ceil log2 G)^2), CP1484. All literal residues and seams, both criticals. Prior arbitrary bounded aspect CP1465, nearcube CP1459. Beyond strong G guard ACTUAL saturated perfect CP1506 and near-half adjacent literal matching CP1512 exact m>=100,G>=1000m²,a>=2m+2,kappa>k_s,e>=k_s, lower B<=q,kappa<=e and upper B>=q,e<=kappa. ACTUAL saturated multidonor CP1521 and rational packet CP1528 exact literal guards and t divisibility. ACTUAL divisibility-free packet CP1533, compressed target rows+cols and independent d CP1536. ACTUAL global saturated rational bands/Euclid assembly CP1546, complete packet guards mandatory, infinite CRT formats each rational r/t both signs, no arbitrary cone-to-geometry claim. No general all shapes or arbitrary unequal packets.
+- ACTUAL min7 finite short positive-J structural complement independently replayed CP1516/1519: 135 exact shapes, 124 both endpoints, 2 existing primary literature, 9 one missing endpoint. 247 roots/9192 per-format records. No extrapolation to outside-band or general upper.
+- ACTUAL variable fourfactor min4<=k<=B,B>=10000,A>=B unbounded A/B,A<=C<=2(A+B) CP1466; longer A>=4B,C<=AB/4,D_ext>=0 CP1467. Min4 full long B>=2^36,B<=A<=3B,C<=9A−B CP1471. Fixed H>=3,B>=2^90H^12,B<=A<=3B,3A−B<=C<=(4H−1)A−B CP1486. Two aspect caps N>=4,B>=2^120N^20,B<=A<=NB,3A−B<=C<=(4N−1)A−B CP1487 all ranks. ACTUAL high-C near-unbalanced no A/B cap CP1498 (exact Q guards). ACTUAL half ambient no ratio cap A>=B>=256,S=floor(B/4),C floor((P−2G)/2) through floor((P−2G+S)G/(2G−S)) CP1522 (two-step common-rest geometry), CP1515 smaller B/8 and CP1509 B/64, CP1502 B>=64 S=3 retained. ACTUAL paired extras CP1534 extends uniform s<=floor((B−8)/3) and elongated A>=4B s<=B/2 exact guards. ACTUAL shared library B>=512,B<=A<=4B,S<=floor(3B/7−40) CP1544. ACTUAL 6B/11−40 CP1551,10B/17−60 CP1553,2B/3−60 CP1560 exact half-ambient forest geometry with B>=2048,B<=A<=4B for latest. Central gap and smaller/unrestricted shapes remain.
+- ACTUAL min3 strict-short comparable B>=10000,B<=A<=2B,A<=C<A+B,J=2C−A−B>=900 CP1468; fixed J<900 with B>=10^8[2(J+1)^2]^3 both phases CP1479; finite huge unverified restricted-domain remainder. Longer subset CP1464 exact eta/size, variable minimum 2<=m<=A/100,A<=B<=C<=2A,lower positive small delta0,A>=10^8(delta0+1)^3 CP1490. ACTUAL low-pop variable minimum C/A unbounded CP1524, 2<=m<=A/100,A>=10^120(m+1)^6,A<=B<=2A,C>=B,x in [.41A,.999A],B−x,G2/2−x>=.11A, both criticals/all ranks. No min3 unrestricted.
+- MAJOR ACTUAL unified higher-order CP1518: all q>=2 actual small factors a_i>=2 (NO product restriction), N>=max(10000,100 sum a_i), three actual large dimensions [N,2N], ALL ordinary ranks. K>=13 CP1488, K10/12 CP1491, K9 CP1499, (2,b) b2..4 CP1514, triple binary CP1518; all former small factor tuples covered in this domain. Older q>=1 direct product>=37 and d>=3 other product*(d−1)>=98 CP1507, explicit arbitrary order perfect families CP1467, modulo color CP1459, unbounded core CP1461, sparse-star CP1471, small>=6 CP1472 and separated small>=5 CP1475 retained. ACTUAL recursive arbitrary-core binary pairs/triple CP1523 and arbitrary two actual axes CP1525, explicit true core floor LOWER and size guards; iteration from actual SHORT161/CP1484. ACTUAL arbitrary finite q>=2 physical tuple append to known true floor LOWER with size constraints CP1531, relaxed tree arithmetic F>=16ag and exact updated x guard CP1532. ACTUAL arbitrary-order unbounded product aspect low-pop CP1535 ONLY with mandatory threshold A>=10^72, m+D_ex<=A/100,A<=B<=2A,C>=B,x .41A.. .999A and B−x,G2/2−x>=.11A. ACTUAL higher-pop arbitrary order binary lanes CP1539, same A bound and x .41floor(m/2)A.. .81floor(m/2)A. Intermediate/unrestricted still open. ACTUAL primary BC lower cutoff as alternate known starting provider under exact gap CP1541, no core upper. ACTUAL singleton binary e1 exact P=m(F+1)+2, m>=B+C−1, core m lower+2m saturation CP1548, explicit s>=80 family; e>1 remains; ACTUAL any d>=3 e1 singleton CP1555, exact P=m(G+d)+2,m>=max(B+C−1,G−1), true core m+1 LOWER. All ordinary ranks and infinite fixed d unbounded aspect examples. ACTUAL sublinear low-pop sector CP1550 A>=10^300,x>=2A^(7/8), x<=.999A, other exact sector margins; ACTUAL noncomparable-growing arbitrary-order CP1559 A>=1e400,m+D<=A/100,A<=B<=C, x>=2A^(7/8),x<=.999A,B^7<=x^8,B^10<=A^5x^6,B−x,G2/2−x>=.11B, both B/A,C/A unbounded examples. No intermediate gap/fusion/whole AOP.
+- ACTUAL two-binary local universal special/nonowner CP1441, central even/same-sign odd CP1443, outer matching CP1445, partial reserve CP1449/1452/1461, mandatory RAW correction CP1472, repaired fixed opposite CP1481, multipair CP1493, unit-deficit CP1495, multi-deficit CP1496, shared family CP1501, multi-high one-low only with mandatory D pole repair CP1511. ACTUAL common cluster and arbitrary-Z CP1527 exact extrema/low block guards, rowwise Cauchy CP1530 exact selected output guard. ACTUAL arbitrary-low rowwise p exact moment CP1537 and clustered p/partial/good owners CP1538 exact local guards. ACTUAL rowwise-good explicit relaxation CP1542; ACTUAL exact rowwise arithmetic and method obstruction CP1543 (not geometric defect). ACTUAL nonquadratic local and global lower CP1552, local high/multi-extra CP1554 with sibling caveat, H2 lower and first/H2 all-rank exact even-ceil unions CP1557. No general odd classification. Mixed-axis odd residual and other shapes remain.
+- Six roles continuing actual remaining mathematical obligations. Exact archives read back at commit, live indexes checked. No repeat accepted rank sweeps. No universal AOP claim.
+
+## Verified additions through CP1570
+- CP1561 two-binary local high-own-mask, exact local gates, not global arbitrary odd.
+- CP1565 ACTUAL ALL ordinary ranks for every (7,b,c), b>=7, b<=c<=b+5, exact +2/+2 transfer and finite phase roots independently replayed, true lower outside positive J; no larger c claim.
+- CP1566 ACTUAL singleton all ordinary ranks on explicit arbitrary h>=2,d>=3,s>=60 family and literal Toeplitz Hessian crop/provider gate, both ends, actual local pure graph, no general singleton result.
+- CP1567 ACTUAL arbitrary order low-pop all ordinary ranks for A>=10^300,m+D_ex<=A/100,A<=B<=2A,C>=B,2A^(7/10)<=x<=.999A,B−x,G2/2−x>=.11A, true Farey residual packet both signs, no unbounded B/A in this result.
+- CP1568 ACTUAL min4 half-ambient eigen graph B>=2048,B<=A<=4B,G=A+B+1,P=4AB, all ordinary ranks C from floor((P−2G)/2) to floor((P−2G+S)G/(2G−S)), S=min(A−60,floor((G−1)/2),floor(4B/3−60)); 1 actual eigen graph mark per color basis, four physical extras per reserve. No q<=s or whole gap.
+- CP1569 ACTUAL saturated tight-row target graph local both signs with exact physical and rounding caps; single donor/target allows a=2m+1. Only global through verified CP1546 used packets.
+- CP1570 ACTUAL arbitrary-core singleton conditional moving-graph transfer using bilinear-section/ruling physical cover, exact true core and crop lower m, m+1,m+s, free, owner, fresh and sign/test caps required, h=e upper and legitimate h<=e lower. No unrestricted h or all-core theorem.
+- CP1562–1564 candidate snapshots not global acceptance; only separately identified accepted files above promoted. Remaining broad arbitrary-order, global mixed signs outside stated scopes, min7 larger c, finite gaps, two-binary arbitrary odd, other min dimensions remain. No Lean.
+
+
+## Verified additions through CP1580
+- CP1571 and CP1572 ACTUAL two-binary arbitrary h local own masks, GOOD finite scaling, explicit global lower divisible/nondivisible arithmetic families and separate divisible upper (paired exact prior even critical yields all ranks on respective families). No general odd classification or arbitrary p perfect yet.
+- CP1573 ACTUAL arbitrary-order variable occupied binary lanes continuous [2A^(7/10),.81 floor(m/2)A] A>=10^300 comparable exact gates.
+- CP1575 ACTUAL min4 highC multipole and central UFD true all-C fixed marked n=P−G−q, m>q and m<q<=2m respectively under exact q|G0 and physical caps; ordinary both adjacent n required.
+- CP1576 ACTUAL local aggregate packet rank with high hj−x<=p and low p<=hj−x<=2p−h, true own labels and common generic actual Z. Global placement/sibling and near-zero residual obstruction remain.
+- CP1577 ACTUAL rectangular Farey arbitrary order m+D_ex<=A/100,A<=B<=C,x<=.999A,B²<=x³/1e60,B−x>=.11B,G2/2−x>=.11B, both aspect ratios growing.
+- CP1578 ACTUAL variable stages rectangular Farey, any g<=floor(m/2), local y=x/g<=.81A,B²<=y³/1e60, m+D_ex<=A/100,A<=B<=C, continuous [M,.81 floor(m/2)A] if M=1e20 B^(2/3)<=.405A.
+- CP1579 MAJOR ACTUAL occupied physical extra-word × binary lane, A>=10^72,m+D_ex<=A/100,A<=B<=2A,C>=B, any K<=floor(m/2)L_ex, .41KA<=x<=.81KA; optional CP1567 union A>=10^300, 2A^(7/10)<=x<=.81floor(m/2)L_ex A. Even m upper automatic under C>=B, lower and other guards remain. No broad all-C claim yet.
+- CP1580 ACTUAL min4 highC receiver-specific anchor path fixed marked n for all C, 0<m<q,δ=q−m>=m,d=gcd(q,m),(a0+1)q/d<=4B,δ/d<=B, actual q|G0 etc. Exact multi-anchor physical modes and path, no upper δ/m bound. Additional near-equal high-C assembly/seam candidate pending review.
+- CP1574 candidate bundle only; separately promoted exact files above. Ongoing general AOP proof, no complete universal theorem or Lean.
+
+
+## Verified additions through CP1595
+- CP1581 true defect-tolerant crop and arbitrary-core e1 irreducibility gate with supplied actual core lower. CP1582 ALL (3,N,N,N+1) N>=162 all ordinary ranks. CP1591 further all six offsets j+k<=3 N>=162; consecutive (3,N,N+1,N+2) every N>=3.
+- CP1583 near-equal highC all q; CP1584 pole-isolated multi-anchor fixed n; CP1585 MAJOR ACTUAL all ranks (4,B,A,C), B>=2048,B<=A<=4B,2AB−A−B−1<=C<=4AB−A−B−2. C below half or A/B>4, B<2048 separate.
+- CP1586 ACTUAL odd minimum m>=5 ternary word lane; comparable CP1579/1567 union all m>=2 except3, A>=10^72,x>=.41A or A>=10^300,x>=2A^(7/10), all other literal comparable guards. Upper automatic.
+- CP1587 actual k-missing crop conditional ruling, true local rank loss k(d_i+k) or k(d_i−1) and all literal capacities. CP1588 H1 all upper M<=k p>=1 incl perfect, general h>=3 p>=20h³ both-sign near perfect |eps|<=3hs, not universal odd.
+- CP1590 MAJOR ACTUAL every C>=B and every rank for actual many-extra comparable core (m,A,B,d_i), m even>=2 or odd>=5, A>=10^300,A<=B<=2A,m+D_ex<=A/100, k=l+3>=3h+r_h+4,2^h−1>=7A^(17/10),2^r_h>=h+r_h+1. Exact balanced and unbalanced, only unbalanced defects P−G<n<min(P,C). No arbitrary factor count/aspect/m3.
+- CP1592 MAJOR ACTUAL all sorted four-factor dimensions (a,A,B,C), t=aAB/(a+A+B+C−3) positive integer so perfect critical r=Ct, all ordinary ranks, no aspect/min restriction within integer guard. Not all perfect cases.
+- CP1593 ACTUAL conditional general short +2/+2 transfer a>=22, nineteen used fixed minors independently reconstructed, exact old endpoint rank required; no bases conjectured.
+- CP1594 ACTUAL near-full occupied binary lanes with U=A−y>=2e12 A^.8,m+D_ex<=U²/(100A) and y>=.8A, all original guards, A>=1e100. CP1595 ACTUAL maximal rank shared unmasked RAW Euclidean and exact masked reduction to target quotient (no masked maximal rank or global consumer yet).
+- CP1589 candidate snapshot only except subsequently separately accepted sources, no promotion. Universal AOP remains open; no Lean.
+
+
+## Verified additions through CP1650, 2027-01-02 06:39 JST
+- CP1597 ACTUAL two-binary nonquadratic natural parametric h1 and h2 both signs every p≥1, including perfect, via true parity/owner and GOOD graphs with prior accepted opposite even. No arbitrary h or nonmixed extrapolation.
+- CP1598 MAJOR ACTUAL arbitrary a≥4, B≥4096a²,B≤A≤4B, floor((aAB−2G)/2)≤C≤aAB−G−1 with G=a+A+B−3, all ordinary ranks; exact physical dimension substitution, a-way eigen reserve and short old residual seam. Equality end C=P−G separately direct q0, not original interval. Min4 broader low B threshold CP1585 retained.
+- CP1599 MAJOR ACTUAL all m≥2 including3 for all last C≥B with comparable A≥10^300,A≤B≤2A,m+D_ex≤A/100 and actual disjoint mixed alphabet flags/markers/payload/outer code capacity. Full balanced all rank and exact unbalanced defects P−G<n<min(P,C). Explicit factor-count improvement 2h1+h2+r+6 under exact payload/code constraints; no arbitrary factor count. Actual common singleton crop m3 high word L_ex≥30 itself.
+- CP1600 ACTUAL arbitrary physical fixed-q enlargement from true prior fixed n all-C (not necessarily q|G0), exact k0≤g−2,2k0≤D−1,t0≤n0 and true normal rank/Rado cyclic anchor. No unconditional old base or arbitrary chain assumption.
+- Universal AOP remains open; other dimension ranges, unproved exact global closure and Lean remain.
+
+
+## Verified additions through CP1615
+- CP1601 ACTUAL general actual-core fixed q3..Q=min(g−2,A−3) contiguous via CP1600; exact ordinary C interval. CP1603 ACTUAL genuine fixed-q subformat chain and width1 append, k>=2q or Σmin(v_i,q−2)>=2q sufficient. CP1607 ACTUAL concavity connecting q endpoints to half G under nondominance.
+- CP1602 MAJOR ACTUAL threefactor lower rank with two inequalities 2r<=aA and 2aAB>=r(2a+3(A+B−2)), true full/crop lower; fourfactor nonperfect exterior families a>=24,A>=17a,B<=aA/6 and a>=17,A>=17a,B<=aA/4−2(a+A), 2A<=B<=C<=P/(K+1)−G. Both aspects can grow; no unrestricted aspect claim.
+- CP1604,1610,1612 ACTUAL raw joint high/low small observation and full outer band nonquadratic two-binary, exact independently audited arbitrary-remainder upper, BOTH-SEAM + outer bands covers all natural positive mixed k,M h>=3,p>=20h³ including perfect, opposite even; smaller p and other ratio/outside-natural remain. CP1597 h1/2 prior.
+- CP1605 ACTUAL min3 small extra-word high band 2<=L_ex<=29,A>=1e100 comparable precise guard; with CP1599 many-word and prior lane low bands covers m3 high x all L_ex>=2 in respective guards, L1 separate.
+- CP1606 ACTUAL q6 six marked exact perfect families and all aux, denominator6 even/odd rays, fixed exact 576 witness and genuine mixed-q transfer. CP1615 ACTUAL variable even denominator large q≥16 d1 (both parity) or q≥34 d2 (odd parity), exact true repeated pair hub, perfect base; no odd/nonperfect. Earlier q4 stable CP1596.
+- CP1608 ACTUAL paired pure Rado reduced anchor e=ceil(k0/2) with true prior all-C and irreducibility, physical capped dimension and old product guard. CP1609 MAJOR ACTUAL balanced arbitrary order≥5 high-C all q and all ordinary ranks [floor((P−2G)/2),P−G−1], actual core k≥4 and widths>=4,G≥18,vmax<=G/2−3 or widths>=2,G≥22,vmax<=G/2−3 and residual contributions after largest two≥5; no dominant/lower C.
+- CP1611 ACTUAL perfect q2/3/4 two-level physical progression and explicit primitive q families; local all-u for coprime and exact residue best same-sign thresholds for gcd>1. CP1613 ACTUAL arbitrary-order q234 modular marked Hamming actual neighbor arms with unit determinant and interior population margin, not all singular or ordinary.
+- CP1614 MAJOR ACTUAL balanced three-core widths>=6,G>=26,vmax<=G/2−3, all q fixed counts and high-C all ranks [floor((P−2G)/2),P−G−1], root independent arithmetic and CP1115 q2 real dimension substitution. No huge B threshold.
+- Every individual checkpoint archive exact byte/hash readback, latest indexes immutable and live; universal result remains OPEN, not Lean.
+
+
+## Verified additions through CP1620
+- CP1616 ACTUAL dual fixed-H genuine Rado enlargement, prior exact old all-C same H required, G'<H and t0<=g−1,2t0<=D,t0<=n0. New actual direct tangent quotient and cyclic pure evaluations. No unconditional lower-C chain.
+- CP1617 ACTUAL arbitrary q>=2 Hamming true marked and one-d gcd/perfect slab extension under truthful local B>=v+2q−1 (v=q basis direct), tightened population U cap and unit determinant/interior or modular-free t divisible q; u=0 exact perfect. No all populations/fused rank.
+- CP1618 MAJOR ACTUAL entire long band (3,B,A,C), B>=1e7,B<=A<=2B,A+B<=C<=2(A+B), all ordinary ranks, fixed W16 main and W9 thin stages complementary. No phase gap.
+- CP1619 ACTUAL compact 3×2 actual even denominator hub, d1 q>=10 a>=22 or q8 a>=26, d2 q>=22 a>=q+2 and explicit q18/14/10 thresholds, exact parity and corrected arithmetic. No odd q/nonperfect.
+- CP1620 ACTUAL arbitrary denominator q>=2 primitive perfect fourfactor long-aspect family A>=10q,gcd(d,q)=1,2qB<=C<=3qB,q|C,t=q dAB/S integer coprime q; explicit infinite actual examples each q. ALSO actual low-owner empty-slot same-sign window, q-divisible all-u and exact one-d active/empty best rounding. No arbitrary global mixed or perfect.
+- Universal AOP open. No Lean or official PR.
+
+
+## Verified additions through CP1630
+- CP1621 ACTUAL RAW birational a2 transform effective row/owner independent coordinates, no global mask rank. CP1622 ACTUAL local binary outer small-own (2,4,A,B) even t>=2 or odd t3,5,7,9, t<=min(A,B), all u; true 20 fixed base witnesses and symbolic pure Fourier growth.
+- CP1623 ACTUAL odd denominator ternary perfect-boundary hub even a>=400, odd q>=3a/4,q<=a−2,d1/2, exact packing and 27 fixed used residue kernels; no odd a/nonperfect implication.
+- CP1624 ACTUAL infinite fixed-min nonperfect families per d and rational density x=p/q>=3d+1, exact q>=2 (q2 even d), A/B congruence and actual Farey same-sign both endpoints, no arbitrary other density.
+- CP1625 ACTUAL natural strict mixed p1 h>=3 all3 cases and combined p>=20h³ all positive mixed signs including perfect (exact prior sources), generic linear own mask conditional only; CP1628 ACTUAL natural p2 h>=3 all12 arithmetic cases through accepted physical rowwise gate. No p3 or arbitrary h small p claim yet.
+- CP1626 candidate snapshot only. CP1627 ACTUAL low-pop pure row telescope local small packet p,q<=t/256, t>=256,s<=A/10, true actual factors, exact guarded same-sign/direct pair and examples x fixed or sqrtA; no primitive straddle. Also true dual-Rado nonincreasing quotient ratio enlargement with old exact all-C and h+L<=g−1,h+2L<=D,t0<=n0.
+- CP1629 ACTUAL arbitrary aspect k>=64 every fixed H=hG+r, integer h>=1,r>=0,h+r<=k−2, actual binary start and unit growth; ordinary C islands from consecutive r only.
+- CP1630 MAJOR ACTUAL arbitrary q equal-width multi-slab actual shared-d physical scalar first order with true residue/caps, pκ<=b(δ−d+1) lower or p min(κ−d+1,t−U)>=bδ upper and literal owner capacity; actual deletion and receiver promotion, no perfect/zero slack or unrestricted global adjacent proof.
+- All exact source receipts and immutable/live indexes. Universal AOP OPEN, no Lean.
+
+
+## Verified additions through CP1640
+- CP1631 ACTUAL p3 natural mixed all 26 cases and actual high baseline a>=2, fixed arithmetic 17+6 and3 manual. CP1635 ACTUAL low general baseline complete moment per-class exact gate. CP1639 ACTUAL scalar-class general multiple own masks with e_i<a, actual Hall and high0/1 low1/2 residual, no global allocation.
+- CP1632 ACTUAL all-own symbolic min4 binary outer, CP1633 ACTUAL arbitrary m>=2 binary outer local (2,m,A,B),2<=t<=min(A,B),all-u external2-only, exact parity pure Fourier and +2 growth. Not global mixed, t1 real local obstruction.
+- CP1634 MAJOR ACTUAL perfect zero-slack rotating physical d-slot transfer at κ=d or δ=d and exact residue/cap gates, infinite genuine mixed family. CP1637 MAJOR ACTUAL arbitrary mixed ratio at perfect under physical repeated d-cell r divisible d, q|C, true local q,A,B count and color capacity; actual tied-rate common opens, explicit arbitrary ratio families. No all perfect or r not divisible d conclusion.
+- CP1636 ACTUAL low-pop singleton true one-column residual MDS Farey primitive straddle under exact packet/one-col guard, away from small denom, not all primitive.
+- CP1638 ACTUAL odd-a half-deficit cyclic actual hub, odd a>=400, odd q>=3a/4 and exact capacity, true constrained label product and 4×3 same move, together CP1623 both parity large odd denominator cone. No small odd q or nonperfect.
+- CP1640 ACTUAL lower high-excess slack k<=k0<=d<=M under exact prior real relay and complement independence gates, extra high coker harmless full-column. No new arbitrary packet or upper implication.
+- Universal AOP open; actual proof guards retained, no Lean/official.
+
+
+## Verified additions through CP1650
+- CP1641 ACTUAL nonuniform perfect Hamming direct actual unequal selected axis widths q|d_i, selected count l=F0+D0, P0=M(qt+r), true core lower, actual shared rank opens and explicit arbitrary min>=4 family; no arbitrary factor count.
+- CP1642/1644/1646 ACTUAL min4 then arbitrary-min lower-C half-ratio actual split sections and growing first factor last. For any m>=4,A>=B>=m,r∈[2h+ceil(h/2)+2,B−ceil(h/2)], additionally m>=6 r∈[2h+4,B], fixed H=hG+r marked all-C and ordinary C intervals by consecutive counts. Actual old half-base, genuine F/ψ sections and dual Rado. No gap interpolation or all lower C.
+- CP1643 MAJOR ACTUAL sorted perfect d|r, 3<=d<=A<=B<=C,A>=7,rho>=1,d floor(2rho)>=2G, variable physical widths2/3, mixed ratios without C divisibility, all ordinary ranks. Comparable sufficient N≥ceil(12L²+2L), N24/52 at L4/3 and2. No r nondivisible d.
+- CP1645 ACTUAL binary cross-d both small κ=δ=1 local rank1 true primitive α and β actual promotion, no global spill/transport asserted.
+- CP1647 ACTUAL all20 q5 congruence marked progression with actual +10/+10 growth, fixed 20 transfer+15 DAG+5 raw replays and exact denominator5 upper-perfect rays a>=22, no nonperfect. CP1649 actual both parity odd denom perfect short a>=400,a/2+100<=q<=a−2, repeated actual reserve, no lower q/nonperfect.
+- CP1648 ACTUAL all41 p4 natural h>=3 strict mixed, exact fixed arithmetic and final actual two-GOOD moment, not p>4. Prior p1/2/3 and large p separate.
+- CP1650 MAJOR ACTUAL e=1 many-column collective visibility at low population, true common S and distinct actual joint subset controls, no shared-rate rank summation. Exact guard and explicit perfect (2,A,B,C) family with t fixed >=256 and k arbitrary, δ large, x small, C/A unbounded. e>1 still separate.
+- Universal AOP open; no Lean or official PR.
+
+
+## Verified additions through CP1661 (superseding prior narrower guards only where explicitly stated)
+- CP1651 ACTUAL marked perfect short boundary all even reduced denominators for minimum a>=22; q10,a23 triple K24, exact 4 gadgets/36 pairs. No nonperfect endpoint implication.
+- CP1652 ACTUAL reserved binary parity physical nested Schur, full2 + primitive one↔one, one→two and many→one Rado, conditional exact outside scalar iso and capacity. CP1653 candidate archived separately.
+- CP1654 ACTUAL multiple selectable residuals e>1 many-column joint rank-drop with actual constrained shared geometry and exact incidence gate; exact LOW scalar primary and two-GOOD triangular actual packet lemmas. Min4 upper-half h_b=2h+1, r parity G, 12h+24<=r<=2B−4h_b−7, H=(h_bG+r)/2, exact two-word split section, all-C marked under source guards, not all lower C.
+- CP1655/1659 ACTUAL two perfect fourfactor infinite families with no axis dimension dividing rank r, unbounded min d>=14,d=2 mod4 or d=gm>=20g² with even g>=4,m odd. Explicit a,A,B,C congruences, numeric inequalities, genuine nonuniform supported row table, exact scalar colors, parity reserve and many-to-one physical Rado; not all nondivisible formats.
+- CP1656 ACTUAL high scalar mask own-cap min(e_i,a), low min(e_i,a−1); exact per-basis physical Hall gate. CP1658 ACTUAL dual small f, huge e many-column via receiver shear and exact cyclic owner colors, q0 explicit perfect family; LOW two-GOOD scalar split arbitrary e under exact slot gate. No arbitrary Hom or all primitive.
+- CP1657 ACTUAL 26 fixed small remainder primitive mod1009 certificates independently replayed, exact all-C packet restriction and symbolic split growth; h2,3,4 consecutive H=hG..hG+B−ceil(h/2) under true source guards. No broad sweep.
+- CP1660 ACTUAL CONDITIONAL +2q/+2q raw-perfect graph transfer q odd>=7,D=1..4,j>=0, actual common geometry, all four deficits; genuine accepted initial base required, no new base existence. CP1661 ACTUAL arbitrary minimum m>=4 two-word upper-half variant with r>=2m+2max(m,h+1)+4h_b+4, r<=2B−4h_b−7, r parity G,r<G and source guards; exact all-C marked bands only.
+- Remaining: central simultaneous large p/L, arbitrary nonperfect and nondivisor beyond proven guarded families, genuine odd q initial bases (conditional transfer only), minimum2/tiny/aspect seams beyond scope, arbitrary factor count and rank-density gaps. Universal AOP OPEN; no Lean or official PR.
+
+
+## Verified additions through CP1670 (scope supersedes earlier narrower result only with exact source guards)
+- CP1662 MAJOR ACTUAL both-large primitive superpacket, cyclic real column selection, actual common palette Vandermonde, true signs and same hidden S, both-side gcd1 e,f large e~A/4 explicit infinite family and exact SUPER-GATE. CP1668 MAJOR ACTUAL one-sided smaller-residue plus moderate Farey dispatcher: actual A<=B<=2A,C>=B, small row excess sum<=A/100,t>=10^8,s<=A/10^8,alpha=κ/δ in[0.1,10], true adjacent endpoint and primitive capacities. Both critical endpoints or perfect yields all ordinary ranks; arbitrary factor count within guard, no universal beyond it.
+- CP1663 ACTUAL large odd q marked perfect short base, a>=400 odd q>=a/2+100 including q>a (no old upper q bound), exact source guards. Near2q ledger is planning only. CP1670 ACTUAL head ternary capacity removes free-column shortage for a>=400,odd q<=a,J>=0; exact 27 fixed kernels independently replayed exit0 and true same-label head macro. Together CP1660 conditional transfer and CP1663/70 named provider arithmetic q>=2000 representatives a'∈[400,2q+399] reduce to remaining a'=2q+2,D2/4,j0,J<0, not yet proved. No all odd q/initial base/nonperfect or small-min claim.
+- CP1664/1665 ACTUAL nondivisible perfect fourfactor explicit no-axis families with full2-to-two-unit target and arbitrary row proportions s:(g−s), g even>=2,s odd,m odd,d=gm>=20g³ and exact shape/B guard. Actual grouped cyclic allocation and all parity reserve branches on same physical chart. Prior lower d constraints retained; not all formats. CP1669 ACTUAL one-sided unbalanced reserved binary physical nested Schur lower injection or upper surjection, conditional actual support/outside sign, global nonperfect allocation open.
+- CP1666 ACTUAL min4 smaller upper-half bootstrap h>=2,r parity G,3h+4<=r<=2B−4(2h+1)−7,A>=3r, true initial3-slot and actual split growth within guard.
+- CP1667 ACTUAL positive fixed arithmetic and physical-gate proofs p5 65/67 and p6 79/85 natural h>=3. Exact residuals p5(h,w)=(6,11),(6,12), p6=(7,13),(6,14),(7,14),(6,15),(6,16),(5,19). No certification of those eight by this ledger; no tensor sweep, no all p or low-ratio conclusion.
+- Universal AOP OPEN. Remaining arbitrary aspect/population/primitive/extreme-ratio beyond precise proved guards, odd marked bases and nonperfect seams, all factor counts. No Lean/official submission.
+
+
+## Verified additions through CP1680
+- CP1671 arithmetic-only ACTUAL stronger a>=200 onset for prior head/large-q marked base, CP1673 MAJOR ACTUAL final x2 overfull base q odd>=101 with 20 fixed actual determinants independently replayed. Combined CP1660 actual conditional transfer, CP1663/1670/1671 and CP1015/1033 literal lift proves original upper-PERFECT short threefactor boundary for ALL odd reduced q>=495 in original guard a>=q+2. CP1679 ACTUAL paired smaller marked base a>=78,q odd<=a,J>=0 with 36 fixed profiles and 108 accepted actual matrices (106 positives+2 replacements, old zeros diagnostic excluded). q>a extension beyond old guard, smaller q representative and negative j not inferred. Earlier q5 and all even denominator separate. No nonperfect endpoint claim.
+- CP1672 ACTUAL min4 upper-half smaller r 2h+4<=r<=2B−4(2h+1)−7, parity, A>=3r, h>=2, MUST consume corrected Section4 companion with original. Actual bridge pure product p(lambda), no incomplete §4 use. CP1677 ACTUAL retained larger A grow B-only lower A+2h+2<=2r<=A+B,r+ceil(h/2)<=A and upper A+h+2<=r<G,parity,r<=2A−4h_b−7. CP1680 ACTUAL two-pure difference provider m>=4,3L+h<=mB and3L<=4B, min4 lower half r>=2h+2,2r<=A+B,3r+h<=4B,B>=2h+1, exact guards. Symmetric reaches r=B; actual small-r CP1657 combines under guards, no whole C/aspect.
+- CP1674 ACTUAL nonperfect arbitrary-q near-rational same-sign q slabs, q|C,0<|Δ|<=1, actual local accepted all-u gate, explicit d=ql² variable minimum and min9 families, both criticals. CP1678 MAJOR ACTUAL unrestricted recipient-rate nonuniform row, common true C vector and invariant d-arm output, separate row witness rank opens on same array, removes color capacity, lower/upper exact row κ/v/δ caps. Explicit nonperfect both criticals and lower no axis divides rank, variable min; not all cases.
+- CP1675 ACTUAL projected-S physical rowwise mask enlargement x_j<=r_j+R_j−1, genuine shared GOOD, exact conditional local gate; single GOOD method obstruction separate.
+- CP1676 MAJOR ACTUAL one-bit selector + square Farey broad low-pop dispatcher for A<=B<=2A,C>=B, small row excess<=A/100,t>=10^6,s<=A/10^6, all strict primitive brackets except pure receiver infinity e/δ>t/64; no moderate α cap. True critical endpoint only, both endpoints or perfect gives all ranks. Other densities and extreme pending.
+- Universal AOP OPEN. Remaining extreme ratios, arbitrary aspect/population and dimensional/factor-count gaps, marked small odd denominator/negative j/nonperfect seams, two-binary low-ratio h,p shared masks, local proof coverage not universal, no Lean or official submission.
+
+
+## Verified additions through CP1693 (exact scopes supersede narrower guards)
+- CP1681 ACTUAL paired78 physical free q>a, fixed2 independent, original literal short upper-perfect odd q>=191 via earlier x2. CP1683 ACTUAL q7 D4 negative-j progression (a=6 mod14) and q9 a34 isolated marked base actual fixed rank and graph replays. CP1687 ACTUAL all literal negative-j upper-perfect short a>=22, including q5 previous, CP1565 q7 a27 and CP1075 q9 a52 exact ordinary equality cases, q11 congruence and larger excluded. CP1689 ACTUAL paired module a>=60,odd q,j>=0,J>=0, fixed3 true determinants. CP1690/1691 ACTUAL exact arithmetic and actual smaller x2 regular-module replacement, original literal upper-perfect short ALL odd reduced q>=57 under source guard a>=max(22,q+2), plus all negative j. CP1691 roster 375 conservative named-provider progression starts q7..55,14 later known bases; not residual of all old proofs or actual mathematical defects. All even denominators and q5 separate. Nonperfect and remaining small q still open.
+- CP1682 MAJOR ACTUAL moving receiver coker closes extreme infinity gap, genuine redundant vertical labels, shared B motion and limiting chosen actual coker, common rate and actual donor opens. CP1684 ACTUAL relaxed t>=256,s<=A/10^4, physical A<=B<=2A,C>=B, small row excess<=A/100, all fractional rooms and nonmixed genuine endpoints; real x∈[257,A/10^4−2] sufficient all ordinary ranks. Opposite endpoints/perfect required as stated; no broader density/aspect.
+- CP1685 MAJOR ACTUAL binary codim1 automatically primitive for actual independent generic supported mark chart with t>=2,t+1<=min(A,B),raw=2AB−1. Removes old large-u primitive guard only; literal local rank, label supply, promotions, rates and Schur required. CP1688 ACTUAL multi-reserved physical binary slabs with mandatory C-radial pivot, even-C prescribed half-density perfect or near-rational nonperfect actual balanced table and exact sign/radial/local rank guards, both criticals. Not all shapes or generic multidim conormal.
+- CP1686 ACTUAL divisible h=t p strict natural two-binary mixed both signs with low J actual iso and high projected masks, G1–G5, p>=10(t+2) plus h=p,p>=6. Three prior p6 residuals h6 w14/15/16 covered (p6 now82/85 named; p5 65/67). Not all h,p.
+- CP1692 ACTUAL private/shared two-word upper-half proof with mandatory scalar guard, B>=2h+1 and actual base conditions, r<=2B−3 fixed H exact, retained-larger guards. Last r=2B−1 and tiny r separate.
+- CP1693 ACTUAL arbitrary actual factor count Hamming word mixed scalar, physical single-coordinate neighbor and actual invariant C-rate common graph, true perfect r divisible K and D t>=G−1 plus actual local gates, explicit infinite family arbitrary factor count; separately actual near-rational nonperfect subfamily both critical ranks not divisible by any d,N,N,C (CP1674). No all factors or no-axis general claim.
+- Remaining AOP general factor/aspect/density gaps, small odd q nonnegative j and nonperfect seams, low-ratio natural mixed, no unrestricted statement. Universal AOP OPEN; no Lean or official PR.
+
+
+## Verified additions through CP1700
+- CP1694 ACTUAL tiny upper-half variable parity bootstrap h=2,3,4,A>=B>=64,1<=r<2h+4 correct parity, actual old Rado and fixed true block gates. CP1696 ACTUAL min4 H=(h+1)G−1 all C,A>=B>=2h+1,h>=2, one heavy target list and genuine private/shared pure relation with CP1692 mandatory pair. Last symmetric r=2B−1 exact. Full symmetric union of exact marked sources to be stated with source inequalities, not whole aspect.
+- CP1695 ACTUAL corrected arithmetic roster v3, odd κ source q>=11,a>=25 retained, even κ actual CP1615/1623 a>=5,p>=2, correct odd a parity, actual low capacity. ALL original literal upper-perfect short odd reduced q>=55, in addition all negative-j from CP1687 and all even q source. 321 named-provider planning starts q7..53,8 later known bases, supersedes v1/v2 planning counts; prior q>=57/101 unaffected. Other accepted structural providers can cover remaining, no defect inference. Nonperfect and positive small odd q remain pending final source checks.
+- CP1697 ACTUAL arbitrary number extra actual coordinate-word factors repeated nonuniform binary reserved perfect table, genuine neighbor radial labels and invariant C/d kick blocks on common physical rate domain, optional original four core axes nondivisibility if K0 odd/coprime conditions, extra axes DO divide rank. No arbitrary factor shape classification.
+- CP1698 MAJOR ACTUAL star donor + direct single pair and square fan capacity, all low-pop fractional and nonmixed true endpoints with t>=16,s<=A/10^4, A<=B<=2A,C>=B, small-row sum<=A/100 and source guards, sufficient real x∈[17,A/10^4−2] all ranks. Genuine λ+1 real B arms leaf-center, one rate per distinct one-dimensional recipient, no arbitrary multi-coker rank. t<16/higher occupancy separate.
+- CP1699 ACTUAL h=p+1 all p>=2 strict natural h,p mixed both signs, genuine mutual projected masks and class RAW+moment with common graph. CP1700 ACTUAL final p6 h5,w19 unbalanced split with both neutral complements, true second-order W/C45 rank under same actual chart. Combined CP1667/1686/1699/1700 all67/67 and85/85 strict natural fixed p5/p6 h>=3 with both criticals opposite even prior. Rest of unbounded p,h not claimed; other already accepted h1/2 p1..4 and divisible/large p as separate scopes.
+- Universal AOP OPEN; no Lean/official PR. Pending mathematical gaps beyond guarded sources, remaining small odd positive-j perfect audit and nonperfect short seams, arbitrary factor/occupancy/aspect and low-ratio bands.
+
+
+## Verified additions through CP1711 (correction at top supersedes earlier p5/p6 union)
+- CP1701 MAJOR COMPLETE literal upper-PERFECT short boundary sorted a>=22,b>=a,c=b+a−2−τ,1<=τ<=a−2 and abc/F=floor(a(2b−τ)/4)+1 integer; ALL ordinary ranks. Exact fixed365 existing DAG roots/7511 records, eight actual residual quotients, sole q11 actual, q9 explicit prior correction and exact complete literal union, all denominator/parity within stated original scope. Does NOT cover nonperfect, arbitrary short or a<22. 
+- CP1702 ACTUAL variable width private/shared genuine MDS and restricted pure anchors, min4 h>=2,B>=2^20(h+1),16B<=A<=B²/[4096(h+1)], every integer r∈[G/3,2G/3] marked all-C and exact ordinary intervals, aspect unbounded with B. CP1703 ACTUAL symmetric min4 N>=64 all 6N+4 integer marked H∈[2G,5G], ordinary C island ceil(4N²/5)−2N−1..2N²−2N−1 inclusive all ranks. CP1705 ACTUAL rational fixed H huge aspect, exact reduced p/d and base guards, CRT perfect all ranks even B fixed. CP1710 ACTUAL comparable B>=64,B<=A<=3B/2 whole H[2G,5G], and rational positive-offset AP induction H=(h+p/d)G+K,K>=0 exact bounds, true ordinary adjacent C island (nonperfect) for arbitrarily large A even fixed B. No arbitrary denominator/offset or all aspect.
+- CP1704 ACTUAL low population threshold t>=9,s<=A/10^4,A<=B<=2A,C>=B,small-row sum<=A/100, all fractional/nonmixed true adjacent endpoints, genuine layered multiowner and two-color physical bridge. Sufficient real x∈[10,A/10^4−2] all ranks; t<9/higher occupancy separate.
+- CP1706 ACTUAL ternary codim2 saturation t>=12 and actual true independent rank chart, actual matched k,c1/2. CP1707 ACTUAL cross row saturation/triple with literal combined-owner rank, disjoint radial lists and shared same slab pure under exact c_i<=3 and incidence gates; true conditional full q3 or partial source to multiple recipients. No blanket q3 parity. CP1711 ACTUAL coarse full q-block one-sided slack repair and odd C,p odd,|Δ|<=1/2,G>=4d with actual local and radial guards; binary primitive and ternary coarse, both criticals. Not generic partial block.
+- CP1708/1709 CONFIRMED QUARANTINE only CP1699 h=p+1 mutual projected BOTH and combined CP1700 p5/p6 full union. Valid CP1686 and local CP1700 untouched. No other provider inferred, no geometric defect. See opening warning. 
+- Remaining general dimensions/factor counts, nonperfect short, t<9/larger population, other aspect/large primitive denominators and low ratio h,p masks; universal AOP OPEN and no Lean/official PR.
