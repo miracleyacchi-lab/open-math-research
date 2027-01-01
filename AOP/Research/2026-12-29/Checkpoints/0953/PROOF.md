@@ -1,0 +1,88 @@
+# Symbolic private-neighbor transfer for arbitrary-order Hamming grids: matched Schur blocks and an unbounded ordinary all-rank family
+
+Mathematical proof candidate for independent audit. No Lean or whole-AOP assertion. Extends actual sparse first-order Hamming grid control theorem /tmp/aop-mixed-hamming-grid-first-order-20270101/ source PROOF SHA fc1d2749d7e4f955c0173c5d447e523c6b9c4b9d394fad98e0da33698c116011 (actual fixed five-factor witness separate, not repeated here). Gives explicit sufficient STRUCTURAL rank conditions for arbitrary original order, including true global mixed multi-cell ranks, no arbitrary generic control alignment. Concrete ordinary perfect family has arbitrary minimum >=5, actual multiple simultaneously increasing dimensions, and arbitrary order at least4. No finite sample basis of proof.
+
+## 1. Shared physical cell setup and private incoming labels
+
+Select m>=2 literal original factor axes of widths d_i, grid G=product [d_i], with all remaining actual factors base B (dim P, affine tangent width S_B). Ordinary owner roster p_g. At coordinate specialization each owner p rooted h has an actual generic core pure mark q_p. Cell g receives full core tangents of its own p_g labels and one true pure q_p from every ordinary owner in a Hamming-neighbor h. Thus actual generic cell rank min(P,D_B(p_g)+n_g), n_g=sum neighboring owner counts, D_B exact generic ordinary base tangent rank. All physical cell ranks hold jointly by nonempty open intersection in the same actual core tuple parameter space. This is the previously proved coordinate mixed theorem. Let K_g,Q_g be its central actual kernel and cokernel, respectively.
+
+In a FULL cell g, define incoming-pure surplus
+\[
+k_g'=\max(0,D_B(p_g)+n_g-P).
+\]
+It may be less than dim K_g when base ordinary points themselves defective. For any fixed collection of m_g<=k'_g distinct actual incoming pure labels from neighbors, their coordinate coefficient rows restricted to K_g are linearly independent generically. Indeed delete only these m_g single pure columns; remaining own actual tangent rank D_B(p_g) plus n_g−m_g other independently general pure labels still reaches P by pure spanning. This is a nonempty open rank condition on the SAME physical tuple. If a column map J:A_old⊕C^{m_g}→B is onto and restriction J|A_old onto, projection of ker J to C^{m_g} is surjective (choose old component canceling any prescribed deleted coefficients), so the chosen coefficient rows independent exactly. No assertion about arbitrary own-tangent kernel row values. If source not full it has k'_g=0 and this sufficient transfer rule does not use it.
+
+Take a source g full and target c deficient at Hamming distance1 along real selected axis i. Choose original ordinary owner p at cell h which differs from g in some other actual selected axis j≠i. Its q_p is an incoming pure column in g, hence a possible selected coefficient row above. BUT h is Hamming distance2 from c, so that actual core label p does not occur at all in c's central matrix (no own tangent or neighbor pure), i.e. it is PRIVATE relative to this target. Projecting any collection of such mutually distinct owner labels' q_p into true Q_c, their images can therefore be independently chosen successively generically up to dim Q_c: target cell parameters fixed, other pure labels free, pure products span B. This gives a nonempty open on the SAME physical tuple, separately from source deleted-column full open. Finite intersection ensures joint actual independent source coefficient rows and target projections for ALL designated transfers. Even though a given private owner label may appear in other cells, we never demand separate unrelated q_p values.
+
+As in actual sparse first-order theorem, move this p only in selected factor i from its real owner coordinate g_i=h_i toward c_i at rate lambda. Its incoming pure column in g originally arose by actual j-axis replacement, so first derivative reaches c preserving q_p (j≠i, i factor not replaced). On true K_g→Q_c the corresponding actual derivative term is the outer product of its target projected q_p and its source K coefficient row, times lambda. This is the physical private-neighbor unit transfer. It need not be the only block where this same actual rate acts; respect those ties below.
+
+## 2. One fixed moving axis: exact symbolic capacity transfer with shared rates
+
+Fix a selected axis i. Using only movements in i, every initial tangent/aux column derivative lies in its i-fiber (all selected coordinates except i fixed), so the entire global first-order K→Q matrix is direct sum over such fibers F. Its coefficients may share actual owner rates across different fibers. For a full source g in F, outside-fiber available incoming owner count
+\[
+ e_{g,i}=\sum_{h:\operatorname{dist}(h,g)=1, h_i=g_i}p_h.
+\]
+Each such q label from a neighbor differing in another axis is usable as a private-neighbor transfer to EVERY deficient c≠g in that same i-fiber (distance2 from its owner h). Availability pools of different sources g in one fiber are disjoint, because each such owner h has exactly that source i coordinate. Thus choose any integer flow from full source cells g to deficient target cells c in F, source capacity min(k'_g,e_{g,i}), recipient capacity dim Q_c, and for every unit choose a distinct physical label from its source's outside-fiber pool. The bipartite graph complete between positive source and positive recipient (they're distinct cells); total feasible maximum
+\[
+J_F=\min\left(\sum_{g\in F}\min(k_g',e_{g,i}),\sum_{c\in F}\dim Q_c\right).
+\]
+Use only this fiber's chosen rates at its local witness. Each chosen rate (p,i,c_i) acts ON THIS fiber in exactly one designated block g→c: any initial column of p in this fiber shares p_i=g_i, hence its source cell is precisely g. Its base owner cell is outside the fiber, and no other initial column there with same index is possible besides that one incoming pure label. Derivatives in other fibers may be nonzero, but do not affect this fiber's block. Thus the fiber control is the sum of actual independent outer products per unit (selected source K coordinate rows independent at each source by §1, selected target Q pure projections independent at each recipient by §1). Factor through coordinate space C^{J_F}: source map onto because each chosen K row family independent per source, target injective because corresponding q projections independent per recipient, with nonzero rate diagonal. Rank J_F attained for that fiber with real physical marks and real physical rates.
+
+For distinct fibers, local choices may use SAME original owner rates differently. We do NOT impose them simultaneously. Each just-proved fiber maximal-needed rank lower is a nonempty minor-open in the SAME actual global base tuple and all actual i-motion rates, on common local rank charts. The finite intersection of those nonempty opens is nonempty (irreducible physical and rate parameter space). Since the control is direct sum over fibers for every rate tuple, the global actual first-order rank gain is at least sum_F J_F. Previous physical Schur rank lemma then proves
+\[
+ \operatorname{rank}_{\rm gen}\ge \sum_g\operatorname{rank} J_g + \sum_F J_F .
+\]
+This is an unconditional sufficient symbolic rank-gain theorem, no numerical examples, no giant matrix. In particular if every cell own-base tangent independent and every i-fiber has total available private donor surplus enough to fill all its Q (upper) or consume all its K (lower), entire expected rank achieved. Mixed cell rooms themselves are repaired rather than rejected by arithmetic. If some fiber remains deficient this proof gives a rigorous partial lower bound, not a defect. Multiple axes together can do better (actual fixed 5factor example uses both).
+
+## 3. General arbitrary-axis triangular matching of actual rate blocks
+
+For stronger multi-axis coupling, choose a finite set of transfer units E. Each e consists of a full source cell g_e, deficient target c_e differing along one selected axis i_e, and a DISTINCT actual original ordinary owner p_e at an outside-fiber neighbor h_e of g_e (differing along j_e≠i_e). All chosen owners globally distinct is a conservative sufficient condition; their rates distinct. Source count m_g<=k'_g (and enough eligible actual incoming labels), target count n_c<=dim Q_c. By §1, selected coefficient rows on K_g independent for each source, and selected private pure projections on Q_c independent for each target, simultaneously on a common generic actual tuple. Choose |E| source-kernel coordinate columns and |E| recipient-cokernel row coordinates (linear basis changes) dual to these independent row and vector families. Intended transfer for e becomes exactly the diagonal matrix unit (e,e) times its physical rate; in its designated g_e→c_e block it has zero contribution to any other chosen unit coordinate.
+
+For each selected rate (p_e,i_e,v_e), its EXACT possible support on cell transfer blocks from the general first derivative rule is:
+- source s=h_e (own base block), or s a Hamming neighbor of h_e along axis j≠i_e (actual incoming pure label);
+- target t=s with its i_e coordinate changed to v_e;
+- all others zero, including s reached originally by replacement along i_e itself.
+Only sources/targets among the selected block families matter. Exclude this rate's intended g_e→c_e block (already isolated as its diagonal unit). For every remaining possible block s→t, add directed edge f→e' in a finite dependency graph on transfer-unit vertices for each f with g_f=s and e' with c_{e'}=t. This is conservative actual support (could include algebraically zero entries, harmless).
+If the dependency graph is acyclic (in particular no self-loop), order units topologically. All extraneous coefficients strictly triangular in the selected |E|×|E| matrix; all intended diagonal entries the corresponding nonzero rates. Its determinant product of rates nonzero. Thus actual first-order control rank at least |E|, giving arbitrary-axis mixed repair whenever this triangular matched condition can be fulfilled. No equality inferred from graph matching without this actual support/tie condition.
+
+More flexibly partition units into groups and allow arbitrary coupling inside each group. Require every extraneous block crossing groups be strictly triangular under one group ordering. On each diagonal group separately witness full selected minor (e.g. one-axis private transfer, another actual known Schur theorem, or explicit small exact control). Other groups' unused rates can be set zero for that diagonal witness, and rank nonzero is an open condition of the same joint physical/rate data. Their finite intersection gives all diagonal groups full; block triangular determinant product nonzero. Rates may appear in several diagonal group witnesses, but the open argument is legitimate, no independent variable copies. This is an exact sufficient determinant condition, not a universal combinatorial guarantee; off-diagonal cycles may require actual rank minor or new geometry instead.
+
+## 4. Broad ordinary perfect all-rank family with arbitrary minimum and arbitrary order
+
+Now specialize to p_g ∈ {0,1}. For such base cells actual own tangent rank elementary p_g S_B in ANY base factor dimensions, no prior min-specific theorem. Let integer m>=2 selected axes and d_i all multiples of q, with coprime integers 1<=p<q. Put
+\[
+L_0=S_B-m,\qquad q\mid L_0,\qquad a=L_0/q,\qquad S=L_0+\sum_i d_i=qP/p.
+\]
+Here S is EXACT original affine tangent width; last equality requires integer and is an actual dimension condition, not approximation. Let M=prod d_i. Choose ordinary roster one point on each selected grid word g with
+\[
+ \sum_i g_i\bmod q\in\{0,\ldots,p-1\}
+\]
+and zero others. Each actual i-fiber has exactly p d_i/q occupied cells; total r=pM/q integer. Root exact perfection r S=P M, true lower=upper r. At each grid cell incoming neighbor count ∑_i(p d_i/q−p_g). Its raw columns equal
+\[
+ p_g S_B +\sum_i(p d_i/q-p_g) = P-p a+q a p_g.
+\]
+So if a>0, occupied cells are full with pure kernel surplus k=(q−p)a, empty cells deficient p a. Every selected i-fiber has exactly p d_i/q sources, (q−p)d_i/q recipients, and total source surplus equals total recipient deficit. For any chosen moving i require
+\[
+ e_{g,i}=\frac p q\sum_{j\ne i}d_j-(m-1)\ge(q-p)a
+\]
+at its occupied cells. Then all source kernel available by §2, all fiber deficits filled with real private incoming moves. If a<0 roles reverse (empty sources with surplus −p a, occupied recipients with deficit −(q−p)a), and external source capacity (p/q)∑_{j≠i}d_j>=−p a suffices. If a=0 all cells already perfect raw. Thus at least one eligible moving axis under explicit inequalities yields actual full rank PM generically at true perfect r. Taking whole ordinary point subsets/supersets proves ALL ordinary secant ranks of the original prescribed format. No marked auxiliary hypotheses remain in the statement of this family. No numerical witness is used in proof.
+
+This permits arbitrary minimum dimension >=5 and arbitrary actual factor count at least4, simultaneous variation of multiple physical axes. For example choose TWO selected actual dimensions d,e, base (B,C) both >=5 of opposite parity. Then P=BC, S_B=B+C−1, L_0=B+C−3 even. Use p=1,q=2, both d,e even, and
+\[
+ d+e=2BC-B-C+3,\quad e\ge B+C-1.
+\]
+Move d-axis (external capacity e/2−1). Set d,e>=max(B,C) if desired (possible for all such B,C>=5, choose e=B+C−1, d=2(B−1)(C−1)+2). The true perfect rank is d e/2. Minimum original dimension is exactly min(B,C), arbitrary >=5; both B,C can grow, e grows linearly and d quadratically, no frozen tiny min. Cells are genuinely mixed: occupied surplus and empty deficit each (B+C−3)/2>0. Previous normal-density relay family need not be assumed; no novelty of overlapping cases claimed.
+
+More generally for ANY prescribed actual factor count >=4 choose two selected axes, remaining base with at least2 factors all >=h for arbitrary h>=5, ensure L_0=S_B−2 even (adjust parity of one base dimension), choose both selected even with sum 2P−L_0, one external selected width >=L_0+2, and both >=h (for these base sizes sufficient). Gives true ordinary perfect family of any such order. The general residue formula above also handles larger m and p/q; real physical axes never fused. This is a genuinely broad original all-rank theorem within exact arithmetic conditions, not a list of isolated finite shape claims or universal AOP.
+
+## 5. Limits and witness diagnostic
+
+For arbitrary nonperfect prescribed data the symbolic capacity/triangular conditions remain sufficient, can be applied at true lower/upper separately with actual base/local ranks. They need not hold on all rosters; if one-axis gains insufficient, a multi-axis actual control matrix may still succeed (previous actual fixed five-factor solved with two axes, one-axis bound there only165 vs desired183). The family in §4 does not prove arbitrary density or all fixed formats, only exact scope. The diagonal-private criterion applies to ordinary incoming pure labels; in marked cases analogous labels require actual owner type, physical i movement and absence from recipient as verified, not silently extrapolated. The general first-order sparse derivative theorem itself in prior source covers all marked types.
+
+Sources: prior actual coordinate Hamming induction and general actual mixed grid derivative fc1d2749…; CP0806 physical first-order Schur Git445979f3690c191449ba24a6268b476daaa1f377. Proof uses only actual pure spanning and nonempty rank-open, no external algebraic-combinatorial conjecture. Small symbolic-family physical diagnostic optional and not a basis for unbounded theorem. No H3 or Lean modifications.
+
+## 6. Explicit all-minimum growing examples and negative a branch
+
+For every integer h>=5 take base B=h,C=h+1, q=2,p=1, selected d=2(h−1)h+2, e=2h. All four genuine dimensions grow with h; the minimum is exactly h. L_0=2h−2, a=h−1; selected sum d+e=2h(h+1)−(2h−2), external capacity e/2−1=h−1 exactly the source excess. Thus the theorem proves the true perfect ordinary r=d e/2 all ranks for every h>=5, no h scan. More generally for any prescribed number k>=4 of original factors, choose k−2 base dimensions all h except possibly one h+1 so Σ(base_dim−1) odd. Then L_0=Σ(base_dim−1)−1 even; choose selected e=L_0+2, d=2P−2L_0−2, both positive even and >=h since P−Σ(base_dim−1)>=1+(h−1)^2 for at least2 base factors. Exact p=1,q=2 conditions hold with minimum h and all actual factors varying as h grows.
+
+For a<0 the roles reverse without any sign inference: p_g=0 source raw column count P−p a=P+(-p a), own-base tangent absent but pure incoming labels give full P, hence exactly incoming-pure excess k'_g=−p a. Occupied p_g=1 targets raw P+(q−p)a<P, own elementary tangent plus incoming pure independent, actual coker −(q−p)a. The external source pool for p_g=0 is exactly (p/q)∑_{j≠i}d_j (no subtraction), so stated inequality makes all source excess available. Per i-fiber empty count (q−p)d_i/q times −p a equals occupied count p d_i/q times −(q−p)a. Apply the SAME private flow proof with source/target reversed, no sign change of a theorem requiring positive parameters. For explicit genuine example choose base dimensions (5,5) (P25,S_B9), m=12 selected physical axes, q3,p1, L0=−3,a=−1. One selected width12 and eleven widths6 give sum78, S75=qP. Move width12 axis, external pool66/3=22>=1; each empty source surplus1, each occupied target deficit2. All original dims>=5, arbitrary-order theorem proves this large marked-free perfect ordinary family input without any large computation.
