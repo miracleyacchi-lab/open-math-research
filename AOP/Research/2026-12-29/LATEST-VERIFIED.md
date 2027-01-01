@@ -1,8 +1,8 @@
-# Latest verified AOP continuation (2027-01-01 18:14 JST)
+# Latest verified AOP continuation (2027-01-01 18:30 JST)
 
 The universal AOP conjecture remains unproved. This is mathematical research, not Lean certification or official submission. Rectangular H3 is frozen/read-only. Do not roll back existing accepted commits or count a conditional rank lower bound as universal proof.
 
-**Most recent verified checkpoint CP1004:** immutable commit `f29d6c592a639dd63093393ec5a988f2e3633b5c`, [manifest](Checkpoints/1004/ARCHIVE.txt). All source objects remain under `Checkpoints/` with individual ARCHIVE.txt, SHA256 and exact Git/Library retrieval. No earlier files removed. This pointer is a recovery aid, not a new result.
+**Most recent verified checkpoint CP1017:** immutable commit `f486661be2be87aba49e05edd700b816f928e3a0`, [manifest](Checkpoints/1017/ARCHIVE.txt). All source objects remain under `Checkpoints/` with individual ARCHIVE.txt, SHA256 and exact Git/Library retrieval. No earlier files removed. This pointer is a recovery aid, not a new result.
 
 **Current residual ledger:** [CP0952 independent V10 delta](Checkpoints/0952/RESIDUAL-DELTA.md) at `e92df570dd4e819f94c41fd62c403e32b44bd117`; includes CP0915–0947 and verified post-cutoff 0948–0950. Earlier V9 [CP0916 archive](Checkpoints/0916/ARCHIVE.txt), prior checkpoints and legacy README/RESIDUALS preserve the full historical baseline. Do not infer older live index 0554 is current.
 
@@ -50,6 +50,20 @@ All originals and independent evidence in exact manifests. Keep source/actual ev
 - CP1000 direct exact two-active-pop dispatcher V1/V2 within stated pattern and empty non-surplus; V2 whole-F implementation subsequently pending. CP1004 extends actual direct D/E geometry to active empty surplus under exact caps, triangular leakage, same signed gap; new arithmetic dispatcher pending.
 - CP1003 actual Johnson seven-column wide phases under exact fractional and capacity gates; not all phases or general aspect. New CP1004: `f29d6c592a639dd63093393ec5a988f2e3633b5c`.
 All source, inputs, exact hashes, logs and independent audits located in checkpoint manifests. No unstored local result counted. Latest accepted result is not completion of AOP. 
+
+### Verified delta CP1005–1017
+- CP1005 actual fixed ordinary (7,8,9,10,11,12) all ranks, true adjacent 12793/12794, independent structural DAG482, no huge GF.
+- CP1006 actual shared-center bundle rank formula and honest negative diagnostic, no new shape closure.
+- [CP1007](Checkpoints/1007/PROOF.md): actual arbitrary-aspect connected incidence exact gates and broad whole density interval [1/3,2/3] for sufficiently large explicit base size, every d integer, no parity/fraction gaps. Not all shape sizes.
+- CP1008 actual no-caps direct D/E ordinary roster theorem, signed gaps sufficient; CP1011 exact dispatcher V3/V4/V5 for two active column populations and exact integer interval searches.
+- CP1009 finite exterior witness elementary one-quotient formalization supplement, no added rank closure.
+- [CP1010](Checkpoints/1010/PROOF.md): actual C3 cross-tree two-aux second-level bridge (prior strict-rounding intermediate).
+- [CP1012](Checkpoints/1012/GEOMETRY-PROOF.md): actual nonfused ordinary giant fivefactor example, true physical Hamming base masks and exact 114 predicates independently audited, whole-point unique relation argument. Not giant numeric rank computation.
+- CP1013 fixed ordinary (6,7,8,8,9) all ranks via actual layered repeated-rate bundle, CP1014 (8,9,10,11,12) all ranks via literal two-stage D/E route; base marked proofs and exact owner ID maps independently audited.
+- [CP1015](Checkpoints/1015/PROOF.md): **complete arbitrary three-factor two-axis auxiliary-only no-ordinary rank**, exact Cauchy-sum generic full rank by strict Euclidean dimension recursion, actual physical C3 pullback and heavy/central reduction, no arbitrary ordinary statement.
+- [CP1016](Checkpoints/1016/ARBITRARY-ROOM-PROOF.md): actual fixed nonunit room both signs with whole original-point deletion/addition, independently audited explicit room−3 ell3 variable width shape, exact checker111/111 and genuine shared radial.
+- [CP1017](Checkpoints/1017/PROOF.md), `f486661be2be87aba49e05edd700b816f928e3a0`: **complete actual arbitrary-order marked rank with no ordinary owners and only TWO available auxiliary axes (a,b≥2), all other physical factor dimensions arbitrary positive, all auxiliary counts**, exact heavy and central formulas. Nonfused physical coordinate tiles and literal 3-line or binary square filled-corner product projection, independently audited. Not full AOP.
+All originals, exact proofs, raw/typed certificates and audits preserved per checkpoint. Pending broader ordinary mixed repair, arbitrary-order neutral Hamming matching, general layered aspect windows and other exact source audits not accepted by this pointer.
 
 ### Genuine open obligations
 
