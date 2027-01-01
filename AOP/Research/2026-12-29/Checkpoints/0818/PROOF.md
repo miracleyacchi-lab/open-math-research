@@ -1,0 +1,12 @@
+# Exact small-owner one-axis auxiliary leaf for a Segre split
+
+Scope: elementary mathematical lemma for the actual local mixed state, not a new literature priority claim and not Lean. It is consistent with the mixed-state induction framework in Abo–Ottaviani–Peterson, arXiv:math/0607191. It can be consumed by CP0806 (actual kernel/cokernel) and supplements, without extending beyond its hypotheses, CP0813 (binary conormal theorem).
+
+Let the split vector factor A have dimension d, and let W be a tensor product of the other vector factors, of dimension M. The affine tangent space to the pure-tensor cone in W at a nonzero pure point has dimension L+1. Work over an algebraically closed field of characteristic zero. Fix nonnegative integers t,u, with t<=d. Consider t general full tangent spaces to the Segre cone in A⊗W and u general A-axis auxiliary fibers A⊗z_j, with z_j pure in W. The generic rank of their sum is exactly
+  t min(M,t+u+L)+(d−t) min(M,t+u).
+
+Proof: write the whole tangent points as x_i⊗y_i. General x_1,...,x_t are linearly independent; a change of basis of A sends them to the first t coordinate vectors. Put S=span(y_1,...,y_t,z_1,...,z_u). The tangent and auxiliary sum is exactly the direct sum across A-coordinate slices: S+T_{y_i} in the owned slices i≤t and S in the other d−t slices. Since pure tensors span W, general t+u pure points span min(M,t+u) dimensions (choose them successively outside a proper linear space). For any fixed i, T_{y_i} contains y_i and has L+1 dimensions; the other t+u−1 general pure points span its quotient until saturation. Thus dim(S+T_{y_i})=min(M,L+1+t+u−1). Each required rank condition is nonempty Zariski open in the same irreducible product of pure-point parameter spaces, so they hold simultaneously. This proves the formula, including t=0 and t=d. No extra auxiliary directions are permitted.
+
+The naive expected rank is min(dM,d(t+u)+tL). The formula equals it when t=0, t=d, t+u>=M, or t+u+L<=M. In the remaining strict case 0<t<d and t+u<M<t+u+L, subtract the actual rank tM+(d−t)(t+u) from each naive bound. The defect is exactly min((d−t)(M−t−u),t(t+u+L−M)). This is a mixed-state defect, not a statement that the ordinary secant is defective.
+
+Concrete check: d=2, W=C²⊗C², M=4,L=2,t=1,u=2. Formal rank8, actual7. Take the full tangent at e0⊗e0⊗e0, aux core e1⊗e1 and (e0+e1)⊗(e0+e1). The direct slice ranks are4 and3. The included exact matrix confirms rank7. This warns against applying the t>=2 binary mixed-rank lemma to t=1.
