@@ -1,0 +1,9 @@
+# Independent audit: unconditional near-equal central residue one
+
+**PASS** exact source SHA52ce989f737c3fed4f1ccea7cc5bdb3ebabd3dab916871264ad47be6369e697a and immutable addendum SHA6caef2f4720dc2733ed4e122fbbe6359fc4a97b49653bd01717a8608a4264a01. The original conditional geometric proof was independently audited in AOP-IndependentCentralScalarResidueCompletePureSection-Audit-20270101.md, SHA1c4dedbb352f596b57858cc1418ca4960956689bf851e00ce097574be5cb3957.
+
+Primary source independently opened, exact v2 https://arxiv.org/html/2312.12335v2 lines325–336. Theorem4.8 equation(33) specializes with all multidegrees 1: affine-cone dimension G+1, ambient tensor space dimension P, tensor product of irreducible standard modules for product group. Its integer h bound P/(G+1)−(G+1) ensures the ordinary secant below ambient saturation, hence Terracini gives actual generic h(G+1) tangent independence. This theorem is used for ordinary core only, never marked rank or final critical directly.
+
+For n=floor(Pc/(G+c)), H=P−n=mG+1 gives mG=P−n−1<P G/(G+c) (strict floor inequality). Since d_i,c∈[a,2a], G+1≤2ka, G+c≤2(k+1)a, c−1≥a/2 and P≥a^k. Therefore gap P/(G+1)−P/(G+c)≥a^(k−1)/(8k(k+1)). The target ≥(2k+1)a≥G+2 follows for k=3 from a≥900>672, for k≥4 from a^(k−2)≥10000k^4>48k^3≥8k(k+1)(2k+1). Thus m+1≤P/(G+c)+1≤P/(G+1)−(G+1), exactly discharging (i). Original other gates already verified. The lower critical actual scalar Hom construction and upper divisible-H' mG assignment genuinely prove both criticals; downward independence and upward full span give all ordinary ranks.
+
+Scope unconditional over C: k≥3 core factors, one last factor c, all vector widths in [a,2a] for integer a≥100k², floor-critical H≡1 modG. No lower-core hypothesis remains. Outside this exact chart, original theorem remains conditional; higher residues not proven by this argument. Mathematical proof, not Lean or universal AOP. No tensor sweep.
