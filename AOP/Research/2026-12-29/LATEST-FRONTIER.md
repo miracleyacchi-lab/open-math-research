@@ -44,7 +44,7 @@ Universal AOP OPEN. H3 frozen; no Lean/official submission. Mathematical proof a
 - CP1589 candidate snapshot only except subsequently separately accepted sources, no promotion. Universal AOP remains open; no Lean.
 
 
-## Verified additions through CP1640, 2027-01-02 06:27 JST
+## Verified additions through CP1650, 2027-01-02 06:39 JST
 - CP1597 ACTUAL two-binary nonquadratic natural parametric h1 and h2 both signs every p≥1, including perfect, via true parity/owner and GOOD graphs with prior accepted opposite even. No arbitrary h or nonmixed extrapolation.
 - CP1598 MAJOR ACTUAL arbitrary a≥4, B≥4096a²,B≤A≤4B, floor((aAB−2G)/2)≤C≤aAB−G−1 with G=a+A+B−3, all ordinary ranks; exact physical dimension substitution, a-way eigen reserve and short old residual seam. Equality end C=P−G separately direct q0, not original interval. Min4 broader low B threshold CP1585 retained.
 - CP1599 MAJOR ACTUAL all m≥2 including3 for all last C≥B with comparable A≥10^300,A≤B≤2A,m+D_ex≤A/100 and actual disjoint mixed alphabet flags/markers/payload/outer code capacity. Full balanced all rank and exact unbalanced defects P−G<n<min(P,C). Explicit factor-count improvement 2h1+h2+r+6 under exact payload/code constraints; no arbitrary factor count. Actual common singleton crop m3 high word L_ex≥30 itself.
@@ -92,3 +92,14 @@ Universal AOP OPEN. H3 frozen; no Lean/official submission. Mathematical proof a
 - CP1638 ACTUAL odd-a half-deficit cyclic actual hub, odd a>=400, odd q>=3a/4 and exact capacity, true constrained label product and 4×3 same move, together CP1623 both parity large odd denominator cone. No small odd q or nonperfect.
 - CP1640 ACTUAL lower high-excess slack k<=k0<=d<=M under exact prior real relay and complement independence gates, extra high coker harmless full-column. No new arbitrary packet or upper implication.
 - Universal AOP open; actual proof guards retained, no Lean/official.
+
+
+## Verified additions through CP1650
+- CP1641 ACTUAL nonuniform perfect Hamming direct actual unequal selected axis widths q|d_i, selected count l=F0+D0, P0=M(qt+r), true core lower, actual shared rank opens and explicit arbitrary min>=4 family; no arbitrary factor count.
+- CP1642/1644/1646 ACTUAL min4 then arbitrary-min lower-C half-ratio actual split sections and growing first factor last. For any m>=4,A>=B>=m,r∈[2h+ceil(h/2)+2,B−ceil(h/2)], additionally m>=6 r∈[2h+4,B], fixed H=hG+r marked all-C and ordinary C intervals by consecutive counts. Actual old half-base, genuine F/ψ sections and dual Rado. No gap interpolation or all lower C.
+- CP1643 MAJOR ACTUAL sorted perfect d|r, 3<=d<=A<=B<=C,A>=7,rho>=1,d floor(2rho)>=2G, variable physical widths2/3, mixed ratios without C divisibility, all ordinary ranks. Comparable sufficient N≥ceil(12L²+2L), N24/52 at L4/3 and2. No r nondivisible d.
+- CP1645 ACTUAL binary cross-d both small κ=δ=1 local rank1 true primitive α and β actual promotion, no global spill/transport asserted.
+- CP1647 ACTUAL all20 q5 congruence marked progression with actual +10/+10 growth, fixed 20 transfer+15 DAG+5 raw replays and exact denominator5 upper-perfect rays a>=22, no nonperfect. CP1649 actual both parity odd denom perfect short a>=400,a/2+100<=q<=a−2, repeated actual reserve, no lower q/nonperfect.
+- CP1648 ACTUAL all41 p4 natural h>=3 strict mixed, exact fixed arithmetic and final actual two-GOOD moment, not p>4. Prior p1/2/3 and large p separate.
+- CP1650 MAJOR ACTUAL e=1 many-column collective visibility at low population, true common S and distinct actual joint subset controls, no shared-rate rank summation. Exact guard and explicit perfect (2,A,B,C) family with t fixed >=256 and k arbitrary, δ large, x small, C/A unbounded. e>1 still separate.
+- Universal AOP open; no Lean or official PR.
