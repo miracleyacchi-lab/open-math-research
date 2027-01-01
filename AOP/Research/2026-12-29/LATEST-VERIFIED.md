@@ -1,3 +1,18 @@
+# IMPORTANT correction / live quarantine 2027-01-02 07:43 JST
+
+Latest CP1708 quarantine at f36ae0367410cd0c2c7cbbf42d2f4b0af84b9622, Checkpoints/1708/QUARANTINE.md supersedes prior CP1699 and CP1700 combined closure statements only. CP1701 complete literal upper-perfect short verified separately.
+
+# Provisional quarantine of mutual projected-BOTH relay (2027-01-02 07:43 JST)
+
+The proof author identified a possible unverified limiting operation in CP1699 (HPLUS1 lower/upper) and derivative ABOVE-divisible projected-BOTH candidates. Low selected owner slopes in deleted D tend to 2T, the same as D physical-row slopes. A high D residual O(epsilon) multiplied by the actual low tangent-lift inverse denominator (u_i-u_l)^(-1) may have nonvanishing or divergent contributions. Prior boundedness must not be accepted without an exact cancellation or independent scale-separated physical rank proof.
+
+Quarantine CP1699 global h=p+1 conclusion and its four p5/p6 residual instances. The CP1700 combined full p5/p6 assertion is therefore suspended; the final unbalanced local p6 and CP1686 divisible h=tp proof used low owners in S away from 2T according to the author, but their unaffected scope is being independently checked. No withdrawal of original source files, hashes or archives and no assertion of geometric counterexample. All other results remain limited to their actual independent source scopes. No user-facing count beyond the confirmed baseline while this is being checked. User notified 07:43 JST of the correction.
+
+Do not use the above quarantined claims as accepted leaves or in closure counts or subsequent generalization until a separate reviewed correction or exact independent proof. Future ingress must explicitly document whether it uses the problematic D cluster. Preserve CP1699, CP1700 original proof, review logs and source locks immutably for diagnosis; update live frontier with this quarantine notice. AOP universal remains OPEN, no Lean or official submission.
+
+
+---
+
 # AOP verified recovery interval through CP1700 — 2027-01-02 07:32 JST
 
 Universal AOP OPEN. Paper-level mathematical proof and internal independent audit only; no Lean, external certification, novelty claim or official submission. H3 frozen.
