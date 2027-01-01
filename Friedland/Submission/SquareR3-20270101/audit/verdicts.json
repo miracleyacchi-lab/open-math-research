@@ -1,5 +1,5 @@
 {
-  "head": "3b6bf41f0631e5e2ef33edafcd411ce25050f2ed",
+  "head": "9d52b71ece3a80738f60fff0d76b165ee520c29f",
   "upstream": "625f40beb5d1e1f3ac06961835f9d9b20c05d59a",
   "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "checks": [
@@ -905,6 +905,52 @@
         "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
         "log": "OMASubmission_3336.lean:9:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_3336.lean:301:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_3336.lean:434:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_3336.lean:617:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_3336.lean:824:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_3336.lean:919:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_3336.lean:1075:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_3336.lean:1233:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_3336.lean:1600:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_3336.lean:1821:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_3336.lean:1942:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_3336.lean:2151:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMA guard: ok\nOMA_AUDIT_135f3981a773ec26b69c8a9348e0fdae\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
       }
+    },
+    {
+      "name": "compact",
+      "job": 164416263577,
+      "run_id": 53095441896,
+      "sum": "ec5d2432e635f4fbd2f529c4a66351a9136947f9d798b59ec14065dff68c8298",
+      "verdict": {
+        "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H3.R1.H2.R1.H2.R1.H4.R1.H4.R1.H4.lean",
+        "type": "step",
+        "problem": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H3.R1.H2.R1.H2.R1.H4.R1.H4.R1.H4",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H2_R3_H3_R1_H2_R1_H2_R1_H4_R1_H4_R1",
+        "errors": [],
+        "target": "OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H2_R3_H3_R1_H2_R1_H2_R1_H4_R1_H4_R1.H4",
+        "prerequisite": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H3.R1.H2.R1.H2.R1.H4.R1.H4.R1.lean",
+        "needsReduction": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H3.R1.H2.R1.H2.R1.H4.R1.H4.R1",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMASubmission_2916.lean:9:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_2916.lean:301:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_2916.lean:434:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_2916.lean:617:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_2916.lean:824:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_2916.lean:919:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_2916.lean:1075:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_2916.lean:1233:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_2916.lean:1600:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_2916.lean:1821:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_2916.lean:1942:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_2916.lean:2151:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMA guard: ok\nOMA_AUDIT_3356174ae8ec93aeb89e5bdc49920b72\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    },
+    {
+      "name": "compact",
+      "job": 164416263320,
+      "run_id": 53095441896,
+      "sum": "c9ca2cb51202ad1dc02b43214957574a459fafca4ecdbc03d6fff826f3a6d6c3",
+      "verdict": {
+        "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H3.R1.H2.R1.H2.R1.H4.R1.H4.R1.H3.lean",
+        "type": "step",
+        "problem": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H3.R1.H2.R1.H2.R1.H4.R1.H4.R1.H3",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H2_R3_H3_R1_H2_R1_H2_R1_H4_R1_H4_R1",
+        "errors": [],
+        "target": "OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H2_R3_H3_R1_H2_R1_H2_R1_H4_R1_H4_R1.H3",
+        "prerequisite": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H3.R1.H2.R1.H2.R1.H4.R1.H4.R1.lean",
+        "needsReduction": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H3.R1.H2.R1.H2.R1.H4.R1.H4.R1",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMASubmission_3629.lean:9:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_3629.lean:301:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_3629.lean:434:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_3629.lean:617:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_3629.lean:824:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_3629.lean:919:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_3629.lean:1075:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_3629.lean:1233:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_3629.lean:1600:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_3629.lean:1821:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_3629.lean:1942:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_3629.lean:2151:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMA guard: ok\nOMA_AUDIT_02f580a34d25a07ad2681b205289db4e\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
     }
   ],
   "graph": {
@@ -957,12 +1003,6 @@
         "(13,153)",
         "(13,258)"
       ],
-      "H3.R1.H2.R1.H2.R1.H4.R1.H4.R1.H3": [
-        "(11,441)"
-      ],
-      "H3.R1.H2.R1.H2.R1.H4.R1.H4.R1.H4": [
-        "(13,781)"
-      ],
       "H4.R1.H1.R1.H1": [
         "(20,20)",
         "(14,21)"
@@ -998,6 +1038,10 @@
       "H3.R1.H2.R1.H2.R1.H1",
       "H3.R1.H2.R1.H2.R1.H2",
       "H3.R1.H2.R1.H2.R1.H3",
+      "H3.R1.H2.R1.H2.R1.H4.R1.H4",
+      "H3.R1.H2.R1.H2.R1.H4",
+      "H3.R1.H2.R1.H2",
+      "H3.R1.H2",
       "H4.R1.H2"
     ]
   }
