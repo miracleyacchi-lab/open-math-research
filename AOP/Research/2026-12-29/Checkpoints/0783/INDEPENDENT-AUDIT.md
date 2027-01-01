@@ -1,0 +1,37 @@
+# Independent mathematical audit: actual arbitrary-extra-word Gale transfer
+
+Reviewed 2027-01-01 04:14 UTC. Fixed source SHA-256 e45cd053468c7a5ed0f4a9b8987d7c10c6b53e9c83c8eb3b45110fef01fdce1d. Dependency: CP0773 physical chart and private-circuit arbitrary-Hom theorem, §§2–6, commit ef41a90c55700ace315b36f8c8267b0fd1d5aeae.
+
+**Verdict:** PASS under its precise local gate (G), true adjusted core channel interval and stated wordwise sign restrictions for expected full rank. No cross-word mixed-sign repair, unrestricted AOP or Lean closure.
+
+## Genuine physical words, neighbors and Gale dimensions
+
+Because the extra-coordinate labels are actual coordinate words, the base AB×extra ambient decomposes literally into AB words. True AB radials in each word are generically independent; r_w<aB via 0<v<B. Full base tangent derivatives in A/B stay at the own word, while a derivative of one original extra factor supplies the same AB radial in each Hamming-neighbor word and no distant word. Hence the own, neighboring and distant normal components are respectively d_w-dimensional owner normal, pure-radial-evaluation hyperplane in Q_w (dim q−1), and Q_w (dim q). Neighbor evaluation is generically nonzero on Q_w because the neighbor AB labels vary independently and pure products span AB.
+
+With G of full column rank and no coordinate vector in its image, C=ℂ^r/im G gives actual nonzero last factors z_i spanning C. The true full conormal is exactly maps F:C→Q satisfying F(z_i)∈N_i, equivalently tuples of true normals annihilating the G column relations. Restriction to one word gives target (r−c) q and domain r_w d+I(q−1)+o q. Their difference is q(c−r_w)+r_w d−I = aBc−r_w(a+B+c−2)−I, using q−d=a+B−2. Summing I_w=H r gives the actual full ambient minus r times full tangent dimension. Thus the exact direct-word conormal sum gives expected global rank only under common signs, as claimed.
+
+## Perfect packet, scalar transfer and simultaneous geometry
+
+For q neighbor owners, their actual pure-product-evaluation functionals on Q_w are independent on a nonempty open: restriction of all pure products spans the full dual Q_w*, and the q labels are independent. The q normals are hyperplanes with intersection zero. Assign q−1 private row channels with rank q−1 and a one-dimensional relation all of whose coordinates are nonzero. The kernel of the weighted map consists precisely of all u_i equal to relation coefficient times a common u, with u in every hyperplane, hence zero. Equal dimensions q(q−1) prove exact perfect packet. Each distant full Q independently occupies one channel; remainder neighbors individually occupy channels with scalar cokernel. The count of remaining core channels is exactly r_w−c+b_w for b_w=floor(I_w/q). It is nonnegative by the explicit h_w≥2 assumption, and the mixed interval ensures both surplus and deficit core groups exist. Local CP0773 gates are adopted literally, including the optional packed saturated owner placement (G).
+
+For the new scalar Hom edge, use CP0773's true surplus chart with an available auxiliary n-owner deficit group. Each of k independent normalized surplus circuit modes has at least one private owner whose singleton normal contribution in that circuit is nonzero and whose contribution vanishes in all other circuit modes. A true AB radial alpha⊗beta with beta supported on the actual singleton coordinate directions and nonzero on all used coordinates, and alpha outside finitely many actual nonzero normal-line annihilators, has nonzero evaluation on every chosen private contribution. Ordinary λ coordinates (rescaled for pole limits) do not enter this evaluation since beta has no ordinary support. Thus the private λ variables produce k independent scalar controls on the genuine source kernel.
+
+For exact simultaneous specialization, this scalar-control rank-open should be formed on the leftover-only normalized kernel and prescribed private circuit bases before intersecting the individual saturated determinant opens, exactly as CP0773 §5. The auxiliary group and scalar edge use the same D-product, with the independent neighbor label appended; the nonzero scalar diagonal minor at the prescribed leftover kernels proves nonemptiness, and the saturated opens guarantee the subsequently identified genuine full source kernel. No simultaneous satisfaction of saturated requirements at a prior singular prescribed D point is assumed. Actual nonzero pivot bases yield continuity of the minor at finite tilt. This spells out why the extra scalar edge uses one genuine factorable evaluation, rather than hypothetical independent per-owner normal evaluations.
+
+For each word, pair Hom onto maps for core deficits and scalar neighbor deficits have separate source/target Gale controls. Imperfect diagonal blocks and full packet/distant blocks yield an exact block-triangular weighted map. Choosing the induced kernel-to-cokernel transfer of maximal rank attains min(domain,target) in that word. Different words may use different SPECIALIZED G matrices to witness nonempty opens, but the rank-opens are on one irreducible full actual AB-label×G product (with dimension/pivot conditions). They intersect generically. Also intersect the nonempty fullspark Vandermonde G open ensuring every one-row deletion has rank r−c (r−c<r since c≥1). Thus the eventual result uses one actual common G and one set of physical C labels, regardless of whether any single earlier specialized packet G had a coordinate-image issue.
+
+## Critical arithmetic and unit upper-arm completion
+
+Example A: (5,19,73,2,2,2,2), P=16,H=4, r_w=70, q=25,d=3,I=280,b_w=11,R=5,h_w=8,s=6; G_w=5. Full r=1120, D=99, ambient=110960, gap=80. Thus lower critical only.
+
+Example B: (5,25,91,3), P=3,H=2, r_w=94, q=31,d=3,I=188,b_w=6,R=2,h_w=9,s=4; G_w=1. Full r=282, D=121, ambient=34125, gap=3. This is the lower and yields precisely three independent one-dimensional word conormal pieces on the actual ABC core. Choose one true pure ABC tensor with nonzero evaluation on each of the three nonzero covectors (each condition is nonempty because pure ABC spans). A single extra-factor arm in the actual last 3-dimensional extra factor contributes this tensor separately to each word, killing all three remaining conormal dimensions. Hence true upper adjacent r=283 and, by deletion/addition, all ranks of Example B. The same argument works only under the stated one actual extra factor and unit word-gap assumption; it does not transport to multiple extra coordinates automatically.
+
+## Independent literal replay
+
+Extracted the exact embedded source from the fixed manuscript. SHA-256:
+e7b14caba38db61df09908b8e61ae519a92ed9e94059a3af5a9e859f50e6d664.
+Executed independently with Python+NumPy exact GF1009 integer elimination, exit 0. Output:
+PASS 5 19 73 (2, 2, 2, 2) seed 202701014 r_word 70 q 25 d 3 pack 11 R 5 h_core 8 s 6 pair-controls 42 transfer 7 reduced (325, 330) rank 325 G_word 5
+PASS 5 25 91 (3,) seed 202701015 r_word 94 q 31 d 3 pack 6 R 2 h_core 9 s 4 pair-controls 28 transfer 7 reduced (341, 342) rank 341 G_word 1
+
+These are word-local exact modular witness ranks, not a numerically constructed global full-format tensor. The common physical witness follows from the proved finite open intersection. The unrestricted cross-word transfer and other explicit gates remain mathematical residuals. No source or official repository modified by this auditor.
