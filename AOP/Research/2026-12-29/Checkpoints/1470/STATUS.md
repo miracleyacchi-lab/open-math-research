@@ -1,0 +1,3 @@
+ACTUAL further long min4 first band B<=A<=3B,5A−B<=C<=13A/2−B genuine shifted local/all-phase OLD8192 adaptive marks, both tiny room radius B/128 verified, so all phases and all ordinary ranks for B>=2^57. Exact union earlier CP1469 A<=C<=5A−B (B>=2^32) gives every A<=C<=13A/2−B at conservative B>=2^57. 
+ACTUAL further local and signed/OLD8192 interior/adaptive phase capacities through C<=9A−B, B>=10000,B<=A<=3B, true small star donor and old physical packet guards; no tiny structural claim transferred yet. Independent PASS of these exact two capacity sources.
+CANDIDATE ONLY further-long tiny kappa three actual donors and delta three actual recipients + mandatory rounding source, peer pending. No all-room latter threshold yet. Universal AOP OPEN, H3/Lean frozen.
