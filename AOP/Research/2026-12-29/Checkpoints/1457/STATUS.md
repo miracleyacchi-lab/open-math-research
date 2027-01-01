@@ -1,0 +1,2 @@
+Actual independent root+peer accepted aspect-four arithmetic clarification already CP1456; this saves the equivalent original author's immutable erratum, source f4c903d6... original not overwritten.
+CANDIDATE ONLY exact snapshots of long-band tiny kappa all t/C parity (actual two source aggregate proposed), odd mixed two-binary multi-axis reserve wedge lemma, and last guarded nearcubic high kappa=2,q=1 upper compact central STAR proof. No new accepted region until independent actual mathematical audit. Universal AOP OPEN, H3/Lean frozen.
