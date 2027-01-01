@@ -1,0 +1,15 @@
+# Exact min5 and min6 fourfactor sparse-jet consumers via actual homogeneous ordinary lower supplier
+
+Consume previously peer-accepted actual two-cropped threecore sparse jet source SHA4a81617a4e26bf58dc716e7bd1841c4d91ec6f6aee98667cbb5537740cd2348e (audit SHA69ba5eac0ade904392d5af4d29eb99c1581383967f0085b2d01dafb4a71b18dd) and actual homogeneous threefactor cycle source da7acd2d85d84901f28bc0f3ff650f156e2f9d2e345ad3a49ac9f1ad0f94342e. No new local geometry, BC or inherited PAPER ceiling. Replace conservative m≥ceil(3G/2) by exact true low-residue donor κ=G−e≤m; sparse graph lemma needs actual cropped m ordinary independent, full m+1 (s=1) ordinary independent, R,Q, literal free/fresh/radial capacities. Full h=e≤G−2, no truncated high-residue targets.
+
+## Family I: (5,b,b,b), b=3j+2, j≥7
+
+Physical core (5,b,b), d=b. G=6j+6,S=9j+8,P=5b²; m=5j+2, p=P−mS=2j+4 exactly. True r*=mb+b p/S, hence either critical n=mb+B, B=floor/ceil(b p/S). For j≥7, 1<b p/S<j by direct cross multiplication: j S−b p=3j²−8j−8>0, and b p>S. Thus 1≤B≤j<b; genuine e=p−B≥j+4=G−m and e≤p≤G/2 (j≥1), e>0. Both true criticals (or perfect) have H=P−n=mG+e with literal same m and mixed B, low e all s=1 donors, κ=G−e≤m. Therefore m+s−1=m covers actual kernel label budget. q targets genuine, both sign h=e full.
+
+Cropped actual core (5,b−1,b−1) has ordinary lower independence at 2(b−1) by actual homogeneous last-slot cycle with slot population2, 2·2≤5 and b−1≥6, projected expected raw 2(b−1)[2(b−1)+3]≤5(b−1)^2. Thus m=5j+2≤2(b−1)=6j+2 independent by deletion. Full core analogous 2b independence, m+1=5j+3≤2b=6j+4. This is exact ordinary lower rank provider, not matrix tangents independent before cross repair.
+
+Q sparse directions A=4,B0=C0=b−1=3j+1: (A−1)(B0−1)=9j≥3j+4=A+B0−1, AC≥C, (A−1)(C−1)≥C−1, AB≥A+B. R projection capacity r=m−1=5j+1 plus2A+3B0=9j+11 gives14j+12≤5B0=15j+5 for j≥7; same C. Physical preservation donor radial stronger capacity m(G+2)+2G+s−1=m(G+2)+2G=30j²+64j+28≤P=45j²+60j+20 (slack15j²−4j−8>0); fresh m(G+2)+G+1+s≤same since G≥2. Free labels n−2m−s≥m(b−2)≥m≥κ as B≥1. All actual sparse graph proof capacities exact. Thus both literal critical ranks expected, every ordinary rank. True unbounded minimum5 fourfactor family, no all min5 statement.
+
+## Family II: (6,b,b,b+3), b≥16
+
+Physical core (6,b,b), d=b+3,G=2b+3,S=3b+6,P=6b²; m=2b−4, P−mS=24. True r*=md+24d/S=md+8+8/(b+2), strictly between md+8 and md+9. Hence B0=8,B1=9, literal e0=16,e1=15, both positive low e≤G/2 and B<d. κ_upper=G−15=2b−12≤m and κ_lower smaller. True homogeneous ordinary lower at 2(b−1) for actual cropped (6,b−1,b−1) and 2b full core holds by slot2 and exact raw inequalities (b−1≥4), so cropped m≤2(b−1), full m+1≤2b valid by deletion. Q A=5,B0=C0=b−1 immediate at b≥16. R sum r+2A+3B0=5b+2≤6(b−1) since b≥8. Stronger radial count m(G+2)+2G=4b²+6b−14≤6b², fresh weaker. Free labels n−2m−1≥m(d−2)≥m≥κ. Full h=e true sparse graph applies both criticals, every ordinary rank. No claim novelty relative other accepted proofs, global AOP or Lean/H3.
