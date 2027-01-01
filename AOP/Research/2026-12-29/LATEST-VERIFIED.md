@@ -1,8 +1,8 @@
-# Latest verified AOP continuation (2027-01-01 17:52 JST)
+# Latest verified AOP continuation (2027-01-01 18:14 JST)
 
 The universal AOP conjecture remains unproved. This is mathematical research, not Lean certification or official submission. Rectangular H3 is frozen/read-only. Do not roll back existing accepted commits or count a conditional rank lower bound as universal proof.
 
-**Most recent verified checkpoint CP0990:** immutable commit `a4b72922bbe2bf3bca34e8694c7ed28c64e83cc6`, [manifest](Checkpoints/0990/ARCHIVE.txt). All source objects remain under `Checkpoints/` with individual ARCHIVE.txt, SHA256 and exact Git/Library retrieval. No earlier files removed. This pointer is a recovery aid, not a new result.
+**Most recent verified checkpoint CP1004:** immutable commit `f29d6c592a639dd63093393ec5a988f2e3633b5c`, [manifest](Checkpoints/1004/ARCHIVE.txt). All source objects remain under `Checkpoints/` with individual ARCHIVE.txt, SHA256 and exact Git/Library retrieval. No earlier files removed. This pointer is a recovery aid, not a new result.
 
 **Current residual ledger:** [CP0952 independent V10 delta](Checkpoints/0952/RESIDUAL-DELTA.md) at `e92df570dd4e819f94c41fd62c403e32b44bd117`; includes CP0915–0947 and verified post-cutoff 0948–0950. Earlier V9 [CP0916 archive](Checkpoints/0916/ARCHIVE.txt), prior checkpoints and legacy README/RESIDUALS preserve the full historical baseline. Do not infer older live index 0554 is current.
 
@@ -40,6 +40,16 @@ All 0956–0970 archive manifests record exact bytes and Library locations. This
 - CP0973 arbitrary-order actual perfect marked family; CP0974, CP0976 full fixed low ell1/2 t,κ>=1 both signs under strict primebox conditions; CP0975 Caux true marked pole/Hall; no arbitrary ordinary claim.
 - CP0972 weighted flow/overshoot typed dispatcher, CP0980 common filtered flags conditional, CP0981 exact old-perfect restricted last-axis obstruction not tensor defect, CP0984 low-row inner exact addendum. 
 All originals and independent evidence in exact manifests. Keep source/actual evidence/conditional distinctions. Pending work beyond newest verified checkpoint includes variable-width ell3 finite checker (math audit required), multi-h general floor, and additional near-perfect phases beyond a; not accepted by this index.
+
+### Verified delta CP0991–1004
+- [CP0991](Checkpoints/0991/GEOMETRY-PROOF.md), `488c31e09490b0898c062fdf4a355009eefb0ec6`: actual finite prescribed ell3 variable-width giant fourfactor (319509554,3901940,4645920,452412), true upper r=7976675389740034687 and one actual point deletion lower. V1/V2 exact integer raw logs and independent mathematical proof; CP0993 second independent audit. Do not parse raw integers as binary64 or infer rank from software predicates alone.
+- [CP0992](Checkpoints/0992/PROOF.md), `b50bf0a54c7084f976e0991e1a73427ed318b430`: actual multi-new ordinary lower for every even minimum with explicit sufficiently large B=4N and C=A+B−1. CP0997 odd minimum lower [source](Checkpoints/0997/PROOF.md), `51306d5c385189c1d64f7401940992c7b2b88f24`. [CP1001](Checkpoints/1001/UPPER-BASE-PROOF.md) independently proven actual upper all min on B4N, and lone B4N+2 addendum for A>=5. Combined lower+upper exact only where both precise gates (B4N complete); lower B4N+2 remains a separate pending audit.
+- [CP0995](Checkpoints/0995/CRT-PROOF.md): actual nonperfect ordinary direct D/E all ranks CRT family; [CP1002](Checkpoints/1002/PROOF.md) every odd minimum >=5 one explicit balanced nonperfect triple all ranks, not every shape with that minimum.
+- [CP0998](Checkpoints/0998/PROOF.md), `35694a9b833d3f4abbd1a52a5d5b918678778192`: COMPLETE marked (3,4,C) every positive C and all ordinary/full auxiliary counts, true rank & exact defect evaluator, all individual sources separately audited CP0994/0996 etc, independent final dispatcher+archive hash check. No universal AOP claim.
+- CP0999 actual two-aux no-ordinary reduction and C3 conditional forest/Cauchy transfer, not general C3 closure.
+- CP1000 direct exact two-active-pop dispatcher V1/V2 within stated pattern and empty non-surplus; V2 whole-F implementation subsequently pending. CP1004 extends actual direct D/E geometry to active empty surplus under exact caps, triangular leakage, same signed gap; new arithmetic dispatcher pending.
+- CP1003 actual Johnson seven-column wide phases under exact fractional and capacity gates; not all phases or general aspect. New CP1004: `f29d6c592a639dd63093393ec5a988f2e3633b5c`.
+All source, inputs, exact hashes, logs and independent audits located in checkpoint manifests. No unstored local result counted. Latest accepted result is not completion of AOP. 
 
 ### Genuine open obligations
 
