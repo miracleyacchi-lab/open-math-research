@@ -1,0 +1,53 @@
+# Sparse helper incidence and sharper direct matrix bridge capacities
+
+2027-01-01 JST. Immutable addendum to MATRIX-HIGHQ-HELPER-PACKETS.md SHA e73628ba20bb6962555e14e2582f229932b70a72b79d52c637a5b41211d79c12 and MATRIX-ARBITRARY-S-BRIDGE-PACKET.md SHA d0c5a2ab927d4905e91451f7572c94e309d1f1f472b3b7b1abf53721989b5f5b. Actual graph masks, exact target labels and pure quotient. Reduces helper count, tile reservations and high group geometry. No new numeric replay, no Lean or all AOP; independent audit requested.
+
+## 1. Sparse real incidence, true helper count
+
+Let group quotient dimension r (in high s=2 proof r=d), extra q-plane, 0<r<q. Local packet consists of Kp groups, L extras, q=kr+u,0<=u<r. Use same private/shared group allocations of prior helper proof: k private groups each if needed, h shared groups for remaining r directions per group. If no shared dirs (u=0 or all allocation private), direct independent single-extra tests, no helpers. Otherwise concatenate h shared group's r-coordinate lists in fixed order, total h r. In columnfull case assign exactly u consecutive coordinates per extra (L chunks), leaving unused only last tail if ceil chosen; in rowfull case assign ALL h r coordinates by consecutive chunks of length<=u, using ≤L extras and possibly empty remaining chunks. Each nonempty chunk length<=u<r, so meets at most TWO shared groups, and if two they are adjacent in list. Define actual literal Gale incidence of extra e on a shared group j as 1 only if its assigned chunk touches j, otherwise 0. On private groups keep same exclusive coefficient1. 
+For each touched group only (NOT every shared group), add genuine helper radial (x_dir+u_e)⊗y_dir for each of its r directions not assigned to e (if general s, dir=x_s⊗bridge col; if high s=2, X/Y/Z coords actual first vector). Then every unassigned direction of a touched group killed on true N_e by literal helper; all other groups already coefficient0. Private/test rank proof unchanged; group-specific compound diagonal output on assigned coordinates. This is actual incidence, not a sparse scalar rank guess.
+Let M total assigned shared coordinates, L_a active nonempty chunks, I incidences extra↔shared group. Each chunk one piece plus at most each shared-group boundary crossed, and partition into consecutive disjoint chunks (cover initial M prefix) crosses any boundary at most1. Thus I<=L_a+h−1, when h>=1. Helpers exactly r I−M. If columnfull h=ceil(M/r), then r(h−1)<M and helper count <r L_a. If rowfull M=r h, then ≤r L_a−r. Hence always ≤r L (0 if no shared). This reduces previous L h r to L r. 
+Local perfect packet k*=q/gcd(q,r),l*=r/gcd(q,r), same global gcd allocation covers genuine all-C Gale (or finite local arbitrary Kp<=k*,L<=l*). Number designated radial marks now at most w*k*+l*+r l*, where w true number base+bridge radials per group (d=r for s2, w=s+(s−1)r for arbitrary s>=3). Exact counts, no arithmetic inference of rank without proof below.
+
+## 2. Use SAME shared/ private coordinate tile grid in each actual extra quotient
+
+In any selected extra e's tangent quotient, reserve L−1 other extras' independent first rows and L−1 other extras' independent second cols, removing own row/col: available A−L,B−L. All shared and private groups placed in separate coordinate tiles in this **one** remaining grid. Tile dimensions:
+- high s=2, group 2×d=r columns, d radials (2 base + d−2 bridges), d directions complement;
+- s>=3, s×(s+r) tile, s+(s−1)r radials and r true dirs (base diagonal plus differences, chosen shared direction each bridge column) independent within tile.
+Let p number of col blocks, m number of row bands in this grid. If there are h>=2 shared groups, require p>=2. Assign shared group tiles using row-major block order, successive shared groups in different col blocks (including wrap p−1→0). Place all private tiles in remaining slots. Overall capacity p m>=Kp suffices. 
+Each actual extra mark itself is at its own independent reserved first row and second col; all extra radials except e independent of tiles/each other. For any helper of another extra f≠e, its projected component reserved row u_f⊗test col is unique because an individual f touches at most two adjacent shared groups (each at different col block), and within a group all r direction reps have distinct second columns. Thus no two helper labels targeted to f share reserved projected row-col cell. All unwanted helpers targeted to e project to their exact unwanted direction within shared tiles, distinct and independent of its assigned dirs/radial group labels. Remaining radials plus private+assigned tests independent exactly as prior proof; add unused true pure radials generically to fill quotient retaining tests. 
+This is a nonempty rank-open for each selected extra on SAME restricted helper formula diagram; finite intersection. All packet true masked eval determinants nonzero, release helpers only retaining actual group bridge dirs, intersect exact group quotient-basis open on bridge-only diagram, then lift to unrestricted actual marked tuple. No scope change in physical proof other than reduced mask/coordinate tile allocation. Actual scalar incidence is same one literal row from that extra on every touched group, not arbitrary directions. 
+Consequently conservative uniform evaluation capacity now
+- s2: floor((A−l*)/2)·floor((B−l*)/r)≥k*, and at least2 col blocks if potentially h>=2 (safe require floor((B−l*)/r)>=2).
+- s>=3: floor((A−l*)/s)·floor((B−l*)/(s+r))≥k*, with analogous >=2 col blocks.
+Retain exact group geometry conditions (next section sharper for s2), n label guard w k* + l* + r l*. Note no global reservation of h·r or h(s+r) columns, nor extra shared rows. All group tiles share finite row/col blocks with no helper reserved-coordinate conflict by adjacency ordering. 
+
+## 3. Sharper actual group-basis witness for s2 (independent group-wise specialization)
+
+For high s2 pair model, q=G−d, r=d≥2, each chosen group radials two original plus d−2 bridges as actual pure labels on its 2×d tile; D reps literal as prior. To prove exact actual d basis on SAME bridge-only parameter diagram (helpers unconstrained at this stage) we may specialize each desired group separately. In chosen group use coordinate rows1,2 and base columns1,2, other d−2 bridge columns. Place ALL other designated groups in disjoint genuine 2×d coordinate tiles of submatrix of outside rows (excluding1,2) and outside columns (excluding only BASE columns1,2). This is possible if
+   floor((A−2)/2) floor((B−2)/d) >= g−1.
+These other groups retain their own real bridge radial expressions and d independent core radials per tile. They project unchanged and independently into quotient by chosen pair T_i+T_j (outside rows/bases cols). Own group d radial labels vanish there, and all selected directions independent modulo special radials in ambient (own row band, other groups outside rows). Similarly quotient by either individual tangent leaves own group's other d−1 radials independent and other groups projected unchanged. Group dimensions exact after adding remaining freely generic pure radials to extend rank in actual quotient by T_i+T_j (dim P−2G=n−d, exact fit), T_i, and keep D reps independent mod S, as before. Helpers/extras free at this rank witness; bridge labels for ALL prescribed groups retained. Thus each group's desired actual rank and common-direction basis a nonempty open on SAME bridge-only diagram; finite intersection. No need simultaneous 3-row×(d+2)-col tile pattern for all groups. 
+This relaxes old group-geometry capacity. For general s>=3 use existing symbolic inner-square/strip-chain group-wise proof, capacity floor((A−s)/s)floor((B−s)/(s+r))≥k*−1, unchanged. Entire arbitrary-s or s2 theorem now valid replacing only those finite guards as stated; all previous exact Gothic common-open/actual companion source arguments retained. No new computation.
+
+## 4. Explicit stronger consecutive high-q all-rank corridor
+
+For sorted a=A,b=B,b>=a>=80, take any integer 2<=d<=D=floor(a/8), q=G−d≥d+1, n=ab−2G+d, H=2q+d. Every new sparse high s2 guard holds (even ignoring gcd):
+- k*=q/gcd(q,d)≤q≤a+b≤2b, l*≤d. 
+- group capacity floor((a−2)/2) floor((b−2)/d) ≥ (a−3)/2 · (b−d−1)/d. Since a≥80, a−3≥77a/80, b−d−1≥(1−1/8−1/80)b=69b/80; d≤a/8 ⇒ product≥(5313/1600)b>2b.
+- eval capacity ≥ floor((a−d)/2) floor((b−d)/d) ≥ (a−d−1)/2 · (b−2d+1)/d ≥ (69a/80)/2 · (3b/4)/d ≥(207/80)b>2b. Actual col blocks floor((b−d)/d)≥7, so adjacency.
+- n≥ab−4b≥19ab/20. Required d k*+l*+d l*≤d(a+b)+d+d²≤ab/4+ab/640+ab/64<19ab/20. 
+All integer inequalities exact; no square-root constraint. Thus EVERY consecutive n_d=ab−2G+d, 2≤d≤floor(a/8), actual fixed-count rank expected every C, and all ordinary ranks expected on
+   ceil((ab−2G+2)G/(2G−2)) ≤ c ≤ floor((ab−2G+D)G/(2G−D)).
+Both literal critical ranks in that interval from consecutive proved counts, no external PAPER ceiling. Its length grows proportionally ab for comparable A,B (indeed D proportional a, G proportional a+b), stronger than previous sqrt a-sized index band. This is still not all balanced aspects.
+ 
+## 5. New middle bands for arbitrary s>=3
+
+Sorted b>=a>=80. For each integer q>=3, H=G+q=s q+r with s>=3, 0<r<q, suppose s<=a/20 and r<=a/8. (Divisible r=0 already direct everywhere StrongQFrame exists.) Then actual general s sparse capacities pass, even using k*=q,l*=r:
+q=(G−r)/(s−1)≤2b/(s−1), s+r≤7a/40. 
+- group capacity floor((a−s)/s)floor((b−s)/(s+r)) ≥ ((a−2s)/s)((b−2s−r)/(s+r)) ≥0.9a/s *0.775b/(s+r)≥(279/70)b/s>3b/s≥q.
+- eval capacity floor((a−r)/s)floor((b−r)/(s+r)) ≥ ((a−r−s)/s)((b−2r−s)/(s+r)) ≥0.825a/s *0.7b/(s+r)≥(33/10)b/s>3b/s≥q; actual column blocks≥4, adjacency.
+- required [s+(s−1)r] k*+l*+r l* ≤[s+(s−1)r] q+r+r² ≤2br+3b+r+r² ≤ab/4+3ab/80+ab/640+ab/64<ab−3b≤n (since s≥3=> q≤G/2, H<=1.5G≤3b).
+All decimals above exact terminating rationals. Also A≥s, B≥s+r; inner s≥3 q2 square anchor actual; q≤G−2 since s≥3. 
+Thus every such literal q count n_q=ab−G−q has exact marked rank every C. This yields whole ordinary all-rank bands wherever two consecutive literal critical q values lie in these covered intervals (explicit test q=(σ−r_literal), s,r independently). For fixed s, allowed q near G/(s−1) with 0≤G−(s−1)q≤floor(a/8), along with floor(H/q)=s, contain consecutive q values; these are broad middle windows, not universal all remainders. When q is not covered, exact guards and other actual proofs may still apply. All symbolic finite scopes, no format enumeration. 
+Independent audit requested especially helper adjacency same-target rank, exact group-specific outside tiling, and arithmetic capacities. Sources broader literal guard additive only; prior immutable proofs preserved. 
+
