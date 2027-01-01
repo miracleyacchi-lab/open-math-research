@@ -1,0 +1,13 @@
+
+# Independent cross-audit and status
+
+The proof in PROOF.md, SHA256 748442085a15e7dde7840a18297262bc9602a56d142b6ed4c068f937333cde32, was reviewed in full by the separate mixed-repair research lane and accepted as mathematical proof (not Lean). This file records the subsequent acceptance rather than modifying the audited candidate source.
+
+The independent reviewer explicitly checked Sections 2–7: irreducibility of the rank-two bilinear f constraints including nonempty all-reserved-nonzero opens; modified endpoint own matching and auxiliary tile capacities; the C0 support hyperplane's literal pure basis, actual assigned endpoint quotients, and the k−1 named donor ordinary-owner independent evaluations; protected reserved column cell functionals and their compatibility with auxiliary/other-simple/neutral points, followed by perturbation coefficient forcing; the derivative calculation in actual moving S, including the base special's entire tangent annihilated by F, regular kernel coefficients whose derivative terms consequently vanish, fixed endpoint F as two true cokernel functionals, off-block C′ derivative zeros, and the leading block determinant; the transfer of each local Hom-span rank open to the full untyped labelled-core parameter space, finite intersection across receivers, and independent actual per-owner label coefficients.
+
+A potential pitfall about coincident AB coordinates in the separate C0 coordinate witness was checked: such coincidences are not asserted as constraints of the successful tuple; this witness proves only its C0 rank-open on the common typed parameter space. The separate C′ rank-open constraints intersect that nonempty C0 open, so the final proof does not use duplicates incompatible with full rank. The decisive rank-two scalar functional avoids requiring the source special AB to lie in the receiver's ordinary AB span, which would have swallowed its actual radial fiber in S and invalidated independent ordinary tangent directions.
+
+Verdict: PASS as a paper-level characteristic-zero proof for the stated specific uniform family
+    vector dimensions (3k-1,3k-1,6k+1,6k+1), k>=50,
+of full floor-critical actual tangent rank by multi-owner transfer. The ambient-minus-critical-affine-rank gap is one, so adding one pure tensor outside the proper hyperplane gives ceil-critical spanning, and subsets/supersets give expected rank for every ordinary r. The earlier k=2,3 all-rank witnesses are separate, and k=4..49 is not covered by this threshold. The known k=1 example is not contradicted. Arbitrary AOP remains unresolved and this is not Lean/kernel or official submission.
+
