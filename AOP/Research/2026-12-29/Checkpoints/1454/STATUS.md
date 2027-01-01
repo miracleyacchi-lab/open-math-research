@@ -1,0 +1,1 @@
+Actual all variable minimum fourfactor 4<=k<=B, B>=10000, B<=A<=2B, 1.5(A+B)<=C<=2(A+B), all ranks, independent PASS. Combined with actual CP1422 (k>=5 lower) and CP1452 (k=4 lower), every 4<=k<=B, B<=A<=2B, A<=C<=2(A+B), B>=10000. Exact union only, no arbitrary aspect or full AOP. H3/Lean frozen.
