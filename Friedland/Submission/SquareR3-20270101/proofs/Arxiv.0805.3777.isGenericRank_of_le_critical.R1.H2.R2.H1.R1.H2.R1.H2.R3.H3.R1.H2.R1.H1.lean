@@ -145,7 +145,7 @@ theorem w_pair (w y z : ℕ) (hz : z<base w) :
     Nat.mod_eq_of_lt hz,Nat.add_mul_div_right _ _ (Nat.two_pow_pos _),Nat.div_eq_of_lt hz,zero_add]
   exact ⟨rfl,rfl⟩
 
-theorem w_line (w m i : ℕ) (hw : 0<w) (hi : i<m) : word w (line w m) i=1 := by
+theorem w_line (w m i : ℕ) (hw : 0<w) (hi : i < m) : word w (line w m) i=1 := by
   induction m generalizing i with
   | zero => omega
   | succ m ih =>
@@ -156,8 +156,8 @@ theorem w_line (w m i : ℕ) (hw : 0<w) (hi : i<m) : word w (line w m) i=1 := by
       rw [w_step,(w_pair _ _ _ (w_one w hw)).2]
       exact ih i (by omega)
 
-theorem w_mul (w a x m : ℕ) (h : ∀ i,i<m → word w x i*a<base w)
-    (i : ℕ) (hi : i<m) : word w (x*a) i=word w x i*a := by
+theorem w_mul (w a x m : ℕ) (h : ∀ i,i < m → word w x i*a<base w)
+    (i : ℕ) (hi : i < m) : word w (x*a) i=word w x i*a := by
   induction i generalizing m x with
   | zero =>
     rw [w_zero,w_zero,← Nat.mod_mul_mod]
@@ -174,7 +174,7 @@ theorem w_mul (w a x m : ℕ) (h : ∀ i,i<m → word w x i*a<base w)
     rw [← w_step]
     exact h _ (by omega)
 
-theorem w_mask (w x m i j : ℕ) (hw : 0<w) (hi : i<m) (hj : j<w) :
+theorem w_mask (w x m i j : ℕ) (hw : 0<w) (hi : i < m) (hj : j<w) :
     word w ((x >>> j) &&& line w m) i =
     if (word w x i).testBit j then 1 else 0 := by
   rw [w_and,w_line _ _ _ hw hi,Nat.and_one_is_mod,w_bit _ _ _ _ hj]
@@ -183,7 +183,7 @@ theorem w_mask (w x m i j : ℕ) (hw : 0<w) (hi : i<m) (hj : j<w) :
   simp only [← eq,Nat.testBit_zero,decide_eq_true_eq]
   split <;> omega
 
-theorem w_clean (w x m i j : ℕ) (hw : 0<w) (hi : i<m) (hj : j<w) :
+theorem w_clean (w x m i j : ℕ) (hw : 0<w) (hi : i < m) (hj : j<w) :
     word w (clean w (line w m) x j) i =
       if (word w x i).testBit j then word w x i ^^^ word w x 0 else word w x i := by
   unfold clean
@@ -281,7 +281,7 @@ theorem solve_pivot (v : Fin w → F) (used r : ℕ) (hr : Ok v used r) (j : ℕ
   · exact other i h hi
 
 theorem sweep_sound (v : Fin w → F) (hw : 0<w) (M m x ops used : ℕ) (hm : m ≤ M)
-    (hx : ∀ i,i<m → Ok v used (word w x i))
+    (hx : ∀ i,i < m → Ok v used (word w x i))
     (hc : sweep w (line w M) m x ops used=true) :
     ∀ k : Fin w,used.testBit k.val=false → v k=0 := by
   induction m generalizing x ops used with
@@ -339,7 +339,7 @@ theorem spread_bound (w m x y : ℕ) (hy : y<base w) :
     unfold base at *
     omega
 
-theorem spread_digit (w m x y i : ℕ) (hy : y<base w) (hi : i<m) :
+theorem spread_digit (w m x y i : ℕ) (hy : y<base w) (hi : i < m) :
     word w (spread w m x*y) i=if x.testBit i then y else 0 := by
   induction m generalizing i x with
   | zero => omega
@@ -356,7 +356,7 @@ theorem spread_digit (w m x y i : ℕ) (hy : y<base w) (hi : i<m) :
       rw [w_step,(w_pair _ _ _ (lo w x y hy)).2,ih _ _ (by omega),
         Nat.testBit_shiftRight,add_comm 1]
 
-theorem spread_bit (w m x y i j : ℕ) (hy : y<base w) (hi : i<m) (hj : j<w) :
+theorem spread_bit (w m x y i j : ℕ) (hy : y<base w) (hi : i < m) (hj : j<w) :
     (spread w m x*y).testBit (j+w*i)=(x.testBit i && y.testBit j) := by
   rw [add_comm j,← w_bit _ _ _ _ hj,spread_digit _ _ _ _ _ hy hi]
   cases x.testBit i <;> simp
@@ -388,7 +388,7 @@ theorem row_lt (a b c : ℕ) (P : Array Point) (i : ℕ) : row a b c P i<base (a
   · split <;> exact product_bound ..
 
 theorem row_at (w : ℕ) (f : ℕ → ℕ) (hf : ∀ i,f i<base w)
-    (m s i : ℕ) (hi : i<m) : word w (catRows w f m s) i=f (s+i) := by
+    (m s i : ℕ) (hi : i < m) : word w (catRows w f m s) i=f (s+i) := by
   induction m generalizing s i with
   | zero => omega
   | succ m ih =>

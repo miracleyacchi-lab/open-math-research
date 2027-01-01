@@ -38,3 +38,5 @@ jobs:
           sed -n '/^namespace Friedland.Binary.Ex/,$p' "$p" | sed '/^theorem OMA.solution/,$d' > Witnesses.tmp
           { echo 'import Base13'; cat Witnesses.tmp; } > Witnesses.lean
           lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean -DautoImplicit=false Witnesses.lean'
+
+# Disambiguate nine natural inequalities from Mathlib notation
