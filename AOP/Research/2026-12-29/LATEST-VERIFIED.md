@@ -1,8 +1,8 @@
-# Latest verified AOP continuation (2027-01-01 19:01 JST)
+# Latest verified AOP continuation (2027-01-01 19:17 JST)
 
 The universal AOP conjecture remains unproved. This is mathematical research, not Lean certification or official submission. Rectangular H3 is frozen/read-only. Do not roll back existing accepted commits or count a conditional rank lower bound as universal proof.
 
-**Most recent verified checkpoint CP1044:** immutable commit `1dda21f437ef6d80f20cdd33d136c37cc31ba6ce`, [manifest](Checkpoints/1044/ARCHIVE.txt). All source objects remain under `Checkpoints/` with individual ARCHIVE.txt, SHA256 and exact Git/Library retrieval. No earlier files removed. This pointer is a recovery aid, not a new result.
+**Most recent verified checkpoint CP1061:** immutable commit `a495ba6dd22a97fc2ea71d41cef1ef2ab5a34f97`, [manifest](Checkpoints/1061/ARCHIVE.txt). All source objects remain under `Checkpoints/` with individual ARCHIVE.txt, SHA256 and exact Git/Library retrieval. No earlier files removed. This pointer is a recovery aid, not a new result.
 
 **Current residual ledger:** [CP0952 independent V10 delta](Checkpoints/0952/RESIDUAL-DELTA.md) at `e92df570dd4e819f94c41fd62c403e32b44bd117`; includes CP0915–0947 and verified post-cutoff 0948–0950. Earlier V9 [CP0916 archive](Checkpoints/0916/ARCHIVE.txt), prior checkpoints and legacy README/RESIDUALS preserve the full historical baseline. Do not infer older live index 0554 is current.
 
@@ -91,6 +91,20 @@ All exact sources, archive SHA256, independent evidence, Git and Library retriev
 - CP1043 actual perfect supported binary-block allocation for arbitrary marked counts in paired-strip class, exact affine rank2 lattice IDP, ≤3 slot types, optional unit matrix slot; t-divisible aux leads to actual ordinary inverse. Not nonperfect 3D IDP, not unrestricted marked.
 - [CP1044](Checkpoints/1044/LINEAR-ROOM.md), 1dda21f437ef6d80f20cdd33d136c37cc31ba6ce: stronger actual prime-first arithmetic, n and room grow near u^(1/3−δ); high physical order≥18 both signs actual n,|room| proportional u via exact mixed Burgess character sums and orthogonality. Independently primary theorem conditions/inequality audit, consumes CP1031/1016 uniform capacity CP1042. True scoped infinite families, not all prescribed dimensions or lower-order linear room.
 All originals exact readback and Library copies. Older index statements reflect scope at their historical cutoff; this delta supersedes narrower ones without changing originals. No proof of universal AOP.
+
+### Verified delta CP1045–1061
+- CP1045 immutable V6b all-B A5 wrapper, CP1046 independent exact perfect binary-block implementation arithmetic checks2239, CP1047 conditional true own relative Jacobian/Grassmann dominance with mandatory actual K_O quota correction, CP1048 actual mixed slot support fixed9 ILP, CP1049 local actual private4 pole and spare row lemma (not global odd h).
+- [CP1050](Checkpoints/1050/PROOF.md) explicit polynomial order8 actual all-growth ordinary allrank families, both room signs proportional u, no prime assumption. Root independent physical and arithmetic review.
+- CP1051 immutable V7 strict ambient descent actual inverse rule; fixed ordinary perfect (10,11,12,13,14,15) exact r51480 via 3 actual proof records, not rank sweep.
+- CP1052 exact all binary+unit perfect support allocation including CP0883 defects, each integer hull separately. CP1053 nonperfect paired width2 exact same-sign arithmetic with finite parity categories, no false 3D normality.
+- [CP1054](Checkpoints/1054/PROOF.md) actual fixed strict balanced ordinary perfect (25,33,49) all ranks, true mixed2+3 CP0883/0950 inverse, earlier method obstruction bypassed.
+- CP1055 actual nonperfect single-axis inverse both adjacent under exact local marked rank conditions, explicit every prescribed min≥4 threefactor nonperfect families δ±1,±2.
+- [CP1056](Checkpoints/1056/PROOF.md) true structured even boundary B→B+4 induction, needs actual old-perfect+h repaired seed, not arbitrary rank witness. Consumes CP0992 A10B36 seed, all B≥36 divisible4 C=B+9 both criticals.
+- CP1057 symbolic actual mixed2+3 ordinary inverse C≡1 mod3 and arbitrary-order/min≥2 unit-pure-padding inverse perfect family. CP1060 complementary C≡0,2 residue mixed inverse families. Prior direct method nonoverlap only, no novelty assertion.
+- [CP1058](Checkpoints/1058/PROOF.md), 4625964a52559fead45a52af2dc5cdfbab5f92fb: **explicit polynomial ORDER5** true ordinary allrank families, all physical dims growing, both signs n,room proportional u; independent strict same-degree C0 capacity proof under new slopes and exact arithmetic, no prime assumptions. No arbitrary order4 or all shapes claim.
+- [CP1059](Checkpoints/1059/PROOF.md) arbitrary-order actual t3 binary Hamming-star local family for at least3 core dims≥3; one fixed true 36×36 determinant, symbolic physical extensions, own and aux deletion; CP1033/1055 give actual ordinary allrank roots any prescribed min≥3 order≥4 with explicit D and congruence `δ≡2P mod3,δ≡G mod2, |δ|≤2`; P divisible3/G odd excluded. No full aspect closure.
+- [CP1061](Checkpoints/1061/PROOF.md), a495ba6dd22a97fc2ea71d41cef1ef2ab5a34f97: **major actual odd/odd general lower** A=4h±1≥7, h≥2, odd B≥8h(A+2)+8, C=A+B−1, true floor (AB−1)/2+h. Actual joint t-adic detector, no unsupported old cokernel isomorphism; independent mathematics PASS with [both](Checkpoints/1061/CLARIFICATION.md) [mandatory corrections](Checkpoints/1061/POTENTIAL-PLANE-CLARIFICATION.md). [Integration](Checkpoints/1061/BOUNDARY-INTEGRATION.md) with actual CP1023 upper under automatically satisfied guard. Consequently **ALL parity cases, EVERY fixed A≥5, sufficient B under explicit guards, C=A+B−1 all ordinary ranks**. Exact all B for A5,6,8 only in this latest boundary classification. Remaining finite B outside guards for larger A and other offsets/orders; do not infer universal AOP.
+All latest source archives independent proof audit and Git/Library hash readback. Previous index entries historical and superseded where narrower. Older threshold161 PAPER source chain separately under audit, not counted as newly independently accepted blanket rank. No official submission or Lean work.
 
 ### Genuine open obligations
 
