@@ -8,7 +8,7 @@ set_option maxHeartbeats 6000000
 set_option maxRecDepth 16000
 
 theorem fromRecord (i : Fin 61) (h : compactCheck i) :
-    SquareWidthAnchors.BoundedSquare (Square61.shape i).1 (Square61.shape i).2 :=
+    ResearchVerification.Friedland.SquareWidthAnchors.BoundedSquare (Square61.shape i).1 (Square61.shape i).2 :=
   Square61.at_width i (smaller_seed _ _ _ _ _ _ _ _ _ _ (compact_seed _ _ _ _ _ _ _ _ _ _ h))
 
 -- R3.H3.R1.H1.R1.H4.R1.H4.R1.H4.R1.H1
