@@ -1,0 +1,7 @@
+# CP2228 verified large archive
+Actual complete compressed archive aop-CP2228.tar.xz, 28,098,868 bytes.
+SHA256 97ed2b1efdceb6b9c8b5307f667b0454282c5bc4443770dc6c8fb9972715bf7c
+Library stable ID libfile_fde3_f-ad54a17166a88191986031123728eb54_d793ecd50af08191a0a41d7e23b43661
+Backing file ID file_000000000a2c91f8ad2075a6074f81b4, version0. Retrieve this exact saved project archive via authorized Library materialization, not an arbitrary latest copy. After original upload, a fresh workspace materialization returned same exact archive SHA above. 
+This GitHub checkpoint contains a small self-contained recovery pointer archive with all source programs, independent peer script/log/audit, exact H aggregate and residual and endpoint lists. ONLY the very large complete accepted-H route ledger is kept in the full Library archive (5,284,141 explicit state rows with both accepted/residual). It is not lost or designated unverified: exact full archive and member digest list, whole exact large-Library readback verified. 
+Recovery: materialize exact Library ID/backing version, verify entire SHA256 before extraction into separate directory. tar -xJf aop-CP2228.tar.xz, then sha256sum -c SHA256SUMS inside directory. Compare digest list to FULL-ARCHIVE-SHA256SUMS in this GitHub pointer. Run the fixed peer checker with exact paths; no discovery/regeneration. Existing CP2199/2211/2221 h1–3 and true stationary scope accepted. This bounds proof scope G25..35 moderate; 10710 residual ordinary endpoints separate. No secrets or signed URLs in repository.
