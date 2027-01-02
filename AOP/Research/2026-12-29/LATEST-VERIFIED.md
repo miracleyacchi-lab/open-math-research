@@ -1,67 +1,55 @@
-# AOP CP1835 — 2027-01-02 09:54 JST
+# AOP CP1839 — 2027-01-02 09:57 JST
 
-Universal AOP OPEN, internal mathematical independent audits only (no Lean/external certification). H3 frozen. Actual arbitrary-factor CP1821/1824/1826/1830, exact marked recursion CP1832 (primary AOP marked defect excludes naive general ordinary induction), all-r actual marked CP1834, genuine arbitrary product owner/all-r CP1835. Need actual multiple auxiliary types and mixed allocation, not blanket induction. Named finite V5 CP1829 3767 missing only.
+Universal AOP OPEN, internal math independent audits only; no Lean/external certification. H3 frozen. CP1836 residue contraction actual binary to <=4 local factors UNDER exact guards; CP1839 retained multi-axis grid interface plus sharp binary anchor. No claim all profiles or same-sign allocation. CP1832 explicit AOP mixed defect rules out naive ordinary-only induction. CP1837 prefix marked not B/C auxiliary. Named V5 CP1829 residual 3767 listed cases only.
 
-Mandatory CP1750 repair for CP1769, CP1766 scope correction, CP1768/1796 conditional previous floor, CP1774 quota, CP1789/1809 minima, CP1712 h=p+1/fixed p5/p6 only (CP1699 standalone INVALID), CP1827 both local and GLOBAL-COMPLETION. Prior Recovery-Index-1830.md at 36d3eece2d4319f186dd3e4ef7e9c520b2aaed2d blob f1f23c1790e4f980606e9de2f8b097fd5774ca80. Restore recursive exact SHA; no complete offline replay.
+Mandatory CP1750 repair for CP1769, CP1766 scope correction, CP1768/1796 conditional previous floor, CP1774 quota, CP1789/1809 minima, CP1712 h=p+1/fixed p5/p6 only (CP1699 standalone INVALID); CP1827 both local and GLOBAL-COMPLETION; CP1836 odd external clarification mandatory. Prior Recovery-Index-1835.md at fcd7b83886417f39b9980d84cb99aa0ccdff56cc blob20d15953ffd8a5e89eaf1664ce6e768904716b25. Recursive archive/member exact SHA, no full offline replay.
 
-Archive parent 48aa62de0e8496136a8848aa2672326290cc2159
+Archive parent 0f19729d25e0777357fb8fd58b12de7b6a497f09
 
-### CP1831
-Record blob bb5f7e13388a0dd07255610d379a65d7af4cd2e7
+### CP1836
+Record blob fbbe64a2b0bdfa3d8bf39cc205307fc4564715c3
 ```text
-Archive: AOP-CP1831.tar.gz
-Bytes: 8047
-SHA256: c5cd294776efd71ea2e0cfba654f2aeb7f3904259214529d7cc3187ad806946a
-Library: libfile_fde3_f-baa24e37934c81918174d7e976174070_d793ecd50af08191a0a41d7e23b43661
-PASS actual min4 higher-h small-r multi-extra reverse, B>=8192,A>=8B,h<=3B/4,r<=min(h/2,B/32), all-C marked. True common old labels, distinct actual private aux derivatives, pure kernel and finite tau. Original source 871a30840b52b210428d9f93d78bea9ffdabeb5f72a0bb33ee6e84b3fbe02990 with mandatory source-identity correction703ca9b1309acc89143089fe88df5c59efe40124bbaf16003285bcbdcbdd1293, audit2749062652d8dd609499562367e954a8f4e829c92fca406d3dd5aa1d13f771a3.
+Archive: AOP-CP1836.tar.gz
+Bytes: 14588
+SHA256: 1a5195377f521adcb3c8520ee59bfff409a89bd35cec43605043780a1ef807e9
+Library: libfile_fde3_f-165218f8342881919ae0f2fcce508ff3_d793ecd50af08191a0a41d7e23b43661
+MAJOR actual strict factor-count reduction with residue coupling, and arbitrary even ordinary population binary-core marked leaf both PASS. Total weighted residue congruence suffices under anchor real base axis cluster/capacity/radial budget and base receipt; outside projection square invertible preserves actual origin. Binary w2 no removed extra aux (or even m_j) keep <=1 extra axis => <=4 actual local factors arbitrary t UNDER stated guards, no per-t parity. True (Z,B>=g,2) binary actual core even t<=N, any q C2-aux expected; general actual occupancy degree criterion; odd external W-pair requires two distinct unmatched matchings (mandatory clarification). No ungated induction or odd arbitrary t. Source97cbe391c3c3ec5797a142e0a82cf7bbf4bd07154034c3f8c78416aaeb19f560,9e9c1f94f74d5025ccd1cd704e75791f706eb5893531fe4147385ebdabb3a500,cb0c29827dc2bce7041be54412dd64d88671b86843c2e7f081773c324ee6c6cf; audit d2695410bdb5e4a13837fe265af9521d3eac5dd51b3d1431002d7930aacf0d6f.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1831.tar.gz 8047 bytes blob d42e25e7adef9b83ec8b770500f15cfab080962c
+AOP-CP1836.tar.gz 14588 bytes blob c3ef19dcbe9cc9b5cbaefa1d8c07447b8285d2d2
 ```
 
-### CP1832
-Record blob 39fc87493fcae0ae07ee18c956ecb956472be1d8
+### CP1837
+Record blob d15e4443a3028e4274b8f862cdef9583d9826ea0
 ```text
-Archive: AOP-CP1832.tar.gz
-Bytes: 13102
-SHA256: cb8127652d283352c77e3bc3dc1797afca314ee037df7411c118ed1156e076b4
-Library: libfile_fde3_f-dec40e19ab788191bca8bbc872e304d8_d793ecd50af08191a0a41d7e23b43661
-MAJOR actual arbitrary-factor strengthened marked induction interface and odd actual core N-1 width-two marked/external exact leaves independently PASS. Exact original AOP Lemma3.15 marked (3,3,3),s3,a=(0,1,1) defective though ordinary3 independent; actual split same-axis labels shared, sister radial, width1 convert to pure p, exact raw child room, prefix mu<=n-2, TRUE raw kernel->coker repair required. Conditional proof tree and explicit residual, genuine unbalanced tail. N−1 odd core B>=g, C2 and arbitrary C2 aux exact rank min(2NB,(N-1)(B+g)+2q), physical hole and occupied even matching; external graph exact all q. No global closure. Source4ebb2dbc6a767aa50745e3afd1135e448cc231e5a851afb13da28d0126a6447e +b8dc149d0d92797a9a91e14a7de3fb1d01028b1913601a870ae6e0d5028d71c3; audit dcafbf51b72faaa3715c48891f430734f424af97c9b1a9b90cf410d5396a6efc.
+Archive: AOP-CP1837.tar.gz
+Bytes: 8663
+SHA256: 975145bd8e53888dbc616280275db6147dc68b162be7459267e70379ffe4eb36
+Library: libfile_fde3_f-642f932f232881919aaac7e630b57682_d793ecd50af08191a0a41d7e23b43661
+PASS partial genuine marked product-core closure and sufficient flow gate, actual outer split shared radial aux and prefix-axis fibers with reserved d_h physical rows, true independent functional variations, actual common labels, signed Hall/owner flow and whole fiber packing with radial reserve. Under explicit scalar/line guards. NO B/C aux or universal induction. Source6557a7cd284722a5f8f32fdde6b3e59bbfc3f8969298fa473af7baae50e60dff and3d5b223c3fe256da87998bf3b2adfb39640b6df6b0eeaa8f671609a788292b61; audit5893ba4a976d4af6714e0fd3872e365a66117ad7ed3bd6434dcc2808bd00c42f.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1832.tar.gz 13102 bytes blob 49d3828f2f4e32d2dc1ff67368742547430bd024
+AOP-CP1837.tar.gz 8663 bytes blob 9b03b0e0ea88c434aa6461be8474d9c085a4eba3
 ```
 
-### CP1833
-Record blob 68b100443eb2e54b317ff2caf163fb2735a8cc50
+### CP1838
+Record blob 4e023d10252c50f869c3c515c9e8fe744f182645
 ```text
-Archive: AOP-CP1833.tar.gz
-Bytes: 9770
-SHA256: bd35218d313a1f59d70d505b8563a74299ef9a0fefe741da9c466417ff1d6a32
-Library: libfile_fde3_f-3a7d239f525c8191bdad2ab9fdcb6dc1_d793ecd50af08191a0a41d7e23b43661
-PASS actual one-GOOD/grouped Cauchy and one-relation all-w raw physical mixed gates. Genuine CP1751 free rates, deleted D_J low variation, real partial-fraction Cauchy pole evaluations, grouped true indicators and common A identity; p=1 any w and w=1 any p exact automatic modular guards. Conditional literal retained/special/F/neutral/last guards, not all p,w>1. Four sources manifest and independent audit1bf8f3a98a0a5db5bd0509cf5a9dd11f71543ec066b97dbd722d84876e96ec83.
+Archive: AOP-CP1838.tar.gz
+Bytes: 6900
+SHA256: 949826d33c0bb8276d9b84c363e02ac0ef75d79bab75b44727423cd71dfd7f5e
+Library: libfile_fde3_f-e3bd3e90a0508191b7a849b6eb8ddfa8_d793ecd50af08191a0a41d7e23b43661
+PASS actual all-factor tied anchor union-pool and product-scaled whole-ratio marked theorem. Literal pure product multi-factor ties Q, complement M', true Hamming kernel; CP0818 old integer and backward A. Exact h>=8,k=h+1<=QB/8,<=MB/12,D=max(J,k)<=M'B/8,A>=8D,B>=8192. General prefix M>=1024, h+1<=floor(sqrt(M)B/16), all-r under A>=8max(J,h+1), all-binary k>=8 sharper QB/8. No ungated induction. Source b9664049142b3ea57cd9a233fc4f719d4a1536b0756f9b6cf997e2afbd4ed169,2109ad9f6359ddfccdfbfea03d7dba00fd8adcc237dfed8779f761c32434d31b; audit9fddbd17ca9824ea138be8449f5fc15dcd3a61832404d723eaa9b8ca2d21695c.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1833.tar.gz 9770 bytes blob b926fb4ae7b4b6e4fb01e7a396dc1b69cd040123
+AOP-CP1838.tar.gz 6900 bytes blob 652e3a6f5a1be2d19ad4c508c5bfa93866a388a8
 ```
 
-### CP1834
-Record blob a80ddb3cd7b0f60ba297a33fc57a59977dc13015
+### CP1839
+Record blob b8ccd9df2a1c2498ed42dceaf5141389ee2317ce
 ```text
-Archive: AOP-CP1834.tar.gz
-Bytes: 8611
-SHA256: 5abc906e2f58d8a191b562ebac2326699935ff465b4ed6a249fd2134be5a13f8
-Library: libfile_fde3_f-942a992827308191b455f404d0e6e054_d793ecd50af08191a0a41d7e23b43661
-PASS genuine arbitrary-prefix tied-pool packed Laurent local and all-r marked whole ratio. Actual shared X_i pure prefix and tied V-plane, kernel Hamming adjacent true differences preserve common profile and coordinate private constraints, reserve actual product basis. Old CP0818 integer, true backward strict A recursion. ANY physical prefix dim product M>=4,J=B+sum(d_i-1)-2,B>=8192,A>=8J,h>=4,h+1<=alpha B, alpha=1/8 M>=4,1/5 M>=6,1/4 M>=8,3/8 M>=16, all residues r. Not full AOP. Source1b23bbf21d96ad2ad852c0a4d4372f7406f9f52d03c615511f94c48d78757a66 and b99690f038cdf2da82aa413a5c2be21d4cf1d3833f6adb2b565943b06f7025ae; audit e31d6b33d95b9df5dfc43b323b82fffb9676c3d36700ec2c93a79cfd21ecff75.
+Archive: AOP-CP1839.tar.gz
+Bytes: 9031
+SHA256: c6d73c11cd4e0c56d94d754ed6473ae3c876184f004fb6986321bd2373d15b5c
+Library: libfile_fde3_f-8052e5b593f881919b2bf9541bad95c7_d793ecd50af08191a0a41d7e23b43661
+MAJOR PASS actual retained 3/4-factor multi-axis grid induction interface and sharper binary anchor. True shared removed-axis aux labels on grid lines (no cloned marks), exact local rank min(P,rho_retained+R_v), source deletion if raw independent, same-sign suffices, mixed actual transfer guards required. Binary residue small anchor L0=3 odd t>=3,4 even t>=4, even all m_j even includes t0,2; actual alternating two-mode coupling and square outside inverse. t1 common lambda method obstruction not geometric defect. <=4 actual binary base under congruence/anchor/supply/base oracle, no blanket. Source058ac809e978adf979f50ada3f3e630c8a819409cadf95712284c5552a1f8603 and25946b29e4a0fff9bbcd8500fdd99e0a6f927fd93e94fb1142c485765f69b8d7; auditc6b3255c7cc2f04f23749e32a9acab00c8e8599f16a799640b241280a1ee05e3.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1834.tar.gz 8611 bytes blob 024f2706a278c0620455614a6ff41c3213eecddf
-```
-
-### CP1835
-Record blob 70e81ab5f82ba329333477e9e77e737416615f72
-```text
-Archive: AOP-CP1835.tar.gz
-Bytes: 9605
-SHA256: 36662ff246551b3c41ae2d3fb6f714548c894eb080bf2147c557ca01fdd681c2
-Library: libfile_fde3_f-47b7efed021c81918f0621850f1a0797_d793ecd50af08191a0a41d7e23b43661
-PASS real arbitrary product-core owner routing and global ordinary all ranks, format (A,d1,...,dm,b,c), A>=3,P=prod dims>=4,G=sum dims-1,c=(P-1)(b+A+G-2)+Pa+r,a>=G+1,0<=r<P,b>=1000(A+P+G+a+2)^6. Genuine physical one-direction augmented and shared radials, exact Hall both signs, rounding and per-target capacity; no binary or fixed factor count required. Both endpoint tests true all-r. Source70a7329a2252808413d2a4871736a8d060c279ae526b05f0ca988011c41cf171+e998d00c688aa78d43a25c25cea3dd190dadd50b74abdcb6b4f3d3b37d253e6f; audit17f2020da7a3da829b255c74650124948ccfe9f816834d374204e5ea68d177c8.
-Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1835.tar.gz 9605 bytes blob 117e860535f7ba04243347364eb54737cfdf2b85
+AOP-CP1839.tar.gz 9031 bytes blob 0bc14532f83be33cd8405efd42e2a3c149eb27ac
 ```
