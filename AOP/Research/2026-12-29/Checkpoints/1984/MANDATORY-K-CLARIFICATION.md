@@ -1,0 +1,2 @@
+# Mandatory notation clarification for EVEN-D-ALL-RANKS
+2027-01-02 JST. Preserve original SHA e617e8229f7d1a827b9b49917e42132c3d619eb172f60847f25c9e9aef46ebe4. The phrase “k>=c b” meant an absolute positive constant times b, NOT the actual physical dimension c times b. Use the sharper exact bound k>=b, since k=2b+gamma−C0, gamma>=0,C0<=A²,b>=100A³. This suffices P<=k (P=A Q<=A³<=b) and all subsequent high base and rate-incidence counts. No mathematical scope or other argument changed. Mandatory notation correction for reading original.
