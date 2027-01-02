@@ -1,0 +1,11 @@
+q 20 normalized-color 32
+q 21 normalized-color 32
+q 22 normalized-color 32
+maxcolor 108
+m 21 uniform minimum 12644352/148877 slack h1 h2 medium 232 7022 20888 short prod 33554432/3481947
+K 20 Tmin 32768 J/T max 135/32768 high cap exact
+m 22 uniform minimum 697827328/4102893 slack h1 h2 medium 232 15106 20888 short prod 33554432/1823877
+K 21 Tmin 65536 J/T max 567/262144 high cap exact
+m 23 uniform minimum 24918016/73167 slack h1 h2 medium 1184 15106 53116 short prod 134217728/3813561
+K 22 Tmin 131072 J/T max 297/262144 high cap exact
+PASS independent exact scalar guards
