@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+source ./env
+P="$TOP/fabproof"
+while IFS= read -r dir;do P="$P:$TOP/$dir";done <prev1716/LEGACY-OLD-PROVIDER-LOCATIONS.txt
+export LEAN_PATH="$P:$LEAN_PATH"
+cd fabproof
+lean --load-dynlib="$TOP/restore/n.so" -j1 -DwarningAsError=true -Ddebug.skipKernelTC=false --run ReadBoxes78.lean ../LargeBox78.csv
