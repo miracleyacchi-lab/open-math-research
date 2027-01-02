@@ -1,23 +1,23 @@
-# AOP CP1927 — 2027-01-02 11:34 JST
+# AOP CP1929 — 2027-01-02 11:38 JST
 
-Universal AOP OPEN; independent internal mathematics only, not Lean or external certification. H3 frozen. CP1926 plus CP1924 establishes actual min2 short d0 A3/4 b>=A² full ordinary ranks; higher A upper separate. CP1927 sharp actual directed origin two-tag thresholds for (N)^4×N³. CP1925 unequal four large retained dimensions with arbitrary fifth remains; CP1921 exact-ball long macro remains. 
+Universal AOP OPEN; independent internal mathematics only, not Lean or external certification. H3 frozen. CP1928 actual W1 finite dimension-decrement integer stop supplies a complete ordinary all-rank classification for arbitrary actual retained core P>=10^6(G+1)^6 and arbitrary separate last C>=2. CP1929 improves to P>=10^6 m²(G+1)^2 max(G+1,d_min²), same actual marked interval H∈[G,7√P(G+1)], no hypothetical smaller-core oracle, exact balanced and standard unbalanced. Each alternative sufficient; neither universal.
 
-Prior exact index e80ce2d7e9b3de67a46311c1d4981da7971d2ca6 blob ec61ea1f89ab95681c4bcf6420d4bd66af2a76b3; frontier 8714ab81b322d304106b6635a8bee7e80c3befd8. Full offline replay not performed; per-archive exact readback done.
+Prior exact index 57b296b2a56044876b9775b8954bf6d24b9e433c blob 26a466df03d135c5f7e0b6d3133a5178db11f17d; frontier e0fd969561a27d142377f3654a1e2a5a56b5dada. Full offline replay not performed; per-archive byte-readback done.
 
-## CP1926
-Archive: AOP-CP1926.tar.gz
-Bytes: 6927
-SHA256: 3f0c3c0f647f0c95e3b8ed9da2e9f5e9406d8301b44b5a95a25924eba1e6b052
-Library: libfile_fde3_f-c27e71631b3c819187d549b699b2c7c8_d793ecd50af08191a0a41d7e23b43661
-Independent PASS min2 d0 actual upper L1 A=3,4,b>=A²,c=b+A−2, critical upper R=Ab−1. Together with CP1924 lower, all ranks for these two infinite families. Actual cyclic and high-last tilt Schur with necessary P_j term. A>=5 upper remains. No universal or Lean.
+## CP1928
+Archive: AOP-CP1928.tar.gz
+Bytes: 8157
+SHA256: 3ded40109da7e07025724ba5251c6c2f49da6075254824abc1164c8c294aa9b6
+Library: libfile_fde3_f-a999ccc1441c8191aa78a5b5ec81370c_d793ecd50af08191a0a41d7e23b43661
+MAJOR independent PASS actual one-axis decrement plus finite integer-stop disjoint-star base. ANY actual retained core P>=10^6(G+1)^6 (G=sum dimensions−1), arbitrary independent external C>=2, all ordinary balanced ranks expected and true unbalanced classification. Actual marked H from G to 7 sqrt(P)(G+1) only. No hypothetical smaller-core theorem; no universal AOP or Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1926.tar.gz 6927 bytes blob d971605c2deedb5839a8d7301ef114cd26ab4011
+AOP-CP1928.tar.gz 8157 bytes blob a978fec730635ff4a28de9d697b1e5a182425e4b
 
-## CP1927
-Archive: AOP-CP1927.tar.gz
-Bytes: 4254
-SHA256: c40b9185be0a6c2543992cb05dc7ed72473928cb7c5fce250ce8bf22ccf52642
-Library: libfile_fde3_f-5359f6ac0fc48191840762f40a041343_d793ecd50af08191a0a41d7e23b43661
-Independent PASS actual two-alphabet directed origin distance3 path optimization. (N)^4×N³ all ranks N>=1400 and also N>=400,N not 2 mod4; secondary c=3N³−4(N−1), N>=40,N=2 mod3. Not extension to sparse distance2 or universal, no Lean.
+## CP1929
+Archive: AOP-CP1929.tar.gz
+Bytes: 4277
+SHA256: 294a74c2dfcdadca98a9ca486383894ba3ad5ee2fa87a17f3c2bb0c68b6c5fb7
+Library: libfile_fde3_f-d1f180933cc881919ca84165359039bb_d793ecd50af08191a0a41d7e23b43661
+Independent PASS stronger actual finite axis-decrement integer-stop criterion P>=10^6 m²(G+1)^2 max(G+1,d_min²), m actual retained factor count, distinct any C>=2. True CP1301 raw lower after final count check, k2 actual two stars, k3..G Hamming. Same marked interval and complete ordinary ranks balanced/true unbalanced. No universal AOP or Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1927.tar.gz 4254 bytes blob 7ad6af4141759394bf65efc8c366824e137157b9
+AOP-CP1929.tar.gz 4277 bytes blob a4f026a02c3171bb0d8c62e0a1f6613c79824b02
