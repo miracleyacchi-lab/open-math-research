@@ -1,131 +1,104 @@
-# AOP CP2030 — 2027-01-02 13:54 JST
+# AOP CP2042 — 2027-01-02 14:23 JST
 
-Universal AOP OPEN; highest complete orders CP1997 actual physical orders>=25 all dimensions>=2 every ordinary rank, lower orders3..24 partial. Paper-level internal mathematical audit, no Lean/external certification. CP2022 full sorted (4,B,A,C),B>=2^57,B<=A<=3B,all C>=A; CP2029 general fixed integer N>=4,B>=2^120 N^20,B<=A<=NB,all C>=A; no width ratio cap on C, corrected seam CP2027 mandatory. CP2024 generic GrayFiber all-residue actual core lower-only adjoining and unconditional free C,d intervals exact guards, arbitrary ratio B/A. CP2019/2025 wide constructed positive E families and conditional generic scalar proof. CP2020 arbitrary actual retained top3 A>=B>=m>=4,B>=8192,K=floor(B/3)−999,H in [G,KG], high-C all ranks; CP2021 min4 extends K to floor(B/2)−999. CP2017/18 h|A−1 all-q perfect, CP2025/26 mixed width/divisor roster, CP2028 q1 all-h exact partial conormal, no unrestricted q>1 partial or nearperfect. CP2023 odd-min D2 lower defect bound≤2M−1 not exact/full. All individual accepted archives exact Git/Library readback, no full offline restore. H3 frozen.
+MAJOR CP2037 all actual physical orders>=22, arbitrary dimensions>=2, all ordinary ranks, balanced expected and true unbalanced flattening. Prior CP1997 >=25 immutable. Universal AOP OPEN; orders3..21 partial. Internal mathematical audit only, not Lean/external certification. CP2031/33 full odd minimum D2 (2M+1,n,n+2M+1),M>=3,all even n>=16M²; CP2035 odd b>=4a²,a>=7 odd,c=b+a all ranks; CP2040 additional lower-width Q1 band exact narrow Fourier, no continuous missing gap inferred; CP2036 min5 historical full D2 reuse. CP2034 variable even D odd-min upper only exact divisible guard. CP2032 and 2038 all-residue actual generic GrayFiber, H>=3 and H>=2 respectively, guarded explicit free intervals; CP2039/41 H1 fivefactor all-rank low/large auxiliary-width guarded free C intervals. No H1 outside literal guard. CP2029 full min4 fixed cap all C, prior corrections mandatory. No full offline restoration; exact individual artifacts saved Git/Library. H3 frozen.
 
-Prior index commit f8f3385637672c4979816b6275734537bfa45a95 index blob 5d3dd63eef2a6eb855b7cc10f747e65955731624, frontier blob 784a659831cc7e174e64545f1f4306a72c002e74.
+Prior index commit 0eba2b7738c90d12176d8e4a43fa3344ca24d86f index blob 292bf1dcf810ade0542275c70084209959bb43ed, frontier blob 4a9c1f99d9dbd546b24937c17363edffbc95dff8.
 
-## CP2016
-Archive: aop-min4-middleH-restricted-subset-Rado-source.md
-Bytes: 15317
-SHA256: e4d9e1ced3d1cf17d82f4935823c3a326c7121e0d8f3053e08b7088dc83dc2e3
-Library: libfile_fde3_f-3a820a3284348191a22e4ec8d63a6b8c_d793ecd50af08191a0a41d7e23b43661
-MAJOR independent PASS actual min4 A>=B>=8192, floor(B/10)+1<=h<=floor(B/3)−1000, all r, all-C fixed n H=hG+r. New actual restricted subset Rado, physical complement and common rank opens, CP1790 direct+backward and reverse exact. Smaller interval join and arbitrary-order separate; no contiguous final K claim until integration.
+## CP2031
+Archive: aop-odd-min-D2-full-lower-actual-gstar-core-motion-equal-pole-rate-20270102.md
+Bytes: 21712
+SHA256: a4cb382b12d15675462967d33a85e3826430515dae228702d415d64e1a60c41b
+Library: libfile_fde3_f-22a0482e74f4819185c3034e69c287f4_d793ecd50af08191a0a41d7e23b43661
+MAJOR independent PASS odd-min D2 (2M+1,n,n+2M+1),M>=3,n≡0mod4,n>=16M², actual full lower via g* core motion and equal pole rate own-last relation, literal finite F+ηG. CP2014 upper gives all ranks. Resolves CP2023 remaining 2M−1 kernels. No n≡2mod4/M2/smaller n.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-aop-min4-middleH-restricted-subset-Rado-source.md 15317 bytes blob cbf6a0c0be83cf8ac5d0048cb0bc5328d253d5f7
+aop-odd-min-D2-full-lower-actual-gstar-core-motion-equal-pole-rate-20270102.md 21712 bytes blob 4008eade032001a0790be1fd474b6026418f65ab
 
-## CP2017
-Archive: aop-general-h-dividing-small-q-symbolic-marked-base-source.md
-Bytes: 9201
-SHA256: 18484dcd95ff1a9dcb522a0a4d712b29db3fb155d75d3e6743359a87a6d14418
-Library: libfile_fde3_f-048f03bab9d881919859253bffd1e1be_d793ecd50af08191a0a41d7e23b43661
-Independent PASS h|(A−1),1<=q<=h generalized h literal symbolic marked base, gcd(q,h)=1 for residue, b/q partition K_i∈[k=floor((A−1)/h),floor((c+A−1)/((2A−1)q))], integer perfect c, actual grouped conormals and common opens; all ranks with accepted CP2012 packet. No q>h/h∤(A−1)/near-perfect yet.
+## CP2032
+Archive: aop-grayfiber-smallH-source.md
+Bytes: 12227
+SHA256: 266e1a7ac3731edf0735a28cff0932e4342b4ff98a1e6fcb93e47a38bb0ea19d
+Library: libfile_fde3_f-2d7cd3a5f4e88191bd04eeafd15b5403_d793ecd50af08191a0a41d7e23b43661
+Independent PASS sharpened actual all-residue GrayFiber four-state allocation, any fixed extra list H>=3, B>=A>=1e6(MH+H+1), N=AB,L=A+B−2, all integer C∈[N−L,floor(HN/3)] and d∈[HL,(H+1)L], all ordinary ranks; true core lower and literal guard. Mandatory harmless audit arithmetic correction donor upper (25/8)(F/200), not (5/8), corrected 2.578125F<2.6F. No H1/2 claim, no arbitrary full wide.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-aop-general-h-dividing-small-q-symbolic-marked-base-source.md 9201 bytes blob 86827487d23d0f04c1a3d3f4f6b89cb7bc939852
+aop-grayfiber-smallH-source.md 12227 bytes blob dc2c4179934bfaefe6601e165876dbab1971bada
 
-## CP2018
-Archive: aop-general-h-dividing-all-q-recipient-extension-source.md
-Bytes: 5580
-SHA256: 1fa595b768dd0566493ab125e5c82508956f13f029aecb0250234234ef7227ba
-Library: libfile_fde3_f-5e6ecd8308b08191bb68c34f42c5f953_d793ecd50af08191a0a41d7e23b43661
-Independent PASS general-h dividing all-q recipient extension q0→q0+h, true generic quotient prototype and old/new local constraints. With CP2017/2012 all q>=1 for h|(A−1),gcd(q,h)=1, exact b/q physical partition and c guard; perfect all ranks. No h-not-dividing or nearperfect claim.
+## CP2033
+Archive: aop-odd-min-D2-ternary-triple-inverse-pole-evenN-parity-addendum-20270102.md
+Bytes: 9027
+SHA256: 030ed9482cc955d2e5f5101d19cb4adc9acc6096e2bf278cc6fa3e0737ffba2d
+Library: libfile_fde3_f-dab5032daa1c8191bf98101f4c89df4c_d793ecd50af08191a0a41d7e23b43661
+MAJOR independent PASS parity extension actual triple inverse pole cyclic 6x6; CP2031 plus CP2014 gives all ranks (2M+1,n,n+2M+1),M>=3,ALL even n>=16M² (removes n divisible4 restriction). No odd n/M2/smaller guard. Actual literal primary+secondary label ranks.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-aop-general-h-dividing-all-q-recipient-extension-source.md 5580 bytes blob 0633e0e99ba8c07cb8245e5c159c14830aee8137
+aop-odd-min-D2-ternary-triple-inverse-pole-evenN-parity-addendum-20270102.md 9027 bytes blob 2e2a768926545fb73c52cdac981ff7b9b80a9466
 
-## CP2019
-Archive: aop-generic-scalar-code-source.md
-Bytes: 10634
-SHA256: 94e142317aa11a92ad84bb2869e07e632c7e062101f3db556ab2d63624d9f084
-Library: libfile_fde3_f-6afa2b80715c8191bbc28951c8c7a366_d793ecd50af08191a0a41d7e23b43661
-Independent PASS arbitrary actual core lower at a+2, >=4 actual extra axes small E and literal flow/slot guard, all ranks via true scalar connected code, exact sparse high bound. Unconditional explicit family (n,n,2n²−6n+3,d1..d(k−1),2n−g0+1),k>=4,p product fixed, n>=100(p+1)^2,E=1, unbounded aspect, elemental core lower. No arbitrary free residues/wide formats or unverified min3 claims.
+## CP2034
+Archive: PROOF.md
+Bytes: 22001
+SHA256: f832591032bdb507ab6d0016c3710a1b1a84e4ee5b43f399935762c0eb91832d
+Library: libfile_fde3_f-6fe79c73a2ac819181158e26c64b948e_d793ecd50af08191a0a41d7e23b43661
+Independent PASS odd minimum a=2M+1,M>=3,even excess D=2h,h>=1,d=a−2+D,n/2=(h+1)q,q>(M−1)h, strict ah(d+a−2)<2n+d+a−2; true upper critical and larger only. Actual source-specific intersect-once clusters, ternary inverse pole and physical multiblock triples, binary complement. No lower, nondivisible n or M2.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-aop-generic-scalar-code-source.md 10634 bytes blob 14c5f5ddd4d1b0b7d298ae8ad3f38b1a67716865
+PROOF.md 22001 bytes blob ff7228445c7befbb77ecdef29607c4349124a821
 
-## CP2020
-Archive: aop-arbitrary-order-middleH-one-third-consumer-source.md
-Bytes: 3042
-SHA256: 44a4803163e5a7070855592b49cd3c8a22063ce235641d71e8cd1e68cb446c88
-Library: libfile_fde3_f-846f2c2e3b8881918460675f4e05ba64_d793ecd50af08191a0a41d7e23b43661
-MAJOR independent PASS join CP1981/2016 and actual arbitrary-order unit consumer. Top3 actual retained A>=B>=m>=4,B>=8192,K=floor(B/3)−999,H∈[G,KG], all-C exact fixed n; ordinary [ceil(P/K−G),P−G]. Literal same core actual factor growth, not all lower C. No full AOP/Lean.
+## CP2035
+Archive: aop-odd-min-D2-oddN-Fourier-threshold-five-square-20270102.md
+Bytes: 10128
+SHA256: e29dc8aa20731407081dad8d01d4a83959cf6b016f666cced0a2018e25545402
+Library: libfile_fde3_f-e789d408a6a48191a5bcca896137b504_d793ecd50af08191a0a41d7e23b43661
+Independent PASS odd min a=2M+1>=7, odd b>=4a²,c=b+a, all ordinary ranks. Exact strengthened actual balanced omission order on CP1152 q2 plus Q2 addendum and original CP1122 actual singleton. Both files mandatory for 4a²; first source 5a² alone. No smaller b, even CP2033 separately.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-aop-arbitrary-order-middleH-one-third-consumer-source.md 3042 bytes blob b197037d28de2d8608c177a279495f5b487e0625
+aop-odd-min-D2-oddN-Fourier-threshold-five-square-20270102.md 10128 bytes blob d1e479f2e37e05f91ebc454ca794ae52df4c31ce
 
-## CP2021
-Archive: aop-min4-middleH-onehalf-source.md
-Bytes: 19249
-SHA256: 689816ef9236c350200b1f5cef7d8baa6a2977c3e5dc4996fbc95020a818836b
-Library: libfile_fde3_f-b59de26813308191a295fd1a6955ddf2_d793ecd50af08191a0a41d7e23b43661
-MAJOR independent PASS min4 A>=B>=8192,floor(B/3)−999<=h<=floor(B/2)−1000,all r,all-C true fixed n. CP2011 typed old rational subbands and actual radial deletion creates exact binary coker, common subset Rado and direct/backward. Explicit join and all-C comparable consequence still separate, no universal claim.
+## CP2036
+Archive: aop-min5-D2-legacy-all-ranks-consumer-20270102.md
+Bytes: 4303
+SHA256: 4f0b108268e9e35952fe28f98e7f2fff4a450310b7eb836d5d5b8e7bdd4de881
+Library: libfile_fde3_f-ab15622c0c1c8191b8b9d1c4bd2d9422_d793ecd50af08191a0a41d7e23b43661
+Independent PASS exact historical proof reuse consumer (5,b,b+5) every b>=5 already accepted; no new novelty or fresh historical DAG audit. Old signed lower/upper, exact fixed small receipts and CP2014 upper. Preserve source/audit/replay, no rank recomputation.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-aop-min4-middleH-onehalf-source.md 19249 bytes blob d5a491cf87199e9cb80466650ebd29f9b63bedb1
+aop-min5-D2-legacy-all-ranks-consumer-20270102.md 4303 bytes blob 81a2d0217d04983f682aed51ea7f5728df2ab28b
 
-## CP2022
-Archive: aop-min4-comparable-allC-exact-union-source.md
-Bytes: 5343
-SHA256: f9c2892bdb2b151237f39f0470a05c0e7936bde76cf80a41c8e07223c478fb90
-Library: libfile_fde3_f-9e0cb41e75c08191b4cdd1794e885875_d793ecd50af08191a0a41d7e23b43661
-MAJOR independent PASS complete ALL ordinary rank dimension classification of sorted actual (4,B,A,C),B>=2^57,B<=A<=3B,EVERY C>=A. CP2021+2020 high bands K=floor(B/2)−999, previous exact low to9A−B overlap, true unbalanced flattening. No arbitrary B ratio beyond3, no smaller B or full AOP/Lean.
+## CP2037
+Archive: PROOF.md
+Bytes: 7211
+SHA256: 50c2d91b9f26197a948c19093d17bf2f662ab756255539018a520c7cb9f3bf57
+Library: libfile_fde3_f-b5184f6ceeb481918ca9afb2cbc62598_d793ecd50af08191a0a41d7e23b43661
+MAJOR independent PASS ALL actual physical orders>=22 arbitrary dims>=2 every ordinary rank, balanced expected and true unbalanced flattening. Adds m21..23 to immutable CP1997 using exact prior physical geometry. Corrected short dominant small/medium uses absolute weighted color T>=2^(m−1)/32; C0 switch and all exact guards independently verified. No rank sweeps, no Lean/external certification; 3..21 partial.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-aop-min4-comparable-allC-exact-union-source.md 5343 bytes blob 622d887353d9052a382d5e9914a89618c598148e
+PROOF.md 7211 bytes blob 4a5af36f913b389a639297abaac7e82a25440ab6
 
-## CP2023
-Archive: aop-odd-min-D2-lower-f-kernel-injection-constant-small-residual-20270102.md
-Bytes: 18459
-SHA256: 68e9cf4c8fb42aa4a866a8f05dbbe91d45e2fbe8d0fa3346640d3bfdf463c761
-Library: libfile_fde3_f-4efbf6c0b2bc81919f0e747baafc9cdc_d793ecd50af08191a0a41d7e23b43661
-Independent PASS strictly partial odd-min D2 lower M>=3,n divisible4,n>=16M², actual all Mn f-relations injection via dedicated V/g support relay. Defect upper bound <=2M−1, not exact defect; remaining true g*/extra-own-last kernels not yet injected. Depends accepted CP2014 source, independent new relay only. No full lower claim.
+## CP2038
+Archive: aop-grayfiber-h2-source.md
+Bytes: 11336
+SHA256: b1a6454d762a3638073bfdfe9ee50eed4a805f6f221d183084b94a7e0ad47a33
+Library: libfile_fde3_f-c89e0eebb6f88191b3c5fb2c381ba583_d793ecd50af08191a0a41d7e23b43661
+Independent PASS H2 sharpened actual all-residue Gray weak persistent allocation. Any fixed extras H>=2, B>=A>=10^6(MH+H+1), N=AB,L=A+B−2, all independent C∈[N−L,floor(HN/2)],d∈[HL,(H+1)L], all ordinary ranks, genuine core lower and exact signs/rates; extends to actual five-factor cases. No H1 inference.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-aop-odd-min-D2-lower-f-kernel-injection-constant-small-residual-20270102.md 18459 bytes blob c1ea187471b2e165547d8921aaf7c2bafaa7c4c5
+aop-grayfiber-h2-source.md 11336 bytes blob c89da86f73276144d40d974b24f565c87a0d3982
 
-## CP2024
-Archive: aop-grayfiber-all-residue-source.md
-Bytes: 18241
-SHA256: ad0fd0465aa1471f4500e21f1d50411f36e78d4c8e7546f810c66276e0792675
-Library: libfile_fde3_f-3f63e6a256748191a89b49de36b7f91e_d793ecd50af08191a0a41d7e23b43661
-MAJOR independent PASS arbitrary actual core lower ceil(P/F+132), adjoin designated d>=4 and actual extra list M,H, explicit H<=L0/8,d<=L0/2,MH<=F,z>=264,dz>=128F,Hz>=400F. All residues, literal Gray path horizontal/vertical two Schur ranks. Unconditional freely varying B>=A>=10000(MH+H+1), fixed extra H>=2400, C∈[AB−(A+B−2),2AB], d∈[2(A+B−2),3(A+B−2)] ALL integer combinations, elementary core true lower. Unbounded B/A, no universal wide/Lean.
+## CP2039
+Archive: aop-h1-low-source.md
+Bytes: 12090
+SHA256: 48382596c6a2664d9b7f8a5393a0c9aad483e797267f64ed0775d189055a66fe
+Library: libfile_fde3_f-a5e5a9fa41188191bde4455f2995c366_d793ecd50af08191a0a41d7e23b43661
+Independent PASS H1 actual reoriented binary complete-column scalar all-residue under exact core lower and guard. Explicit literal 5-factor (2,d,A,B,C), B>=A>=100000,16<=d<=floor(A/100), N=AB,L=A+B−2,C∈[N−L,N−L+min(floor(dN/(8L)),floor(N/(4d)))], all integer choices/all ranks. No H1 beyond stated guard.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-aop-grayfiber-all-residue-source.md 18241 bytes blob b8b0fc5526eaf73f2ee134f63d1eaff2cdb8f80a
+aop-h1-low-source.md 12090 bytes blob 874ad8c53a66d1478786304896761e95f56d82dc
 
-## CP2025
-Archive: aop-bertrand-wide-source.md
-Bytes: 5437
-SHA256: 971f1d302dcdb070680c0b4f1e16123bb165be708ea2a33d324494d4c1b3b9f2
-Library: libfile_fde3_f-f5b826c726408191a4a870599e77c6ab_d793ecd50af08191a0a41d7e23b43661
-Independent PASS Bertrand prime constructed wide family arbitrary B>=A>=300(p+1)^2, allowed E=1..floor(A/[120p(p+1)])−1, specific C,D via prime/inverse congruence, true core lower and sparse code guard; no all free residue. Separate mixed-width h1 perfect marked base 94f732... actual same-width class criterion and h∤(A−1), q>h coprime, h=1 remainder zero harmless guard, exact c/partition; no nonperfect.
+## CP2040
+Archive: aop-actual-Fourier-per-donor-target-window-both-signs-20270102.md
+Bytes: 6790
+SHA256: 1a918253d38e93234bc18eee4a0b92c21797a6a4cc64fab4f88ac6f05d725c0c
+Library: libfile_fde3_f-0c4545fd029081918d500f8205f7d0ef_d793ecd50af08191a0a41d7e23b43661
+Independent PASS genuine actual per-donor Fourier target window both signs, donor-indexed determinant monomial unique under nL/D support (not full P), true Hall unchanged. Exact odd a,b (a>=7),2a²+8a ceil(sqrt a)<=b<=(3a+2)(a−2),c=b+a all ranks via CP1122 literal Q1, actual singleton upper only. Separate lower b gaps/transition not covered.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-aop-bertrand-wide-source.md 5437 bytes blob bce84f0e916557085b740e617d0edbc35bcf4044
+aop-actual-Fourier-per-donor-target-window-both-signs-20270102.md 6790 bytes blob 57b29c7e3cb7574562c8b793a4c3b3bfe059ccc6
 
-## CP2026
-Archive: aop-general-h-divisor-width-roster-source.md
-Bytes: 5118
-SHA256: 55532667f6f720737fe96670fa91832aed280b1cc026d803605a02caee33add5
-Library: libfile_fde3_f-fd3000140a2c8191a5754b5aa66fb379_d793ecd50af08191a0a41d7e23b43661
-Independent PASS actual divisor width roster p|gcd(Kh,A−1),N=Kh/p,E=e/p, arbitrary positive widths each same-width multiplicity>=E+1, p-plane grouped basis accepted all q, exact row/c/partition guard. Perfect family only, no unrestricted K/h/nonperfect.
+## CP2041
+Archive: aop-h1-large-source.md
+Bytes: 15218
+SHA256: 7237abd8f610bf3387f9dd41f911d5fd999a82b80ecb647bdcc18772360c7f42
+Library: libfile_fde3_f-8a01fc7399b88191a56bf39a0b1304e5_d793ecd50af08191a0a41d7e23b43661
+Independent PASS H1 actual double-donor complete-column relay all residues, exact guard and protected own-core spill to other full donor row. Explicit (2,d,A,B,C),B>=A>=100000,L<=d<=2L,C∈[N−L,N−L+2d],N=AB,L=A+B−2, all integer choices/all ranks. No arbitrary H1/intermediate guard claim.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-aop-general-h-divisor-width-roster-source.md 5118 bytes blob 6b30d38c0e632b95ffa79ecbb34233db2d1b98c0
-
-## CP2027
-Archive: aop-min4-intermediate-seam-source.md
-Bytes: 12486
-SHA256: ca46efd64699037a07748cb8df5802956e15fdfb16572aee34df0b581c78716f
-Library: libfile_fde3_f-481091c1acb88191ba59a6fc933e5b3b_d793ecd50af08191a0a41d7e23b43661
-Independent PASS WITH mandatory rounding correction, actual (4,B,A,C),N>=4,B>=2^120 N^20,3B<=A<=NB,2(A+B)<=C<=3A−B all ranks. True free companion and upper supports/exterior, old exact lower caps and both literal adjacent criticals. Full fixed ratio all-C join still separate, no arbitrary A/B or smaller B.
-Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-aop-min4-intermediate-seam-source.md 12486 bytes blob 93d18bfb4adc120ab09febc16b04fba52016273f
-
-## CP2028
-Archive: aop-q1-all-h-partial-conormal-symbolic-marked-base-source.md
-Bytes: 10389
-SHA256: e1bd4722554ab3057acc6f5e81f5afce08dcfaa961d93f2fdcb03e740475eaae
-Library: libfile_fde3_f-dfedb9d98f6481919982a86671e24a05_d793ecd50af08191a0a41d7e23b43661
-Independent PASS q=1 all-h actual partial conormal marked base with h∤(A−1), fixed-source conditional pure span dominance and finite large L then small δ normalization, actual common row opens. Exact perfect partition guard and accepted packet. No q>1 partial/nonperfect inference.
-Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-aop-q1-all-h-partial-conormal-symbolic-marked-base-source.md 10389 bytes blob 31928e3d2ab238a4d6365e6b6ab683c741b9fc70
-
-## CP2029
-Archive: aop-min4-allC-fixed-cap-source.md
-Bytes: 3647
-SHA256: d727ffe20acc07d61fee4eb8632057c305701a3e303b432b5c1c7b2fb882df0e
-Library: libfile_fde3_f-2b37d1b7d668819193d23e36ae98d805_d793ecd50af08191a0a41d7e23b43661
-MAJOR independent PASS full (4,B,A,C),any fixed integer N>=4,B>=2^120 N^20,B<=A<=NB,EVERY C>=A all ranks, balanced expected and actual determinantal unbalanced; exact CP2027 seam+mandatory correction and CP1466/1487/2016 join. No C/A cap; not arbitrary A/B independent B, not smaller B or whole AOP.
-Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-aop-min4-allC-fixed-cap-source.md 3647 bytes blob 50ae75fd9afa4e314429bf5eb95bf3f990a84ded
+aop-h1-large-source.md 15218 bytes blob 116436ab96cd3268970a1b62fcab9b7355ba86f4
