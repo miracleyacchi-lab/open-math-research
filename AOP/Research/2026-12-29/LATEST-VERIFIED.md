@@ -1,53 +1,32 @@
-# AOP CP1964 — 2027-01-02 12:32 JST
+# AOP CP1967 — 2027-01-02 12:36 JST
 
-Highest uniform theorem CP1953 all physical orders>=29 arbitrary dims>=2 ordinary all ranks expected balanced and true unbalanced. Universal AOP OPEN orders3..28 incomplete; no Lean/external certification, H3 frozen. CP1961 named all (N)^4×N³ N>=88 by exact actual graph gate. CP1962/63 fixed N31 and29 actual full literal Hamming forest certificates, peer supplied-only replay 4/4 each; zip split and Library, no rank sweep or general routing statement. CP1964 (4,t+1,t+2) all t>=3 all ranks genuine mixed physical lower and exact upper, no literature novelty claim.
+Highest theorem CP1953 all actual physical orders>=29, every actual dim>=2, complete ordinary rank classification. Universal AOP OPEN in orders3..28, no Lean/external certification. New CP1965 moderate actual split-owner min2 long aspect A>=4; CP1966 entire actual min4 h1 marked and ordinary high external C interval arbitrary A/B, B>=2048. CP1967 A3 true mixed-block and square guard long aspect. All stated scopes only; dependent arbitrary minimum/order h1 pending audit, not counted. H3 frozen.
 
-Prior exact index ed47d4c9365b722c7bc3ad352c3400f781f10c0a blob 26ef1e679c9755f1dcbf13f62a4de0b3a26b79d4; frontier df96d3e483de9ec54e4cdc18186cf23440b77a0f. Full offline restore not performed; exact per-archive readback including split members.
+Prior exact index d24f7aab9768cb1583c0900fe6bdb2d95eb6982f blob 5bfcd930f695f9faafe84e0e45f0b6ea2d9ca767; frontier de57464fa171aaf185c31ef52dcc7a40d3e40a95. Full offline restore not performed; exact individual archive readback and Library.
 
-## CP1961
-Archive: AOP-CP1961.tar.gz
-Bytes: 299738
-SHA256: 580ebcbadb9b321b5cd1aec58eab3d5c0e86becc1b275acddf921390a6db7e6d
-Library: libfile_fde3_f-ac65d84cbd288191a5540f68ed307956_d793ecd50af08191a0a41d7e23b43661
-Independent root exact supplied-only three CP1959/54 actual upper witnesses N40,90,98 from remaining 53 named failures. 50 named failures only; (N)^4×N³ all N>=88 by union. Exact center/hist and active state capacity, no search or ranks, no universal AOP claim.
+## CP1965
+Archive: AOP-CP1965.tar.gz
+Bytes: 7976
+SHA256: 6c035c668fa397e9911ab38204e906de1adbebfe103814a63e66433dbfdbdac0
+Library: libfile_fde3_f-bd5e0b430d908191b135c8dbc9485235_d793ecd50af08191a0a41d7e23b43661
+Independent PASS actual moderate/small-A split-owner central long min2 (2,A,b,c), A>=4,b>=100A³,c>=b,t=b+a,a²>=100Ab,a<=b/A−2A, all literal remainders. Genuine same physical owner split direction sets, joint actual star chart and foreign filling. Both critical endpoints -> all ranks. No A3 or unrestricted aspect, no Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1961.tar.gz 299738 bytes blob bd090c4bcae2548bf0793cd3b5d5aacb199c8bec
+AOP-CP1965.tar.gz 7976 bytes blob 24f24bc44d88a20e312a3ae9ff895f5216e982fc
 
-## CP1962
-Archive: aop-N31-four-core-literal-hamming-forest-20270102.6iv89O.zip
-Bytes: 2326202
-SHA256: 1a64179b0315350c94efc6a1e3381a0de9ace9a7e6901e32bfb36517d493768e
-Library: libfile_fde3_f-2c039a86ab788191803eaae743d7a56b_d793ecd50af08191a0a41d7e23b43661
-Independent PASS fixed actual (31,31,31,31,29791) all ordinary ranks, lower r919815, upper r919816, actual literal graph radial forest and common Schur proof; exact supplied verifier 4/4, no discovery rerun or tensor rank matrix. Original zip preserved in split parts plus Library and separate independent audit. No generalized N routing theorem or universal/Lean.
+## CP1966
+Archive: AOP-CP1966.tar.gz
+Bytes: 11169
+SHA256: e31383f1e936f8179e7a4b0974cc47f5316d8d54cb04be3ac5b9a2fb183e73a7
+Library: libfile_fde3_f-c7d9550166948191b88389b0dcddfb19_d793ecd50af08191a0a41d7e23b43661
+Independent PASS complete min4 h1 actual all-C fixed-n marked for B>=2048, A>=B any ratio, every H=G+r,1<=r<=G, exact finite backward physical split and E<=cθ target<=8, old bases and CP1958. True high external ordinary interval [P/2−G,P−G−1], unbalanced/equality separately known; no lower C/universal/Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-aop-N31-four-core-literal-hamming-forest-20270102.6iv89O.zip.part01 384000 bytes blob a63e45f5b3b99827d4404f969820257721a5119b
-aop-N31-four-core-literal-hamming-forest-20270102.6iv89O.zip.part02 384000 bytes blob 049cf1eac0c744ae5753c5f11accebf21110c2fe
-aop-N31-four-core-literal-hamming-forest-20270102.6iv89O.zip.part03 384000 bytes blob 2240e49cd364c201a2ba3c9192df476a1da3fada
-aop-N31-four-core-literal-hamming-forest-20270102.6iv89O.zip.part04 384000 bytes blob 442824eec52a76e4648796312887e309ab646c9f
-aop-N31-four-core-literal-hamming-forest-20270102.6iv89O.zip.part05 384000 bytes blob c435f93064adaca14f77684f2d90db9255ee9ce6
-aop-N31-four-core-literal-hamming-forest-20270102.6iv89O.zip.part06 384000 bytes blob 66959e781dd81714fb9ad28b5179477c806b87b9
-aop-N31-four-core-literal-hamming-forest-20270102.6iv89O.zip.part07 22202 bytes blob 660e0572bafdd206b8d2df1f148a3ca5e6a15072
+AOP-CP1966.tar.gz 11169 bytes blob 4a0db8f210317c4abd3188527f8ee5464d5d3bfa
 
-## CP1963
-Archive: aop-N29-four-core-literal-hamming-forest-20270102.d6dBqE.zip
-Bytes: 2567920
-SHA256: 70e50089751b8710dda544fe7f1b7cade64c69b8a9b42b5c2a7716fd8059cb9f
-Library: libfile_fde3_f-f5fb994c41088191b42886f18d6a55c7_d793ecd50af08191a0a41d7e23b43661
-Independent PASS fixed actual (29,29,29,29,24389) all ordinary ranks, lower r704047, upper r704048, exact actual Hamming forest and pure radial quotient, same actual Schur rates. Independent supplied-only verifier4/4, no search rerun or rank computation. Zip split and Library, audit separately. No claim other N/always routing or universal/Lean.
+## CP1967
+Archive: AOP-CP1967.tar.gz
+Bytes: 8580
+SHA256: 989aaeeeb2acf11512864984a921ab397c6f037eb1cbef79ae5ba4f4b4c3b03e
+Library: libfile_fde3_f-627705be52ac8191b5049b6940fdedeb_d793ecd50af08191a0a41d7e23b43661
+Independent PASS literal A3 min2 mixed-block split and square guard (2,3,b,c), b>=2700,c>=b,t=b+a,a²>=10000b,a<=b/3−6, all remainders; both criticals -> all ordinary ranks. Two real donor local support and robust padding, exact physical projection. No other a or unguarded aspect, no universal/Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-aop-N29-four-core-literal-hamming-forest-20270102.d6dBqE.zip.part01 384000 bytes blob 50782fd28d067f3fab09e734a1df03cab86b052e
-aop-N29-four-core-literal-hamming-forest-20270102.d6dBqE.zip.part02 384000 bytes blob f8ca6c0d2c0647b5e1fd9e6beb7e5450bfd2ab5c
-aop-N29-four-core-literal-hamming-forest-20270102.d6dBqE.zip.part03 384000 bytes blob ec234e7b731cc2e3445c7d401dd2e089e2ebd4c9
-aop-N29-four-core-literal-hamming-forest-20270102.d6dBqE.zip.part04 384000 bytes blob f123710724a223b4d1b0cf3d0296d506a5892d8f
-aop-N29-four-core-literal-hamming-forest-20270102.d6dBqE.zip.part05 384000 bytes blob 44952472568b7f522f9d712f38e81feeaf257bda
-aop-N29-four-core-literal-hamming-forest-20270102.d6dBqE.zip.part06 384000 bytes blob bcdd024480e0c63576df5216dbe97f961fa33b7f
-aop-N29-four-core-literal-hamming-forest-20270102.d6dBqE.zip.part07 263920 bytes blob 5362f187e7900a57d9d15cafe9fb62f6fd364103
-
-## CP1964
-Archive: AOP-CP1964.tar.gz
-Bytes: 6947
-SHA256: bfb5d638cd732e110b2ac8b62c192cd808644baab96d76f13174ac773a31ea3a
-Library: libfile_fde3_f-2ac666812c148191b6f53c2f5d620423_d793ecd50af08191a0a41d7e23b43661
-Independent PASS actual ordinary mixed pencil (4,t+1,t+2), every t>=3, both criticals and all ranks. Actual same-label cyclic lower Φ=t−1 and exact CP0883 upper provider. No t=2/other format or literature-novelty claim, no rank scan/Lean.
-Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1964.tar.gz 6947 bytes blob c9fa6ed6b19b203e882936d0904d85922070642b
+AOP-CP1967.tar.gz 8580 bytes blob a1c83dd5369990b75af905f1e475aa2d401c7cc5
