@@ -1,0 +1,1 @@
+Only Region I accepted here, not Region II. Source preserved as written including pending Region II. Exact audit scope 64<=B<=A, d=A−B, G=A+B+1, H=G+r, d+7<=r<=A+3, (G−r+1)(d+7)<=(2d−23)(B−3), actual all-C marked. No unconditional ordinary sector or entire h1 inferred from this alone.
