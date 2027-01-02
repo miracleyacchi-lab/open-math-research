@@ -34,11 +34,12 @@ P="$TOP/fabproof"
 while IFS= read -r dir;do P="$P:$TOP/$dir";done <prev1716/LEGACY-OLD-PROVIDER-LOCATIONS.txt
 export LEAN_PATH="$P:$LEAN_PATH"
 if [[ "$mode" = replay ]];then
-  w=(U2Simultaneous78 U2Incidence79 U2Final79 U2Criterion79 U2Final80)
-  f=(Thin78 Tables79 Frontier79 Scope79 Scope80)
+  w=(U2Simultaneous78 U2Incidence79 U2Final79 U2Criterion79 U2Final80 U2Dense81 U2Previous81 U2Final81)
+  f=(Thin78 Tables79 Frontier79 Scope79 Scope80 Scope81)
 fi
 (cd work;for m in "${w[@]}";do leanchecker -v "$m";done)
 (cd fabproof;for m in "${f[@]}";do leanchecker -v "$m";done)
+
 
 
 

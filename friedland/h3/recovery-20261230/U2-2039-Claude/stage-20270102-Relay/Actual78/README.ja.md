@@ -1,4 +1,4 @@
-# U2・FA・FB の Lean 検証記録 78〜80
+# U2・FA・FB の Lean 検証記録 78〜81
 
 2027年1月2日　Lean 4.33.1
 
@@ -8,14 +8,14 @@
 
 ## 元の命題
 
-`fabproof/Scope80.lean` の `Original.scope_exact80` は、`Original.Claim ∧ finite1275` と次の四つの連言の同値です。`Claim` は `secondPort1113 (after1267 S)`、`S` は `U2Sector40.trim1112` を含む元のスコープです。各ポートで上端条件、12個の除外条件、hard の前提をそのまま保持しています。
+`fabproof/Scope81.lean` の `Original.scope_exact81` は、`Original.Claim ∧ finite1275` と次の四つの連言の同値です。`Claim` は `secondPort1113 (after1267 S)`、`S` は `U2Sector40.trim1112` を含む元のスコープです。各ポートで上端条件、12個の除外条件、hard の前提をそのまま保持しています。
 
-1. `secondPort1113 (scope80 bounded)` は b < 3500 の有限側です。
-2. `secondPort1113 (scope80 unbounded)` は b ≥ 3500、5 ≤ a ≤ 8 の無限側です。
+1. `secondPort1113 (scope81 bounded)` は b < 3500 の有限側です。
+2. `secondPort1113 (scope81 unbounded)` は b ≥ 3500、5 ≤ a ≤ 8 の無限側です。
 3. `Box193 (Box78.thin A)` が FA の残余です。
 4. `Box193 (Box78.thin B)` が FB の残余です。
 
-`scope80` は旧 `sectionOf` から表で証明済みのものを除き、該当する中心域で `High77.AtAll80` を使えるようにしています。上記四命題の証明が依然として必要です。
+`scope81` は旧 `sectionOf` から表で証明済みのものを除き、該当する中心域で `High77.AtAll81` を使えるようにしています。上記四命題の証明が依然として必要です。
 
 ## 幾何の同時実現
 
@@ -45,13 +45,25 @@
 
 ## 部分集合ごとの個別検査
 
-最新の入口は `work/U2Final80.lean` の `High77.atAll80` です。上記と同じ中心域について、列を自由に動かせる共通の旗を取り、次の三つを同じ配置について証明しました。
+第80段階の入口は `work/U2Final80.lean` の `High77.atAll80` です。上記と同じ中心域について、列を自由に動かせる共通の旗を取り、次の三つを同じ配置について証明しました。
 
 1. `Pieces80.QuotientTests` から `IndependentTests` が従います。各受け手 i、各部分集合 I ごとに商上で L、速度、第三方向を個別に選んで当該不等式を一つ証明すれば足ります。`U2QuotTests80.lean` の `of_old` は従来の条件からもこの条件が従うことを証明します。
 2. `IndependentTests` と `Pieces80.Reduced` は同値です。`U2Test80` と `U2Moving80` では、第二方向、速度、第三方向を同時に動かしたとき、各不等式を成立させる小行列式の非消滅が開条件になることを確認しました。`U2Pieces80.interchange` が、部分集合 I ごとに異なる三種類の変数を選ぶことと、全体で一つの候補を選ぶことを結びます。旗と傾きは固定します。各群の線形制約を保ったまま多項式の非消滅条件を同時に満たします。
 3. `Reduced` から `Glue78.Relax.Realized` が従います。`U2ManyTests80` と `U2Available80` では、部分集合 I のうち、実際の点番号を用いて別々に指定できる r 本があり、r≤K と rℓ+|Iᶜ|≥Kℓ が成立する場合を扱いました。この r 本の第二方向に標準基底を割り当てると rℓ 次元が得られます。|Iᶜ|≥Kℓ なら r=0 で十分です。`U2Reduced80.already` はこの条件 `Available` の下で対応する不等式を証明します。`exact_reduction` は列指定の自由度があるとき、残る `¬Available` 上の個別検査と `Glue78.Relax.Each` が同値だと示します。
 
 未証明なのは、`¬Available` に属する各部分集合について、対応する次元不等式と線形制約を満たす候補があることです。式 (86) の指定本数の証明だけではこの全称命題は従いません。ほかに、中心域の外の残余と、元の接行列への接続も未証明です。
+
+## 第81段階で省ける部分集合
+
+最新版の入口は `work/U2Final81.lean` の `High77.atAll81` です。`UniformResult81` には以下の結果が入り、従来と同じ中心域の全体に適用されます。記号 i は受け手に対応する基本点群、前の群は `prev59 i` を表します。
+
+1. `U2Serial81`、`U2Locate81` で、通常列のうち `flexible` に割り当てた全点が、消去される群以外の基本点範囲外にあることを、実際の点番号から証明しました。`U2Shift81` と `U2Single81` は、商への写像を一点だけで変更します。元の W と重み付き E 上では写像が変わりません。`U2Hold81` は差商列の係数に使う二種類の対角変換後のベクトルでも値が変わらないことを示します。
+2. `U2Grow81` の `grow` は、一つの点を部分集合に追加するとき、補集合の濃度が 1 減る分を次元の増加で補います。すでに全空間ならそのままでよく、真部分空間なら積ベクトル全体の生成性によりその外の積ベクトルを選べます。`U2Insert81` の `basic_iff` はこの操作を繰り返し、商での全検査を `flexible` の点を一つも含まない検査と同値にします。
+3. `U2Block81` から `U2Dense81` で、i、前の群、消去される群の三つを除く通常の群に同じ次元増加を適用しました。群 j で選ばれた基本点の本数が正で `max(pⱼ−2dⱼ,0)` 以下なら、選択済みの他の列と中心列を保ち、一本を追加できます。選んでいない基本点は動いてよい点が重要です。`Flex81.critical_iff` は、各通常群の選択がゼロまたはこの上限を超え、かつ `¬Available` である基本点だけの部分集合に検査を絞ります。空集合も自動的に排除したわけではありません。
+4. `U2Fill81` の `FullWith` は、共通の旗と傾きに対して線形制約を満たす候補を選び、その中心列と w 本の第二方向に対応する全ての積ベクトルで空間を張れることです。第24稿の式 (86) で第一の場合が成り立たないとき、w を第二の場合の v とします。`U2Previous81` の `at_tight` は、この `FullWith` が成り立てば直前の群の基本点だけから選んだ部分集合の検査で足りると証明します。`U2Origin81` は残る点が実際にこの群の点であることを扱います。
+5. `U2Tests81` の `equivalence` は、元の `QuotientTests` と新しい `Flex81.Tests` の同値です。`FullWith` の証人がない場合にも必要な検査が残るよう `Slim` を定義しています。`together` は `Tests` から同時実現 `Glue78.Relax.Realized` までの含意です。
+
+`atAll81` は `Tests` そのものを与えません。残る集合ごとの `TryOne` が未証明です。第24稿8.64節の最終段のように検査を直前の群だけに絞るための十分条件 `FullWith` も、実際の制約下での全称証明は未完です。また、直和から元の接行列への接続と中心域外の残余は別に残っています。
 
 ## 有限表の検証
 
@@ -72,10 +84,10 @@ c を `smallRankHigh0225 a b r` とし、(x,y) を (a,b) または (b,a) とし�
 
 ## 検証と復元
 
-本追補は Lean 4.33.1 用です。リポジトリの研究ブランチは `research/h3-u2-20270101` です。今回の Lean 証明を含む 191 モジュールはコンパイル時の警告をエラーにして型検査し、各モジュールを `leanchecker -v` で再検査しました。ワークフロー上で別に実行した CSV 読み込みプログラムは含めていません。`#print axioms` の記録は `propext`、`Classical.choice`、`Quot.sound` の範囲内です。今回の証明に新しい公理、未証明項、ネイティブ判定はありません。
+本追補は Lean 4.33.1 用です。リポジトリの研究ブランチは `research/h3-u2-20270101` です。今回の Lean 証明を含む 210 モジュールはコンパイル時の警告をエラーにして型検査し、各モジュールを `leanchecker -v` で再検査しました。ワークフロー上で別に実行した CSV 読み込みプログラムは含めていません。`#print axioms` の記録は `propext`、`Classical.choice`、`Quot.sound` の範囲内です。今回の証明に新しい公理、未証明項、ネイティブ判定はありません。
 
 1. 同じ作業ディレクトリに下表の累積版と前回追補を順に展開し、最後に今回の `U2_Actual78.zip` を重ねます。以前の環境の `rt`、`math`、`restore` を再利用できます。環境を復元する場合は累積版の `hashes` に記載のランタイム、Restore、Mathlib の 3 ファイルを data に置き、`bash verify5823.sh restore` を実行します。今回の ZIP はこの 3 ファイルを同梱していません。
-2. `bash verifyActual78.sh hash` は親を含む整合性を検査します。`bash verifyActual78.sh replay` は主要定理を含む 10 モジュールを、`bash verifyActual78.sh all` は今回の 191 モジュールを再検査します。全再検査には大きな行列の消去を含みます。
+2. `bash verifyActual78.sh hash` は親を含む整合性を検査します。`bash verifyActual78.sh replay` は主要定理を含む 14 モジュールを、`bash verifyActual78.sh all` は今回の 210 モジュールを再検査します。全再検査には大きな行列の消去を含みます。
 3. GitHub の `SourceActual78.zip` はソース、証明書、ログ、生成コードを収録した軽量版です。単体で `bash verifyActual78.sh source` によりハッシュを確認できます。上記の親と環境がある状態で、別の展開先で `bash verifyActual78.sh rebuild` を実行すると今回のオブジェクトを作り直せます。`bash verifyActual78.sh rows` は必要なら CSV を再生成し、SHA-256 を照合して Lean で各行を再検査します。
 
 | 先に展開するファイル | SHA-256 |

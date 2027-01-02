@@ -17,11 +17,11 @@ nmat=len(work)
 def rec(n):
  if n in work:return
  p=P('work')/(n+'.lean')
- for x in re.findall(r'^import (U2\w+(?:7[89]|80))$',p.read_text(),re.M):
-  if x not in ['U2Split178','U2Split180','U2Joint80']:rec(x)
+ for x in re.findall(r'^import (U2\w+(?:7[89]|8[01]))$',p.read_text(),re.M):
+  if x not in ['U2Split178','U2Split180','U2Joint80','U2Move81']:rec(x)
  work.append(n)
-rec('U2Final80')
-fab="PlaneGap78 SmallGap78 GapChecker78 BoxVerify78 Cases78 Thin78 Union78 NewFirst78 Tables78 Frontier78 Scope78 Tables79 Frontier79 Scope79 Scope80".split()
+rec('U2Final81')
+fab="PlaneGap78 SmallGap78 GapChecker78 BoxVerify78 Cases78 Thin78 Union78 NewFirst78 Tables78 Frontier78 Scope78 Tables79 Frontier79 Scope79 Scope80 Scope81".split()
 print('Geometry',len(work)-nmat,'finite certificates',nmat,'fabproof',len(fab))
 reports=0
 for folder,names,order in [('work',work,'WORK78'),('fabproof',fab,'FAB78')]:
@@ -54,6 +54,7 @@ for full in (False,True):
   z.writestr('SHA256_ACTUAL78' if full else 'SHA256_SOURCE_ACTUAL78',''.join(digest(p)+'  '+str(p)+'\n' for p in selected))
  with zipfile.ZipFile(name) as z:assert z.testzip() is None
  print(name,len(selected),name.stat().st_size,digest(name))
+
 
 
 
