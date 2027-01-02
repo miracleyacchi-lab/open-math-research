@@ -1,0 +1,2 @@
+# CP1995 exact scope clarification
+The archive description used T=floor(MD/2) as a convenient stronger n guard. The independently audited source §1 uses T=Mh+J, J=floor(M/2)-1 if M even, otherwise floor(M/2), D=2h+1. Equivalently T=ceil(MD/2)-1. Thus the exact accepted n bound is n >= (2L+2)(d+2(M-1))T+(h+2)(h+4), L=(h+1)(h+2), n>=2M and MD(D+4(M-1))<2n+d+2M-2. M>=4,h>=1. This is the source's actual populations and rank floor; the archive's larger guard when M even is sufficient but not sharp. Source and independent audit remain unchanged. No D=1 or M=3 inference.
