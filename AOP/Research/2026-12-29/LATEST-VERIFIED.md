@@ -1,32 +1,41 @@
-# AOP CP1967 — 2027-01-02 12:36 JST
+# AOP CP1971 — 2027-01-02 12:43 JST
 
-Highest theorem CP1953 all actual physical orders>=29, every actual dim>=2, complete ordinary rank classification. Universal AOP OPEN in orders3..28, no Lean/external certification. New CP1965 moderate actual split-owner min2 long aspect A>=4; CP1966 entire actual min4 h1 marked and ordinary high external C interval arbitrary A/B, B>=2048. CP1967 A3 true mixed-block and square guard long aspect. All stated scopes only; dependent arbitrary minimum/order h1 pending audit, not counted. H3 frozen.
+CP1953 all actual physical orders>=29 arbitrary dims>=2 ordinary all ranks, universal AOP OPEN residual orders3..28, no Lean/external certification. CP1968 arbitrary order actual factor insertion gives h1 high external C for retained largest3 A>=B>=m>=4,B>=2048. CP1969 min4 H[2G,5G] B>=88 arbitrary aspect, CP1971 genuine arbitrary-order unit private growth same H band for top3 A>=B>=m>=4,B>=88 and any others. Combined B>=2048 H∈[G,5G], ordinary high-C interval [ceil(P/5−G),P−G]. CP1970 protected ports conditional graph lemma, not routing guarantee. No claim lower C or universal. H3 frozen.
 
-Prior exact index d24f7aab9768cb1583c0900fe6bdb2d95eb6982f blob 5bfcd930f695f9faafe84e0e45f0b6ea2d9ca767; frontier de57464fa171aaf185c31ef52dcc7a40d3e40a95. Full offline restore not performed; exact individual archive readback and Library.
+Prior exact index 7b7ea15985ce11e395ec09feb979c2ffd5ce5a1a blob 2e3bed59d6db6c2e25ab2faef0f10875d618bfa2; frontier 381e0474a232b11730bfca6ca1b50f72bdd5d6b6. Full offline restore not performed; individual exact readback and Library.
 
-## CP1965
-Archive: AOP-CP1965.tar.gz
-Bytes: 7976
-SHA256: 6c035c668fa397e9911ab38204e906de1adbebfe103814a63e66433dbfdbdac0
-Library: libfile_fde3_f-bd5e0b430d908191b135c8dbc9485235_d793ecd50af08191a0a41d7e23b43661
-Independent PASS actual moderate/small-A split-owner central long min2 (2,A,b,c), A>=4,b>=100A³,c>=b,t=b+a,a²>=100Ab,a<=b/A−2A, all literal remainders. Genuine same physical owner split direction sets, joint actual star chart and foreign filling. Both critical endpoints -> all ranks. No A3 or unrestricted aspect, no Lean.
+## CP1968
+Archive: AOP-CP1968.tar.gz
+Bytes: 14008
+SHA256: 732236bbb74d168e86f0bc2372530cd35422698e002f3d00140a2383b006b1ae
+Library: libfile_fde3_f-55a934f667148191911225bc75990508_d793ecd50af08191a0a41d7e23b43661
+MAJOR independent PASS arbitrary minimum and arbitrary actual retained factor insertion h1 all-C. Retained ANY factor count with three largest actual dims A>=B>=m>=4, B>=2048, all H=G+r (0<=r<=G), exact fixed-n marked all C, ordinary high-C interval [ceil(P/2−G),P−G], actual unbounded aspect. CP1966 base, genuine same-z tied Rado and literal multi-factor path induction. No lower-C/universal AOP or Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1965.tar.gz 7976 bytes blob 24f24bc44d88a20e312a3ae9ff895f5216e982fc
+AOP-CP1968.tar.gz 14008 bytes blob 7e21d3b5eb635affc1bba17ee33f06fdc2ca154b
 
-## CP1966
-Archive: AOP-CP1966.tar.gz
-Bytes: 11169
-SHA256: e31383f1e936f8179e7a4b0974cc47f5316d8d54cb04be3ac5b9a2fb183e73a7
-Library: libfile_fde3_f-c7d9550166948191b88389b0dcddfb19_d793ecd50af08191a0a41d7e23b43661
-Independent PASS complete min4 h1 actual all-C fixed-n marked for B>=2048, A>=B any ratio, every H=G+r,1<=r<=G, exact finite backward physical split and E<=cθ target<=8, old bases and CP1958. True high external ordinary interval [P/2−G,P−G−1], unbalanced/equality separately known; no lower C/universal/Lean.
+## CP1969
+Archive: AOP-CP1969.tar.gz
+Bytes: 10021
+SHA256: ae5f1cf787c425436d2cbdc0390173ec011085061283c55d985163b77e0e5a66
+Library: libfile_fde3_f-28fccb9337f081919b5ca28783dd35f9_d793ecd50af08191a0a41d7e23b43661
+Independent PASS complete actual min4 H in [2G,5G], A>=B>=88, arbitrary aspect, all-C fixed-n marked, ordinary [ceil(P/5−G),P/2−G]. True h−1 private directions and backward actual G induction, exact d1 swap and deficit guard. Combined CP1966 min4 H1 for B>=2048 gives [ceil(P/5−G),P−G] with endpoint. No arbitrary order until separate audited, no universal/Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1966.tar.gz 11169 bytes blob 4a0db8f210317c4abd3188527f8ee5464d5d3bfa
+AOP-CP1969.tar.gz 10021 bytes blob e09f47e7b9e5980c1bac665fe50dff63c24ec30d
 
-## CP1967
-Archive: AOP-CP1967.tar.gz
-Bytes: 8580
-SHA256: 989aaeeeb2acf11512864984a921ab397c6f037eb1cbef79ae5ba4f4b4c3b03e
-Library: libfile_fde3_f-627705be52ac8191b5049b6940fdedeb_d793ecd50af08191a0a41d7e23b43661
-Independent PASS literal A3 min2 mixed-block split and square guard (2,3,b,c), b>=2700,c>=b,t=b+a,a²>=10000b,a<=b/3−6, all remainders; both criticals -> all ordinary ranks. Two real donor local support and robust padding, exact physical projection. No other a or unguarded aspect, no universal/Lean.
+## CP1970
+Archive: AOP-CP1970.tar.gz
+Bytes: 3456
+SHA256: 578cfda663fee0262eb05bb7118a0c73e3cb8695e19d95f3852883e236b36a2b
+Library: libfile_fde3_f-efab4ff588ac81918792124e9efedb2f_d793ecd50af08191a0a41d7e23b43661
+Independent root PASS arbitrary-order actual Hamming-star protected port Hall lemma, exact min-distance3 center and free-neighbor counts, MDS literal index construction. True conditional full route certificate interface only; private first ports do NOT imply all disjoint paths. No new ordinary coverage or universal rank claim.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1967.tar.gz 8580 bytes blob a1c83dd5369990b75af905f1e475aa2d401c7cc5
+AOP-CP1970.tar.gz 3456 bytes blob 444f25310d040ea5b2b35df8651860ccc2e73e6d
+
+## CP1971
+Archive: AOP-CP1971.tar.gz
+Bytes: 7887
+SHA256: 86a0744d2c418bca85260156b8cdab71ff1a78b0017006ab45aa4601e0b49cbc
+Library: libfile_fde3_f-75da1f3f40d88191b213591b8dbbaf7e_d793ecd50af08191a0a41d7e23b43661
+MAJOR independent PASS arbitrary-order actual private unit growth H∈[2G,5G], largest three retained A>=B>=m>=4,B>=88, arbitrary other actual factors. All-C fixed n and full ordinary [ceil(P/5−G),floor(P/2−G)], joined CP1968 h1 gives [ceil(P/5−G),P−G] B>=2048. CP1969 actual base, genuine h private reserves and real pure paths. No lower C or universal/Lean.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1971.tar.gz 7887 bytes blob d886b388a9f9371df4ff5a9a5c3dc05d4860c2ef
