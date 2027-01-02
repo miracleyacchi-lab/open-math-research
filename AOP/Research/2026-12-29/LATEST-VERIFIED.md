@@ -1,32 +1,23 @@
-# AOP CP1958 — 2027-01-02 12:22 JST
+# AOP CP1960 — 2027-01-02 12:26 JST
 
-Highest order-wide theorem remains CP1953 all actual physical orders>=29 arbitrary dimensions>=2, all ordinary ranks, balanced expected and true unbalanced. Universal AOP OPEN orders 3..28 remaining in part; no Lean/external certification. CP1956 actual histogram six verified endpoint gates gives all (N)^4×N³ N>=99 by union, 53 named gate failures not defects. CP1957/58 independent actual min4 h1 Regions I/II fixed-n marked all-C under exact distinct r guards; no global h1 or ordinary inference. H3 frozen.
+Highest order-wide theorem CP1953 all actual physical orders>=29, arbitrary factor dimensions>=2 and all ordinary ranks, balanced expected and exact unbalanced. Universal OPEN orders3..28 in part; no Lean/external certification; H3 frozen. CP1959 actual active small-CROSS codebook κ15/16 exact guards independently accepted, no new endpoint count until arithmetic. CP1960 actual two-macro one ordinary marked t1 and central effective rank, genuine star puncture, no t>=2 or ordinary global inference. CP1956 N>=99 named family, CP1957/58 min4 marked distinct regions remain. 
 
-Prior exact index 029108a0f87b6d0ad3cdf49fa2ed4d6d2eac6ef7 blob 80a2dccba8e08df7d3d48649418a9b06b3bb31b2; frontier 1e935f82b7591661ce2c558f83dbf34998887177. Full offline restore not performed, individual archive exact readback done.
+Prior exact index 77f138fddd94d0bf765b586a6a82261b4ab9ea45 blob 9d9255edd4879e7ed4f5ab6ca6925b62728d1b3d; frontier 296c9cab85d7cfd49ecdc6156f76e44d4cfc9e20. Full offline restore not performed; individual archives exact readback and Library.
 
-## CP1956
-Archive: AOP-CP1956.tar.gz
-Bytes: 234720
-SHA256: 18bd4382d676b1fb9345bc6dad52ff42e861cbd77126b7b48e59b3b72382624a
-Library: libfile_fde3_f-104d8afe969c81919da082a794d1562d_d793ecd50af08191a0a41d7e23b43661
-Independent root exact six physical coordinate/hist certificates on 59 prior named failures, accepted CP1954 actual geometry, six new upper endpoints N37,94,102,106,110,118, all (N)^4×N³ N>=99 by union; 53 named gate failures not defects. No rank runs or additional search. Explicit centers/hist, both original and independent verifiers, prior roster inputs.
+## CP1959
+Archive: AOP-CP1959.tar.gz
+Bytes: 6857
+SHA256: de95e754b2fea6f222df2ece3c3ff4404f68b26238d8b9b6f51137536ae04960
+Library: libfile_fde3_f-3a00886980c48191abcb26462c7992c4_d793ecd50af08191a0a41d7e23b43661
+Independent root PASS actual smaller active codebook for kappa15 lower and16 upper, four equal physical axes. Exclusive per-origin and limited cross true integral flow, admissible state-specific origin alternatives, BKW local list edges, exact actual disjoint class hubs. Conditional new active guard with existing middle/centers, no new endpoint count yet, no ranks or universal/Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1956.tar.gz 234720 bytes blob 8bcb7361573a0623f587bdc097ccdbb359037ced
+AOP-CP1959.tar.gz 6857 bytes blob 47d10f4dbec5c3a09084434a33aeb3f67a593e29
 
-## CP1957
-Archive: AOP-CP1957.tar.gz
-Bytes: 8289
-SHA256: 8e1c4d1def7cde9a92e64d3ce30e3818e38afa5274ce4105d5a2f900588f0591
-Library: libfile_fde3_f-4f1becbec02c81919258fd7fb5accaf3_d793ecd50af08191a0a41d7e23b43661
-Independent PASS Region I ONLY actual min4 h1 fixed-n marked all-C with 64<=B<=A,d=A−B,G=A+B+1,H=G+r,d+7<=r<=A+3,(G−r+1)(d+7)<=(2d−23)(B−3). Actual tied first-line anchor, rotating true integer capacity. Source also contains unaudited Region II, explicitly NOT accepted here. No ordinary全域 claim.
+## CP1960
+Archive: AOP-CP1960.tar.gz
+Bytes: 11098
+SHA256: 2bb13244b4edb00bef78df1b806739faa1d12abdbaa4881c623f0a42583d6c51
+Library: libfile_fde3_f-fa581303f69481918f39915a903b0ac5_d793ecd50af08191a0a41d7e23b43661
+Independent PASS actual two-macro one ordinary t=1 marked star puncture and second physical Schur. Arbitrary retained core, strict central effective R,C>=1,R+C=N−1 and both remainders, exact adjacency capacity v=min(q,max(0,lm−1−hk))<=min(l−1,R−1,q)+min(m−1,C−1,q). Actual same-label shared tie and two-scale rank expected under guard. No t>=2 or unmarked ordinary universal claim.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1957.tar.gz 8289 bytes blob da2ed8b3ea44121b7be39afc5a1bc5d2b243ef4a
-
-## CP1958
-Archive: AOP-CP1958.tar.gz
-Bytes: 8557
-SHA256: eb2b83b25238e5063ae1237200ab54c2c696aadedd06247d139b8c028847fb1c
-Library: libfile_fde3_f-88830f3e6c9c819185303e714bbbdf6f_d793ecd50af08191a0a41d7e23b43661
-Independent PASS Region II actual min4 h1, 64<=B<=A,A+4<=r<G=A+B+1,H=G+r; all-C fixed n marked expected. Actual 7-direction profile, pooled true same-line pairs, partial polynomial target and Laurent elimination. Region I already separately accepted CP1957. No other h1 or ordinary global inference.
-Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1958.tar.gz 8557 bytes blob e9dcbcda7a22352ae74c614b3960eb03aadcab61
+AOP-CP1960.tar.gz 11098 bytes blob 9c1ab5bcf702a90e007faf1254eed15ade158231
