@@ -1,23 +1,23 @@
-# AOP CP1953 — 2027-01-02 12:15 JST
+# AOP CP1955 — 2027-01-02 12:18 JST
 
-MAJOR independent math PASS all actual physical orders>=29 arbitrary factor dims>=2 and all ordinary ranks, balanced expected and true unbalanced flattening. CP1953 corrected arithmetic and exact actual inherited provider thresholds for retained m28..31, no new rank calculation; CP1946/1950 all>=33 remains. Orders 3..28 partially unresolved; universal AOP OPEN, no Lean/external certification, H3 frozen. CP1952 independent actual two-Cauchy and relative empty rectangle second Schur proof; not a global ordinary theorem. 
+Highest accepted order-wide theorem CP1953 all physical orders>=29, arbitrary real factor dimensions>=2, every ordinary rank, balanced expected and exact unbalanced. Universal AOP OPEN, orders 3..28 residual, no Lean/external certification. CP1954 actual transversal state-matched and step3 physical roster, CP1955 exact arithmetic on 84 prior named failures: 25 passes, all (N)^4×N³ N>=119 by union, 59 named gate failures not actual defects. No rank sweep. H3 frozen.
 
-Prior exact index 135ae74d1afcc753d12ad96fa17345e98360341b blob 031c506fbcee12aafa82b04855a16aeaa8d559ee; frontier 90aabfc8ae68a9ca04f4df98120c033d1c94fb94. Full offline restore not performed; per-archive exact readback and Library.
+Prior exact index fb3e09699a1699db9e35aa432e6911bb6cc81b2f blob 2fcc25f31e76d8297c263276932386ddcb47bdc9; frontier ed9d421744d25050f399b56a52596a3cdfe0237f. Full offline restore not performed; individual archives exact remote verification.
 
-## CP1952
-Archive: AOP-CP1952.tar.gz
-Bytes: 13593
-SHA256: 9d267bd50d50f4eefc82bad0d706f785a4449015b4881e351e109b1e8f6d3fee
-Library: libfile_fde3_f-67ac0296afa08191906c2ff45c62c949_d793ecd50af08191a0a41d7e23b43661
-Independent PASS generic two-Cauchy primitive rectangular maximal scalar rank and actual two-macro empty rectangular second physical Schur rank gain min(hk,lm), including actual binary 2x2 quotient. Relative actual packet theorem with explicit hypotheses, not general ordinary root or additional t=0 coverage beyond existing theorem. No tensor rank scan.
+## CP1954
+Archive: AOP-CP1954.tar.gz
+Bytes: 7185
+SHA256: b8b7b6c4768bbecd9241885c203164021323a54fc742bf743bc3a61c3404baee
+Library: libfile_fde3_f-4ce4c291b4588191bf94dab9a56b0749_d793ecd50af08191a0a41d7e23b43661
+Independent root PASS actual transversal-state-matched middle and step3 L=2 physical roster, exact B<=b,Bm0<=b(b−2), coprime6, actual histogram/state-specific pair and flexible path guards, step3 m0<=2b−6. Same accepted active flow and class forest; no new endpoint count until arithmetic. No universal or Lean.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1952.tar.gz 13593 bytes blob c0aec44dcbb118e12dd7bd2e09bcf50ed9a197e7
+AOP-CP1954.tar.gz 7185 bytes blob aad1227b2ca6a917015dc9e8fa2572dbd30e9fd5
 
-## CP1953
-Archive: AOP-CP1953.tar.gz
-Bytes: 7465
-SHA256: 7b2cdb3ce52dee51e819bb924a5b63e68df0871f547e31fe3a3b6a710efb19dc
-Library: libfile_fde3_f-d848cfd47be88191928ab55d5d89e991_d793ecd50af08191a0a41d7e23b43661
-MAJOR independently verified corrected arithmetic and provider refinement: all actual physical orders>=29, arbitrary dims>=2 and every ordinary rank, balanced expected and true unbalanced. Reuses prior CP1942/1945 actual geometry, CP1946/1950 all>=33. New m28–31 exact c0 and dominant integral retention, corrected middle e2 term, independent peer. Orders 3..28 still unresolved in part; no Lean/external certification.
+## CP1955
+Archive: AOP-CP1955.tar.gz
+Bytes: 29327
+SHA256: 5098c4ad3cfa5e6be2a13340fcacde0f4265ac6973f522d207a45cd9a08af21a
+Library: libfile_fde3_f-7982f4e5d790819190288c895ae06288_d793ecd50af08191a0a41d7e23b43661
+Independent root exact CP1954 transversal gate arithmetic on 84 CP1941 named failures only. 25 actual proof-gate new pass (1 lower,24 upper), 59 named gate fails only; all (N)^4×N³ N>=119 by union. Exact source roster and alternative b/P/layout checks, no rank scans. Does not count later step3 or small-CROSS untested.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1953.tar.gz 7465 bytes blob 7e455a005985a591ed36bbcaa5c73ca108b03076
+AOP-CP1955.tar.gz 29327 bytes blob 223e733459b9a32a9ffa80c77c16e51008137140
