@@ -1,0 +1,33 @@
+# Odd unequal macro offset, EVEN number of retained pair word classes: actual complete lower by single-axis paired transfer
+
+2027-01-02. New ordinary LOWER theorem for another genuine adjacent critical count; not upper or all-AOP. Uses accepted CP0883 exact binary labelled aux and pure spanning, actual retained pair palette and original physical scalar source/low probe criterion of earlier code sources. Independent review required. No numerical rank scan.
+
+Retained actual product of at least TWO nontrivial factors, N=2R with R EVEN, J odd, q=J−1 even≥2. Choose even actual retained D, palette L_t and Hamming word-index of actual D pairs plus all other actual coordinate factors as before. Two genuine macro factors A,B=A+delta, ODD integer 1≤delta≤q−1. Let F0=A+B, F=F0+q,
+  a=A−(q−delta+1)/2,
+  Efrac=(q²−delta²)/2 (positive half-integer),
+  E0=(F+q²−delta²)/2 (integer).
+Assume
+  a≥2,a+1≤A, R Efrac<F,
+  F0/2 > Efrac+q/2.
+Then true floor ordinary critical r0=R a+R/2 independent, all lower ranks. Last sufficient inequality ensures the assigned high kernel strictly positive; upper r0+1 NOT concluded.
+
+## 1. Pairing axis exists with a distinct scalar offaxis
+
+Word count R even implies at least one nontrivial WORD axis of even width. Pair its actual coordinate states (if word axis is D-pair-index, pair those actual pair labels into pairs); choose one state high in each pair, other low, independent of all other word coordinates. Half word classes high, half low. Any offaxis coordinate change preserves high/low status. Need one distinct NONPAIR actual retained offaxis for scalar mover labels: if pairing axis is pair-index already true because ≥2 retained actual factors. If pairing axis is actual other nonpair and at least two others, choose another. If exactly one other factor, J odd implies q=(D−2)+(d_other−1) even, so d_other odd, and R even must be due to D/2 even, hence choose pair-index as pairing. Thus always choose an even pairing axis with another actual nonpair offaxis. No fictitious factor or fusion.
+
+Let d_p be paired WORD coordinate width (even), phi=2 if pair-index,1 otherwise. High-word weighted high-neighbor count H_H=q−phi d_p/2 (same-axis high states d_p/2−1, offaxis all high), low-word weighted high-neighbor count H_L=phi d_p/2. H_H+H_L=q exactly. All word classes paired by retaining every other coordinate.
+
+## 2. Exact lower critical central ranks and capacities
+
+True r*=2RAB/F=R(a+1/2)+R Efrac/F. Since R even and strict guard, floor r0=R a+R/2 and ceil r0+1 (positive fraction). Assign t_high=a+1 original ordinary owners to every high word, t_low=a to each low. In each actual palette class core (2,A,B), local own ordinary t≤A≥2, binary-direction full aux from pair-index neighbors and scalar pure radials from nonpair neighbors. CP0883 and pure spanning give exact expected local rank min(2AB,F0 t+weighted incoming population), same actual simultaneous rank-opens. Signed rooms
+    K=F0+H_H−E0   (kernel per high),
+    g=E0−H_L      (coker per low).
+K>0 by displayed size guard, and exact g−K=2E0−F0−q=q²−delta²>0. Thus desired lower inject all high relations; each paired low has enough true room. Critically
+    K−t_high=H_H−Efrac−1/2≤0
+since Efrac≥q−1/2 and H_H≤q, so ONE offaxis high neighbor word supplying t_high true scalar labels suffices for K probes. Choose one actual NONPAIR offaxis distinct from pairing axis and one alternative coordinate for each high word, giving an offaxis neighbor also high; its K selected original owners incoming to source high as literal scalar radial arms. Local true rank after deleting those K scalar columns remains full (raw surplus exactly K), so actual coefficient map from high relation to those K chosen scalar coordinates onto. The corresponding original core labels at low paired target are distant (differ pairing axis and offaxis), distinct independent fresh pure products relative to its actual closed neighborhood, so their pure evaluations give independent projections to its true coker up to K≤g. These nonempty local rank/probe opens hold on common original independent core-label product.
+
+## 3. Actual single-axis movement is block diagonal across matched word pairs
+
+Move all original owners in HIGH words only, along the genuine paired axis toward their own paired low word, with one independent scalar rate per original owner. No low owner moves. If pairing axis is actual nonpair, displace its coordinate factor vector e_high+τ rate e_low. If pairing axis is D pair-index, displace the ACTUAL D vector I_high(z)+τ rate I_low(z) with same binary pair coefficients z, all other factors fixed. This is a true factor movement. Consider any raw central column at any selected HIGH word w. Its own core tangent columns move toward paired low (if pairing D, own D-direction arm columns fixed, while macro components move; no spill to another word). Its incoming radial columns from a nonpair offaxis neighbor high owner move toward SAME paired low, because that owner's pairing-axis state is the same as w. Incoming columns from other pairing-axis states are fixed under that owner's movement, since the varying factor is precisely the arm-replacement factor; for D pair-axis full auxiliary fibers, the actual full D arm vector is independent of original owner D-vector, likewise fixed. Incoming owners across other factor changes preserve pairing state, thus high neighbor; only relevant offaxis scalar transfer to matched low. This proves first-order projection from any high true kernel lands ONLY in its paired low coker, even though one moved owner may appear in several different high neighborhoods. No source privacy needed, no assumed independent rates across blocks.
+
+For a fixed high word, to witness rank K of its actual projected block, set movement amplitudes nonzero only on the K selected offaxis source labels, zero all other movers. The central kernel relation coefficients on these columns are an independent K-coordinate system, their actual first-order probe projections independent at paired low, so full injection. This is a nonempty rank-open in SAME original label/rate parameter product (each owner one true scalar amplitude), on fixed kernel/coker ranks. Finite intersection across all pairs gives simultaneous actual block injection without pretending rates for one owner independent in different high words. The whole first-order map injects full central kernel, actual Schur nonzero leading minor makes complete raw tangent columns independent at some finite τ. Thus floor lower proven. For upper r0+1 a single altered class and constant residual transfer beyond paired injection is not proved here. No equality/all-rank inference, no arbitrary auxiliary closure.

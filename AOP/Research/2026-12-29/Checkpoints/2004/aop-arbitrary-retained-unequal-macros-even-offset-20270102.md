@@ -1,0 +1,29 @@
+# Unequal two macro axes, ALL EVEN short offsets for arbitrary even retained product: actual code/donor-copy upper
+
+This is an immutable arithmetic/actual-binary-rank extension of connected-distance3 code upper338b8ecae0664271eca94130e0d3f8a943fb6fb023876ed5668d3a1ea221b6f8 and shared-spare derivative repair e77b3088de9493c47f29da2e110884cb597ce49248982f20b76739bf88221223. Both dependencies must independently pass before its adoption. Exact physical relays unchanged; local binary promotion at one boundary explicitly checked. No new all-aspect claim.
+
+Retained actual product N=2R even, J=sum(width−1) odd≥3, q=J−1=2h. One chosen even actual retained D factor, pair word palette as in earlier sources. Two actual macro widths A,B=A+delta, EVEN integer 0≤delta≤q. Put F0=A+B,F=F0+q, a=A−h+delta/2, E=(q²−delta²)/2. For delta=q and A≥2, exact perfect all ranks with NO spare-axis guard. For strict even delta<q require the shared-spare guard ≥3 other actual nontrivial factors and ≥4 nontrivial word coordinates (if only D=2 this means ≥4 others; if D≥4, ≥3 others), or use original separate-spare ≥5-other axes. Define
+    B_* = R(3E+2q+2),  C_*=(R+1)B_*.
+Exact sufficient size guards:
+    a−1≥2, a+1≤A,  R E<F,
+    F0−E≥B_*,
+    a−1>3 C_*,
+    3(a−1−3 C_*)≥F0,
+    B−3≥C_*.
+Then EVERY ordinary rank expected.
+
+## 1. Exact critical counts, ordinary lower and true central gaps
+
+True real critical =2RAB/F=R a+R E/F because 2AB−aF=E. Delta strict gives E>0, E≥2q−2 (q even and delta≤q−2), so floor R a and ceil R a+1. Delta=q gives E0 and a=A, perfect. For lower take t_w=a ordinary owners at every literal pair word. Each class actual (2,A,B) ordinary + full first-binary-axis aux from pair-index neighbors + scalar incoming from nonpair neighbors. t_w≤A≤B, CP0883 m=n=t_w≥2 gives exact min(2AB,F0 t_w+2u_w), then true independent generic scalar radials fill quotient. Here weighted total incoming q a, raw t_w F0+q a=2AB−E ≤ambient. All block actual independent (or full equality if delta=q). True direct lower and perfect all ranks proved without any macro-move assumption. No reliance on equal-macro lower beyond elementary binary oracle.
+
+For upper use original connected min-distance3 high code, parent tree distance3, one adjacent negative word per nonroot, all zero words assigned nearby. Literal original counts t_w=a+eps_w. Since 2≤t_w≤A, all same CP0883 low owner formulas; local true signed room
+     G_w=E−F0 eps_w−sum_neighbor weighted eps_v.
+At high K_w=F0−E−gamma_w, gamma in {0,1,2}; paired negative D_w in [F0+E−2,F0+E+q], difference D_w−K_w≥2E and ≤2E+q+2. Zero room in [E−q,E+q], positive since q≥4 and E≥2q−2. Exact same subtree deficit flow from code upper, replacing 2h² by E and 2L by F0, with total constant needs ≤B_* and all constant units ≤C_*. ROOT K≥B_* and each negative D≥B_* by guards. Bulk high-to-own-negative≤F0. Allocate constant relays+movers+donors first (≤3C_* global slots). Each bulk picks 3 private nonpair offaxis neighbor WORDS as earlier method; actual degree parity ensures choice in shared-spare guard exactly as that source, because q even and ≥3 other factors, their degree f even≥4. Available combined ≥3(a−1−3C_*)≥F0. All actual distinct owner slots existing, code privacy and word-distance assumptions unchanged.
+
+Separate-spare source: local scalar deletion and fresh pure probes true by same exact binary t≤A rank formula. Higher exact physical pair-index move embedding same binary coefficient vector, immobile actual donor corrections, common original-label opens, and full rank gain unchanged. This completes actual upper if separate spare axes available.
+
+## 2. Shared-spare derivative promotion boundary check
+
+If only shared-spare guard, use same literal perturbed donor core triples, augmented duplicate scalar divided differences, true source deletion ranks, exact two-scale δ_copy=τ³ cancellation from source e77b...; no physical change. Need check only its derivative-restoration claim after promoting a duplicate-class survivor to own ordinary: now a promoted owner count might exceed A by one. At base all t_w≤A. If t_w+1≤A, original exact CP0883 low regime gives raw rank gain F0−1 (scalar replaced) or F0−2 (binary-axis aux replaced), up to ambient. If t_w=A, strict even offset permits this ONLY at high t_w=a+1 with delta=q−2 (a=A−1). Then B=A+q−2, promoted binary ordinary t'=A+1 (both row/col effective owner counts t', other macro aux none, only binary A-axis aux u'). The accepted CP0883 high-row formula for t'>A, t'≤B has residual (A−1)(B−A−1)=(A−1)(q−3) before binary-axis aux, and adding binary-axis aux reduces by exact min(2u',residual) because high row residual first dimension A−1≥2. Additional distinct pure scalar labels span quotient. Thus exact rank min(2AB, t'F0−(A+1)+2u'+n'), since true raw defect for the t' core ordinary is t'(t'−A)=A+1. This means promotion gain at least min(room, B−3) even if replacing a full binary fiber (raw F0−2 minus A+1). Removing one scalar instead gives B−2. All derivative probes require only min(room,e_w) extra independent directions where duplicate count e_w≤C_*. Guard B−3≥C_* suffices for the same Rado argument: EACH allowed actual core tangent derivative family spans ≥min(room,e_w), hence can choose independent up to that total. At source after deleting selected raw probes room≤duplicates; at lows derivative restores exactly original expected count. All true label generic conditions with controlled duplicates, derivative tangent velocities and fresh target probes as shared-spare proof. No reliance on falsely expected high-row rank.
+
+Apply unchanged exact two-scale source relations and actual τ^m transfer (δ_copy=τ³). Full all target room filled at true ceil. Combined lower §1 solves all ranks under stated guard for unequal even short offset. No odd offset upper assertion, no wider macro ratio, no smaller-order axes claim beyond perfect case. No numerical scans/Lean.
