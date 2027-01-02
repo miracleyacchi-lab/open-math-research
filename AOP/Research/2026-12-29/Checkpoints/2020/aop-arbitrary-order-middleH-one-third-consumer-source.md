@@ -1,0 +1,14 @@
+# Arbitrary-order middle-density actual marked consumer of CP2016 and smaller h integration
+
+2027-01-02 JST. Short exact dependency consumer, no new geometry. Middle min4 high-h small-pool subset Rado source e4d9e1ced3d1cf17d82f4935823c3a326c7121e0d8f3053e08b7088dc83dc2e3 independently accepted CP2016 per parent. Smaller h all-aspect source /agent_notes/AOP-Min4-HighH-OneTenth-FullRemainder-AllAspect-Consumer-20270102.md SHA25bdcef0a2f82e01bd8525687ff37ff4f14a752f5983d29456b91dc8bc82cec5 needs its own audit; actual reverse prerequisite CP1977 accepted. Prior actual arbitrary-order unit growth variable K (same physical h-private proof) must be independently accepted; this consumer introduces no new rank hypothesis.
+
+For core actual min4 (4,B,A), A≥B≥8192, K=floor(B/3)−999. CP2016 exact h from floor(B/10)+1 through floor(B/3)−1000, every 0≤r≤G at H=hG+r. Smaller band exact h=1..floor(B/10) by CP1966/1969/new accepted reverse and 25bd... integration, plus H=G direct. Therefore every integer H∈[G,KG] (adjacent h intervals meet at real integer endpoint). True ordinary [ceil(P/K−G),P−G].
+
+For ANY actual core ≥3 factors, three largest actual A≥B≥m≥4,B≥8192, keep real B,A and start min4 above. Grow actual m axis from4 to m; then insert all other real factors d≤m by physical unit 1→2→...→d. Prior accepted actual single-word h-private local provider with unchanged E≤r, h reserved actual pure selector cells, exact translated paths and old true Rado, applies for any h≤K−1,r∈[1,G−1], old H0=h(G−1)+r, old all-C band exact because r≤G−1. Its endpoints direct integer j≤K true stars independent by choosing j distinct actual A/B coordinates, pairwise nonparallel genuine remaining-core pure products; no extra fused tangent. 
+
+Exact variable resource checks:
+- During first m growth, retained k=2 actual B,A, M=AB, G≤A+2B≤3A, old growing-axis width≥4, so M/G≥B/3, P0/G≥4B/3>2K. Thus old n0=P0−H0≥H, every actual ordinary old label available. h≤K≤G/3; actual translated path capacity (k+1)h+(k+1)^2r < (1+9)G < (B/3)G≤M. 
+- For later factor insertion, retained k≥3, M/G≥B(k+1)^2/16≥B from prior exact largest-three capacity proof. Old P0≥M>2KG, h≤G/3, translated path cap <2(k+1)^2 G < M. Again even d0=1 literal old factor insertion valid. Integer j≤K≤B enough distinct A/B centers and pure radial complements (P≫KG). 
+Thus all actual unit h-private rank conditions hold unchanged even variable h≈B/3, no extension of one-word profile bounds without proof. Finite physical growth concludes all H∈[G,KG], all genuine C-axis-only marked profiles for this arbitrary actual list. Ordinary interval integer [ceil(P/K−G),P−G] from adjacent consecutive n counts. No scope below lower endpoint or unbalanced above, no Lean. 
+
+Independent audit only scalar guards and exact dependency provenance; actual unit profile already independently audited elsewhere. Do not adopt before smaller min4 25bd integration accepted. No tensor recomputation.
