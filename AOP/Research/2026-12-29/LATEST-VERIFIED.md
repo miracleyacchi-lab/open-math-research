@@ -1,91 +1,105 @@
-# AOP CP1912 — 2027-01-02 11:16 JST
+# AOP CP1920 — 2027-01-02 11:24 JST
 
-Universal AOP OPEN; internal independent mathematics only, no Lean/external certification. H3 frozen. CP1910 actual FIVE core [n,Dn],n>=500000D^5, all SIXTH widths c>=3 classified. CP1909 actual (N)^5×N^4 all N>=20000 and arbitrary-order mixed components under guard; CP1902+1903 (N)^4×N³ N>=4500 or N>=1000,N!=2 mod4. CP1908 actual robust comparable first-order transport (large-N CP1301 overlap structural). CP1911 high ownership perfect scope, CP1906/1912 lowB upper holes; CP1907 CP1852 code marked leaf. No arbitrary all-dim closure and no global percentage.
+Universal AOP OPEN, independent internal mathematics only; no Lean/external certification. H3 frozen. CP1910 actual five large core all last c>=3; CP1915 five large plus arbitrary actual small extras under exact growth guard; CP1919/1920 actual all-small retained K>=37, two real macros C>=A>=16(N+J+64), complete ordinary balanced/unbalanced classification, no upper aspect. No whole AOP or smaller macros/low order closure. CP1877/1883 exact two-axis induction, CP1903 named N³ threshold. V6 named 3749 only. CP1913/1918 large comparable structural CP1301 overlap. 
 
-Mandatory CP1750/1769, CP1766, CP1768/1796, CP1774, CP1789/1809 minima, CP1712 fixed p (CP1699 alone INVALID), CP1827 local+GLOBAL-COMPLETION, CP1836 odd clarification, CP1857 identity/cap, CP1864 audit correction, CP1871 mandatory origin avoid (original unrestricted full cycle INVALID), CP1881 HUB-CLARIFICATION, CP1891 CP1752 citation, CP1896 active-isolation correction, CP1901 capacity correction, CP1902 scope clarification. Prior Recovery-Index-1905.md at 03f20335f488bb42cc2bb0a09ab82c3f0d7bc8e4 blob8f8ce0ef9fc29b7f4a8efa4a86bbc3e190494a6e. Restore recursive exact archive/member SHA; no full offline replay.
+Mandatory CP1750/1769, CP1766, CP1768/1796, CP1774, CP1789/1809 minima, CP1712 fixed p (CP1699 alone INVALID), CP1827 local+GLOBAL-COMPLETION, CP1836 odd external clarification, CP1857 source/cap, CP1864 audit correction, CP1871 origin avoidance (unrestricted full cycle INVALID), CP1881 hub, CP1891 CP1752 citation, CP1896 active-only correction, CP1901 capacity, CP1902 scope, CP1919 uniform numeric correction; CP1920 arithmetic independent base. Prior Recovery-Index-1912.md at 65d4ae75308d38c3623d69b239ddfe51a95a9b65 (exact source fetched below). Recursive archive/member SHA; no full offline replay.
 
-Archive parent 0567c1b9a9f1b482149b6f481eb37468e7501cb5
+Archive parent 31c38eecdfb641d9801c118953e9480fee1a4de9
 
-### CP1906
-Record blob d78d4f098ca9ef18f372bf2faacf3605308e51de
+### CP1913
+Record blob 8c96a4ba7a99be8be3d2bd42e7bb85245d686bcb
 ```text
-Archive: AOP-CP1906.tar.gz
-Bytes: 10611
-SHA256: e4aab0cd2295030e179ce76cee2f258140e5735388e7cc472949b4576edfd6a8
-Library: libfile_fde3_f-fa9a4396f6ac8191beaaed147834d59f_d793ecd50af08191a0a41d7e23b43661
-PASS actual B=g−1 ALL >=3 physical core axes high-pop upper t=N−H with actual holes min distance>=5, h0, all q append. Balanced adjacent-distinct axis cycle allows ABA, exact cyclic bidiagonal determinant one structural diag zero; dominant two hubs formal T×T actual block rank then genuine hole quotient, true local inverse charts/common opens. Distance5 cross terms hit nonadjacent occupied input where P_hole A1=0, second unchanged. No distance4/lower or all t. Sources69b0876b6f0d25f8947a61c797f794da952d83971981617c939e2eb00ac6b271+380dcb61bc2bb4ca79f050c4c18219b3addce4217da0a78a50b1695423cf9fd6+d5cabc9c8adbccde6c967a39f2de62df796a3ff7c99075db2c06145191a653b9 audit27cf0eefe304cfe7b0d07372495fc66e22a481f0b75f67674017e7516d26ce7d.
+Archive: AOP-CP1913.tar.gz
+Bytes: 9326
+SHA256: c25b1c62c5c04fd70fa22afa536cdad9d8c3d3473a56e8e3b48d650c1a3e0ff9
+Library: libfile_fde3_f-3cd531071068819191199ae92e0e7b84_d793ecd50af08191a0a41d7e23b43661
+PASS actual unequal comparable all-fractions extension of CP1908 robust colored Hall/physical carrier. All actual widths[N,2N] fixed ell>=3 sufficiently large N, true residue multiplicity normalized spectral gap, actual t−1/t+2 wider populations and at most one intermediate literal owner count, regular balancing/packing, exact both endpoints without fractional exclusion. Audit minor displayed error term O(q/N+1/q) still o(1). Large comparable structural CP1301 overlap, NOT new unclassified shapes or universal AOP. Sourcea587022547d28bc01baafd5c06984535aa47e3566bbbaaa76ee0e695c317ea6e+164558faba992792c55410864293049d20d2556aecbaed54c691d5dc5e258a97 auditf460624c1806187a31b20c69bbdc7b05d120af3df67a961b293a2050e10d4641.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1906.tar.gz 10611 bytes blob 9dfca65dec941671634aeffd02b6cc4a18f14fcf
+AOP-CP1913.tar.gz 9326 bytes blob fb9a9a339a45062650416eed525756bf65f0031e
 ```
 
-### CP1907
-Record blob 1deb42b0b8088ead2b7d1dc8d583d378fd1e3142
+### CP1914
+Record blob 047731b63294681cc9e9a8bdaea9ce45203ab1c9
 ```text
-Archive: AOP-CP1907.tar.gz
-Bytes: 2167
-SHA256: a03f3dca3d05109fde6eab47a9d60f6245acff122a77ef0dd0be8dbd76e86592
-Library: libfile_fde3_f-9d62a47b58748191ac062db533db681e_d793ecd50af08191a0a41d7e23b43661
-PASS root independent verification of Dreamer CP1852 actual marked coordinate-code consumer, no new tensor rank. m>=3 selected aux actual widths>=q prime power q>=m: two independent parity check code centers s<=q^(m−2), safe affine syndrome yields full complement M survives including any physical outside value, K<=M. Tagged complement code M>=q, s<=q^(m−1), K<=M−m. Binary shortened parity code r>=3,m=2^r−2, distinct nonzero columns omitting v*, s<=2^(m−r), K<=M, actual safe coordinate each value. Existing exact CP1852 genuine marked Vandermonde raw independent and pure append. No automatic mixed parent/global AOP. Root verified checked construction proof SHA8fbba160b8569aa75e0fa12ffce4c5b68fc6b5a07bd8b87392466556bb97bf74.
+Archive: AOP-CP1914.tar.gz
+Bytes: 12495
+SHA256: 794acef108841ed0b92ee313115e5d75c74aa66bae8efb97a693e5ee9f3abe00
+Library: libfile_fde3_f-5edc3392b17081919a83a8d37dba07a9_d793ecd50af08191a0a41d7e23b43661
+PASS actual higher binary syndrome mixed-order perfect family. Q=2^s>=16,n=2(Q−1) real binary axes,H=M/Q,r=(4Q−1)H,B>=B0=(4Q−1)(n+2) full raw; all ordinary ranks only perfect B=B0. Actual triple incidence/row normalization, exact fixed donor inverse corrections, donor external unique correction monomial, actual eta t^3 and distinct distance4 slots, true labels common opens. Audit clarifies §7 primary/secondary wording swap, formulas/scalings §3 correct. No Q4/8, other B all-r, or universal/novelty claim. Source0c56ca9822effb6ef2e33df947ed733815dad1c396ef8704cb4390e75278373d auditdaa6fa0bd6fbbfb928b22bd0a5d30ac1d2b168737ce72316adb57f996db89649.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1907.tar.gz 2167 bytes blob 6b04571469787e44f195d9916313106687ace4c6
+AOP-CP1914.tar.gz 12495 bytes blob 96c224df287821a4d4a2d199c92329eac1ccd27d
 ```
 
-### CP1908
-Record blob fadf745b63acdfd48a46744c9db9273a8ec28b87
+### CP1915
+Record blob 7178a2b86fa8745ee1495f8b10b5f663c042b40e
 ```text
-Archive: AOP-CP1908.tar.gz
-Bytes: 14967
-SHA256: d8134a51722e7ef8f9eac69cf8d94ad922fbfba73ea1210edc11e5bb309c7847
-Library: libfile_fde3_f-8b59acfab6108191a4482cd6f22a5af9_d793ecd50af08191a0a41d7e23b43661
-PASS actual combinatorial robust colored Hamming Hall + genuine compact carrier packing + NONperfect equal-prefix ordinary theorem under exact fixed ell>=3, equal actual prefix widths N sufficiently large,b,c∈[N,2N], literal θ central fractional margin. Fourier/cut expansion, irregular capacity preassignment, exact t/t+1 sparse integer flows, actual global copied carriers and true compact pure coordinate reserves. Both literal ranks if guards. Large equal comparable already CP1301 by product bound, structural method NOT new ordinary coverage there. No unequal/tiny fraction/universal claim. Sourcesfac4caad53e5ea41e958b7cd5211dcaad98d6aec2f82ab15d121ba13574094de,9f99f9a49f15a5eea443399e934aae43a673e5fc20989b3f71141da18c2ec6ef,342108686724f3d94e0011d606a7d20f6fd23b17642622ccb3a9d3dec6ed4d66 auditc3b690fc0203878e36705fe11b34080fcc4eabea275fc0e9598d11c823d0e7db.
+Archive: AOP-CP1915.tar.gz
+Bytes: 7570
+SHA256: b0cdb452d782b41fe11f30d9dcfdc30963c9955b023edeb75ba7cc702b102c40
+Library: libfile_fde3_f-69b302b6782881919e87cfa5c5fd9045_d793ecd50af08191a0a41d7e23b43661
+MAJOR PASS actual MDS rotating extra SMALL physical origins, all their tensor arms present (no fusion), protected subcode and true per-origin state lists, distinct retained-color buckets, exact small origin own-coordinate restoration and all path collisions, genuine Gale/δ0/Farey full splice. Five actual large core dims [n,Dn] plus arbitrary actual extras including binary, sum S>0,n>=3,000,000 D^2(D+S+1)^3, ANY extra last c>=3, balanced expected and standard exact unbalanced defects. No unguarded varying S/fewer large axes. Sourcecc05910dac90411414ed2638d415426c97fb645fc37f64911b22e51b7a7b7998 audit1cb24c8b52ed58573acfda4d70e1bb1f42acb3ac695bac2faec7e8f513b9f050.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1908.tar.gz 14967 bytes blob 50d0a515451dfc619330e72c434fc7a0c3ef3513
+AOP-CP1915.tar.gz 7570 bytes blob a9aa27e002d0874715067fd4e21e503427a9e640
 ```
 
-### CP1909
-Record blob c5441d1dcae1214f780a77bbdf47cd02504e2e6c
+### CP1916
+Record blob 9abc5ef16149331aa5e7a93672b8f4d0aba879c3
 ```text
-Archive: AOP-CP1909.tar.gz
-Bytes: 7355
-SHA256: 09e54ab8ef1440f10cd0151762acf75e3cbff38b7d857fd2e0a191563ee78abb
-Library: libfile_fde3_f-54be982b8b448191bdc0d64a30abb187_d793ecd50af08191a0a41d7e23b43661
-MAJOR PASS actual arbitrary-order MDS bucket mixed components. k>=4,m in[2,k−2], b/e actual coordinate index moduli coprime factorial, true center matching multiplicity and Galvin actual label lists, all proper/global path collisions with genuine owner category, shared actual first derivative. Explicit (N)^5×N^4 actual SIX-factor all ranks for every N>=20000, both criticals δ0 lower separately/upper G-row stars. General Farey component partition sufficient guards only. Sourcec4e6eb1cb674c32a27413a16c2f72f2ff6d2b049e35238e7be2b14aaa20211a5 audit5004cd03221b8d3a69144b3886607e84571d8e08ec53b84391afd6ddba38dee1.
+Archive: AOP-CP1916.tar.gz
+Bytes: 8403
+SHA256: b578653c58d888454b7b17b634da6114dd887e2ef5101826fd380d8e77eb7e5c
+Library: libfile_fde3_f-244de64bf58c8191a385dc032558dea5_d793ecd50af08191a0a41d7e23b43661
+MAJOR PASS actual all-small retained h1 whole ratio, exact K>=5,T>=max(28J+1,128),A>=4J, H=G+r for every 0<=r<=G, any C,t<=n. True pure hyperplane kernel via one-factor ratio argument, rotating actual owner coordinate marks, arbitrary target list true old Rado and pure telescoping, exact backward q/W quota with E<r and e<=8 incl W>r0, strict smaller A and actual CP1123 r1 dependency. H<G ordinary flattening actual only. No general all-H claim until other intervals accepted. Source5a2625660ff168c42d8f3c01c6a80258dde0099878d8e620bf9ec9555ee7963f audit41d55bad1edbcad27aeaa540491890f46857fb7559c00ae0d62619aad90ff9d1.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1909.tar.gz 7355 bytes blob db18581c7105eba3cb05b0a674bbac8fe11772aa
+AOP-CP1916.tar.gz 8403 bytes blob 082c9c81a3c8b564f332bc053ea7c80da406f442
 ```
 
-### CP1910
-Record blob 7c98d9de066cc390f994f3e83f0bb66378bc782d
+### CP1917
+Record blob 8070d1d4b6273a5161f743018fd3c33bc8e0ceef
 ```text
-Archive: AOP-CP1910.tar.gz
-Bytes: 5031
-SHA256: 150130d231700f11830930553ad9386a7bbe89979cd94d55ec19ba1bc34bd74d
-Library: libfile_fde3_f-96becdcb73b88191bfab1108c9983af4_d793ecd50af08191a0a41d7e23b43661
-MAJOR PASS genuine uniform all-last-width MDS mixed component Farey consumer. General exact k>=4 uniform guarded H0=G(ceil(1.5G)+1), actual center/address bucket, CP1304 exact splice and rounding force valid D/R, Farey order>=G, separate δ0 actual single forest no assumed lower. Explicit FIVE actual retained widths [n,Dn], n>=500000 D^5, arbitrary SIXTH real width c>=3, all balanced ordinary ranks expected and exact standard unbalanced defects, no last aspect cap. No k4 or c2/ungated inference. Sourceb6ae222dc438d52d5de7d6f37b2284283407e6b4ae42372cb4e3445c06582848 audit0d19bccde56d6693e71a7da2e4718b7d68a3a283df6d751c60f8ec232f16b804.
+Archive: AOP-CP1917.tar.gz
+Bytes: 5830
+SHA256: cf303c68a0b391a3ee4a8be71a83911062ac9828d447f8e5577bcf3e52c85912
+Library: libfile_fde3_f-afc017b25d7881918eeed135b7788065_d793ecd50af08191a0a41d7e23b43661
+PASS actual B=g−1=d dense FULL-line hole clusters, actual removed entire lines over other-core bases min distance5, true T>=d'+2(a−1) balanced oriented graphs on distinct actual axis colors. True second Schur square heads, cross-layer term same head, cross-base distance5 derivative killed at second, common original labels, formal rank onto actual hole quotient. No arbitrary dense holes/partial lines yet/lower-rank claim. Source16184d0d37dbccd259514916b16ca3e6406c557808abf2043eff624b51916724 audit5dce76d565516cf26b24690ea7c5eedb3e93dad450deaa48246633a8f5baacd9.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1910.tar.gz 5031 bytes blob df3f070713c5c28cff4a11109581c1d96204adec
+AOP-CP1917.tar.gz 5830 bytes blob d08618f30a0a1c032407d21f9eee6b041094bb54
 ```
 
-### CP1911
-Record blob ba8e55bf3ebfb4e9359f2330aed268072e6f04e1
+### CP1918
+Record blob 238df0e9dd71d1d14541816b974963359e5a1d2e
 ```text
-Archive: AOP-CP1911.tar.gz
-Bytes: 13599
-SHA256: 23ee047870374cb5b13a7573e1154434f079f8137de531686835a97931d5cbc8
-Library: libfile_fde3_f-5b8c2648d43081918f1bfeddcbad7593_d793ecd50af08191a0a41d7e23b43661
-PASS actual HIGH ownership binary checkerboard partial and complete perfect family. Partial n>=4,B>=7n+9 exact rank lower with explicit 8H residual at perfect. Complete n>=6,B>=7n+14,r=7*2^(n-1) raw independent, ordinary ALL ranks only B=7n+14 perfect (not all B). True physical donor eta derivative subtract same owner radial and actual moving hole B arms, exact constant/linear t canceled, ordered eta→0,t→0,eps hierarchy, distinct actual distance3 labels and 2x2 eval. No arbitrary inverse/moved fake owner and no blanket high occupation. Sources57fe7b2dd59b8fbf9b0f3d826e49acb76a7dfb7641eed4ec81709ac92b4f7148+5b9e520b1a5d955e4c89f582e661293466961b05e025d316df8012e8ece00b5e auditf5cec8f86ef4759caef1b6e1a2e6e034d6cd2544ab13f8b053c6a01deb9fc9e3.
+Archive: AOP-CP1918.tar.gz
+Bytes: 4657
+SHA256: 15602deb4cab2984d32a67219eb08e0efd14c72b47d80fe78eb79330a0851c10
+Library: libfile_fde3_f-8898e3618ac88191bc4aab8420912147_d793ecd50af08191a0a41d7e23b43661
+PASS structural actual all-fraction comparable growing-aspect [N,N^1.01] fixed ell>=3, sufficiently large N, actual weighted spectral gap, irregular guards, packet exponents and physical support capacity; consumes CP1913. All literal ranks, already CP1301 asymptotically (explicit overlap), NOT new unclassified shape coverage or unrestricted aspect. Source2a9498aba9ce7b3bd45af86c17ec219873f5636d2fb12f16ffdca0be4aac496e audit86fc7eedda886e21ec73230ddf2c7006e311874dd287003eb8e401d90e734b8d.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1911.tar.gz 13599 bytes blob fc89e45dd526759deab8d76e939d37f6af5d7c0d
+AOP-CP1918.tar.gz 4657 bytes blob 2381ec8e18c917294f13abd2b3a5262ba63de879
 ```
 
-### CP1912
-Record blob 0c79bbe63fcc3c6fedd0cd942f00db0dd4459cc5
+### CP1919
+Record blob 76096bb491fcd0fae75c34d498cf1418602699fe
 ```text
-Archive: AOP-CP1912.tar.gz
-Bytes: 4787
-SHA256: ec17674056188215fc954b4f43d08d6a52df10a2913c4ce395253fdc352428f4
-Library: libfile_fde3_f-66adb84ff124819187d891e7fd8ae42e_d793ecd50af08191a0a41d7e23b43661
-PASS actual low-B dense adjacent line-hole first Schur upper-full. Actual 2<=B<=d−1, h missing coordinate words on ONE actual axis line h<=min(a,d−B+1), delta=max(0,2B−d−1+h)<=d' (non-axis degree). Genuine selected donor local raw kernel derivative reaches own hole only, simultaneous same-C provider rank witness and release common original opens. Full actual ambient all q append under guard; no arbitrary holes/lower. Source dd8cb48f07b2585e8ce6cea30a028fd6147672173e491813d8684e8032d05488 audit50d5f28860306ce3dbe1ed8e034448f92f16c70b0ab4a28f6e738c3312fa8374.
+Archive: AOP-CP1919.tar.gz
+Bytes: 17989
+SHA256: df6ddb39605e2438a5095fd79b72bd92fddac9329972289f117e1108ebfb8736
+Library: libfile_fde3_f-cc58410f3f64819187fb54d07542f945_d793ecd50af08191a0a41d7e23b43661
+MAJOR PASS COMPLETE actual long two-macro ordinary classification for ANY K>=40 retained physical factors dims>=2 incl all binary, N=retained product,J=true retained sum−1, two real macros C>=A>=16(N+J+64). True six-bit physical cluster, matrix Hamming pure kernel, normalized shared address marks, active-only corrected compressed probes, true old integer base and strict A descent/all high ratios, actual low h overlap and CP1916 h1, exact adjacent ordinary H seam, true unbalanced formula. Mandatory uniform numeric correction. No upper aspect bound, genuinely beyond CP1301 for huge macros; NO all A/smaller K/universal AOP. Source88853f7995029d44475d234cddce0559442983920d1afa8622da351d6edaa9a0+cd025c9b59957eb4c3ee1f08f374900bd3e6364c444597f804eae8b2cbe1fd9d+mandatory627e24a94a57b6e1662ba8044277b1ba2b46f81921f7ae3f7042422b4e3e7e1a+96dbb173c968405a997d92fdb1a5518acad37fede74c8bfb0d46d48038eed5e2 audit aefa6412d8150701244baba4cc22513110dab5b2a63d7102a52c9bb37ca8a4c4.
 Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
-AOP-CP1912.tar.gz 4787 bytes blob 4604a5f57f6aa293b5cf8bc511d2c55c47d675d9
+AOP-CP1919.tar.gz 17989 bytes blob 9005b5705d11bbe6530fa7a55aad3f96ec52b238
 ```
+
+### CP1920
+Record blob c19cf2cb5cb07c7fe6d27f5d559414e6c1cb9b82
+```text
+Archive: AOP-CP1920.tar.gz
+Bytes: 1919
+SHA256: d938f638889304b9043bdc0ef1766e56b243b8bba350c3b62ab006b51ebdbbb2
+Library: libfile_fde3_f-a42cd4812a0c81919ddefc504e668221_d793ecd50af08191a0a41d7e23b43661
+PASS exact arithmetic consumer improves CP1919 complete two-macro classification retained actual K>=37 instead of40. Root independently verified base N>=2^K, sharper L>=T/129, A*<=16.1N, U* bound and all integer high/low/overlap guards at37 with monotonic propagation. No new geometry. Actual dims>=2, C>=A>=16(N+J+64), balanced expected and exact unbalanced classification, not all A or K<37. Source68a037d9e1725630589a91aefdf1d2db4239c9973712727f8db1b08f99d852d5 independent arithmetic8b55aa1bd127c4149393e8d1c61407ba1d475c0232d9ede927e4fb13a9706bf0.
+Restore: retrieve archive/parts at exact commit, concatenate in order, verify SHA256 and included manifest.
+AOP-CP1920.tar.gz 1919 bytes blob 6af9dd9ff4c033e7f8691e17b4cc7166625be08a
+```
+
+Prior immutable index blob 540a80ac70d4ff2a4bdb2fc83e68a2cf81052588
